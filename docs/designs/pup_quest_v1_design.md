@@ -11,7 +11,7 @@
 
 本設計文件定義「Pup Quest：狗狗救援大冒險（Happy Learning）」第一版（V1）的端對端架構與實作規格。本系統是一套運行於家庭區域網路（不對外公開）的跨平台網頁學習軟體，專為兩位台灣國小二年級、發展遲緩且專注力不足（ADHD）的異卵雙胞胎兄弟設計。**V1 首發實測鎖定以單台共用筆電（媽媽的筆電）採「10 分鐘一輪護眼輪流制」啟動**（外接滑鼠＋全螢幕獨立瀏覽器設定檔），同時維持跨平台架構以隨時擴充至 Android 平板 Chrome 與 iPadOS 標準 Safari。
 
-系統以汪汪隊風格的狗狗救援隊（瞭望塔總部、多色系職能救援犬、專屬載具與任務徽章）包裝成類勇者鬥惡龍（Dragon Quest）的關卡式 RPG，支援雙機並行或單機輪流自主操作、家長全程不介入、伺服器權威之活躍計時與可調單輪 10 分鐘軟上限（每人每日 30 分鐘活躍配額）、網頁刷臉輔助登入，以及雙端即時專注力評鑑。整體底層預留 100 關與五大數學主線（加減乘除、九九乘法表、時鐘）及四科（數學、英文、品德、國文）演進結構；V1 聚焦交付「5 關小二加減應用題理解與十格框流暢度＋1 個環保品德微漫畫節點」，並在內部將核心數學 RPG（M1）與本機 HTTPS 視覺模組（M2）硬隔離。
+系統以汪汪隊風格的狗狗救援隊（瞭望塔總部指揮官派任務過場、多色系職能救援犬、專屬載具與任務徽章）包裝成類勇者鬥惡龍（Dragon Quest）的關卡式 RPG，並納入「真人頭像紙娃娃裝備獎勵系統」（家長建檔每童至多 1 張靜態正面頭像、可選本機輕量卡通化濾鏡，過關解鎖分層 SVG 裝備直接穿戴在自己臉孔頭像上）。系統支援雙機並行或單機輪流自主操作、家長全程不介入、伺服器權威之活躍計時與可調單輪 10 分鐘軟上限（每人每日 30 分鐘活躍配額）、網頁刷臉輔助登入，以及雙端即時專注力評鑑。整體底層預留 100 關與五大數學主線（加減乘除、九九乘法表、時鐘）及四科（數學、英文、品德、國文）演進結構；V1 聚焦交付「5 關小二加減應用題理解與十格框流暢度＋1 個環保品德微漫畫節點＋瞭望塔派任務與 S1–S5 紙娃娃裝備解鎖」，並在內部將核心數學 RPG（M1）與本機 HTTPS 視覺模組（M2）硬隔離。
 
 ## The Problem
 
@@ -22,17 +22,17 @@
 3. **注意力不足且需要無人監督的日常練習機制**：家長在練習時段無法全程陪同講解或排錯，且家中裝置可能是兩台平價 Android 平板、或一台 iPad 配一台筆電（亦可能單機輪流）。現有工具若設計單調，孩子 3 分鐘即分心棄玩；若出現閱讀牆、戰敗重打（Game Over）、突然斷線鎖屏或相機／登入卡關，孩子在無大人安撫下會直接受挫放棄。
 4. **缺乏跨科沉浸與家長事後診斷依據**：家長希望在練數學的同時以純英文語音強制建立英語聽覺輸入、並融入日常品德（環保、公共場合輕聲、自我保護）；但家長不介入過程時，事後無法分辨孩子是「看不懂題意」、「算錯太慢」、「亂點猜對」，還是「中途離席分心」。
 
-**提案解法**：將長文字應用題拆解為 2–3 格汪汪隊風格動態分鏡（每格限 6–10 字台灣直式注音＋1–4 字預製英文語音），導入「第一鎖：題意關係卡（先隱藏數字防亂猜）→ 第二鎖：十格框視覺推算（無倒數計時提速降錯）」與正向破防 Boss 戰（無 Game Over、重試必換同概念新同構題）；同時於家長 Linux 筆電建立單機伺服器與隔離視覺推論子行程，提供零卡死刷臉預選登入、觸控優先的雙端非對稱專注力評鑑，以及具兩軌診斷指標的家長本地儀表板。
+**提案解法**：每關開場以 3–5 秒瞭望塔指揮官派任務過場召喚「孩子本人頭像紙娃娃＋當關職能救援犬」，將長文字應用題拆解為 2–3 格汪汪隊風格動態分鏡（每格限 6–10 字台灣直式注音＋1–4 字預製英文語音），導入「第一鎖：題意關係卡（先隱藏數字防亂猜）→ 第二鎖：十格框視覺推算（無倒數計時提速降錯）」與正向破防 Boss 戰（無 Game Over、重試必換同概念新同構題），通關即時解鎖分層 SVG 裝備穿戴在孩子頭像上；同時於家長 Linux 筆電建立單機伺服器與隔離視覺推論子行程，提供零卡死刷臉預選登入、觸控優先的雙端非對稱專注力評鑑，以及具兩軌診斷指標的家長本地儀表板。
 
 ## Goals
 
-*   **G1 — 交付 V1 垂直切片（M1 核心＋M2 視覺硬隔離）**：完成 5 關小二加減應用題（S1 10 以內兩鎖暖身、S2 10–20「一共有」十格框湊十、S3 10–20「還剩下」十格框拆十、S4「比誰多／比誰少」條狀圖比較＋環保綠救援犬資源回收微漫畫、S5 三類綜合正向破防 Boss 戰）。在 `VISION_ENABLED=false` 時，M1 核心 5 關須 100% 獨立可玩。
+*   **G1 — 交付 V1 垂直切片（M1 核心＋M2 視覺硬隔離）**：完成 5 關小二加減應用題（S1 10 以內兩鎖暖身、S2 10–20「一共有」十格框湊十、S3 10–20「還剩下」十格框拆十、S4「比誰多／比誰少」條狀圖比較＋環保綠救援犬資源回收微漫畫、S5 三類綜合正向破防 Boss 戰），搭配每關 3–5 秒瞭望塔派任務過場與 S1–S5 紙娃娃分層 SVG 裝備解鎖迴圈（未建檔頭像時自動退回預設救援犬頭像）。在 `VISION_ENABLED=false` 時，M1 核心 5 關與紙娃娃系統須 100% 獨立可玩。
 *   **G2 — 根治看不懂題意亂答與算錯太慢**：每道數學應用題皆採強制兩鎖作答（未通過語意關係卡前不顯示數字答案），搭配十格框／條狀圖視覺化推算與 1–1.5 秒防狂點冷卻；任何答錯重試或錯題充能皆先播放 1.5–3 秒原題無懲罰視覺收束，再切換同框架、不同數值之新同構變體（0% 原題重複率）。
 *   **G3 — 零閱讀障礙之時間分離雙語呈現**：100% 題目與轉場採用建置期 Gemini API 預製之 `en-US` `.m4a` 語音（1–4 具象詞、0.8–0.85× 語速）搭配常駐 6–10 字台灣直式注音字幕（`BpmfIVS` 動作框架、不劇透目標詞）與 4–6 秒無文字手部示範；嚴格錯開聽英文與讀注音時間相位，且 0 音量下數學題仍 100% 可靠視覺操作完成。
 *   **G4 — 零卡死異卵雙胞胎刷臉登入與雙端即時專注力評鑑**：透過本機 HTTPS（`mkcert`）與標準瀏覽器站點永久授權，在 Linux 筆電隔離 `spawn` 子行程執行免訓練 OpenCV（`YuNet`＋`SFace`）異卵雙胞胎刷臉預選（3–4 秒逾時或異常自動切換大頭貼按鈕，0% 登入卡死率）；並以 MediaPipe `FaceLandmarker`＋登入動態基準校正（通用於各機型鏡頭位置）＋觸控優先覆寫模型（容忍低頭數手指）於家長 `/parent/status` 獨立分頁提供 0–100 專注分數，於兒童端維持無數字、無預覽、純正向過關徽章與長時間離席（≥20–25 秒）溫和喚回。
-*   **G5 — 跨平台瀏覽器穩定營運與彈性限時控管**：以零編譯原生 ES Modules + HTML/CSS + SVG 與統一 `Pointer Events` 支援 Android Chrome、iPadOS 標準 Safari 與筆電桌面瀏覽器；Linux 筆電單機 FastAPI＋SQLite WAL 支援雙機並行或單機輪流（活躍計時：無互動且未在席 >60 秒暫停扣秒；預設單輪 10 分鐘軟上限＋冷卻換手、每人每日 30 分鐘活躍配額與 45 分鐘牆上硬上限，可於家長頁調整為單輪 30 分鐘），所有原始影像幀僅記憶體處理（0 原始影格落盤）。
-*   **G6 — 保留 100 關五大數學主線與四科演進架構**：從 V1 起採用不可變語意 ID 三層內容結構（`curriculum_graph` → `challenge_slot` → `variant_pool`）、外部可替換 `world_registry` 與語系資料化 `LocalizedRichCue`，預留雙色時鐘原語（`clock_face_v1`）以利後續擴展時鐘、二位數加減、九九乘法表、除法及英文／品德／國文，不需重寫核心引擎或破壞舊存檔。
-*   **G7 — 家長可行動診斷能力**：PIN 保護的 `/parent/status` 提供兩兄弟獨立分頁之「題意關係判斷正確率」vs「計算正確率與無壓力平均作答秒數」、專注狀態占比、盲猜／連點警示、刷臉相似度稽核、鏡頭／音訊／TLS 憑證到期前 30 天健康燈號，以及一鍵刪除生物特徵與一鍵停用鏡頭開關。
+*   **G5 — 跨平台瀏覽器穩定營運與彈性限時控管**：以零編譯原生 ES Modules + HTML/CSS + SVG 與統一 `Pointer Events` 支援 Android Chrome、iPadOS 標準 Safari 與筆電桌面瀏覽器；Linux 筆電單機 FastAPI＋SQLite WAL 支援雙機並行或單機輪流（活躍計時：無互動且未在席 >60 秒暫停扣秒；預設單輪 10 分鐘軟上限＋冷卻換手、每人每日 30 分鐘活躍配額與 45 分鐘牆上硬上限，可於家長頁調整為單輪 30 分鐘）。課中 0.5 FPS 專注影格與登入掃描照維持 100% 記憶體處理（0 原始影格落盤）；唯一受控落地影像為家長於 `/parent/enroll` 主動確認之每童至多 1 張靜態紙娃娃頭像（置於 `.gitignore` 排除之 `data/avatars/`、`chmod 600`、支援一鍵刪除）。
+*   **G6 — 保留 100 關五大數學主線與四科演進架構**：從 V1 起採用不可變語意 ID 三層內容結構（`curriculum_graph` → `challenge_slot` → `variant_pool`）、外部可替換 `world_registry`（`world_registry/local/` 同步支援本機圖檔與 `names.json` 角色顯示名稱覆寫，預製英文語音採職能代號以避免改名重錄）與語系資料化 `LocalizedRichCue`，預留雙色時鐘原語（`clock_face_v1`）以利後續擴展時鐘、二位數加減、九九乘法表、除法及英文／品德／國文，不需重寫核心引擎或破壞舊存檔。
+*   **G7 — 家長可行動診斷能力**：PIN 保護的 `/parent/status` 與 `/parent/enroll` 提供兩兄弟獨立分頁之「題意關係判斷正確率」vs「計算正確率與無壓力平均作答秒數」、專注狀態占比、盲猜／連點警示、刷臉相似度稽核、鏡頭／音訊／TLS 憑證到期前 30 天健康燈號、單張紙娃娃頭像建檔（含原臉裁切／本機輕量卡通化濾鏡切換與帽子錨點預覽微調），以及一鍵停用鏡頭與一鍵同時刪除生物特徵向量及本機頭像檔。
 
 ## Non-Goals
 
@@ -40,9 +40,9 @@
 *   **NG2 — 不列入未要求之數學單元與單題倒數計時器**：不納入錢幣換算、長度測量等單元，且嚴禁於答題畫面加入單題倒數計時器。
 *   **NG3 — 不於執行期呼叫 LLM 或於 V1 導入 `multi-agent-orch`**：V1 5 關由 10–15 份參數化模板於建置期確定性展開與驗證；`multi-agent-orch` 延至 21 關以上批量擴張期導入。
 *   **NG4 — 不自訓臉部辨識模型、不使用 Haar/LBPH，亦不於平板瀏覽器跑視覺 ML**：禁止在客戶端瀏覽器載入 WASM/WebGL 模型或建立 WebRTC 連續視訊串流，避免低價 Android 平板或 iPad 發熱閃退。
-*   **NG5 — 不在兒童畫面顯示鏡頭預覽、即時專注分數條或兄弟排名**：登入後立即隱藏鏡頭畫面；答題期間不顯示任何數字分數、紅字分心警示或懲罰扣血；家長頁不並排比較兄弟分數。
+*   **NG5 — 不在兒童答題畫面顯示即時鏡頭預覽、AR 追蹤、即時專注分數條或兄弟排名**：登入後立即隱藏鏡頭畫面；答題期間（`LOCK1_RELATION`／`LOCK2_TENFRAME`）不顯示任何即時鏡頭／AR 戴帽、換裝入口、數字分數、紅字分心警示或懲罰扣血；兒童僅於派任務過場、過關領獎與受限整備櫃中看到靜態紙娃娃頭像與已解鎖 SVG 裝備；家長頁不並排比較兄弟分數。
 *   **NG6 — 不採原生 App（iOS/Android）打包、不採 iPadOS Standalone PWA 跑相機、不啟用 HSTS**：維持單一跨平台網頁；iPadOS Standalone PWA 受 WebKit Bug `#215884` 影響每次冷啟動重問相機權限；LAN 禁用 HSTS 避免憑證異常時鎖死瀏覽器。
-*   **NG7 — 不於專案內硬寫入受版權保護之《汪汪隊》官方抓圖素材**：V1 採畫風統一之原創狗狗救援隊素材並經由外部 `world_registry` 載入，僅保留家長於本機自行替換之架構彈性。
+*   **NG7 — 不於公開專案內硬寫入受版權保護之《汪汪隊》官方名稱或抓圖素材**：公開倉庫採原創角色名稱（總部指揮官＋5 隻色系職能救援犬）與畫風統一之原創素材，經由外部 `world_registry` 載入，僅保留家長於本機 `world_registry/local/`（列於 `.gitignore`）自行覆寫圖檔與 `names.json` 顯示名稱之架構彈性。
 *   **NG8 — 不支援對外網公開存取、前端 Node/Vite 編譯鏈、麥克風口說辨識、Drag-Only 拖曳操作、Web Speech API、`.ogg` 音檔或 `<canvas>` 遊戲引擎**。
 
 ## Open Questions
@@ -56,17 +56,18 @@
 *   **Given**: 家長 Linux 筆電已啟動 FastAPI + TLS（`mkcert`）並通過 `core_ready` 與 `vision_ready` 檢查；終端裝置（Android 平板 Chrome、iPadOS 標準 Safari 或筆電瀏覽器）已信任本機 Root CA、預先允許該站點相機權限，並依平台啟用防跳出鎖定（iPadOS 引導使用模式遮擋網址列／Android 螢幕固定／筆電全螢幕）；雙胞胎各已完成 5–10 張註冊照向量建檔。
 *   **When**: 哥哥（或弟弟）點擊全螢幕「開始救援任務」按鈕，同步觸發 `getUserMedia(..., audio: false)` 後接續解鎖 `AudioContext`（若瀏覽器支援則設 `navigator.audioSession.type = 'playback'`），並看著汪汪隊掃描框 1–3 秒；或處於背光／晃動／低價鏡頭雜訊／雙人同框／相機失敗情境；或在單機輪流模式下由另一位未處於冷卻期的兄弟接手。
 *   **Then**:
-    *   若單張人臉於 2 秒內達 2/3 幀投票一致、通過 `S_top1 >= 0.42–0.45` 與雙胞胎差距 `margin >= 0.08–0.12`，系統記錄本次基準 `(yaw_0, pitch_0)`，隱藏相機預覽，檢查該 `profile_id` 未處於單輪冷卻或當日鎖定且無其他裝置活躍連線後，顯示專屬救援犬單鍵確認畫面（「歡迎〇〇隊長！點一下出發」），點擊即接續 SQLite 上次步驟斷點。
-    *   若超過 3–4 秒未命中、環境過暗、雙人入鏡（提示一次掃一人）或相機權限／ML 異常，系統不顯示紅叉或錯誤彈窗，自動浮現雙胞胎大頭貼單鍵按鈕（已處於 10 分鐘冷卻或當日鎖定之兄弟頭像顯示為「休息中」不可點，未鎖定者可直接點入輪流接手）並記錄 `login_method = 'fallback_tap'`，確保 0% 登入卡死；所有登入快照於記憶體比對後即刻丟棄。
+    *   若單張人臉於 2 秒內達 2/3 幀投票一致、通過 `S_top1 >= 0.42–0.45` 與雙胞胎差距 `margin >= 0.08–0.12`，系統記錄本次基準 `(yaw_0, pitch_0)`，隱藏相機預覽，檢查該 `profile_id` 未處於單輪冷卻或當日鎖定且無其他裝置活躍連線後，於單鍵確認畫面呈現該童已建檔之真人頭像紙娃娃與目前穿戴裝備（「歡迎〇〇隊長！點一下出發」；未建檔頭像則顯示預設救援犬），點擊即接續 SQLite 上次步驟斷點。
+    *   若超過 3–4 秒未命中、環境過暗、雙人入鏡（提示一次掃一人）或相機權限／ML 異常，系統不顯示紅叉或錯誤彈窗，自動浮現雙胞胎大頭貼單鍵按鈕（顯示紙娃娃頭像或預設救援犬；已處於 10 分鐘冷卻或當日鎖定之兄弟頭像顯示為「休息中」不可點，未鎖定者可直接點入輪流接手）並記錄 `login_method = 'fallback_tap'`，確保 0% 登入卡死；所有登入掃描快照於記憶體比對後即刻丟棄。
 
 ### CUJ 2: 小二加減應用題兩鎖推算、重試換同構新題與無 Game Over Boss 戰
 
 *   **Given**: 雙胞胎其中一人已登入並進入 V1 數學關卡（例如 S2 10–20「一共有」湊十應用題或 S5 綜合 Boss 戰），該關卡 `.m4a` 音檔已預解碼為 `AudioBuffer` 且 `BpmfIVS` 字型子集已載入完成。
-*   **When**: 系統播放 2–3 格汪汪隊動態任務分鏡（先 4–6 秒手部示範 → 0–1.2 秒短英文語音優先窗 → 靜音亮起常駐 6–10 字直式注音動作框架字幕）；孩子透過手指觸控或滑鼠（統一 `Pointer Events`）於第一鎖選擇語意關係卡（`+`／`-`），解鎖第二鎖後於十格框視覺推算並點選數字卡；若孩子答錯或進入 Boss 破甲回合。
+*   **When**: 關卡開場先播放 3–5 秒瞭望塔派任務過場（`MISSION_DISPATCH`：警鈴 → 總部指揮官點名「戴著自己臉孔與已裝備道具的〇〇隊長」＋當關職能救援犬與載具出動），隨後播放 2–3 格汪汪隊動態任務分鏡（先 4–6 秒手部示範 → 0–1.2 秒短英文語音優先窗 → 靜音亮起常駐 6–10 字直式注音動作框架字幕）；孩子透過手指觸控或滑鼠（統一 `Pointer Events`）於第一鎖選擇語意關係卡（`+`／`-`），解鎖第二鎖後於十格框視覺推算並點選數字卡；若孩子答錯、進入 Boss 破甲回合或通關獲得裝備獎勵。
 *   **Then**:
     *   第一鎖未通過前畫面不顯示數字選項；選對後物件動畫合併／劃掉並顯示十格框／對齊條狀圖。
     *   解題期間 Boss 靜止收合於頂部（Calm-Solve），獨立答對展開 2–3 秒破甲動畫並扣 Boss 1 塊護甲（共 4 塊），同時將步驟結果原子寫入 SQLite WAL。
     *   若任一鎖答錯，系統先鎖定輸入 1.5–3 秒播放原題無懲罰視覺收束動畫，隨後翻牌（`「換一題再試試！」`）由後端 Shuffle-Bag 換出同框架、相同角色物件、同等或更低數值之全新同構題 `v2`（保證 `v2 != v1`）；連續答錯 2 次於新題啟用 L2 視覺鷹架，靠 L2 通過累積充能格（2 格觸發夥伴合力破甲並標記 `assisted`），進入 1–2 題充電支線時保留 Boss 殘血與雙框架檢查點（`boss_frame`＋`recharge_frame`），絕不發生 Game Over 整關重打。
+    *   通關時系統播放指揮官任務完成回報，冪等寫入該關解鎖裝備至 `profiles.unlocked_parts_json`，並切入 `REWARD_EQUIP` 畫面讓孩子單鍵點選立即穿戴至自己的紙娃娃頭像上；選關地圖亦提供 `GEAR_LOCKER` 裝備櫃入口，受「每輪 10 分鐘內限進 1 次、單次 ≤ 60 秒」護欄限制，避免孩童整輪只換裝不解題。
 
 ### CUJ 3: 雙端非對稱即時專注力評鑑、活躍計時與 10 分鐘輪流軟上限／30 分鐘日鎖
 
@@ -80,10 +81,10 @@
 ### CUJ 4: 家長前置維運與課後 `/parent/status` 雙軌診斷
 
 *   **Given**: 家長在 Linux 筆電一鍵啟動服務（內建 `systemd-inhibit` 防休眠與分級 Preflight 自檢），並於瀏覽器進入 PIN 保護之 `/parent/status` 與 `/parent/enroll`。
-*   **When**: 開課前家長完成雙胞胎各 5–10 張照片註冊、設定單輪軟上限（10 分鐘輪流或 30 分鐘連續），並開啟按需校準預覽確認鏡頭角度與光線；課後家長檢視兄弟各自學習與專注報告。
+*   **When**: 開課前家長完成雙胞胎各 5–10 張人臉辨識註冊照向量建檔、並於紙娃娃頭像區拍取／上傳每童至多 1 張正面頭像（可切換「本機輕量卡通化濾鏡」或「原臉裁切」，並以即時 SVG 頭盔預覽微調錨點）、設定單輪軟上限（10 分鐘輪流或 30 分鐘連續），並開啟按需校準預覽確認鏡頭角度與光線；課後家長檢視兄弟各自學習與專注報告。
 *   **Then**:
     *   `/parent/status` 以**獨立分頁（不並排比較）**清楚區分每位孩子的「題意關係判斷正確率」與「計算正確率＋平均無壓力作答秒數」、0–100 專注分數與狀態占比（專注／低頭算數／離席次數）、盲猜連點警示，以及 `camera_state`、`audio_ctx_state`、推論延遲與 `tls_cert_days_remaining`（<30 天顯示續期告警）。
-    *   家長可隨時一鍵匯出學習報表／SQLite 快照、一鍵刪除全部雙胞胎生物特徵向量（`DELETE` + `VACUUM`），或一鍵切換 `VISION_ENABLED` 停用鏡頭模式退回純觸控體驗。
+    *   家長可隨時一鍵匯出學習報表／SQLite 快照、一鍵刪除全部雙胞胎生物特徵向量與本機紙娃娃頭像檔（`DELETE` + 移除 `data/avatars/*.webp` + `VACUUM`，兒童端自動退回預設救援犬頭像），或一鍵切換 `VISION_ENABLED` 停用鏡頭模式退回純觸控體驗。
 
 --------------------------------------------------------------------------------
 
@@ -135,16 +136,17 @@
                   │ BEGIN IMMEDIATE (WAL)          │ multiprocessing (spawn)
                   ▼                                │ timeout=1.0s, drop-oldest
   ┌──────────────────────────────┐     ┌─────────────────────────────┐
-  │ SQLite WAL (chmod 600)       │     │ Isolated ML Worker Process  │
-  │  • profiles / devices        │     │  OMP/cv2 threads = 1        │
+  │ SQLite WAL + data/avatars/   │     │ Isolated ML Worker Process  │
+  │  • profiles (gear/avatar)    │     │  OMP/cv2 threads = 1        │
   │  • face_embeddings (128-D)   │     │  • OpenCV YuNet + SFace     │
-  │  • daily_usage_ledger        │     │    (login & 60–120s check)  │
+  │  • daily_usage_ledger        │     │    (login & enroll helper)  │
   │  • active_encounter_ckpt     │     │  • MediaPipe FaceLandmarker │
   │  • variant_exposure          │     │    (RunningMode.IMAGE)      │
-  │  • stage_progress            │     │  • RAM-only, 0 disk images  │
-  │  • telemetry_events (TTL)    │     └─────────────────────────────┘
-  │  • Daily Online Backup API   │
-  └──────────────────────────────┘
+  │  • stage_progress            │     │  • Optional enroll-only     │
+  │  • telemetry_events (TTL)    │     │    cartoonize + 5-pt anchor │
+  │  • Daily Online Backup API   │     │  • RAM-only, 0 stream/login │
+  │  • <=1 portrait/twin (600)   │     │    frames written to disk   │
+  └──────────────────────────────┘     └─────────────────────────────┘
 ```
 
 ### 2. 核心子系統設計
@@ -156,7 +158,7 @@
   2. `challenge_slot`：定義教學契約 `{ slot_id, stage_id, slot_kind ("drill" | "boss_armor" | "story_beat" | "diagnostic_recharge"), subject_id, concept_id, interaction_type, pool_ref, recharge_pool_ref?, boss_damage_weight }`。`interaction_type` 採有界鑑別聯集：`two_lock_math_v1`、`micro_comic_v1`，並於 Schema 預留 `clock_face_v1`（雙色時針／分針 SVG 時鐘）。
   3. `variant_pool`：獨立於關卡外之同構題池，每題皆含 `{ variant_id, pool_id, active (soft-retire), canonical_signature, story_panels[], payload }`。數學每池至少 `K >= 4`（受域大小限制者依 `ConceptContract.min_pool_k` 校驗），每個變體內含該題獨立之英文音檔參照、動作框架注音字幕與動畫參數。
 - **語系資料化 `LocalizedRichCue`**：`{ cue_id?, cue_role ("instruction_subtitle" | "narration" | "assessment_stimulus"), audio: { asset_id, locale }, transcript: { en?, zh_tw?: { plain, ivs } }, zh_display_mode ("ivs_required" | "plain_only") }`。V1 建置驗證器強制數學／品德走 `en-US` 語音與必顯 `BpmfIVS` 字幕；未來國文科只需調整科目驗證規則，零 Schema 破壞。
-- **外部可替換 `world_registry`**：`characters.json`（警犬藍／消防紅／工程黃／飛行粉／環保綠立繪與表情）、`vehicles.json`、`bosses.json`、`biomes.json` 與 `sfx.json` 置於外部資產目錄；若本機存在 `world_registry/local/`（列於 `.gitignore`），伺服器啟動時以同名資源覆寫預設原創素材，達成家長零改碼本機自換圖檔。
+- **外部可替換 `world_registry`**：`characters.json`（總部指揮官＋警犬藍／消防紅／工程黃／飛行粉／環保綠立繪與表情）、`vehicles.json`、`bosses.json`、`biomes.json`、`sfx.json`、`mission_dispatch.json`（每關 3–5 秒瞭望塔派任務簡報與過關回報節拍，英文預製音檔固定使用職能代號如 `"Captain calling!"`、`"Police Pup, go!"`、`"New gear unlocked!"` 以免本機改名需重錄音檔），以及 `avatar_parts.json`（紙娃娃分層 SVG 裝備目錄，固定 Z 層順序為 `vehicle_frame` → `cape_back` → `uniform_body` → `face_portrait` → `eyewear` → `headgear` → `chest_badge`，並綁定 V1 S1–S5 關卡解鎖獎勵：`badge_rookie`、`hat_police_blue`、`goggles_fire_red`、`vest_eco_green`+`cape_eco_green`、`hat_gold_captain`+`frame_rescue_cruiser`）。若本機存在 `world_registry/local/`（列於 `.gitignore`），伺服器啟動時以同名資源與選配之 `names.json` 覆寫預設原創圖檔與角色顯示名稱／注音，達成家長零改碼本機自訂。
 
 #### 2.2 建置期參數化展開、注音編譯與 Gemini AOT 音訊管線
 - **參數化應用題展開器**：家長於 `content_src/` 撰寫 10–15 份參數化數學模板（定義 `{actor, vehicle, item, a_range, b_range, op, allow_carry, allow_borrow, layout_frame}` 與 1 條含可讀破音字標註的動作框架字幕如 `數[ㄕㄨˇ]一數[ㄕㄨˇ]，選數字！`）及 1 份環保微漫畫 JSON。展開腳本確定性產出所有同構變體並通過四向驗證閘門：
@@ -174,10 +176,10 @@
 #### 2.3 後端資料模型（SQLite WAL）與核心狀態機
 - **SQLite 初始化與維護**：啟動強制執行 `PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;`；所有狀態異動包裝於 `BEGIN IMMEDIATE` 短交易並檢查 `attempt_id`/`turn_seq` 冪等鍵；版本升級採 `PRAGMA user_version`，任何遷移前及每日結束皆呼叫 SQLite Online Backup API 產出時間戳熱備份（保留最近 14 份），並於鎖定／閒置時執行 `PRAGMA wal_checkpoint(TRUNCATE)`。
 - **核心資料表（均以 `profile_id` 隔離）**：
-  - `profiles(profile_id PK, display_name, theme_color, pup_id, audio_lead_ms, created_at)`
+  - `profiles(profile_id PK, display_name, theme_color, pup_id, audio_lead_ms, avatar_photo_path, avatar_style, avatar_anchor_json, equipped_parts_json, unlocked_parts_json, created_at)`（`avatar_style` 值域為 `cartoon | original | default_pup`）
   - `devices(device_id PK, device_token_hash, preferred_profile_id, ua_family, last_seen_at)`
-  - `face_embeddings(embedding_id PK, profile_id FK, vector_blob_512b, lighting_tag, created_at)`（每童 5–10 筆 128-D float32 向量，原圖零落盤）
-  - `daily_usage_ledger(profile_id, local_date, active_seconds_used, wall_seconds_used, turn_active_seconds, turn_cooldown_until_ts, daily_locked_until_ts, status, PK(profile_id, local_date))`
+  - `face_embeddings(embedding_id PK, profile_id FK, vector_blob_512b, lighting_tag, created_at)`（每童 5–10 筆 128-D float32 向量，註冊照原圖零落盤）
+  - `daily_usage_ledger(profile_id, local_date, active_seconds_used, wall_seconds_used, turn_active_seconds, locker_visits_this_turn, turn_cooldown_until_ts, daily_locked_until_ts, status, PK(profile_id, local_date))`
   - `active_encounter_checkpoint(profile_id PK, checkpoint_schema_version, content_pack_version, stage_id, phase, boss_hp_current, boss_hp_max, recharge_charges, boss_frame_json, recharge_frame_json, baseline_yaw, baseline_pitch, last_turn_seq, updated_at)`
   - `variant_exposure(profile_id, pool_id, variant_id, seen_count, pool_cycle, last_seen_at, last_outcome, PK(profile_id, pool_id, variant_id))`
   - `stage_progress(profile_id, stage_id, status, stars, independent_rate, cleared_at, updated_at, PK(profile_id, stage_id))`
@@ -192,7 +194,8 @@
 
 #### 2.4 跨平台零編譯前端架構（Native ES Modules + Pure-JS Reducer FSM）
 - **目錄與模組分層（由 FastAPI 同源靜態提供，零 Node 建置）**：
-  - `state_machine.js`：純函式 Reducer FSM，明確定義狀態集合 `BOOT -> LOGIN_SCAN -> LOGIN_CONFIRM -> STAGE_MAP -> HAND_DEMO -> EN_AUDIO_WIN -> SUBTITLE_REVEAL -> LOCK1_RELATION -> LOCK2_TENFRAME -> CLOSURE_DEMO -> CARD_FLIP_SWAP -> BOSS_PAYOFF -> RECHARGE_SUBROUND -> TWILIGHT_WRAP -> REST_LOCKED`。所有 UI 元件皆為該狀態的純渲染函數，嚴禁零散 boolean 旗標。
+  - `state_machine.js`：純函式 Reducer FSM，明確定義狀態集合 `BOOT -> LOGIN_SCAN -> LOGIN_CONFIRM -> STAGE_MAP -> GEAR_LOCKER -> MISSION_DISPATCH -> HAND_DEMO -> EN_AUDIO_WIN -> SUBTITLE_REVEAL -> LOCK1_RELATION -> LOCK2_TENFRAME -> CLOSURE_DEMO -> CARD_FLIP_SWAP -> BOSS_PAYOFF -> RECHARGE_SUBROUND -> REWARD_EQUIP -> TWILIGHT_WRAP -> REST_LOCKED`。所有 UI 元件皆為該狀態的純渲染函數，嚴禁零散 boolean 旗標。`GEAR_LOCKER` 強制執行「每輪限進 1 次、單次停留 ≤ 60 秒」自動導回地圖護欄；`LOCK1_RELATION`／`LOCK2_TENFRAME` 期間零換裝入口與零鏡頭預覽。
+  - `paper_doll_svg.js`（組件層）：以分層 `<svg>` 依 `avatar_anchor_json` 定位 `<image clip-path>` 靜態臉孔頭像，並依固定 Z 層順序疊合 `vehicle_frame`、`cape_back`、`uniform_body`、`eyewear`、`headgear`、`chest_badge`。全程純點擊大按鈕（≥ 64×64px）、零拖曳、零 `<canvas>`；頭像未建檔或被家長刪除時自動退回預設救援犬 SVG 頭像。
   - `media_controller.js`：統一封裝跨平台音訊與相機順序。點下開局大按鈕時：(1) 若 `VISION_ENABLED`，先 `await getUserMedia({ video: { facingMode: 'user', width: { ideal: 480, max: 640 }, height: { ideal: 360, max: 480 }, frameRate: { ideal: 10, max: 15 } }, audio: false })`；(2) 再解鎖單一 `AudioContext` 並以特徵偵測設定 `if (navigator.audioSession) navigator.audioSession.type = 'playback'`（加上靜音 `<audio>` fallback）；(3) 預解碼當前關卡 `.m4a` 至 `Map<audioId, AudioBuffer>`，切換關卡釋放舊快取。`<video autoplay playsinline muted>` 採 `position: absolute; width: 1px; height: 1px; opacity: 0.01` 掛載（禁用 `display: none`），複用單一離屏 `<canvas>` 等比縮放輸出未鏡像 JPEG，具 `in_flight` 互斥鎖防止堆積。
   - `ui_workspace.js`：統一採用 `Pointer Events`（`pointerup`）同時相容筆電外接滑鼠、Android 觸控與 iPad 觸控；針對 V1 首發共用筆電（避免筆電觸控板對發展遲緩孩童過於困難）額外支援鍵盤快捷鍵（`1`–`4` 選卡、`Space` 重聽英文語音）與 `beforeunload` 防誤關保護；目標尺寸 ≥ 64×64px、間距 ≥ 16px、`touch-action: manipulation`、`-webkit-user-select: none`、換題後 400ms 防誤觸保護與 1–1.5 秒連點冷卻；啟動前以 `await document.fonts.load('1em BpmfSubset')` 阻擋注音字型閃跳。
   - **跨平台與無編譯防漂移**：以 FastAPI 產出之 OpenAPI Schema 搭配 Playwright（Chromium + WebKit 雙引擎）端對端測試驗證前後端 JSON 欄位合約與狀態轉換，補足零 TypeScript 編譯的回歸防護。
@@ -207,7 +210,8 @@
     2. `luma < 35` 或相機中斷 → `SIGNAL_LOST`（不計入分母，絕不記 0 分）。
     3. 臉部在框且 `Δpitch` 向下 → `THINKING_DOWN`（100% 計為專注／思考中）。
     4. 無觸控且連續離席 `AWAY` ≥ 15–20s 或 `|Δyaw| > 40°–45°` ≥ 20–25s → 經 10–15s EMA 滑動視窗平滑下調內部 0–100 分數；達 ≥ 20–25s 且冷卻 ≥ 90–120s 時下發 `nudge_ready = true` 觸發兒童端一次溫和故事喚回。
-    5. 原始影格推論完即 `del` 釋放（僅在記憶體保留 1 幀覆寫式除錯標註圖供家長按需校準拉取）；每 15–30 秒將平滑數值摘要批次寫入 SQLite `telemetry_events`。
+    5. 課中與登入原始影格推論完即 `del` 釋放（0 串流／登入影格落盤；僅在記憶體保留 1 幀覆寫式除錯標註圖供家長按需校準拉取）；每 15–30 秒將平滑數值摘要批次寫入 SQLite `telemetry_events`。
+    6. **建檔期一次性紙娃娃頭像輔助（與即時串流分離）**：家長於 `/parent/enroll` 主動拍攝或上傳每童至多 1 張正面頭像時，若 `VISION_ENABLED=true`，可於隔離 Worker 呼叫一次 `YuNet` 5 點臉部關鍵點計算 `avatar_anchor_json`（雙眼與頭頂縮放／旋轉基準）並依家長勾選套用本機 OpenCV 輕量卡通化濾鏡（`bilateralFilter` 平滑色塊＋柔邊輪廓線）或原臉裁切，剝除 EXIF 後原子寫入 `data/avatars/<profile_id>.webp`（`chmod 600`）；若 `VISION_ENABLED=false`，M1 仍可獨立執行居中原臉裁切或維持預設救援犬頭像，零 CV 依賴耦合。
 
 ### 3. API 介面合約摘要
 
@@ -217,12 +221,15 @@
 | `POST /api/v1/auth/face-scan` | Device Token | Raw `application/octet-stream` (≤100KB) → `{ decision, matched_profile_id?, top1_cosine, margin, faces_count, baseline_yaw?, baseline_pitch?, luma }` |
 | `POST /api/v1/sessions/start` | Device Token | `{ profile_id, login_method, baseline_yaw?, baseline_pitch? }` → `{ session_id, checkpoint, stage_manifest, quota }`（驗證單一活躍連線與冷卻鎖定） |
 | `POST /api/v1/sessions/{id}/heartbeat` | Session Token | `{ last_touch_age_sec, client_state }` → `{ active_remaining_sec, turn_remaining_sec, wall_remaining_sec, phase, nudge_ready }` |
-| `POST /api/v1/encounters/attempt` | Session Token | `{ attempt_id, turn_seq, stage_id, slot_id, variant_id, lock_step (1\|2), answer_payload, latency_ms }` → `{ is_correct, boss_hp_current, recharge_charges, closure_spec?, next_variant?, stage_cleared }` |
+| `POST /api/v1/encounters/attempt` | Session Token | `{ attempt_id, turn_seq, stage_id, slot_id, variant_id, lock_step (1\|2), answer_payload, latency_ms }` → `{ is_correct, boss_hp_current, recharge_charges, closure_spec?, next_variant?, stage_cleared, newly_unlocked_parts? }` |
+| `PUT /api/v1/profiles/{profile_id}/equipment` | Session Token | `{ equipped_parts }` → 驗證所有裝備 ID 皆存在於 `unlocked_parts_json` 並原子寫入（並記錄 `GEAR_LOCKER` 每輪 1 次／60s 狀態） |
+| `GET /api/v1/profiles/{profile_id}/avatar` | Session / PIN | 串流受控之 `data/avatars/<profile_id>.webp`（`Cache-Control: private, no-store`）；未建檔時回傳 404 由前端退回預設救援犬 SVG |
 | `POST /api/v1/vision/frame` | Session Token | Raw `application/octet-stream` (≤100KB) + query `game_phase`, `last_touch_age_sec` → `{ ml_available, attention_state, nudge_ready, retry_after_sec? }` |
 | `POST /api/v1/telemetry/batch` | Session Token | 批次上報 `audio_ctx_state`, `camera_state`, `font_loaded`, `rapid_tap_burst`, `js_error` |
 | `GET /api/v1/parent/overview` | Parent PIN | 雙胞胎獨立分頁資料（題意率 vs 計算率/秒數、0–100 專注分數與占比、刷臉 margin 稽核、硬體與憑證健檢） |
-| `POST /api/v1/parent/enroll/{profile_id}` | Parent PIN | Raw binary 5–10 張照於 RAM 提取 embedding 存入 SQLite（0 照片落盤） |
-| `DELETE /api/v1/parent/biometrics` | Parent PIN | 清除全數 `face_embeddings` 並執行 `VACUUM` |
+| `POST /api/v1/parent/enroll/{profile_id}` | Parent PIN | Raw binary 5–10 張註冊照於 RAM 提取 embedding 存入 SQLite（註冊原照 0 落盤） |
+| `POST /api/v1/parent/avatar/{profile_id}` | Parent PIN | Raw binary ≤100KB 單張正面頭像 + query `style=cartoon\|original` 與選配手動錨點微調 → 剝除 EXIF 後儲存至 `data/avatars/<profile_id>.webp`（`chmod 600`），回傳 `{ avatar_url, avatar_style, anchor }` |
+| `DELETE /api/v1/parent/biometrics` | Parent PIN | 清除全數 `face_embeddings`、刪除 `data/avatars/*.webp`、重設 `profiles.avatar_style = 'default_pup'` 並執行 `VACUUM` |
 | `POST /api/v1/parent/settings` | Parent PIN | 切換 `vision_enabled`、調整單輪軟上限（10m/30m）、解鎖或加時、重設裝置偏好 |
 | `GET /api/v1/parent/calibration-frame/{device_id}` | Parent PIN | 按需拉取記憶體最新 1 張標註 5 點／角度校準圖（預設關閉） |
 | `GET /api/v1/parent/export` | Parent PIN | 下載 CSV/JSON 學習報表或 SQLite 熱備份快照 |
@@ -290,7 +297,7 @@
 
 ### Security & Privacy
 *   **家庭內網隔離、TLS 衛生與共用筆電防護**：當伺服器跑在爸爸 Linux 筆電、由媽媽筆電或平板透過區網連線時，Uvicorn 僅綁定區域網介面並以 `mkcert` 簽發 SAN 葉憑證（靜態 DHCP IP＋Avahi `.local`，效期 ≤ 365 天，簽完移出 `rootCA-key.pem` 離線保存，葉私鑰與 SQLite `chmod 600`，嚴禁 `HSTS`）；若臨時改於遊玩筆電同機以 `http://localhost` 運行，因 `localhost` 本身即為 Secure Context，免憑證即可開啟相機。於媽媽筆電遊玩時，強制以獨立 Chrome／Edge Profile 搭配 `--app`／`--kiosk` 全螢幕模式開啟（隔離媽媽日常工作分頁與書籤）。
-*   **兒童生物特徵與影像零落盤**：所有相機上傳強制走 `application/octet-stream` 搭配中介軟體 `Content-Length <= 100 KB` 硬性攔截（禁用 FastAPI `UploadFile` 防 `/tmp` 暫存、禁用 Base64 JSON 防錯誤日誌洩漏影像）；行程強制設定 `RLIMIT_CORE = 0`；僅儲存 128 維向量與彙總數值遙測，並提供家長一鍵 `DELETE + VACUUM` 清除功能與 30–90 天遙測 TTL。
+*   **兒童生物特徵與影像邊界**：所有相機上傳強制走 `application/octet-stream` 搭配中介軟體 `Content-Length <= 100 KB` 硬性攔截（禁用 FastAPI `UploadFile` 防 `/tmp` 暫存、禁用 Base64 JSON 防錯誤日誌洩漏影像）；行程強制設定 `RLIMIT_CORE = 0`。課中 0.5 FPS 專注影格與登入掃描照維持 **100% 記憶體處理（0 原始影格落盤）**；唯一受控落地之兒童影像為家長於 `/parent/enroll` 主動確認之「每童至多 1 張靜態紙娃娃頭像」，一律剝除 EXIF 存於 `.gitignore` 排除之 `data/avatars/<profile_id>.webp`（`chmod 600`），僅限授權 LAN Session／Parent PIN 讀取並加 `Cache-Control: private, no-store`。家長頁提供一鍵同時清除 `face_embeddings` 與 `data/avatars/*.webp`（`DELETE + VACUUM`），搭配 30–90 天遙測 TTL。
 *   **金鑰與權限邊界**：建置期 Gemini API Token 僅存於 `~/keys/` 並於離線建置進程載入，與執行期服務完全隔離；所有視覺端點需驗裝置／工作階段 Token，`/parent/*` 強制雜湊 PIN 驗證。
 
 ### Performance & Latency
@@ -361,7 +368,7 @@
 
 #### 8. `content_src/curriculum_v1.json` (Create)
 *   **Type / Scope**: V1 5 關課綱拓撲定義（`curriculum_graph` + `challenge_slot`）。
-*   **Proposed Changes**: 宣告 S1（10 以內兩鎖暖身）、S2（10–20「一共有」十格框湊十）、S3（10–20「還剩下」十格框拆十）、S4（10–20「比誰多／比誰少」條狀圖＋環保綠救援犬回收微漫畫 `slot_kind: "story_beat"`）、S5（三類綜合 4 塊護甲 Boss 戰）之不可變語意 `stage_id`、`slot_id` 與 `pool_ref`。
+*   **Proposed Changes**: 宣告 S1（10 以內兩鎖暖身）、S2（10–20「一共有」十格框湊十）、S3（10–20「還剩下」十格框拆十）、S4（10–20「比誰多／比誰少」條狀圖＋環保綠救援犬回收微漫畫 `slot_kind: "story_beat"`）、S5（三類綜合 4 塊護甲 Boss 戰）之不可變語意 `stage_id`、`slot_id`、`pool_ref`、`dispatch_beat_id` 與過關裝備獎勵 `reward_part_ids`（S1 `badge_rookie`、S2 `hat_police_blue`、S3 `goggles_fire_red`、S4 `vest_eco_green`+`cape_eco_green`、S5 `hat_gold_captain`+`frame_rescue_cruiser`）。
 
 #### 9. `content_src/templates/math_s1_s5/*.json` (Create — 10–15 份參數化模板)
 *   **Type / Scope**: 參數化小二加減應用題模板。
@@ -371,13 +378,13 @@
 *   **Type / Scope**: V1 環保綠救援犬資源回收微漫畫節點（3–5 格）。
 *   **Proposed Changes**: 定義具象視覺分鏡、1–3 詞短英文語音、每格 6–10 字破音字標註字幕、平靜低喚醒不當行為後果與正向回饋選擇（豁免數學同構重試題池）。
 
-#### 11. `world_registry/{characters,vehicles,bosses,biomes,sfx}.json` 與 `world_registry/assets/` (Create)
-*   **Type / Scope**: 宣告式汪汪隊風格原創視覺與音效登錄（支援 `world_registry/local/` 覆寫）。
-*   **Proposed Changes**: 定義 5 隻色系職能救援犬（警犬藍／消防紅／工程黃／飛行粉／環保綠）× 4–5 表情 SVG/WebP 立繪、救援載具、瞭望塔總部與黃昏背景、Boss 與裂痕護甲圖層、統一 WebP 縮放物件圖示（骨頭、餅乾、回收物）與 CC0 輕柔點擊／破甲音效。
+#### 11. `world_registry/{characters,vehicles,bosses,biomes,sfx,mission_dispatch,avatar_parts}.json` 與 `world_registry/assets/` (Create)
+*   **Type / Scope**: 宣告式汪汪隊風格原創視覺、派任務過場、紙娃娃裝備與音效登錄（支援 `world_registry/local/` 圖檔與 `names.json` 本機顯示名稱覆寫）。
+*   **Proposed Changes**: 定義總部指揮官＋5 隻色系職能救援犬（警犬藍／消防紅／工程黃／飛行粉／環保綠）× 4–5 表情 SVG/WebP 立繪、救援載具、瞭望塔總部與黃昏背景、Boss 與裂痕護甲圖層、每關 3–5 秒派任務與過關回報節拍（英文預製音檔採職能代號避免改名重錄）、分層紙娃娃 SVG 部位與錨點（`vehicle_frame`、`cape_back`、`uniform_body`、`eyewear`、`headgear`、`chest_badge`）、統一 WebP 縮放物件圖示（骨頭、餅乾、回收物）與 CC0 輕柔點擊／破甲音效。
 
 #### 12. `tools/schemas.py` (Create)
 *   **Type / Scope**: 建置期與執行期共用之單一真相 Pydantic v2 Schema。
-*   **Proposed Changes**: 定義 `ContentPackManifest`、`CurriculumGraph`、`ChallengeSlot`（含 `interaction_type` 鑑別聯集 `two_lock_math_v1 | micro_comic_v1 | clock_face_v1`）、`VariantPool`、`LocalizedRichCue`、`ConceptContract` 與 `WorldRegistry`。
+*   **Proposed Changes**: 定義 `ContentPackManifest`、`CurriculumGraph`、`ChallengeSlot`（含 `interaction_type` 鑑別聯集 `two_lock_math_v1 | micro_comic_v1 | clock_face_v1`）、`VariantPool`、`LocalizedRichCue`、`ConceptContract`、`WorldRegistry`、`MissionDispatchBeat`、`AvatarPartSpec` 與 `LocalNameOverrides`。
 
 #### 13. `tools/expand_and_validate.py` (Create)
 *   **Type / Scope**: 參數化展開器與四向確定性驗證閘門。
@@ -405,19 +412,19 @@
 
 #### 18. `app/db/connection.py` 與 `app/db/migrations/001_init.sql` (Create)
 *   **Type / Scope**: SQLite WAL 連線管理、`PRAGMA user_version` 遷移與 Online Backup 熱備份引擎。
-*   **Proposed Changes**: 實作 WAL 初始化（`busy_timeout=5000`, `foreign_keys=ON`, `chmod 600`）、`BEGIN IMMEDIATE` 交易輔助、遷移前／每日結束自動執行 SQLite Online Backup API（保留 14 份快照）與 `wal_checkpoint(TRUNCATE)`；`001_init.sql` 建立 `profiles`, `devices`, `face_embeddings`, `daily_usage_ledger`, `active_encounter_checkpoint`, `variant_exposure`, `stage_progress`, `telemetry_events`, `parent_settings` 九張表。
+*   **Proposed Changes**: 實作 WAL 初始化（`busy_timeout=5000`, `foreign_keys=ON`, `chmod 600`）、`BEGIN IMMEDIATE` 交易輔助、遷移前／每日結束自動執行 SQLite Online Backup API（保留 14 份快照）與 `wal_checkpoint(TRUNCATE)`；`001_init.sql` 建立 `profiles`（含 `avatar_photo_path`, `avatar_style`, `avatar_anchor_json`, `equipped_parts_json`, `unlocked_parts_json`）, `devices`, `face_embeddings`, `daily_usage_ledger`（含 `locker_visits_this_turn`）, `active_encounter_checkpoint`, `variant_exposure`, `stage_progress`, `telemetry_events`, `parent_settings` 九張表。
 
 #### 19. `app/services/content_loader.py` (Create)
-*   **Type / Scope**: 不可變內容包與 `world_registry`（含本機覆寫目錄）載入器。
-*   **Proposed Changes**: 驗證 `manifest.json` 檔案完整性與 SHA-256，提供只讀關卡／槽位／題池查詢介面，支援內容包原子重載。
+*   **Type / Scope**: 不可變內容包與 `world_registry`（含本機圖檔與 `names.json` 覆寫目錄）載入器。
+*   **Proposed Changes**: 驗證 `manifest.json` 檔案完整性與 SHA-256，載入 `mission_dispatch.json`、`avatar_parts.json` 與選配之 `world_registry/local/names.json`，提供只讀關卡／槽位／題池／紙娃娃裝備查詢介面，支援內容包原子重載。
 
 #### 20. `app/services/quota_service.py` (Create)
 *   **Type / Scope**: 伺服器權威活躍計時與單輪 10 分鐘軟上限狀態機。
 *   **Proposed Changes**: 依 `profile_id` 與 `Asia/Taipei` 換日計算活躍秒數（連續 >60 秒無觸控且非專注暫停扣秒）、單輪軟上限（預設 10 分鐘＋10 分鐘冷卻供兄弟輪流接手）、每日 30 分鐘活躍配額與 45 分鐘牆上硬上限、黃昏預告與 90–120 秒寬限收尾，並處理單帳號單活躍 Session 租約互斥。
 
 #### 21. `app/services/encounter_service.py` (Create)
-*   **Type / Scope**: 兩鎖應用題評分、Shuffle-Bag 重試換題與雙框架 Boss 戰引擎。
-*   **Proposed Changes**: 實作 `SHA-256` 確定性 Shuffle-Bag（雙胞胎首題錯開、`attempt_id` 選項洗牌、跨輪排除 `last_served_variant_id`、Missing-ID Fallback）、兩鎖驗證（Lock 1 未過拒絕 Lock 2）、`boss_frame`＋`recharge_frame` 雙框架檢查點、`attempt_id`＋`turn_seq` 冪等防連點、獨立破甲與 L2 充能公式。
+*   **Type / Scope**: 兩鎖應用題評分、Shuffle-Bag 重試換題、雙框架 Boss 戰與紙娃娃裝備解鎖引擎。
+*   **Proposed Changes**: 實作 `SHA-256` 確定性 Shuffle-Bag（雙胞胎首題錯開、`attempt_id` 選項洗牌、跨輪排除 `last_served_variant_id`、Missing-ID Fallback）、兩鎖驗證（Lock 1 未過拒絕 Lock 2）、`boss_frame`＋`recharge_frame` 雙框架檢查點、`attempt_id`＋`turn_seq` 冪等防連點、獨立破甲與 L2 充能公式；通關時冪等寫入該關 `reward_part_ids` 至 `profiles.unlocked_parts_json`，並驗證穿戴請求僅引用已解鎖裝備。
 
 #### 22. `app/services/telemetry_service.py` (Create)
 *   **Type / Scope**: 行為遙測記錄、盲猜偵測與雙軌學習診斷聚合器。
@@ -429,7 +436,7 @@
 
 #### 24. `app/routes/{health,auth,sessions,encounters,telemetry,parent,assets}.py` (Create)
 *   **Type / Scope**: FastAPI 路由層（含認證與原始二進位上限中介軟體）。
-*   **Proposed Changes**: 實作 Technical Plan §3 所列全部端點；強制 `/api/v1/auth/face-scan`、`/api/v1/vision/frame`、`/api/v1/parent/enroll/*` 僅收 `application/octet-stream` 且 `Content-Length <= 100 KB`；`/parent/*` 與 `/dev/font-audit` 套用雜湊 PIN Session 驗證；靜態雜湊資產下發 `Cache-Control: public, max-age=31536000, immutable`，`manifest.json` 下發 `no-cache`；驗證 Starlette `>= 0.41+` 支援 `206 Partial Content`。
+*   **Proposed Changes**: 實作 Technical Plan §3 所列全部端點（含 `POST /api/v1/parent/avatar/{profile_id}`、`GET /api/v1/profiles/{profile_id}/avatar` 之 `Cache-Control: private, no-store`、`PUT /api/v1/profiles/{profile_id}/equipment` 及擴充 `DELETE /api/v1/parent/biometrics` 一併刪除 `data/avatars/*.webp`）；強制 `/api/v1/auth/face-scan`、`/api/v1/vision/frame`、`/api/v1/parent/enroll/*`、`/api/v1/parent/avatar/*` 僅收 `application/octet-stream` 且 `Content-Length <= 100 KB`；`/parent/*` 與 `/dev/font-audit` 套用雜湊 PIN Session 驗證；靜態雜湊資產下發 `Cache-Control: public, max-age=31536000, immutable`，`manifest.json` 下發 `no-cache`；驗證 Starlette `>= 0.41+` 支援 `206 Partial Content`。
 
 #### 25. `app/main.py` (Create)
 *   **Type / Scope**: FastAPI 應用組裝與 Lifespan 管理。
@@ -441,7 +448,7 @@
 
 #### 26. `app/vision/worker.py` (Create)
 *   **Type / Scope**: `multiprocessing` (`spawn`) 獨立推論子行程入口。
-*   **Proposed Changes**: 於 import OpenCV／MediaPipe 前鎖定 `OMP_NUM_THREADS=1`、`OPENBLAS_NUM_THREADS=1`、`MKL_NUM_THREADS=1` 與 `cv2.setNumThreads(1)`；載入 `YuNet`、`SFace` 與 `MediaPipe FaceLandmarker`（`RunningMode.IMAGE`）；提供無狀態 `run_face_login(jpeg_bytes, enrolled_vectors)`（`FR_COSINE >=` 雙重門檻＋`faces==1`＋基準 `yaw_0/pitch_0`）與 `run_attention_frame(jpeg_bytes, baseline, game_phase, last_touch_age_sec)`，推論完立即釋放緩衝、零磁碟寫入。
+*   **Proposed Changes**: 於 import OpenCV／MediaPipe 前鎖定 `OMP_NUM_THREADS=1`、`OPENBLAS_NUM_THREADS=1`、`MKL_NUM_THREADS=1` 與 `cv2.setNumThreads(1)`；載入 `YuNet`、`SFace` 與 `MediaPipe FaceLandmarker`（`RunningMode.IMAGE`）；提供無狀態 `run_face_login(jpeg_bytes, enrolled_vectors)`（`FR_COSINE >=` 雙重門檻＋`faces==1`＋基準 `yaw_0/pitch_0`）、`run_attention_frame(jpeg_bytes, baseline, game_phase, last_touch_age_sec)`（推論完立即釋放緩衝、0 串流影格落盤），以及建檔期一次性 `process_portrait_avatar(jpeg_bytes, style)`（`YuNet` 5 點錨點計算＋選配本機輕量 OpenCV 卡通化濾鏡；當 `VISION_ENABLED=false` 時由主服務改走純居中裁切或預設救援犬頭像，零 CV 依賴）。
 
 #### 27. `app/vision/attention_engine.py` (Create)
 *   **Type / Scope**: 多模態專注力融合與 EMA 遲滯平滑器（記憶體內運作）。
@@ -461,7 +468,7 @@
 
 #### 30. `web/js/state_machine.js` (Create)
 *   **Type / Scope**: 前端單一真相純函式 Reducer FSM。
-*   **Proposed Changes**: 實作 Technical Plan §2.4 完整狀態集合、嚴格時間相位分離（手部示範 → 英文優先窗 → 靜音常駐注音 → 卡片操作）、400ms 換題防誤觸與 1–1.5 秒連點冷卻、`turn_seq`／`attempt_in_flight` 冪等鎖、10 分鐘輪流冷卻退回掃描器與 30 分鐘日落軟著陸轉場。
+*   **Proposed Changes**: 實作 Technical Plan §2.4 完整狀態集合（含 `MISSION_DISPATCH`、`REWARD_EQUIP` 與受「每輪限進 1 次、單次 ≤ 60 秒」護欄約束之 `GEAR_LOCKER`）、嚴格時間相位分離（手部示範 → 英文優先窗 → 靜音常駐注音 → 卡片操作）、400ms 換題防誤觸與 1–1.5 秒連點冷卻、`turn_seq`／`attempt_in_flight` 冪等鎖、10 分鐘輪流冷卻退回掃描器與 30 分鐘日落軟著陸轉場。
 
 #### 31. `web/js/media_controller.js` (Create)
 *   **Type / Scope**: 跨平台音訊佇列與低頻相機擷取控制器。
@@ -471,13 +478,13 @@
 *   **Type / Scope**: 後端通訊與斷線補傳封裝。
 *   **Proposed Changes**: 封裝所有 REST API 與 raw binary 上傳、心跳同步、短暫斷線本機重試佇列（exponential backoff）與前端健康遙測批次上報（`window.onerror`、`audio_ctx_state`、`camera_state`、`font_loaded`、`rapid_tap_burst`）。
 
-#### 33. `web/js/components/{login_scanner,story_panels,two_lock_math,ten_frame_svg,bar_compare_svg,boss_arena,eco_comic,twilight_overlay}.js` (Create)
+#### 33. `web/js/components/{login_scanner,mission_dispatch,paper_doll_svg,gear_locker,story_panels,two_lock_math,ten_frame_svg,bar_compare_svg,boss_arena,eco_comic,twilight_overlay}.js` (Create)
 *   **Type / Scope**: 兒童遊戲 UI 純渲染元件與 SVG 教具。
-*   **Proposed Changes**: 實作汪汪隊掃描框與 3–4 秒自動浮現大頭貼（冷卻中兄弟顯示休息中）、2–3 格救援分鏡與 4–6 秒無文字小手示範、第一鎖語意關係卡、第二鎖互動十格框與上下對齊條狀圖、離散 4 塊護甲 Boss 與充電支線錨點、環保微漫畫、過關正向專注徽章、溫和喚回氣泡與黃昏睡覺儀式；統一綁定 `Pointer Events` 與鍵盤快捷鍵（`1`–`4`, `Space`）。
+*   **Proposed Changes**: 實作汪汪隊掃描框與 3–4 秒自動浮現大頭貼（顯示紙娃娃頭像或預設救援犬，冷卻中兄弟顯示休息中）、3–5 秒瞭望塔派任務與過關回報過場、分層 SVG 真人頭像紙娃娃渲染器（零拖曳、零 `<canvas>`）與過關單鍵穿戴／限時整備櫃、2–3 格救援分鏡與 4–6 秒無文字小手示範、第一鎖語意關係卡、第二鎖互動十格框與上下對齊條狀圖、離散 4 塊護甲 Boss 與充電支線錨點、環保微漫畫、過關正向專注徽章、溫和喚回氣泡與黃昏睡覺儀式；統一綁定 `Pointer Events` 與鍵盤快捷鍵（`1`–`4`, `Space`）。
 
 #### 34. `web/parent.html`、`web/js/parent_dashboard.js` 與 `web/font_audit.html` (Create)
 *   **Type / Scope**: 家長 PIN 登入、雙胞胎獨立分頁診斷頁、人臉註冊精靈與字型實機稽核頁。
-*   **Proposed Changes**: 實作分頁獨立視圖（禁止並排比較圖）呈現題意判斷率 vs 計算速度、0–100 專注分數與狀態占比、刷臉 margin 日誌、憑證／音訊／相機健康燈號、5–10 張照片註冊流程、按需校準預覽開關、10m/30m 輪流設定、一鍵刪特徵／停用鏡頭／匯出備份，以及 `/dev/font-audit` 全部 V1 `BpmfIVS` 字幕渲染檢核頁。
+*   **Proposed Changes**: 實作分頁獨立視圖（禁止並排比較圖）呈現題意判斷率 vs 計算速度、0–100 專注分數與狀態占比、刷臉 margin 日誌、憑證／音訊／相機健康燈號、5–10 張照片註冊流程、單張紙娃娃頭像拍攝／上傳（含「本機輕量卡通化濾鏡／原臉裁切」切換與即時 SVG 頭盔錨點微調預覽）、按需校準預覽開關、10m/30m 輪流設定、一鍵刪特徵與本機頭像／停用鏡頭／匯出備份，以及 `/dev/font-audit` 全部 V1 `BpmfIVS` 字幕渲染檢核頁。
 
 ---
 
@@ -488,16 +495,16 @@
 *   **Proposed Changes**: 驗證 10–15 份模板展開、無意外進退位、四向數值一致、破音字未標註必報錯、剝離 IVS 後 6–10 字驗證、`TTFont` `cmap` Format 14 覆蓋檢查與無頭 Boss 可通關求解器。
 
 #### 36. `tests/unit/test_encounter_and_quota.py` (Create)
-*   **Type / Scope**: 後端核心狀態機、Shuffle-Bag 與計時單元測試。
-*   **Proposed Changes**: 驗證兩鎖順序強制、重試 100% 不重複上一題與跨輪邊界排除、`boss_frame`/`recharge_frame` 隔離不覆寫、Missing-ID Fallback、SQLite WAL 併發寫入與 `turn_seq` 冪等性、活躍計時 >60s 暫停、10 分鐘單輪冷卻與 30 分鐘日鎖重置。
+*   **Type / Scope**: 後端核心狀態機、Shuffle-Bag、裝備獎勵與計時單元測試。
+*   **Proposed Changes**: 驗證兩鎖順序強制、重試 100% 不重複上一題與跨輪邊界排除、`boss_frame`/`recharge_frame` 隔離不覆寫、Missing-ID Fallback、過關裝備解鎖冪等性、未解鎖裝備穿戴請求必擋、`GEAR_LOCKER` 每輪 1 次／60 秒上限、SQLite WAL 併發寫入與 `turn_seq` 冪等性、活躍計時 >60s 暫停、10 分鐘單輪冷卻與 30 分鐘日鎖重置。
 
 #### 37. `tests/unit/test_vision_and_attention.py` (Create)
 *   **Type / Scope**: M2 視覺邏輯與安全隱私測試（含合成圖與 Mock Worker）。
-*   **Proposed Changes**: 驗證異卵雙胞胎 `FR_COSINE` 雙重門檻（Top-1 + Margin）與多人入鏡拒識、觸控優先覆寫與 `THINKING_DOWN` 零扣分、`luma < 35` 標記 `SIGNAL_LOST`、Circuit Breaker 降級、`> 100 KB` 與非二進位上傳必擋、以及推論全程零磁碟寫入檔案斷言。
+*   **Proposed Changes**: 驗證異卵雙胞胎 `FR_COSINE` 雙重門檻（Top-1 + Margin）與多人入鏡拒識、觸控優先覆寫與 `THINKING_DOWN` 零扣分、`luma < 35` 標記 `SIGNAL_LOST`、Circuit Breaker 降級、`> 100 KB` 與非二進位上傳必擋、課中／登入推論全程零磁碟寫入檔案斷言，以及單張紙娃娃頭像 EXIF 剝除、`chmod 600`、`private, no-store` 回應標頭與 `DELETE /api/v1/parent/biometrics` 同步刪除頭像並退回預設救援犬。
 
 #### 38. `tests/e2e/test_gameplay_playwright.py` (Create)
 *   **Type / Scope**: 跨瀏覽器端對端測試（Playwright Chromium + WebKit）。
-*   **Proposed Changes**: 實測 `VISION_ENABLED=false`（M1 純核心）與 `VISION_ENABLED=true`（假相機串流＋模擬退化）之完整 CUJ 1–4，驗證 OpenAPI 合約一致、零 JS Console 錯誤、字型載入無 FOIT、`206 Partial Content` 音檔回應、單機 10 分鐘輪流切換與家長 `/parent/status` 報表正確性。
+*   **Proposed Changes**: 實測 `VISION_ENABLED=false`（M1 純核心）與 `VISION_ENABLED=true`（假相機串流＋模擬退化）之完整 CUJ 1–4（含瞭望塔派任務過場 → 兩鎖作答 → 重試換題 → 通關 `REWARD_EQUIP` 單鍵穿戴至紙娃娃頭像 → 10 分鐘輪流切換與家長 `/parent/status` 報表），驗證 OpenAPI 合約一致、零 JS Console 錯誤、字型載入無 FOIT 與 `206 Partial Content` 音檔回應。
 
 ---
 
