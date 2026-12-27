@@ -1,8 +1,8 @@
-# Pup Quest：狗狗救援大冒險（Happy Learning）
+# Meow Quest：貓貓救援大冒險（Happy Learning）
 
 **語言：** [English](README.md) | 繁體中文
 
-> **專案狀態：** V1 正式設計已定稿（實作前審閱中）。完整規格請見 [docs/designs/pup_quest_v1_design.md](docs/designs/pup_quest_v1_design.md) 與上游 RFC [docs/designs/happy_learning_rpg.md](docs/designs/happy_learning_rpg.md)。
+> **專案狀態：** V1 正式設計提案（`Proposed` — 已完成 Stage 5–9 審閱並補齊規格，待進入實作）。完整規格請見 [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md) 與歷史上游 RFC [docs/designs/happy_learning_rpg.md](docs/designs/happy_learning_rpg.md)。
 
 這是一套由家長自建、運行於家庭區域網路的互動學習 RPG 軟體，專為台灣國小二年級、發展遲緩且專注力不足（ADHD）的異卵雙胞胎兄弟設計，並將設計與原始碼公開，希望能幫助其他面臨相似學習與教養情境的家長。
 
@@ -19,7 +19,7 @@
 1. **應用題看不懂題意，直接亂猜答案**：兄弟倆其實已經會基本加減法，也能自行讀懂 6–10 字附直式注音的短句；但台灣小二數學應用題動輒 25–40 字，他們難以把長文字轉譯成加減或比較關係，最後就隨便抓兩個數字亂回答。
 2. **計算常出錯且速度慢，但不能用計時器硬逼**：目前仍習慣逐一數手指，缺少「湊十／拆十」的視覺數感組塊；若為了提速加上倒數計時，反而會引發 ADHD 焦慮與更嚴重的衝動亂點。
 3. **每日 30 分鐘需要無人介入也能穩定練習**：家長無法每天全程坐在兩台平板旁讀題與安撫情緒。太單調的練習幾分鐘就會分心；而傳統 RPG 大量文字對話、走迷宮或「Game Over 重打」機制，在沒有大人陪伴時極易引發挫敗拒玩。
-4. **動機、語言沉浸與品德習慣**：他們對汪汪隊風格的狗狗救援題材與勇者鬥惡龍式的冒險闖關最有興趣；除了數學，也希望順便建立日常英文聽力輸入，並把環保、公共場合輕聲細語、自我保護等品德觀念自然放進故事裡。
+4. **動機、語言沉浸與品德習慣**：改採原創貓貓救援隊題材（喵喵樹屋基地：米樂隊長＋5 隻色系職能救援貓「波波／赤丸／橘寶／桃桃／芽芽」）與勇者鬥惡龍式的冒險闖關，降低既有商業卡通商標與視覺混淆風險；除了數學，也希望順便建立日常英文聽力輸入，並把環保、公共場合輕聲細語、自我保護等品德觀念自然放進故事裡。
 
 ### 給其他家長的核心設計原則
 
@@ -29,7 +29,7 @@
 
 ### 100 關學習藍圖（由小切片驗證起步）
 
-- **V1 垂直切片（5 關＋1 個品德微漫畫＋紙娃娃裝備獎勵）**：直攻雙胞胎當下最大痛點——10–20 以內小二加減應用題理解與十格框流暢度（「一共有」、「還剩下」、「比誰多／比誰少」條狀圖比較與綜合 Boss 戰），穿插 1 個環保綠救援犬資源回收微漫畫，並搭配每關 3–5 秒瞭望塔指揮官派任務過場與 S1–S5 真人頭像紙娃娃分層 SVG 裝備解鎖迴圈。
+- **V1 垂直切片（5 關＋1 個品德微漫畫＋紙娃娃裝備獎勵）**：直攻雙胞胎當下最大痛點——10–20 以內小二加減應用題理解與十格框流暢度（「一共有」、「還剩下」、「比誰多／比誰少」條狀圖比較與綜合 Boss 戰），穿插 1 個環保綠貓「芽芽」資源回收微漫畫，並搭配每關 3–5 秒喵喵樹屋基地「米樂隊長」派任務過場與 S1–S5 真人頭像紙娃娃分層 SVG 裝備解鎖迴圈。
 - **第 6–100 關擴張**：完整覆蓋五大數學主線（**加法、減法、乘法與九九乘法表、除法、時鐘**），並橫向展開英文、日常品德（公共輕聲、多節點自我保護）與國文。
 
 ---
@@ -45,39 +45,39 @@
 ### 雙語感官與台灣直式注音管線
 
 - **純英文預製語音＋常駐直式注音字幕**：
-  - **語音**：100% 離線預製單聲道 `en-US` `.m4a`（AAC-LC、`-16 LUFS`，禁用 `.ogg` 與瀏覽器 Web Speech API），於建置期透過 Gemini API 批次合成並以 `sha256` 快取＋`ffmpeg` 正規化。前端按關卡預解碼至 Web Audio `AudioBuffer`，避免 Safari 非同步播放被阻擋。
-  - **台灣直式注音**：常駐 6–10 字繁體中文動作框架字幕，採用開源 **Bopomofo IVS（`BpmfIVS`）** 子集 WOFF2 字型；源檔以可讀標記（如 `數[ㄕㄨˇ]`、`還[ㄏㄞˊ]`）標註破音字，建置期編譯為 Unicode IVS 碼點並以 `fontTools` 驗證 `cmap` Format 14 `uvsDict` 零缺字。
+  - **語音**：離線預製單聲道 `en-US` `.m4a`（AAC-LC、48 kHz、64 kbps、`-16 LUFS`，禁用 `.ogg` 與 Web Speech API），建置期透過 Gemini API 以自然 `1.0×` 生成再經 `ffmpeg atempo=0.85` 保音高調慢，以 `sha256`（含模型名、聲線、Prompt 版號與語速）快取並支援 `--mock-silence` 離線無金鑰開發；前端按關卡預解碼至 `AudioBuffer`。
+  - **台灣直式注音**：常駐 6–10 字繁體中文動作框架字幕，採用開源 **Bopomofo IVS（`BpmfIVS`、`BpmfGenSenRounded-Regular.ttf`）** 子集 WOFF2 字型（預設第 1 讀音不加 IVS、`U+E01E0` 隱藏注音、第 2–6 讀音為 `U+E01E1`–`U+E01E5`，並分別驗證 `cmap` Format 4/12 與 Format 14 `uvsDict`）。
   - **時間相位分離**：4–6 秒無文字手部示範 → 1–4 詞短英文語音優先窗（0.8–0.85× 語速，注音暗態不跳動）→ 語音結束後靜音亮起常駐注音 → 卡片操作區（0 音量下仍 100% 可靠視覺解題）。
 
 ### 題庫結構、重試換題與存檔一致性
 
-- **三層正規化 Schema 與本機世界覆寫**：拆分 `curriculum_graph` → `challenge_slot` → `variant_pool`（不可變語意 ID、`active: false` 軟下架），搭配外部宣告式 `world_registry`（總部指揮官＋5 隻原創救援犬、派任務過場節拍與分層 SVG 裝備；家長可於 `world_registry/local/` 零改碼覆寫圖檔與 `names.json` 顯示名稱，英文音檔採職能代號不需重錄）與語系資料化 `LocalizedRichCue`（預留雙色時鐘 `clock_face_v1` 與未來國文科 `zh-TW` 語音）。
-- **真人頭像紙娃娃穿戴系統**：家長可於 `/parent/enroll` 主動建檔每童至多 1 張靜態正面頭像（可選本機輕量 OpenCV 卡通化濾鏡或原臉裁切，剝除 EXIF 存於 `data/avatars/`、`chmod 600`、`Cache-Control: private, no-store`，並與人臉向量綁定一鍵刪除）。通關 S1–S5 依序解鎖純點擊分層 SVG 裝備（徽章、頭盔、護目鏡、背心／披風、黃金隊長帽／載具框）；過關當下提供單鍵立即穿戴，地圖上的裝備櫃則受「每輪 10 分鐘內限進 1 次、單次 ≤ 60 秒」護欄約束（答題期間零換裝）。
+- **三層正規化 Schema 與本機世界覆寫**：拆分 `curriculum_graph` → `challenge_slot` → `variant_pool`（不可變語意 ID、`active: false` 軟下架），搭配外部宣告式 `world_registry`（原創喵喵樹屋基地 6 位角色：米樂隊長＋波波／赤丸／橘寶／桃桃／芽芽、派任務過場節拍與分層 SVG 裝備；家長可於 `.gitignore` 排除之 `world_registry/local/` 零改碼覆寫圖檔與 `names.json` 顯示名稱，英文音檔採職能代號不需重錄）與語系資料化 `LocalizedRichCue`（預留雙色時鐘 `clock_face_v1` 與未來國文科 `zh-TW` 語音）。
+- **真人頭像紙娃娃穿戴系統**：家長可於 `/parent/enroll` 主動建檔每童至多 1 張靜態正面頭像（附 SVG 頭盔／護目鏡對位框，可選本機 OpenCV 卡通化濾鏡或原臉裁切，轉正並剝除 EXIF 存於 `data/avatars/`、`chmod 600`、排除於 DB 備份、`Cache-Control: private, no-store`，支援獨立刪除與一鍵全清）。通關 S1–S5 依序解鎖純點擊分層 SVG 裝備（徽章、頭盔、護目鏡、背心／披風、黃金隊長帽／載具框）；過關當下提供單鍵立即穿戴，地圖上的裝備櫃則受「每輪 10 分鐘內限進 1 次、單次 ≤ 60 秒」護欄約束（答題期間零換裝）。
 - **參數化模板自動展開**：家長僅需維護約 10–15 份參數化應用題模板，建置腳本確定性展開每格 4–8 題同構變體池並執行數學邊界、單複數文法與音畫四向一致驗證。
 - **伺服器權威狀態、活躍計時與 10 分鐘護眼輪流制**：
   - SQLite WAL 依 `profile_id` 隔離三表（`variant_exposure`、具 `boss_frame`＋`recharge_frame` 雙框架之 `active_encounter_checkpoint`、`daily_usage_ledger`）。
   - 後端確定性 Shuffle-Bag（依雙胞胎帳號 `SHA-256` 種子錯開首題與選項順序）防互抄並確保重試永不重複上一題。
-  - 採活躍計時（無操作且未在席超過 60 秒暫停扣秒），預設單輪 10 分鐘護眼軟上限＋10 分鐘換手冷卻（可於 `/parent/status` 調整至 30 分鐘）、每人每日 30 分鐘活躍配額與 45 分鐘牆上硬上限，並具黃昏預告、90–120 秒收尾寬限、步驟級自動存檔與家長 PIN 解鎖。
+  - 採活躍計時（連續 `>60s` 無離散互動且未在席暫停扣秒），預設單輪 10 分鐘護眼軟上限＋10 分鐘換手冷卻（僅單人遊玩時自動改為 3 分鐘護眼短休；可於 `/parent/status` 調整至 30 分鐘）、每人每日 30 分鐘活躍配額與 45 分鐘累計連線牆上硬上限，並具黃昏預告、90 秒收尾寬限、步驟級自動存檔與 `scrypt` 雜湊家長 PIN 解鎖。
 
 ### 本機 HTTPS、OpenCV 刷臉預選與雙端專注力評鑑（M2）
 
 - **本機 HTTPS（`mkcert`）與標準瀏覽器模式**：
-  - 區網純 HTTP 會被瀏覽器停用相機 API（`navigator.mediaDevices`）。後端以 Uvicorn TLS 搭配 `mkcert` 葉憑證（效期 ≤ 365 天，SAN 含靜態 DHCP IP 與 Avahi `.local`，簽完將 `rootCA-key.pem` 移出筆電保存，禁用 HSTS）。
+  - 區網純 HTTP 會被瀏覽器停用相機 API（`navigator.mediaDevices`）。跨裝置執行時以 `mkcert` 本機 Root CA 搭配 `openssl x509 -req -days 365` 簽發 SAN 葉憑證（涵蓋靜態 DHCP IP 與 Avahi `.local`，簽完將 `rootCA-key.pem` 移出筆電保存，禁用 HSTS）；同機以 `http://localhost` 運行則免憑證。
   - 因應 iPadOS「加入主畫面」Standalone PWA 存在冷啟動重問相機權限缺陷（WebKit Bug `#215884`），平板採標準瀏覽器開啟並持久化站點相機授權，輔以系統鎖定機制（iPadOS 引導使用模式遮擋網址列／Android 螢幕固定）。
 - **免訓練異卵雙胞胎刷臉登入**：
-  - 視覺推論隔離於 Linux 筆電獨立 **`multiprocessing`（`spawn`）子行程**（`OMP_NUM_THREADS=1`、`cv2.setNumThreads(1)`、每台裝置 `maxlen=1` 最新幀覆寫槽位、`timeout=1.0s`＋Circuit Breaker），絕不阻塞 FastAPI 或 SQLite WAL。
-  - 採用 `opencv-python-headless >= 4.8.0` 內建預訓練 ONNX（**`YuNet` 偵測＋`SFace` 128 維向量**），每人拍 5–10 張日常照只存特徵向量（原圖不落盤、免訓練）。
+  - 視覺推論隔離於 Linux 筆電**單一長駐 `multiprocessing`（`spawn`）子行程（`max_workers=1`）**，由主行程 Watchdog Supervisor 管理（雙優先權 `maxlen=1` drop-oldest 信箱、`timeout=1.0s` 強制 `terminate()`/`kill()` 重建與 Circuit Breaker）；建檔與頭像處理採獨立輔助行程，絕不阻塞 `0.5 FPS` 即時推論。
+  - 採用 `opencv-python-headless >= 4.8.0` 內建預訓練 ONNX（**`YuNet` 偵測＋`SFace` 128 維向量**），向量獨立存於 `data/biometrics.db`（排除於 `learning.db` 14 份自動備份之外，註冊照原圖不落盤）。
   - 採異卵雙胞胎雙重門檻（`S_top1 >= 0.42–0.45`、雙胞胎差距 `margin >= 0.08–0.12`、2/3 幀投票、`faces == 1`），並設 3–4 秒逾時或異常自動切換大頭貼單鍵保底，達成 0% 登入卡死。
 - **多模態即時專注力評鑑（隱私與 ADHD 護欄）**：
   - 平板以 0.5 FPS 傳送低解析原始二進位 JPEG（`application/octet-stream`、約 10–18 KB，禁用 `UploadFile` 與 Base64 JSON），記憶體推論完即丟（0 串流／登入影格落盤；唯一選配落地檔為家長確認之每童 1 張靜態紙娃娃頭像 `data/avatars/`）。
   - 筆電端以無狀態 **MediaPipe `FaceLandmarker`（`RunningMode.IMAGE`）** 搭配刷臉登入瞬間校正基準 `(yaw_0, pitch_0)`，自動抵銷不同平板／筆電的鏡頭位置偏移。
   - **觸控優先覆寫鏡頭**：過去 15–20 秒有操作即判專注；低頭數手指（`THINKING_DOWN`）100% 不扣分。
-  - **雙端非對稱呈現**：家長端 `/parent/status`（PIN 保護）以雙胞胎獨立分頁顯示題意判斷率 vs 計算速度、0–100 專注分數、狀態占比、憑證剩餘天數與一鍵刪除生物特徵；兒童端登入後隱藏鏡頭預覽、答題期間零即時數字與零負面警示，僅於過關點亮正向徽章並在確認離席 ≥20–25 秒（冷卻 90–120 秒）時由狗狗溫和喚回。
+  - **雙端非對稱呈現**：家長端 `/parent/status`（PIN 保護）以雙胞胎獨立分頁顯示題意判斷率 vs 計算速度、0–100 專注分數、狀態占比、憑證剩餘天數與一鍵刪除生物特徵；兒童端登入後隱藏鏡頭預覽、答題期間零即時數字與零負面警示，僅於過關點亮正向徽章並在確認離席 ≥20–25 秒（冷卻 90–120 秒）時由救援貓溫和喚回。
 
 ---
 
 ## 專案文件
 
-- [V1 正式設計文件（繁體中文，Proposed）](docs/designs/pup_quest_v1_design.md)
+- [V1 正式設計文件（繁體中文，Proposed）](docs/designs/meow_quest_v1_design.md)
 - [RFC 與架構規格（繁體中文）](docs/designs/happy_learning_rpg.md)
 - [腦力激盪概念摘要](concepts_brief.md)

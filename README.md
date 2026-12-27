@@ -1,8 +1,8 @@
-# Pup Quest (Happy Learning)
+# Meow Quest (Happy Learning)
 
 **Language:** English | [繁體中文](README.zh-TW.md)
 
-> **Project Status:** V1 Design Proposed (under review before implementation). See the full V1 design document in [docs/designs/pup_quest_v1_design.md](docs/designs/pup_quest_v1_design.md) and the upstream RFC in [docs/designs/happy_learning_rpg.md](docs/designs/happy_learning_rpg.md).
+> **Project Status:** V1 Design Proposed (remediated after full Stage 5–9 design review, pending implementation). See the full V1 design document in [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md) and the superseded historical RFC in [docs/designs/happy_learning_rpg.md](docs/designs/happy_learning_rpg.md).
 
 A self-hosted, local-network learning RPG built by a parent for fraternal twin brothers in Taiwan Grade 2 who have developmental delay and ADHD—and shared openly for other parents facing similar daily study challenges.
 
@@ -19,7 +19,7 @@ Standard workbooks and mainstream kids' learning apps rarely fit children who ha
 1. **Word-problem comprehension breakdown**: They can already do basic addition and subtraction and read short 6–10 character Traditional Chinese sentences with vertical Zhuyin (Bopomofo). However, typical Grade 2 word problems are 25–40 characters long. Unable to map the text into a math relationship ("add together", "take away", "how many more"), they default to guessing random numbers.
 2. **Slow, error-prone calculation without timer pressure**: They still rely heavily on counting one-by-one on their fingers, leading to frequent mistakes and slow pace. Adding countdown timers only triggers ADHD anxiety and even faster random tapping.
 3. **Short attention spans during unsupervised daily practice**: Parents cannot always sit beside both children for 30 minutes every day to read prompts aloud or soothe frustration. Plain drill apps lose their attention in minutes, while traditional RPGs with heavy text, mazes, or "Game Over" resets cause meltdowns when no adult is present.
-4. **Motivation, bilingual exposure, and daily habits**: The twins stay engaged with rescue-dog themes (similar in spirit to PAW Patrol) and adventure progression (similar to Dragon Quest). Beyond math, we also want natural daily English listening exposure and practical character habits (environmental care, quiet voices in public, and self-protection).
+4. **Motivation, bilingual exposure, and daily habits**: The twins stay engaged with original rescue-cat squad themes (Cat Tree HQ: Captain Milo and 5 color-coded rescue cats—Bolt, Blaze, Rusty, Pip, and Moss) and adventure progression (similar in spirit to Dragon Quest). Beyond math, we also want natural daily English listening exposure and practical character habits (environmental care, quiet voices in public, and self-protection).
 
 ### Core Design Principles for Parents
 
@@ -29,7 +29,7 @@ Standard workbooks and mainstream kids' learning apps rarely fit children who ha
 
 ### Curriculum Roadmap (100 Stages, Starting Small)
 
-- **V1 Vertical Slice (5 Stages + 1 Character Beat + Paper-Doll Rewards)**: Focused on the twins' immediate bottleneck—Grade 2 addition/subtraction word-problem comprehension and Ten-Frame fluency within 10–20 (`altogether`, `left over`, `more/fewer` bar comparisons, and a mixed Boss battle), plus 1 visual micro-comic on environmental recycling, a 3–5s Lookout Tower Captain mission dispatch cutscene, and S1–S5 layered SVG gear rewards worn on each child's face-portrait paper-doll avatar.
+- **V1 Vertical Slice (5 Stages + 1 Character Beat + Paper-Doll Rewards)**: Focused on the twins' immediate bottleneck—Grade 2 addition/subtraction word-problem comprehension and Ten-Frame fluency within 10–20 (`altogether`, `left over`, `more/fewer` bar comparisons, and a mixed Boss battle), plus 1 visual micro-comic on environmental recycling starring Moss (Eco Cat), a 3–5s Cat Tree HQ Captain Milo mission dispatch cutscene, and S1–S5 layered SVG gear rewards worn on each child's face-portrait paper-doll avatar.
 - **Stages 6–100 Expansion**: Five core math pillars (**addition, subtraction, multiplication & the 9×9 multiplication table, division, and analog clocks**), expanding horizontally into dedicated English, everyday character/ethics scenarios, and Chinese.
 
 ---
@@ -45,28 +45,28 @@ Standard workbooks and mainstream kids' learning apps rarely fit children who ha
 ### Bilingual Sensory & Typography Pipeline
 
 - **Time-Separated English Audio + Vertical Zhuyin Subtitles**:
-  - **Audio**: 100% pre-generated static `en-US` mono `.m4a` clips (AAC-LC, `-16 LUFS`, no `.ogg`, no runtime Web Speech API), batch-compiled ahead of time via build-time Gemini API TTS with `sha256` content caching and `ffmpeg` normalization. Decoded per-stage into Web Audio `AudioBuffer` to avoid async playback blocks on Safari.
-  - **Subtitles**: Pinned 6–10 character Traditional Chinese action frames rendered with open-source **Bopomofo IVS (`BpmfIVS`)** WOFF2 fonts (polyphones annotated in readable source syntax like `數[ㄕㄨˇ]`, compiled to Unicode IVS selectors, and verified against `cmap` Format 14 `uvsDict` at build time).
+  - **Audio**: Pre-generated static `en-US` mono `.m4a` clips (AAC-LC, 48 kHz, 64 kbps, `-16 LUFS`, no `.ogg`, no runtime Web Speech API), batch-compiled via build-time Gemini API TTS (`1.0×` natural generation → `ffmpeg atempo=0.85` pitch-preserving slowdown) with `sha256` content caching (keyed by model, voice, prompt version, and speed) and an offline `--mock-silence` mode for zero-key development. Decoded per-stage into Web Audio `AudioBuffer`.
+  - **Subtitles**: Pinned 6–10 character Traditional Chinese action frames rendered with **Bopomofo IVS (`BpmfIVS`, `BpmfGenSenRounded-Regular.ttf`)** subset WOFF2 fonts (default reading uses no IVS, `U+E01E0` hides Zhuyin, readings 2–6 use `U+E01E1`–`U+E01E5`, verified against `cmap` Format 4/12 and Format 14 `uvsDict`).
   - **Temporal Channel Separation**: Short hand demo (4–6s) → English audio-first window (1–4 concrete words at 0.8–0.85× speed while subtitles stay dim) → quiet subtitle reveal on audio end → card workspace (100% visually solvable even at zero volume).
 
 ### Content, Retry Invariant & Save Architecture
 
-- **Three-Layer Normalized Schema & Local World Overrides**: `curriculum_graph` → `challenge_slot` → `variant_pool` with immutable semantic IDs and `active: false` soft retirement, plus a declarative external `world_registry` (HQ Captain + 5 original rescue pups, mission dispatch beats, and layered SVG gear; `world_registry/local/` lets parents override artwork and `names.json` display names locally without touching code or re-recording role-callsign audio) and a locale-agnostic `LocalizedRichCue` object.
-- **Face-Portrait Paper-Doll Reward System**: Parents optionally confirm 1 static frontal portrait per twin in `/parent/enroll` (supporting a lightweight local OpenCV cartoon filter or original crop, stored EXIF-stripped in `data/avatars/` at `chmod 600`, served with `Cache-Control: private, no-store`, and wiped together with face embeddings via 1-click delete). Clearing S1–S5 unlocks pure-click layered SVG gear (`badge`, `helmet`, `goggles`, `vest`/`cape`, `captain hat`/`vehicle frame`). To fit 10-minute ADHD turns, instant 1-tap equipping triggers on stage clear, while the map Gear Locker is capped at 1 visit per turn and ≤ 60 seconds (zero dressing during math solving).
+- **Three-Layer Normalized Schema & Local World Overrides**: `curriculum_graph` → `challenge_slot` → `variant_pool` with immutable semantic IDs and `active: false` soft retirement, plus a declarative external `world_registry` (original Cat Tree HQ roster: Captain Milo + 5 rescue cats Bolt, Blaze, Rusty, Pip, and Moss; mission dispatch beats; and layered SVG gear; `world_registry/local/` lets parents override artwork and `names.json` display names locally without touching code or re-recording role-callsign audio) and a locale-agnostic `LocalizedRichCue` object.
+- **Face-Portrait Paper-Doll Reward System**: Parents optionally confirm 1 static frontal portrait per twin in `/parent/enroll` (SVG helmet/goggles alignment guide overlay, lightweight local OpenCV cartoon filter or original crop, EXIF-transposed and stripped into `data/avatars/` at `chmod 600`, excluded from DB backups, served with `Cache-Control: private, no-store`, and independently deletable alongside a 1-click full wipe). Clearing S1–S5 unlocks pure-click layered SVG gear (`badge`, `helmet`, `goggles`, `vest`/`cape`, `captain hat`/`vehicle frame`). Instant 1-tap equipping triggers on stage clear; the map Gear Locker is capped at 1 visit per turn and ≤ 60 seconds (zero dressing during math solving).
 - **Mandatory Isomorphic Retry Without Authoring Bloat**: Parents author ~10–15 parametric math word-problem templates instead of hand-writing every variant. A deterministic build script expands 4–8 verified isomorphic variants per slot (checking no-carry/no-borrow bounds, grammar, and 4-way consistency across math payload, audio script, subtitle, and visuals).
 - **Server-Authoritative State, Active-Time Billing & 10-Minute Turn Cap**:
   - Per-profile isolated SQLite WAL tables (`variant_exposure`, two-frame `active_encounter_checkpoint` isolating `boss_frame` and `recharge_frame`, and `daily_usage_ledger`).
   - Deterministic server-side Shuffle-Bag (`SHA-256` seeded per twin) prevents siblings from copying button positions and guarantees retries never repeat the immediately preceding variant.
-  - Active-time billing pauses after >60s of no touch and absence. Defaults to a 10-minute eye-protection turn soft cap + 10-minute sibling handoff cooldown (adjustable up to 30 min in `/parent/status`), a 30-minute daily active quota, and a 45-minute daily wall-clock hard cap—with twilight wind-down, 90–120s completion grace window, step-level auto-save, and parent PIN unlock.
+  - Active-time billing pauses after >60s of no discrete input and absence. Defaults to a 10-minute eye-protection turn soft cap + 10-minute sibling handoff cooldown (or 3-minute solo short eye-rest if only one child is playing; adjustable up to 30 min in `/parent/status`), a 30-minute daily active quota, and a 45-minute cumulative session wall-clock hard cap—with twilight wind-down, 90s completion grace window, step-level auto-save, and scrypt-hashed parent PIN unlock.
 
 ### Local HTTPS, OpenCV Face Pre-Selection & Dual-Audience Attention Scoring (M2)
 
 - **Local HTTPS (`mkcert`) & Standard Browser Mode**:
-  - Browsers block camera access (`navigator.mediaDevices`) on plain LAN HTTP. The laptop runs Uvicorn TLS with a `mkcert` leaf certificate (`≤ 365` days, SAN covering static DHCP IP + Avahi `.local`, `rootCA-key.pem` moved offline after signing, HSTS disabled).
+  - Browsers block camera access (`navigator.mediaDevices`) on plain LAN HTTP. The server runs Uvicorn TLS using a `mkcert` local Root CA paired with `openssl x509 -req -days 365` SAN leaf certificates (covering static DHCP IP + Avahi `.local`, `rootCA-key.pem` moved offline after signing, HSTS disabled). Local same-machine play via `http://localhost` works cert-free.
   - Because iPadOS Standalone PWAs suffer from cold-launch camera permission re-prompts (WebKit Bug `#215884`), tablets run in standard browser mode with persisted per-site camera permission paired with OS-level screen locking (iPadOS Guided Access with address-bar touch disabled / Android App Pinning).
 - **Zero-Training Fraternal Twin Face Login**:
-  - Runs on the Linux laptop inside an isolated **`multiprocessing` (`spawn`) worker** (`OMP_NUM_THREADS=1`, `cv2.setNumThreads(1)`, per-device `maxlen=1` latest-frame-wins queue, `timeout=1.0s` + circuit breaker) so CV never segfaults or blocks FastAPI/SQLite.
-  - Uses `opencv-python-headless >= 4.8.0` pretrained ONNX models (**`YuNet` + `SFace`**). Each twin enrolls with 5–10 home photos stored strictly as 128-D embeddings (~5 KB/twin, raw photos never written to disk).
+  - Runs on the Linux laptop inside a **single resident `multiprocessing` (`spawn`) worker (`max_workers=1`)** managed by a Watchdog Supervisor (priority `maxlen=1` drop-oldest mailbox, `1.0s` timeout with `terminate()`/`kill()` respawn and Circuit Breaker). One-time enrollment/portrait processing runs in a separate helper so it never blocks live 0.5 FPS inference.
+  - Uses `opencv-python-headless >= 4.8.0` pretrained ONNX models (**`YuNet` + `SFace`**). Biometric embeddings live in a separate `data/biometrics.db` excluded from the 14-day `learning.db` backups (raw enrollment photos are never written to disk).
   - Applies closed-set double thresholds (`S_top1 >= 0.42–0.45`, sibling `margin >= 0.08–0.12`, 2/3-frame vote, `faces == 1`), with a 3–4 second automatic fallback to one-tap avatar buttons so unsupervised kids are never locked out.
 - **Multimodal Real-Time Attention Evaluation (Privacy & ADHD Guardrails)**:
   - Tablets capture 0.5 FPS low-res JPEGs (`~10–18 KB` via raw `application/octet-stream`, never `UploadFile` or Base64 JSON) processed in RAM and immediately discarded (0 stream or login frames written to disk; only the optional parent-confirmed single paper-doll portrait per twin is saved locally in `data/avatars/`).
@@ -78,6 +78,6 @@ Standard workbooks and mainstream kids' learning apps rarely fit children who ha
 
 ## Project Documents
 
-- [V1 Formal Design Document (Traditional Chinese, Proposed)](docs/designs/pup_quest_v1_design.md)
+- [V1 Formal Design Document (Traditional Chinese, Proposed)](docs/designs/meow_quest_v1_design.md)
 - [RFC / Concept Brief (Traditional Chinese)](docs/designs/happy_learning_rpg.md)
 - [Working Ideation Brief](concepts_brief.md)

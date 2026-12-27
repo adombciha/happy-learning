@@ -1,5 +1,7 @@
 # Pup Quest：狗狗救援大冒險（Happy Learning）
 
+> **歷史文件註記（Superseded）：** 本文件為早期腦力激盪紀錄；現行 V1 設計（原創貓貓救援隊 `Meow Quest`、單台共用筆電 10 分鐘輪流首發、Gemini AOT TTS 與紙娃娃系統）請一律以 [meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md) 為準。
+
 * **Author:** adombciha
 * **Date:** 2026-12-27
 * **Repository:** https://github.com/adombciha/happy-learning
