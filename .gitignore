@@ -1,0 +1,43 @@
+# Local databases, WAL journals, and backups (twin progress & biometric embeddings)
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.bak
+data/
+backups/
+
+# Local HTTPS / mkcert certificates and private keys
+*.pem
+*.key
+*.crt
+*.p12
+certs/
+
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+
+# Child enrollment photos, local swappable custom media, and downloaded CV/TTS models
+assets/local_override/
+world_registry/local/
+models/
+*.onnx
+*.task
+
+# Python / Node / OS / Editor artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+dist/
+build/
+.DS_Store
