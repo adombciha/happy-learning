@@ -1,0 +1,35 @@
+{
+  "template_id": "math_s48_02",
+  "pool_id": "pool_s48_02",
+  "concept_id": "frac_multi_bar",
+  "interaction_type": "fraction_v1",
+  "mode": "compare",
+  "compare_goal": "bigger",
+  "layout_frame": "fraction_bar_v1",
+  "min_pool_k": 6,
+  "partner_id": "eco_green",
+  "partner_callsign": "Eco Cat",
+  "item_id": "cake",
+  "panel_templates": [
+    {
+      "en": "Eco Cat checks two cake bars.",
+      "zh_plain": "兩條蛋糕平分幾等份？",
+      "zh_ivs": "兩條蛋糕平分幾等份？"
+    },
+    {
+      "en": "Compare the shaded cake bars.",
+      "zh_plain": "比一比看塗色長條喔！",
+      "zh_ivs": "比一比看塗色長條喔！"
+    }
+  ],
+  "payload_en_template": "Compare {frac_en} and {cfrac_en}, which is {goal_en}?",
+  "payload_zh_template": "比較{frac_zh}和{cfrac_zh}，哪一個{goal_zh}？",
+  "cases": [
+    {"numerator": 1, "compare_numerator": 3, "denominator": 3, "compare_goal": "bigger"},
+    {"numerator": 3, "compare_numerator": 4, "denominator": 4, "compare_goal": "bigger"},
+    {"numerator": 2, "compare_numerator": 4, "denominator": 4, "compare_goal": "smaller"},
+    {"numerator": 1, "compare_numerator": 4, "denominator": 4, "compare_goal": "smaller"},
+    {"numerator": 2, "compare_numerator": 3, "denominator": 3, "compare_goal": "bigger"},
+    {"numerator": 3, "compare_numerator": 1, "denominator": 4, "compare_goal": "smaller"}
+  ]
+}

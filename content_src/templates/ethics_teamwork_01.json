@@ -1,0 +1,194 @@
+{
+  "template_id": "ethics_teamwork_01",
+  "pool_id": "pool_ethics_teamwork_01",
+  "concept_id": "ethics_teamwork_help",
+  "interaction_type": "micro_comic_v1",
+  "variants": [
+    {
+      "variant_id": "v_ethics_teamwork_001",
+      "pool_id": "pool_ethics_teamwork_01",
+      "active": true,
+      "story_panels": [
+        {
+          "partner_id": "builder_yellow",
+          "item_id": "ruler",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_teamwork_panel_01",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "A classmate drops a long ruler.",
+              "zh_tw": {
+                "plain": "同學的長尺掉地上了。",
+                "ivs": "同學的長尺掉地上了。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "builder_yellow",
+          "item_id": "book",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_teamwork_panel_02",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Both hands are holding heavy books.",
+              "zh_tw": {
+                "plain": "他手上抱著許多書本。",
+                "ivs": "他手上抱著\udb40\udde1許多書本。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "builder_yellow",
+          "item_id": "star",
+          "count": 1,
+          "cue": {
+            "cue_role": "prompt",
+            "audio": {
+              "asset_id": "aud_teamwork_panel_03",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "How can Builder Cat help?",
+              "zh_tw": {
+                "plain": "我們可以怎麼幫忙？",
+                "ivs": "我們可以怎麼幫忙？"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        }
+      ],
+      "payload": {
+        "panels": [
+          {
+            "partner_id": "builder_yellow",
+            "item_id": "ruler",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_teamwork_panel_01",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "A classmate drops a long ruler.",
+                "zh_tw": {
+                  "plain": "同學的長尺掉地上了。",
+                  "ivs": "同學的長尺掉地上了。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "builder_yellow",
+            "item_id": "book",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_teamwork_panel_02",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Both hands are holding heavy books.",
+                "zh_tw": {
+                  "plain": "他手上抱著好多書本。",
+                  "ivs": "他手上抱著\udb40\udde1許多書本。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "builder_yellow",
+            "item_id": "star",
+            "count": 1,
+            "cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_teamwork_panel_03",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "How can Builder Cat help?",
+                "zh_tw": {
+                  "plain": "我們可以怎麼幫忙？",
+                  "ivs": "我們可以怎麼幫忙？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          }
+        ],
+        "question_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_teamwork_question_01",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which choice shows good teamwork?",
+            "zh_tw": {
+              "plain": "選哪個是互助合作？",
+              "ivs": "選哪個是互助合作？"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "options": [
+          {
+            "option_id": "opt_help_carry",
+            "label_en": "Pick up ruler and help",
+            "label_zh": "主動撿起尺來幫忙",
+            "label_ivs": "主動撿起尺來幫忙",
+            "icon_item_id": "ruler"
+          },
+          {
+            "option_id": "opt_walk_away",
+            "label_en": "Walk away without helping",
+            "label_zh": "假裝沒看見走開",
+            "label_ivs": "假裝沒看見走開去",
+            "icon_item_id": "book"
+          }
+        ],
+        "correct_option_id": "opt_help_carry",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_teamwork_closure_01",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great! Helping friends builds a team.",
+            "zh_tw": {
+              "plain": "互助幫忙團隊好棒！",
+              "ivs": "互助幫忙團隊好棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

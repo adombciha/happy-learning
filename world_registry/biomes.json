@@ -110,5 +110,53 @@
     "bg_color": "#FFFBEB",
     "accent_color": "#D97706",
     "asset_path": "biomes/biome_grand_citadel.svg"
+  },
+  "biome_hydro_dam": {
+    "biome_id": "biome_hydro_dam",
+    "name_zh": "水力發電站",
+    "name_ivs": "水力發電站",
+    "bg_color": "#ECFEFF",
+    "accent_color": "#06B6D4",
+    "asset_path": "biomes/biome_hydro_dam.svg"
+  },
+  "biome_market_square": {
+    "biome_id": "biome_market_square",
+    "name_zh": "陽光小市集",
+    "name_ivs": "陽光小市集",
+    "bg_color": "#FEF9C3",
+    "accent_color": "#EAB308",
+    "asset_path": "biomes/biome_market_square.svg"
+  },
+  "biome_measure_park": {
+    "biome_id": "biome_measure_park",
+    "name_zh": "尺規小公園",
+    "name_ivs": "尺規小公園",
+    "bg_color": "#ECFDF5",
+    "accent_color": "#10B981",
+    "asset_path": "biomes/biome_measure_park.svg"
+  },
+  "biome_breeze_valley": {
+    "biome_id": "biome_breeze_valley",
+    "name_zh": "微風大峽谷",
+    "name_ivs": "微風大峽谷",
+    "bg_color": "#F0F9FF",
+    "accent_color": "#38BDF8",
+    "asset_path": "biomes/biome_breeze_valley.svg"
+  },
+  "biome_cyber_lighthouse": {
+    "biome_id": "biome_cyber_lighthouse",
+    "name_zh": "守護小燈塔",
+    "name_ivs": "守護小燈塔",
+    "bg_color": "#EFF6FF",
+    "accent_color": "#3B82F6",
+    "asset_path": "biomes/biome_cyber_lighthouse.svg"
+  },
+  "biome_prism_garden": {
+    "biome_id": "biome_prism_garden",
+    "name_zh": "稜鏡大花園",
+    "name_ivs": "稜鏡大花園",
+    "bg_color": "#FDF4FF",
+    "accent_color": "#A855F7",
+    "asset_path": "biomes/biome_prism_garden.svg"
   }
 }

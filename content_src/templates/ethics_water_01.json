@@ -1,0 +1,194 @@
+{
+  "template_id": "ethics_water_01",
+  "pool_id": "pool_ethics_water_01",
+  "concept_id": "ethics_water_energy",
+  "interaction_type": "micro_comic_v1",
+  "variants": [
+    {
+      "variant_id": "v_ethics_water_001",
+      "pool_id": "pool_ethics_water_01",
+      "active": true,
+      "story_panels": [
+        {
+          "partner_id": "eco_green",
+          "item_id": "waterdrop",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_water_panel_01",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Eco Cat sees a dripping tap.",
+              "zh_tw": {
+                "plain": "水龍頭一直在滴水。",
+                "ivs": "水龍頭一直在滴水。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "eco_green",
+          "item_id": "waterdrop",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_water_panel_02",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Eco Cat hears the light is on.",
+              "zh_tw": {
+                "plain": "空房間電燈沒關緊！",
+                "ivs": "空房間電燈沒關緊！"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "eco_green",
+          "item_id": "leaf",
+          "count": 1,
+          "cue": {
+            "cue_role": "prompt",
+            "audio": {
+              "asset_id": "aud_water_panel_03",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "How should Eco Cat save energy?",
+              "zh_tw": {
+                "plain": "怎麼做才能省水電？",
+                "ivs": "怎麼做才能省水電？"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        }
+      ],
+      "payload": {
+        "panels": [
+          {
+            "partner_id": "eco_green",
+            "item_id": "waterdrop",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_water_panel_01",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Eco Cat sees a dripping tap.",
+                "zh_tw": {
+                  "plain": "水龍頭一直在滴水。",
+                  "ivs": "水龍頭一直在滴水。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "eco_green",
+            "item_id": "waterdrop",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_water_panel_02",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Eco Cat hears the light is on.",
+                "zh_tw": {
+                  "plain": "空房間電燈沒關好。",
+                  "ivs": "空房間電燈沒關緊！"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "eco_green",
+            "item_id": "leaf",
+            "count": 1,
+            "cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_water_panel_03",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "How should Eco Cat save energy?",
+                "zh_tw": {
+                  "plain": "怎麼做才能省水電？",
+                  "ivs": "怎麼做才能省水電？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          }
+        ],
+        "question_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_water_question_01",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which choice saves water and power?",
+            "zh_tw": {
+              "plain": "選哪個能省水省電？",
+              "ivs": "選哪個能省水省電？"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "options": [
+          {
+            "option_id": "opt_turn_off_tap",
+            "label_en": "Turn off tap and light",
+            "label_zh": "關緊水龍頭和電燈",
+            "label_ivs": "關緊水龍頭和電燈",
+            "icon_item_id": "waterdrop"
+          },
+          {
+            "option_id": "opt_leave_running",
+            "label_en": "Leave tap running",
+            "label_zh": "讓水龍頭繼續滴水",
+            "label_ivs": "讓水龍頭繼續滴水",
+            "icon_item_id": "leaf"
+          }
+        ],
+        "correct_option_id": "opt_turn_off_tap",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_water_closure_01",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great! Eco Cat saves water and power.",
+            "zh_tw": {
+              "plain": "省水省電地球好棒！",
+              "ivs": "省水省電地球好棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

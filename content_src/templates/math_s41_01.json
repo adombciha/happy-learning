@@ -1,0 +1,30 @@
+{
+  "template_id": "math_s41_01",
+  "pool_id": "pool_s41_01",
+  "concept_id": "clock_quarter_read",
+  "interaction_type": "clock_face_v1",
+  "layout_frame": "clock_face_v1",
+  "half_only": false,
+  "quarter_only": true,
+  "min_pool_k": 6,
+  "partner_id": "patrol_blue",
+  "partner_callsign": "Patrol Cat",
+  "item_id": "clock",
+  "panel_templates": [
+    {
+      "en": "Patrol Cat reads the clock.",
+      "zh_plain": "燈塔鐘面是{hour}點多。",
+      "zh_ivs": "燈塔鐘面是{hour}點多。"
+    }
+  ],
+  "payload_en_template": "The clock shows {time_en}.",
+  "payload_zh_template": "時鐘指著{time_zh}，現在是幾點幾分？",
+  "cases": [
+    {"hour": 1, "minute": 15, "elapsed_minutes": 0},
+    {"hour": 2, "minute": 45, "elapsed_minutes": 0},
+    {"hour": 4, "minute": 15, "elapsed_minutes": 0},
+    {"hour": 6, "minute": 45, "elapsed_minutes": 0},
+    {"hour": 8, "minute": 15, "elapsed_minutes": 0},
+    {"hour": 10, "minute": 45, "elapsed_minutes": 0}
+  ]
+}

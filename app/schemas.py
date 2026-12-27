@@ -15,7 +15,18 @@ from pydantic import BaseModel, Field
 LocaleCode = Literal["en-US", "zh-TW"]
 CueRole = Literal["narration", "prompt", "feedback", "dispatch"]
 ZhDisplayMode = Literal["ivs_required", "plain_fallback", "hidden"]
-MathOp = Literal["add", "sub", "cmp_diff", "mul", "div"]
+MathOp = Literal[
+    "add",
+    "sub",
+    "cmp_diff",
+    "mul",
+    "div",
+    "m_to_cm",
+    "missing_mul",
+    "mul_add",
+    "mul_sub",
+    "div_rem",
+]
 LayoutFrame = Literal[
     "ten_frame_single_v1",
     "ten_frame_merge_v1",
@@ -26,8 +37,15 @@ LayoutFrame = Literal[
     "group_array_5split_v1",
     "group_basket_div_v1",
     "clock_face_v1",
+    "coin_purse_v1",
+    "ruler_measure_v1",
+    "group_array_missing_v1",
+    "group_array_2step_v1",
+    "group_basket_rem_v1",
+    "fraction_pie_v1",
+    "fraction_bar_v1",
 ]
-InteractionType = Literal["two_lock_math_v1", "micro_comic_v1", "clock_face_v1"]
+InteractionType = Literal["two_lock_math_v1", "micro_comic_v1", "clock_face_v1", "fraction_v1"]
 SlotKind = Literal["drill", "boss_armor", "story_beat", "diagnostic_recharge"]
 FontSource = Literal["BpmfGenSenRounded-Regular", "fallback_stub"]
 LayerName = Literal[
@@ -186,6 +204,32 @@ class ClockVariant(BaseModel):
     layout_frame: Literal["clock_face_v1"] = "clock_face_v1"
     story_panels: list[StoryPanel]
     payload: ClockReadPayload
+
+
+class FractionPayload(BaseModel):
+    op: Literal["fraction_identify", "fraction_compare"]
+    mode: Literal["identify", "compare"]
+    numerator: int = Field(..., ge=1, le=4)
+    denominator: int = Field(..., ge=2, le=4)
+    compare_numerator: int | None = Field(None, ge=1, le=4)
+    compare_goal: Literal["bigger", "smaller"] | None = None
+    lock1_options: list[str]
+    lock1_answer: str
+    lock2_options: list[str]
+    lock2_answer: str
+    visual_groups: list[int]
+    en_text: str
+    zh_tw: str
+
+
+class FractionVariant(BaseModel):
+    variant_id: str
+    pool_id: str
+    active: bool = True
+    canonical_signature: tuple[str, list[int]]
+    layout_frame: Literal["fraction_pie_v1", "fraction_bar_v1"] = "fraction_pie_v1"
+    story_panels: list[StoryPanel]
+    payload: FractionPayload
 
 
 class EcoVariant(BaseModel):
@@ -420,6 +464,9 @@ class ClosureSpec(BaseModel):
         "group_demo",
         "share_demo",
         "clock_demo",
+        "coin_demo",
+        "ruler_demo",
+        "fraction_demo",
     ]
     highlight_groups: list[int]
     duration_ms: int = Field(2000, ge=0)
@@ -536,7 +583,7 @@ class StageProgressSummary(BaseModel):
 
 
 class ChapterDiagnostics(BaseModel):
-    chapter_index: int = Field(..., ge=1, le=4)
+    chapter_index: int = Field(..., ge=1, le=10)
     title_zh: str
     stages_total: int = Field(0, ge=0)
     stages_cleared: int = Field(0, ge=0)

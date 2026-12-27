@@ -22,10 +22,16 @@ from app.schemas import (
 from app.services.content_loader import LoadedPack
 
 CHAPTER_TITLES: dict[int, str] = {
-    1: "第 1 章・暖身與 20 以內加減",
-    2: "第 2 章・100 以內加減與輕聲",
-    3: "第 3 章・九九乘法與安全保護",
-    4: "第 4 章・時鐘平分與總決戰",
+    1: "第 1 章・20以內加減",
+    2: "第 2 章・100以內加減",
+    3: "第 3 章・九九乘法",
+    4: "第 4 章・時鐘與平分",
+    5: "第 5 章・千以內加減",
+    6: "第 6 章・錢幣與找零",
+    7: "第 7 章・長度與公分",
+    8: "第 8 章・乘法兩步驟",
+    9: "第 9 章・跨整點餘數",
+    10: "第 10 章・分數與總挑戰",
 }
 
 _FACE_AUDIT_ALLOWED_KEYS = (
@@ -149,8 +155,10 @@ def compute_chapter_progress(
     pack: LoadedPack | None,
     profile_id: str,
 ) -> list[ChapterDiagnostics]:
-    """Compute Ch1-Ch4 stage progress summaries using build_stage_manifest unlock rules."""
-    stages_by_chapter: dict[int, list[StageProgressSummary]] = {1: [], 2: [], 3: [], 4: []}
+    """Compute Ch1-Ch10 stage progress summaries using build_stage_manifest unlock rules."""
+    stages_by_chapter: dict[int, list[StageProgressSummary]] = {
+        ch: [] for ch in range(1, 11)
+    }
 
     if pack is not None:
         rows = conn.execute(
@@ -178,8 +186,8 @@ def compute_chapter_progress(
 
             ch_idx = (
                 stage.chapter
-                if stage.chapter in (1, 2, 3, 4)
-                else min(4, max(1, (stage.order - 1) // 5 + 1))
+                if stage.chapter is not None and 1 <= stage.chapter <= 10
+                else min(10, max(1, (stage.order - 1) // 5 + 1))
             )
             stages_by_chapter[ch_idx].append(
                 StageProgressSummary(
@@ -193,7 +201,7 @@ def compute_chapter_progress(
             )
 
     chapters: list[ChapterDiagnostics] = []
-    for ch_idx in (1, 2, 3, 4):
+    for ch_idx in range(1, 11):
         ch_stages = stages_by_chapter[ch_idx]
         total = len(ch_stages)
         cleared = sum(1 for s in ch_stages if s.status == "cleared")

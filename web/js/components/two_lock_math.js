@@ -1,8 +1,8 @@
 /**
- * Meow Quest V1 — Two-Lock Math Component
+ * Meow Quest V1.2 — Two-Lock Math, Clock & Fraction Component
  *
  * Strict pedagogical invariants:
- *   - Lock 2 number options remain hidden until Lock 1 passes (lock1_passed === true).
+ *   - Lock 2 numeric/time/fraction options remain hidden until Lock 1 passes (lock1_passed === true).
  *   - Handles CLOSURE_DEMO (2.0s non-punitive walkthrough on wrong answer) and CARD_FLIP_SWAP.
  *   - Shows L2 dashed hints and guided_completion highlight without red X popups.
  */
@@ -12,6 +12,9 @@ import { renderBarCompareSvg } from "./bar_compare_svg.js";
 import { renderPlaceValueBlocksSvg } from "./place_value_blocks_svg.js";
 import { renderGroupArraySvg } from "./group_array_svg.js";
 import { renderClockSvg } from "./clock_svg.js";
+import { renderCoinPurseSvg } from "./coin_purse_svg.js";
+import { renderRulerMeasureSvg } from "./ruler_measure_svg.js";
+import { renderFractionPieSvg } from "./fraction_pie_svg.js";
 
 function esc(str) {
   return String(str ?? "")
@@ -32,7 +35,37 @@ const OP_LABELS = {
   cmp_diff: { symbol: "↔", title: "比多少（相差 −）", hint: "比誰多、比誰少，算相差" },
   mul: { symbol: "×", title: "每組一樣多（乘法 ×）", hint: "幾組各有幾個，每組數量一樣多" },
   div: { symbol: "÷", title: "平分給大家（除法 ÷）", hint: "全部平分成一樣多的幾份" },
+  m_to_cm: { symbol: "m→cm", title: "公尺換公分再合 (m→cm)", hint: "1 公尺＝100 公分，先換算再合起來" },
+  missing_mul: { symbol: "?×", title: "已知總數找幾組 (?×)", hint: "每組一樣多，算出總共分成幾組" },
+  mul_add: { symbol: "×,+", title: "先乘再加 (× 再 ＋)", hint: "先算幾組有多少，再加上多的" },
+  mul_sub: { symbol: "×,−", title: "先乘再減 (× 再 −)", hint: "先算幾組有多少，再減掉拿走的" },
+  div_rem: { symbol: "÷…", title: "平分後看剩下 (÷ 餘數)", hint: "每籃平分一樣多，看還剩下幾個" },
 };
+
+const FRAC_LOCK1_LABELS = {
+  equal_2: { symbol: "½", title: "平分成 2 等份" },
+  equal_3: { symbol: "⅓", title: "平分成 3 等份" },
+  equal_4: { symbol: "¼", title: "平分成 4 等份" },
+  unequal: { symbol: "≠", title: "沒有平分" },
+};
+
+function resolveLock1OptionMeta(opKey, { layoutFrame, isFraction }) {
+  if (isFraction) {
+    return FRAC_LOCK1_LABELS[opKey] || { symbol: opKey, title: opKey };
+  }
+  if (layoutFrame === "coin_purse_v1") {
+    if (opKey === "add") {
+      return { symbol: "+", title: "合計一共多少元 (＋)" };
+    }
+    if (opKey === "sub") {
+      return { symbol: "−", title: "付錢要找回多少元 (−)" };
+    }
+  }
+  if (layoutFrame === "ruler_measure_v1" && opKey === "sub") {
+    return { symbol: "−", title: "非 0 起點算長度 (−)" };
+  }
+  return OP_LABELS[opKey] || { symbol: opKey, title: opKey, hint: "" };
+}
 
 export function renderTwoLockMath(
   containerEl,
@@ -58,6 +91,14 @@ export function renderTwoLockMath(
     variant.interaction_type === "clock_face_v1" ||
     layoutFrame === "clock_face_v1" ||
     payload.op === "clock_read";
+  const isFraction =
+    variant.interaction_type === "fraction_v1" ||
+    layoutFrame === "fraction_pie_v1" ||
+    layoutFrame === "fraction_bar_v1" ||
+    payload.op === "fraction_identify" ||
+    payload.op === "fraction_compare";
+  const isCoinPurse = layoutFrame === "coin_purse_v1";
+  const isRuler = layoutFrame === "ruler_measure_v1";
   const elapsedMinutes = Number(payload.elapsed_minutes || 0);
   const lock1Options = payload.lock1_options || ["add", "sub"];
   const lock2Options = payload.lock2_options || [];
@@ -85,16 +126,38 @@ export function renderTwoLockMath(
     ? "第一鎖已解開 ✓"
     : isClock
     ? "第一鎖：先看短針認幾點"
+    : isFraction
+    ? "第一鎖：先看平分成幾等份"
     : "第一鎖：先選運算關係";
 
   const lock1Prompt = isClock
     ? "第一鎖：先看橘色短針，現在是幾點？（長針選項已鎖定）"
+    : isFraction
+    ? "第一鎖：披薩／蛋糕平分成幾等份？（分數選項已鎖定）"
+    : isCoinPurse
+    ? "第一鎖：先看是要算合計還是算找零？（數字選項已鎖定）"
+    : isRuler
+    ? "第一鎖：先看尺上的起點和終點，要怎麼算？"
     : "這題是要怎麼算呢？（數字卡已鎖定，解開第一鎖才會出現）";
 
+  const isFracCompare =
+    payload.mode === "compare" || payload.op === "fraction_compare";
   const lock2Prompt = isClock
     ? elapsedMinutes > 0
       ? `第二鎖：過了 ${elapsedMinutes} 分鐘，目標是幾點幾分？`
       : "第二鎖：再看藍色長針，是幾分呢？"
+    : isFraction
+    ? isFracCompare
+      ? payload.compare_goal === "smaller"
+        ? "第二鎖：哪一個分數比較小？"
+        : "第二鎖：哪一個分數比較大？"
+      : "第二鎖：塗色佔了幾份？選出正確分數！"
+    : isCoinPurse
+    ? "第二鎖：用錢幣湊十算算看，答案是幾元？"
+    : isRuler
+    ? payload.op === "m_to_cm"
+      ? "第二鎖：一共有幾公分？"
+      : "第二鎖：算出正確的長度是幾公分！"
     : "第二鎖：選出正確答案！";
 
   containerEl.innerHTML = `
@@ -156,7 +219,7 @@ export function renderTwoLockMath(
                   </button>
                 `;
                 }
-                const meta = OP_LABELS[opKey] || { symbol: opKey, title: opKey, hint: "" };
+                const meta = resolveLock1OptionMeta(opKey, { layoutFrame, isFraction });
                 return `
                   <button
                     type="button"
@@ -229,6 +292,31 @@ export function renderTwoLockMath(
       closureSpec,
       handDemoActive: isHandDemo,
     });
+  } else if (isFraction) {
+    renderFractionPieSvg(visualSlot, {
+      layoutFrame: layoutFrame === "fraction_bar_v1" ? "fraction_bar_v1" : "fraction_pie_v1",
+      payload,
+      lock1Passed,
+      scaffoldLevel,
+      closureSpec,
+      handDemoActive: isHandDemo,
+    });
+  } else if (layoutFrame === "coin_purse_v1") {
+    renderCoinPurseSvg(visualSlot, {
+      visualGroups: payload.visual_groups || payload.operands || [],
+      op: payload.op || "add",
+      scaffoldLevel,
+      closureSpec,
+      handDemoActive: isHandDemo,
+    });
+  } else if (layoutFrame === "ruler_measure_v1") {
+    renderRulerMeasureSvg(visualSlot, {
+      visualGroups: payload.visual_groups || payload.operands || [],
+      op: payload.op || "add",
+      scaffoldLevel,
+      closureSpec,
+      handDemoActive: isHandDemo,
+    });
   } else if (layoutFrame === "bar_compare_v1") {
     renderBarCompareSvg(visualSlot, {
       visualGroups: payload.visual_groups || payload.operands || [],
@@ -247,12 +335,23 @@ export function renderTwoLockMath(
   } else if (
     layoutFrame === "group_array_v1" ||
     layoutFrame === "group_array_5split_v1" ||
-    layoutFrame === "group_basket_div_v1"
+    layoutFrame === "group_basket_div_v1" ||
+    layoutFrame === "group_array_missing_v1" ||
+    layoutFrame === "group_array_2step_v1" ||
+    layoutFrame === "group_basket_rem_v1"
   ) {
+    const defaultGroupOp =
+      layoutFrame === "group_basket_div_v1"
+        ? "div"
+        : layoutFrame === "group_basket_rem_v1"
+        ? "div_rem"
+        : layoutFrame === "group_array_missing_v1"
+        ? "missing_mul"
+        : "mul";
     renderGroupArraySvg(visualSlot, {
       layoutFrame,
       visualGroups: payload.visual_groups || payload.operands || [],
-      op: payload.op || (layoutFrame === "group_basket_div_v1" ? "div" : "mul"),
+      op: payload.op || defaultGroupOp,
       scaffoldLevel,
       closureSpec,
       handDemoActive: isHandDemo,

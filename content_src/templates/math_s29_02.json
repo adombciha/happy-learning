@@ -1,0 +1,42 @@
+{
+  "template_id": "math_s29_02",
+  "pool_id": "pool_s29_02",
+  "concept_id": "math_coin_life_sub",
+  "interaction_type": "two_lock_math_v1",
+  "layout_frame": "coin_purse_v1",
+  "op": "sub",
+  "lock1_options": ["add", "sub"],
+  "allow_carry": false,
+  "allow_borrow": true,
+  "min_sum": 1,
+  "max_sum": 200,
+  "min_pool_k": 6,
+  "partner_id": "patrol_blue",
+  "partner_callsign": "Patrol Cat",
+  "item_id": "coin",
+  "item_singular": "coin",
+  "item_plural": "coins",
+  "item_zh": "元",
+  "panel_templates": [
+    {
+      "en": "Patrol Cat pays {a} {item_a}.",
+      "zh_plain": "拿出{a}元給店員。",
+      "zh_ivs": "拿出{a}元給店員。"
+    },
+    {
+      "en": "Grocery costs {b} {item_b}.",
+      "zh_plain": "菜錢一共{b}元喔。",
+      "zh_ivs": "菜錢一共{b}元喔。"
+    }
+  ],
+  "payload_en_template": "Pay {a} {item_a}, item costs {b} {item_b}.",
+  "payload_zh_template": "付了{a}元買{b}元的東西，要找回幾元？",
+  "cases": [
+    {"a": 100, "b": 42},
+    {"a": 100, "b": 56},
+    {"a": 120, "b": 75},
+    {"a": 150, "b": 68},
+    {"a": 180, "b": 95},
+    {"a": 200, "b": 84}
+  ]
+}

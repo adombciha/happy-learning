@@ -2,7 +2,7 @@
 
 **語言：** [English](README.md) | 繁體中文
 
-> **專案狀態：** **V1.1.0 已實作完成（第 1–20 關，4 章節 × 5 關全數就緒）** —— 已完成 S1–S20 完整 20 關課程（20 以內加減比較、100 以內二位數進退位加減、九九乘法 5 組拆解、時鐘與經過時間、平分除法、4 個品德／安全微漫畫與 4 場 4 面護甲魔王戰）、互動 SVG 視覺推算元件、關卡地圖 4 章節分頁、直式注音不裁切排版修復、`/parent/status` 分章節診斷、離線 BpmfIVS／語音內容管線、隔離式 M2 本機 HTTPS＋視覺監督行程，以及完整單元測試與 Playwright E2E 測試。完整設計規格請見 [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md)，版本異動紀錄請見 [CHANGELOG.md](CHANGELOG.md)。
+> **專案狀態：** **V1.2.0 已實作完成（第 1–50 關，10 章節 × 5 關全數就緒）** —— 已完成 S1–S50 完整 50 關 10 章節課程（20 以內加減比較、100 以內二位數加減、九九乘法 5 組拆解、時鐘與平分除法、千以內三位數加減、台灣錢幣與找零、公分／公尺直尺測量、進階乘法與兩步驟應用題、刻鐘／跨整點時鐘與餘數除法、等分與基礎分數 `1/2`–`1/4`、10 個品德／安全微漫畫與 10 場 4 面護甲魔王戰，並於第 50 關解鎖傳奇 6 件套紙娃娃裝備）、互動 SVG 視覺推算元件（`place_value_blocks_svg.js`、`coin_purse_svg.js`、`ruler_measure_svg.js`、`group_array_svg.js`、`clock_svg.js`、`fraction_pie_svg.js`）、關卡地圖 10 章節分頁（5×2 章節頁籤＋單列 5 欄關卡卡）、直式注音不裁切排版、`/parent/status` 10 章節診斷、離線 BpmfIVS／語音內容管線（`v1.2.0` 內容包：`stages: 50`、`slots: 132`、`pools: 116`、`variants: 650`）、隔離式 M2 本機 HTTPS＋視覺監督行程，以及完整單元測試與 Playwright E2E 測試。完整設計規格請見 [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md)，版本異動紀錄請見 [CHANGELOG.md](CHANGELOG.md)。
 
 這是一套由家長自建、運行於家庭區域網路的互動學習 RPG 軟體，專為台灣國小二年級、發展遲緩且專注力不足（ADHD）的異卵雙胞胎兄弟設計，並將設計與原始碼公開，希望能幫助其他面臨相似學習與教養情境的家長。
 
@@ -23,22 +23,34 @@
 
 ### 給其他家長的核心設計原則
 
-- **訓練推算分析，不獎勵亂猜**：每道數學應用題與時鐘題都採「強制兩鎖作答」——先選出故事對應的加減乘除關係卡（`+` / `-` / `×` / `÷`）或先認短針「幾點」，過關後才顯示第二鎖選項，並在十格框、對齊條狀圖、位值積木、分組點陣／分籃或互動類比時鐘上視覺化推算。
+- **訓練推算分析，不獎勵亂猜**：每道數學應用題、時鐘題與分數題都採「強制兩鎖作答」——先選出故事對應的算式關係卡（`+` / `-` / `×` / `÷` / `m→cm` / `?×` / `×,+` / `×,−` / `÷…`）、付錢或找零意圖、短針「幾點」或「平分成幾等份」，過關後才顯示第二鎖數字／分鐘／分數選項，並在十格框、對齊條狀圖、位值積木、錢幣包、直尺、分組點陣／餘數分籃、互動類比時鐘或分數圓餅／長條圖上視覺化推算。
 - **無 Game Over、無倒數計時、無兄弟排名**：答錯時先用 2.0 秒溫和動畫示範正確推算，接著換出一道「同概念方向、不同數值」的新同構題重試（防背答案）。Boss 戰保留殘血與破甲進度，永不清空整關重打。
-- **ADHD 低干擾 4 章節分頁**：關卡地圖依章節分頁顯示，每頁僅呈現 5 張關卡卡片（桌機單列 5 欄對齊），避免一次面對 20 張卡片造成視覺過載。
+- **ADHD 低干擾 10 章節分頁**：關卡地圖將 S1–S50 依章節收納為 10 個章節分頁（桌機採 5×2 整齊格線排列），每頁嚴格只呈現當章的 5 張關卡卡片（桌機單列 5 欄對齊），避免一次面對 50 張卡片造成視覺過載。
 - **純家庭區網、零雲端費用、重視兒童隱私**：伺服器跑在家長筆電上且不對外網開放，零外部訂閱費。課中 0.5 FPS 專注影格與登入掃描快照僅在記憶體即時推論後丟棄（0 原始影格落盤）；唯一選配落地影像為家長主動確認之每童至多 1 張靜態紙娃娃頭像，僅存於 `.gitignore` 排除之 `data/avatars/`（`chmod 600`）並支援一鍵同步刪除。
 
-### 學習藍圖（V1.1.0：第 1–20 關 4 章節全數實作）
+### 學習藍圖（V1.2.0：第 1–50 關 10 章節全數實作）
 
 - **第 1 章（S1–S5）—— 20 以內加減比較暖身 ＋ 環保行動**：
-  - 10–20 以內加減與十格框（`ten_frame_svg.js`）、誰比誰多／少條狀圖（`bar_compare_svg.js`）、「芽芽」資源回收微漫畫，以及第 1 章 4 面護甲魔王戰（`boss_litter_mech`）。
+  - 10–20 以內加減與十格框（`ten_frame_svg.js`）、誰比誰多／少條狀圖（`bar_compare_svg.js`）、「芽芽」資源回收微漫畫（`ethics_eco_01`，S4），以及第 1 章 4 面護甲魔王戰（`boss_litter_mech`，S5）。
 - **第 2 章（S6–S10）—— 100 以內二位數加減 ＋ 公共場合輕聲細語**：
-  - 位值積木視覺推算（`place_value_blocks_svg.js`：十條＋個塊），涵蓋整十與不進位加法、進位合成（10 個方塊合成 1 條十條）、不退位與退位拆十減法（拆 1 條十條變成 10 個方塊）、生活加減應用與「橘寶」圖書館／餐廳輕聲細語微漫畫，以及第 2 章 4 面護甲魔王戰（`boss_noise_bot`）。
+  - 位值積木視覺推算（`place_value_blocks_svg.js`：十條＋個塊），涵蓋整十與不進位加法、進位合成（10 個方塊合成 1 條十條）、不退位與退位拆十減法（拆 1 條十條變成 10 個方塊）、生活加減應用與「橘寶」圖書館／餐廳輕聲細語微漫畫（`ethics_quiet_01`，S9），以及第 2 章 4 面護甲魔王戰（`boss_noise_bot`，S10）。
 - **第 3 章（S11–S15）—— 九九乘法（5 組拆解） ＋ 自我保護**：
-  - 分組點陣視覺推算（`group_array_svg.js`），第一鎖辨別「每組一樣多（乘法 ×）」與「合起來（加法 ＋）」，循序涵蓋 ×2、×5（S11）、×3、×4（S12）與 ×6–×9（S13 內建「拆成 5 組＋剩餘組」虛線輔助提示），搭配「桃桃」不跟陌生人走／迷路找制服大人自我保護微漫畫，以及第 3 章 4 面護甲魔王戰（`boss_maze_drone`）。
-- **第 4 章（S16–S20）—— 類比時鐘、平分除法 ＋ 終極總決戰**：
-  - 互動類比時鐘（`clock_svg.js`）兩鎖判讀整點／半點、5 分鐘跳格與經過時間（S16–S17）；`group_array_svg.js` 擴充分籃平分除法（`group_basket_div_v1`），第一鎖辨別「平分給大家（除法 ÷）」與「每組一樣多（乘法 ×）」（S18）；日常作息＋平分＋「波波」輪流排隊與過馬路停看聽微漫畫（S19）；以及結合加減乘除與時鐘四大主線的第 20 關終極 4 面護甲總決戰（`boss_time_dragon_mech`），通關解鎖終極貓貓救援隊紙娃娃裝備（`hat_ultimate_hero`、`frame_ultimate_skyship`）。
-- **後續擴展（S21–S100）**：持續延伸至多步驟應用題、專屬英文、日常品德與國文內容。
+  - 分組點陣視覺推算（`group_array_svg.js`），第一鎖辨別「每組一樣多（乘法 ×）」與「合起來（加法 ＋）」，循序涵蓋 ×2、×5（S11）、×3、×4（S12）與 ×6–×9（S13 內建「拆成 5 組＋剩餘組」虛線輔助提示），搭配「桃桃」不跟陌生人走／迷路找制服大人自我保護微漫畫（`ethics_safety_01`，S14），以及第 3 章 4 面護甲魔王戰（`boss_maze_drone`，S15）。
+- **第 4 章（S16–S20）—— 類比時鐘、平分除法 ＋ 第 4 章總決戰**：
+  - 互動類比時鐘（`clock_svg.js`）兩鎖判讀整點／半點、5 分鐘跳格與經過時間（S16–S17）；`group_array_svg.js` 擴充分籃平分除法（`group_basket_div_v1`），第一鎖辨別「平分給大家（除法 ÷）」與「每組一樣多（乘法 ×）」（S18）；日常作息＋平分＋「波波」輪流排隊與過馬路停看聽微漫畫（`ethics_traffic_01`，S19）；以及第 20 關 4 面護甲魔王戰（`boss_time_dragon_mech`），通關解鎖終極貓貓救援隊裝備（`hat_ultimate_hero`、`frame_ultimate_skyship`）。
+- **第 5 章（S21–S25）—— 千以內三位數加減 ＋ 節約用水與省電**：
+  - 擴充 `place_value_blocks_svg.js` 加入 `10×10` 百格板（百格板＋十條＋個塊），循序練習整百加減、三位數不進位／進位加法（10 條十條進位成 1 片百格板）、不退位／退位減法（拆 1 片百格板為 10 條十條）與生活應用題，搭配節約用水／隨手關燈省電微漫畫（`ethics_water_01`，S24）及第 5 章 4 面護甲魔王戰（`boss_leak_bot`，S25）。
+- **第 6 章（S26–S30）—— 台灣錢幣（1/5/10/50/100 元）與找零 ＋ 誠實拾金不昧**：
+  - 新增互動錢幣包（`coin_purse_svg.js`），支援 `1/5/10/50/100` 元硬幣／紙鈔，第一鎖區分「合計要付多少元（＋）」與「付錢要找回多少元（−）」，第二鎖提供錢幣湊十與付款減價找零視覺輔助（涵蓋幣值換算、購物總價、付款找零與雜貨店應用題），搭配拾金不昧／誠實歸還遺失物微漫畫（`ethics_honesty_01`，S29）及第 6 章 4 面護甲魔王戰（`boss_coin_greed_mech`，S30）。
+- **第 7 章（S31–S35）—— 長度（公分／公尺）與直尺測量 ＋ 助人與團隊合作**：
+  - 新增互動直尺測量元件（`ruler_measure_svg.js`），涵蓋對齊 0 刻度拼接（`add`）、非 0 起點減法測量（`sub`）、兩條色帶長短比較求差（`cmp_diff`）與公尺換公分（`m_to_cm`，`1 公尺＝100 公分`），搭配幫助同學／團隊合作微漫畫（`ethics_teamwork_01`，S34）及第 7 章 4 面護甲魔王戰（`boss_stretch_mech`，S35）。
+- **第 8 章（S36–S40）—— 進階乘法與兩步驟生活應用題 ＋ 情緒調節／深呼吸**：
+  - 擴充 `group_array_svg.js` 支援乘法交換律、已知總數找幾組的缺因數題（`missing_mul`：`? × b = c`、`group_array_missing_v1`），以及精簡不超載的「先乘再加／先乘再減」兩步驟題（`mul_add`、`mul_sub`、`group_array_2step_v1`，維持兩鎖作答無多餘干擾），搭配生氣或緊張時深呼吸冷靜的情緒調節微漫畫（`ethics_emotion_01`，S39）及第 8 章 4 面護甲魔王戰（`boss_spiral_storm_mech`，S40）。
+- **第 9 章（S41–S45）—— 刻鐘／跨整點時鐘、餘數概念 ＋ 螢幕時間與網路安全**：
+  - 擴充 `clock_svg.js` 支援 `15/30/45` 分鐘刻鐘與跨整點經過時間（顯示目標整點虛線短針提示），並擴充 `group_array_svg.js` 呈現平分後仍有剩餘的餘數分籃與餘數托盤（`div_rem`、`group_basket_rem_v1`），搭配螢幕時間管理／網路安全自我保護微漫畫（`ethics_cybersafety_01`，S44）及第 9 章 4 面護甲魔王戰（`boss_screen_static_mech`，S45）。
+- **第 10 章（S46–S50）—— 等分與基礎分數（1/2、1/3、1/4）、尊重包容 ＋ 半程綜合總決戰**：
+  - 新增互動分數圖卡（`fraction_pie_svg.js`：圓形披薩／蛋糕 `fraction_pie_v1` 與長條圖 `fraction_bar_v1`），第一鎖辨識等分與分母（「平分成 2/3/4 等份」或「沒有平分」），第二鎖數出塗色份數或進行同分母比大小與平分應用題，搭配尊重差異與包容微漫畫（`ethics_respect_01`，S49），以及涵蓋三位數加減／錢幣、直尺／兩步驟／餘數、跨整點時鐘與分數的第 50 關 4 面護甲半程綜合魔王戰（`boss_prism_guardian_mech`），通關解鎖 **S50 傳奇 6 件套紙娃娃裝備**（`hat_legend_prism`、`goggles_legend_prism`、`vest_legend_prism`、`cape_legend_prism`、`badge_legend_prism`、`frame_legend_prism`）。
+- **後續擴展（S51–S100）**：持續延伸至多步驟應用題、專屬英文、日常品德與國文內容。
 
 ---
 
@@ -59,9 +71,9 @@
 
 ### 題庫結構、重試換題與存檔一致性
 
-- **三層正規化 Schema 與本機世界覆寫**：拆分 `curriculum_graph` → `challenge_slot` → `variant_pool`（不可變語意 ID、`active: false` 軟下架），搭配外部宣告式 `world_registry`（原創喵喵樹屋基地 6 位角色：米樂隊長＋波波／赤丸／橘寶／桃桃／芽芽、S1–S20 派任務過場節拍、4 位章節魔王、新場景與分層 SVG 裝備；家長可於 `.gitignore` 排除之 `world_registry/local/` 零改碼覆寫圖檔與 `names.json` 顯示名稱，英文音檔採職能代號不需重錄）與語系資料化 `LocalizedRichCue`（支援 `two_lock_math_v1`、`micro_comic_v1` 與雙色時鐘 `clock_face_v1`）。
-- **真人頭像紙娃娃穿戴系統**：家長可於 `/parent/enroll` 主動建檔每童至多 1 張靜態正面頭像（附 SVG 頭盔／護目鏡對位框，可選本機 OpenCV 卡通化濾鏡或原臉裁切，轉正並剝除 EXIF 存於 `data/avatars/`、`chmod 600`、排除於 DB 備份、`Cache-Control: private, no-store`，支援獨立刪除與一鍵全清）。通關 S1–S20 依序解鎖純點擊分層 SVG 裝備（`vehicle_frame`、`cape_back`、`uniform_body`、`eyewear`、`headgear`、`chest_badge`），並在 S20 解鎖終極救援裝備（`hat_ultimate_hero`、`frame_ultimate_skyship`）；過關當下提供單鍵立即穿戴，地圖上的裝備櫃則受「每輪 10 分鐘內限進 1 次、單次 ≤ 60 秒」護欄約束（答題期間零換裝）。
-- **參數化模板自動展開**：家長僅需維護 48 份參數化數學／品德模板（`content_src/templates/` 涵蓋 S1–S20 與 4 篇品德微漫畫），建置腳本（`tools/expand_and_validate.py`）於完全不使用 `eval()` 下確定性展開同構變體池並執行進退位邊界、`mul`/`div` 整除邊界、12 小時制 `clock_read` 經過時間算術、單複數文法、職能代號檢查（Role-Callsign Linter）、S5/S10/S15/S20 Boss 收斂性與音畫四向一致驗證。
+- **三層正規化 Schema 與本機世界覆寫**：拆分 `curriculum_graph` → `challenge_slot` → `variant_pool`（保留 S1–S20 不可變語意 ID 確保既有 `learning.db` 於 S20 通關後無縫解鎖 S21、`active: false` 軟下架），搭配外部宣告式 `world_registry`（原創喵喵樹屋基地 6 位角色：米樂隊長＋波波／赤丸／橘寶／桃桃／芽芽、S1–S50 派任務過場節拍 `beat_s1_01`–`beat_s50_01`、10 位章節魔王、10 個新場景與分層 SVG 裝備；家長可於 `.gitignore` 排除之 `world_registry/local/` 零改碼覆寫圖檔與 `names.json` 顯示名稱，英文音檔採職能代號不需重錄）與語系資料化 `LocalizedRichCue`（支援 `two_lock_math_v1`、`clock_face_v1`、`fraction_v1` 與 `micro_comic_v1`）。
+- **真人頭像紙娃娃穿戴系統**：家長可於 `/parent/enroll` 主動建檔每童至多 1 張靜態正面頭像（附 SVG 頭盔／護目鏡對位框，可選本機 OpenCV 卡通化濾鏡或原臉裁切，轉正並剝除 EXIF 存於 `data/avatars/`、`chmod 600`、排除於 DB 備份、`Cache-Control: private, no-store`，支援獨立刪除與一鍵全清）。通關 S1–S50 依序解鎖純點擊分層 SVG 裝備（`vehicle_frame`、`cape_back`、`uniform_body`、`eyewear`、`headgear`、`chest_badge`），包含 S20 終極裝備（`hat_ultimate_hero`、`frame_ultimate_skyship`）及 S50 通關解鎖的**傳奇 6 件套紙娃娃裝備**（`hat_legend_prism`、`goggles_legend_prism`、`vest_legend_prism`、`cape_legend_prism`、`badge_legend_prism`、`frame_legend_prism`）；過關當下提供單鍵立即穿戴，地圖上的裝備櫃則受「每輪 10 分鐘內限進 1 次、單次 ≤ 60 秒」護欄約束（答題期間零換裝）。
+- **參數化模板自動展開**：家長僅需維護 116 份參數化數學／時鐘／分數／品德模板（`content_src/templates/` 涵蓋 S1–S50 與 10 篇品德微漫畫，展開為 132 個格位與 650 個不重複變體），建置腳本（`tools/expand_and_validate.py`）於完全不使用 `eval()` 下確定性展開同構變體池並執行二／三位數進退位邊界、`mul`/`div`/`div_rem`/`missing_mul`/`mul_add`/`mul_sub`/`m_to_cm` 算術邊界、12 小時制 `clock_read` 跨整點經過時間算術、中文「X分之Y」與英文「Y/X」分數四向驗證、單複數文法、職能代號檢查（Role-Callsign Linter）、世界資產引用交叉檢查，以及 S5–S50 全 10 位魔王戰收斂性驗證。
 - **伺服器權威狀態、活躍計時與 10 分鐘護眼輪流制**：
   - SQLite WAL 依 `profile_id` 隔離三表（`variant_exposure`、具 `boss_frame`＋`recharge_frame` 雙框架之 `active_encounter_checkpoint`、`daily_usage_ledger`）。
   - 後端確定性 Shuffle-Bag（依雙胞胎帳號 `SHA-256` 種子錯開首題與選項順序）防互抄並確保重試永不重複上一題。
@@ -101,9 +113,9 @@ happy-learning/
 │   └── vision/                  # 僅 M2 載入之隔離監督器、spawn worker、enroll_helper、AttentionEngine
 ├── content_src/                 # 題庫源檔、課程圖、BpmfIVS 字典與資產清單
 │   ├── assets_manifest.json     # 外部字型、字典與視覺模型之宣告式 URL 與校驗碼
-│   ├── curriculum_v1.json       # S1–S20 四章節關卡拓樸、格位、解鎖依賴與獎勵裝備 ID
+│   ├── curriculum_v1.json       # S1–S50 十章節關卡拓樸、格位、解鎖依賴與獎勵裝備 ID
 │   ├── dict/                    # base_charset_tw_g2.txt, bpmfvs_map.json, polyphone_watchlist.json
-│   └── templates/               # 參數化數學 math_s1..s20 與 4 篇品德微漫畫模板（共 48 份）
+│   └── templates/               # 參數化數學／時鐘／分數與 10 篇品德微漫畫模板（共 116 份）
 ├── world_registry/              # 原創喵喵樹屋角色、派任務過場、裝備與佔位 SVG/WAV 資產
 │   └── assets/                  # 統一規格 SVG（512x512 角色/場景/裝備 與 128x128 道具）及佔位 WAV 音效
 ├── tools/                       # 離線內容建置管線
@@ -193,24 +205,24 @@ happy-learning/
    ```
    *（支援 `--dry-run` 預覽下載清單或 `--force` 強制重新下載。）*
 
-3. **建置並切換不可變內容包（`content_packs/v1.1.0/` 與 `content_packs/active_pack.json`）：**
+3. **建置並切換不可變內容包（`content_packs/v1.2.0/` 與 `content_packs/active_pack.json`，統計：`stages: 50`、`slots: 132`、`pools: 116`、`variants: 650`）：**
 
    - **離線／無金鑰開發建置（`--mock-silence`）：**
      ```bash
-     python -m tools.build_pack --version v1.1.0 --mock-silence
+     python -m tools.build_pack --version v1.2.0 --mock-silence
      ```
-     確定性展開並驗證 S1–S20 全部題目模板、編譯與校驗 WOFF2 字型（若本機已有 `content_src/fonts/BpmfGenSenRounded-Regular.ttf` 則產出 `font_source: "BpmfGenSenRounded-Regular"` 且 `ivs_verified: true`，否則產生經 `cmap` 驗證的 `fallback_stub` WOFF2）、透過 `ffmpeg` 合成規格一致的靜音 AAC-LC `.m4a` 音檔，並原子切換 `content_packs/active_pack.json`。
+     確定性展開並驗證 S1–S50 全部題目模板、編譯與校驗 WOFF2 字型（若本機已有 `content_src/fonts/BpmfGenSenRounded-Regular.ttf` 則產出 `font_source: "BpmfGenSenRounded-Regular"` 且 `ivs_verified: true`，否則產生經 `cmap` 驗證的 `fallback_stub` WOFF2）、透過 `ffmpeg` 合成規格一致的靜音 AAC-LC `.m4a` 音檔，並原子切換 `content_packs/active_pack.json`。
    - **嚴格直式注音字型驗證（搭配本機 `BpmfGenSenRounded-Regular.ttf`）：**
      ```bash
      python -m tools.compile_bpmf_font --strict
      ```
    - **嚴格正式建置（須已下載真實 `BpmfGenSenRounded-Regular.ttf` 並設定 Gemini TTS 環境變數）：**
      ```bash
-     python -m tools.build_pack --version v1.1.0 --strict
+     python -m tools.build_pack --version v1.2.0 --strict
      ```
    - **秒級回滾至既有已驗證版本：**
      ```bash
-     python -m tools.build_pack --rollback v1.1.0
+     python -m tools.build_pack --rollback v1.2.0
      ```
 
 ### 資料庫初始化與管理 CLI（`app.cli`）
@@ -289,9 +301,9 @@ python -m app.cli preflight
 
 ### 家長與開發者管理路由
 
-- **`/parent/status`**（PIN 保護，15 分鐘 `parent_session` Cookie）：雙胞胎獨立診斷分頁（第一鎖首次正確率、第二鎖計算秒數、0–100 EMA 專注分數、盲猜統計、刷臉稽核分數，以及 **S1–S20 分章節學習進度**——支援切換第 1–4 章查看各章通關數、星等與平均獨立解題率）、系統健康燈號（TLS 憑證剩餘天數、字型來源與 IVS 驗證、音檔數量、備份數量）、`VISION_ENABLED` 開關、單輪護眼上限（10 分鐘／30 分鐘）、今日加時解鎖（`unlock_today`）、5 分鐘有效 6 位數裝置配對碼，以及脫敏 JSON／CSV 匯出。
+- **`/parent/status`**（PIN 保護，15 分鐘 `parent_session` Cookie）：雙胞胎獨立診斷分頁（第一鎖首次正確率、第二鎖計算秒數、0–100 EMA 專注分數、盲猜統計、刷臉稽核分數，以及 **S1–S50 分章節學習進度**——以 5×2 章節分頁切換第 1–10 章查看各章通關數、星等與平均獨立解題率）、系統健康燈號（TLS 憑證剩餘天數、字型來源與 IVS 驗證、音檔數量、備份數量）、`VISION_ENABLED` 開關、單輪護眼上限（10 分鐘／30 分鐘）、今日加時解鎖（`unlock_today`）、5 分鐘有效 6 位數裝置配對碼，以及脫敏 JSON／CSV 匯出。
 - **`/parent/enroll`**（PIN 保護）：60 秒相機校準預覽（`calibration_mode`）、SVG 頭盔／護目鏡對位框、每童 5–10 張刷臉特徵註冊至 `data/biometrics.db`、每童至多 1 張靜態紙娃娃頭像上傳（`cartoon`／`original`＋`cx`/`cy`/`scale`/`rot_deg` 微調滑桿）存於 `data/avatars/`，以及獨立 `DELETE` 生物特徵、`DELETE` 紙娃娃頭像與一鍵全部清除按鈕。
-- **`/dev/font-audit`**（PIN 保護）：檢視 S1–S20 全部直式注音（`BpmfIVS`）字串（含 `clock_face_v1` 面板與標題）、破音字觀察清單與 `world_registry/local/names.json` 本機覆寫字元之實際字型渲染。
+- **`/dev/font-audit`**（PIN 保護）：檢視 S1–S50 全部直式注音（`BpmfIVS`）字串（含 `two_lock_math_v1`、`clock_face_v1`、`fraction_v1` 與 `micro_comic_v1` 面板與標題）、破音字觀察清單與 `world_registry/local/names.json` 本機覆寫字元之實際字型渲染。
 
 ### 驗證、程式碼檢查、型別檢查與測試
 

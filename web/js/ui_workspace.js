@@ -1101,18 +1101,24 @@ class WorkspaceApp {
 
   _renderStageMap(mainEl) {
     const CHAPTER_TITLES = [
-      "第 1 章・暖身與 20 以內加減",
-      "第 2 章・100 以內加減與輕聲",
-      "第 3 章・九九乘法與安全保護",
-      "第 4 章・時鐘平分與總決戰",
+      "第 1 章・20以內加減",
+      "第 2 章・100以內加減",
+      "第 3 章・九九乘法",
+      "第 4 章・時鐘與平分",
+      "第 5 章・千以內加減",
+      "第 6 章・錢幣與找零",
+      "第 7 章・長度與公分",
+      "第 8 章・乘法兩步驟",
+      "第 9 章・跨整點餘數",
+      "第 10 章・分數與總挑戰",
     ];
     const stages = [...(this.stageManifest?.stages || [])].sort((a, b) => a.order - b.order);
     const chapterOf = (stg) => {
       const explicit = Number(stg?.chapter);
-      if (explicit >= 1 && explicit <= 4) return explicit;
-      return Math.max(1, Math.min(4, Math.ceil((Number(stg?.order) || 1) / 5)));
+      if (explicit >= 1 && explicit <= 10) return explicit;
+      return Math.max(1, Math.min(10, Math.ceil((Number(stg?.order) || 1) / 5)));
     };
-    const chapters = { 1: [], 2: [], 3: [], 4: [] };
+    const chapters = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [], 8: [], 9: [], 10: [] };
     for (const stg of stages) {
       chapters[chapterOf(stg)].push(stg);
     }
@@ -1155,7 +1161,7 @@ class WorkspaceApp {
         </div>
 
         <div class="mq-chapter-tabs" role="tablist" aria-label="救援章節分頁">
-          ${[1, 2, 3, 4]
+          ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
             .map((ch) => {
               const chStages = chapters[ch] || [];
               const clearedCount = chStages.filter(
@@ -1200,7 +1206,7 @@ class WorkspaceApp {
                       <span class="mq-stars">${esc(starText)}</span>
                     </div>
                     <div class="mq-stage-title-row">
-                      <h2 style="margin:0;font-size:1.1rem;line-height:1.35;">${esc(stg.title_zh)}</h2>
+                      <h2 style="margin:0;font-size:1.05rem;line-height:1.35;min-width:0;overflow-wrap:anywhere;">${esc(stg.title_zh)}</h2>
                       <div class="mq-stage-zh zh-vertical" data-testid="stage-zh-${esc(stg.stage_id)}">${formatVerticalZhHtml(stg.title_ivs || stg.title_zh)}</div>
                     </div>
                   </div>
@@ -1236,7 +1242,7 @@ class WorkspaceApp {
     mainEl.querySelectorAll("[data-chapter-tab]").forEach((tabBtn) => {
       tabBtn.addEventListener("pointerup", () => {
         const nextCh = Number(tabBtn.dataset.chapterTab);
-        if (nextCh >= 1 && nextCh <= 4 && nextCh !== this.activeChapter) {
+        if (nextCh >= 1 && nextCh <= 10 && nextCh !== this.activeChapter) {
           this.activeChapter = nextCh;
           this.render();
         }
@@ -1328,11 +1334,12 @@ class WorkspaceApp {
 
     const panels = this.currentVariant?.story_panels || [];
     if (panels.length > 0) {
+      const itype = this.currentVariant?.interaction_type;
       renderStoryPanels(mainEl.querySelector("#story-slot"), {
         panels,
         worldManifest: this.worldManifest || {},
         subtitleLit: this.subtitleLit,
-        hideCountPill: this.currentVariant?.interaction_type === "clock_face_v1",
+        hideCountPill: itype === "clock_face_v1" || itype === "fraction_v1",
         onReplayCue: (cue) => this._replayActiveCue(cue),
       });
     }

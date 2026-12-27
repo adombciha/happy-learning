@@ -30,5 +30,53 @@
     "name_ivs": "時光飛龍機",
     "hp_max": 4,
     "asset_path": "bosses/boss_time_dragon_mech.svg"
+  },
+  "boss_leak_bot": {
+    "boss_id": "boss_leak_bot",
+    "stage_id": "stg_math_boss_ch5_025",
+    "name_zh": "浪費漏水怪",
+    "name_ivs": "浪費漏水怪",
+    "hp_max": 4,
+    "asset_path": "bosses/boss_leak_bot.svg"
+  },
+  "boss_coin_greed_mech": {
+    "boss_id": "boss_coin_greed_mech",
+    "stage_id": "stg_math_boss_ch6_030",
+    "name_zh": "貪心投幣機",
+    "name_ivs": "貪心投幣機",
+    "hp_max": 4,
+    "asset_path": "bosses/boss_coin_greed_mech.svg"
+  },
+  "boss_stretch_mech": {
+    "boss_id": "boss_stretch_mech",
+    "stage_id": "stg_math_boss_ch7_035",
+    "name_zh": "伸縮怪獸機",
+    "name_ivs": "伸縮怪獸機",
+    "hp_max": 4,
+    "asset_path": "bosses/boss_stretch_mech.svg"
+  },
+  "boss_spiral_storm_mech": {
+    "boss_id": "boss_spiral_storm_mech",
+    "stage_id": "stg_math_boss_ch8_040",
+    "name_zh": "暴風螺旋機",
+    "name_ivs": "暴風螺旋機",
+    "hp_max": 4,
+    "asset_path": "bosses/boss_spiral_storm_mech.svg"
+  },
+  "boss_screen_static_mech": {
+    "boss_id": "boss_screen_static_mech",
+    "stage_id": "stg_math_boss_ch9_045",
+    "name_zh": "螢幕迷幻怪",
+    "name_ivs": "螢幕迷幻怪",
+    "hp_max": 4,
+    "asset_path": "bosses/boss_screen_static_mech.svg"
+  },
+  "boss_prism_guardian_mech": {
+    "boss_id": "boss_prism_guardian_mech",
+    "stage_id": "stg_math_boss_halfway_050",
+    "name_zh": "稜鏡守護機",
+    "name_ivs": "稜鏡守護機",
+    "hp_max": 4,
+    "asset_path": "bosses/boss_prism_guardian_mech.svg"
   }
 }

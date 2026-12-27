@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="pizza">
+  <circle cx="64" cy="64" r="40" fill="#FCD34D" stroke="#92400E" stroke-width="5"/><path d="M64 64 L64 24 A40 40 0 0 1 104 64 Z" fill="#FB7185" stroke="#92400E" stroke-width="4"/><line x1="64" y1="24" x2="64" y2="104" stroke="#92400E" stroke-width="3"/><line x1="24" y1="64" x2="104" y2="64" stroke="#92400E" stroke-width="3"/>
+</svg>

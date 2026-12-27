@@ -56,8 +56,10 @@ from tools.expand_and_validate import (
     lint_singular_plural,
     validate_boss_convergence,
     validate_clock_variant,
+    validate_fraction_variant,
     validate_math_variant,
     validate_mission_dispatch_cues,
+    validate_world_asset_references,
 )
 from tools.generate_placeholder_assets import generate_all_placeholders
 
@@ -66,35 +68,50 @@ CONTENT_SRC = REPO_ROOT / "content_src"
 WORLD_DIR = REPO_ROOT / "world_registry"
 
 
-def test_expand_and_validate_all_s1_s20_and_boss_convergence() -> None:
+def test_expand_and_validate_all_s1_s50_and_boss_convergence() -> None:
     expanded = expand_and_validate_all(CONTENT_SRC, WORLD_DIR)
     stages = expanded["curriculum_graph"]["stages"]
-    assert len(stages) == 20
-    assert len(expanded["pools"]) == 48
-    assert len(expanded["slots"]) == 54
+    assert len(stages) == 50
+    assert len(expanded["pools"]) == 116
+    assert len(expanded["slots"]) == 132
 
-    # S6 must unlock directly after S5 for 100% learning.db backward compatibility
+    # S6 must unlock directly after S5 and S21 directly after S20 for learning.db compatibility
     s6 = next(s for s in stages if s["stage_id"] == "stg_math_add2d_nocarry_006")
     assert s6["unlock_after_stage_id"] == "stg_math_boss_005"
+    s21 = next(s for s in stages if s["stage_id"] == "stg_math_add3d_hundreds_021")
+    assert s21["unlock_after_stage_id"] == "stg_math_boss_final_020"
+    assert s21["chapter"] == 5
 
-    # S4, S9, S14, S19 must include their respective ethics micro-comics
+    # S4, S9, S14, S19, S24, S29, S34, S39, S44, S49 must include their ethics micro-comics
     expected_ethics = {
         "stg_math_cmp_eco_004": "pool_ethics_eco_01",
         "stg_math_2d_quiet_009": "pool_ethics_quiet_01",
         "stg_math_mul_safety_014": "pool_ethics_safety_01",
         "stg_math_daily_traffic_019": "pool_ethics_traffic_01",
+        "stg_math_3d_water_024": "pool_ethics_water_01",
+        "stg_math_coin_honesty_029": "pool_ethics_honesty_01",
+        "stg_math_len_m_team_034": "pool_ethics_teamwork_01",
+        "stg_math_mul_2step_emotion_039": "pool_ethics_emotion_01",
+        "stg_math_time_cyber_044": "pool_ethics_cybersafety_01",
+        "stg_frac_share_respect_049": "pool_ethics_respect_01",
     }
     for stage_id, comic_pool in expected_ethics.items():
         stg = next(s for s in stages if s["stage_id"] == stage_id)
         stg_pools = {slot["pool_ref"] for slot in stg["slots"]}
         assert comic_pool in stg_pools, stage_id
 
-    # S5, S10, S15, S20 must all have 4 boss_armor slots with valid recharge_pool_ref
+    # All 10 boss stages (S5..S50) must have 4 boss_armor slots with valid recharge_pool_ref
     for boss_stage_id in (
         "stg_math_boss_005",
         "stg_math_boss_ch2_010",
         "stg_math_boss_ch3_015",
         "stg_math_boss_final_020",
+        "stg_math_boss_ch5_025",
+        "stg_math_boss_ch6_030",
+        "stg_math_boss_ch7_035",
+        "stg_math_boss_ch8_040",
+        "stg_math_boss_ch9_045",
+        "stg_math_boss_halfway_050",
     ):
         bstg = next(s for s in stages if s["stage_id"] == boss_stage_id)
         armor_slots = [slot for slot in bstg["slots"] if slot["slot_kind"] == "boss_armor"]
@@ -106,9 +123,26 @@ def test_expand_and_validate_all_s1_s20_and_boss_convergence() -> None:
     assert s20["slots"][3]["interaction_type"] == "clock_face_v1"
     assert {"hat_ultimate_hero", "frame_ultimate_skyship"}.issubset(set(s20["reward_part_ids"]))
 
-    # Every math & clock pool has >= 4 variants (target 6-8) with unique canonical_signatures
+    # S50 comprehensive boss covers math, clock, fraction & unlocks 6-piece legendary prism set
+    s50 = next(s for s in stages if s["stage_id"] == "stg_math_boss_halfway_050")
+    assert [sl["interaction_type"] for sl in s50["slots"]] == [
+        "two_lock_math_v1",
+        "two_lock_math_v1",
+        "clock_face_v1",
+        "fraction_v1",
+    ]
+    assert {
+        "hat_legend_prism",
+        "goggles_legend_prism",
+        "vest_legend_prism",
+        "cape_legend_prism",
+        "badge_legend_prism",
+        "frame_legend_prism",
+    }.issubset(set(s50["reward_part_ids"]))
+
+    # Every math, clock, and fraction pool has >= 6 variants with unique canonical_signatures
     for pool_id, pool in expanded["pools"].items():
-        if pool["interaction_type"] in ("two_lock_math_v1", "clock_face_v1"):
+        if pool["interaction_type"] in ("two_lock_math_v1", "clock_face_v1", "fraction_v1"):
             assert len(pool["variants"]) >= 6, pool_id
             sigs = [
                 (v["canonical_signature"][0], tuple(v["canonical_signature"][1]))
@@ -116,9 +150,10 @@ def test_expand_and_validate_all_s1_s20_and_boss_convergence() -> None:
             ]
             assert len(set(sigs)) == len(sigs), f"Duplicate signature in {pool_id}"
 
-    # All 20 mission dispatch beats present
-    for idx in range(1, 21):
+    # All 50 mission dispatch beats present and all world asset references valid
+    for idx in range(1, 51):
         assert f"beat_s{idx}_01" in expanded["mission_dispatch"]
+    validate_world_asset_references(expanded["curriculum_graph"], expanded["pools"], WORLD_DIR)
 
 
 def test_mul_div_clock_expansion_and_four_way_errors() -> None:
@@ -815,3 +850,116 @@ def test_fetch_assets_zip_member_and_errors(tmp_path: Path) -> None:
     live = fetch_from_manifest(manifest_file, root_dir=tmp_path)
     assert live[0]["status"] == "downloaded"
     assert (tmp_path / "fonts" / "font.ttf").read_bytes() == payload
+
+
+def test_v12_operators_fraction_four_way_and_world_asset_checks(tmp_path: Path) -> None:
+    # 1. Explicit arithmetic for new V1.2.0 operators (no eval())
+    assert compute_math_answer("m_to_cm", 2, 35) == 235
+    assert compute_math_answer("missing_mul", 18, 3) == 6
+    assert compute_math_answer("mul_add", 3, 4, 5) == 17
+    assert compute_math_answer("mul_sub", 4, 5, 3) == 17
+    assert compute_math_answer("div_rem", 17, 5) == 2
+
+    with pytest.raises(ContentValidationError, match="m_to_cm bounds"):
+        compute_math_answer("m_to_cm", 1, 100)
+    with pytest.raises(ContentValidationError, match="missing_mul"):
+        compute_math_answer("missing_mul", 19, 3)
+    with pytest.raises(ContentValidationError, match="mul_add"):
+        compute_math_answer("mul_add", 3, 4, 0)
+    with pytest.raises(ContentValidationError, match="mul_sub"):
+        compute_math_answer("mul_sub", 2, 3, 6)
+    with pytest.raises(ContentValidationError, match="div_rem"):
+        compute_math_answer("div_rem", 12, 4)
+
+    # 2. Canonical signatures for new 2-op, 3-op, and fraction operators
+    assert canonical_signature("m_to_cm", [3, 45]) == ("m_to_cm", [3, 45])
+    assert canonical_signature("missing_mul", [24, 6]) == ("missing_mul", [24, 6])
+    assert canonical_signature("div_rem", [14, 4]) == ("div_rem", [14, 4])
+    assert canonical_signature("mul_add", [3, 5, 2]) == ("mul_add", [3, 5, 2])
+    assert canonical_signature("mul_sub", [4, 6, 3]) == ("mul_sub", [4, 6, 3])
+    assert canonical_signature("fraction_identify", [3, 4]) == ("fraction_identify", [3, 4])
+    assert canonical_signature("fraction_compare", [1, 3, 4]) == (
+        "fraction_compare",
+        [1, 3, 4],
+    )
+
+    expanded = expand_and_validate_all(CONTENT_SRC, WORLD_DIR)
+
+    # 3. 3-digit add/sub bounds <= 999
+    for pool_id in ("pool_s21_01", "pool_s22_02", "pool_s23_02"):
+        for var in expanded["pools"][pool_id]["variants"]:
+            validate_math_variant(var)
+            assert 0 <= int(var["payload"]["answer"]) <= 999
+
+    # 4. Validate new operators in live v1.2.0 pools & negative 4-way checks
+    for pool_id in ("pool_s34_01", "pool_s37_01", "pool_s38_01", "pool_s39_01", "pool_s43_01"):
+        for var in expanded["pools"][pool_id]["variants"]:
+            validate_math_variant(var)
+
+    # Negative: missing_mul swapped operands in en_text rejected
+    mm_var = copy.deepcopy(expanded["pools"]["pool_s37_01"]["variants"][0])
+    ma, mb = mm_var["payload"]["operands"]
+    bad_mm = copy.deepcopy(mm_var)
+    bad_mm["payload"]["en_text"] = f"{mb} treats, {ma} in each group."
+    with pytest.raises(ContentValidationError, match="4-way mismatch en_text"):
+        validate_math_variant(bad_mm)
+
+    # Negative: 3-operand mul_add mismatch in story_panels & zh_tw
+    madd_var = copy.deepcopy(expanded["pools"]["pool_s38_01"]["variants"][0])
+    bad_madd_panels = copy.deepcopy(madd_var)
+    bad_madd_panels["story_panels"][2]["count"] = 99
+    with pytest.raises(ContentValidationError, match="story_panels counts"):
+        validate_math_variant(bad_madd_panels)
+
+    bad_madd_zh = copy.deepcopy(madd_var)
+    bad_madd_zh["payload"]["zh_tw"] = "先算1組1個再加1個"
+    with pytest.raises(ContentValidationError, match="4-way mismatch zh_tw"):
+        validate_math_variant(bad_madd_zh)
+
+    # Negative: div_rem remainder mismatch
+    rem_var = copy.deepcopy(expanded["pools"]["pool_s43_01"]["variants"][0])
+    bad_rem = copy.deepcopy(rem_var)
+    bad_rem["payload"]["visual_groups"] = [
+        rem_var["payload"]["operands"][1],
+        rem_var["payload"]["operands"][0],
+    ]
+    with pytest.raises(ContentValidationError, match="4-way mismatch visual_groups"):
+        validate_math_variant(bad_rem)
+
+    # 5. Fraction identify & compare + Mandarin "X分之Y" 4-way validation
+    frac_id = copy.deepcopy(expanded["pools"]["pool_s46_01"]["variants"][0])
+    validate_fraction_variant(frac_id)
+
+    bad_frac_zh = copy.deepcopy(frac_id)
+    bad_frac_zh["payload"]["zh_tw"] = "塗色佔了3分之1，這是多少？"
+    with pytest.raises(ContentValidationError, match="fraction 4-way mismatch"):
+        validate_fraction_variant(bad_frac_zh)
+
+    frac_cmp = copy.deepcopy(expanded["pools"]["pool_s47_01"]["variants"][0])
+    validate_fraction_variant(frac_cmp)
+
+    bad_frac_goal = copy.deepcopy(frac_cmp)
+    bad_frac_goal["payload"]["compare_goal"] = (
+        "smaller" if bad_frac_goal["payload"]["compare_goal"] == "bigger" else "bigger"
+    )
+    with pytest.raises(ContentValidationError, match="compare lock2_answer mismatch"):
+        validate_fraction_variant(bad_frac_goal)
+
+    # 6. Boss convergence negative test on Ch10 S50 boss
+    bad_curr = copy.deepcopy(expanded["curriculum_graph"])
+    s50 = next(s for s in bad_curr["stages"] if s["stage_id"] == "stg_math_boss_halfway_050")
+    s50["slots"][3]["recharge_pool_ref"] = "pool_s46_01"  # fraction_v1 not allowed for recharge
+    with pytest.raises(ContentValidationError, match="two_lock_math_v1"):
+        validate_boss_convergence(bad_curr, expanded["pools"])
+
+    # 7. World asset reference negative checks (missing item SVG & missing boss_id)
+    tmp_world = tmp_path / "world_check"
+    shutil.copytree(WORLD_DIR, tmp_world)
+    (tmp_world / "assets" / "items" / "pizza.svg").unlink()
+    with pytest.raises(ContentValidationError, match="missing item SVG"):
+        validate_world_asset_references(expanded["curriculum_graph"], expanded["pools"], tmp_world)
+
+    bad_stage_curr = copy.deepcopy(expanded["curriculum_graph"])
+    bad_stage_curr["stages"][49]["boss_id"] = "boss_nonexistent_050"
+    with pytest.raises(ContentValidationError, match="unknown boss_id"):
+        validate_world_asset_references(bad_stage_curr, expanded["pools"], WORLD_DIR)

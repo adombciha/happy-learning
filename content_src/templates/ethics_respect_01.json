@@ -1,0 +1,194 @@
+{
+  "template_id": "ethics_respect_01",
+  "pool_id": "pool_ethics_respect_01",
+  "concept_id": "ethics_respect_inclusion",
+  "interaction_type": "micro_comic_v1",
+  "variants": [
+    {
+      "variant_id": "v_ethics_respect_001",
+      "pool_id": "pool_ethics_respect_01",
+      "active": true,
+      "story_panels": [
+        {
+          "partner_id": "eco_green",
+          "item_id": "pizza",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_respect_panel_01",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "A new classmate joins lunch.",
+              "zh_tw": {
+                "plain": "新同學來一起吃午餐。",
+                "ivs": "新同學來一起吃午餐。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "eco_green",
+          "item_id": "cake",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_respect_panel_02",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Everyone likes different flavors.",
+              "zh_tw": {
+                "plain": "大家喜歡的口味不同。",
+                "ivs": "大家喜歡的口味不同。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "eco_green",
+          "item_id": "star",
+          "count": 1,
+          "cue": {
+            "cue_role": "prompt",
+            "audio": {
+              "asset_id": "aud_respect_panel_03",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "How should Eco Cat greet them?",
+              "zh_tw": {
+                "plain": "我們怎麼對待新朋友？",
+                "ivs": "我們怎麼對待新朋友？"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        }
+      ],
+      "payload": {
+        "panels": [
+          {
+            "partner_id": "eco_green",
+            "item_id": "pizza",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_respect_panel_01",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "A new classmate joins lunch.",
+                "zh_tw": {
+                  "plain": "新同學來一起吃午餐。",
+                  "ivs": "新同學來一起吃午餐。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "eco_green",
+            "item_id": "cake",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_respect_panel_02",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Everyone likes different flavors.",
+                "zh_tw": {
+                  "plain": "大家喜歡的口味不同。",
+                  "ivs": "大家喜歡的口味不同。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "eco_green",
+            "item_id": "star",
+            "count": 1,
+            "cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_respect_panel_03",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "How should Eco Cat greet them?",
+                "zh_tw": {
+                  "plain": "我們怎麼對待新朋友？",
+                  "ivs": "我們怎麼對待新朋友？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          }
+        ],
+        "question_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_respect_question_01",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which choice shows respect?",
+            "zh_tw": {
+              "plain": "選哪個是尊重與包容？",
+              "ivs": "選哪個是尊重與包容？"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "options": [
+          {
+            "option_id": "opt_welcome_share",
+            "label_en": "Smile and share a seat",
+            "label_zh": "微笑歡迎並一起坐",
+            "label_ivs": "微笑歡迎並一起坐",
+            "icon_item_id": "pizza"
+          },
+          {
+            "option_id": "opt_laugh_exclude",
+            "label_en": "Laugh at their lunch",
+            "label_zh": "取笑別人的口味不同",
+            "label_ivs": "取笑別人的口味不同",
+            "icon_item_id": "cake"
+          }
+        ],
+        "correct_option_id": "opt_welcome_share",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_respect_closure_01",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great! Kindness welcomes everyone.",
+            "zh_tw": {
+              "plain": "尊重包容大家真好棒！",
+              "ivs": "尊重包容大家真好棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

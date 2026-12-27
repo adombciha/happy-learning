@@ -1,0 +1,54 @@
+{
+  "template_id": "math_s50_04",
+  "pool_id": "pool_s50_04",
+  "concept_id": "frac_boss_s50",
+  "interaction_type": "fraction_v1",
+  "mode": "identify",
+  "layout_frame": "fraction_pie_v1",
+  "min_pool_k": 6,
+  "partner_id": "eco_green",
+  "partner_callsign": "Eco Cat",
+  "item_id": "pizza",
+  "panel_templates_by_mode": {
+    "identify": [
+      {
+        "en": "Eco Cat slices the prism pizza.",
+        "zh_plain": "披薩平分成幾等份呢？",
+        "zh_ivs": "披薩平分成幾等份呢？"
+      },
+      {
+        "en": "Count the shaded pizza parts.",
+        "zh_plain": "數一數看塗色有幾份？",
+        "zh_ivs": "數\udb40\udde1一數\udb40\udde1看塗色有幾份？"
+      }
+    ],
+    "compare": [
+      {
+        "en": "Eco Cat compares two cake bars.",
+        "zh_plain": "兩條蛋糕平分幾等份？",
+        "zh_ivs": "兩條蛋糕平分幾等份？"
+      },
+      {
+        "en": "Compare the shaded cake bars.",
+        "zh_plain": "比一比看塗色長條喔！",
+        "zh_ivs": "比一比看塗色長條喔！"
+      }
+    ]
+  },
+  "payload_en_templates_by_mode": {
+    "identify": "Eco Cat shades {frac_en} of the pizza.",
+    "compare": "Compare {frac_en} and {cfrac_en}, which is {goal_en}?"
+  },
+  "payload_zh_templates_by_mode": {
+    "identify": "塗色部分佔了{frac_zh}，這是幾分之幾？",
+    "compare": "比較{frac_zh}和{cfrac_zh}，哪一個{goal_zh}？"
+  },
+  "cases": [
+    {"mode": "identify", "layout_frame": "fraction_pie_v1", "item_id": "pizza", "numerator": 1, "denominator": 2},
+    {"mode": "identify", "layout_frame": "fraction_pie_v1", "item_id": "pizza", "numerator": 2, "denominator": 3},
+    {"mode": "identify", "layout_frame": "fraction_bar_v1", "item_id": "cake", "numerator": 3, "denominator": 4},
+    {"mode": "compare", "layout_frame": "fraction_pie_v1", "item_id": "pizza", "numerator": 1, "compare_numerator": 2, "denominator": 3, "compare_goal": "bigger"},
+    {"mode": "compare", "layout_frame": "fraction_bar_v1", "item_id": "cake", "numerator": 3, "compare_numerator": 1, "denominator": 4, "compare_goal": "smaller"},
+    {"mode": "compare", "layout_frame": "fraction_bar_v1", "item_id": "cake", "numerator": 2, "compare_numerator": 4, "denominator": 4, "compare_goal": "bigger"}
+  ]
+}

@@ -79,6 +79,12 @@ def _boss_svg(name: str, boss_id: str = "boss_litter_mech") -> str:
         "boss_noise_bot": ("#FFF7ED", "#FED7AA", "#FB923C", "#FACC15"),
         "boss_maze_drone": ("#F5F3FF", "#DDD6FE", "#8B5CF6", "#F472B6"),
         "boss_time_dragon_mech": ("#FEFCE8", "#FEF08A", "#F59E0B", "#EF4444"),
+        "boss_leak_bot": ("#ECFEFF", "#A5F3FC", "#06B6D4", "#3B82F6"),
+        "boss_coin_greed_mech": ("#FEF9C3", "#FDE047", "#D97706", "#FACC15"),
+        "boss_stretch_mech": ("#ECFDF5", "#A7F3D0", "#10B981", "#F59E0B"),
+        "boss_spiral_storm_mech": ("#F0F9FF", "#BAE6FD", "#0284C7", "#EC4899"),
+        "boss_screen_static_mech": ("#EFF6FF", "#BFDBFE", "#3B82F6", "#A855F7"),
+        "boss_prism_guardian_mech": ("#FDF4FF", "#F5D0FE", "#9333EA", "#F43F5E"),
     }
     bg, halo, chassis, gem = palettes.get(
         boss_id, ("#EEF2FF", "#C7D2FE", "#94A3B8", "#38BDF8")
@@ -102,6 +108,44 @@ def _boss_svg(name: str, boss_id: str = "boss_litter_mech") -> str:
             'stroke="#334155" stroke-width="6"/>'
             '<path d="M402 156 L454 106 L384 210 Z" fill="#FDE047" '
             'stroke="#334155" stroke-width="6"/>'
+        )
+    elif boss_id == "boss_leak_bot":
+        extra = (
+            '<path d="M100 220 Q80 260 100 280 Q120 260 100 220 Z" fill="#38BDF8" '
+            'stroke="#0284C7" stroke-width="5"/>'
+            '<path d="M412 220 Q392 260 412 280 Q432 260 412 220 Z" fill="#38BDF8" '
+            'stroke="#0284C7" stroke-width="5"/>'
+        )
+    elif boss_id == "boss_coin_greed_mech":
+        extra = (
+            '<circle cx="102" cy="196" r="26" fill="#FDE047" stroke="#92400E" stroke-width="6"/>'
+            '<circle cx="410" cy="196" r="26" fill="#FDE047" stroke="#92400E" stroke-width="6"/>'
+        )
+    elif boss_id == "boss_stretch_mech":
+        extra = (
+            '<rect x="78" y="210" width="54" height="24" rx="8" fill="#FBBF24" '
+            'stroke="#334155" stroke-width="5"/>'
+            '<rect x="380" y="210" width="54" height="24" rx="8" fill="#FBBF24" '
+            'stroke="#334155" stroke-width="5"/>'
+        )
+    elif boss_id == "boss_spiral_storm_mech":
+        extra = (
+            '<circle cx="102" cy="160" r="24" fill="none" stroke="#38BDF8" stroke-width="7"/>'
+            '<circle cx="410" cy="160" r="24" fill="none" stroke="#38BDF8" stroke-width="7"/>'
+        )
+    elif boss_id == "boss_screen_static_mech":
+        extra = (
+            '<rect x="88" y="160" width="38" height="72" rx="10" fill="#93C5FD" '
+            'stroke="#1E3A8A" stroke-width="5"/>'
+            '<rect x="386" y="160" width="38" height="72" rx="10" fill="#93C5FD" '
+            'stroke="#1E3A8A" stroke-width="5"/>'
+        )
+    elif boss_id == "boss_prism_guardian_mech":
+        extra = (
+            '<polygon points="104,132 134,200 74,200" fill="#F472B6" '
+            'stroke="#334155" stroke-width="5"/>'
+            '<polygon points="408,132 438,200 378,200" fill="#38BDF8" '
+            'stroke="#334155" stroke-width="5"/>'
         )
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" '
@@ -368,6 +412,308 @@ def _part_svg(part_id: str) -> str:
             '<circle cx="384" cy="436" r="16" fill="#FDE047" stroke="#334155" stroke-width="4"/>'
             "</g>"
         ),
+        "badge_aqua_drop": (
+            '<g id="chest_badge">'
+            '<path d="M256 370 Q288 408 276 428 Q256 444 236 428 Q224 408 256 370 Z" '
+            'fill="#06B6D4" stroke="#334155" stroke-width="6"/>'
+            "</g>"
+        ),
+        "goggles_aqua_clear": (
+            '<g id="eyewear">'
+            '<rect x="166" y="210" width="76" height="48" rx="22" '
+            'fill="#CFFAFE" fill-opacity="0.72" stroke="#0891B2" stroke-width="8"/>'
+            '<rect x="270" y="210" width="76" height="48" rx="22" '
+            'fill="#CFFAFE" fill-opacity="0.72" stroke="#0891B2" stroke-width="8"/>'
+            '<line x1="242" y1="234" x2="270" y2="234" stroke="#334155" stroke-width="8"/>'
+            "</g>"
+        ),
+        "vest_aqua_saver": (
+            '<g id="uniform_body">'
+            '<path d="M150 472 L176 346 Q256 364 336 346 L362 472 Z" '
+            'fill="#06B6D4" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
+            '<path d="M180 426 Q256 406 332 426" fill="none" stroke="#ECFEFF" stroke-width="6"/>'
+            "</g>"
+        ),
+        "cape_aqua_wave": (
+            '<g id="cape_back">'
+            '<path d="M164 334 Q98 416 84 488 L428 488 Q414 416 348 334 Z" '
+            'fill="#0284C7" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
+            "</g>"
+        ),
+        "hat_aqua_captain": (
+            '<g id="headgear">'
+            '<path d="M156 158 Q256 80 356 158 L368 184 Q256 164 144 184 Z" '
+            'fill="#0891B2" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
+            '<circle cx="256" cy="136" r="15" fill="#A5F3FC" stroke="#334155" stroke-width="4"/>'
+            "</g>"
+        ),
+        "frame_aqua_hydro": (
+            '<g id="vehicle_frame">'
+            '<path d="M50 382 L94 468 Q256 504 418 468 L462 382 Q256 414 50 382 Z" '
+            'fill="#06B6D4" fill-opacity="0.9" stroke="#334155" stroke-width="8"/>'
+            '<circle cx="148" cy="436" r="14" fill="#ECFEFF" stroke="#334155" stroke-width="4"/>'
+            '<circle cx="364" cy="436" r="14" fill="#ECFEFF" stroke="#334155" stroke-width="4"/>'
+            "</g>"
+        ),
+        "badge_coin_star": (
+            '<g id="chest_badge">'
+            '<circle cx="256" cy="404" r="32" fill="#FACC15" stroke="#854D0E" stroke-width="6"/>'
+            '<rect x="246" y="392" width="20" height="24" rx="4" fill="#FEF9C3" '
+            'stroke="#854D0E" stroke-width="3"/>'
+            "</g>"
+        ),
+        "goggles_gold_scanner": (
+            '<g id="eyewear">'
+            '<circle cx="204" cy="234" r="32" fill="#FEF9C3" fill-opacity="0.72" '
+            'stroke="#CA8A04" stroke-width="8"/>'
+            '<circle cx="308" cy="234" r="32" fill="#FEF9C3" fill-opacity="0.72" '
+            'stroke="#CA8A04" stroke-width="8"/>'
+            '<line x1="236" y1="234" x2="276" y2="234" stroke="#334155" stroke-width="8"/>'
+            "</g>"
+        ),
+        "vest_market_helper": (
+            '<g id="uniform_body">'
+            '<path d="M150 472 L176 346 Q256 364 336 346 L362 472 Z" '
+            'fill="#EAB308" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
+            '<rect x="216" y="408" width="80" height="34" rx="8" fill="#FEF9C3" '
+            'stroke="#334155" stroke-width="4"/>'
+            "</g>"
+        ),
+        "cape_honest_gold": (
+            '<g id="cape_back">'
+            '<path d="M164 334 Q96 416 82 488 L430 488 Q416 416 348 334 Z" '
+            'fill="#D97706" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
+            "</g>"
+        ),
+        "hat_coin_knight": (
+            '<g id="headgear">'
+            '<path d="M154 160 L182 88 L256 110 L330 88 L358 160 Z" '
+            'fill="#EAB308" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
+            '<circle cx="256" cy="126" r="16" fill="#FEF08A" stroke="#854D0E" stroke-width="4"/>'
+            "</g>"
+        ),
+        "frame_coin_wagon": (
+            '<g id="vehicle_frame">'
+            '<path d="M52 384 L96 468 Q256 500 416 468 L460 384 Q256 414 52 384 Z" '
+            'fill="#FBBF24" fill-opacity="0.9" stroke="#334155" stroke-width="8"/>'
+            '<circle cx="144" cy="440" r="16" fill="#92400E"/>'
+            '<circle cx="368" cy="440" r="16" fill="#92400E"/>'
+            "</g>"
+        ),
+        "badge_ruler_pro": (
+            '<g id="chest_badge">'
+            '<rect x="220" y="388" width="72" height="32" rx="8" fill="#10B981" '
+            'stroke="#334155" stroke-width="6"/>'
+            '<line x1="238" y1="388" x2="238" y2="402" stroke="#FFFFFF" stroke-width="4"/>'
+            '<line x1="256" y1="388" x2="256" y2="406" stroke="#FFFFFF" stroke-width="4"/>'
+            '<line x1="274" y1="388" x2="274" y2="402" stroke="#FFFFFF" stroke-width="4"/>'
+            "</g>"
+        ),
+        "goggles_measure_zoom": (
+            '<g id="eyewear">'
+            '<rect x="164" y="208" width="80" height="50" rx="14" '
+            'fill="#D1FAE5" fill-opacity="0.72" stroke="#059669" stroke-width="8"/>'
+            '<rect x="268" y="208" width="80" height="50" rx="14" '
+            'fill="#D1FAE5" fill-opacity="0.72" stroke="#059669" stroke-width="8"/>'
+            '<line x1="244" y1="234" x2="268" y2="234" stroke="#334155" stroke-width="8"/>'
+            "</g>"
+        ),
+        "vest_team_orange": (
+            '<g id="uniform_body">'
+            '<path d="M150 472 L176 346 Q256 364 336 346 L362 472 Z" '
+            'fill="#F97316" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
+            '<circle cx="256" cy="404" r="18" fill="#FEF08A" stroke="#334155" stroke-width="4"/>'
+            "</g>"
+        ),
+        "cape_team_banner": (
+            '<g id="cape_back">'
+            '<path d="M164 334 Q96 416 82 488 L430 488 Q416 416 348 334 Z" '
+            'fill="#10B981" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
+            "</g>"
+        ),
+        "hat_measure_master": (
+            '<g id="headgear">'
+            '<path d="M156 160 Q256 84 356 160 L368 184 Q256 166 144 184 Z" '
+            'fill="#10B981" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
+            '<rect x="218" y="120" width="76" height="22" rx="6" fill="#FDE047" '
+            'stroke="#334155" stroke-width="4"/>'
+            "</g>"
+        ),
+        "frame_ruler_rover": (
+            '<g id="vehicle_frame">'
+            '<path d="M52 384 L92 468 Q256 502 420 468 L460 384 Q256 414 52 384 Z" '
+            'fill="#10B981" fill-opacity="0.9" stroke="#334155" stroke-width="8"/>'
+            '<rect x="190" y="426" width="132" height="20" rx="6" fill="#FDE047" '
+            'stroke="#334155" stroke-width="4"/>'
+            "</g>"
+        ),
+        "badge_breeze_calm": (
+            '<g id="chest_badge">'
+            '<circle cx="256" cy="404" r="30" fill="#7DD3FC" stroke="#334155" stroke-width="6"/>'
+            '<path d="M236 400 Q256 386 276 400 M238 412 Q256 402 274 412" fill="none" '
+            'stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>'
+            "</g>"
+        ),
+        "goggles_cloud_zen": (
+            '<g id="eyewear">'
+            '<ellipse cx="204" cy="234" rx="40" ry="26" fill="#E0F2FE" fill-opacity="0.72" '
+            'stroke="#38BDF8" stroke-width="8"/>'
+            '<ellipse cx="308" cy="234" rx="40" ry="26" fill="#E0F2FE" fill-opacity="0.72" '
+            'stroke="#38BDF8" stroke-width="8"/>'
+            '<line x1="244" y1="234" x2="268" y2="234" stroke="#334155" stroke-width="8"/>'
+            "</g>"
+        ),
+        "vest_sky_calm": (
+            '<g id="uniform_body">'
+            '<path d="M150 472 L176 346 Q256 364 336 346 L362 472 Z" '
+            'fill="#38BDF8" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
+            '<circle cx="256" cy="404" r="20" fill="#FCE7F3" stroke="#334155" stroke-width="4"/>'
+            "</g>"
+        ),
+        "cape_rainbow_breath": (
+            '<g id="cape_back">'
+            '<path d="M164 334 Q92 416 78 488 L434 488 Q420 416 348 334 Z" '
+            'fill="#F472B6" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
+            '<path d="M130 462 Q256 420 382 462" fill="none" stroke="#FDE047" stroke-width="8"/>'
+            "</g>"
+        ),
+        "hat_calm_navigator": (
+            '<g id="headgear">'
+            '<path d="M154 162 Q256 76 358 162 L368 188 Q256 170 144 188 Z" '
+            'fill="#0284C7" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
+            '<circle cx="256" cy="134" r="16" fill="#FCE7F3" stroke="#334155" stroke-width="4"/>'
+            "</g>"
+        ),
+        "frame_cloud_glider": (
+            '<g id="vehicle_frame">'
+            '<path d="M40 386 L92 466 Q256 502 420 466 L472 386 Q256 416 40 386 Z" '
+            'fill="#7DD3FC" fill-opacity="0.9" stroke="#334155" stroke-width="8"/>'
+            "</g>"
+        ),
+        "badge_cyber_shield": (
+            '<g id="chest_badge">'
+            '<path d="M226 376 L286 376 L282 412 L256 432 L230 412 Z" '
+            'fill="#3B82F6" stroke="#334155" stroke-width="6" stroke-linejoin="round"/>'
+            "</g>"
+        ),
+        "goggles_chrono_amber": (
+            '<g id="eyewear">'
+            '<rect x="166" y="210" width="76" height="48" rx="18" fill="#FEF3C7" '
+            'fill-opacity="0.72" stroke="#F59E0B" stroke-width="8"/>'
+            '<rect x="270" y="210" width="76" height="48" rx="18" fill="#FEF3C7" '
+            'fill-opacity="0.72" stroke="#F59E0B" stroke-width="8"/>'
+            '<line x1="242" y1="234" x2="270" y2="234" stroke="#334155" stroke-width="8"/>'
+            "</g>"
+        ),
+        "vest_cyber_guard": (
+            '<g id="uniform_body">'
+            '<path d="M150 472 L176 346 Q256 364 336 346 L362 472 Z" '
+            'fill="#1D4ED8" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
+            '<rect x="236" y="388" width="40" height="40" rx="10" fill="#93C5FD" '
+            'stroke="#334155" stroke-width="4"/>'
+            "</g>"
+        ),
+        "cape_chrono_blue": (
+            '<g id="cape_back">'
+            '<path d="M164 334 Q96 416 82 488 L430 488 Q416 416 348 334 Z" '
+            'fill="#2563EB" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
+            "</g>"
+        ),
+        "hat_cyber_guardian": (
+            '<g id="headgear">'
+            '<path d="M154 162 Q256 74 358 162 L368 188 Q256 168 144 188 Z" '
+            'fill="#1E40AF" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
+            '<circle cx="256" cy="132" r="16" fill="#60A5FA" stroke="#334155" stroke-width="4"/>'
+            "</g>"
+        ),
+        "frame_chrono_hover": (
+            '<g id="vehicle_frame">'
+            '<path d="M46 384 L92 468 Q256 504 420 468 L466 384 Q256 416 46 384 Z" '
+            'fill="#3B82F6" fill-opacity="0.9" stroke="#334155" stroke-width="8"/>'
+            '<ellipse cx="144" cy="462" rx="34" ry="12" fill="#93C5FD"/>'
+            '<ellipse cx="368" cy="462" rx="34" ry="12" fill="#93C5FD"/>'
+            "</g>"
+        ),
+        "badge_prism_half": (
+            '<g id="chest_badge">'
+            '<circle cx="256" cy="404" r="30" fill="#E879F9" stroke="#334155" stroke-width="6"/>'
+            '<path d="M256 374 A30 30 0 0 1 256 434 Z" fill="#FDE047"/>'
+            "</g>"
+        ),
+        "goggles_prism_focus": (
+            '<g id="eyewear">'
+            '<polygon points="164,234 186,208 228,208 244,234 228,258 186,258" '
+            'fill="#FAE8FF" fill-opacity="0.72" stroke="#A855F7" stroke-width="7"/>'
+            '<polygon points="268,234 284,208 326,208 348,234 326,258 284,258" '
+            'fill="#FAE8FF" fill-opacity="0.72" stroke="#A855F7" stroke-width="7"/>'
+            '<line x1="244" y1="234" x2="268" y2="234" stroke="#334155" stroke-width="7"/>'
+            "</g>"
+        ),
+        "vest_inclusion_mint": (
+            '<g id="uniform_body">'
+            '<path d="M150 472 L176 346 Q256 364 336 346 L362 472 Z" '
+            'fill="#34D399" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
+            '<circle cx="256" cy="404" r="20" fill="#FAE8FF" stroke="#334155" stroke-width="4"/>'
+            "</g>"
+        ),
+        "cape_harmony_prism": (
+            '<g id="cape_back">'
+            '<path d="M164 334 Q94 416 80 488 L432 488 Q418 416 348 334 Z" '
+            'fill="#A855F7" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
+            "</g>"
+        ),
+        "hat_legend_prism": (
+            '<g id="headgear">'
+            '<path d="M144 162 L170 72 L218 116 L256 58 L294 116 L342 72 L368 162 Z" '
+            'fill="#A855F7" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
+            '<rect x="140" y="156" width="232" height="24" rx="10" fill="#FDE047" '
+            'stroke="#334155" stroke-width="6"/>'
+            '<polygon points="256,92 272,118 256,140 240,118" fill="#38BDF8" '
+            'stroke="#334155" stroke-width="4"/>'
+            "</g>"
+        ),
+        "goggles_legend_prism": (
+            '<g id="eyewear">'
+            '<polygon points="162,234 184,206 230,206 246,234 230,260 184,260" '
+            'fill="#E0F2FE" fill-opacity="0.75" stroke="#EC4899" stroke-width="8"/>'
+            '<polygon points="266,234 282,206 328,206 350,234 328,260 282,260" '
+            'fill="#E0F2FE" fill-opacity="0.75" stroke="#8B5CF6" stroke-width="8"/>'
+            '<line x1="246" y1="234" x2="266" y2="234" stroke="#FDE047" stroke-width="8"/>'
+            "</g>"
+        ),
+        "vest_legend_prism": (
+            '<g id="uniform_body">'
+            '<path d="M146 474 L174 344 Q256 364 338 344 L366 474 Z" '
+            'fill="#7C3AED" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
+            '<polygon points="256,368 274,398 256,432 238,398" fill="#FDE047" '
+            'stroke="#334155" stroke-width="4"/>'
+            "</g>"
+        ),
+        "cape_legend_prism": (
+            '<g id="cape_back">'
+            '<path d="M156 332 Q84 416 68 492 L444 492 Q428 416 356 332 Z" '
+            'fill="#EC4899" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
+            '<path d="M112 464 Q256 410 400 464" fill="none" stroke="#FDE047" stroke-width="8"/>'
+            "</g>"
+        ),
+        "badge_legend_prism": (
+            '<g id="chest_badge">'
+            '<polygon points="256,370 286,396 274,432 238,432 226,396" '
+            'fill="#38BDF8" stroke="#334155" stroke-width="6"/>'
+            '<circle cx="256" cy="404" r="14" fill="#FDE047" stroke="#334155" stroke-width="4"/>'
+            "</g>"
+        ),
+        "frame_legend_prism": (
+            '<g id="vehicle_frame">'
+            '<path d="M36 378 L86 472 Q256 508 426 472 L476 378 Q256 416 36 378 Z" '
+            'fill="#A855F7" fill-opacity="0.92" stroke="#334155" stroke-width="8" '
+            'stroke-linejoin="round"/>'
+            '<polygon points="256,418 274,448 256,472 238,448" fill="#38BDF8" '
+            'stroke="#334155" stroke-width="4"/>'
+            '<circle cx="122" cy="436" r="15" fill="#FDE047" stroke="#334155" stroke-width="4"/>'
+            '<circle cx="390" cy="436" r="15" fill="#FDE047" stroke="#334155" stroke-width="4"/>'
+            "</g>"
+        ),
     }
     body = layers.get(part_id, '<circle cx="256" cy="256" r="48" fill="#FDE047"/>')
     return (
@@ -495,6 +841,69 @@ def _item_svg(item_id: str) -> str:
             'stroke="#854D0E" stroke-width="5"/>'
             '<rect x="22" y="76" width="84" height="12" rx="6" fill="#EAB308" '
             'stroke="#854D0E" stroke-width="4"/>'
+        ),
+        "coin": (
+            '<circle cx="64" cy="64" r="40" fill="#FACC15" stroke="#854D0E" stroke-width="6"/>'
+            '<circle cx="64" cy="64" r="28" fill="none" stroke="#FEF08A" stroke-width="4"/>'
+            '<rect x="54" y="48" width="20" height="32" rx="4" fill="#FEF9C3" '
+            'stroke="#854D0E" stroke-width="3"/>'
+        ),
+        "ruler": (
+            '<rect x="18" y="44" width="92" height="40" rx="8" fill="#FDE047" '
+            'stroke="#854D0E" stroke-width="5"/>'
+            '<line x1="36" y1="44" x2="36" y2="62" stroke="#854D0E" stroke-width="4"/>'
+            '<line x1="54" y1="44" x2="54" y2="68" stroke="#854D0E" stroke-width="4"/>'
+            '<line x1="72" y1="44" x2="72" y2="62" stroke="#854D0E" stroke-width="4"/>'
+            '<line x1="90" y1="44" x2="90" y2="68" stroke="#854D0E" stroke-width="4"/>'
+        ),
+        "pizza": (
+            '<circle cx="64" cy="64" r="40" fill="#FCD34D" stroke="#92400E" stroke-width="5"/>'
+            '<path d="M64 64 L64 24 A40 40 0 0 1 104 64 Z" fill="#FB7185" '
+            'stroke="#92400E" stroke-width="4"/>'
+            '<line x1="64" y1="24" x2="64" y2="104" stroke="#92400E" stroke-width="3"/>'
+            '<line x1="24" y1="64" x2="104" y2="64" stroke="#92400E" stroke-width="3"/>'
+        ),
+        "cake": (
+            '<rect x="26" y="54" width="76" height="46" rx="10" fill="#FBCFE8" '
+            'stroke="#9D174D" stroke-width="5"/>'
+            '<path d="M26 66 Q44 78 64 66 Q84 78 102 66" fill="none" '
+            'stroke="#F472B6" stroke-width="6"/>'
+            '<rect x="59" y="30" width="10" height="24" rx="4" fill="#FDE047" '
+            'stroke="#854D0E" stroke-width="3"/>'
+        ),
+        "waterdrop": (
+            '<path d="M64 20 Q96 60 88 86 Q64 108 40 86 Q32 60 64 20 Z" '
+            'fill="#38BDF8" stroke="#0369A1" stroke-width="5"/>'
+            '<ellipse cx="52" cy="70" rx="6" ry="12" fill="#E0F2FE"/>'
+        ),
+        "pencil": (
+            '<polygon points="28,92 40,66 84,22 102,40 58,84" fill="#FACC15" '
+            'stroke="#78350F" stroke-width="5" stroke-linejoin="round"/>'
+            '<polygon points="28,92 40,66 58,84" fill="#FDE68A" '
+            'stroke="#78350F" stroke-width="4" stroke-linejoin="round"/>'
+        ),
+        "orange": (
+            '<circle cx="64" cy="68" r="36" fill="#FB923C" stroke="#9A3412" stroke-width="5"/>'
+            '<path d="M64 32 Q76 18 88 26 Q76 38 64 32 Z" fill="#22C55E" '
+            'stroke="#14532D" stroke-width="3"/>'
+        ),
+        "sticker": (
+            '<rect x="24" y="28" width="80" height="72" rx="14" fill="#C084FC" '
+            'stroke="#581C87" stroke-width="5"/>'
+            '<polygon points="64,42 70,56 86,58 74,68 77,84 64,76 51,84 54,68 42,58 58,56" '
+            'fill="#FEF08A"/>'
+        ),
+        "notebook": (
+            '<rect x="28" y="22" width="72" height="84" rx="10" fill="#34D399" '
+            'stroke="#065F46" stroke-width="5"/>'
+            '<rect x="44" y="38" width="40" height="16" rx="4" fill="#ECFDF5"/>'
+            '<line x1="44" y1="70" x2="84" y2="70" stroke="#ECFDF5" stroke-width="5"/>'
+        ),
+        "eraser": (
+            '<rect x="24" y="42" width="80" height="44" rx="10" fill="#F472B6" '
+            'stroke="#831843" stroke-width="5"/>'
+            '<rect x="24" y="42" width="30" height="44" rx="6" fill="#60A5FA" '
+            'stroke="#1E3A8A" stroke-width="4"/>'
         ),
     }
     shape = items.get(item_id, items["treat"])
@@ -633,6 +1042,16 @@ def generate_all_placeholders(world_dir: Path = DEFAULT_WORLD_DIR) -> list[Path]
         "block",
         "carrot",
         "helmet",
+        "coin",
+        "ruler",
+        "pizza",
+        "cake",
+        "waterdrop",
+        "pencil",
+        "orange",
+        "sticker",
+        "notebook",
+        "eraser",
     ):
         out = assets_dir / "items" / f"{item_id}.svg"
         out.parent.mkdir(parents=True, exist_ok=True)

@@ -77,12 +77,12 @@ def _find_free_port() -> int:
         return int(sock.getsockname()[1])
 
 
-def _ensure_v110_pack() -> None:
-    """Verify v1.1.0 pack is active, or build it if missing."""
+def _ensure_v120_pack() -> None:
+    """Verify v1.2.0 pack is active without overwriting active_pack.json back to v1.1.0."""
     active_pack = REPO_ROOT / "content_packs" / "active_pack.json"
     if active_pack.is_file():
         meta = json.loads(active_pack.read_text(encoding="utf-8"))
-        if meta.get("active_version") == "v1.1.0":
+        if meta.get("active_version") == "v1.2.0":
             return
     subprocess.run(
         [sys.executable, "-m", "tools.generate_placeholder_assets"],
@@ -90,7 +90,7 @@ def _ensure_v110_pack() -> None:
         check=True,
     )
     subprocess.run(
-        [sys.executable, "-m", "tools.build_pack", "--version", "v1.1.0", "--mock-silence"],
+        [sys.executable, "-m", "tools.build_pack", "--version", "v1.2.0", "--mock-silence"],
         cwd=str(REPO_ROOT),
         check=True,
     )
@@ -132,7 +132,7 @@ def _validate_against_openapi(
 @pytest.fixture(scope="function")
 def isolated_s6_s20_server(tmp_path_factory: pytest.TempPathFactory) -> Iterator[str]:
     """Spawn an isolated Uvicorn server with S1-S5 pre-cleared for twin_a (backward-compat DB)."""
-    _ensure_v110_pack()
+    _ensure_v120_pack()
     tmp_dir = tmp_path_factory.mktemp("s6_s20_e2e_server")
     port = _find_free_port()
     learning_db = tmp_dir / "learning.db"
@@ -524,7 +524,7 @@ def test_s6_s20_full_curriculum_and_diagnostics(
 
     with urlopen(f"{base_url}/healthz", timeout=5.0) as resp:
         health_data = json.loads(resp.read().decode("utf-8"))
-        assert health_data["active_pack_version"] == "v1.1.0"
+        assert health_data["active_pack_version"] == "v1.2.0"
         assert health_data["font_source"] == "BpmfGenSenRounded-Regular"
         assert health_data["ivs_verified"] is True
 
@@ -630,7 +630,7 @@ def test_s6_s20_full_curriculum_and_diagnostics(
         page.locator('[data-testid="twin-login-twin_a"]').click()
         page.locator('[data-testid="stage-map"]').wait_for(state="visible", timeout=8000)
 
-        for ch in range(1, 5):
+        for ch in range(1, 11):
             tab = page.locator(f'[data-testid="chapter-tab-{ch}"]')
             expect(tab).to_be_visible()
             box = tab.bounding_box()
@@ -1016,6 +1016,9 @@ def test_s6_s20_full_curriculum_and_diagnostics(
         page.locator('[data-testid="twin-metrics-twin_a"]').wait_for(state="visible", timeout=8000)
         expect(page.locator('[data-testid="parent-chapter-progress"]')).to_be_visible()
 
+        for ch in range(1, 11):
+            expect(page.locator(f'[data-testid="parent-chapter-tab-{ch}"]')).to_be_visible()
+
         for ch in range(1, 5):
             ch_tab = page.locator(f'[data-testid="parent-chapter-tab-{ch}"]')
             expect(ch_tab).to_be_visible()
@@ -1028,6 +1031,12 @@ def test_s6_s20_full_curriculum_and_diagnostics(
                 expect(row).to_have_attribute("data-stage-status", "cleared")
                 row_text = row.inner_text()
                 assert "%" in row_text and "★" in row_text
+
+        # S20 cleared -> Ch5 S21 is immediately available
+        page.locator('[data-testid="parent-chapter-tab-5"]').click()
+        expect(
+            page.locator('[data-testid="parent-stage-row-stg_math_add3d_hundreds_021"]')
+        ).to_have_attribute("data-stage-status", "available")
 
         # Verify twin_b tab remains strictly separate and un-cleared
         page.locator('[data-testid="twin-tab-twin_b"]').click()

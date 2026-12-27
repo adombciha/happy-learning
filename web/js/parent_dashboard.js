@@ -380,7 +380,7 @@ class ParentDashboard {
     bodyEl.querySelectorAll("[data-parent-chapter-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const chIdx = Number(btn.dataset.parentChapterTab);
-        if (activeTwin && chIdx >= 1 && chIdx <= 4) {
+        if (activeTwin && chIdx >= 1 && chIdx <= 10) {
           this.selectedChapterByTwin[activeTwin.profile_id] = chIdx;
           this.render();
         }
@@ -450,14 +450,20 @@ class ParentDashboard {
     const breakdown = twin.attention_breakdown || {};
 
     const DEFAULT_CHAPTER_TITLES = [
-      "第 1 章・暖身與 20 以內加減",
-      "第 2 章・100 以內加減與輕聲",
-      "第 3 章・九九乘法與安全保護",
-      "第 4 章・時鐘平分與總決戰",
+      "第 1 章・20以內加減",
+      "第 2 章・100以內加減",
+      "第 3 章・九九乘法",
+      "第 4 章・時鐘與平分",
+      "第 5 章・千以內加減",
+      "第 6 章・錢幣與找零",
+      "第 7 章・長度與公分",
+      "第 8 章・乘法兩步驟",
+      "第 9 章・跨整點餘數",
+      "第 10 章・分數與總挑戰",
     ];
     const rawChapters = Array.isArray(twin.chapter_progress) ? twin.chapter_progress : [];
     const chapterMap = new Map(rawChapters.map((c) => [Number(c.chapter_index), c]));
-    const chapters = [1, 2, 3, 4].map((idx) => {
+    const chapters = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((idx) => {
       const found = chapterMap.get(idx);
       if (found) return found;
       return {
@@ -484,11 +490,11 @@ class ParentDashboard {
     const chapterProgressHtml = `
       <div class="mq-chapter-progress-card" data-testid="parent-chapter-progress">
         <div class="mq-row" style="justify-content:space-between;">
-          <h4 style="margin:0;font-size:1.08rem;">分章節學習進度（S1–S20）</h4>
+          <h4 style="margin:0;font-size:1.08rem;">分章節學習進度（S1–S50）</h4>
           <span class="mq-metric-label">點擊章節分頁查看各關卡狀態與獨立解題率</span>
         </div>
 
-        <div class="mq-tab-bar" role="tablist" aria-label="章節進度分頁">
+        <div class="mq-tab-bar mq-parent-chapter-tabs" role="tablist" aria-label="章節進度分頁">
           ${chapters
             .map((ch) => {
               const chIdx = Number(ch.chapter_index);

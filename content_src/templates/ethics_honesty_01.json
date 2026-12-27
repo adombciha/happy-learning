@@ -1,0 +1,194 @@
+{
+  "template_id": "ethics_honesty_01",
+  "pool_id": "pool_ethics_honesty_01",
+  "concept_id": "ethics_honesty_lost",
+  "interaction_type": "micro_comic_v1",
+  "variants": [
+    {
+      "variant_id": "v_ethics_honesty_001",
+      "pool_id": "pool_ethics_honesty_01",
+      "active": true,
+      "story_panels": [
+        {
+          "partner_id": "patrol_blue",
+          "item_id": "coin",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_honesty_panel_01",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Patrol Cat finds a lost coin.",
+              "zh_tw": {
+                "plain": "地上有個掉的金幣。",
+                "ivs": "地上有個掉的金幣。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "patrol_blue",
+          "item_id": "coin",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_honesty_panel_02",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "A friend looks for the coin.",
+              "zh_tw": {
+                "plain": "朋友正著急找錢幣。",
+                "ivs": "朋友正著急找錢幣。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "patrol_blue",
+          "item_id": "star",
+          "count": 1,
+          "cue": {
+            "cue_role": "prompt",
+            "audio": {
+              "asset_id": "aud_honesty_panel_03",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "What should Patrol Cat do now?",
+              "zh_tw": {
+                "plain": "這時候應該怎麼做？",
+                "ivs": "這時候應該怎麼做？"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        }
+      ],
+      "payload": {
+        "panels": [
+          {
+            "partner_id": "patrol_blue",
+            "item_id": "coin",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_honesty_panel_01",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Patrol Cat finds a lost coin.",
+                "zh_tw": {
+                  "plain": "地上有個掉的金幣。",
+                  "ivs": "地上有個掉的金幣。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "patrol_blue",
+            "item_id": "coin",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_honesty_panel_02",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "A friend looks for the coin.",
+                "zh_tw": {
+                  "plain": "朋友正著急找錢幣。",
+                  "ivs": "朋友正著急找錢幣。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "patrol_blue",
+            "item_id": "star",
+            "count": 1,
+            "cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_honesty_panel_03",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "What should Patrol Cat do now?",
+                "zh_tw": {
+                  "plain": "這時候應該怎麼做？",
+                  "ivs": "這時候應該怎麼做？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          }
+        ],
+        "question_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_honesty_question_01",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which choice is honest and kind?",
+            "zh_tw": {
+              "plain": "選哪個才是真誠實？",
+              "ivs": "選哪個才是真誠實？"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "options": [
+          {
+            "option_id": "opt_return_lost",
+            "label_en": "Return it to friend",
+            "label_zh": "把錢幣還給好朋友",
+            "label_ivs": "把錢幣還\udb40\udde1給夥伴喔",
+            "icon_item_id": "coin"
+          },
+          {
+            "option_id": "opt_keep_secret",
+            "label_en": "Hide it in pocket",
+            "label_zh": "偷偷藏進口袋裡面",
+            "label_ivs": "偷偷藏進口袋裡去",
+            "icon_item_id": "star"
+          }
+        ],
+        "correct_option_id": "opt_return_lost",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_honesty_closure_01",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great! Honesty makes everyone happy.",
+            "zh_tw": {
+              "plain": "拾金不昧誠實好棒！",
+              "ivs": "拾金不昧誠實好棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

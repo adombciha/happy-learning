@@ -2,7 +2,7 @@
 
 **Language:** English | [繁體中文](README.zh-TW.md)
 
-> **Project Status:** **V1.1.0 Implemented (S1–S20, 4 Chapters × 5 Stages)** — Full 20-stage curriculum (addition/subtraction within 20, two-digit place-value add/sub, 9×9 multiplication with 5-group split, analog clocks & elapsed time, fair-share division, 4 character/safety micro-comics, and 4 multi-armor Boss battles), interactive SVG visual derivation components, 4-chapter stage map pagination, vertical Zhuyin non-clipping typography fixes, `/parent/status` chapter diagnostics, offline BpmfIVS/audio pipeline, isolated M2 local HTTPS + vision supervisor, and unit/Playwright E2E test suites are implemented. See [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md) and [CHANGELOG.md](CHANGELOG.md).
+> **Project Status:** **V1.2.0 Implemented (S1–S50, 10 Chapters × 5 Stages)** — Full 50-stage curriculum across 10 chapters (addition/subtraction within 20, two-digit place-value add/sub, 9×9 multiplication with 5-group split, analog clocks & fair-share division, 3-digit add/sub within 999, Taiwanese NTD coins & change, `cm`/`m` ruler measurement, advanced multiplication & 2-step word problems, quarter-hour/cross-hour clocks & division with remainder, equal parts & basic fractions `1/2`–`1/4`, 10 character/safety micro-comics, and 10 4-armor Boss battles culminating in the S50 legendary 6-piece paper-doll equipment set), interactive SVG visual derivation components (`place_value_blocks_svg.js`, `coin_purse_svg.js`, `ruler_measure_svg.js`, `group_array_svg.js`, `clock_svg.js`, `fraction_pie_svg.js`), 10-chapter stage map pagination (5×2 chapter tabs + single 5-column stage row), vertical Zhuyin non-clipping typography, `/parent/status` 10-chapter diagnostics, offline BpmfIVS/audio pipeline (`v1.2.0` pack: `stages: 50`, `slots: 132`, `pools: 116`, `variants: 650`), isolated M2 local HTTPS + vision supervisor, and unit/Playwright E2E test suites are implemented. See [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md) and [CHANGELOG.md](CHANGELOG.md).
 
 A self-hosted, local-network learning RPG built by a parent for fraternal twin brothers in Taiwan Grade 2 who have developmental delay and ADHD—and shared openly for other parents facing similar daily study challenges.
 
@@ -23,22 +23,34 @@ Standard workbooks and mainstream kids' learning apps rarely fit children who ha
 
 ### Core Design Principles for Parents
 
-- **Understand the derivation, never reward blind guessing**: Every math word problem and clock task uses a strict two-lock gate. Children first choose the story-to-math relationship (`+` / `-` / `×` / `÷`) or read the short hour hand before Lock 2 number/minute options even appear, then derive the result visually on Ten-Frames, bar diagrams, place-value blocks, group arrays/baskets, or an interactive analog clock.
+- **Understand the derivation, never reward blind guessing**: Every math word problem, clock task, and fraction problem uses a strict two-lock gate. Children first choose the story-to-math relationship (`+` / `-` / `×` / `÷` / `m→cm` / `?×` / `×,+` / `×,−` / `÷…`), pay-vs-change intent, short hour hand, or equal-part denominator before Lock 2 number/minute/fraction options even appear, then derive the result visually on Ten-Frames, bar diagrams, place-value blocks, coin purses, rulers, group arrays/baskets, analog clocks, or fraction pies/bars.
 - **No Game Over, no countdown timers, no sibling rankings**: Mistakes trigger a calm 2.0-second visual walkthrough, followed by a fresh isomorphic problem testing the same concept (preventing answer memorization). Boss battles use discrete armor plates with preserved progress—never wiping a stage on failure.
-- **ADHD-friendly 4-chapter pagination**: Instead of overwhelming children with 20 cards at once, the Stage Map groups S1–S20 into 4 chapter tabs of 5 cards per page (single 5-column row on desktop).
+- **ADHD-friendly 10-chapter pagination**: Instead of overwhelming children with 50 cards at once, the Stage Map groups S1–S50 into 10 chapter tabs (arranged in a clean 5×2 desktop grid) while strictly showing only the current chapter's 5 cards in a single 5-column row on desktop.
 - **Privacy-first and offline-capable at home**: Runs strictly on a parent's laptop over home Wi-Fi (never exposed to the public internet) with zero cloud subscription fees. All 0.5 FPS in-session attention frames and login-scan snapshots are processed strictly in RAM (0 raw frames written to disk); the sole optional image on disk is 1 parent-confirmed static face portrait per twin for the paper-doll avatar, stored locally in `.gitignore`-excluded `data/avatars/` (`chmod 600`) with 1-click deletion.
 
-### Curriculum Roadmap (V1.1.0: S1–S20 Complete Across 4 Chapters)
+### Curriculum Roadmap (V1.2.0: S1–S50 Complete Across 10 Chapters)
 
 - **Chapter 1 (S1–S5) — Warm-up 10–20 Add/Sub/Compare & Eco Action**:
-  - Ten-Frame fluency within 10–20 (`altogether`, `left over`), aligned bar comparisons (`more`/`fewer`) via `ten_frame_svg.js` and `bar_compare_svg.js`, an environmental recycling micro-comic starring Eco Cat, Captain mission dispatches, and the Chapter 1 4-armor Boss (`boss_litter_mech`).
+  - Ten-Frame fluency within 10–20 (`altogether`, `left over`), aligned bar comparisons (`more`/`fewer`) via `ten_frame_svg.js` and `bar_compare_svg.js`, an environmental recycling micro-comic starring Eco Cat (`ethics_eco_01`, S4), Captain mission dispatches, and the Chapter 1 4-armor Boss (`boss_litter_mech`, S5).
 - **Chapter 2 (S6–S10) — Two-Digit Add/Sub Within 99 & Public Quietness**:
-  - Interactive place-value blocks (`place_value_blocks_svg.js`: ten-rods + one-cubes) guiding tens-only addition, no-carry/carry addition (bundling 10 ones into 1 ten-rod), and no-borrow/borrow subtraction (breaking 1 ten-rod into 10 ones), a library/restaurant quiet-voice micro-comic starring Builder Cat, and the Chapter 2 4-armor Boss (`boss_noise_bot`).
+  - Interactive place-value blocks (`place_value_blocks_svg.js`: ten-rods + one-cubes) guiding tens-only addition, no-carry/carry addition (bundling 10 ones into 1 ten-rod), and no-borrow/borrow subtraction (breaking 1 ten-rod into 10 ones), a library/restaurant quiet-voice micro-comic starring Builder Cat (`ethics_quiet_01`, S9), and the Chapter 2 4-armor Boss (`boss_noise_bot`, S10).
 - **Chapter 3 (S11–S15) — 9×9 Multiplication (5-Group Split) & Self-Protection**:
-  - Equal-group array visuals (`group_array_svg.js`) distinguishing "equal groups (`×`)" vs "combine (`+`)" across `×2, ×5` (S11), `×3, ×4` (S12), and `×6–×9` (S13) with a built-in dashed `5 groups + remaining` split hint, a stranger/lost-seek-uniformed-adult safety micro-comic starring Sky Cat, and the Chapter 3 4-armor Boss (`boss_maze_drone`).
-- **Chapter 4 (S16–S20) — Analog Clocks, Fair-Share Division & Ultimate Finale**:
-  - Interactive analog clock (`clock_svg.js`) with two-lock short-hour then long-minute/elapsed-time gating (S16–S17), fair-share basket division via `group_array_svg.js` distinguishing "fair share (`÷`)" vs "equal groups (`×`)" (S18), daily routine + sharing + queue/traffic stop-look-listen micro-comic starring Patrol Cat (S19), and the 4-pillar final Boss (`boss_time_dragon_mech`, S20) unlocking ultimate rescue gear (`hat_ultimate_hero`, `frame_ultimate_skyship`).
-- **Future Expansion (S21–S100)**: Building outward into multi-step word problems, dedicated English, everyday character/ethics scenarios, and Chinese.
+  - Equal-group array visuals (`group_array_svg.js`) distinguishing "equal groups (`×`)" vs "combine (`+`)" across `×2, ×5` (S11), `×3, ×4` (S12), and `×6–×9` (S13) with a built-in dashed `5 groups + remaining` split hint, a stranger/lost-seek-uniformed-adult safety micro-comic starring Sky Cat (`ethics_safety_01`, S14), and the Chapter 3 4-armor Boss (`boss_maze_drone`, S15).
+- **Chapter 4 (S16–S20) — Analog Clocks, Fair-Share Division & Chapter 4 Finale**:
+  - Interactive analog clock (`clock_svg.js`) with two-lock short-hour then long-minute/elapsed-time gating (S16–S17), fair-share basket division via `group_array_svg.js` distinguishing "fair share (`÷`)" vs "equal groups (`×`)" (S18), daily routine + sharing + queue/traffic stop-look-listen micro-comic starring Patrol Cat (`ethics_traffic_01`, S19), and the Chapter 4 4-pillar Boss (`boss_time_dragon_mech`, S20) unlocking ultimate rescue gear (`hat_ultimate_hero`, `frame_ultimate_skyship`).
+- **Chapter 5 (S21–S25) — Three-Digit Numbers & Add/Sub Within 999 & Water/Energy Saving**:
+  - Expanded `place_value_blocks_svg.js` adding `10×10` hundreds flats alongside ten-rods and one-cubes (multiples of 100 add/sub, 3-digit addition without/with carry bundling 10 tens into 1 hundred, 3-digit subtraction with borrowing breaking 1 hundred into 10 tens, and daily-life word problems), a water/energy saving micro-comic (`ethics_water_01`, S24), and the Chapter 5 4-armor Boss (`boss_leak_bot`, S25).
+- **Chapter 6 (S26–S30) — Taiwanese NTD Coins, Change & Honesty**:
+  - New interactive coin purse (`coin_purse_svg.js`) supporting `1/5/10/50/100` NTD coins/notes where Lock 1 distinguishes total-to-pay vs change-to-return and Lock 2 renders visual coin ten-making and payment-minus-price change hints (coin conversion, shopping sum, payment & change, grocery word problems), an honesty/returning lost items micro-comic (`ethics_honesty_01`, S29), and the Chapter 6 4-armor Boss (`boss_coin_greed_mech`, S30).
+- **Chapter 7 (S31–S35) — Length (`cm`/`m`), Ruler Comparison & Teamwork**:
+  - New interactive ruler (`ruler_measure_svg.js`) supporting 0-aligned segment addition, non-0-start ruler subtraction, aligned length comparison (`cmp_diff`), and meter-to-centimeter conversion (`m_to_cm`, `1 m = 100 cm`), a helping classmates/teamwork micro-comic (`ethics_teamwork_01`, S34), and the Chapter 7 4-armor Boss (`boss_stretch_mech`, S35).
+- **Chapter 8 (S36–S40) — Advanced Multiplication, 2-Step Word Problems & Emotion Regulation**:
+  - Expanded `group_array_svg.js` covering multiplication commutativity, missing-factor problems (`? × b = c` via `group_array_missing_v1`), and concise 2-step word problems (`mul_add`, `mul_sub` via `group_array_2step_v1`) preserving two-lock gating without cognitive overload, an emotion regulation / deep-breathing micro-comic (`ethics_emotion_01`, S39), and the Chapter 8 4-armor Boss (`boss_spiral_storm_mech`, S40).
+- **Chapter 9 (S41–S45) — Quarter-Hour/Cross-Hour Clocks, Division with Remainder & Cyber-Safety**:
+  - Expanded `clock_svg.js` for `15/30/45`-minute quarter-hour intervals and cross-hour elapsed time (with dashed ghost target hour hand) paired with `group_array_svg.js` equal-sharing with remainder baskets (`div_rem`, `group_basket_rem_v1` showing leftover items in a remainder tray), a screen-time & cyber-safety self-protection micro-comic (`ethics_cybersafety_01`, S44), and the Chapter 9 4-armor Boss (`boss_screen_static_mech`, S45).
+- **Chapter 10 (S46–S50) — Equal Parts, Basic Fractions (`1/2`, `1/3`, `1/4`), Respect & S50 Half-Way Boss**:
+  - New interactive fraction visuals (`fraction_pie_svg.js`: `fraction_pie_v1` pizza/cake circles and `fraction_bar_v1` bars) where Lock 1 verifies equal partitioning (`equal_2`/`equal_3`/`equal_4`/`unequal`) and Lock 2 counts shaded parts or compares same-denominator fractions, a respect/inclusion micro-comic (`ethics_respect_01`, S49), and the S50 comprehensive 4-armor half-way Boss (`boss_prism_guardian_mech` across 3-digit arithmetic/coins, ruler/2-step/remainder, cross-hour clock, and fractions) unlocking the **S50 legendary 6-piece paper-doll equipment set** (`hat_legend_prism`, `goggles_legend_prism`, `vest_legend_prism`, `cape_legend_prism`, `badge_legend_prism`, `frame_legend_prism`).
+- **Future Expansion (S51–S100)**: Building outward into multi-step word problems, dedicated English, everyday character/ethics scenarios, and Chinese.
 
 ---
 
@@ -59,9 +71,9 @@ Standard workbooks and mainstream kids' learning apps rarely fit children who ha
 
 ### Content, Retry Invariant & Save Architecture
 
-- **Three-Layer Normalized Schema & Local World Overrides**: `curriculum_graph` → `challenge_slot` → `variant_pool` with immutable semantic IDs and `active: false` soft retirement, plus a declarative external `world_registry` (original Cat Tree HQ roster: Captain + 5 rescue cats Patrol Cat, Fire Cat, Builder Cat, Sky Cat, and Eco Cat; mission dispatch beats `beat_s1_01`–`beat_s20_01`; 4 chapter bosses; biomes; and layered SVG gear; `world_registry/local/` lets parents override artwork and `names.json` display names locally without touching code or re-recording role-callsign audio) and a locale-agnostic `LocalizedRichCue` object.
-- **Face-Portrait Paper-Doll Reward System**: Parents optionally confirm 1 static frontal portrait per twin in `/parent/enroll` (SVG helmet/goggles alignment guide overlay, lightweight local OpenCV cartoon filter or original crop, EXIF-transposed and stripped into `data/avatars/` at `chmod 600`, excluded from DB backups, served with `Cache-Control: private, no-store`, and independently deletable alongside a 1-click full wipe). Clearing S1–S20 unlocks pure-click layered SVG gear (`vehicle_frame`, `cape_back`, `uniform_body`, `eyewear`, `headgear`, `chest_badge`), culminating in the S20 ultimate rescue gear (`hat_ultimate_hero`, `frame_ultimate_skyship`). Instant 1-tap equipping triggers on stage clear; the map Gear Locker is capped at 1 visit per turn and ≤ 60 seconds (zero dressing during math solving).
-- **Mandatory Isomorphic Retry Without Authoring Bloat**: Parents author parametric math/ethics templates (`48` templates in `content_src/templates/` covering S1–S20 and 4 ethics comics) instead of hand-writing every variant. A deterministic build script (`tools/expand_and_validate.py`) expands verified isomorphic variants per slot without `eval()` (checking carry/borrow bounds, `mul`/`div` bounds, 12-hour `clock_read` elapsed arithmetic, grammar, Role-Callsign Linter, Boss convergence across S5/S10/S15/S20, and 4-way consistency across math/clock payload, audio script, subtitle, and visuals).
+- **Three-Layer Normalized Schema & Local World Overrides**: `curriculum_graph` → `challenge_slot` → `variant_pool` with immutable semantic IDs (`S1–S20` preserved verbatim so existing `learning.db` unlocks `S21` seamlessly after `S20`) and `active: false` soft retirement, plus a declarative external `world_registry` (original Cat Tree HQ roster: Captain + 5 rescue cats Patrol Cat, Fire Cat, Builder Cat, Sky Cat, and Eco Cat; mission dispatch beats `beat_s1_01`–`beat_s50_01`; 10 chapter bosses; 10 biomes; and layered SVG gear; `world_registry/local/` lets parents override artwork and `names.json` display names locally without touching code or re-recording role-callsign audio) and a locale-agnostic `LocalizedRichCue` object.
+- **Face-Portrait Paper-Doll Reward System**: Parents optionally confirm 1 static frontal portrait per twin in `/parent/enroll` (SVG helmet/goggles alignment guide overlay, lightweight local OpenCV cartoon filter or original crop, EXIF-transposed and stripped into `data/avatars/` at `chmod 600`, excluded from DB backups, served with `Cache-Control: private, no-store`, and independently deletable alongside a 1-click full wipe). Clearing S1–S50 unlocks pure-click layered SVG gear (`vehicle_frame`, `cape_back`, `uniform_body`, `eyewear`, `headgear`, `chest_badge`), including S20 ultimate rescue gear (`hat_ultimate_hero`, `frame_ultimate_skyship`) and culminating in the **S50 legendary 6-piece paper-doll equipment set** (`hat_legend_prism`, `goggles_legend_prism`, `vest_legend_prism`, `cape_legend_prism`, `badge_legend_prism`, `frame_legend_prism`). Instant 1-tap equipping triggers on stage clear; the map Gear Locker is capped at 1 visit per turn and ≤ 60 seconds (zero dressing during math solving).
+- **Mandatory Isomorphic Retry Without Authoring Bloat**: Parents author parametric math/clock/fraction/ethics templates (`116` templates in `content_src/templates/` covering S1–S50 and 10 ethics comics, expanding into `132` slots and `650` unique variants) instead of hand-writing every variant. A deterministic build script (`tools/expand_and_validate.py`) expands verified isomorphic variants per slot without `eval()` (checking 2/3-digit carry/borrow bounds, `mul`/`div`/`div_rem`/`missing_mul`/`mul_add`/`mul_sub`/`m_to_cm` bounds, 12-hour `clock_read` elapsed arithmetic, `fraction_v1` equal-partition & Mandarin `"X分之Y"` consistency, grammar, Role-Callsign Linter, world asset cross-checks, Boss convergence across S5–S50, and 4-way consistency across payload, audio script, subtitle, and visuals).
 - **Server-Authoritative State, Active-Time Billing & 10-Minute Turn Cap**:
   - Per-profile isolated SQLite WAL tables (`variant_exposure`, two-frame `active_encounter_checkpoint` isolating `boss_frame` and `recharge_frame`, and `daily_usage_ledger`).
   - Deterministic server-side Shuffle-Bag (`SHA-256` seeded per twin) prevents siblings from copying button positions and guarantees retries never repeat the immediately preceding variant.
@@ -101,9 +113,9 @@ happy-learning/
 │   └── vision/                  # M2-only isolated supervisor, spawn worker, enroll_helper, AttentionEngine
 ├── content_src/                 # Authoring sources, curriculum graph, BpmfIVS dicts, asset manifest
 │   ├── assets_manifest.json     # Declarative URLs & checksums for external font/dicts/models
-│   ├── curriculum_v1.json       # S1–S20 4-chapter stage topology, slots, unlocks & reward IDs
+│   ├── curriculum_v1.json       # S1–S50 10-chapter stage topology, slots, unlocks & reward IDs
 │   ├── dict/                    # base_charset_tw_g2.txt, bpmfvs_map.json, polyphone_watchlist.json
-│   └── templates/               # Parametric math_s1..s20 & 4 ethics micro-comic templates (48 files)
+│   └── templates/               # Parametric math/clock/fraction & 10 ethics micro-comic templates (116 files)
 ├── world_registry/              # Original Cat Tree HQ roster, mission dispatch, gear & placeholder assets
 │   └── assets/                  # Uniform SVGs (512x512 / 128x128 items) & placeholder WAV SFX
 ├── tools/                       # Offline content build pipeline
@@ -193,24 +205,24 @@ happy-learning/
    ```
    *(Use `--dry-run` to preview planned downloads or `--force` to re-download.)*
 
-3. **Build & activate the immutable content pack (`content_packs/v1.1.0/` + `content_packs/active_pack.json`):**
+3. **Build & activate the immutable content pack (`content_packs/v1.2.0/` + `content_packs/active_pack.json`, pack stats: `stages: 50`, `slots: 132`, `pools: 116`, `variants: 650`):**
 
    - **Offline / Zero-Key Development Build (`--mock-silence`):**
      ```bash
-     python -m tools.build_pack --version v1.1.0 --mock-silence
+     python -m tools.build_pack --version v1.2.0 --mock-silence
      ```
-     Expands and validates all S1–S20 templates, compiles & verifies the WOFF2 font (using local `content_src/fonts/BpmfGenSenRounded-Regular.ttf` for `font_source: "BpmfGenSenRounded-Regular"` and `ivs_verified: true`, or falling back to a verified `fallback_stub` WOFF2 if the TTF is not downloaded), synthesizes valid silent AAC-LC `.m4a` clips via `ffmpeg`, and atomically updates `content_packs/active_pack.json`.
+     Expands and validates all S1–S50 templates, compiles & verifies the WOFF2 font (using local `content_src/fonts/BpmfGenSenRounded-Regular.ttf` for `font_source: "BpmfGenSenRounded-Regular"` and `ivs_verified: true`, or falling back to a verified `fallback_stub` WOFF2 if the TTF is not downloaded), synthesizes valid silent AAC-LC `.m4a` clips via `ffmpeg`, and atomically updates `content_packs/active_pack.json`.
    - **Strict Font Validation Only (with local `BpmfGenSenRounded-Regular.ttf`):**
      ```bash
      python -m tools.compile_bpmf_font --strict
      ```
    - **Strict Production Build (requires real `BpmfGenSenRounded-Regular.ttf` and live Gemini TTS env vars):**
      ```bash
-     python -m tools.build_pack --version v1.1.0 --strict
+     python -m tools.build_pack --version v1.2.0 --strict
      ```
    - **Instant Rollback to an Earlier Verified Pack:**
      ```bash
-     python -m tools.build_pack --rollback v1.1.0
+     python -m tools.build_pack --rollback v1.2.0
      ```
 
 ### Database Initialization & Admin CLI (`app.cli`)
@@ -289,9 +301,9 @@ Open `http://127.0.0.1:8000/` in a browser, or launch the isolated kiosk client:
 
 ### Parent & Developer Web Routes
 
-- **`/parent/status`** (PIN-protected, 15-min `parent_session` cookie): Per-twin isolated diagnostic tabs (Lock 1 comprehension rate, Lock 2 speed, 0–100 EMA attention score, blind-tap counters, face-scan audit metrics, and **4-chapter S1–S20 diagnostics** showing per-chapter cleared stage counts, earned stars, and mean independent solve rates across Chapters 1–4), system health indicators (TLS cert days remaining, font source/IVS verification, audio pack count, backup count), `VISION_ENABLED` toggle, `turn_soft_cap_seconds` (10 min / 30 min), `unlock_today`, 6-digit 5-minute device pairing code generator, and redacted JSON/CSV export.
+- **`/parent/status`** (PIN-protected, 15-min `parent_session` cookie): Per-twin isolated diagnostic tabs (Lock 1 comprehension rate, Lock 2 speed, 0–100 EMA attention score, blind-tap counters, face-scan audit metrics, and **10-chapter S1–S50 diagnostics** showing per-chapter cleared stage counts, earned stars, and mean independent solve rates across Chapters 1–10 in a 5×2 tab layout), system health indicators (TLS cert days remaining, font source/IVS verification, audio pack count, backup count), `VISION_ENABLED` toggle, `turn_soft_cap_seconds` (10 min / 30 min), `unlock_today`, 6-digit 5-minute device pairing code generator, and redacted JSON/CSV export.
 - **`/parent/enroll`** (PIN-protected): 60-second camera calibration preview (`calibration_mode`), SVG helmet/goggles alignment overlay, 5–10 enrollment photos per twin into `data/biometrics.db`, 1-photo static paper-doll portrait upload (`cartoon` or `original` + `cx`/`cy`/`scale`/`rot_deg` sliders) into `data/avatars/`, and separate `DELETE` biometrics, `DELETE` avatar, and 1-click full wipe controls.
-- **`/dev/font-audit`** (PIN-protected): Audits all S1–S20 vertical Zhuyin (`BpmfIVS`) strings (including `clock_face_v1` panels/titles), polyphone watchlist entries, and `world_registry/local/names.json` overrides against the active WOFF2 subset.
+- **`/dev/font-audit`** (PIN-protected): Audits all S1–S50 vertical Zhuyin (`BpmfIVS`) strings (including `two_lock_math_v1`, `clock_face_v1`, `fraction_v1`, and `micro_comic_v1` panels/titles), polyphone watchlist entries, and `world_registry/local/names.json` overrides against the active WOFF2 subset.
 
 ### Verification, Linting, Typechecking & Tests
 

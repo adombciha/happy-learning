@@ -5,6 +5,35 @@ All notable changes to **Meow Quest: Cat Rescue Squad (Happy Learning)** will be
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-27
+
+### Added
+
+- **Stages S21–S50 Curriculum Across Chapters 5–10 (50 Stages Total)**:
+  - Preserved 100% backward compatibility for existing S1–S20 `learning.db` state (`stg_math_add3d_hundreds_021` unlocks directly after `stg_math_boss_final_020`, with zero SQLite DDL changes required).
+  - **Chapter 5 (S21–S25)**: Three-digit numbers and addition/subtraction within 999 (multiples of 100, no-carry/carry addition, no-borrow/borrow subtraction, daily-life word problems), water/energy saving micro-comic (`ethics_water_01`, S24), and Chapter 5 4-armor Boss (`boss_leak_bot`, S25).
+  - **Chapter 6 (S26–S30)**: Taiwanese NTD coins (`1/5/10/50/100`) and change (coin conversion, shopping sum, payment & change, grocery word problems), honesty/returning lost items micro-comic (`ethics_honesty_01`, S29), and Chapter 6 4-armor Boss (`boss_coin_greed_mech`, S30).
+  - **Chapter 7 (S31–S35)**: Length (`cm`/`m`) and comparison (0-aligned measurement, non-0-start ruler subtraction, aligned length difference `cmp_diff`, and `m_to_cm` conversion), helping classmates/teamwork micro-comic (`ethics_teamwork_01`, S34), and Chapter 7 4-armor Boss (`boss_stretch_mech`, S35).
+  - **Chapter 8 (S36–S40)**: Advanced multiplication and concise 2-step daily-life word problems (commutativity, missing factor `? × b = c`, `mul_add`, and `mul_sub` while keeping two-lock gating without cognitive overload), emotion regulation/deep-breathing micro-comic (`ethics_emotion_01`, S39), and Chapter 8 4-armor Boss (`boss_spiral_storm_mech`, S40).
+  - **Chapter 9 (S41–S45)**: Quarter-hour (`15/30/45` min) & cross-hour elapsed clock reading plus equal-sharing with remainder (`div_rem`), screen-time/cyber-safety self-protection micro-comic (`ethics_cybersafety_01`, S44), and Chapter 9 4-armor Boss (`boss_screen_static_mech`, S45).
+  - **Chapter 10 (S46–S50)**: Equal parts and basic fractions (`1/2`, `1/3`, `1/4` identification, same-denominator comparison, and sharing problems), respect/inclusion micro-comic (`ethics_respect_01`, S49), and the S50 comprehensive 4-armor half-way Boss (`boss_prism_guardian_mech`) across arithmetic, coins, ruler, cross-hour clock, and fractions, unlocking the **S50 legendary 6-piece paper-doll equipment set** (`hat_legend_prism`, `goggles_legend_prism`, `vest_legend_prism`, `cape_legend_prism`, `badge_legend_prism`, `frame_legend_prism`).
+- **New & Expanded Interactive SVG Visual Components (`web/js/components/`)**:
+  - Expanded `place_value_blocks_svg.js` with `10×10` hundreds flats (`hundred-flat`), `carry-bundle-100`, and `borrow-break-hundred` callouts for 3-digit numbers up to 999.
+  - Added `coin_purse_svg.js` (`coin_purse_v1`) with greedy NTD coin/note decomposition, Lock 1 pay-vs-change gating, and Lock 2 ten-making/change visual hints (`coin-make10-hint`, `coin-change-hint`).
+  - Added `ruler_measure_svg.js` (`ruler_measure_v1`) supporting 0-aligned measurement, non-0-start tick subtraction (`ruler-non0-start`), two-bar comparison (`ruler-diff-hint`), and meter-cm conversion (`ruler-meter-hint`).
+  - Expanded `group_array_svg.js` with `group_array_missing_v1` (`mul-missing-hint`), `group_array_2step_v1` (`mul-2step-add`, `mul-2step-sub`), and `group_basket_rem_v1` (`div-remainder-tray` for leftover items).
+  - Expanded `clock_svg.js` with a dashed ghost target hour hand (`clock-hour-cross-hint`) for cross-hour elapsed-time challenges.
+  - Added `fraction_pie_svg.js` (`fraction_pie_v1` and `fraction_bar_v1`) for single identification and side-by-side comparison with Lock 2 partition hints (`fraction-l2-hint`).
+  - Updated `two_lock_math.js` and `ui_workspace.js` with `m_to_cm`, `missing_mul`, `mul_add`, `mul_sub`, `div_rem`, `coin_purse_v1`, `ruler_measure_v1`, and `fraction_v1` Lock 1/Lock 2 prompts plus `hideCountPill` on `fraction_v1` story panels.
+- **10-Chapter Stage Map & `/parent/status` 10-Chapter Diagnostics**:
+  - Updated `ui_workspace.js` and `workspace.css` to render 10 chapter tabs in a clean 5×2 desktop grid (`gap: 16px`, `min-height >= 64px`) while strictly displaying only the active chapter's 5 stage cards in a single 5-column desktop row with zero vertical Bopomofo (`BpmfIVS`) clipping.
+  - Extended `app/schemas.py`, `app/services/telemetry_service.py`, `app/routes/parent.py`, `web/js/parent_dashboard.js`, `web/styles/parent.css`, and `web/font_audit.html` for 10-chapter (`1..10`) `/parent/status` progress/stars/independent-solve diagnostics and S1–S50 `/dev/font-audit` coverage.
+- **Content Pipeline, Schemas & `v1.2.0` Pack (`app/`, `content_src/`, `world_registry/`, `tools/`)**:
+  - Extended `app/schemas.py` (`MathOp`, `LayoutFrame`, `InteractionType`, `ClosureSpec.mode`, `FractionPayload`, `FractionVariant`, `ChapterDiagnostics`) and `app/services/encounter_service.py` (`fraction_v1` two-lock handling and `coin_demo`/`ruler_demo`/`fraction_demo` closure specs).
+  - Extended `tools/expand_and_validate.py` without `eval()` for 2/3-operand arithmetic, carry/borrow bounds up to 999, fraction Mandarin `"X分之Y"` 4-way consistency validation, Role-Callsign Linter, world asset cross-checks, and S5–S50 Boss convergence.
+  - Added S21–S50 biomes (`biome_hydro_dam`..`biome_prism_garden`), 6 bosses, mission dispatch beats (`beat_s21_01`–`beat_s50_01`), layered avatar parts, and uniform placeholder SVG generation (`tools/generate_placeholder_assets.py`).
+  - Compiled and verified `v1.2.0` content pack (`stages: 50`, `slots: 132`, `pools: 116`, `variants: 650`) with `font_source: "BpmfGenSenRounded-Regular"` and `ivs_verified: true` (zero missing glyphs across S1–S50).
+
 ## [1.1.0] - 2026-12-27
 
 ### Added

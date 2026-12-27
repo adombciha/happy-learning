@@ -1,0 +1,194 @@
+{
+  "template_id": "ethics_emotion_01",
+  "pool_id": "pool_ethics_emotion_01",
+  "concept_id": "ethics_emotion_breath",
+  "interaction_type": "micro_comic_v1",
+  "variants": [
+    {
+      "variant_id": "v_ethics_emotion_001",
+      "pool_id": "pool_ethics_emotion_01",
+      "active": true,
+      "story_panels": [
+        {
+          "partner_id": "sky_pink",
+          "item_id": "block",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_emotion_panel_01",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Sky Cat drops the tall tower.",
+              "zh_tw": {
+                "plain": "積木塔倒下來了喔！",
+                "ivs": "積木塔倒下來了喔！"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "sky_pink",
+          "item_id": "yarn",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_emotion_panel_02",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Sky Cat feels upset and frustrated.",
+              "zh_tw": {
+                "plain": "心情覺得生氣難過。",
+                "ivs": "心情覺得生氣難過。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "sky_pink",
+          "item_id": "star",
+          "count": 1,
+          "cue": {
+            "cue_role": "prompt",
+            "audio": {
+              "asset_id": "aud_emotion_panel_03",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "How can Sky Cat calm down?",
+              "zh_tw": {
+                "plain": "怎麼讓心情變平靜？",
+                "ivs": "怎麼讓心情變平靜？"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        }
+      ],
+      "payload": {
+        "panels": [
+          {
+            "partner_id": "sky_pink",
+            "item_id": "block",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_emotion_panel_01",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Sky Cat drops the tall tower.",
+                "zh_tw": {
+                  "plain": "積木塔倒下來了喔！",
+                  "ivs": "積木塔倒下來了喔！"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "sky_pink",
+            "item_id": "yarn",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_emotion_panel_02",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Sky Cat feels upset and frustrated.",
+                "zh_tw": {
+                  "plain": "心情覺得生氣難過。",
+                  "ivs": "心情覺得生氣難過。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "sky_pink",
+            "item_id": "star",
+            "count": 1,
+            "cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_emotion_panel_03",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "How can Sky Cat calm down?",
+                "zh_tw": {
+                  "plain": "怎麼讓心情變平靜？",
+                  "ivs": "怎麼讓心情變平靜？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          }
+        ],
+        "question_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_emotion_question_01",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which way helps you stay calm?",
+            "zh_tw": {
+              "plain": "選哪個能冷靜下來？",
+              "ivs": "選哪個能冷靜下來？"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "options": [
+          {
+            "option_id": "opt_deep_breath",
+            "label_en": "Take three slow breaths",
+            "label_zh": "深深呼吸三次再試",
+            "label_ivs": "深深呼吸三次再試",
+            "icon_item_id": "star"
+          },
+          {
+            "option_id": "opt_throw_blocks",
+            "label_en": "Throw blocks on floor",
+            "label_zh": "把積木全部丟地上",
+            "label_ivs": "把積木亂丟在地上",
+            "icon_item_id": "block"
+          }
+        ],
+        "correct_option_id": "opt_deep_breath",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_emotion_closure_01",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great! Deep breaths help us think.",
+            "zh_tw": {
+              "plain": "深呼吸平靜好棒！",
+              "ivs": "深呼吸平靜好棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

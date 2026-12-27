@@ -1,0 +1,42 @@
+{
+  "template_id": "math_s21_02",
+  "pool_id": "pool_s21_02",
+  "concept_id": "math_sub3d_hundreds",
+  "interaction_type": "two_lock_math_v1",
+  "layout_frame": "place_value_blocks_v1",
+  "op": "sub",
+  "lock1_options": ["add", "sub"],
+  "allow_carry": false,
+  "allow_borrow": false,
+  "min_sum": 100,
+  "max_sum": 999,
+  "min_pool_k": 6,
+  "partner_id": "builder_yellow",
+  "partner_callsign": "Builder Cat",
+  "item_id": "block",
+  "item_singular": "block",
+  "item_plural": "blocks",
+  "item_zh": "積木",
+  "panel_templates": [
+    {
+      "en": "Builder Cat has {a} {item_a}.",
+      "zh_plain": "水庫有{a}個積木。",
+      "zh_ivs": "水庫有{a}個積木。"
+    },
+    {
+      "en": "Uses {b} {item_b} today.",
+      "zh_plain": "拿走了{b}個積木。",
+      "zh_ivs": "拿走了{b}個積木。"
+    }
+  ],
+  "payload_en_template": "{a} {item_a} take away {b} {item_b}.",
+  "payload_zh_template": "{a}個積木拿走{b}個積木，還剩下幾個？",
+  "cases": [
+    {"a": 500, "b": 200},
+    {"a": 700, "b": 300},
+    {"a": 800, "b": 500},
+    {"a": 600, "b": 400},
+    {"a": 650, "b": 200},
+    {"a": 740, "b": 300}
+  ]
+}

@@ -182,5 +182,325 @@
     "name_ivs": "終極飛空艦",
     "asset_path": "parts/frame_ultimate_skyship.svg",
     "unlock_stage_id": "stg_math_boss_final_020"
+  },
+  "badge_aqua_drop": {
+    "part_id": "badge_aqua_drop",
+    "layer": "chest_badge",
+    "name_zh": "水滴小徽章",
+    "name_ivs": "水滴小徽章",
+    "asset_path": "parts/badge_aqua_drop.svg",
+    "unlock_stage_id": "stg_math_add3d_hundreds_021"
+  },
+  "goggles_aqua_clear": {
+    "part_id": "goggles_aqua_clear",
+    "layer": "eyewear",
+    "name_zh": "澄淨潛水鏡",
+    "name_ivs": "澄淨潛水鏡",
+    "asset_path": "parts/goggles_aqua_clear.svg",
+    "unlock_stage_id": "stg_math_add3d_carry_022"
+  },
+  "vest_aqua_saver": {
+    "part_id": "vest_aqua_saver",
+    "layer": "uniform_body",
+    "name_zh": "節水防護服",
+    "name_ivs": "節水防護服",
+    "asset_path": "parts/vest_aqua_saver.svg",
+    "unlock_stage_id": "stg_math_sub3d_borrow_023"
+  },
+  "cape_aqua_wave": {
+    "part_id": "cape_aqua_wave",
+    "layer": "cape_back",
+    "name_zh": "波浪小披風",
+    "name_ivs": "波浪小披風",
+    "asset_path": "parts/cape_aqua_wave.svg",
+    "unlock_stage_id": "stg_math_3d_water_024"
+  },
+  "hat_aqua_captain": {
+    "part_id": "hat_aqua_captain",
+    "layer": "headgear",
+    "name_zh": "水滴隊長帽",
+    "name_ivs": "水滴隊長\udb40\udde1帽",
+    "asset_path": "parts/hat_aqua_captain.svg",
+    "unlock_stage_id": "stg_math_boss_ch5_025"
+  },
+  "frame_aqua_hydro": {
+    "part_id": "frame_aqua_hydro",
+    "layer": "vehicle_frame",
+    "name_zh": "水動力潛艦",
+    "name_ivs": "水動力潛艦",
+    "asset_path": "parts/frame_aqua_hydro.svg",
+    "unlock_stage_id": "stg_math_boss_ch5_025"
+  },
+  "badge_coin_star": {
+    "part_id": "badge_coin_star",
+    "layer": "chest_badge",
+    "name_zh": "金幣星徽章",
+    "name_ivs": "金幣星徽章",
+    "asset_path": "parts/badge_coin_star.svg",
+    "unlock_stage_id": "stg_math_coin_convert_026"
+  },
+  "goggles_gold_scanner": {
+    "part_id": "goggles_gold_scanner",
+    "layer": "eyewear",
+    "name_zh": "金幣掃描鏡",
+    "name_ivs": "金幣掃描鏡",
+    "asset_path": "parts/goggles_gold_scanner.svg",
+    "unlock_stage_id": "stg_math_coin_sum_027"
+  },
+  "vest_market_helper": {
+    "part_id": "vest_market_helper",
+    "layer": "uniform_body",
+    "name_zh": "市集小背心",
+    "name_ivs": "市集小背心",
+    "asset_path": "parts/vest_market_helper.svg",
+    "unlock_stage_id": "stg_math_coin_change_028"
+  },
+  "cape_honest_gold": {
+    "part_id": "cape_honest_gold",
+    "layer": "cape_back",
+    "name_zh": "誠實金披風",
+    "name_ivs": "誠實金披風",
+    "asset_path": "parts/cape_honest_gold.svg",
+    "unlock_stage_id": "stg_math_coin_honesty_029"
+  },
+  "hat_coin_knight": {
+    "part_id": "hat_coin_knight",
+    "layer": "headgear",
+    "name_zh": "金幣騎士帽",
+    "name_ivs": "金幣騎士帽",
+    "asset_path": "parts/hat_coin_knight.svg",
+    "unlock_stage_id": "stg_math_boss_ch6_030"
+  },
+  "frame_coin_wagon": {
+    "part_id": "frame_coin_wagon",
+    "layer": "vehicle_frame",
+    "name_zh": "黃金巡邏車",
+    "name_ivs": "黃金巡邏車",
+    "asset_path": "parts/frame_coin_wagon.svg",
+    "unlock_stage_id": "stg_math_boss_ch6_030"
+  },
+  "badge_ruler_pro": {
+    "part_id": "badge_ruler_pro",
+    "layer": "chest_badge",
+    "name_zh": "直尺小徽章",
+    "name_ivs": "直尺小徽章",
+    "asset_path": "parts/badge_ruler_pro.svg",
+    "unlock_stage_id": "stg_math_len_zero_031"
+  },
+  "goggles_measure_zoom": {
+    "part_id": "goggles_measure_zoom",
+    "layer": "eyewear",
+    "name_zh": "測量放大鏡",
+    "name_ivs": "測量放大鏡",
+    "asset_path": "parts/goggles_measure_zoom.svg",
+    "unlock_stage_id": "stg_math_len_non0_032"
+  },
+  "vest_team_orange": {
+    "part_id": "vest_team_orange",
+    "layer": "uniform_body",
+    "name_zh": "合作橘背心",
+    "name_ivs": "合作橘背心",
+    "asset_path": "parts/vest_team_orange.svg",
+    "unlock_stage_id": "stg_math_len_cmp_033"
+  },
+  "cape_team_banner": {
+    "part_id": "cape_team_banner",
+    "layer": "cape_back",
+    "name_zh": "團結小披風",
+    "name_ivs": "團結小披風",
+    "asset_path": "parts/cape_team_banner.svg",
+    "unlock_stage_id": "stg_math_len_m_team_034"
+  },
+  "hat_measure_master": {
+    "part_id": "hat_measure_master",
+    "layer": "headgear",
+    "name_zh": "測量專家帽",
+    "name_ivs": "測量專家帽",
+    "asset_path": "parts/hat_measure_master.svg",
+    "unlock_stage_id": "stg_math_boss_ch7_035"
+  },
+  "frame_ruler_rover": {
+    "part_id": "frame_ruler_rover",
+    "layer": "vehicle_frame",
+    "name_zh": "尺規探險車",
+    "name_ivs": "尺規探險車",
+    "asset_path": "parts/frame_ruler_rover.svg",
+    "unlock_stage_id": "stg_math_boss_ch7_035"
+  },
+  "badge_breeze_calm": {
+    "part_id": "badge_breeze_calm",
+    "layer": "chest_badge",
+    "name_zh": "微風小徽章",
+    "name_ivs": "微風小徽章",
+    "asset_path": "parts/badge_breeze_calm.svg",
+    "unlock_stage_id": "stg_math_mul_commute_036"
+  },
+  "goggles_cloud_zen": {
+    "part_id": "goggles_cloud_zen",
+    "layer": "eyewear",
+    "name_zh": "雲端護目鏡",
+    "name_ivs": "雲端護目鏡",
+    "asset_path": "parts/goggles_cloud_zen.svg",
+    "unlock_stage_id": "stg_math_mul_missing_037"
+  },
+  "vest_sky_calm": {
+    "part_id": "vest_sky_calm",
+    "layer": "uniform_body",
+    "name_zh": "平靜藍背心",
+    "name_ivs": "平靜藍背心",
+    "asset_path": "parts/vest_sky_calm.svg",
+    "unlock_stage_id": "stg_math_mul_2step_add_038"
+  },
+  "cape_rainbow_breath": {
+    "part_id": "cape_rainbow_breath",
+    "layer": "cape_back",
+    "name_zh": "彩虹呼吸披",
+    "name_ivs": "彩虹呼吸披",
+    "asset_path": "parts/cape_rainbow_breath.svg",
+    "unlock_stage_id": "stg_math_mul_2step_emotion_039"
+  },
+  "hat_calm_navigator": {
+    "part_id": "hat_calm_navigator",
+    "layer": "headgear",
+    "name_zh": "冷靜領航帽",
+    "name_ivs": "冷靜領航帽",
+    "asset_path": "parts/hat_calm_navigator.svg",
+    "unlock_stage_id": "stg_math_boss_ch8_040"
+  },
+  "frame_cloud_glider": {
+    "part_id": "frame_cloud_glider",
+    "layer": "vehicle_frame",
+    "name_zh": "微風滑翔機",
+    "name_ivs": "微風滑翔機",
+    "asset_path": "parts/frame_cloud_glider.svg",
+    "unlock_stage_id": "stg_math_boss_ch8_040"
+  },
+  "badge_cyber_shield": {
+    "part_id": "badge_cyber_shield",
+    "layer": "chest_badge",
+    "name_zh": "網安盾徽章",
+    "name_ivs": "網安盾徽章",
+    "asset_path": "parts/badge_cyber_shield.svg",
+    "unlock_stage_id": "stg_clock_quarter_041"
+  },
+  "goggles_chrono_amber": {
+    "part_id": "goggles_chrono_amber",
+    "layer": "eyewear",
+    "name_zh": "跨時護目鏡",
+    "name_ivs": "跨時護目鏡",
+    "asset_path": "parts/goggles_chrono_amber.svg",
+    "unlock_stage_id": "stg_clock_cross_hour_042"
+  },
+  "vest_cyber_guard": {
+    "part_id": "vest_cyber_guard",
+    "layer": "uniform_body",
+    "name_zh": "網安守護服",
+    "name_ivs": "網安守護服",
+    "asset_path": "parts/vest_cyber_guard.svg",
+    "unlock_stage_id": "stg_math_div_remainder_043"
+  },
+  "cape_chrono_blue": {
+    "part_id": "cape_chrono_blue",
+    "layer": "cape_back",
+    "name_zh": "時光藍披風",
+    "name_ivs": "時光藍披風",
+    "asset_path": "parts/cape_chrono_blue.svg",
+    "unlock_stage_id": "stg_math_time_cyber_044"
+  },
+  "hat_cyber_guardian": {
+    "part_id": "hat_cyber_guardian",
+    "layer": "headgear",
+    "name_zh": "守護頭盔帽",
+    "name_ivs": "守護頭盔帽",
+    "asset_path": "parts/hat_cyber_guardian.svg",
+    "unlock_stage_id": "stg_math_boss_ch9_045"
+  },
+  "frame_chrono_hover": {
+    "part_id": "frame_chrono_hover",
+    "layer": "vehicle_frame",
+    "name_zh": "時光氣墊船",
+    "name_ivs": "時光氣墊船",
+    "asset_path": "parts/frame_chrono_hover.svg",
+    "unlock_stage_id": "stg_math_boss_ch9_045"
+  },
+  "badge_prism_half": {
+    "part_id": "badge_prism_half",
+    "layer": "chest_badge",
+    "name_zh": "稜鏡半徽章",
+    "name_ivs": "稜鏡半徽章",
+    "asset_path": "parts/badge_prism_half.svg",
+    "unlock_stage_id": "stg_frac_half_unit_046"
+  },
+  "goggles_prism_focus": {
+    "part_id": "goggles_prism_focus",
+    "layer": "eyewear",
+    "name_zh": "稜鏡聚焦鏡",
+    "name_ivs": "稜鏡聚焦鏡",
+    "asset_path": "parts/goggles_prism_focus.svg",
+    "unlock_stage_id": "stg_frac_compare_047"
+  },
+  "vest_inclusion_mint": {
+    "part_id": "vest_inclusion_mint",
+    "layer": "uniform_body",
+    "name_zh": "友善薄荷服",
+    "name_ivs": "友善薄荷服",
+    "asset_path": "parts/vest_inclusion_mint.svg",
+    "unlock_stage_id": "stg_frac_multi_parts_048"
+  },
+  "cape_harmony_prism": {
+    "part_id": "cape_harmony_prism",
+    "layer": "cape_back",
+    "name_zh": "和諧彩虹披",
+    "name_ivs": "和諧彩虹披",
+    "asset_path": "parts/cape_harmony_prism.svg",
+    "unlock_stage_id": "stg_frac_share_respect_049"
+  },
+  "hat_legend_prism": {
+    "part_id": "hat_legend_prism",
+    "layer": "headgear",
+    "name_zh": "傳奇稜鏡冠",
+    "name_ivs": "傳奇稜鏡冠\udb40\udde1",
+    "asset_path": "parts/hat_legend_prism.svg",
+    "unlock_stage_id": "stg_math_boss_halfway_050"
+  },
+  "goggles_legend_prism": {
+    "part_id": "goggles_legend_prism",
+    "layer": "eyewear",
+    "name_zh": "傳奇星彩鏡",
+    "name_ivs": "傳奇星彩鏡",
+    "asset_path": "parts/goggles_legend_prism.svg",
+    "unlock_stage_id": "stg_math_boss_halfway_050"
+  },
+  "vest_legend_prism": {
+    "part_id": "vest_legend_prism",
+    "layer": "uniform_body",
+    "name_zh": "傳奇稜鏡鎧",
+    "name_ivs": "傳奇稜鏡鎧",
+    "asset_path": "parts/vest_legend_prism.svg",
+    "unlock_stage_id": "stg_math_boss_halfway_050"
+  },
+  "cape_legend_prism": {
+    "part_id": "cape_legend_prism",
+    "layer": "cape_back",
+    "name_zh": "傳奇光輝披",
+    "name_ivs": "傳奇光輝披",
+    "asset_path": "parts/cape_legend_prism.svg",
+    "unlock_stage_id": "stg_math_boss_halfway_050"
+  },
+  "badge_legend_prism": {
+    "part_id": "badge_legend_prism",
+    "layer": "chest_badge",
+    "name_zh": "傳奇彩虹徽",
+    "name_ivs": "傳奇彩虹徽",
+    "asset_path": "parts/badge_legend_prism.svg",
+    "unlock_stage_id": "stg_math_boss_halfway_050"
+  },
+  "frame_legend_prism": {
+    "part_id": "frame_legend_prism",
+    "layer": "vehicle_frame",
+    "name_zh": "傳奇稜鏡艦",
+    "name_ivs": "傳奇稜鏡艦",
+    "asset_path": "parts/frame_legend_prism.svg",
+    "unlock_stage_id": "stg_math_boss_halfway_050"
   }
 }

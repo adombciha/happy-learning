@@ -34,7 +34,7 @@ from app.services.quota_service import (
     settle_grace_or_cap,
 )
 
-TWO_LOCK_INTERACTION_TYPES = ("two_lock_math_v1", "clock_face_v1")
+TWO_LOCK_INTERACTION_TYPES = ("two_lock_math_v1", "clock_face_v1", "fraction_v1")
 
 
 class EncounterError(Exception):
@@ -571,22 +571,37 @@ def _extract_answer_value(
                 if key in answer_payload and answer_payload[key] is not None:
                     return answer_payload[key]
             return None
+        if interaction_type == "fraction_v1":
+            for key in ("fraction", "answer", "value"):
+                if key in answer_payload and answer_payload[key] is not None:
+                    return answer_payload[key]
+            return None
         return answer_payload.get("option_id", answer_payload.get("value"))
     return answer_payload
 
 
 def _build_closure_spec(variant: dict[str, Any], interaction_type: str) -> ClosureSpec:
     payload = variant.get("payload", {})
+    layout_frame = str(variant.get("layout_frame", ""))
     if interaction_type == "two_lock_math_v1":
-        op = str(payload.get("op", "add"))
-        mode_map = {
-            "add": "merge_demo",
-            "sub": "take_demo",
-            "cmp_diff": "compare_demo",
-            "mul": "group_demo",
-            "div": "share_demo",
-        }
-        mode = mode_map.get(op, "merge_demo")
+        if layout_frame == "coin_purse_v1":
+            mode = "coin_demo"
+        elif layout_frame == "ruler_measure_v1":
+            mode = "ruler_demo"
+        else:
+            op = str(payload.get("op", "add"))
+            mode_map = {
+                "add": "merge_demo",
+                "sub": "take_demo",
+                "cmp_diff": "compare_demo",
+                "mul": "group_demo",
+                "missing_mul": "group_demo",
+                "mul_add": "group_demo",
+                "mul_sub": "group_demo",
+                "div": "share_demo",
+                "div_rem": "share_demo",
+            }
+            mode = mode_map.get(op, "merge_demo")
         groups = [int(x) for x in payload.get("visual_groups", [])]
         return ClosureSpec(
             mode=mode,  # type: ignore[arg-type]
@@ -597,6 +612,13 @@ def _build_closure_spec(variant: dict[str, Any], interaction_type: str) -> Closu
         groups = [int(x) for x in payload.get("visual_groups", [])]
         return ClosureSpec(
             mode="clock_demo",
+            highlight_groups=groups,
+            duration_ms=CLOSURE_DEMO_DURATION_MS,
+        )
+    if interaction_type == "fraction_v1":
+        groups = [int(x) for x in payload.get("visual_groups", [])]
+        return ClosureSpec(
+            mode="fraction_demo",
             highlight_groups=groups,
             duration_ms=CLOSURE_DEMO_DURATION_MS,
         )

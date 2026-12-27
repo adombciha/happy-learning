@@ -1,0 +1,194 @@
+{
+  "template_id": "ethics_cybersafety_01",
+  "pool_id": "pool_ethics_cybersafety_01",
+  "concept_id": "ethics_cyber_safety",
+  "interaction_type": "micro_comic_v1",
+  "variants": [
+    {
+      "variant_id": "v_ethics_cybersafety_001",
+      "pool_id": "pool_ethics_cybersafety_01",
+      "active": true,
+      "story_panels": [
+        {
+          "partner_id": "patrol_blue",
+          "item_id": "clock",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_cyber_panel_01",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "The tablet timer rings for rest.",
+              "zh_tw": {
+                "plain": "平板休息鬧鐘響了。",
+                "ivs": "平板休息鬧鐘響了。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "patrol_blue",
+          "item_id": "bell",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_cyber_panel_02",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "A strange pop-up asks for names.",
+              "zh_tw": {
+                "plain": "跳出陌生視窗問名字。",
+                "ivs": "跳出陌生視窗問名字。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "patrol_blue",
+          "item_id": "helmet",
+          "count": 1,
+          "cue": {
+            "cue_role": "prompt",
+            "audio": {
+              "asset_id": "aud_cyber_panel_03",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "What is the safe screen habit?",
+              "zh_tw": {
+                "plain": "我們應該怎麼做呢？",
+                "ivs": "我們應該怎麼做呢？"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        }
+      ],
+      "payload": {
+        "panels": [
+          {
+            "partner_id": "patrol_blue",
+            "item_id": "clock",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_cyber_panel_01",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "The tablet timer rings for rest.",
+                "zh_tw": {
+                  "plain": "平板休息鬧鐘響了。",
+                  "ivs": "平板休息鬧鐘響了。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "patrol_blue",
+            "item_id": "bell",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_cyber_panel_02",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "A strange pop-up asks for names.",
+                "zh_tw": {
+                  "plain": "跳出陌生視窗問名字。",
+                  "ivs": "跳出陌生視窗問名字。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "patrol_blue",
+            "item_id": "helmet",
+            "count": 1,
+            "cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_cyber_panel_03",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "What is the safe screen habit?",
+                "zh_tw": {
+                  "plain": "我們應該怎麼做呢？",
+                  "ivs": "我們應該怎麼做呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          }
+        ],
+        "question_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_cyber_question_01",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which choice keeps you safe online?",
+            "zh_tw": {
+              "plain": "選哪個護眼又安全？",
+              "ivs": "選哪個護眼又安全？"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "options": [
+          {
+            "option_id": "opt_rest_ask_parent",
+            "label_en": "Rest eyes and tell parents",
+            "label_zh": "休息護眼告訴爸媽",
+            "label_ivs": "關掉休息告訴爸媽",
+            "icon_item_id": "helmet"
+          },
+          {
+            "option_id": "opt_type_secret",
+            "label_en": "Type your home address",
+            "label_zh": "輸入家裡電話地址",
+            "label_ivs": "輸入家裡住址電話",
+            "icon_item_id": "bell"
+          }
+        ],
+        "correct_option_id": "opt_rest_ask_parent",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_cyber_closure_01",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Smart! Rest eyes and protect info.",
+            "zh_tw": {
+              "plain": "準時休息安全好棒！",
+              "ivs": "準時休息安全好棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

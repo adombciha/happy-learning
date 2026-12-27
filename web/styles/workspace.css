@@ -37,16 +37,23 @@
 }
 
 .mq-chapter-tabs {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
   gap: 16px;
   margin-bottom: 18px;
 }
 
+@media (min-width: 960px) {
+  .mq-chapter-tabs {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
 .mq-chapter-tab {
-  flex: 1 1 200px;
+  width: 100%;
+  min-width: 0;
   min-height: 64px;
-  padding: 12px 14px;
+  padding: 10px 12px;
   border-radius: var(--radius-md);
   border: 3px solid var(--border-warm);
   border-bottom-width: 5px;
@@ -54,7 +61,8 @@
   color: var(--ink-primary);
   font-family: var(--font-ui);
   font-weight: 800;
-  font-size: 0.96rem;
+  font-size: 0.92rem;
+  line-height: 1.25;
   text-align: left;
   cursor: pointer;
   display: flex;
@@ -106,14 +114,16 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 10px;
+  gap: 8px;
   margin-top: 12px;
   flex: 1;
+  min-width: 0;
 }
 
 .mq-stage-zh {
-  font-size: 1.15rem;
-  padding: 12px 10px;
+  font-size: 1.12rem;
+  line-height: 1.95;
+  padding: 14px 12px;
   border-radius: 10px;
   background: #FFF7E4;
   flex-shrink: 0;
@@ -235,11 +245,13 @@
   align-items: center;
   gap: 8px;
   flex: 1;
+  min-width: 0;
 }
 
 .mq-story-zh {
   font-size: 1.35rem;
-  min-height: 120px;
+  line-height: 1.95;
+  min-height: 128px;
   padding: 14px 12px;
   border-radius: 12px;
   background: #FFF7E4;
@@ -250,7 +262,8 @@
 
 .mq-eco-zh {
   font-size: 1.35rem;
-  min-height: 130px;
+  line-height: 1.95;
+  min-height: 136px;
   padding: 14px 12px;
   border-radius: 12px;
   flex-shrink: 0;

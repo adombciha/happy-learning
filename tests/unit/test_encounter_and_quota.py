@@ -8,7 +8,7 @@ import sqlite3
 import stat
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 from zoneinfo import ZoneInfo
 
 import pytest
@@ -21,7 +21,7 @@ from PIL import Image
 
 from app.config import Settings
 from app.main import create_app
-from app.schemas import ClockVariant, TelemetryEventIn, UnlockTodayRequest
+from app.schemas import ClockVariant, FractionVariant, TelemetryEventIn, UnlockTodayRequest
 from app.services import preflight
 from app.services.content_loader import ContentLoader
 from app.services.encounter_service import (
@@ -943,6 +943,7 @@ def test_preflight_tls_and_vision_checks(
     vision_fail = Settings(
         app_host="127.0.0.1",
         vision_enabled=True,
+        models_dir=tmp_path / "models",
         active_pack_path=tmp_path / "missing.json",
     )
     monkeypatch.setattr(preflight, "get_settings", lambda: vision_fail)
@@ -2026,7 +2027,7 @@ def test_clock_mul_div_boss_id_s5_s6_compat_and_chapter_progress(
         overview = client.get("/api/v1/parent/overview").json()
         twin_a_ov = next(t for t in overview["twins"] if t["profile_id"] == "twin_a")
         ch_prog = twin_a_ov["chapter_progress"]
-        assert [c["chapter_index"] for c in ch_prog] == [1, 2, 3, 4]
+        assert [c["chapter_index"] for c in ch_prog] == list(range(1, 11))
         ch2 = ch_prog[1]
         assert ch2["stages_total"] == 1
         assert ch2["stages_cleared"] == 1
@@ -2045,3 +2046,761 @@ def test_clock_mul_div_boss_id_s5_s6_compat_and_chapter_progress(
         assert "stage:stg_clock_hour_half_016" in sources
         assert "v_s16_clk_1:panel_0" in sources
         assert "v_eco_01:question_cue" in sources
+
+
+def _make_v12_math_variant(
+    variant_id: str,
+    pool_id: str,
+    op: str,
+    operands: list[int],
+    layout_frame: str,
+    lock1_options: list[str],
+) -> dict[str, Any]:
+    if op == "add":
+        ans = operands[0] + operands[1]
+        sig: list[Any] = ["add", sorted(operands)]
+    elif op == "sub":
+        ans = operands[0] - operands[1]
+        sig = ["sub", list(operands)]
+    elif op == "m_to_cm":
+        ans = operands[0] * 100 + operands[1]
+        sig = ["m_to_cm", list(operands)]
+    elif op == "missing_mul":
+        ans = operands[0] // operands[1]
+        sig = ["missing_mul", list(operands)]
+    elif op == "mul_add":
+        ans = operands[0] * operands[1] + operands[2]
+        sig = ["mul_add", list(operands)]
+    elif op == "div_rem":
+        ans = operands[0] % operands[1]
+        sig = ["div_rem", list(operands)]
+    else:
+        raise ValueError(f"Unsupported op {op}")
+
+    opts = [ans]
+    cand = max(0, ans - 1)
+    while len(opts) < 4:
+        if cand not in opts:
+            opts.append(cand)
+        cand += 1
+
+    return {
+        "variant_id": variant_id,
+        "pool_id": pool_id,
+        "active": True,
+        "canonical_signature": sig,
+        "layout_frame": layout_frame,
+        "story_panels": [
+            {
+                "partner_id": "patrol_blue",
+                "item_id": "treat",
+                "count": operands[0],
+                "cue": _make_cue(f"Problem {variant_id}.", "任務題目", "任務題目"),
+            }
+        ],
+        "payload": {
+            "op": op,
+            "operands": operands,
+            "answer": ans,
+            "lock1_options": lock1_options,
+            "lock1_answer": op,
+            "lock2_options": opts,
+            "lock2_answer": ans,
+            "visual_groups": list(operands),
+            "en_text": f"Solve {op} with {operands}.",
+            "zh_tw": "請問答案是多少？",
+        },
+    }
+
+
+def _make_fraction_variant(
+    variant_id: str,
+    pool_id: str,
+    numerator: int,
+    denominator: int,
+    *,
+    compare_numerator: int | None = None,
+    compare_goal: str | None = None,
+    layout_frame: str = "fraction_pie_v1",
+) -> dict[str, Any]:
+    mode = "compare" if compare_numerator is not None else "identify"
+    op = "fraction_compare" if mode == "compare" else "fraction_identify"
+    if mode == "identify":
+        l2_ans = f"{numerator}/{denominator}"
+        vg = [numerator, denominator]
+        sig = ["fraction_identify", [numerator, denominator]]
+        l2_opts = [f"{n}/{denominator}" for n in range(1, denominator + 1)]
+        for extra in ("1/2", "1/3", "1/4", "3/4"):
+            if extra not in l2_opts and len(l2_opts) < 4:
+                l2_opts.append(extra)
+    else:
+        assert compare_numerator is not None
+        goal = compare_goal or "bigger"
+        target = (
+            max(numerator, compare_numerator)
+            if goal == "bigger"
+            else min(numerator, compare_numerator)
+        )
+        l2_ans = f"{target}/{denominator}"
+        vg = [numerator, compare_numerator, denominator]
+        sig = ["fraction_compare", [numerator, compare_numerator, denominator]]
+        l2_opts = [f"{numerator}/{denominator}", f"{compare_numerator}/{denominator}"]
+        for extra in ("1/2", "1/3", "2/3", "1/4", "3/4"):
+            if extra not in l2_opts and len(l2_opts) < 4:
+                l2_opts.append(extra)
+
+    variant = {
+        "variant_id": variant_id,
+        "pool_id": pool_id,
+        "active": True,
+        "canonical_signature": sig,
+        "layout_frame": layout_frame,
+        "story_panels": [
+            {
+                "partner_id": "eco_green",
+                "item_id": "treat",
+                "count": numerator,
+                "cue": _make_cue("Share equal parts.", "平分披薩", "平分披薩"),
+            }
+        ],
+        "payload": {
+            "op": op,
+            "mode": mode,
+            "numerator": numerator,
+            "denominator": denominator,
+            "compare_numerator": compare_numerator,
+            "compare_goal": compare_goal,
+            "lock1_options": ["equal_2", "equal_3", "equal_4", "unequal"],
+            "lock1_answer": f"equal_{denominator}",
+            "lock2_options": l2_opts[:4],
+            "lock2_answer": l2_ans,
+            "visual_groups": vg,
+            "en_text": f"Share {numerator}/{denominator}.",
+            "zh_tw": f"平分成{denominator}分之{numerator}。",
+        },
+    }
+    FractionVariant.model_validate(variant)
+    return variant
+
+
+def _build_v12_test_pack(root: Path, version: str = "v1.2.0") -> Path:
+    pack_dir = _build_multichapter_pack(root, version=version)
+    manifest_path = pack_dir / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    files_sha: dict[str, str] = dict(manifest["files_sha256"])
+    curriculum = json.loads((pack_dir / "curriculum_graph.json").read_text(encoding="utf-8"))
+
+    v12_stages = [
+        {
+            "stage_id": "stg_math_add3d_hundreds_021",
+            "order": 21,
+            "title_zh": "第21關：整百加減法",
+            "title_ivs": "第21關：整百加減法",
+            "biome_id": "biome_hq",
+            "dispatch_beat_id": "beat_s1",
+            "unlock_after_stage_id": "stg_math_boss_final_020",
+            "chapter": 5,
+            "reward_part_ids": ["badge_rookie"],
+            "slots": [
+                {
+                    "slot_id": "slot_s21_1",
+                    "stage_id": "stg_math_add3d_hundreds_021",
+                    "slot_kind": "drill",
+                    "subject_id": "math",
+                    "concept_id": "add3d",
+                    "interaction_type": "two_lock_math_v1",
+                    "pool_ref": "pool_s21_add3d",
+                    "recharge_pool_ref": None,
+                    "boss_damage_weight": 1,
+                }
+            ],
+        },
+        {
+            "stage_id": "stg_math_coin_convert_026",
+            "order": 26,
+            "title_zh": "第26關：錢幣湊十",
+            "title_ivs": "第26關：錢幣湊十",
+            "biome_id": "biome_hq",
+            "dispatch_beat_id": "beat_s1",
+            "unlock_after_stage_id": "stg_math_add3d_hundreds_021",
+            "chapter": 6,
+            "reward_part_ids": ["badge_rookie"],
+            "slots": [
+                {
+                    "slot_id": "slot_s26_1",
+                    "stage_id": "stg_math_coin_convert_026",
+                    "slot_kind": "drill",
+                    "subject_id": "math",
+                    "concept_id": "coin",
+                    "interaction_type": "two_lock_math_v1",
+                    "pool_ref": "pool_s26_coin",
+                    "recharge_pool_ref": None,
+                    "boss_damage_weight": 1,
+                }
+            ],
+        },
+        {
+            "stage_id": "stg_math_len_m_team_034",
+            "order": 34,
+            "title_zh": "第34關：公尺與公分",
+            "title_ivs": "第34關：公尺與公分",
+            "biome_id": "biome_hq",
+            "dispatch_beat_id": "beat_s1",
+            "unlock_after_stage_id": None,
+            "chapter": 7,
+            "reward_part_ids": ["badge_rookie"],
+            "slots": [
+                {
+                    "slot_id": "slot_s34_1",
+                    "stage_id": "stg_math_len_m_team_034",
+                    "slot_kind": "drill",
+                    "subject_id": "math",
+                    "concept_id": "m_to_cm",
+                    "interaction_type": "two_lock_math_v1",
+                    "pool_ref": "pool_s34_ruler",
+                    "recharge_pool_ref": None,
+                    "boss_damage_weight": 1,
+                }
+            ],
+        },
+        {
+            "stage_id": "stg_math_mul_missing_037",
+            "order": 37,
+            "title_zh": "第37關：反推幾組",
+            "title_ivs": "第37關：反推幾組",
+            "biome_id": "biome_hq",
+            "dispatch_beat_id": "beat_s1",
+            "unlock_after_stage_id": None,
+            "chapter": 8,
+            "reward_part_ids": ["badge_rookie"],
+            "slots": [
+                {
+                    "slot_id": "slot_s37_1",
+                    "stage_id": "stg_math_mul_missing_037",
+                    "slot_kind": "drill",
+                    "subject_id": "math",
+                    "concept_id": "missing_mul",
+                    "interaction_type": "two_lock_math_v1",
+                    "pool_ref": "pool_s37_missing",
+                    "recharge_pool_ref": None,
+                    "boss_damage_weight": 1,
+                },
+                {
+                    "slot_id": "slot_s37_2",
+                    "stage_id": "stg_math_mul_missing_037",
+                    "slot_kind": "drill",
+                    "subject_id": "math",
+                    "concept_id": "mul_add",
+                    "interaction_type": "two_lock_math_v1",
+                    "pool_ref": "pool_s38_muladd",
+                    "recharge_pool_ref": None,
+                    "boss_damage_weight": 1,
+                },
+            ],
+        },
+        {
+            "stage_id": "stg_math_div_remainder_043",
+            "order": 43,
+            "title_zh": "第43關：分裝看餘數",
+            "title_ivs": "第43關：分裝看餘數",
+            "biome_id": "biome_hq",
+            "dispatch_beat_id": "beat_s1",
+            "unlock_after_stage_id": None,
+            "chapter": 9,
+            "reward_part_ids": ["badge_rookie"],
+            "slots": [
+                {
+                    "slot_id": "slot_s43_1",
+                    "stage_id": "stg_math_div_remainder_043",
+                    "slot_kind": "drill",
+                    "subject_id": "math",
+                    "concept_id": "div_rem",
+                    "interaction_type": "two_lock_math_v1",
+                    "pool_ref": "pool_s43_rem",
+                    "recharge_pool_ref": None,
+                    "boss_damage_weight": 1,
+                }
+            ],
+        },
+        {
+            "stage_id": "stg_frac_half_unit_046",
+            "order": 46,
+            "title_zh": "第46關：認識一半與幾分之幾",
+            "title_ivs": "第46關：認識一半與幾分之幾",
+            "biome_id": "biome_hq",
+            "dispatch_beat_id": "beat_s1",
+            "unlock_after_stage_id": None,
+            "chapter": 10,
+            "reward_part_ids": ["badge_rookie"],
+            "slots": [
+                {
+                    "slot_id": "slot_s46_1",
+                    "stage_id": "stg_frac_half_unit_046",
+                    "slot_kind": "drill",
+                    "subject_id": "math",
+                    "concept_id": "frac_id",
+                    "interaction_type": "fraction_v1",
+                    "pool_ref": "pool_s46_frac",
+                    "recharge_pool_ref": None,
+                    "boss_damage_weight": 1,
+                },
+                {
+                    "slot_id": "slot_s46_2",
+                    "stage_id": "stg_frac_half_unit_046",
+                    "slot_kind": "drill",
+                    "subject_id": "math",
+                    "concept_id": "frac_cmp",
+                    "interaction_type": "fraction_v1",
+                    "pool_ref": "pool_s47_frac_cmp",
+                    "recharge_pool_ref": None,
+                    "boss_damage_weight": 1,
+                },
+            ],
+        },
+        {
+            "stage_id": "stg_math_boss_halfway_050",
+            "order": 50,
+            "title_zh": "第50關：半途大挑戰魔王",
+            "title_ivs": "第50關：半途大挑戰魔王",
+            "biome_id": "biome_hq",
+            "dispatch_beat_id": "beat_s1",
+            "unlock_after_stage_id": None,
+            "boss_id": "boss_1",
+            "chapter": 10,
+            "reward_part_ids": ["hat_gold_captain"],
+            "slots": [
+                {
+                    "slot_id": "slot_s50_1",
+                    "stage_id": "stg_math_boss_halfway_050",
+                    "slot_kind": "boss_armor",
+                    "subject_id": "math",
+                    "concept_id": "coin",
+                    "interaction_type": "two_lock_math_v1",
+                    "pool_ref": "pool_s26_coin",
+                    "recharge_pool_ref": "pool_recharge",
+                    "boss_damage_weight": 1,
+                },
+                {
+                    "slot_id": "slot_s50_2",
+                    "stage_id": "stg_math_boss_halfway_050",
+                    "slot_kind": "boss_armor",
+                    "subject_id": "math",
+                    "concept_id": "m_to_cm",
+                    "interaction_type": "two_lock_math_v1",
+                    "pool_ref": "pool_s34_ruler",
+                    "recharge_pool_ref": "pool_recharge",
+                    "boss_damage_weight": 1,
+                },
+                {
+                    "slot_id": "slot_s50_3",
+                    "stage_id": "stg_math_boss_halfway_050",
+                    "slot_kind": "boss_armor",
+                    "subject_id": "math",
+                    "concept_id": "clock_basic",
+                    "interaction_type": "clock_face_v1",
+                    "pool_ref": "pool_s16_clock",
+                    "recharge_pool_ref": "pool_recharge",
+                    "boss_damage_weight": 1,
+                },
+                {
+                    "slot_id": "slot_s50_4",
+                    "stage_id": "stg_math_boss_halfway_050",
+                    "slot_kind": "boss_armor",
+                    "subject_id": "math",
+                    "concept_id": "frac_id",
+                    "interaction_type": "fraction_v1",
+                    "pool_ref": "pool_s46_frac",
+                    "recharge_pool_ref": "pool_recharge",
+                    "boss_damage_weight": 1,
+                },
+            ],
+        },
+    ]
+    curriculum["stages"].extend(v12_stages)
+
+    v12_pools = {
+        "pool_s21_add3d": {
+            "pool_id": "pool_s21_add3d",
+            "interaction_type": "two_lock_math_v1",
+            "concept_id": "add3d",
+            "variants": [
+                _make_v12_math_variant(
+                    f"v_s21_{i}",
+                    "pool_s21_add3d",
+                    "add",
+                    [100 * i, 200],
+                    "place_value_blocks_v1",
+                    ["add", "sub"],
+                )
+                for i in range(1, 5)
+            ],
+        },
+        "pool_s26_coin": {
+            "pool_id": "pool_s26_coin",
+            "interaction_type": "two_lock_math_v1",
+            "concept_id": "coin",
+            "variants": [
+                _make_v12_math_variant(
+                    f"v_s26_{i}",
+                    "pool_s26_coin",
+                    "add",
+                    [10 * i, 5],
+                    "coin_purse_v1",
+                    ["add", "sub"],
+                )
+                for i in range(1, 5)
+            ],
+        },
+        "pool_s34_ruler": {
+            "pool_id": "pool_s34_ruler",
+            "interaction_type": "two_lock_math_v1",
+            "concept_id": "m_to_cm",
+            "variants": [
+                _make_v12_math_variant(
+                    f"v_s34_{i}",
+                    "pool_s34_ruler",
+                    "m_to_cm",
+                    [i, 25],
+                    "ruler_measure_v1",
+                    ["m_to_cm", "add"],
+                )
+                for i in range(1, 5)
+            ],
+        },
+        "pool_s37_missing": {
+            "pool_id": "pool_s37_missing",
+            "interaction_type": "two_lock_math_v1",
+            "concept_id": "missing_mul",
+            "variants": [
+                _make_v12_math_variant(
+                    f"v_s37_{i}",
+                    "pool_s37_missing",
+                    "missing_mul",
+                    [3 * (i + 1), 3],
+                    "group_array_missing_v1",
+                    ["missing_mul", "mul"],
+                )
+                for i in range(1, 5)
+            ],
+        },
+        "pool_s38_muladd": {
+            "pool_id": "pool_s38_muladd",
+            "interaction_type": "two_lock_math_v1",
+            "concept_id": "mul_add",
+            "variants": [
+                _make_v12_math_variant(
+                    f"v_s38_{i}",
+                    "pool_s38_muladd",
+                    "mul_add",
+                    [2 + i, 3, 2],
+                    "group_array_2step_v1",
+                    ["mul_add", "mul_sub"],
+                )
+                for i in range(1, 5)
+            ],
+        },
+        "pool_s43_rem": {
+            "pool_id": "pool_s43_rem",
+            "interaction_type": "two_lock_math_v1",
+            "concept_id": "div_rem",
+            "variants": [
+                _make_v12_math_variant(
+                    f"v_s43_{i}",
+                    "pool_s43_rem",
+                    "div_rem",
+                    [3 * i + 4, 3],
+                    "group_basket_rem_v1",
+                    ["div_rem", "div"],
+                )
+                for i in range(1, 5)
+            ],
+        },
+        "pool_s46_frac": {
+            "pool_id": "pool_s46_frac",
+            "interaction_type": "fraction_v1",
+            "concept_id": "frac_id",
+            "variants": [
+                _make_fraction_variant("v_s46_1", "pool_s46_frac", 1, 2),
+                _make_fraction_variant("v_s46_2", "pool_s46_frac", 1, 3),
+                _make_fraction_variant("v_s46_3", "pool_s46_frac", 2, 3),
+                _make_fraction_variant("v_s46_4", "pool_s46_frac", 3, 4),
+            ],
+        },
+        "pool_s47_frac_cmp": {
+            "pool_id": "pool_s47_frac_cmp",
+            "interaction_type": "fraction_v1",
+            "concept_id": "frac_cmp",
+            "variants": [
+                _make_fraction_variant(
+                    "v_s47_1",
+                    "pool_s47_frac_cmp",
+                    1,
+                    3,
+                    compare_numerator=2,
+                    compare_goal="bigger",
+                    layout_frame="fraction_bar_v1",
+                ),
+                _make_fraction_variant(
+                    "v_s47_2",
+                    "pool_s47_frac_cmp",
+                    3,
+                    4,
+                    compare_numerator=1,
+                    compare_goal="smaller",
+                    layout_frame="fraction_bar_v1",
+                ),
+                _make_fraction_variant(
+                    "v_s47_3",
+                    "pool_s47_frac_cmp",
+                    2,
+                    4,
+                    compare_numerator=3,
+                    compare_goal="bigger",
+                    layout_frame="fraction_pie_v1",
+                ),
+                _make_fraction_variant(
+                    "v_s47_4",
+                    "pool_s47_frac_cmp",
+                    1,
+                    2,
+                    compare_numerator=2,
+                    compare_goal="bigger",
+                    layout_frame="fraction_pie_v1",
+                ),
+            ],
+        },
+    }
+
+    def _write_tracked(rel: str, obj: Any) -> None:
+        raw = json.dumps(obj, ensure_ascii=False, indent=2).encode("utf-8")
+        (pack_dir / rel).write_bytes(raw)
+        files_sha[rel] = _sha256_bytes(raw)
+
+    _write_tracked("curriculum_graph.json", curriculum)
+    for pid, pool_obj in v12_pools.items():
+        _write_tracked(f"pools/{pid}.json", pool_obj)
+    for stg in curriculum["stages"]:
+        for slot in stg["slots"]:
+            _write_tracked(f"slots/{slot['slot_id']}.json", slot)
+
+    manifest["files_sha256"] = files_sha
+    manifest_bytes = json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8")
+    manifest_path.write_bytes(manifest_bytes)
+    (root / "content_packs" / "active_pack.json").write_text(
+        json.dumps(
+            {
+                "active_version": version,
+                "manifest_sha256": _sha256_bytes(manifest_bytes),
+                "updated_at": "2026-12-27T00:00:00Z",
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    return pack_dir
+
+
+def test_v12_operators_fraction_closure_modes_and_s20_s21_compat(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _build_v12_test_pack(tmp_path, version="v1.2.0")
+    settings = Settings(
+        app_host="127.0.0.1",
+        app_port=8000,
+        vision_enabled=False,
+        learning_db_path=tmp_path / "data" / "learning.db",
+        biometrics_db_path=tmp_path / "data" / "biometrics.db",
+        backup_dir=tmp_path / "backups",
+        avatar_dir=tmp_path / "data" / "avatars",
+        models_dir=tmp_path / "models",
+        active_pack_path=tmp_path / "content_packs" / "active_pack.json",
+        world_registry_dir=tmp_path / "world_registry",
+        world_registry_local_dir=tmp_path / "world_registry" / "local",
+        assets_manifest_path=tmp_path / "assets_manifest.json",
+        parent_pin_initial="2468",
+    )
+    base_ts = int(datetime(2026, 12, 27, 12, 0, tzinfo=ZoneInfo("Asia/Taipei")).timestamp())
+    monkeypatch.setattr("time.time", lambda: float(base_ts))
+
+    app = create_app(settings)
+    with TestClient(app) as client:
+        conn: sqlite3.Connection = app.state.learning_conn
+        loader: ContentLoader = app.state.content_loader
+        pack = loader.active_pack
+        assert pack is not None
+
+        # Simulate pre-v1.2.0 SQLite DB where S1-S20 are cleared (no S21+ rows)
+        for sid in (
+            "stg_s1",
+            "stg_s2",
+            "stg_s4",
+            "stg_math_boss_005",
+            "stg_math_add2d_nocarry_006",
+            "stg_math_mul_2_5_011",
+            "stg_clock_hour_half_016",
+            "stg_clock_5min_elapsed_017",
+            "stg_math_div_share_018",
+            "stg_math_boss_final_020",
+        ):
+            conn.execute(
+                "INSERT INTO stage_progress "
+                "(profile_id, stage_id, status, stars, independent_rate, cleared_at, updated_at) "
+                "VALUES ('twin_a', ?, 'cleared', 3, 1.0, ?, ?);",
+                (sid, base_ts, base_ts),
+            )
+        conn.commit()
+
+        # S20 cleared -> S21 available, S26 locked, chapter_progress covers 1..10
+        manifest = build_stage_manifest(conn, pack, "twin_a")
+        stages_by_id = {s["stage_id"]: s for s in manifest["stages"]}
+        assert stages_by_id["stg_math_add3d_hundreds_021"]["progress"]["status"] == "available"
+        assert stages_by_id["stg_math_coin_convert_026"]["progress"]["status"] == "locked"
+        ch_prog = compute_chapter_progress(conn, pack, "twin_a")
+        assert [c.chapter_index for c in ch_prog] == list(range(1, 11))
+        assert ch_prog[4].stages_total == 1
+        assert ch_prog[4].stages[0].status == "available"
+
+        pair_device(client)
+        _start_twin_session(client, "twin_a")
+        turn_seq = 0
+
+        def _submit(
+            stage_id: str,
+            variant: dict[str, Any],
+            lock_step: int,
+            answer_payload: Any,
+        ) -> dict[str, Any]:
+            nonlocal turn_seq
+            turn_seq += 1
+            resp = client.post(
+                "/api/v1/encounters/attempt",
+                json={
+                    "attempt_id": f"v12_att_{turn_seq}",
+                    "turn_seq": turn_seq,
+                    "stage_id": stage_id,
+                    "slot_id": variant["slot_id"],
+                    "variant_id": variant["variant_id"],
+                    "lock_step": lock_step,
+                    "answer_payload": answer_payload,
+                    "latency_ms": 400,
+                },
+            )
+            assert resp.status_code == 200, resp.text
+            return cast(dict[str, Any], resp.json())
+
+        # Clear S21 -> unlocks S26 (coin_purse_v1)
+        s21 = client.post(
+            "/api/v1/encounters/start", json={"stage_id": "stg_math_add3d_hundreds_021"}
+        ).json()
+        v21 = s21["variant"]
+        _submit("stg_math_add3d_hundreds_021", v21, 1, v21["payload"]["lock1_answer"])
+        assert (
+            _submit("stg_math_add3d_hundreds_021", v21, 2, v21["payload"]["lock2_answer"])[
+                "stage_cleared"
+            ]
+            is True
+        )
+
+        # Verify closure_spec.mode for coin_purse_v1, ruler_measure_v1,
+        # missing_mul, mul_add, and div_rem
+        expected_closures = [
+            ("stg_math_coin_convert_026", "coin_demo"),
+            ("stg_math_len_m_team_034", "ruler_demo"),
+            ("stg_math_mul_missing_037", "group_demo"),
+            ("stg_math_div_remainder_043", "share_demo"),
+        ]
+        for stg_id, expected_mode in expected_closures:
+            started = client.post("/api/v1/encounters/start", json={"stage_id": stg_id}).json()
+            var = started["variant"]
+            wrong_l1 = next(
+                opt
+                for opt in var["payload"]["lock1_options"]
+                if str(opt) != str(var["payload"]["lock1_answer"])
+            )
+            wrong_res = _submit(stg_id, var, 1, wrong_l1)
+            assert wrong_res["is_correct"] is False
+            assert wrong_res["closure_spec"]["mode"] == expected_mode
+            var = wrong_res["next_variant"]
+            _submit(stg_id, var, 1, var["payload"]["lock1_answer"])
+            done = _submit(stg_id, var, 2, var["payload"]["lock2_answer"])
+            if not done["stage_cleared"]:
+                # Second slot on S37 (mul_add -> group_demo)
+                v_s2 = done["next_variant"]
+                wrong_s2 = _submit(stg_id, v_s2, 1, "mul_sub")
+                assert wrong_s2["closure_spec"]["mode"] == "group_demo"
+                v_s2 = wrong_s2["next_variant"]
+                _submit(stg_id, v_s2, 1, v_s2["payload"]["lock1_answer"])
+                done = _submit(stg_id, v_s2, 2, v_s2["payload"]["lock2_answer"])
+            assert done["stage_cleared"] is True
+
+        # Verify fraction_v1 two-lock evaluation (identify & compare) and fraction_demo closure
+        s46 = client.post(
+            "/api/v1/encounters/start", json={"stage_id": "stg_frac_half_unit_046"}
+        ).json()
+        v46 = s46["variant"]
+        assert v46["interaction_type"] == "fraction_v1"
+        assert v46["current_lock_step"] == 1
+
+        # Premature Lock 2 -> 409
+        turn_seq += 1
+        premature = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": f"v12_att_{turn_seq}",
+                "turn_seq": turn_seq,
+                "stage_id": "stg_frac_half_unit_046",
+                "slot_id": v46["slot_id"],
+                "variant_id": v46["variant_id"],
+                "lock_step": 2,
+                "answer_payload": v46["payload"]["lock2_answer"],
+                "latency_ms": 400,
+            },
+        )
+        assert premature.status_code == 409
+
+        # Wrong Lock 1 -> closure_spec.mode == "fraction_demo" & swaps variant
+        wrong_frac = _submit("stg_frac_half_unit_046", v46, 1, "unequal")
+        assert wrong_frac["is_correct"] is False
+        assert wrong_frac["closure_spec"]["mode"] == "fraction_demo"
+        v46 = wrong_frac["next_variant"]
+
+        l1_frac = _submit("stg_frac_half_unit_046", v46, 1, v46["payload"]["lock1_answer"])
+        assert l1_frac["is_correct"] is True
+        assert l1_frac["next_variant"]["lock1_passed"] is True
+        assert l1_frac["next_variant"]["current_lock_step"] == 2
+
+        l2_frac = _submit(
+            "stg_frac_half_unit_046", v46, 2, {"fraction": v46["payload"]["lock2_answer"]}
+        )
+        assert l2_frac["is_correct"] is True
+        assert l2_frac["stage_cleared"] is False
+
+        # Slot 2 (fraction_compare) solves via plain string payload
+        v46_cmp = l2_frac["next_variant"]
+        assert v46_cmp["payload"]["op"] == "fraction_compare"
+        _submit("stg_frac_half_unit_046", v46_cmp, 1, v46_cmp["payload"]["lock1_answer"])
+        s46_done = _submit(
+            "stg_frac_half_unit_046", v46_cmp, 2, v46_cmp["payload"]["lock2_answer"]
+        )
+        assert s46_done["stage_cleared"] is True
+
+        # S50 4-shield boss including coin_purse, m_to_cm, clock, and fraction_v1 clears to hp=0
+        s50 = client.post(
+            "/api/v1/encounters/start", json={"stage_id": "stg_math_boss_halfway_050"}
+        ).json()
+        assert s50["checkpoint"]["boss_hp_max"] == 4
+        curr = s50["variant"]
+        for armor_idx in range(4):
+            l1_res = _submit(
+                "stg_math_boss_halfway_050", curr, 1, curr["payload"]["lock1_answer"]
+            )
+            assert l1_res["is_correct"] is True
+            l2_res = _submit(
+                "stg_math_boss_halfway_050", curr, 2, curr["payload"]["lock2_answer"]
+            )
+            assert l2_res["boss_hp_current"] == 3 - armor_idx
+            if armor_idx < 3:
+                assert l2_res["stage_cleared"] is False
+                curr = l2_res["next_variant"]
+            else:
+                assert l2_res["stage_cleared"] is True

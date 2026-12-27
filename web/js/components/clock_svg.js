@@ -80,8 +80,9 @@ export function renderClockSvg(
     }
   }
 
-  // Elapsed arc & ghost minute hand
+  // Elapsed arc, ghost minute hand, & cross-hour target ghost hour hand
   let elapsedHtml = "";
+  const crossesHour = elapsed > 0 && mNorm + elapsed >= 60;
   if (elapsed > 0 && (lock1Passed || showMinuteHelpers)) {
     const sweepDeg = Math.min(359.5, elapsed * 6);
     const endAngle = minuteAngle + sweepDeg;
@@ -89,6 +90,26 @@ export function renderClockSvg(
     const pStart = polarToCartesian(cx, cy, arcR, minuteAngle);
     const pEnd = polarToCartesian(cx, cy, arcR, endAngle);
     const largeArc = sweepDeg > 180 ? 1 : 0;
+
+    let crossHourHandHtml = "";
+    if (crossesHour) {
+      const targetHourAngle = ((hNorm % 12) + (mNorm + elapsed) / 60) * 30;
+      crossHourHandHtml = `
+        <line
+          data-testid="clock-hour-cross-hint"
+          x1="${cx}"
+          y1="${cy}"
+          x2="${cx}"
+          y2="${cy - 68}"
+          stroke="#FF8C42"
+          stroke-width="6"
+          stroke-dasharray="5 4"
+          stroke-linecap="round"
+          opacity="0.82"
+          transform="rotate(${targetHourAngle.toFixed(1)} ${cx} ${cy})"
+        />
+      `;
+    }
 
     elapsedHtml = `
       <g>
@@ -105,6 +126,7 @@ export function renderClockSvg(
           stroke-dasharray="7 5"
           stroke-linecap="round"
         />
+        ${crossHourHandHtml}
         <line
           x1="${cx}"
           y1="${cy}"
@@ -131,7 +153,9 @@ export function renderClockSvg(
   const caption = !lock1Passed
     ? "先看橘色短針，指在哪一個數字附近（現在幾點）？"
     : elapsed > 0
-    ? `再看藍色長針，往後轉 ${elapsed} 分鐘會指到幾點幾分？`
+    ? crossesHour
+      ? `再看藍色長針，往後轉 ${elapsed} 分鐘會跨過 12、短針往下一格（幾點幾分）？`
+      : `再看藍色長針，往後轉 ${elapsed} 分鐘會指到幾點幾分？`
     : "再看藍色長針，指在幾分鐘的位置？";
 
   containerEl.innerHTML = `

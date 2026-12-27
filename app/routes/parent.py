@@ -354,7 +354,7 @@ def get_font_audit_data(
     _: ParentAuthDep,
     content_loader: ContentLoaderDep,
 ) -> dict[str, Any]:
-    """Return S1-S20 BpmfIVS strings, watchlist, and local names.json overrides for audit."""
+    """Return S1-S50 BpmfIVS strings, watchlist, and local names.json overrides for audit."""
     pack = content_loader.active_pack
     strings: list[dict[str, str]] = []
     stages_summary: list[dict[str, Any]] = []

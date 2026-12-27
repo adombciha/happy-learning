@@ -94,7 +94,7 @@ class ContentValidationError(ValueError):
     """Raised when deterministic template expansion or content validation fails."""
 
 
-def compute_math_answer(op: str, a: int, b: int) -> int:
+def compute_math_answer(op: str, a: int, b: int, c: int | None = None) -> int:
     """Explicit arithmetic evaluation without eval()."""
     if op == "add":
         return a + b
@@ -108,6 +108,28 @@ def compute_math_answer(op: str, a: int, b: int) -> int:
         if b < 2 or a % b != 0:
             raise ContentValidationError(f"Invalid exact division: {a} / {b}")
         return a // b
+    if op == "m_to_cm":
+        if not (1 <= a <= 9) or not (1 <= b <= 99):
+            raise ContentValidationError(f"Invalid m_to_cm bounds: {a}m {b}cm")
+        return a * 100 + b
+    if op == "missing_mul":
+        if not (2 <= b <= 9) or a % b != 0 or not (1 <= a // b <= 9):
+            raise ContentValidationError(f"Invalid missing_mul: ? * {b} = {a}")
+        return a // b
+    if op == "mul_add":
+        if c is None or c < 1:
+            raise ContentValidationError(f"Invalid mul_add third operand c={c!r}")
+        return a * b + c
+    if op == "mul_sub":
+        if c is None or not (1 <= c < a * b):
+            raise ContentValidationError(
+                f"Invalid mul_sub third operand c={c!r} for {a}*{b}"
+            )
+        return a * b - c
+    if op == "div_rem":
+        if b < 2 or a <= b or a % b == 0:
+            raise ContentValidationError(f"Invalid div_rem: {a} % {b}")
+        return a % b
     raise ContentValidationError(f"Unsupported math operation: {op!r}")
 
 
@@ -117,11 +139,27 @@ def canonical_signature(op: str, operands: list[int]) -> tuple[str, list[int]]:
         if len(operands) != 3:
             raise ContentValidationError(f"Expected 3 operands for clock_read, got {operands}")
         return ("clock_read", [int(x) for x in operands])
+    if op == "fraction_identify":
+        if len(operands) != 2:
+            raise ContentValidationError(
+                f"Expected 2 operands for fraction_identify, got {operands}"
+            )
+        return ("fraction_identify", [int(x) for x in operands])
+    if op == "fraction_compare":
+        if len(operands) != 3:
+            raise ContentValidationError(
+                f"Expected 3 operands for fraction_compare, got {operands}"
+            )
+        return ("fraction_compare", [int(x) for x in operands])
+    if op in {"mul_add", "mul_sub"}:
+        if len(operands) != 3:
+            raise ContentValidationError(f"Expected 3 operands for {op}, got {operands}")
+        return (op, [int(x) for x in operands])
     if len(operands) != 2:
         raise ContentValidationError(f"Expected 2 operands, got {operands}")
     if op == "add":
         return ("add", sorted(operands))
-    if op in {"sub", "cmp_diff", "mul", "div"}:
+    if op in {"sub", "cmp_diff", "mul", "div", "m_to_cm", "missing_mul", "div_rem"}:
         return (op, list(operands))
     raise ContentValidationError(f"Unsupported op for canonical_signature: {op!r}")
 
@@ -218,10 +256,14 @@ def _generate_distractors(
     seed_key: str,
     *,
     op: str = "add",
-    operands: tuple[int, int] | None = None,
+    operands: tuple[int, ...] | None = None,
 ) -> list[int]:
     """Deterministically generate 4 unique non-negative lock2_options including answer."""
-    a, b = operands if operands is not None else (answer, 1)
+    ops = operands if operands is not None else (answer, 1)
+    a = ops[0]
+    b = ops[1] if len(ops) > 1 else 1
+    c = ops[2] if len(ops) > 2 else 0
+
     if op == "mul":
         candidates = [
             a * max(1, b - 1),
@@ -246,6 +288,74 @@ def _generate_distractors(
         ]
         min_bound = 1
         upper_bound = max(20, max_val + 4)
+    elif op == "missing_mul":
+        candidates = [
+            answer + 1,
+            answer - 1,
+            b,
+            answer + 2,
+            max(1, answer - 2),
+            answer + 3,
+            1,
+            2,
+            3,
+        ]
+        min_bound = 1
+        upper_bound = max(12, max_val + 2)
+    elif op == "div_rem":
+        candidates = [
+            answer + 1,
+            answer - 1,
+            b - answer,
+            answer + 2,
+            max(0, answer - 2),
+            1,
+            2,
+            3,
+            0,
+        ]
+        min_bound = 1 if b >= 5 else 0
+        upper_bound = max(3, b - 1)
+    elif op == "m_to_cm":
+        candidates = [
+            a + b,
+            a * 10 + b,
+            answer + 10,
+            answer - 10,
+            answer + 100,
+            answer - 100,
+            answer + 1,
+            answer - 1,
+        ]
+        min_bound = 0
+        upper_bound = max(999, max_val + 100)
+    elif op in {"mul_add", "mul_sub"}:
+        prod = a * b
+        candidates = [
+            prod,
+            prod - c if op == "mul_add" else prod + c,
+            a + b + c,
+            answer + 1,
+            answer - 1,
+            answer + 2,
+            answer - 2,
+            answer + 10,
+        ]
+        min_bound = 0
+        upper_bound = max(100, max_val + 10)
+    elif answer >= 100 or max_val >= 100:
+        candidates = [
+            answer + 100,
+            answer - 100,
+            answer + 10,
+            answer - 10,
+            answer + 1,
+            answer - 1,
+            answer + 2,
+            answer - 2,
+        ]
+        min_bound = 0
+        upper_bound = max(999, max_val)
     else:
         candidates = [
             answer - 1,
@@ -312,11 +422,14 @@ def _generate_clock_lock2_options(
     target_hour: int,
     target_minute: int,
     half_only: bool,
+    quarter_only: bool = False,
     seed_key: str,
 ) -> list[int | str]:
     """Generate 4 unique Lock 2 options (minutes int or 'H:MM' string for elapsed time)."""
     if elapsed_minutes == 0:
-        if half_only and minute in (0, 30):
+        if (half_only and minute in (0, 30)) or (
+            quarter_only and minute in (0, 15, 30, 45)
+        ):
             unique_mins = [0, 15, 30, 45]
         else:
             candidates = [
@@ -358,6 +471,7 @@ def _render_math_case(
     layout_frame = str(case.get("layout_frame", template["layout_frame"]))
     a = int(case["a"])
     b = int(case["b"])
+    c = int(case["c"]) if "c" in case and case["c"] is not None else None
 
     allow_carry = bool(
         concept_contract["allow_carry"] if concept_contract else template.get("allow_carry", True)
@@ -368,10 +482,10 @@ def _render_math_case(
     max_sum = int(concept_contract["max_sum"] if concept_contract else template.get("max_sum", 20))
     min_sum = int(template.get("min_sum", 0))
 
-    answer = compute_math_answer(op, a, b)
+    answer = compute_math_answer(op, a, b, c)
 
     if op == "add":
-        has_carry = (a % 10) + (b % 10) >= 10
+        has_carry = ((a % 10) + (b % 10) >= 10) or (((a // 10) % 10) + ((b // 10) % 10) >= 10)
         if not allow_carry and has_carry:
             raise ContentValidationError(f"{pool_id} case {a}+{b}: unexpected carry")
         if template.get("require_carry") and not has_carry:
@@ -383,7 +497,7 @@ def _render_math_case(
     elif op == "sub":
         if a < b or b < 0 or a > max_sum or answer < min_sum:
             raise ContentValidationError(f"{pool_id} case {a}-{b}={answer} out of bounds")
-        has_borrow = (a % 10) < (b % 10)
+        has_borrow = ((a % 10) < (b % 10)) or (((a // 10) % 10) < ((b // 10) % 10))
         if not allow_borrow and has_borrow:
             raise ContentValidationError(f"{pool_id} case {a}-{b}: unexpected borrow")
         if template.get("require_borrow") and not has_borrow:
@@ -402,9 +516,28 @@ def _render_math_case(
         b < 2 or a < b or a % b != 0 or answer < max(1, min_sum) or answer > max_sum
     ):
         raise ContentValidationError(f"{pool_id} case {a}/{b}={answer} invalid division")
+    elif op == "m_to_cm":
+        if not (1 <= a <= 9) or not (1 <= b <= 99) or answer < min_sum or answer > max_sum:
+            raise ContentValidationError(f"{pool_id} case {a}m {b}cm={answer} invalid")
+    elif op == "missing_mul":
+        if not (2 <= b <= 9) or a % b != 0 or not (1 <= answer <= 9):
+            raise ContentValidationError(f"{pool_id} case ?*{b}={a} invalid missing_mul")
+        if answer < min_sum or answer > max_sum:
+            raise ContentValidationError(f"{pool_id} case ?*{b}={a} out of bounds")
+    elif op in {"mul_add", "mul_sub"}:
+        if c is None or not (1 <= a <= 9) or not (1 <= b <= 9):
+            raise ContentValidationError(f"{pool_id} case {op}({a},{b},{c}) invalid")
+        if answer < min_sum or answer > max_sum:
+            raise ContentValidationError(
+                f"{pool_id} case {op}({a},{b},{c})={answer} out of bounds [{min_sum}, {max_sum}]"
+            )
+    elif op == "div_rem" and (
+        b < 2 or a <= b or a % b == 0 or answer < min_sum or answer > max_sum
+    ):
+        raise ContentValidationError(f"{pool_id} case {a}%{b}={answer} invalid div_rem")
 
-    singular = str(template["item_singular"])
-    plural = str(template["item_plural"])
+    singular = str(case.get("item_singular", template["item_singular"]))
+    plural = str(case.get("item_plural", template["item_plural"]))
     singular_a = str(
         template.get("item_a_singular_by_op", {}).get(
             op, template.get("item_a_singular", singular)
@@ -425,16 +558,35 @@ def _render_math_case(
             op, template.get("item_b_plural", plural)
         )
     )
+    singular_c = str(
+        template.get("item_c_singular_by_op", {}).get(
+            op, template.get("item_c_singular", singular)
+        )
+    )
+    plural_c = str(
+        template.get("item_c_plural_by_op", {}).get(
+            op, template.get("item_c_plural", plural)
+        )
+    )
     item_a = singular_a if a == 1 else plural_a
     item_b = singular_b if b == 1 else plural_b
-    fmt_ctx = {"a": a, "b": b, "item_a": item_a, "item_b": item_b}
+    fmt_ctx: dict[str, Any] = {"a": a, "b": b, "item_a": item_a, "item_b": item_b}
+    if c is not None:
+        item_c = singular_c if c == 1 else plural_c
+        fmt_ctx["c"] = c
+        fmt_ctx["item_c"] = item_c
 
-    if "panel_templates_by_op" in template:
+    if "panel_templates" in case:
+        panel_specs = case["panel_templates"]
+    elif "panel_templates_by_op" in template:
         panel_specs = template["panel_templates_by_op"][op]
     else:
         panel_specs = template["panel_templates"]
 
-    if "payload_en_templates_by_op" in template:
+    if "payload_en_template" in case and "payload_zh_template" in case:
+        en_tpl = str(case["payload_en_template"])
+        zh_tpl = str(case["payload_zh_template"])
+    elif "payload_en_templates_by_op" in template:
         en_tpl = str(template["payload_en_templates_by_op"][op])
         zh_tpl = str(template["payload_zh_templates_by_op"][op])
     else:
@@ -445,8 +597,8 @@ def _render_math_case(
     payload_zh = zh_tpl.format(**fmt_ctx)
 
     partner_id = str(template["partner_id"])
-    item_id = str(template["item_id"])
-    counts = [a, b]
+    item_id = str(case.get("item_id", template["item_id"]))
+    operands = [a, b, c] if c is not None else [a, b]
     story_panels: list[dict[str, Any]] = []
     for p_idx, p_spec in enumerate(panel_specs):
         p_en = str(p_spec["en"]).format(**fmt_ctx)
@@ -457,7 +609,7 @@ def _render_math_case(
             {
                 "partner_id": partner_id,
                 "item_id": str(p_spec.get("item_id", item_id)),
-                "count": counts[p_idx],
+                "count": operands[p_idx],
                 "cue": {
                     "cue_role": "narration",
                     "audio": {
@@ -483,9 +635,9 @@ def _render_math_case(
         max_sum,
         f"{pool_id}:{variant_id}:{answer}",
         op=op,
-        operands=(a, b),
+        operands=tuple(operands),
     )
-    sig = canonical_signature(op, [a, b])
+    sig = canonical_signature(op, operands)
 
     variant = {
         "variant_id": variant_id,
@@ -496,13 +648,13 @@ def _render_math_case(
         "story_panels": story_panels,
         "payload": {
             "op": op,
-            "operands": [a, b],
+            "operands": operands,
             "answer": answer,
             "lock1_options": list(template["lock1_options"]),
             "lock1_answer": op,
             "lock2_options": lock2_options,
             "lock2_answer": answer,
-            "visual_groups": [a, b],
+            "visual_groups": list(operands),
             "en_text": payload_en,
             "zh_tw": payload_zh,
         },
@@ -513,6 +665,8 @@ def _render_math_case(
         plural_a=plural_a,
         singular_b=singular_b,
         plural_b=plural_b,
+        singular_c=singular_c if c is not None else None,
+        plural_c=plural_c if c is not None else None,
     )
     return variant
 
@@ -527,12 +681,17 @@ def _render_clock_case(
     minute = int(case["minute"])
     elapsed_minutes = int(case.get("elapsed_minutes", 0))
     half_only = bool(template.get("half_only", False))
+    quarter_only = bool(template.get("quarter_only", False))
 
     if not (1 <= hour <= 12) or not (0 <= minute < 60) or minute % 5 != 0:
         raise ContentValidationError(f"{pool_id}[{index}]: invalid clock time {hour}:{minute:02d}")
     if half_only and (minute not in (0, 30) or elapsed_minutes != 0):
         raise ContentValidationError(
             f"{pool_id}[{index}]: half_only template requires minute in {{0,30}} and elapsed=0"
+        )
+    if quarter_only and (minute not in (0, 15, 30, 45) or elapsed_minutes not in (0, 15, 30, 45)):
+        raise ContentValidationError(
+            f"{pool_id}[{index}]: quarter_only template requires 15-min steps"
         )
     if not (0 <= elapsed_minutes <= 120) or elapsed_minutes % 5 != 0:
         raise ContentValidationError(
@@ -552,6 +711,7 @@ def _render_clock_case(
         target_hour=target_hour,
         target_minute=target_minute,
         half_only=half_only,
+        quarter_only=quarter_only,
         seed_key=seed_key,
     )
 
@@ -735,17 +895,28 @@ def validate_math_variant(
     plural_a: str | None = None,
     singular_b: str | None = None,
     plural_b: str | None = None,
+    singular_c: str | None = None,
+    plural_c: str | None = None,
 ) -> None:
     """Validate arithmetic, 4-way numeric match, options, and role-callsign linting."""
     variant_id = str(variant["variant_id"])
     payload = variant["payload"]
     op = str(payload["op"])
     operands = [int(x) for x in payload["operands"]]
-    if len(operands) != 2:
-        raise ContentValidationError(f"{variant_id}: expected 2 operands")
-    a, b = operands
+    if len(operands) == 3:
+        if op not in {"mul_add", "mul_sub"}:
+            raise ContentValidationError(
+                f"{variant_id}: 3 operands only supported for mul_add/mul_sub, got {op!r}"
+            )
+        a, b, c = operands
+        expected_answer = compute_math_answer(op, a, b, c)
+    elif len(operands) == 2:
+        a, b = operands
+        c = None
+        expected_answer = compute_math_answer(op, a, b)
+    else:
+        raise ContentValidationError(f"{variant_id}: expected 2 or 3 operands")
 
-    expected_answer = compute_math_answer(op, a, b)
     if int(payload["answer"]) != expected_answer:
         raise ContentValidationError(
             f"{variant_id}: arithmetic mismatch, expected {expected_answer}, "
@@ -822,11 +993,38 @@ def validate_math_variant(
         raise ContentValidationError(
             f"{variant_id}: visual_groups quotient != answer={expected_answer}"
         )
+    if op == "m_to_cm" and (
+        not (1 <= visual_groups[0] <= 9)
+        or not (1 <= visual_groups[1] <= 99)
+        or (visual_groups[0] * 100 + visual_groups[1]) != expected_answer
+    ):
+        raise ContentValidationError(
+            f"{variant_id}: visual_groups m_to_cm != answer={expected_answer}"
+        )
+    if op == "missing_mul" and (
+        not (2 <= visual_groups[1] <= 9)
+        or visual_groups[0] % visual_groups[1] != 0
+        or (visual_groups[0] // visual_groups[1]) != expected_answer
+    ):
+        raise ContentValidationError(
+            f"{variant_id}: visual_groups missing_mul != answer={expected_answer}"
+        )
+    if op == "div_rem" and (
+        visual_groups[1] < 2
+        or visual_groups[0] <= visual_groups[1]
+        or (visual_groups[0] % visual_groups[1]) != expected_answer
+        or expected_answer == 0
+    ):
+        raise ContentValidationError(
+            f"{variant_id}: visual_groups div_rem != answer={expected_answer}"
+        )
 
     eff_sing_a = singular_a or singular
     eff_plur_a = plural_a or plural
     eff_sing_b = singular_b or singular
     eff_plur_b = plural_b or plural
+    eff_sing_c = singular_c or singular
+    eff_plur_c = plural_c or plural
     if eff_sing_a and eff_plur_a:
         lint_singular_plural(
             en_text, a, eff_sing_a, eff_plur_a, context=f"{variant_id}.payload.en_text[0]"
@@ -835,11 +1033,301 @@ def validate_math_variant(
         lint_singular_plural(
             en_text, b, eff_sing_b, eff_plur_b, context=f"{variant_id}.payload.en_text[1]"
         )
+    if c is not None and eff_sing_c and eff_plur_c:
+        lint_singular_plural(
+            en_text, c, eff_sing_c, eff_plur_c, context=f"{variant_id}.payload.en_text[2]"
+        )
 
     panels = variant.get("story_panels", [])
-    if len(panels) != 2 or [int(p["count"]) for p in panels] != operands:
+    if len(panels) != len(operands) or [int(p["count"]) for p in panels] != operands:
         raise ContentValidationError(
             f"{variant_id}: story_panels counts {[p.get('count') for p in panels]} != {operands}"
+        )
+
+
+def _generate_fraction_lock2_options(
+    *,
+    required: list[str],
+    denominator: int,
+    seed_key: str,
+) -> list[str]:
+    """Generate 4 unique fraction strings in 'N/D' form including required answers."""
+    unique: list[str] = []
+    for item in required:
+        if item not in unique:
+            unique.append(item)
+    same_denom = [f"{n}/{denominator}" for n in range(1, denominator + 1)]
+    other_fracs = [
+        "1/2",
+        "2/2",
+        "1/3",
+        "2/3",
+        "3/3",
+        "1/4",
+        "2/4",
+        "3/4",
+        "4/4",
+    ]
+    for cand in [*same_denom, *other_fracs]:
+        if cand not in unique:
+            unique.append(cand)
+        if len(unique) == 4:
+            break
+    return [str(v) for v in _deterministic_shuffle_options(unique, f"{seed_key}:l2")]
+
+
+def _render_fraction_case(
+    template: dict[str, Any],
+    case: dict[str, Any],
+    index: int,
+) -> dict[str, Any]:
+    pool_id = str(template["pool_id"])
+    mode = str(case.get("mode", template["mode"]))
+    if mode not in {"identify", "compare"}:
+        raise ContentValidationError(f"{pool_id}[{index}]: unsupported fraction mode {mode!r}")
+
+    op = "fraction_identify" if mode == "identify" else "fraction_compare"
+    layout_frame = str(case.get("layout_frame", template.get("layout_frame", "fraction_pie_v1")))
+    numerator = int(case["numerator"])
+    denominator = int(case["denominator"])
+    if denominator not in {2, 3, 4} or not (1 <= numerator <= denominator):
+        raise ContentValidationError(
+            f"{pool_id}[{index}]: invalid fraction {numerator}/{denominator}"
+        )
+
+    variant_id = f"v_{template['template_id']}_{index + 1:03d}"
+    seed_key = f"{pool_id}:{variant_id}:{mode}:{numerator}:{denominator}"
+    lock1_options = [
+        str(v)
+        for v in _deterministic_shuffle_options(
+            ["equal_2", "equal_3", "equal_4", "unequal"], f"{seed_key}:l1"
+        )
+    ]
+    lock1_answer = f"equal_{denominator}"
+
+    compare_numerator: int | None = None
+    compare_goal: str | None = None
+    if mode == "identify":
+        lock2_answer = f"{numerator}/{denominator}"
+        lock2_options = _generate_fraction_lock2_options(
+            required=[lock2_answer],
+            denominator=denominator,
+            seed_key=seed_key,
+        )
+        visual_groups = [numerator, denominator]
+        sig = canonical_signature(op, [numerator, denominator])
+    else:
+        compare_numerator = int(case["compare_numerator"])
+        compare_goal = str(case.get("compare_goal", template.get("compare_goal", "bigger")))
+        if not (1 <= compare_numerator <= denominator) or compare_numerator == numerator:
+            raise ContentValidationError(
+                f"{pool_id}[{index}]: invalid compare_numerator {compare_numerator} "
+                f"for denom {denominator}"
+            )
+        if compare_goal not in {"bigger", "smaller"}:
+            raise ContentValidationError(
+                f"{pool_id}[{index}]: invalid compare_goal {compare_goal!r}"
+            )
+        f1 = f"{numerator}/{denominator}"
+        f2 = f"{compare_numerator}/{denominator}"
+        target_num = (
+            max(numerator, compare_numerator)
+            if compare_goal == "bigger"
+            else min(numerator, compare_numerator)
+        )
+        lock2_answer = f"{target_num}/{denominator}"
+        lock2_options = _generate_fraction_lock2_options(
+            required=[f1, f2],
+            denominator=denominator,
+            seed_key=seed_key,
+        )
+        visual_groups = [numerator, compare_numerator, denominator]
+        sig = canonical_signature(op, [numerator, compare_numerator, denominator])
+
+    goal_zh = "比較大" if compare_goal == "bigger" else "比較小"
+    goal_en = "bigger" if compare_goal == "bigger" else "smaller"
+    fmt_ctx: dict[str, Any] = {
+        "n": numerator,
+        "d": denominator,
+        "frac_en": f"{numerator}/{denominator}",
+        "frac_zh": f"{denominator}分之{numerator}",
+        "cn": compare_numerator if compare_numerator is not None else numerator,
+        "cfrac_en": (
+            f"{compare_numerator}/{denominator}"
+            if compare_numerator is not None
+            else f"{numerator}/{denominator}"
+        ),
+        "cfrac_zh": (
+            f"{denominator}分之{compare_numerator}"
+            if compare_numerator is not None
+            else f"{denominator}分之{numerator}"
+        ),
+        "goal_en": goal_en,
+        "goal_zh": goal_zh,
+    }
+
+    if "panel_templates_by_mode" in template:
+        panel_specs = template["panel_templates_by_mode"][mode]
+    else:
+        panel_specs = template["panel_templates"]
+
+    if "payload_en_templates_by_mode" in template:
+        en_tpl = str(template["payload_en_templates_by_mode"][mode])
+        zh_tpl = str(template["payload_zh_templates_by_mode"][mode])
+    else:
+        en_tpl = str(template["payload_en_template"])
+        zh_tpl = str(template["payload_zh_template"])
+
+    payload_en = en_tpl.format(**fmt_ctx)
+    payload_zh = zh_tpl.format(**fmt_ctx)
+
+    partner_id = str(template["partner_id"])
+    item_id = str(case.get("item_id", template.get("item_id", "pizza")))
+    story_panels: list[dict[str, Any]] = []
+    for p_idx, p_spec in enumerate(panel_specs):
+        p_en = str(p_spec["en"]).format(**fmt_ctx)
+        p_zh_plain = str(p_spec["zh_plain"]).format(**fmt_ctx)
+        p_zh_ivs = str(p_spec["zh_ivs"]).format(**fmt_ctx)
+        lint_role_callsign(p_en, context=f"{pool_id}[{index}].panel[{p_idx}]")
+        story_panels.append(
+            {
+                "partner_id": partner_id,
+                "item_id": str(p_spec.get("item_id", item_id)),
+                "count": int(p_spec.get("count", numerator)),
+                "cue": {
+                    "cue_role": "narration",
+                    "audio": {
+                        "asset_id": make_audio_asset_id(p_en),
+                        "locale": "en-US",
+                        "duration_ms": 0,
+                    },
+                    "transcript": {
+                        "en": p_en,
+                        "zh_tw": {
+                            "plain": p_zh_plain,
+                            "ivs": p_zh_ivs,
+                        },
+                    },
+                    "zh_display_mode": "ivs_required",
+                },
+            }
+        )
+
+    variant = {
+        "variant_id": variant_id,
+        "pool_id": pool_id,
+        "active": True,
+        "canonical_signature": [sig[0], sig[1]],
+        "layout_frame": layout_frame,
+        "story_panels": story_panels,
+        "payload": {
+            "op": op,
+            "mode": mode,
+            "numerator": numerator,
+            "denominator": denominator,
+            "compare_numerator": compare_numerator,
+            "compare_goal": compare_goal,
+            "lock1_options": lock1_options,
+            "lock1_answer": lock1_answer,
+            "lock2_options": lock2_options,
+            "lock2_answer": lock2_answer,
+            "visual_groups": visual_groups,
+            "en_text": payload_en,
+            "zh_tw": payload_zh,
+        },
+    }
+    validate_fraction_variant(variant)
+    return variant
+
+
+def validate_fraction_variant(variant: dict[str, Any]) -> None:
+    """Validate fraction_v1 payload, Mandarin 'X分之Y' 4-way consistency, and options."""
+    variant_id = str(variant["variant_id"])
+    payload = variant["payload"]
+    mode = str(payload["mode"])
+    op = str(payload["op"])
+    numerator = int(payload["numerator"])
+    denominator = int(payload["denominator"])
+    if denominator not in {2, 3, 4} or not (1 <= numerator <= denominator):
+        raise ContentValidationError(f"{variant_id}: invalid fraction {numerator}/{denominator}")
+
+    expected_op = "fraction_identify" if mode == "identify" else "fraction_compare"
+    if op != expected_op:
+        raise ContentValidationError(f"{variant_id}: expected op {expected_op!r}, got {op!r}")
+
+    lock1_options = list(payload["lock1_options"])
+    if len(lock1_options) != 4 or len(set(lock1_options)) != 4:
+        raise ContentValidationError(
+            f"{variant_id}: invalid fraction lock1_options {lock1_options}"
+        )
+    expected_l1 = f"equal_{denominator}"
+    if str(payload["lock1_answer"]) != expected_l1 or expected_l1 not in lock1_options:
+        raise ContentValidationError(f"{variant_id}: fraction lock1_answer mismatch")
+
+    lock2_options = list(payload["lock2_options"])
+    lock2_answer = str(payload["lock2_answer"])
+    if len(lock2_options) != 4 or len(set(lock2_options)) != 4:
+        raise ContentValidationError(
+            f"{variant_id}: invalid fraction lock2_options {lock2_options}"
+        )
+    if lock2_answer not in lock2_options:
+        raise ContentValidationError(f"{variant_id}: lock2_answer {lock2_answer!r} missing")
+
+    visual_groups = [int(x) for x in payload["visual_groups"]]
+    en_text = str(payload["en_text"])
+    zh_tw = str(payload["zh_tw"])
+    lint_role_callsign(en_text, context=f"{variant_id}.payload.en_text")
+    panels = variant.get("story_panels", [])
+    if not (1 <= len(panels) <= 2):
+        raise ContentValidationError(f"{variant_id}: fraction story_panels must have 1 or 2 panels")
+    for p_idx, panel in enumerate(panels):
+        lint_role_callsign(
+            str(panel["cue"]["transcript"]["en"]),
+            context=f"{variant_id}.story_panels[{p_idx}]",
+        )
+
+    en_fracs = [(int(n), int(d)) for n, d in re.findall(r"(\d+)/(\d+)", en_text)]
+    zh_fracs = [(int(n), int(d)) for d, n in re.findall(r"(\d+)分之(\d+)", zh_tw)]
+
+    if mode == "identify":
+        expected_fracs = [(numerator, denominator)]
+        if lock2_answer != f"{numerator}/{denominator}":
+            raise ContentValidationError(f"{variant_id}: lock2_answer mismatch for identify")
+        if visual_groups != [numerator, denominator]:
+            raise ContentValidationError(
+                f"{variant_id}: visual_groups {visual_groups} != {[numerator, denominator]}"
+            )
+    else:
+        compare_numerator = int(payload["compare_numerator"])
+        compare_goal = str(payload["compare_goal"])
+        if not (1 <= compare_numerator <= denominator) or compare_numerator == numerator:
+            raise ContentValidationError(f"{variant_id}: invalid compare_numerator")
+        if compare_goal not in {"bigger", "smaller"}:
+            raise ContentValidationError(f"{variant_id}: invalid compare_goal")
+        expected_fracs = [(numerator, denominator), (compare_numerator, denominator)]
+        f1_str = f"{numerator}/{denominator}"
+        f2_str = f"{compare_numerator}/{denominator}"
+        if f1_str not in lock2_options or f2_str not in lock2_options:
+            raise ContentValidationError(
+                f"{variant_id}: compare fractions missing from lock2_options"
+            )
+        target_num = (
+            max(numerator, compare_numerator)
+            if compare_goal == "bigger"
+            else min(numerator, compare_numerator)
+        )
+        if lock2_answer != f"{target_num}/{denominator}":
+            raise ContentValidationError(f"{variant_id}: compare lock2_answer mismatch")
+        if visual_groups != [numerator, compare_numerator, denominator]:
+            raise ContentValidationError(
+                f"{variant_id}: visual_groups {visual_groups} != "
+                f"{[numerator, compare_numerator, denominator]}"
+            )
+
+    if en_fracs != zh_fracs or en_fracs != expected_fracs:
+        raise ContentValidationError(
+            f"{variant_id}: fraction 4-way mismatch en={en_fracs}, "
+            f"zh={zh_fracs}, expected={expected_fracs}"
         )
 
 
@@ -908,6 +1396,62 @@ def validate_mission_dispatch_cues(dispatch_data: dict[str, Any]) -> None:
             lint_role_callsign(en_str, context=f"mission_dispatch.{beat_id}.{cue_key}")
 
 
+def validate_world_asset_references(
+    curriculum: dict[str, Any],
+    pools: dict[str, dict[str, Any]],
+    world_dir: Path,
+) -> None:
+    """Verify every biome_id, boss_id, dispatch_beat_id, reward_part_id, and item_id exists."""
+    biomes = json.loads((world_dir / "biomes.json").read_text(encoding="utf-8"))
+    bosses = json.loads((world_dir / "bosses.json").read_text(encoding="utf-8"))
+    dispatch = json.loads((world_dir / "mission_dispatch.json").read_text(encoding="utf-8"))
+    parts = json.loads((world_dir / "avatar_parts.json").read_text(encoding="utf-8"))
+
+    for stage in curriculum["stages"]:
+        sid = str(stage["stage_id"])
+        biome_id = str(stage["biome_id"])
+        if biome_id not in biomes:
+            raise ContentValidationError(f"Stage {sid} references unknown biome_id {biome_id!r}")
+        boss_id = stage.get("boss_id")
+        if boss_id is not None and str(boss_id) not in bosses:
+            raise ContentValidationError(f"Stage {sid} references unknown boss_id {boss_id!r}")
+        beat_id = str(stage["dispatch_beat_id"])
+        if beat_id not in dispatch:
+            raise ContentValidationError(
+                f"Stage {sid} references unknown dispatch_beat_id {beat_id!r}"
+            )
+        for part_id in stage.get("reward_part_ids", []):
+            if str(part_id) not in parts:
+                raise ContentValidationError(
+                    f"Stage {sid} references unknown reward_part_id {part_id!r}"
+                )
+
+    items_dir = world_dir / "assets" / "items"
+    for pool_id, pool in pools.items():
+        for variant in pool["variants"]:
+            vid = str(variant["variant_id"])
+            for panel in variant.get("story_panels", []):
+                item_id = str(panel.get("item_id", ""))
+                if not item_id or not (items_dir / f"{item_id}.svg").is_file():
+                    raise ContentValidationError(
+                        f"{pool_id}.{vid} story_panel references missing item SVG {item_id!r}"
+                    )
+            if pool["interaction_type"] == "micro_comic_v1":
+                payload = variant["payload"]
+                for panel in payload.get("panels", []):
+                    item_id = str(panel.get("item_id", ""))
+                    if not item_id or not (items_dir / f"{item_id}.svg").is_file():
+                        raise ContentValidationError(
+                            f"{pool_id}.{vid} comic panel references missing item SVG {item_id!r}"
+                        )
+                for opt in payload.get("options", []):
+                    icon_id = str(opt.get("icon_item_id", ""))
+                    if icon_id and not (items_dir / f"{icon_id}.svg").is_file():
+                        raise ContentValidationError(
+                            f"{pool_id}.{vid} comic option references missing item SVG {icon_id!r}"
+                        )
+
+
 def _validate_with_pydantic(
     curriculum: dict[str, Any],
     pools: dict[str, dict[str, Any]],
@@ -919,6 +1463,7 @@ def _validate_with_pydantic(
             ClockVariant,
             CurriculumGraph,
             EcoVariant,
+            FractionVariant,
             MathVariant,
             MissionDispatchBeat,
             VariantPool,
@@ -938,6 +1483,8 @@ def _validate_with_pydantic(
                 EcoVariant.model_validate(variant)
             elif pool["interaction_type"] == "clock_face_v1":
                 ClockVariant.model_validate(variant)
+            elif pool["interaction_type"] == "fraction_v1":
+                FractionVariant.model_validate(variant)
     for beat in dispatch_data.values():
         MissionDispatchBeat.model_validate(beat)
 
@@ -1033,6 +1580,39 @@ def expand_and_validate_all(
                 "concept_id": concept_id,
                 "variants": variants,
             }
+        elif interaction_type == "fraction_v1":
+            cases = tpl["cases"]
+            variants = [
+                _render_fraction_case(tpl, case, idx)
+                for idx, case in enumerate(cases)
+            ]
+            min_k = (
+                int(concept_contract["min_pool_k"])
+                if concept_contract
+                else int(tpl.get("min_pool_k", 4))
+            )
+            min_k = max(4, min_k)
+            if len(variants) < min_k:
+                raise ContentValidationError(
+                    f"Pool {pool_id} has {len(variants)} variants, requires >= {min_k}"
+                )
+            seen_frac_sigs: set[tuple[str, tuple[int, ...]]] = set()
+            for var in variants:
+                sig_op = str(var["canonical_signature"][0])
+                sig_ops = tuple(int(x) for x in var["canonical_signature"][1])
+                key = (sig_op, sig_ops)
+                if key in seen_frac_sigs:
+                    raise ContentValidationError(
+                        f"Duplicate canonical_signature {key} in pool {pool_id}"
+                    )
+                seen_frac_sigs.add(key)
+
+            pools[pool_id] = {
+                "pool_id": pool_id,
+                "interaction_type": interaction_type,
+                "concept_id": concept_id,
+                "variants": variants,
+            }
         elif interaction_type == "micro_comic_v1":
             variants = tpl["variants"]
             if not variants:
@@ -1106,6 +1686,7 @@ def expand_and_validate_all(
         raise ContentValidationError("S4 must include pool_ethics_eco_01")
 
     validate_boss_convergence(curriculum, pools)
+    validate_world_asset_references(curriculum, pools, world_dir)
 
     dispatch_path = world_dir / "mission_dispatch.json"
     dispatch_data = json.loads(dispatch_path.read_text(encoding="utf-8"))
