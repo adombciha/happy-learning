@@ -1,0 +1,26 @@
+{
+  "vehicle_patrol_car": {
+    "vehicle_id": "vehicle_patrol_car",
+    "name_zh": "巡邏喵喵車",
+    "name_ivs": "巡邏喵喵車",
+    "asset_path": "vehicles/vehicle_patrol_car.svg"
+  },
+  "vehicle_fire_engine": {
+    "vehicle_id": "vehicle_fire_engine",
+    "name_zh": "救火喵喵車",
+    "name_ivs": "救火喵喵車",
+    "asset_path": "vehicles/vehicle_fire_engine.svg"
+  },
+  "vehicle_eco_glider": {
+    "vehicle_id": "vehicle_eco_glider",
+    "name_zh": "綠葉滑翔翼",
+    "name_ivs": "綠葉滑翔翼",
+    "asset_path": "vehicles/vehicle_eco_glider.svg"
+  },
+  "vehicle_rescue_cruiser": {
+    "vehicle_id": "vehicle_rescue_cruiser",
+    "name_zh": "黃金救援艦",
+    "name_ivs": "黃金救援艦",
+    "asset_path": "vehicles/vehicle_rescue_cruiser.svg"
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "beat_s1_01": {
+    "beat_id": "beat_s1_01",
+    "stage_id": "stg_math_addsub10_001",
+    "partner_id": "patrol_blue",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s1_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Patrol Cat, go!",
+        "zh_tw": {
+          "plain": "隊長呼叫！小貓出發！",
+          "ivs": "隊長\udb40\udde1呼叫！小貓出發！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s1_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Great job, Patrol Cat!",
+        "zh_tw": {
+          "plain": "太棒了，任務成功！",
+          "ivs": "太棒了，任務成功！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s2_01": {
+    "beat_id": "beat_s2_01",
+    "stage_id": "stg_math_add20_002",
+    "partner_id": "patrol_blue",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s2_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Patrol Cat, count!",
+        "zh_tw": {
+          "plain": "隊長呼叫！數一數看！",
+          "ivs": "隊長\udb40\udde1呼叫！數\udb40\udde1一數\udb40\udde1看！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s2_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Awesome work, Patrol Cat!",
+        "zh_tw": {
+          "plain": "偵探小貓真是太棒！",
+          "ivs": "偵探小貓真是太棒！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s3_01": {
+    "beat_id": "beat_s3_01",
+    "stage_id": "stg_math_sub20_003",
+    "partner_id": "fire_red",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s3_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Fire Cat, go!",
+        "zh_tw": {
+          "plain": "隊長呼叫！消防出發！",
+          "ivs": "隊長\udb40\udde1呼叫！消防出發！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s3_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Well done, Fire Cat!",
+        "zh_tw": {
+          "plain": "消防救援順利完成！",
+          "ivs": "消防救援順利完成！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s4_01": {
+    "beat_id": "beat_s4_01",
+    "stage_id": "stg_math_cmp_eco_004",
+    "partner_id": "eco_green",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s4_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Eco Cat, go!",
+        "zh_tw": {
+          "plain": "隊長呼叫！環保出發！",
+          "ivs": "隊長\udb40\udde1呼叫！環保出發！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s4_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Thank you, Eco Cat!",
+        "zh_tw": {
+          "plain": "森林變得好乾淨喔！",
+          "ivs": "森林變得好乾淨喔！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s5_01": {
+    "beat_id": "beat_s5_01",
+    "stage_id": "stg_math_boss_005",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s5_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Rescue team, go!",
+        "zh_tw": {
+          "plain": "隊長呼叫！全隊出動！",
+          "ivs": "隊長\udb40\udde1呼叫！全隊出動！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s5_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Victory! Rescue team saved the day!",
+        "zh_tw": {
+          "plain": "救援成功！大家真厲害！",
+          "ivs": "救援成功！大家真厲害！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  }
+}

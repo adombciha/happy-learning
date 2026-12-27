@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="綠葉滑翔翼">
+  <rect width="512" height="512" rx="48" fill="#FFF9EE"/>
+  <path d="M96 310 L134 206 Q152 178 190 178 L322 178 Q360 178 380 210 L416 310 Z" fill="#4ADE80" stroke="#334155" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="164" y="206" width="184" height="72" rx="18" fill="#E0F2FE" stroke="#334155" stroke-width="6"/>
+  <rect x="76" y="294" width="360" height="68" rx="28" fill="#4ADE80" stroke="#334155" stroke-width="8"/>
+  <circle cx="164" cy="368" r="42" fill="#334155"/>
+  <circle cx="164" cy="368" r="18" fill="#E2E8F0"/>
+  <circle cx="348" cy="368" r="42" fill="#334155"/>
+  <circle cx="348" cy="368" r="18" fill="#E2E8F0"/>
+  <circle cx="256" cy="156" r="18" fill="#FDE047" stroke="#334155" stroke-width="5"/>
+</svg>

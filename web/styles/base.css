@@ -1,0 +1,237 @@
+/* Meow Quest V1 — Warm Storybook / Q-Version Cartoon Base Theme
+ * Palette: Soft sky #EBF6FF, warm cream parchment #FFF9EE, friendly tactile 3D borders.
+ * Zero solve timers, zero clinical grays, >= 64x64px touch targets, >= 16px gaps.
+ */
+
+:root {
+  --bg-sky: #EBF6FF;
+  --bg-sky-deep: #D5ECFF;
+  --bg-card: #FFF9EE;
+  --bg-card-soft: #FFFDF7;
+  --bg-wood: #F6DFB8;
+  --border-warm: #E3C9A2;
+  --border-shadow: #C7A472;
+
+  --ink-primary: #3A2C22;
+  --ink-muted: #766150;
+  --ink-light: #FFFFFF;
+
+  --accent-orange: #FF8C42;
+  --accent-orange-dark: #D96922;
+  --accent-blue: #4A90E2;
+  --accent-blue-dark: #2C6CB5;
+  --accent-green: #58B970;
+  --accent-green-dark: #3B9150;
+  --accent-gold: #F7C948;
+  --accent-gold-dark: #C9981B;
+  --accent-pink: #F47C98;
+  --accent-pink-dark: #C7526E;
+  --accent-red-soft: #F26C6C;
+  --accent-red-dark: #C44A4A;
+
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --gap-base: 16px;
+  --gap-lg: 24px;
+  --touch-min: 64px;
+
+  --font-ui: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Hiragino Sans", sans-serif;
+  --font-bpmf: "BpmfSubset", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+
+  --shadow-card: 0 8px 20px rgba(84, 62, 42, 0.10);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background: linear-gradient(180deg, var(--bg-sky) 0%, var(--bg-sky-deep) 100%);
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mq-body {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+}
+
+.mq-parent-body {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.mq-app-shell {
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-base);
+}
+
+.mq-card {
+  background: var(--bg-card);
+  border: 3px solid var(--border-warm);
+  border-bottom: 6px solid var(--border-shadow);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.mq-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  padding: 12px 22px;
+  border-radius: var(--radius-md);
+  border: 3px solid transparent;
+  border-bottom-width: 5px;
+  font-family: var(--font-ui);
+  font-size: 1.15rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 90ms ease, filter 120ms ease, border-bottom-width 90ms ease;
+}
+
+.mq-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+
+.mq-btn:focus-visible {
+  outline: 4px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+.mq-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.mq-btn-primary {
+  background: var(--accent-orange);
+  color: var(--ink-light);
+  border-color: var(--accent-orange-dark);
+}
+
+.mq-btn-secondary {
+  background: var(--bg-card-soft);
+  color: var(--ink-primary);
+  border-color: var(--border-warm);
+  border-bottom-color: var(--border-shadow);
+}
+
+.mq-btn-blue {
+  background: var(--accent-blue);
+  color: var(--ink-light);
+  border-color: var(--accent-blue-dark);
+}
+
+.mq-btn-green {
+  background: var(--accent-green);
+  color: var(--ink-light);
+  border-color: var(--accent-green-dark);
+}
+
+.mq-btn-gold {
+  background: var(--accent-gold);
+  color: var(--ink-primary);
+  border-color: var(--accent-gold-dark);
+}
+
+.mq-btn-danger {
+  background: var(--accent-red-soft);
+  color: var(--ink-light);
+  border-color: var(--accent-red-dark);
+}
+
+/* Taiwanese Vertical Bopomofo typography */
+.zh-vertical {
+  font-family: var(--font-bpmf);
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.08em;
+  line-height: 1.75;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.zh-inline-bpmf {
+  font-family: var(--font-bpmf);
+}
+
+/* Temporal audio-subtitle separation: dim during audio, lit on audio ended */
+.zh-subtitle-dim {
+  opacity: 0.35;
+  transition: opacity 280ms ease, transform 280ms ease;
+}
+
+.zh-subtitle-lit {
+  opacity: 1;
+  transition: opacity 280ms ease, transform 280ms ease;
+}
+
+.mq-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-wood);
+  border: 2px solid var(--border-warm);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.mq-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-base);
+  align-items: center;
+}
+
+.mq-sr-capture {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0.001;
+  pointer-events: none;
+  left: -10px;
+  top: -10px;
+}
+
+.mq-hidden {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

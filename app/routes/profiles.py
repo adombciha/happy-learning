@@ -1,0 +1,152 @@
+"""Twin profile listing, static avatar streaming, and equipment update routes."""
+
+from __future__ import annotations
+
+import json
+import time
+
+from fastapi import APIRouter, HTTPException
+from fastapi.responses import FileResponse
+
+from app.routes.deps import (
+    AuthServiceDep,
+    ContentLoaderDep,
+    DeviceDep,
+    DeviceOrParentDep,
+    LearningConnDep,
+    SessionDep,
+    SettingsDep,
+)
+from app.schemas import (
+    AvatarAnchor,
+    EquipmentUpdateRequest,
+    EquipmentUpdateResponse,
+    ProfilesResponse,
+    ProfileStatus,
+    ProfileSummary,
+)
+from app.services.encounter_service import EncounterError, update_equipment
+from app.services.quota_service import QuotaError, compute_rest_remaining_sec, ensure_today_ledger
+
+router = APIRouter(prefix="/api/v1/profiles", tags=["profiles"])
+
+
+@router.get("", response_model=ProfilesResponse)
+def list_profiles(
+    device: DeviceDep,
+    learning_conn: LearningConnDep,
+    auth_service: AuthServiceDep,
+    settings: SettingsDep,
+) -> ProfilesResponse:
+    """Return both twin profiles with current availability, cooldown, and equipped parts."""
+    now = int(time.time())
+    auth_service.expire_stale_sessions(learning_conn, now_ts=now)
+
+    rows = learning_conn.execute("SELECT * FROM profiles ORDER BY profile_id ASC;").fetchall()
+    current_device_id = str(device["device_id"])
+
+    summaries: list[ProfileSummary] = []
+    for row in rows:
+        pid = str(row["profile_id"])
+        ledger, _ = ensure_today_ledger(learning_conn, pid, now_ts=now)
+        ledger_status = str(ledger["status"])
+        rest_sec = compute_rest_remaining_sec(ledger, now)
+
+        active_sess = learning_conn.execute(
+            """
+            SELECT device_id FROM sessions
+            WHERE profile_id = ? AND status = 'active' AND lease_expires_at > ?
+            LIMIT 1;
+            """,
+            (pid, now),
+        ).fetchone()
+
+        prof_status: ProfileStatus
+        if ledger_status == "daily_locked":
+            prof_status = "daily_locked"
+        elif ledger_status in {"turn_cooldown", "single_rest"} and rest_sec > 0:
+            prof_status = ledger_status  # type: ignore[assignment]
+        elif active_sess is not None:
+            if str(active_sess["device_id"]) == current_device_id:
+                prof_status = "active_same_device"
+            else:
+                prof_status = "active_other_device"
+            rest_sec = 0
+        else:
+            prof_status = "available"
+            rest_sec = 0
+
+        avatar_file = settings.avatar_dir / f"{pid}.webp"
+        has_avatar = bool(row["avatar_photo_path"]) and avatar_file.is_file()
+
+        avatar_anchor: AvatarAnchor | None = None
+        if row["avatar_anchor_json"]:
+            try:
+                avatar_anchor = AvatarAnchor.model_validate_json(str(row["avatar_anchor_json"]))
+            except Exception:
+                avatar_anchor = None
+
+        summaries.append(
+            ProfileSummary(
+                profile_id=pid,
+                display_name=str(row["display_name"]),
+                theme_color=str(row["theme_color"]),
+                partner_id=str(row["partner_id"]),
+                avatar_style=row["avatar_style"],
+                avatar_url=f"/api/v1/profiles/{pid}/avatar" if has_avatar else None,
+                avatar_anchor=avatar_anchor,
+                status=prof_status,
+                rest_remaining_sec=rest_sec,
+                unlocked_parts=json.loads(row["unlocked_parts_json"]),
+                equipped_parts=json.loads(row["equipped_parts_json"]),
+            )
+        )
+
+    return ProfilesResponse(profiles=summaries)
+
+
+@router.get("/{profile_id}/avatar")
+def get_profile_avatar(
+    profile_id: str,
+    _: DeviceOrParentDep,
+    learning_conn: LearningConnDep,
+    settings: SettingsDep,
+) -> FileResponse:
+    """Stream static profile avatar WebP with private, no-store cache headers."""
+    row = learning_conn.execute(
+        "SELECT avatar_photo_path FROM profiles WHERE profile_id = ?;",
+        (profile_id,),
+    ).fetchone()
+    if row is None or not row["avatar_photo_path"]:
+        raise HTTPException(status_code=404, detail="Avatar not found.")
+
+    avatar_path = settings.avatar_dir / f"{profile_id}.webp"
+    if not avatar_path.is_file():
+        raise HTTPException(status_code=404, detail="Avatar file missing on disk.")
+
+    return FileResponse(
+        path=avatar_path,
+        media_type="image/webp",
+        headers={"Cache-Control": "private, no-store"},
+    )
+
+
+@router.put("/{profile_id}/equipment", response_model=EquipmentUpdateResponse)
+def put_profile_equipment(
+    profile_id: str,
+    body: EquipmentUpdateRequest,
+    session: SessionDep,
+    learning_conn: LearningConnDep,
+    content_loader: ContentLoaderDep,
+) -> EquipmentUpdateResponse:
+    """Update equipped paper-doll parts with strict IDOR, unlock, layer, and locker checks."""
+    try:
+        return update_equipment(
+            learning_conn,
+            content_loader,
+            session=session,
+            target_profile_id=profile_id,
+            req=body,
+        )
+    except (EncounterError, QuotaError) as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc

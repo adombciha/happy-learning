@@ -2,7 +2,7 @@
 
 **Language:** English | [繁體中文](README.zh-TW.md)
 
-> **Project Status:** V1 Design Proposed (remediated after full Stage 5–9 design review, pending implementation). See the full V1 design document in [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md).
+> **Project Status:** **V1.0.0 Implemented (Phases 1–6 Complete)** — M1 Core Math RPG, offline BpmfIVS/audio content pipeline, zero-build ES Module web client, isolated M2 local HTTPS + vision supervisor, and unit/Playwright E2E test suites are implemented. See the full V1 design document in [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md) and release notes in [CHANGELOG.md](CHANGELOG.md).
 
 A self-hosted, local-network learning RPG built by a parent for fraternal twin brothers in Taiwan Grade 2 who have developmental delay and ADHD—and shared openly for other parents facing similar daily study challenges.
 
@@ -24,7 +24,7 @@ Standard workbooks and mainstream kids' learning apps rarely fit children who ha
 ### Core Design Principles for Parents
 
 - **Understand the derivation, never reward blind guessing**: Every math word problem uses a two-lock gate. Children first choose the story-to-math relationship (`+` / `-`) before number choices even appear, then derive the result visually on a Ten-Frame or aligned bar diagram.
-- **No Game Over, no countdown timers, no sibling rankings**: Mistakes trigger a calm 1.5–3 second visual walkthrough, followed by a fresh isomorphic problem testing the same concept (preventing answer memorization). Boss battles use discrete armor plates with preserved progress—never wiping a stage on failure.
+- **No Game Over, no countdown timers, no sibling rankings**: Mistakes trigger a calm 2.0-second visual walkthrough, followed by a fresh isomorphic problem testing the same concept (preventing answer memorization). Boss battles use discrete armor plates with preserved progress—never wiping a stage on failure.
 - **Privacy-first and offline-capable at home**: Runs strictly on a parent's laptop over home Wi-Fi (never exposed to the public internet) with zero cloud subscription fees. All 0.5 FPS in-session attention frames and login-scan snapshots are processed strictly in RAM (0 raw frames written to disk); the sole optional image on disk is 1 parent-confirmed static face portrait per twin for the paper-doll avatar, stored locally in `.gitignore`-excluded `data/avatars/` (`chmod 600`) with 1-click deletion.
 
 ### Curriculum Roadmap (100 Stages, Starting Small)
@@ -38,22 +38,22 @@ Standard workbooks and mainstream kids' learning apps rarely fit children who ha
 
 ### High-Level Architecture
 
-- **Deployment Model**: Single-process Python **FastAPI** server + **SQLite (WAL mode)** running on a parent's Linux laptop over a private LAN, with OS keep-awake (`systemd-inhibit`) and automated daily SQLite online backups.
+- **Deployment Model**: Single-process Python **FastAPI** server + **SQLite (WAL mode)** running on a parent's Linux laptop over a private LAN, with OS keep-awake (`systemd-inhibit`) and automated daily SQLite online backups (14-snapshot rotation on `learning.db`).
 - **Cross-Platform Web Client (V1 Laptop-First Launch)**: Zero-build **native ES Modules + HTML/CSS + SVG** served directly by FastAPI. Primary V1 launch runs on a single shared laptop (external mouse + isolated fullscreen browser profile) with 10-minute eye-protection turns, while keeping cross-platform Pointer Events support for tablets (Android Chrome, iPadOS standard Safari) (`≥ 64×64px` targets, Tap-to-Select instead of fine-motor dragging).
-- **Hard Isolation Inside V1 (`M1 Core → M2 Vision`)**: Controlled via a `VISION_ENABLED` flag so the core 5-stage Math RPG (M1) runs independently even if camera/HTTPS/ML components (M2) are disabled or fail at runtime.
+- **Hard Isolation Inside V1 (`M1 Core → M2 Vision`)**: Controlled via a `VISION_ENABLED` flag so the core 5-stage Math RPG (M1) runs independently with zero `[vision]` dependencies installed even if camera/HTTPS/ML components (M2) are disabled or fail at runtime.
 
 ### Bilingual Sensory & Typography Pipeline
 
 - **Time-Separated English Audio + Vertical Zhuyin Subtitles**:
   - **Audio**: Pre-generated static `en-US` mono `.m4a` clips (AAC-LC, 48 kHz, 64 kbps, `-16 LUFS`, no `.ogg`, no runtime Web Speech API), batch-compiled via build-time Gemini API TTS (`1.0×` natural generation → `ffmpeg atempo=0.85` pitch-preserving slowdown) with `sha256` content caching (keyed by model, voice, prompt version, and speed) and an offline `--mock-silence` mode for zero-key development. Decoded per-stage into Web Audio `AudioBuffer`.
-  - **Subtitles**: Pinned 6–10 character Traditional Chinese action frames rendered with **Bopomofo IVS (`BpmfIVS`, `BpmfGenSenRounded-Regular.ttf`)** subset WOFF2 fonts (default reading uses no IVS, `U+E01E0` hides Zhuyin, readings 2–6 use `U+E01E1`–`U+E01E5`, verified against `cmap` Format 4/12 and Format 14 `uvsDict`).
-  - **Temporal Channel Separation**: Short hand demo (4–6s) → English audio-first window (1–4 concrete words at 0.8–0.85× speed while subtitles stay dim) → quiet subtitle reveal on audio end → card workspace (100% visually solvable even at zero volume).
+  - **Subtitles**: Pinned 6–10 character Traditional Chinese action frames rendered with **Bopomofo IVS (`BpmfIVS`, `BpmfGenSenRounded-Regular.ttf`)** subset WOFF2 fonts (default reading uses no IVS, `U+E01E0` hides Zhuyin, readings 2–6 use `U+E01E1`–`U+E01E5`, verified against `cmap` Format 4/12 and Format 14 `uvsDict`). When the external TTF is absent in offline dev builds, `compile_bpmf_font.py` emits a verified `fallback_stub` WOFF2 so `<link rel="preload">` and font loading never 404.
+  - **Temporal Channel Separation**: Short hand demo → English audio-first window (1–4 concrete words at 0.85× speed while subtitles stay dim) → quiet subtitle reveal on audio end → card workspace (100% visually solvable even at zero volume).
 
 ### Content, Retry Invariant & Save Architecture
 
 - **Three-Layer Normalized Schema & Local World Overrides**: `curriculum_graph` → `challenge_slot` → `variant_pool` with immutable semantic IDs and `active: false` soft retirement, plus a declarative external `world_registry` (original Cat Tree HQ roster: Captain Milo + 5 rescue cats Bolt, Blaze, Rusty, Pip, and Moss; mission dispatch beats; and layered SVG gear; `world_registry/local/` lets parents override artwork and `names.json` display names locally without touching code or re-recording role-callsign audio) and a locale-agnostic `LocalizedRichCue` object.
-- **Face-Portrait Paper-Doll Reward System**: Parents optionally confirm 1 static frontal portrait per twin in `/parent/enroll` (SVG helmet/goggles alignment guide overlay, lightweight local OpenCV cartoon filter or original crop, EXIF-transposed and stripped into `data/avatars/` at `chmod 600`, excluded from DB backups, served with `Cache-Control: private, no-store`, and independently deletable alongside a 1-click full wipe). Clearing S1–S5 unlocks pure-click layered SVG gear (`badge`, `helmet`, `goggles`, `vest`/`cape`, `captain hat`/`vehicle frame`). Instant 1-tap equipping triggers on stage clear; the map Gear Locker is capped at 1 visit per turn and ≤ 60 seconds (zero dressing during math solving).
-- **Mandatory Isomorphic Retry Without Authoring Bloat**: Parents author ~10–15 parametric math word-problem templates instead of hand-writing every variant. A deterministic build script expands 4–8 verified isomorphic variants per slot (checking no-carry/no-borrow bounds, grammar, and 4-way consistency across math payload, audio script, subtitle, and visuals).
+- **Face-Portrait Paper-Doll Reward System**: Parents optionally confirm 1 static frontal portrait per twin in `/parent/enroll` (SVG helmet/goggles alignment guide overlay, lightweight local OpenCV cartoon filter or original crop, EXIF-transposed and stripped into `data/avatars/` at `chmod 600`, excluded from DB backups, served with `Cache-Control: private, no-store`, and independently deletable alongside a 1-click full wipe). Clearing S1–S5 unlocks pure-click layered SVG gear (`vehicle_frame`, `cape_back`, `uniform_body`, `eyewear`, `headgear`, `chest_badge`). Instant 1-tap equipping triggers on stage clear; the map Gear Locker is capped at 1 visit per turn and ≤ 60 seconds (zero dressing during math solving).
+- **Mandatory Isomorphic Retry Without Authoring Bloat**: Parents author ~13 parametric math/ethics templates (`content_src/templates/`) instead of hand-writing every variant. A deterministic build script expands verified isomorphic variants per slot (checking no-carry/no-borrow bounds, grammar, Role-Callsign Linter, Boss convergence, and 4-way consistency across math payload, audio script, subtitle, and visuals).
 - **Server-Authoritative State, Active-Time Billing & 10-Minute Turn Cap**:
   - Per-profile isolated SQLite WAL tables (`variant_exposure`, two-frame `active_encounter_checkpoint` isolating `boss_frame` and `recharge_frame`, and `daily_usage_ledger`).
   - Deterministic server-side Shuffle-Bag (`SHA-256` seeded per twin) prevents siblings from copying button positions and guarantees retries never repeat the immediately preceding variant.
@@ -62,20 +62,250 @@ Standard workbooks and mainstream kids' learning apps rarely fit children who ha
 ### Local HTTPS, OpenCV Face Pre-Selection & Dual-Audience Attention Scoring (M2)
 
 - **Local HTTPS (`mkcert`) & Standard Browser Mode**:
-  - Browsers block camera access (`navigator.mediaDevices`) on plain LAN HTTP. The server runs Uvicorn TLS using a `mkcert` local Root CA paired with `openssl x509 -req -days 365` SAN leaf certificates (covering static DHCP IP + Avahi `.local`, `rootCA-key.pem` moved offline after signing, HSTS disabled). Local same-machine play via `http://localhost` works cert-free.
+  - Browsers block camera access (`navigator.mediaDevices`) on plain LAN HTTP. For LAN use, the server runs Uvicorn TLS using a `mkcert` local Root CA paired with `openssl x509 -req -days 365` SAN leaf certificates (covering static DHCP IP + Avahi `.local`, `rootCA-key.pem` moved offline after signing, HSTS disabled). Local same-machine play via `http://127.0.0.1` / `http://localhost` works cert-free.
   - Because iPadOS Standalone PWAs suffer from cold-launch camera permission re-prompts (WebKit Bug `#215884`), tablets run in standard browser mode with persisted per-site camera permission paired with OS-level screen locking (iPadOS Guided Access with address-bar touch disabled / Android App Pinning).
 - **Zero-Training Fraternal Twin Face Login**:
-  - Runs on the Linux laptop inside a **single resident `multiprocessing` (`spawn`) worker (`max_workers=1`)** managed by a Watchdog Supervisor (priority `maxlen=1` drop-oldest mailbox, `1.0s` timeout with `terminate()`/`kill()` respawn and Circuit Breaker). One-time enrollment/portrait processing runs in a separate helper so it never blocks live 0.5 FPS inference.
-  - Uses `opencv-python-headless >= 4.8.0` pretrained ONNX models (**`YuNet` + `SFace`**). Biometric embeddings live in a separate `data/biometrics.db` excluded from the 14-day `learning.db` backups (raw enrollment photos are never written to disk).
-  - Applies closed-set double thresholds (`S_top1 >= 0.42–0.45`, sibling `margin >= 0.08–0.12`, 2/3-frame vote, `faces == 1`), with a 3–4 second automatic fallback to one-tap avatar buttons so unsupervised kids are never locked out.
+  - Runs on the Linux laptop inside a **single resident `multiprocessing` (`spawn`) worker (`max_workers=1`)** managed by a Watchdog Supervisor (priority `maxlen=1` drop-oldest mailbox, `1.0s` timeout with `terminate()`/`kill()` respawn and 30s Circuit Breaker). One-time enrollment/portrait processing runs in a separate helper (`app/vision/enroll_helper.py`) so it never blocks live 0.5 FPS inference.
+  - Uses `opencv-python-headless >= 4.8.0` pretrained ONNX models (**`YuNet` + `SFace`**), whose filenames are resolved dynamically from `content_src/assets_manifest.json` or `.env`. Biometric embeddings live in a separate `data/biometrics.db` excluded from the 14-day `learning.db` backups (raw enrollment photos are never written to disk).
+  - Applies closed-set double thresholds (`S_top1 >= 0.43`, sibling `margin >= 0.10`, 2/3-frame vote, `faces == 1`), with a 3.5-second automatic fallback to one-tap avatar buttons so unsupervised kids are never locked out.
 - **Multimodal Real-Time Attention Evaluation (Privacy & ADHD Guardrails)**:
-  - Tablets capture 0.5 FPS low-res JPEGs (`~10–18 KB` via raw `application/octet-stream`, never `UploadFile` or Base64 JSON) processed in RAM and immediately discarded (0 stream or login frames written to disk; only the optional parent-confirmed single paper-doll portrait per twin is saved locally in `data/avatars/`).
-  - Linux laptop runs stateless **MediaPipe `FaceLandmarker` (`RunningMode.IMAGE`)** calibrated against the login-time baseline `(yaw_0, pitch_0)` to cancel side-bezel tablet camera offsets.
-  - **Touch Overrides Camera**: Active card interaction within 15–20s always counts as engaged; downward head pitch (`THINKING_DOWN`, e.g., finger counting) is never penalized.
-  - **Asymmetric Output**: Parents see separate per-twin tabs on PIN-protected `/parent/status` (word-problem comprehension rate vs calculation speed/accuracy, 0–100 attention score, state breakdown, cert expiry alerts, 1-click biometric wipe); children never see camera previews or live numeric meters during math—only positive stage-clear badges and a calm story nudge after ≥20–25s confirmed absence (90–120s cooldown).
+  - Clients capture 0.5 FPS low-res JPEGs (`<= 100 KB` via raw `application/octet-stream`, never `UploadFile` or Base64 JSON) processed in RAM and immediately discarded (0 stream or login frames written to disk; only the optional parent-confirmed single paper-doll portrait per twin is saved locally in `data/avatars/`).
+  - Linux laptop runs stateless **MediaPipe `FaceLandmarker` (`RunningMode.IMAGE`)** calibrated against the login-time baseline `(yaw_0, pitch_0)` to cancel side-bezel camera offsets.
+  - **Touch Overrides Camera**: Discrete `pointerup`/`keydown` interaction within 20s always counts as engaged; downward head pitch (`THINKING_DOWN`, e.g., finger counting) is never penalized.
+  - **Asymmetric Output**: Parents see separate per-twin tabs on PIN-protected `/parent/status` (word-problem comprehension rate vs calculation speed/accuracy, 0–100 EMA attention score, state breakdown, cert expiry alerts, 1-click biometric wipe); children never see camera previews or live numeric meters during math—only positive stage-clear badges and a calm story nudge after ≥22s confirmed absence (105s cooldown).
+
+---
+
+## Part 3: Setup, Deployment & Verification
+
+### Directory Layout
+
+```text
+happy-learning/
+├── app/                         # FastAPI backend (M1 core + isolated M2 vision)
+│   ├── cli.py                   # Admin CLI: init-db, reset-pin, backup-now, preflight
+│   ├── config.py                # Pydantic Settings (.env) & locked domain constants
+│   ├── main.py                  # App factory, RLIMIT_CORE=0, HTML shells, /api 404 guard
+│   ├── schemas.py               # Shared Pydantic v2 schemas (stdlib + pydantic only)
+│   ├── db/                      # Dual SQLite WAL (learning.db & biometrics.db) + seeds
+│   ├── routes/                  # REST API routes (auth, profiles, sessions, encounters, vision, telemetry, parent, assets, health)
+│   ├── services/                # Core domain logic & VisionPort protocol (NullVisionPort for M1)
+│   └── vision/                  # M2-only isolated supervisor, spawn worker, enroll_helper, AttentionEngine
+├── content_src/                 # Authoring sources, curriculum graph, BpmfIVS dicts, asset manifest
+│   ├── assets_manifest.json     # Declarative URLs & checksums for external font/dicts/models
+│   ├── curriculum_v1.json       # S1–S5 stage topology, slots, unlocks & reward IDs
+│   ├── dict/                    # base_charset_tw_g2.txt, bpmfvs_map.json, polyphone_watchlist.json
+│   └── templates/               # Parametric math_s1..s5 & ethics_eco_01 templates
+├── world_registry/              # Original Cat Tree HQ roster, mission dispatch, gear & placeholder assets
+│   └── assets/                  # Uniform SVGs (512x512) & placeholder WAV SFX
+├── tools/                       # Offline content build pipeline
+│   ├── generate_placeholder_assets.py
+│   ├── expand_and_validate.py
+│   ├── compile_bpmf_font.py
+│   ├── build_audio_gemini.py
+│   └── build_pack.py
+├── scripts/                     # Asset fetcher, LAN TLS setup, server launcher & kiosk launcher
+│   ├── fetch_assets.py
+│   ├── setup_local_https.sh
+│   ├── run_server.sh
+│   └── launch_kiosk_client.sh
+├── web/                         # Zero-build frontend (index.html, parent.html, font_audit.html, js/, styles/)
+├── tests/                       # Unit & Playwright E2E tests (M1 vs `vision` marker)
+│   ├── conftest.py
+│   ├── unit/
+│   └── e2e/
+├── docs/designs/                # Formal V1 design document
+├── .env.example                 # Environment configuration template
+├── pyproject.toml               # Python >=3.11 packaging, extras, ruff, mypy & pytest config
+└── CHANGELOG.md                 # Keep a Changelog release history
+
+# Git-ignored runtime & build directories (created locally):
+# data/ (learning.db, biometrics.db, avatars/), backups/, certs/, content_packs/, build_cache/, models/, world_registry/local/
+```
+
+### Environment & `.venv` Setup
+
+1. **Create and activate the project virtual environment (Python ≥ 3.11):**
+
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   python -m pip install --upgrade pip
+   ```
+
+2. **Install core package and optional dependency groups from `pyproject.toml`:**
+
+   - **M1 Core + Offline Content Build + Dev/Test (no vision dependencies):**
+     ```bash
+     pip install -e ".[build,dev]"
+     ```
+   - **Full M1 + M2 Vision Stack (adds `[vision]`: `opencv-python-headless`, `mediapipe`, `numpy`):**
+     ```bash
+     pip install -e ".[build,vision,dev]"
+     ```
+   - **Production runtime only:** `pip install -e .` (M1) or `pip install -e ".[vision]"` (M2).
+
+3. **Install OS / Browser Audio & Playwright Prerequisites:**
+
+   - `ffmpeg` and `ffprobe` are required for building `.m4a` audio cues (`tools/build_audio_gemini.py`).
+   - On **Linux**, Playwright WebKit requires GStreamer AAC-LC plugins to decode `.m4a` audio during E2E tests:
+     ```bash
+     sudo apt-get update && sudo apt-get install -y ffmpeg gstreamer1.0-plugins-bad gstreamer1.0-libav
+     playwright install chromium webkit
+     ```
+
+4. **Create `.env` from `.env.example`:**
+
+   ```bash
+   cp .env.example .env
+   ```
+   Key variables in `.env` (never commit `.env` or secret files):
+   - `APP_HOST` / `APP_PORT`: Defaults to `127.0.0.1` / `8000` for M1 local play.
+   - `VISION_ENABLED`: `false` for M1 touch-only mode; `true` for M2 camera & attention supervisor.
+   - `PARENT_PIN_INITIAL`: Optional initial parent PIN (4–32 chars, hashed with `scrypt` on `init-db`).
+   - `GEMINI_API_KEY_FILE`, `GEMINI_TTS_MODEL`, `GEMINI_TTS_VOICE`, `PROMPT_TEMPLATE_VERSION`: Build-time-only config for live Gemini TTS generation (keys loaded from a file outside the repo, e.g., `~/keys/...`).
+   - `YUNET_MODEL_FILE`, `SFACE_MODEL_FILE`, `LANDMARKER_MODEL_FILE`: Optional overrides inside `MODELS_DIR` (derived dynamically from `content_src/assets_manifest.json` when blank).
+
+### Fetching Assets & Building a Content Pack
+
+1. **Generate placeholder storybook SVGs & SFX (included in repo, regenerable anytime):**
+
+   ```bash
+   python -m tools.generate_placeholder_assets
+   ```
+
+2. **Download external Bopomofo IVS font (and optionally M2 vision models):**
+
+   ```bash
+   # Core font asset (content_src/fonts/BpmfGenSenRounded-Regular.ttf)
+   python -m scripts.fetch_assets
+
+   # Also download M2 vision models into models/
+   python -m scripts.fetch_assets --with-vision
+   ```
+   *(Use `--dry-run` to preview planned downloads or `--force` to re-download.)*
+
+3. **Build & activate the immutable content pack (`content_packs/v1.0.0/` + `content_packs/active_pack.json`):**
+
+   - **Offline / Zero-Key Development Build (`--mock-silence`):**
+     ```bash
+     python -m tools.build_pack --version v1.0.0 --mock-silence
+     ```
+     Expands and validates all templates, compiles & verifies the WOFF2 font (falling back to a verified `fallback_stub` WOFF2 if `BpmfGenSenRounded-Regular.ttf` is not downloaded), synthesizes valid silent AAC-LC `.m4a` clips via `ffmpeg`, and atomically updates `content_packs/active_pack.json`.
+   - **Strict Production Build (requires real `BpmfGenSenRounded-Regular.ttf` and live Gemini TTS env vars):**
+     ```bash
+     python -m tools.build_pack --version v1.0.0 --strict
+     ```
+   - **Instant Rollback to an Earlier Verified Pack:**
+     ```bash
+     python -m tools.build_pack --rollback v1.0.0
+     ```
+
+### Database Initialization & Admin CLI (`app.cli`)
+
+All administrative commands run through `python -m app.cli` (or the installed `meow-quest-cli` entrypoint):
+
+```bash
+# 1. Initialize & seed data/learning.db + data/biometrics.db (chmod 600)
+python -m app.cli init-db
+
+# 2. Set or reset the scrypt-hashed parent dashboard PIN (interactive prompt or --pin)
+python -m app.cli reset-pin
+
+# 3. Trigger an immediate WAL online backup of learning.db (14-snapshot rotation) + TTL purge
+python -m app.cli backup-now
+
+# 4. Run M1/M2 readiness checks (DBs, active pack, TLS certs on non-loopback, vision pkgs/models)
+python -m app.cli preflight
+```
+
+### Running the Application
+
+#### Mode A: M1 Local HTTP (`VISION_ENABLED=false`)
+
+Ideal for development, CI, and touch/mouse-only play on the same laptop (`127.0.0.1` / `localhost` is a browser Secure Context):
+
+```bash
+# Ensure .env has APP_HOST=127.0.0.1, VISION_ENABLED=false, and blank TLS_* vars
+./scripts/run_server.sh
+```
+
+Open `http://127.0.0.1:8000/` in a browser, or launch the isolated kiosk client:
+
+```bash
+./scripts/launch_kiosk_client.sh http://127.0.0.1:8000/
+```
+
+#### Mode B: M2 Home LAN HTTPS + Vision Supervisor (`VISION_ENABLED=true`)
+
+1. **Install `mkcert` and generate a 365-day SAN leaf certificate (HSTS disabled):**
+
+   Ensure `mkcert` and `openssl` are installed, run `mkcert -install` once, configure `TLS_SAN_IPS` in `.env` with your laptop's static LAN IP, and run:
+
+   ```bash
+   ./scripts/setup_local_https.sh
+   ```
+   > **Security Reminder:** After signing `certs/server.crt` and `certs/server.key`, move `rootCA-key.pem` from `$(mkcert -CAROOT)` to offline storage, and import only `rootCA.pem` on client tablets so Safari/Chrome trusts the local LAN server.
+
+2. **Enable M2 in `.env` and start the server:**
+
+   Set `VISION_ENABLED=true`, `APP_HOST=0.0.0.0` (or your LAN bind IP), `TLS_CERT_FILE=certs/server.crt`, and `TLS_KEY_FILE=certs/server.key`, ensure models are present (`python -m scripts.fetch_assets --with-vision`), verify with `python -m app.cli preflight`, and launch:
+
+   ```bash
+   ./scripts/run_server.sh
+   ```
+
+#### Isolated Fullscreen Kiosk Browser Profiles (Shared Laptop)
+
+- **Linux (`./scripts/launch_kiosk_client.sh`):** Auto-detects `chromium`, `chromium-browser`, `google-chrome`, or `microsoft-edge` and launches with an isolated profile (`~/.local/share/meow-quest-kiosk-profile`), `--app=<URL>`, `--kiosk`, and disabled session-restore/overscroll navigation.
+- **Windows Equivalent (PowerShell / Shortcut):**
+  ```powershell
+  & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" `
+    --user-data-dir="$env:LOCALAPPDATA\MeowQuestKiosk" `
+    --app="https://<SERVER_HOST>:8000/" `
+    --kiosk --no-first-run --no-default-browser-check `
+    --disable-session-crashed-bubble --overscroll-history-navigation=0
+  ```
+- **macOS Equivalent (Terminal):**
+  ```bash
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+    --user-data-dir="$HOME/Library/Application Support/MeowQuestKiosk" \
+    --app="https://<SERVER_HOST>:8000/" \
+    --kiosk --no-first-run --no-default-browser-check \
+    --disable-session-crashed-bubble --overscroll-history-navigation=0
+  ```
+
+### Parent & Developer Web Routes
+
+- **`/parent/status`** (PIN-protected, 15-min `parent_session` cookie): Per-twin isolated diagnostic tabs (Lock 1 comprehension rate, Lock 2 speed, 0–100 EMA attention score, blind-tap counters, face-scan audit metrics), system health indicators (TLS cert days remaining, font source/IVS verification, audio pack count, backup count), `VISION_ENABLED` toggle, `turn_soft_cap_seconds` (10 min / 30 min), `unlock_today`, 6-digit 5-minute device pairing code generator, and redacted JSON/CSV export.
+- **`/parent/enroll`** (PIN-protected): 60-second camera calibration preview (`calibration_mode`), SVG helmet/goggles alignment overlay, 5–10 enrollment photos per twin into `data/biometrics.db`, 1-photo static paper-doll portrait upload (`cartoon` or `original` + `cx`/`cy`/`scale`/`rot_deg` sliders) into `data/avatars/`, and separate `DELETE` biometrics, `DELETE` avatar, and 1-click full wipe controls.
+- **`/dev/font-audit`** (PIN-protected): Audits all S1–S5 vertical Zhuyin (`BpmfIVS`) strings, polyphone watchlist entries, and `world_registry/local/names.json` overrides against the active WOFF2 subset.
+
+### Verification, Linting, Typechecking & Tests
+
+Run all checks from `/home/oss-gp/happy-learning` inside `.venv`:
+
+```bash
+# Static lint & type checks
+ruff check app tools tests
+mypy app tools
+
+# M1-only unit tests (requires zero [vision] packages or TLS certs)
+pytest tests/unit -m "not vision" --cov=app --cov=tools --cov-fail-under=80
+
+# Full unit tests (M1 + M2 vision/attention)
+pytest tests/unit --cov=app --cov=tools --cov-fail-under=80
+
+# M1 Playwright E2E suite (Chromium & WebKit, VISION_ENABLED=false)
+pytest tests/e2e -m "not vision"
+
+# Full Playwright E2E suite (M1 + M2 simulated camera & attention flows)
+pytest tests/e2e
+```
 
 ---
 
 ## Project Documents
 
-- [V1 Formal Design Document (Traditional Chinese, Proposed)](docs/designs/meow_quest_v1_design.md)
+- [V1 Formal Design Document (Traditional Chinese)](docs/designs/meow_quest_v1_design.md)
+- [Changelog](CHANGELOG.md)

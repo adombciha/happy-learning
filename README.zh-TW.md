@@ -2,7 +2,7 @@
 
 **語言：** [English](README.md) | 繁體中文
 
-> **專案狀態：** V1 正式設計提案（`Proposed` — 已完成 Stage 5–9 審閱並補齊規格，待進入實作）。完整規格請見 [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md)。
+> **專案狀態：** **V1.0.0 已實作完成（Phase 1–6 全數就緒）** —— 已完成 M1 核心數學 RPG、離線 BpmfIVS／語音內容管線、零編譯原生 ES Module 網頁前端、隔離式 M2 本機 HTTPS＋視覺監督行程，以及完整單元測試與 Playwright E2E 測試。完整設計規格請見 [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md)，版本異動紀錄請見 [CHANGELOG.md](CHANGELOG.md)。
 
 這是一套由家長自建、運行於家庭區域網路的互動學習 RPG 軟體，專為台灣國小二年級、發展遲緩且專注力不足（ADHD）的異卵雙胞胎兄弟設計，並將設計與原始碼公開，希望能幫助其他面臨相似學習與教養情境的家長。
 
@@ -24,7 +24,7 @@
 ### 給其他家長的核心設計原則
 
 - **訓練推算分析，不獎勵亂猜**：每道數學應用題都採「強制兩鎖作答」——先選出故事對應的加減關係卡，過關後才解鎖數字選項，並在十格框或對齊條狀圖上視覺化推算。
-- **無 Game Over、無倒數計時、無兄弟排名**：答錯時先用 1.5–3 秒溫和動畫示範正確推算，接著換出一道「同概念方向、不同數值」的新同構題重試（防背答案）。Boss 戰保留殘血與破甲進度，永不清空整關重打。
+- **無 Game Over、無倒數計時、無兄弟排名**：答錯時先用 2.0 秒溫和動畫示範正確推算，接著換出一道「同概念方向、不同數值」的新同構題重試（防背答案）。Boss 戰保留殘血與破甲進度，永不清空整關重打。
 - **純家庭區網、零雲端費用、重視兒童隱私**：伺服器跑在家長筆電上且不對外網開放，零外部訂閱費。課中 0.5 FPS 專注影格與登入掃描快照僅在記憶體即時推論後丟棄（0 原始影格落盤）；唯一選配落地影像為家長主動確認之每童至多 1 張靜態紙娃娃頭像，僅存於 `.gitignore` 排除之 `data/avatars/`（`chmod 600`）並支援一鍵同步刪除。
 
 ### 100 關學習藍圖（由小切片驗證起步）
@@ -38,22 +38,22 @@
 
 ### 系統整體架構
 
-- **單機區域網部署**：家長 Linux 筆電執行單一 Python **FastAPI** 程序＋**SQLite（WAL 模式）**，啟動腳本內建 `systemd-inhibit` 防休眠與每日 SQLite Online Backup 自動熱備份。
+- **單機區域網部署**：家長 Linux 筆電執行單一 Python **FastAPI** 程序＋**SQLite（WAL 模式）**，啟動腳本內建 `systemd-inhibit` 防休眠與每日 `learning.db` SQLite Online Backup 自動熱備份（保留 14 份快照）。
 - **跨平台零編譯網頁前端（V1 筆電優先首發）**：採用原生 **ES Modules + HTML/CSS + SVG**，由 FastAPI 同源託管靜態檔，免 Node 編譯鏈。V1 首發以單台共用筆電（外接滑鼠＋獨立全螢幕設定檔）採 10 分鐘一輪護眼輪流制實測，同時以統一 `Pointer Events` 保留平板（Android Chrome、iPadOS 標準 Safari）跨平台支援（按鈕 ≥ 64×64px，以點擊取代精細拖曳）。
-- **V1 內部硬隔離（`M1 核心 → M2 視覺模組`）**：透過 `VISION_ENABLED` Feature Flag 隔離，確保核心 5 關數學 RPG（M1）在停用相機或視覺模組異常時仍 100% 獨立運作。
+- **V1 內部硬隔離（`M1 核心 → M2 視覺模組`）**：透過 `VISION_ENABLED` Feature Flag 隔離，確保核心 5 關數學 RPG（M1）在未安裝 `[vision]` 套件或視覺模組停用／異常時仍 100% 獨立運作。
 
 ### 雙語感官與台灣直式注音管線
 
 - **純英文預製語音＋常駐直式注音字幕**：
   - **語音**：離線預製單聲道 `en-US` `.m4a`（AAC-LC、48 kHz、64 kbps、`-16 LUFS`，禁用 `.ogg` 與 Web Speech API），建置期透過 Gemini API 以自然 `1.0×` 生成再經 `ffmpeg atempo=0.85` 保音高調慢，以 `sha256`（含模型名、聲線、Prompt 版號與語速）快取並支援 `--mock-silence` 離線無金鑰開發；前端按關卡預解碼至 `AudioBuffer`。
-  - **台灣直式注音**：常駐 6–10 字繁體中文動作框架字幕，採用開源 **Bopomofo IVS（`BpmfIVS`、`BpmfGenSenRounded-Regular.ttf`）** 子集 WOFF2 字型（預設第 1 讀音不加 IVS、`U+E01E0` 隱藏注音、第 2–6 讀音為 `U+E01E1`–`U+E01E5`，並分別驗證 `cmap` Format 4/12 與 Format 14 `uvsDict`）。
-  - **時間相位分離**：4–6 秒無文字手部示範 → 1–4 詞短英文語音優先窗（0.8–0.85× 語速，注音暗態不跳動）→ 語音結束後靜音亮起常駐注音 → 卡片操作區（0 音量下仍 100% 可靠視覺解題）。
+  - **台灣直式注音**：常駐 6–10 字繁體中文動作框架字幕，採用開源 **Bopomofo IVS（`BpmfIVS`、`BpmfGenSenRounded-Regular.ttf`）** 子集 WOFF2 字型（預設第 1 讀音不加 IVS、`U+E01E0` 隱藏注音、第 2–6 讀音為 `U+E01E1`–`U+E01E5`，並分別驗證 `cmap` Format 4/12 與 Format 14 `uvsDict`）。離線開發環境若尚未下載外部 TTF，`compile_bpmf_font.py` 會產生經 `cmap` 驗證的 `fallback_stub` WOFF2，確保 `<link rel="preload">` 與前端載字不發生 404。
+  - **時間相位分離**：短手部示範 → 1–4 詞短英文語音優先窗（0.85× 語速，注音暗態不跳動）→ 語音結束後靜音亮起常駐注音 → 卡片操作區（0 音量下仍 100% 可靠視覺解題）。
 
 ### 題庫結構、重試換題與存檔一致性
 
 - **三層正規化 Schema 與本機世界覆寫**：拆分 `curriculum_graph` → `challenge_slot` → `variant_pool`（不可變語意 ID、`active: false` 軟下架），搭配外部宣告式 `world_registry`（原創喵喵樹屋基地 6 位角色：米樂隊長＋波波／赤丸／橘寶／桃桃／芽芽、派任務過場節拍與分層 SVG 裝備；家長可於 `.gitignore` 排除之 `world_registry/local/` 零改碼覆寫圖檔與 `names.json` 顯示名稱，英文音檔採職能代號不需重錄）與語系資料化 `LocalizedRichCue`（預留雙色時鐘 `clock_face_v1` 與未來國文科 `zh-TW` 語音）。
-- **真人頭像紙娃娃穿戴系統**：家長可於 `/parent/enroll` 主動建檔每童至多 1 張靜態正面頭像（附 SVG 頭盔／護目鏡對位框，可選本機 OpenCV 卡通化濾鏡或原臉裁切，轉正並剝除 EXIF 存於 `data/avatars/`、`chmod 600`、排除於 DB 備份、`Cache-Control: private, no-store`，支援獨立刪除與一鍵全清）。通關 S1–S5 依序解鎖純點擊分層 SVG 裝備（徽章、頭盔、護目鏡、背心／披風、黃金隊長帽／載具框）；過關當下提供單鍵立即穿戴，地圖上的裝備櫃則受「每輪 10 分鐘內限進 1 次、單次 ≤ 60 秒」護欄約束（答題期間零換裝）。
-- **參數化模板自動展開**：家長僅需維護約 10–15 份參數化應用題模板，建置腳本確定性展開每格 4–8 題同構變體池並執行數學邊界、單複數文法與音畫四向一致驗證。
+- **真人頭像紙娃娃穿戴系統**：家長可於 `/parent/enroll` 主動建檔每童至多 1 張靜態正面頭像（附 SVG 頭盔／護目鏡對位框，可選本機 OpenCV 卡通化濾鏡或原臉裁切，轉正並剝除 EXIF 存於 `data/avatars/`、`chmod 600`、排除於 DB 備份、`Cache-Control: private, no-store`，支援獨立刪除與一鍵全清）。通關 S1–S5 依序解鎖純點擊分層 SVG 裝備（`vehicle_frame`、`cape_back`、`uniform_body`、`eyewear`、`headgear`、`chest_badge`）；過關當下提供單鍵立即穿戴，地圖上的裝備櫃則受「每輪 10 分鐘內限進 1 次、單次 ≤ 60 秒」護欄約束（答題期間零換裝）。
+- **參數化模板自動展開**：家長僅需維護約 13 份參數化數學／品德模板（`content_src/templates/`），建置腳本確定性展開同構變體池並執行數學邊界、單複數文法、職能代號檢查（Role-Callsign Linter）、Boss 收斂性與音畫四向一致驗證。
 - **伺服器權威狀態、活躍計時與 10 分鐘護眼輪流制**：
   - SQLite WAL 依 `profile_id` 隔離三表（`variant_exposure`、具 `boss_frame`＋`recharge_frame` 雙框架之 `active_encounter_checkpoint`、`daily_usage_ledger`）。
   - 後端確定性 Shuffle-Bag（依雙胞胎帳號 `SHA-256` 種子錯開首題與選項順序）防互抄並確保重試永不重複上一題。
@@ -62,20 +62,250 @@
 ### 本機 HTTPS、OpenCV 刷臉預選與雙端專注力評鑑（M2）
 
 - **本機 HTTPS（`mkcert`）與標準瀏覽器模式**：
-  - 區網純 HTTP 會被瀏覽器停用相機 API（`navigator.mediaDevices`）。跨裝置執行時以 `mkcert` 本機 Root CA 搭配 `openssl x509 -req -days 365` 簽發 SAN 葉憑證（涵蓋靜態 DHCP IP 與 Avahi `.local`，簽完將 `rootCA-key.pem` 移出筆電保存，禁用 HSTS）；同機以 `http://localhost` 運行則免憑證。
+  - 區網純 HTTP 會被瀏覽器停用相機 API（`navigator.mediaDevices`）。跨裝置執行時以 `mkcert` 本機 Root CA 搭配 `openssl x509 -req -days 365` 簽發 SAN 葉憑證（涵蓋靜態 DHCP IP 與 Avahi `.local`，簽完將 `rootCA-key.pem` 移出筆電保存，禁用 HSTS）；同機以 `http://127.0.0.1`／`http://localhost` 運行則免憑證。
   - 因應 iPadOS「加入主畫面」Standalone PWA 存在冷啟動重問相機權限缺陷（WebKit Bug `#215884`），平板採標準瀏覽器開啟並持久化站點相機授權，輔以系統鎖定機制（iPadOS 引導使用模式遮擋網址列／Android 螢幕固定）。
 - **免訓練異卵雙胞胎刷臉登入**：
-  - 視覺推論隔離於 Linux 筆電**單一長駐 `multiprocessing`（`spawn`）子行程（`max_workers=1`）**，由主行程 Watchdog Supervisor 管理（雙優先權 `maxlen=1` drop-oldest 信箱、`timeout=1.0s` 強制 `terminate()`/`kill()` 重建與 Circuit Breaker）；建檔與頭像處理採獨立輔助行程，絕不阻塞 `0.5 FPS` 即時推論。
-  - 採用 `opencv-python-headless >= 4.8.0` 內建預訓練 ONNX（**`YuNet` 偵測＋`SFace` 128 維向量**），向量獨立存於 `data/biometrics.db`（排除於 `learning.db` 14 份自動備份之外，註冊照原圖不落盤）。
-  - 採異卵雙胞胎雙重門檻（`S_top1 >= 0.42–0.45`、雙胞胎差距 `margin >= 0.08–0.12`、2/3 幀投票、`faces == 1`），並設 3–4 秒逾時或異常自動切換大頭貼單鍵保底，達成 0% 登入卡死。
+  - 視覺推論隔離於 Linux 筆電**單一長駐 `multiprocessing`（`spawn`）子行程（`max_workers=1`）**，由主行程 Watchdog Supervisor 管理（雙優先權 `maxlen=1` drop-oldest 信箱、`timeout=1.0s` 強制 `terminate()`/`kill()` 重建與 30 秒 Circuit Breaker）；建檔與頭像處理採獨立輔助行程（`app/vision/enroll_helper.py`），絕不阻塞 `0.5 FPS` 即時推論。
+  - 採用 `opencv-python-headless >= 4.8.0` 預訓練 ONNX 模型（**`YuNet` 偵測＋`SFace` 128 維向量**），檔名由 `content_src/assets_manifest.json` 或 `.env` 動態解析。向量獨立存於 `data/biometrics.db`（排除於 `learning.db` 14 份自動備份之外，註冊照原圖不落盤）。
+  - 採異卵雙胞胎雙重門檻（`S_top1 >= 0.43`、雙胞胎差距 `margin >= 0.10`、2/3 幀投票、`faces == 1`），並設 3.5 秒逾時或異常自動切換大頭貼單鍵保底，達成 0% 登入卡死。
 - **多模態即時專注力評鑑（隱私與 ADHD 護欄）**：
-  - 平板以 0.5 FPS 傳送低解析原始二進位 JPEG（`application/octet-stream`、約 10–18 KB，禁用 `UploadFile` 與 Base64 JSON），記憶體推論完即丟（0 串流／登入影格落盤；唯一選配落地檔為家長確認之每童 1 張靜態紙娃娃頭像 `data/avatars/`）。
-  - 筆電端以無狀態 **MediaPipe `FaceLandmarker`（`RunningMode.IMAGE`）** 搭配刷臉登入瞬間校正基準 `(yaw_0, pitch_0)`，自動抵銷不同平板／筆電的鏡頭位置偏移。
-  - **觸控優先覆寫鏡頭**：過去 15–20 秒有操作即判專注；低頭數手指（`THINKING_DOWN`）100% 不扣分。
-  - **雙端非對稱呈現**：家長端 `/parent/status`（PIN 保護）以雙胞胎獨立分頁顯示題意判斷率 vs 計算速度、0–100 專注分數、狀態占比、憑證剩餘天數與一鍵刪除生物特徵；兒童端登入後隱藏鏡頭預覽、答題期間零即時數字與零負面警示，僅於過關點亮正向徽章並在確認離席 ≥20–25 秒（冷卻 90–120 秒）時由救援貓溫和喚回。
+  - 用戶端以 0.5 FPS 傳送低解析原始二進位 JPEG（`application/octet-stream`、`<= 100 KB`，禁用 `UploadFile` 與 Base64 JSON），記憶體推論完即丟（0 串流／登入影格落盤；唯一選配落地檔為家長確認之每童 1 張靜態紙娃娃頭像 `data/avatars/`）。
+  - 筆電端以無狀態 **MediaPipe `FaceLandmarker`（`RunningMode.IMAGE`）** 搭配刷臉登入瞬間校正基準 `(yaw_0, pitch_0)`，自動抵銷側邊鏡頭位置偏移。
+  - **觸控優先覆寫鏡頭**：過去 20 秒內有離散操作（`pointerup`／`keydown`）即判專注；低頭數手指（`THINKING_DOWN`）100% 不扣分。
+  - **雙端非對稱呈現**：家長端 `/parent/status`（PIN 保護）以雙胞胎獨立分頁顯示題意判斷率 vs 計算速度、0–100 EMA 專注分數、狀態占比、憑證剩餘天數與一鍵刪除生物特徵；兒童端登入後隱藏鏡頭預覽、答題期間零即時數字與零負面警示，僅於過關點亮正向徽章並在確認離席 ≥22 秒（冷卻 105 秒）時由救援貓溫和喚回。
+
+---
+
+## 第三部分：安裝、部署與驗證指南
+
+### 專案目錄結構
+
+```text
+happy-learning/
+├── app/                         # FastAPI 後端（M1 核心＋隔離式 M2 視覺模組）
+│   ├── cli.py                   # 管理 CLI：init-db, reset-pin, backup-now, preflight
+│   ├── config.py                # Pydantic Settings（.env）與鎖定常數
+│   ├── main.py                  # FastAPI 工廠、RLIMIT_CORE=0、HTML 殼層與 /api 404 防護
+│   ├── schemas.py               # 共用 Pydantic v2 Schema（僅依賴 stdlib + pydantic）
+│   ├── db/                      # 雙 SQLite WAL（learning.db 與 biometrics.db）及種子資料
+│   ├── routes/                  # REST API 路由（auth, profiles, sessions, encounters, vision, telemetry, parent, assets, health）
+│   ├── services/                # 核心領域服務與 VisionPort 協定（M1 使用 NullVisionPort）
+│   └── vision/                  # 僅 M2 載入之隔離監督器、spawn worker、enroll_helper、AttentionEngine
+├── content_src/                 # 題庫源檔、課程圖、BpmfIVS 字典與資產清單
+│   ├── assets_manifest.json     # 外部字型、字典與視覺模型之宣告式 URL 與校驗碼
+│   ├── curriculum_v1.json       # S1–S5 關卡拓樸、格位、解鎖依賴與獎勵裝備 ID
+│   ├── dict/                    # base_charset_tw_g2.txt, bpmfvs_map.json, polyphone_watchlist.json
+│   └── templates/               # 參數化數學 math_s1..s5 與品德 ethics_eco_01 模板
+├── world_registry/              # 原創喵喵樹屋角色、派任務過場、裝備與佔位 SVG/WAV 資產
+│   └── assets/                  # 統一規格 SVG（512x512）與佔位 WAV 音效
+├── tools/                       # 離線內容建置管線
+│   ├── generate_placeholder_assets.py
+│   ├── expand_and_validate.py
+│   ├── compile_bpmf_font.py
+│   ├── build_audio_gemini.py
+│   └── build_pack.py
+├── scripts/                     # 外部資產下載、LAN HTTPS 簽署、伺服器啟動與 Kiosk 腳本
+│   ├── fetch_assets.py
+│   ├── setup_local_https.sh
+│   ├── run_server.sh
+│   └── launch_kiosk_client.sh
+├── web/                         # 零編譯前端（index.html, parent.html, font_audit.html, js/, styles/）
+├── tests/                       # 單元測試與 Playwright E2E 測試（M1 與 `vision` 標記）
+│   ├── conftest.py
+│   ├── unit/
+│   └── e2e/
+├── docs/designs/                # V1 正式設計文件
+├── .env.example                 # 環境變數範本
+├── pyproject.toml               # Python >=3.11 套件設定、選配群組、ruff、mypy 與 pytest 設定
+└── CHANGELOG.md                 # Keep a Changelog 版本紀錄
+
+# Git 忽略之本機運行與建置目錄：
+# data/ (learning.db, biometrics.db, avatars/), backups/, certs/, content_packs/, build_cache/, models/, world_registry/local/
+```
+
+### 環境與 `.venv` 建置
+
+1. **建立並啟用專案虛擬環境（Python ≥ 3.11）：**
+
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   python -m pip install --upgrade pip
+   ```
+
+2. **依需求安裝 `pyproject.toml` 核心套件與選配群組：**
+
+   - **M1 核心＋離線建置工具＋開發測試（無需安裝視覺套件）：**
+     ```bash
+     pip install -e ".[build,dev]"
+     ```
+   - **完整 M1＋M2 視覺辨識堆疊（加入 `[vision]`：`opencv-python-headless`、`mediapipe`、`numpy`）：**
+     ```bash
+     pip install -e ".[build,vision,dev]"
+     ```
+   - **純執行環境：** `pip install -e .`（M1）或 `pip install -e ".[vision]"`（M2）。
+
+3. **系統層音效與 Linux WebKit E2E 相依套件：**
+
+   - 建置 `.m4a` 語音資產需安裝 `ffmpeg` 與 `ffprobe`（`tools/build_audio_gemini.py`）。
+   - 在 **Linux** 上執行 Playwright WebKit E2E 測試時，WebKit 解碼 AAC-LC `.m4a` 需安裝 GStreamer 解碼外掛：
+     ```bash
+     sudo apt-get update && sudo apt-get install -y ffmpeg gstreamer1.0-plugins-bad gstreamer1.0-libav
+     playwright install chromium webkit
+     ```
+
+4. **從 `.env.example` 建立 `.env`：**
+
+   ```bash
+   cp .env.example .env
+   ```
+   主要設定項（切勿將 `.env` 或金鑰檔提交至 Git）：
+   - `APP_HOST` / `APP_PORT`：M1 本機開發預設為 `127.0.0.1` / `8000`。
+   - `VISION_ENABLED`：`false` 為 M1 純觸控／滑鼠模式；`true` 為 M2 相機與專注力監督模式。
+   - `PARENT_PIN_INITIAL`：選填初始家長 PIN（4–32 字元，執行 `init-db` 時以 `scrypt` 雜湊寫入）。
+   - `GEMINI_API_KEY_FILE`、`GEMINI_TTS_MODEL`、`GEMINI_TTS_VOICE`、`PROMPT_TEMPLATE_VERSION`：僅供離線建置時呼叫 Gemini TTS 使用（金鑰存於 repo 外部檔案，例如 `~/keys/...`）。
+   - `YUNET_MODEL_FILE`、`SFACE_MODEL_FILE`、`LANDMARKER_MODEL_FILE`：選填覆寫 `MODELS_DIR` 內的模型檔名（留空時自動從 `content_src/assets_manifest.json` 動態解析）。
+
+### 下載資產與建置內容包
+
+1. **產生繪本佔位 SVG 與音效（已附於 repo，可隨時重產）：**
+
+   ```bash
+   python -m tools.generate_placeholder_assets
+   ```
+
+2. **下載外部直式注音字型（以及選配的 M2 視覺模型）：**
+
+   ```bash
+   # 下載核心 BpmfIVS 字型（content_src/fonts/BpmfGenSenRounded-Regular.ttf）
+   python -m scripts.fetch_assets
+
+   # 同時下載 M2 視覺模型至 models/
+   python -m scripts.fetch_assets --with-vision
+   ```
+   *（支援 `--dry-run` 預覽下載清單或 `--force` 強制重新下載。）*
+
+3. **建置並切換不可變內容包（`content_packs/v1.0.0/` 與 `content_packs/active_pack.json`）：**
+
+   - **離線／無金鑰開發建置（`--mock-silence`）：**
+     ```bash
+     python -m tools.build_pack --version v1.0.0 --mock-silence
+     ```
+     確定性展開並驗證所有題目模板、編譯與校驗 WOFF2 字型（若未下載 `BpmfGenSenRounded-Regular.ttf` 則產生經 `cmap` 驗證的 `fallback_stub` WOFF2）、透過 `ffmpeg` 合成規格一致的靜音 AAC-LC `.m4a` 音檔，並原子切換 `content_packs/active_pack.json`。
+   - **嚴格正式建置（須已下載真實 `BpmfGenSenRounded-Regular.ttf` 並設定 Gemini TTS 環境變數）：**
+     ```bash
+     python -m tools.build_pack --version v1.0.0 --strict
+     ```
+   - **秒級回滾至既有已驗證版本：**
+     ```bash
+     python -m tools.build_pack --rollback v1.0.0
+     ```
+
+### 資料庫初始化與管理 CLI（`app.cli`）
+
+所有管理指令透過 `python -m app.cli`（或安裝後之 `meow-quest-cli`）執行：
+
+```bash
+# 1. 初始化並植入 data/learning.db 與 data/biometrics.db（權限自動設為 chmod 600）
+python -m app.cli init-db
+
+# 2. 設定或重設 scrypt 雜湊的家長控制台 PIN 碼（支援互動輸入或 --pin）
+python -m app.cli reset-pin
+
+# 3. 立即執行 learning.db WAL 線上熱備份（14 份輪替）與過期紀錄清理
+python -m app.cli backup-now
+
+# 4. 執行 M1/M2 啟動前自我檢查（DB、內容包、非本機 TLS 憑證、視覺套件與模型）
+python -m app.cli preflight
+```
+
+### 啟動應用程式
+
+#### 模式 A：M1 本機 HTTP（`VISION_ENABLED=false`）
+
+適合開發、CI 與單台筆電純滑鼠／觸控遊玩（`127.0.0.1`／`localhost` 屬於瀏覽器安全內容脈絡 Secure Context）：
+
+```bash
+# 確認 .env 設定為 APP_HOST=127.0.0.1、VISION_ENABLED=false，且 TLS_* 留空
+./scripts/run_server.sh
+```
+
+啟動後可直接在瀏覽器開啟 `http://127.0.0.1:8000/`，或使用獨立 Kiosk 設定檔開啟：
+
+```bash
+./scripts/launch_kiosk_client.sh http://127.0.0.1:8000/
+```
+
+#### 模式 B：M2 家庭區網 HTTPS ＋ 視覺監督行程（`VISION_ENABLED=true`）
+
+1. **安裝 `mkcert` 並簽發 365 天 SAN 葉憑證（已停用 HSTS）：**
+
+   先安裝 `mkcert` 與 `openssl` 並執行一次 `mkcert -install`，於 `.env` 的 `TLS_SAN_IPS` 填入筆電的靜態區網 IP，接著執行：
+
+   ```bash
+   ./scripts/setup_local_https.sh
+   ```
+   > **安全提醒：** 簽出 `certs/server.crt` 與 `certs/server.key` 後，請務必將 `$(mkcert -CAROOT)` 內的 `rootCA-key.pem` 移離筆電離線保管，僅將 `rootCA.pem` 匯入平板以建立本地信任。
+
+2. **於 `.env` 啟用 M2 並啟動伺服器：**
+
+   設定 `VISION_ENABLED=true`、`APP_HOST=0.0.0.0`（或指定區網 IP）、`TLS_CERT_FILE=certs/server.crt` 與 `TLS_KEY_FILE=certs/server.key`，確認已下載模型（`python -m scripts.fetch_assets --with-vision`）並通過 `python -m app.cli preflight`，再啟動：
+
+   ```bash
+   ./scripts/run_server.sh
+   ```
+
+#### 共用筆電獨立全螢幕 Kiosk 瀏覽器設定檔
+
+- **Linux（`./scripts/launch_kiosk_client.sh`）：** 自動偵測 `chromium`、`chromium-browser`、`google-chrome` 或 `microsoft-edge`，以獨立使用者目錄（`~/.local/share/meow-quest-kiosk-profile`）、`--app=<URL>`、`--kiosk` 與停用復原氣泡／滑動上一頁參數啟動。
+- **Windows 對照指令（PowerShell / 捷徑）：**
+  ```powershell
+  & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" `
+    --user-data-dir="$env:LOCALAPPDATA\MeowQuestKiosk" `
+    --app="https://<SERVER_HOST>:8000/" `
+    --kiosk --no-first-run --no-default-browser-check `
+    --disable-session-crashed-bubble --overscroll-history-navigation=0
+  ```
+- **macOS 對照指令（Terminal）：**
+  ```bash
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+    --user-data-dir="$HOME/Library/Application Support/MeowQuestKiosk" \
+    --app="https://<SERVER_HOST>:8000/" \
+    --kiosk --no-first-run --no-default-browser-check \
+    --disable-session-crashed-bubble --overscroll-history-navigation=0
+  ```
+
+### 家長與開發者管理路由
+
+- **`/parent/status`**（PIN 保護，15 分鐘 `parent_session` Cookie）：雙胞胎獨立診斷分頁（第一鎖首次正確率、第二鎖計算秒數、0–100 EMA 專注分數、盲猜統計、刷臉稽核分數）、系統健康燈號（TLS 憑證剩餘天數、字型來源與 IVS 驗證、音檔數量、備份數量）、`VISION_ENABLED` 開關、單輪護眼上限（10 分鐘／30 分鐘）、今日加時解鎖（`unlock_today`）、5 分鐘有效 6 位數裝置配對碼，以及脫敏 JSON／CSV 匯出。
+- **`/parent/enroll`**（PIN 保護）：60 秒相機校準預覽（`calibration_mode`）、SVG 頭盔／護目鏡對位框、每童 5–10 張刷臉特徵註冊至 `data/biometrics.db`、每童至多 1 張靜態紙娃娃頭像上傳（`cartoon`／`original`＋`cx`/`cy`/`scale`/`rot_deg` 微調滑桿）存於 `data/avatars/`，以及獨立 `DELETE` 生物特徵、`DELETE` 紙娃娃頭像與一鍵全部清除按鈕。
+- **`/dev/font-audit`**（PIN 保護）：檢視 S1–S5 全部直式注音（`BpmfIVS`）字串、破音字觀察清單與 `world_registry/local/names.json` 本機覆寫字元之實際字型渲染。
+
+### 驗證、程式碼檢查、型別檢查與測試
+
+於 `/home/oss-gp/happy-learning` 的 `.venv` 內執行：
+
+```bash
+# 靜態檢查與型別檢查
+ruff check app tools tests
+mypy app tools
+
+# 僅 M1 單元測試（完全不需安裝 [vision] 套件或 TLS 憑證）
+pytest tests/unit -m "not vision" --cov=app --cov=tools --cov-fail-under=80
+
+# 完整單元測試（M1 + M2 視覺與專注力引擎）
+pytest tests/unit --cov=app --cov=tools --cov-fail-under=80
+
+# M1 Playwright E2E 測試（Chromium 與 WebKit，VISION_ENABLED=false）
+pytest tests/e2e -m "not vision"
+
+# 完整 Playwright E2E 測試（M1 + M2 模擬相機與專注力流程）
+pytest tests/e2e
+```
 
 ---
 
 ## 專案文件
 
-- [V1 正式設計文件（繁體中文，Proposed）](docs/designs/meow_quest_v1_design.md)
+- [V1 正式設計文件（繁體中文）](docs/designs/meow_quest_v1_design.md)
+- [版本變更紀錄（CHANGELOG）](CHANGELOG.md)

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Meow Quest：貓貓救援大冒險</title>
+  <link rel="icon" href="data:," />
+  <!-- Preload dynamic BpmfSubset WOFF2 font injected by server -->
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="{{BPMF_FONT_HREF}}" />
+  <style>
+    @font-face {
+      font-family: "BpmfSubset";
+      src: url("{{BPMF_FONT_HREF}}") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+  </style>
+  <link rel="stylesheet" href="/styles/base.css?v={{APP_VERSION}}" />
+  <link rel="stylesheet" href="/styles/workspace.css?v={{APP_VERSION}}" />
+</head>
+<body class="mq-body">
+  <div id="app-root" class="mq-app-shell" data-phase="LOGIN">
+    <noscript>
+      <div class="mq-card mq-error-card">
+        <p>請啟用 JavaScript 以進行貓貓救援大冒險。</p>
+      </div>
+    </noscript>
+  </div>
+
+  <!-- Hidden 1px camera capture element for M2 attention frames (never shown to children) -->
+  <video id="vision-capture-video" class="mq-sr-capture" width="480" height="360" muted playsinline></video>
+  <canvas id="vision-capture-canvas" class="mq-sr-capture" width="480" height="360"></canvas>
+
+  <script type="module" src="/js/ui_workspace.js?v={{APP_VERSION}}"></script>
+</body>
+</html>

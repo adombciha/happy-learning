@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meow-quest"
+version = "1.0.0"
+description = "Meow Quest: Cat Rescue Squad (Happy Learning) V1 — Local Math RPG & Attention-Aware Learning Server"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "starlette>=0.41.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.2.0",
+    "pillow>=10.0.0",
+    "cryptography>=42.0.0",
+    "tzdata>=2024.1",
+]
+
+[project.optional-dependencies]
+vision = [
+    "opencv-python-headless>=4.8.0",
+    "mediapipe>=0.10.14",
+    "numpy>=1.26.0",
+]
+build = [
+    "fonttools[woff]>=4.50.0",
+    "brotli>=1.1.0",
+    "google-genai>=0.3.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=5.0.0",
+    "httpx>=0.27.0",
+    "jsonschema>=4.21.0",
+    "playwright>=1.43.0",
+    "pytest-playwright>=0.5.0",
+    "ruff>=0.4.0",
+    "mypy>=1.10.0",
+]
+
+[project.scripts]
+meow-quest-cli = "app.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["app*", "tools*", "scripts*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = [
+    "vision: marks tests requiring M2 vision dependencies, camera stubs, or ML models",
+]

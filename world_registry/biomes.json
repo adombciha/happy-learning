@@ -1,0 +1,42 @@
+{
+  "biome_treehouse": {
+    "biome_id": "biome_treehouse",
+    "name_zh": "喵喵樹屋基地",
+    "name_ivs": "喵喵樹屋基地",
+    "bg_color": "#EBF6FF",
+    "accent_color": "#F59E0B",
+    "asset_path": "biomes/biome_treehouse.svg"
+  },
+  "biome_sunny_park": {
+    "biome_id": "biome_sunny_park",
+    "name_zh": "陽光大公園",
+    "name_ivs": "陽光大公園",
+    "bg_color": "#ECFDF5",
+    "accent_color": "#3B82F6",
+    "asset_path": "biomes/biome_sunny_park.svg"
+  },
+  "biome_fire_station": {
+    "biome_id": "biome_fire_station",
+    "name_zh": "消防救援站",
+    "name_ivs": "消防救援站",
+    "bg_color": "#FEF2F2",
+    "accent_color": "#EF4444",
+    "asset_path": "biomes/biome_fire_station.svg"
+  },
+  "biome_green_forest": {
+    "biome_id": "biome_green_forest",
+    "name_zh": "綠色大森林",
+    "name_ivs": "綠色大森林",
+    "bg_color": "#F0FDF4",
+    "accent_color": "#22C55E",
+    "asset_path": "biomes/biome_green_forest.svg"
+  },
+  "biome_storm_peak": {
+    "biome_id": "biome_storm_peak",
+    "name_zh": "風暴大山頂",
+    "name_ivs": "風暴大山頂",
+    "bg_color": "#EEF2FF",
+    "accent_color": "#6366F1",
+    "asset_path": "biomes/biome_storm_peak.svg"
+  }
+}

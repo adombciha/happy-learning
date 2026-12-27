@@ -1,0 +1,32 @@
+{
+  "sfx_click": {
+    "sfx_id": "sfx_click",
+    "asset_path": "sfx/sfx_click.wav",
+    "volume": 0.6
+  },
+  "sfx_correct": {
+    "sfx_id": "sfx_correct",
+    "asset_path": "sfx/sfx_correct.wav",
+    "volume": 0.8
+  },
+  "sfx_wrong_soft": {
+    "sfx_id": "sfx_wrong_soft",
+    "asset_path": "sfx/sfx_wrong_soft.wav",
+    "volume": 0.6
+  },
+  "sfx_boss_hit": {
+    "sfx_id": "sfx_boss_hit",
+    "asset_path": "sfx/sfx_boss_hit.wav",
+    "volume": 0.8
+  },
+  "sfx_stage_clear": {
+    "sfx_id": "sfx_stage_clear",
+    "asset_path": "sfx/sfx_stage_clear.wav",
+    "volume": 0.85
+  },
+  "sfx_nudge": {
+    "sfx_id": "sfx_nudge",
+    "asset_path": "sfx/sfx_nudge.wav",
+    "volume": 0.7
+  }
+}

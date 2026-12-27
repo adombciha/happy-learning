@@ -1,0 +1,50 @@
+{
+  "captain_milo": {
+    "character_id": "captain_milo",
+    "role_callsign": "Captain",
+    "display_name": "米樂隊長",
+    "zh_ivs": "米樂隊長\udb40\udde1",
+    "theme_color": "#F59E0B",
+    "asset_path": "characters/captain_milo.svg"
+  },
+  "patrol_blue": {
+    "character_id": "patrol_blue",
+    "role_callsign": "Patrol Cat",
+    "display_name": "波波",
+    "zh_ivs": "波波",
+    "theme_color": "#3B82F6",
+    "asset_path": "characters/patrol_blue.svg"
+  },
+  "fire_red": {
+    "character_id": "fire_red",
+    "role_callsign": "Fire Cat",
+    "display_name": "赤丸",
+    "zh_ivs": "赤丸",
+    "theme_color": "#EF4444",
+    "asset_path": "characters/fire_red.svg"
+  },
+  "builder_yellow": {
+    "character_id": "builder_yellow",
+    "role_callsign": "Builder Cat",
+    "display_name": "橘寶",
+    "zh_ivs": "橘寶",
+    "theme_color": "#F97316",
+    "asset_path": "characters/builder_yellow.svg"
+  },
+  "sky_pink": {
+    "character_id": "sky_pink",
+    "role_callsign": "Sky Cat",
+    "display_name": "桃桃",
+    "zh_ivs": "桃桃",
+    "theme_color": "#EC4899",
+    "asset_path": "characters/sky_pink.svg"
+  },
+  "eco_green": {
+    "character_id": "eco_green",
+    "role_callsign": "Eco Cat",
+    "display_name": "芽芽",
+    "zh_ivs": "芽芽",
+    "theme_color": "#22C55E",
+    "asset_path": "characters/eco_green.svg"
+  }
+}

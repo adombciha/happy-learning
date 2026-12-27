@@ -1,0 +1,463 @@
+"""Read-only content pack loader and world registry merger.
+
+IMPORTANT: Pure stdlib + pydantic only (zero fonttools/brotli/[vision] imports).
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import logging
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from app.config import Settings
+from app.schemas import (
+    AvatarPartSpec,
+    ContentPackManifest,
+    CurriculumGraph,
+    LocalNameOverrides,
+    MissionDispatchBeat,
+    StageSpec,
+    VariantPool,
+)
+
+logger = logging.getLogger(__name__)
+
+DEFAULT_HQ_NAME = "喵喵樹屋基地"
+
+
+def _sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _resolve_within_dir(base_dir: Path, rel_path: str) -> Path:
+    resolved_base = base_dir.resolve()
+    candidate = (resolved_base / rel_path).resolve()
+    if candidate != resolved_base and resolved_base not in candidate.parents:
+        raise ValueError(f"Path traversal detected outside {resolved_base}: {rel_path}")
+    return candidate
+
+
+def validate_ivs_text_against_manifest(
+    text: str,
+    base_codepoints: set[int],
+    ivs_pairs: set[tuple[int, int]],
+) -> list[str]:
+    """Validate every character and IVS sequence in pure stdlib against manifest sets.
+
+    Returns a list of human-readable missing glyph descriptions (empty if valid).
+    """
+    missing: list[str] = []
+    idx = 0
+    length = len(text)
+    while idx < length:
+        ch = text[idx]
+        cp = ord(ch)
+        if ch.isspace():
+            idx += 1
+            continue
+        if 0xE0100 <= cp <= 0xE01EF or 0xFE00 <= cp <= 0xFE0F:
+            missing.append(f"dangling_vs:U+{cp:04X}")
+            idx += 1
+            continue
+        if cp not in base_codepoints:
+            missing.append(f"{ch}(U+{cp:04X})")
+        if idx + 1 < length:
+            next_cp = ord(text[idx + 1])
+            if 0xE0100 <= next_cp <= 0xE01EF:
+                if (cp, next_cp) not in ivs_pairs:
+                    missing.append(f"{ch}(U+{cp:04X}+U+{next_cp:04X})")
+                idx += 2
+                continue
+        idx += 1
+    return missing
+
+
+@dataclass
+class LoadedPack:
+    """Verified, immutable in-memory snapshot of one content pack version."""
+
+    pack_version: str
+    pack_dir: Path
+    manifest: ContentPackManifest
+    curriculum: CurriculumGraph
+    slots_by_id: dict[str, dict[str, Any]]
+    pools_by_id: dict[str, VariantPool]
+    audio_manifest: dict[str, Any]
+
+    @property
+    def font_href(self) -> str:
+        return f"/assets/{self.pack_version}/{self.manifest.font_file}"
+
+    def get_stage(self, stage_id: str) -> StageSpec | None:
+        for stage in self.curriculum.stages:
+            if stage.stage_id == stage_id:
+                return stage
+        return None
+
+
+@dataclass
+class LoadedWorldRegistry:
+    """Merged world_registry + world_registry/local overrides with cache-busting hash."""
+
+    world_assets_sha8: str
+    hq_name: str
+    characters: list[dict[str, Any]] | dict[str, Any]
+    vehicles: list[dict[str, Any]] | dict[str, Any]
+    bosses: list[dict[str, Any]] | dict[str, Any]
+    biomes: list[dict[str, Any]] | dict[str, Any]
+    sfx: list[dict[str, Any]] | dict[str, Any]
+    mission_dispatch: list[MissionDispatchBeat] | dict[str, MissionDispatchBeat]
+    avatar_parts: list[AvatarPartSpec] | dict[str, AvatarPartSpec]
+    avatar_parts_by_id: dict[str, AvatarPartSpec] = field(default_factory=dict)
+    names_overrides: LocalNameOverrides = field(default_factory=LocalNameOverrides)
+    fallback_warnings: list[str] = field(default_factory=list)
+
+    def to_manifest_dict(self) -> dict[str, Any]:
+        return {
+            "world_assets_sha8": self.world_assets_sha8,
+            "hq_name": self.hq_name,
+            "characters": self.characters,
+            "vehicles": self.vehicles,
+            "bosses": self.bosses,
+            "biomes": self.biomes,
+            "sfx": self.sfx,
+            "mission_dispatch": (
+                [b.model_dump() for b in self.mission_dispatch]
+                if isinstance(self.mission_dispatch, list)
+                else {k: v.model_dump() for k, v in self.mission_dispatch.items()}
+            ),
+            "avatar_parts": (
+                [p.model_dump() for p in self.avatar_parts]
+                if isinstance(self.avatar_parts, list)
+                else {k: v.model_dump() for k, v in self.avatar_parts.items()}
+            ),
+        }
+
+
+def _read_json(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_pack_version(pack_dir: Path) -> LoadedPack:
+    """Load and SHA-256 verify a single content pack directory."""
+    manifest_path = pack_dir / "manifest.json"
+    if not manifest_path.is_file():
+        raise FileNotFoundError(f"Pack manifest not found: {manifest_path}")
+
+    manifest = ContentPackManifest.model_validate(_read_json(manifest_path))
+
+    # Verify font file checksum
+    font_path = _resolve_within_dir(pack_dir, manifest.font_file)
+    if not font_path.is_file():
+        raise FileNotFoundError(f"Pack font file missing: {font_path}")
+    actual_font_sha = _sha256_file(font_path)
+    if actual_font_sha != manifest.font_sha256:
+        raise ValueError(
+            f"Font SHA-256 mismatch for {manifest.font_file}: "
+            f"expected {manifest.font_sha256}, got {actual_font_sha}"
+        )
+
+    # Verify every tracked file checksum
+    for rel_path, expected_sha in manifest.files_sha256.items():
+        target = _resolve_within_dir(pack_dir, rel_path)
+        if not target.is_file():
+            raise FileNotFoundError(f"Pack file missing: {rel_path}")
+        actual_sha = _sha256_file(target)
+        if actual_sha != expected_sha:
+            raise ValueError(
+                f"Checksum mismatch for {rel_path}: expected {expected_sha}, got {actual_sha}"
+            )
+
+    curriculum_path = pack_dir / "curriculum_graph.json"
+    curriculum = CurriculumGraph.model_validate(_read_json(curriculum_path))
+
+    slots_by_id: dict[str, dict[str, Any]] = {}
+    slots_dir = pack_dir / "slots"
+    if slots_dir.is_dir():
+        for slot_file in sorted(slots_dir.glob("*.json")):
+            data = _read_json(slot_file)
+            if isinstance(data, dict):
+                sid = str(data.get("slot_id") or slot_file.stem)
+                slots_by_id[sid] = data
+            elif isinstance(data, list):
+                for item in data:
+                    if isinstance(item, dict) and item.get("slot_id"):
+                        slots_by_id[str(item["slot_id"])] = item
+    for stage in curriculum.stages:
+        for slot in stage.slots:
+            slots_by_id.setdefault(slot.slot_id, slot.model_dump())
+
+    pools_by_id: dict[str, VariantPool] = {}
+    pools_dir = pack_dir / "pools"
+    if pools_dir.is_dir():
+        for pool_file in sorted(pools_dir.glob("*.json")):
+            raw = _read_json(pool_file)
+            if isinstance(raw, list):
+                for item in raw:
+                    pool = VariantPool.model_validate(item)
+                    pools_by_id[pool.pool_id] = pool
+            elif isinstance(raw, dict):
+                if "pool_id" in raw:
+                    pool = VariantPool.model_validate(raw)
+                    pools_by_id[pool.pool_id] = pool
+                else:
+                    for key, item in raw.items():
+                        if isinstance(item, dict):
+                            item_with_id = {"pool_id": key, **item}
+                            pool = VariantPool.model_validate(item_with_id)
+                            pools_by_id[pool.pool_id] = pool
+
+    audio_manifest_path = pack_dir / "audio_manifest.json"
+    audio_manifest: dict[str, Any] = {}
+    if audio_manifest_path.is_file():
+        loaded_audio = _read_json(audio_manifest_path)
+        if isinstance(loaded_audio, dict):
+            audio_manifest = loaded_audio
+
+    return LoadedPack(
+        pack_version=manifest.pack_version,
+        pack_dir=pack_dir,
+        manifest=manifest,
+        curriculum=curriculum,
+        slots_by_id=slots_by_id,
+        pools_by_id=pools_by_id,
+        audio_manifest=audio_manifest,
+    )
+
+
+def _compute_world_assets_sha8(world_dir: Path, local_dir: Path) -> str:
+    digest = hashlib.sha256()
+    entries: list[tuple[str, Path]] = []
+    for label, root in (("base", world_dir), ("local", local_dir)):
+        if not root.is_dir():
+            continue
+        for p in sorted(root.rglob("*")):
+            if p.is_file() and not p.name.startswith("."):
+                rel = p.relative_to(root).as_posix()
+                entries.append((f"{label}:{rel}", p))
+    for key, file_path in sorted(entries, key=lambda item: item[0]):
+        digest.update(key.encode("utf-8"))
+        digest.update(b"\x00")
+        digest.update(file_path.read_bytes())
+        digest.update(b"\x00")
+    return digest.hexdigest()[:8]
+
+
+def _normalize_avatar_parts(raw: Any) -> tuple[Any, dict[str, AvatarPartSpec]]:
+    if isinstance(raw, list):
+        parsed_list = [AvatarPartSpec.model_validate(item) for item in raw]
+        return parsed_list, {p.part_id: p for p in parsed_list}
+    if isinstance(raw, dict):
+        if "parts" in raw and isinstance(raw["parts"], list):
+            parsed_list = [AvatarPartSpec.model_validate(item) for item in raw["parts"]]
+            return parsed_list, {p.part_id: p for p in parsed_list}
+        parsed_dict = {
+            k: AvatarPartSpec.model_validate({"part_id": k, **v} if "part_id" not in v else v)
+            for k, v in raw.items()
+            if isinstance(v, dict)
+        }
+        return parsed_dict, parsed_dict
+    return [], {}
+
+
+def _normalize_mission_dispatch(raw: Any) -> Any:
+    if isinstance(raw, list):
+        return [MissionDispatchBeat.model_validate(item) for item in raw]
+    if isinstance(raw, dict):
+        if "beats" in raw and isinstance(raw["beats"], list):
+            return [MissionDispatchBeat.model_validate(item) for item in raw["beats"]]
+        return {
+            k: MissionDispatchBeat.model_validate({"beat_id": k, **v} if "beat_id" not in v else v)
+            for k, v in raw.items()
+            if isinstance(v, dict)
+        }
+    return []
+
+
+def _apply_character_override(
+    characters: list[dict[str, Any]] | dict[str, Any],
+    char_id: str,
+    display_name: str,
+    zh_ivs: str | None,
+) -> None:
+    if isinstance(characters, dict):
+        entry = characters.get(char_id)
+        if isinstance(entry, dict):
+            entry["display_name"] = display_name
+            if zh_ivs is not None:
+                entry["zh_ivs"] = zh_ivs
+    elif isinstance(characters, list):
+        for entry in characters:
+            if not isinstance(entry, dict):
+                continue
+            eid = entry.get("character_id") or entry.get("partner_id") or entry.get("id")
+            if eid == char_id:
+                entry["display_name"] = display_name
+                if zh_ivs is not None:
+                    entry["zh_ivs"] = zh_ivs
+
+
+def load_world_registry(
+    settings: Settings,
+    manifest: ContentPackManifest | None = None,
+) -> LoadedWorldRegistry:
+    """Load world_registry JSON files and merge world_registry/local/names.json."""
+    world_dir = settings.world_registry_dir
+    local_dir = settings.world_registry_local_dir
+
+    def _load_optional(name: str, default: Any) -> Any:
+        path = world_dir / name
+        if not path.is_file():
+            return default
+        return _read_json(path)
+
+    characters = _load_optional("characters.json", [])
+    vehicles = _load_optional("vehicles.json", [])
+    bosses = _load_optional("bosses.json", [])
+    biomes = _load_optional("biomes.json", [])
+    sfx = _load_optional("sfx.json", [])
+    mission_dispatch = _normalize_mission_dispatch(_load_optional("mission_dispatch.json", []))
+    avatar_parts, avatar_parts_by_id = _normalize_avatar_parts(
+        _load_optional("avatar_parts.json", [])
+    )
+
+    hq_name = DEFAULT_HQ_NAME
+    overrides = LocalNameOverrides()
+    warnings: list[str] = []
+
+    names_path = local_dir / "names.json"
+    if names_path.is_file():
+        try:
+            overrides = LocalNameOverrides.model_validate(_read_json(names_path))
+        except Exception as exc:
+            msg = f"Invalid local names.json; falling back to default names: {exc}"
+            logger.warning(msg)
+            warnings.append(msg)
+            overrides = LocalNameOverrides()
+
+    base_cp = set(manifest.base_codepoints) if manifest else set()
+    ivs_pairs = set(manifest.ivs_pairs) if manifest else set()
+
+    if overrides.hq_name:
+        if manifest is not None:
+            missing_hq = validate_ivs_text_against_manifest(overrides.hq_name, base_cp, ivs_pairs)
+            if missing_hq:
+                msg = (
+                    f"Local override hq_name '{overrides.hq_name}' contains missing glyphs "
+                    f"{missing_hq}; falling back to '{DEFAULT_HQ_NAME}'."
+                )
+                logger.warning(msg)
+                warnings.append(msg)
+            else:
+                hq_name = overrides.hq_name
+        else:
+            hq_name = overrides.hq_name
+
+    for char_id, char_override in overrides.characters.items():
+        texts_to_check = [char_override.display_name]
+        if char_override.zh_ivs:
+            texts_to_check.append(char_override.zh_ivs)
+        if manifest is not None:
+            missing_chars: list[str] = []
+            for txt in texts_to_check:
+                missing_chars.extend(validate_ivs_text_against_manifest(txt, base_cp, ivs_pairs))
+            if missing_chars:
+                msg = (
+                    f"Local override for character '{char_id}' contains missing glyphs "
+                    f"{missing_chars}; falling back to default character name."
+                )
+                logger.warning(msg)
+                warnings.append(msg)
+                continue
+        _apply_character_override(
+            characters,
+            char_id,
+            char_override.display_name,
+            char_override.zh_ivs,
+        )
+
+    sha8 = _compute_world_assets_sha8(world_dir, local_dir)
+    return LoadedWorldRegistry(
+        world_assets_sha8=sha8,
+        hq_name=hq_name,
+        characters=characters,
+        vehicles=vehicles,
+        bosses=bosses,
+        biomes=biomes,
+        sfx=sfx,
+        mission_dispatch=mission_dispatch,
+        avatar_parts=avatar_parts,
+        avatar_parts_by_id=avatar_parts_by_id,
+        names_overrides=overrides,
+        fallback_warnings=warnings,
+    )
+
+
+class ContentLoader:
+    """Manages active content pack caching by version and world registry loading."""
+
+    def __init__(self, settings: Settings) -> None:
+        self.settings = settings
+        self._packs_by_version: dict[str, LoadedPack] = {}
+        self.active_pack: LoadedPack | None = None
+        self.world: LoadedWorldRegistry = LoadedWorldRegistry(
+            world_assets_sha8="00000000",
+            hq_name=DEFAULT_HQ_NAME,
+            characters=[],
+            vehicles=[],
+            bosses=[],
+            biomes=[],
+            sfx=[],
+            mission_dispatch=[],
+            avatar_parts=[],
+        )
+
+    def reload(self) -> None:
+        """Load active pack pointer (if present) and world registry."""
+        pack_dir_root = self.settings.active_pack_path.parent
+        active_path = self.settings.active_pack_path
+        if active_path.is_file():
+            pointer = _read_json(active_path)
+            version = str(
+                pointer.get("pack_version")
+                or pointer.get("active_version")
+                or pointer.get("version")
+                or ""
+            ).strip()
+            if not version:
+                raise ValueError(f"active_pack.json missing pack_version: {active_path}")
+            expected_manifest_sha = str(pointer.get("manifest_sha256") or "").strip()
+            pack = self.get_pack(version)
+            if expected_manifest_sha:
+                actual_manifest_sha = _sha256_file(pack.pack_dir / "manifest.json")
+                if actual_manifest_sha != expected_manifest_sha:
+                    raise ValueError(
+                        f"manifest.json SHA-256 mismatch for {version}: "
+                        f"expected {expected_manifest_sha}, got {actual_manifest_sha}"
+                    )
+            self.active_pack = pack
+        else:
+            self.active_pack = None
+            logger.info("Active pack pointer not found at %s; running without pack.", active_path)
+
+        manifest = self.active_pack.manifest if self.active_pack is not None else None
+        self.world = load_world_registry(self.settings, manifest=manifest)
+        # Keep pack_dir_root referenced only for clarity
+        _ = pack_dir_root
+
+    def get_pack(self, pack_version: str) -> LoadedPack:
+        """Return a verified LoadedPack for pack_version, loading on demand."""
+        cached = self._packs_by_version.get(pack_version)
+        if cached is not None:
+            return cached
+        pack_dir = self.settings.active_pack_path.parent / pack_version
+        loaded = load_pack_version(pack_dir)
+        self._packs_by_version[pack_version] = loaded
+        return loaded

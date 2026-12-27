@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="消防救援站">
+  <rect width="512" height="512" rx="48" fill="#FEF2F2"/>
+  <circle cx="404" cy="112" r="46" fill="#FDE047"/>
+  <ellipse cx="144" cy="118" rx="58" ry="26" fill="#FFFFFF" opacity="0.9"/>
+  <ellipse cx="182" cy="108" rx="42" ry="22" fill="#FFFFFF" opacity="0.9"/>
+  <path d="M0 360 Q140 290 270 350 Q395 400 512 330 L512 512 L0 512 Z" fill="#EF4444" opacity="0.28"/>
+  <path d="M0 410 Q180 355 340 405 Q435 430 512 395 L512 512 L0 512 Z" fill="#EF4444" opacity="0.55"/>
+  <circle cx="128" cy="350" r="48" fill="#86EFAC" stroke="#334155" stroke-width="6"/>
+  <rect x="118" y="378" width="20" height="46" rx="6" fill="#A16207"/>
+</svg>

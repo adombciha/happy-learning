@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "description": "Grade 2 Taiwan Mandarin polyphone watchlist for BpmfIVS verification.",
+  "watchlist": {
+    "數": {
+      "default_reading": "ㄕㄨˋ",
+      "alt_readings": {
+        "ㄕㄨˇ": "E01E1",
+        "ㄕㄨㄛˋ": "E01E2"
+      },
+      "default_safe_words": ["數字", "數學", "總數", "倍數", "分數"]
+    },
+    "還": {
+      "default_reading": "ㄏㄞˊ",
+      "alt_readings": {
+        "ㄏㄨㄢˊ": "E01E1"
+      },
+      "default_safe_words": ["還有", "還是", "還剩", "還差", "還要"]
+    },
+    "重": {
+      "default_reading": "ㄓㄨㄥˋ",
+      "alt_readings": {
+        "ㄔㄨㄥˊ": "E01E1"
+      },
+      "default_safe_words": ["重量", "重要", "體重"]
+    },
+    "長": {
+      "default_reading": "ㄔㄤˊ",
+      "alt_readings": {
+        "ㄓㄤˇ": "E01E1"
+      },
+      "default_safe_words": ["長條", "長短", "多長", "長方"]
+    },
+    "看": {
+      "default_reading": "ㄎㄢˋ",
+      "alt_readings": {
+        "ㄎㄢ": "E01E1"
+      },
+      "default_safe_words": ["數一數看", "比一比看", "看一看", "看見", "看圖"]
+    },
+    "分": {
+      "default_reading": "ㄈㄣ",
+      "alt_readings": {
+        "ㄈㄣˋ": "E01E1"
+      },
+      "default_safe_words": ["分類", "分開", "平分", "分鐘", "分組", "分出"]
+    },
+    "少": {
+      "default_reading": "ㄕㄠˇ",
+      "alt_readings": {
+        "ㄕㄠˋ": "E01E1"
+      },
+      "default_safe_words": ["多少", "比誰少", "少幾", "變少", "比較少", "拿少", "少掉"]
+    },
+    "好": {
+      "default_reading": "ㄏㄠˇ",
+      "alt_readings": {
+        "ㄏㄠˋ": "E01E1"
+      },
+      "default_safe_words": ["好棒", "好乾淨", "收好", "排好", "好好"]
+    },
+    "地": {
+      "default_reading": "ㄉㄧˋ",
+      "alt_readings": {
+        "˙ㄉㄜ": "E01E1"
+      },
+      "default_safe_words": ["基地", "草地", "地球", "地上", "地方"]
+    },
+    "行": {
+      "default_reading": "ㄒㄧㄥˊ",
+      "alt_readings": {
+        "ㄏㄤˊ": "E01E1"
+      },
+      "default_safe_words": ["不行", "進行", "行動"]
+    }
+  }
+}

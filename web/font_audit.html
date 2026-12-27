@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Meow Quest BpmfIVS 字型稽核頁</title>
+  <link rel="icon" href="data:," />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="{{BPMF_FONT_HREF}}" />
+  <style>
+    @font-face {
+      font-family: "BpmfSubset";
+      src: url("{{BPMF_FONT_HREF}}") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    .audit-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+    .audit-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .audit-badge {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 2px solid var(--border-warm);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .audit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .audit-item {
+      background: var(--bg-card);
+      border: 2px solid var(--border-warm);
+      border-bottom: 4px solid var(--border-shadow);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .audit-meta-col {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .audit-bpmf-box {
+      font-size: 1.75rem;
+      line-height: 1.65;
+      padding: 8px;
+      background: #FFFDF8;
+      border-radius: 12px;
+      border: 1px dashed var(--border-warm);
+      min-height: 130px;
+    }
+    .audit-section {
+      margin-top: 28px;
+    }
+  </style>
+  <link rel="stylesheet" href="/styles/base.css?v={{APP_VERSION}}" />
+</head>
+<body class="mq-body">
+  <main class="audit-shell">
+    <header class="mq-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h1 style="margin:0 0 6px;">Meow Quest BpmfIVS 直式注音字型稽核</h1>
+          <p style="margin:0;color:var(--ink-muted);">驗證 S1–S5 直式注音、破音字 IVS 變體選擇子與本地角色覆寫字元</p>
+        </div>
+        <a class="mq-btn mq-btn-secondary" href="/parent/status">返回家長控制台</a>
+      </div>
+      <div id="audit-meta" class="audit-meta" style="margin-top:16px;">
+        <span class="audit-badge" id="badge-font-loaded">字型載入中...</span>
+        <span class="audit-badge" id="badge-font-source">font_source: -</span>
+        <span class="audit-badge" id="badge-ivs-verified">ivs_verified: -</span>
+        <span class="audit-badge" id="badge-pack-version">pack: -</span>
+      </div>
+    </header>
+
+    <section class="audit-section">
+      <h2>1. 破音字監視表與 IVS 對照</h2>
+      <div id="polyphone-grid" class="audit-grid"></div>
+    </section>
+
+    <section class="audit-section">
+      <h2>2. S1–S5 關卡與題庫直式注音字串</h2>
+      <div id="curriculum-grid" class="audit-grid"></div>
+    </section>
+
+    <section class="audit-section">
+      <h2>3. 角色名稱與本地覆寫（names.json）</h2>
+      <div id="names-grid" class="audit-grid"></div>
+    </section>
+  </main>
+
+  <script type="module">
+    const FALLBACK_POLYPHONES = [
+      { char: "數", note: "數學 / 數一數", samples: ["數一數", "數學題"] },
+      { char: "還", note: "還有 / 還剩下", samples: ["還剩下幾個", "還要再加"] },
+      { char: "重", note: "重要 / 重新", samples: ["重新再看", "重量一樣"] },
+      { char: "長", note: "多長 / 隊長", samples: ["隊長出發", "一樣長嗎"] },
+      { char: "看", note: "看一看", samples: ["先看圖片", "仔細看喔"] },
+      { char: "分", note: "分一分", samples: ["分成兩堆", "幾分鐘了"] },
+      { char: "少", note: "多少 / 少了", samples: ["少了幾個", "比誰少呢"] },
+      { char: "好", note: "好了 / 好棒", samples: ["準備好了", "做得好棒"] },
+      { char: "地", note: "基地 / 地上", samples: ["樹屋基地", "掉在地上"] },
+      { char: "行", note: "進行 / 一行", samples: ["可以出發", "排成一行"] },
+    ];
+
+    function esc(str) {
+      const div = document.createElement("div");
+      div.textContent = String(str ?? "");
+      return div.innerHTML;
+    }
+
+    function renderItemCard(container, label, plain, ivs, extra = "") {
+      const card = document.createElement("article");
+      card.className = "audit-item";
+      const hexCodes = [...String(ivs || plain || "")]
+        .map((ch) => `U+${ch.codePointAt(0).toString(16).toUpperCase().padStart(4, "0")}`)
+        .join(" ");
+      card.innerHTML = `
+        <div class="audit-meta-col">
+          <strong>${esc(label)}</strong>
+          <div>純文字：${esc(plain)}</div>
+          ${extra ? `<div>${esc(extra)}</div>` : ""}
+          <div style="font-size:0.75rem;word-break:break-all;margin-top:4px;">${esc(hexCodes)}</div>
+        </div>
+        <div class="audit-bpmf-box zh-vertical" lang="zh-Hant-TW">${esc(ivs || plain)}</div>
+      `;
+      container.appendChild(card);
+    }
+
+    async function initAudit() {
+      const fontBadge = document.getElementById("badge-font-loaded");
+      try {
+        await document.fonts.load('1em BpmfSubset', '這數還');
+        const loaded = document.fonts.check('1em BpmfSubset', '這');
+        fontBadge.textContent = loaded ? "BpmfSubset 已載入" : "BpmfSubset 退回系統字型";
+      } catch (err) {
+        fontBadge.textContent = `字型載入失敗: ${err?.message || err}`;
+      }
+
+      try {
+        const healthResp = await fetch("/healthz", { credentials: "same-origin" });
+        if (healthResp.ok) {
+          const h = await healthResp.json();
+          document.getElementById("badge-font-source").textContent = `font_source: ${h.font_source ?? "unknown"}`;
+          document.getElementById("badge-ivs-verified").textContent = `ivs_verified: ${Boolean(h.ivs_verified)}`;
+          document.getElementById("badge-pack-version").textContent = `pack: ${h.active_pack_version ?? "-"}`;
+        }
+      } catch (_) {}
+
+      const polyGrid = document.getElementById("polyphone-grid");
+      const currGrid = document.getElementById("curriculum-grid");
+      const namesGrid = document.getElementById("names-grid");
+
+      let auditPayload = null;
+      for (const candidate of ["/api/v1/parent/font-audit", "/api/v1/dev/font-audit-data"]) {
+        try {
+          const resp = await fetch(candidate, { credentials: "same-origin" });
+          if (resp.ok && resp.headers.get("content-type")?.includes("application/json")) {
+            auditPayload = await resp.json();
+            break;
+          }
+        } catch (_) {}
+      }
+
+      if (auditPayload) {
+        if (auditPayload.font_source) {
+          document.getElementById("badge-font-source").textContent = `font_source: ${auditPayload.font_source}`;
+        }
+        if (typeof auditPayload.ivs_verified === "boolean") {
+          document.getElementById("badge-ivs-verified").textContent = `ivs_verified: ${auditPayload.ivs_verified}`;
+        }
+        if (auditPayload.pack_version) {
+          document.getElementById("badge-pack-version").textContent = `pack: ${auditPayload.pack_version}`;
+        }
+      }
+
+      const rawWatchlist = auditPayload?.watchlist;
+      const watchlist = rawWatchlist?.watchlist || rawWatchlist;
+      if (Array.isArray(watchlist) && watchlist.length > 0) {
+        for (const p of watchlist) {
+          if (typeof p === "string") {
+            renderItemCard(polyGrid, `監視字「${p}」`, p, p, "polyphone_watchlist");
+          } else {
+            renderItemCard(
+              polyGrid,
+              p.char || p.label || "破音字",
+              p.plain || p.char || "",
+              p.ivs || p.plain || p.char || "",
+              p.note || (Array.isArray(p.readings) ? p.readings.join(" / ") : "")
+            );
+          }
+        }
+      } else if (watchlist && typeof watchlist === "object") {
+        for (const [ch, meta] of Object.entries(watchlist)) {
+          if (!meta || typeof meta !== "object") continue;
+          const samples = Array.isArray(meta.default_safe_words)
+            ? meta.default_safe_words
+            : Array.isArray(meta.samples)
+            ? meta.samples
+            : [ch];
+          const altReadings = meta.alt_readings ? Object.keys(meta.alt_readings).join(" / ") : "";
+          const note = meta.note || (meta.default_reading ? `預設 ${meta.default_reading}${altReadings ? ` · 破音 ${altReadings}` : ""}` : "");
+          for (const sample of samples) {
+            renderItemCard(polyGrid, `監視字「${ch}」`, sample, sample, note);
+          }
+        }
+      } else {
+        for (const p of FALLBACK_POLYPHONES) {
+          for (const sample of p.samples) {
+            renderItemCard(polyGrid, `字元「${p.char}」`, sample, sample, p.note);
+          }
+        }
+      }
+
+      if (auditPayload && Array.isArray(auditPayload.strings)) {
+        for (const item of auditPayload.strings) {
+          renderItemCard(currGrid, `${item.source || ""} ${item.label || ""}`.trim() || "詞條", item.plain || "", item.ivs || item.plain || "");
+        }
+      } else {
+        const verText = document.getElementById("badge-pack-version").textContent.replace("pack: ", "").trim();
+        if (verText && verText !== "-") {
+          try {
+            const cResp = await fetch(`/assets/${encodeURIComponent(verText)}/curriculum_graph.json`, { credentials: "same-origin" });
+            if (cResp.ok) {
+              const cg = await cResp.json();
+              for (const stg of cg.stages || []) {
+                renderItemCard(currGrid, stg.stage_id, stg.title_zh, stg.title_ivs, `順序 ${stg.order}`);
+              }
+            }
+          } catch (_) {}
+        }
+      }
+
+      const overrides = auditPayload?.names_overrides;
+      if (overrides && typeof overrides === "object") {
+        const chars = overrides.characters || {};
+        const warnings = overrides.fallback_warnings || [];
+        if (overrides.hq_name) {
+          renderItemCard(namesGrid, "hq_name", overrides.hq_name, overrides.hq_name, "基地覆寫");
+        }
+        for (const [charId, info] of Object.entries(chars)) {
+          renderItemCard(
+            namesGrid,
+            charId,
+            info?.display_name || "",
+            info?.zh_ivs || info?.display_name || "",
+            "names.json"
+          );
+        }
+        if (Array.isArray(warnings) && warnings.length > 0) {
+          for (const w of warnings) {
+            renderItemCard(namesGrid, "缺字警告", String(w), String(w), "fallback_warning");
+          }
+        }
+        if (!overrides.hq_name && Object.keys(chars).length === 0) {
+          renderItemCard(namesGrid, "names.json", "目前無本地覆寫（使用預設原創角色名稱）", "米樂隊長波波赤丸橘寶桃桃芽芽", "default");
+        }
+      } else {
+        const defaults = [
+          { key: "captain_milo", display_name: "米樂隊長", zh_ivs: "米樂隊長" },
+          { key: "patrol_blue", display_name: "波波", zh_ivs: "波波" },
+          { key: "fire_red", display_name: "赤丸", zh_ivs: "赤丸" },
+          { key: "builder_yellow", display_name: "橘寶", zh_ivs: "橘寶" },
+          { key: "sky_pink", display_name: "桃桃", zh_ivs: "桃桃" },
+          { key: "eco_green", display_name: "芽芽", zh_ivs: "芽芽" },
+        ];
+        for (const d of defaults) {
+          renderItemCard(namesGrid, d.key, d.display_name, d.zh_ivs, "預設角色");
+        }
+      }
+    }
+
+    initAudit();
+  </script>
+</body>
+</html>

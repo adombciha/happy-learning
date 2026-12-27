@@ -1,0 +1,347 @@
+/**
+ * Meow Quest V1 — REST & Binary API Client
+ * Uses native fetch with credentials: 'same-origin', bounded retries,
+ * raw application/octet-stream image uploads, and client_health telemetry.
+ */
+
+export const MAX_BINARY_BYTES = 100 * 1024; // 102,400 bytes
+
+export class ApiError extends Error {
+  constructor(status, detail, data = null) {
+    super(typeof detail === "string" ? detail : `HTTP ${status}`);
+    this.name = "ApiError";
+    this.status = status;
+    this.detail = detail;
+    this.data = data;
+  }
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function makeUuid() {
+  if (globalThis.crypto && typeof globalThis.crypto.randomUUID === "function") {
+    return globalThis.crypto.randomUUID();
+  }
+  return `evt-${Date.now()}-${Math.random().toString(16).slice(2, 10)}`;
+}
+
+export class ApiClient {
+  constructor() {
+    this._telemetryQueue = [];
+    this._flushingTelemetry = false;
+  }
+
+  async _fetchJson(path, options = {}, { retries = 0 } = {}) {
+    const method = (options.method || "GET").toUpperCase();
+    const headers = {
+      ...(options.headers || {}),
+    };
+    if (options.body && typeof options.body === "string" && !headers["Content-Type"]) {
+      headers["Content-Type"] = "application/json";
+    }
+
+    let lastErr = null;
+    for (let attempt = 0; attempt <= retries; attempt += 1) {
+      try {
+        const resp = await fetch(path, {
+          ...options,
+          method,
+          headers,
+          credentials: "same-origin",
+        });
+
+        const contentType = resp.headers.get("content-type") || "";
+        let parsed = null;
+        if (contentType.includes("application/json")) {
+          try {
+            parsed = await resp.json();
+          } catch (_) {
+            parsed = null;
+          }
+        }
+
+        if (!resp.ok) {
+          const detail = parsed?.detail || resp.statusText || `HTTP ${resp.status}`;
+          const err = new ApiError(resp.status, detail, parsed);
+          // Only retry gateway errors
+          if (attempt < retries && (resp.status === 502 || resp.status === 504)) {
+            await sleep(300 * (attempt + 1));
+            lastErr = err;
+            continue;
+          }
+          throw err;
+        }
+        return parsed;
+      } catch (err) {
+        if (err instanceof ApiError) {
+          throw err;
+        }
+        lastErr = err;
+        if (attempt < retries) {
+          await sleep(300 * (attempt + 1));
+          continue;
+        }
+        throw new ApiError(0, err?.message || "Network error");
+      }
+    }
+    throw lastErr || new ApiError(0, "Request failed");
+  }
+
+  async _postBinary(path, blobOrBytes) {
+    if (!blobOrBytes) {
+      throw new ApiError(400, "Missing binary image payload");
+    }
+    const size = blobOrBytes.size ?? blobOrBytes.byteLength ?? 0;
+    if (size > MAX_BINARY_BYTES) {
+      throw new ApiError(413, `Payload exceeds ${MAX_BINARY_BYTES} bytes (${size})`);
+    }
+    return this._fetchJson(path, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/octet-stream",
+      },
+      body: blobOrBytes,
+    });
+  }
+
+  // ---- Health & Auth ----
+  getHealth() {
+    return this._fetchJson("/healthz", { method: "GET" }, { retries: 1 });
+  }
+
+  pairDevice(pairCode, uaFamily = navigator.userAgent.slice(0, 120) || "browser") {
+    return this._fetchJson("/api/v1/auth/pair-device", {
+      method: "POST",
+      body: JSON.stringify({
+        pair_code: String(pairCode).trim(),
+        ua_family: String(uaFamily),
+      }),
+    });
+  }
+
+  getProfiles() {
+    return this._fetchJson("/api/v1/profiles", { method: "GET" }, { retries: 1 });
+  }
+
+  faceScan(jpegBlob) {
+    return this._postBinary("/api/v1/auth/face-scan", jpegBlob);
+  }
+
+  // ---- Session & Quota ----
+  startSession(profileId, loginMethod, baselineYaw = null, baselinePitch = null) {
+    return this._fetchJson("/api/v1/sessions/start", {
+      method: "POST",
+      body: JSON.stringify({
+        profile_id: profileId,
+        login_method: loginMethod,
+        baseline_yaw: baselineYaw,
+        baseline_pitch: baselinePitch,
+      }),
+    });
+  }
+
+  endSession(sessionId) {
+    return this._fetchJson(`/api/v1/sessions/${encodeURIComponent(sessionId)}/end`, {
+      method: "POST",
+    });
+  }
+
+  heartbeat(sessionId, lastTouchAgeSec, clientState = "active") {
+    return this._fetchJson(
+      `/api/v1/sessions/${encodeURIComponent(sessionId)}/heartbeat`,
+      {
+        method: "POST",
+        body: JSON.stringify({
+          last_touch_age_sec: Math.max(0, Number(lastTouchAgeSec) || 0),
+          client_state: clientState,
+        }),
+      },
+      { retries: 1 }
+    );
+  }
+
+  enterLocker(sessionId) {
+    return this._fetchJson(`/api/v1/sessions/${encodeURIComponent(sessionId)}/locker/enter`, {
+      method: "POST",
+    });
+  }
+
+  exitLocker(sessionId) {
+    return this._fetchJson(`/api/v1/sessions/${encodeURIComponent(sessionId)}/locker/exit`, {
+      method: "POST",
+    });
+  }
+
+  // ---- Encounters & Equipment ----
+  startEncounter(stageId) {
+    return this._fetchJson("/api/v1/encounters/start", {
+      method: "POST",
+      body: JSON.stringify({ stage_id: stageId }),
+    });
+  }
+
+  submitAttempt(attemptPayload) {
+    return this._fetchJson(
+      "/api/v1/encounters/attempt",
+      {
+        method: "POST",
+        body: JSON.stringify(attemptPayload),
+      },
+      { retries: 2 } // Idempotent via attempt_id
+    );
+  }
+
+  updateEquipment(profileId, equippedParts, source) {
+    return this._fetchJson(`/api/v1/profiles/${encodeURIComponent(profileId)}/equipment`, {
+      method: "PUT",
+      body: JSON.stringify({
+        equipped_parts: equippedParts,
+        source,
+      }),
+    });
+  }
+
+  // ---- Vision & Telemetry ----
+  sendVisionFrame(jpegBlob, gamePhase, lastTouchAgeSec) {
+    const params = new URLSearchParams({
+      game_phase: String(gamePhase || "ENCOUNTER"),
+      last_touch_age_sec: String(Math.max(0, Math.round(lastTouchAgeSec || 0))),
+    });
+    return this._postBinary(`/api/v1/vision/frame?${params.toString()}`, jpegBlob);
+  }
+
+  sendTelemetryBatch(events) {
+    if (!Array.isArray(events) || events.length === 0) {
+      return Promise.resolve({ accepted: 0 });
+    }
+    return this._fetchJson("/api/v1/telemetry/batch", {
+      method: "POST",
+      body: JSON.stringify({ events }),
+    });
+  }
+
+  async reportClientHealth(kind, details = {}, context = {}) {
+    const event = {
+      event_uuid: makeUuid(),
+      ts_ms: Date.now(),
+      profile_id: context.profile_id || null,
+      stage_id: context.stage_id || null,
+      slot_id: context.slot_id || null,
+      variant_id: context.variant_id || null,
+      event_type: "client_health",
+      payload: {
+        kind,
+        ...details,
+      },
+    };
+    this._telemetryQueue.push(event);
+    await this.flushTelemetry();
+  }
+
+  async reportBehaviorTelemetry(eventType, payload = {}, context = {}) {
+    this._telemetryQueue.push({
+      event_uuid: makeUuid(),
+      ts_ms: Date.now(),
+      profile_id: context.profile_id || null,
+      stage_id: context.stage_id || null,
+      slot_id: context.slot_id || null,
+      variant_id: context.variant_id || null,
+      event_type: eventType,
+      payload,
+    });
+    await this.flushTelemetry();
+  }
+
+  async flushTelemetry() {
+    if (this._flushingTelemetry || this._telemetryQueue.length === 0) {
+      return;
+    }
+    this._flushingTelemetry = true;
+    const batch = this._telemetryQueue.splice(0, 20);
+    try {
+      await this.sendTelemetryBatch(batch);
+    } catch (_) {
+      // Telemetry failures must never disrupt child gameplay
+    } finally {
+      this._flushingTelemetry = false;
+    }
+  }
+
+  // ---- Parent Dashboard APIs ----
+  parentLogin(pin) {
+    return this._fetchJson("/api/v1/parent/login", {
+      method: "POST",
+      body: JSON.stringify({ pin: String(pin) }),
+    });
+  }
+
+  parentLogout() {
+    return this._fetchJson("/api/v1/parent/logout", { method: "POST" });
+  }
+
+  createPairCode() {
+    return this._fetchJson("/api/v1/parent/devices/pair-code", { method: "POST" });
+  }
+
+  getParentSettings() {
+    return this._fetchJson("/api/v1/parent/settings", { method: "GET" });
+  }
+
+  updateParentSettings(patch) {
+    return this._fetchJson("/api/v1/parent/settings", {
+      method: "POST",
+      body: JSON.stringify(patch),
+    });
+  }
+
+  getParentOverview() {
+    return this._fetchJson("/api/v1/parent/overview", { method: "GET" });
+  }
+
+  getFontAuditData() {
+    return this._fetchJson("/api/v1/parent/font-audit", { method: "GET" });
+  }
+
+  enrollFacePhoto(profileId, jpegBlob, lightingTag = "normal", reset = false) {
+    const params = new URLSearchParams({
+      lighting_tag: String(lightingTag || "normal"),
+      reset: reset ? "true" : "false",
+    });
+    return this._postBinary(
+      `/api/v1/parent/enroll/${encodeURIComponent(profileId)}?${params.toString()}`,
+      jpegBlob
+    );
+  }
+
+  uploadAvatar(profileId, imageBlob, { style = "cartoon", cx = 0.5, cy = 0.48, scale = 1.0, rot_deg = 0.0 } = {}) {
+    const params = new URLSearchParams({
+      style: String(style),
+      cx: String(cx),
+      cy: String(cy),
+      scale: String(scale),
+      rot_deg: String(rot_deg),
+    });
+    return this._postBinary(
+      `/api/v1/parent/avatar/${encodeURIComponent(profileId)}?${params.toString()}`,
+      imageBlob
+    );
+  }
+
+  deleteAvatar(profileId) {
+    return this._fetchJson(`/api/v1/parent/avatar/${encodeURIComponent(profileId)}`, {
+      method: "DELETE",
+    });
+  }
+
+  deleteBiometrics() {
+    return this._fetchJson("/api/v1/parent/biometrics", {
+      method: "DELETE",
+    });
+  }
+
+  getExportUrl(format = "json") {
+    return `/api/v1/parent/export?format=${encodeURIComponent(format)}`;
+  }
+}

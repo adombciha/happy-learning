@@ -1,0 +1,519 @@
+"""Shared Pydantic v2 schemas for build-time content packs and runtime REST APIs.
+
+IMPORTANT: This module MUST import only stdlib and pydantic (zero [build] or [vision] deps).
+"""
+
+from __future__ import annotations
+
+from typing import Any, Literal
+
+from pydantic import BaseModel, Field
+
+# ---------------------------------------------------------------------------
+# Common Enums & Type Aliases
+# ---------------------------------------------------------------------------
+LocaleCode = Literal["en-US", "zh-TW"]
+CueRole = Literal["narration", "prompt", "feedback", "dispatch"]
+ZhDisplayMode = Literal["ivs_required", "plain_fallback", "hidden"]
+MathOp = Literal["add", "sub", "cmp_diff"]
+LayoutFrame = Literal[
+    "ten_frame_single_v1",
+    "ten_frame_merge_v1",
+    "ten_frame_take_v1",
+    "bar_compare_v1",
+]
+InteractionType = Literal["two_lock_math_v1", "micro_comic_v1", "clock_face_v1"]
+SlotKind = Literal["drill", "boss_armor", "story_beat", "diagnostic_recharge"]
+FontSource = Literal["BpmfGenSenRounded-Regular", "fallback_stub"]
+LayerName = Literal[
+    "vehicle_frame",
+    "cape_back",
+    "uniform_body",
+    "eyewear",
+    "headgear",
+    "chest_badge",
+]
+EquippedPartsMap = dict[LayerName, str]
+
+UIStatus = Literal[
+    "LOGIN",
+    "STAGE_MAP",
+    "GEAR_LOCKER",
+    "ENCOUNTER",
+    "REWARD_EQUIP",
+    "LOCKED",
+]
+ProfileStatus = Literal[
+    "available",
+    "active_same_device",
+    "active_other_device",
+    "turn_cooldown",
+    "single_rest",
+    "daily_locked",
+]
+LedgerStatus = Literal[
+    "active",
+    "twilight",
+    "grace",
+    "turn_cooldown",
+    "single_rest",
+    "daily_locked",
+]
+AvatarStyle = Literal["cartoon", "original", "default_partner"]
+AttentionState = Literal[
+    "ENGAGED",
+    "THINKING_DOWN",
+    "OFF_AXIS",
+    "AWAY",
+    "SIGNAL_LOST",
+]
+FaceScanDecision = Literal[
+    "match",
+    "ambiguous",
+    "no_face",
+    "multi_face",
+    "dark",
+    "unavailable",
+]
+TelemetryEventType = Literal[
+    "face_scan_audit",
+    "attempt_lock1",
+    "attempt_lock2",
+    "rapid_tap_burst",
+    "position_bias",
+    "attention_summary",
+    "client_health",
+]
+
+
+# ---------------------------------------------------------------------------
+# Content Pack & World Registry Schemas (SPEC.md §4.2)
+# ---------------------------------------------------------------------------
+class AudioCueRef(BaseModel):
+    asset_id: str
+    locale: LocaleCode = "en-US"
+    duration_ms: int = Field(0, ge=0)
+
+
+class ZhTextCue(BaseModel):
+    plain: str
+    ivs: str
+
+
+class TranscriptCue(BaseModel):
+    en: str
+    zh_tw: ZhTextCue
+
+
+class LocalizedRichCue(BaseModel):
+    cue_role: CueRole
+    audio: AudioCueRef
+    transcript: TranscriptCue
+    zh_display_mode: ZhDisplayMode = "ivs_required"
+
+
+class StoryPanel(BaseModel):
+    partner_id: str
+    item_id: str
+    count: int = Field(..., ge=0)
+    cue: LocalizedRichCue
+
+
+class TwoLockMathPayload(BaseModel):
+    op: MathOp
+    operands: list[int]
+    answer: int
+    lock1_options: list[MathOp]
+    lock1_answer: MathOp
+    lock2_options: list[int]
+    lock2_answer: int
+    visual_groups: list[int]
+    en_text: str
+    zh_tw: str
+
+
+class EcoComicBeat(BaseModel):
+    beat_index: int = Field(..., ge=0)
+    partner_id: str
+    scene_id: str
+    cue: LocalizedRichCue
+
+
+class EcoComicPayload(BaseModel):
+    panels: list[StoryPanel]
+    question_cue: LocalizedRichCue
+    options: list[dict[str, Any]]
+    correct_option_id: str
+    closure_cue: LocalizedRichCue
+
+
+class MathVariant(BaseModel):
+    variant_id: str
+    pool_id: str
+    active: bool = True
+    canonical_signature: tuple[str, list[int]]
+    layout_frame: LayoutFrame
+    story_panels: list[StoryPanel]
+    payload: TwoLockMathPayload
+
+
+class EcoVariant(BaseModel):
+    variant_id: str
+    pool_id: str
+    active: bool = True
+    story_panels: list[StoryPanel] = Field(default_factory=list)
+    payload: EcoComicPayload
+
+
+class VariantPool(BaseModel):
+    pool_id: str
+    interaction_type: InteractionType
+    concept_id: str
+    variants: list[dict[str, Any]]
+
+
+class ConceptContract(BaseModel):
+    concept_id: str
+    min_pool_k: int = Field(4, ge=1)
+    allow_carry: bool = True
+    allow_borrow: bool = True
+    max_sum: int = Field(20, ge=1)
+
+
+class ChallengeSlot(BaseModel):
+    slot_id: str
+    stage_id: str
+    slot_kind: SlotKind
+    subject_id: str
+    concept_id: str
+    interaction_type: InteractionType
+    pool_ref: str
+    recharge_pool_ref: str | None = None
+    boss_damage_weight: int = Field(1, ge=0)
+
+
+class StageSpec(BaseModel):
+    stage_id: str
+    order: int = Field(..., ge=1)
+    title_zh: str
+    title_ivs: str
+    biome_id: str
+    dispatch_beat_id: str
+    unlock_after_stage_id: str | None = None
+    reward_part_ids: list[str]
+    slots: list[ChallengeSlot]
+
+
+class CurriculumGraph(BaseModel):
+    schema_version: str
+    stages: list[StageSpec]
+
+
+class ContentPackManifest(BaseModel):
+    content_schema_version: str
+    pack_version: str
+    font_file: str
+    font_sha256: str
+    font_source: FontSource
+    ivs_verified: bool
+    base_codepoints: list[int]
+    ivs_pairs: list[tuple[int, int]]
+    files_sha256: dict[str, str]
+    created_at: str
+
+
+class AvatarAnchor(BaseModel):
+    cx: float = Field(0.50, ge=0.0, le=1.0)
+    cy: float = Field(0.48, ge=0.0, le=1.0)
+    scale: float = Field(1.0, ge=0.6, le=1.5)
+    rot_deg: float = Field(0.0, ge=-20.0, le=20.0)
+
+
+class AvatarPartSpec(BaseModel):
+    part_id: str
+    layer: LayerName
+    name_zh: str
+    name_ivs: str
+    asset_path: str
+    unlock_stage_id: str
+
+
+class MissionDispatchBeat(BaseModel):
+    beat_id: str
+    stage_id: str
+    partner_id: str
+    dispatch_cue: LocalizedRichCue
+    victory_cue: LocalizedRichCue
+
+
+class CharacterNameOverride(BaseModel):
+    display_name: str
+    zh_ivs: str | None = None
+
+
+class LocalNameOverrides(BaseModel):
+    characters: dict[str, CharacterNameOverride] = Field(default_factory=dict)
+    hq_name: str | None = None
+
+
+class WorldRegistry(BaseModel):
+    characters: list[dict[str, Any]] | dict[str, Any]
+    vehicles: list[dict[str, Any]] | dict[str, Any]
+    bosses: list[dict[str, Any]] | dict[str, Any]
+    biomes: list[dict[str, Any]] | dict[str, Any]
+    sfx: list[dict[str, Any]] | dict[str, Any]
+    mission_dispatch: list[MissionDispatchBeat] | dict[str, MissionDispatchBeat]
+    avatar_parts: list[AvatarPartSpec] | dict[str, AvatarPartSpec]
+
+
+# ---------------------------------------------------------------------------
+# REST API Request / Response Schemas (SPEC.md §4.2 & §4.3)
+# ---------------------------------------------------------------------------
+class HealthResponse(BaseModel):
+    core_ready: bool
+    vision_ready: bool
+    active_pack_version: str | None = None
+    font_source: FontSource | None = None
+    ivs_verified: bool = False
+    tls_cert_days_remaining: int | None = None
+
+
+class PairDeviceRequest(BaseModel):
+    pair_code: str = Field(..., min_length=4, max_length=16)
+    ua_family: str = Field(..., min_length=1, max_length=128)
+
+
+class PairDeviceResponse(BaseModel):
+    device_id: str
+    paired: bool = True
+    ua_family: str
+
+
+class ProfileSummary(BaseModel):
+    profile_id: str
+    display_name: str
+    theme_color: str
+    partner_id: str
+    avatar_style: AvatarStyle
+    avatar_url: str | None = None
+    avatar_anchor: AvatarAnchor | None = None
+    status: ProfileStatus
+    rest_remaining_sec: int = Field(0, ge=0)
+    unlocked_parts: list[str] = Field(default_factory=list)
+    equipped_parts: EquippedPartsMap = Field(default_factory=dict)
+
+
+class ProfilesResponse(BaseModel):
+    profiles: list[ProfileSummary]
+
+
+class FaceScanResponse(BaseModel):
+    decision: FaceScanDecision
+    matched_profile_id: str | None = None
+    top1_cosine: float = 0.0
+    margin: float = 0.0
+    faces_count: int = 0
+    baseline_yaw: float | None = None
+    baseline_pitch: float | None = None
+    luma: float = 0.0
+
+
+class QuotaSnapshot(BaseModel):
+    active_remaining_sec: int = Field(..., ge=0)
+    turn_remaining_sec: int = Field(..., ge=0)
+    wall_remaining_sec: int = Field(..., ge=0)
+    ledger_status: LedgerStatus
+    rest_remaining_sec: int = Field(0, ge=0)
+    locker_visits_this_turn: int = Field(0, ge=0)
+
+
+class SessionStartRequest(BaseModel):
+    profile_id: str
+    login_method: Literal["face_scan", "fallback_tap"]
+    baseline_yaw: float | None = None
+    baseline_pitch: float | None = None
+
+
+class SessionStartResponse(BaseModel):
+    session_id: str
+    ui_phase: UIStatus
+    checkpoint: dict[str, Any] | None = None
+    stage_manifest: dict[str, Any]
+    world_manifest: dict[str, Any]
+    quota: QuotaSnapshot
+
+
+class SessionEndResponse(BaseModel):
+    session_id: str
+    status: Literal["ended"] = "ended"
+
+
+class HeartbeatRequest(BaseModel):
+    last_touch_age_sec: float = Field(..., ge=0.0)
+    client_state: str = "active"
+
+
+class HeartbeatResponse(BaseModel):
+    active_remaining_sec: int = Field(..., ge=0)
+    turn_remaining_sec: int = Field(..., ge=0)
+    wall_remaining_sec: int = Field(..., ge=0)
+    ui_phase: UIStatus
+    ledger_status: LedgerStatus
+    nudge_ready: bool = False
+    rest_remaining_sec: int = Field(0, ge=0)
+
+
+class LockerStatusResponse(BaseModel):
+    locker_visits_this_turn: int = Field(..., ge=0)
+    locker_remaining_sec: int = Field(..., ge=0)
+    active: bool
+
+
+class EncounterStartRequest(BaseModel):
+    stage_id: str
+
+
+class EncounterStartResponse(BaseModel):
+    checkpoint: dict[str, Any]
+    variant: dict[str, Any]
+    ui_phase: UIStatus = "ENCOUNTER"
+
+
+class ClosureSpec(BaseModel):
+    mode: Literal["merge_demo", "take_demo", "compare_demo"]
+    highlight_groups: list[int]
+    duration_ms: int = Field(2000, ge=0)
+
+
+class EncounterAttemptRequest(BaseModel):
+    attempt_id: str
+    turn_seq: int = Field(..., ge=0)
+    stage_id: str
+    slot_id: str
+    variant_id: str
+    lock_step: Literal[1, 2] | None = None
+    answer_payload: dict[str, Any] | str | int
+    latency_ms: int = Field(..., ge=0)
+
+
+class EncounterAttemptResponse(BaseModel):
+    is_correct: bool
+    boss_hp_current: int = Field(0, ge=0)
+    boss_hp_max: int = Field(0, ge=0)
+    recharge_charges: int = Field(0, ge=0)
+    scaffold_level: Literal["L0", "L2", "guided_completion"] = "L0"
+    closure_spec: ClosureSpec | None = None
+    next_variant: dict[str, Any] | None = None
+    stage_cleared: bool = False
+    newly_unlocked_parts: list[str] = Field(default_factory=list)
+    ui_phase: UIStatus = "ENCOUNTER"
+    stars: int = Field(0, ge=0, le=3)
+    ledger_status: LedgerStatus | None = None
+    rest_remaining_sec: int = Field(0, ge=0)
+
+
+class EquipmentUpdateRequest(BaseModel):
+    equipped_parts: EquippedPartsMap
+    source: Literal["reward_equip", "gear_locker"]
+
+
+class EquipmentUpdateResponse(BaseModel):
+    profile_id: str
+    equipped_parts: EquippedPartsMap
+
+
+class VisionFrameResponse(BaseModel):
+    ml_available: bool
+    attention_state: AttentionState
+    retry_after_sec: int | None = None
+
+
+class TelemetryEventIn(BaseModel):
+    event_uuid: str
+    ts_ms: int
+    profile_id: str | None = None
+    stage_id: str | None = None
+    slot_id: str | None = None
+    variant_id: str | None = None
+    event_type: TelemetryEventType
+    payload: dict[str, Any]
+
+
+class TelemetryBatchRequest(BaseModel):
+    events: list[TelemetryEventIn]
+
+
+class TelemetryBatchResponse(BaseModel):
+    accepted: int = Field(..., ge=0)
+
+
+class ParentLoginRequest(BaseModel):
+    pin: str = Field(..., min_length=4, max_length=32)
+
+
+class ParentLoginResponse(BaseModel):
+    authenticated: bool = True
+    expires_in_sec: int = 900
+
+
+class PairCodeResponse(BaseModel):
+    pair_code: str
+    expires_in_sec: int = 300
+
+
+class UnlockTodayRequest(BaseModel):
+    profile_id: str
+    extra_active_seconds: int = Field(600, ge=60, le=3600)
+    reset_cooldown: bool = True
+
+
+class ParentSettingsResponse(BaseModel):
+    settings: dict[str, Any]
+
+
+class ParentSettingsUpdate(BaseModel):
+    vision_enabled: bool | None = None
+    turn_soft_cap_seconds: int | None = Field(None, ge=300, le=1800)
+    turn_cooldown_seconds: int | None = Field(None, ge=60, le=1800)
+    single_child_rest_seconds: int | None = Field(None, ge=60, le=600)
+    daily_active_quota_seconds: int | None = Field(None, ge=300, le=7200)
+    daily_wall_cap_seconds: int | None = Field(None, ge=600, le=10800)
+    calibration_mode: bool | None = None
+    unlock_today: UnlockTodayRequest | None = None
+    timezone: str | None = None
+    sface_top1_threshold: float | None = Field(None, ge=0.1, le=0.95)
+    sface_margin_threshold: float | None = Field(None, ge=0.0, le=0.5)
+    telemetry_ttl_days: int | None = Field(None, ge=7, le=365)
+
+
+class TwinDiagnostics(BaseModel):
+    profile_id: str
+    display_name: str
+    lock1_first_attempt_rate: float
+    lock2_mean_sec: float
+    lock2_median_sec: float
+    attention_score: float
+    attention_breakdown: dict[str, float]
+    rapid_tap_burst_count: int
+    position_bias_count: int
+    face_scan_audit: dict[str, Any]
+    quota: dict[str, Any]
+
+
+class ParentOverviewResponse(BaseModel):
+    twins: list[TwinDiagnostics]
+    system_health: dict[str, Any]
+
+
+class EnrollResponse(BaseModel):
+    profile_id: str
+    embedding_id: str
+    total_embeddings: int = Field(..., ge=0)
+    lighting_tag: str
+
+
+class AvatarUploadResponse(BaseModel):
+    profile_id: str
+    avatar_style: AvatarStyle
+    avatar_url: str
+    anchor: AvatarAnchor

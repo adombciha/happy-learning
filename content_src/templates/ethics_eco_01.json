@@ -1,0 +1,194 @@
+{
+  "template_id": "ethics_eco_01",
+  "pool_id": "pool_ethics_eco_01",
+  "concept_id": "ethics_eco_recycle",
+  "interaction_type": "micro_comic_v1",
+  "variants": [
+    {
+      "variant_id": "v_ethics_eco_001",
+      "pool_id": "pool_ethics_eco_01",
+      "active": true,
+      "story_panels": [
+        {
+          "partner_id": "eco_green",
+          "item_id": "bottle",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_eco_panel_01",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Eco Cat finds an empty bottle.",
+              "zh_tw": {
+                "plain": "找到一個空瓶子。",
+                "ivs": "找到一個空瓶子。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "eco_green",
+          "item_id": "bottle",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_eco_panel_02",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Eco Cat washes the bottle clean.",
+              "zh_tw": {
+                "plain": "把空瓶子沖洗乾淨。",
+                "ivs": "把空瓶子沖洗乾淨。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "eco_green",
+          "item_id": "leaf",
+          "count": 1,
+          "cue": {
+            "cue_role": "prompt",
+            "audio": {
+              "asset_id": "aud_eco_panel_03",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Where should the bottle go?",
+              "zh_tw": {
+                "plain": "瓶子應該放哪裡呢？",
+                "ivs": "瓶子應該放哪裡呢？"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        }
+      ],
+      "payload": {
+        "panels": [
+          {
+            "partner_id": "eco_green",
+            "item_id": "bottle",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_eco_panel_01",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Eco Cat finds an empty bottle.",
+                "zh_tw": {
+                  "plain": "找到一個空瓶子。",
+                  "ivs": "找到一個空瓶子。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "eco_green",
+            "item_id": "bottle",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_eco_panel_02",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Eco Cat washes the bottle clean.",
+                "zh_tw": {
+                  "plain": "把空瓶子沖洗乾淨。",
+                  "ivs": "把空瓶子沖洗乾淨。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "eco_green",
+            "item_id": "leaf",
+            "count": 1,
+            "cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_eco_panel_03",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Where should the bottle go?",
+                "zh_tw": {
+                  "plain": "瓶子應該放哪裡呢？",
+                  "ivs": "瓶子應該放哪裡呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          }
+        ],
+        "question_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_eco_question_01",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which choice keeps the forest clean?",
+            "zh_tw": {
+              "plain": "選哪個讓森林乾淨？",
+              "ivs": "選哪個讓森林乾淨？"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "options": [
+          {
+            "option_id": "opt_recycle_bin",
+            "label_en": "Put in recycle bin",
+            "label_zh": "放進資源回收箱",
+            "label_ivs": "放進資源回收箱",
+            "icon_item_id": "bottle"
+          },
+          {
+            "option_id": "opt_drop_grass",
+            "label_en": "Drop on grass",
+            "label_zh": "隨手丟在草地上",
+            "label_ivs": "隨手丟在草地上",
+            "icon_item_id": "leaf"
+          }
+        ],
+        "correct_option_id": "opt_recycle_bin",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_eco_closure_01",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great! Eco Cat recycles the bottle.",
+            "zh_tw": {
+              "plain": "分類回收森林好乾淨！",
+              "ivs": "分類回收森林好乾淨！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

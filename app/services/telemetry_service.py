@@ -1,0 +1,415 @@
+"""Telemetry ingestion, 60-day TTL purge, diagnostics, biometric scrub, and redacted export."""
+
+from __future__ import annotations
+
+import contextlib
+import csv
+import io
+import json
+import sqlite3
+import statistics
+import time
+from typing import Any
+
+from app.config import LOCK2_LATENCY_CAP_SEC, TELEMETRY_TTL_DAYS
+from app.db.connection import purge_expired_records, transaction
+from app.schemas import TelemetryEventIn, TwinDiagnostics
+
+_FACE_AUDIT_ALLOWED_KEYS = (
+    "decision",
+    "top1_cosine",
+    "margin",
+    "faces_count",
+    "luma",
+    "matched_profile_id",
+)
+
+
+def _sanitize_payload(event_type: str, payload: dict[str, Any]) -> dict[str, Any]:
+    if event_type == "face_scan_audit":
+        return {
+            "decision": payload.get("decision", "unavailable"),
+            "top1_cosine": payload.get("top1_cosine"),
+            "margin": payload.get("margin"),
+            "faces_count": int(payload.get("faces_count", 0) or 0),
+            "luma": float(payload.get("luma", 0.0) or 0.0),
+            "matched_profile_id": payload.get("matched_profile_id"),
+        }
+    return payload
+
+
+def ingest_telemetry_batch(
+    conn: sqlite3.Connection,
+    *,
+    device_id: str,
+    session_id: str | None,
+    content_version: str,
+    events: list[TelemetryEventIn],
+    default_profile_id: str | None = None,
+) -> int:
+    """Persist validated telemetry events idempotently into telemetry_events."""
+    if not events:
+        return 0
+
+    accepted = 0
+    with transaction(conn):
+        for ev in events:
+            clean_payload = _sanitize_payload(ev.event_type, ev.payload)
+            profile_id = ev.profile_id if ev.profile_id is not None else default_profile_id
+            cur = conn.execute(
+                """
+                INSERT OR IGNORE INTO telemetry_events (
+                    event_uuid, ts_ms, profile_id, device_id, session_id,
+                    content_version, stage_id, slot_id, variant_id,
+                    event_type, payload_json
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                """,
+                (
+                    ev.event_uuid,
+                    int(ev.ts_ms),
+                    profile_id,
+                    device_id,
+                    session_id,
+                    content_version,
+                    ev.stage_id,
+                    ev.slot_id,
+                    ev.variant_id,
+                    ev.event_type,
+                    json.dumps(clean_payload),
+                ),
+            )
+            accepted += cur.rowcount
+    return accepted
+
+
+def purge_old_telemetry(
+    conn: sqlite3.Connection,
+    ttl_days: int = TELEMETRY_TTL_DAYS,
+    now_ts: int | None = None,
+) -> int:
+    """Purge telemetry_events older than ttl_days."""
+    del_tel, _ = purge_expired_records(conn, telemetry_ttl_days=ttl_days, now_ts=now_ts)
+    return del_tel
+
+
+def scrub_face_scan_audit_telemetry(conn: sqlite3.Connection) -> int:
+    """Scrub top1_cosine, margin, and matched_profile_id from all face_scan_audit rows."""
+    rows = conn.execute(
+        "SELECT event_uuid, payload_json FROM telemetry_events "
+        "WHERE event_type = 'face_scan_audit';"
+    ).fetchall()
+    if not rows:
+        return 0
+
+    updated = 0
+    with transaction(conn):
+        for row in rows:
+            try:
+                payload = json.loads(row["payload_json"])
+            except (ValueError, TypeError):
+                payload = {}
+            if not isinstance(payload, dict):
+                payload = {}
+            scrubbed = {
+                "decision": payload.get("decision", "unavailable"),
+                "top1_cosine": None,
+                "margin": None,
+                "faces_count": payload.get("faces_count", 0),
+                "luma": payload.get("luma", 0.0),
+                "matched_profile_id": None,
+                "scrubbed": True,
+            }
+            conn.execute(
+                """
+                UPDATE telemetry_events
+                SET profile_id = NULL, payload_json = ?
+                WHERE event_uuid = ?;
+                """,
+                (json.dumps(scrubbed), row["event_uuid"]),
+            )
+            updated += 1
+    return updated
+
+
+def compute_twin_diagnostics(
+    conn: sqlite3.Connection,
+    *,
+    profile_id: str,
+    display_name: str,
+    quota_dict: dict[str, Any],
+    live_attention: dict[str, Any] | None = None,
+) -> TwinDiagnostics:
+    """Compute per-twin diagnostic metrics cleanly isolated from sibling data."""
+    rows = conn.execute(
+        """
+        SELECT ts_ms, event_type, payload_json
+        FROM telemetry_events
+        WHERE profile_id = ?
+        ORDER BY ts_ms ASC;
+        """,
+        (profile_id,),
+    ).fetchall()
+
+    lock1_first_total = 0
+    lock1_first_correct = 0
+    lock2_latencies: list[float] = []
+    rapid_tap_count = 0
+    position_bias_count = 0
+
+    attention_scores: list[float] = []
+    state_totals: dict[str, float] = {
+        "ENGAGED": 0.0,
+        "THINKING_DOWN": 0.0,
+        "OFF_AXIS": 0.0,
+        "AWAY": 0.0,
+        "SIGNAL_LOST": 0.0,
+    }
+
+    for row in rows:
+        etype = str(row["event_type"])
+        try:
+            payload = json.loads(row["payload_json"])
+        except (ValueError, TypeError):
+            payload = {}
+        if not isinstance(payload, dict):
+            payload = {}
+
+        if etype == "attempt_lock1":
+            is_first = payload.get("is_first_attempt", True)
+            if bool(is_first):
+                lock1_first_total += 1
+                if bool(payload.get("is_correct", False)):
+                    lock1_first_correct += 1
+        elif etype == "attempt_lock2":
+            raw_ms = payload.get("latency_ms")
+            if raw_ms is not None:
+                try:
+                    sec = max(0.0, min(LOCK2_LATENCY_CAP_SEC, float(raw_ms) / 1000.0))
+                    lock2_latencies.append(sec)
+                except (ValueError, TypeError):
+                    pass
+        elif etype == "rapid_tap_burst":
+            rapid_tap_count += 1
+        elif etype == "position_bias":
+            position_bias_count += 1
+        elif etype == "attention_summary":
+            if "score" in payload and payload["score"] is not None:
+                with contextlib.suppress(ValueError, TypeError):
+                    attention_scores.append(float(payload["score"]))
+            counts = payload.get("state_counts")
+            if isinstance(counts, dict):
+                for state_name in state_totals:
+                    val = counts.get(state_name)
+                    if isinstance(val, (int, float)):
+                        state_totals[state_name] += float(val)
+
+    # Also gather face_scan_audit events linked by profile_id or matched_profile_id
+    face_rows = conn.execute(
+        """
+        SELECT ts_ms, profile_id, payload_json
+        FROM telemetry_events
+        WHERE event_type = 'face_scan_audit'
+        ORDER BY ts_ms ASC;
+        """
+    ).fetchall()
+    decisions: dict[str, int] = {}
+    top1_samples: list[float] = []
+    margin_samples: list[float] = []
+    total_scans = 0
+    last_scan_ts_ms: int | None = None
+
+    for frow in face_rows:
+        try:
+            fpayload = json.loads(frow["payload_json"])
+        except (ValueError, TypeError):
+            continue
+        if not isinstance(fpayload, dict):
+            continue
+        matched_id = fpayload.get("matched_profile_id")
+        if frow["profile_id"] != profile_id and matched_id != profile_id:
+            continue
+        total_scans += 1
+        dec = str(fpayload.get("decision", "unavailable"))
+        decisions[dec] = decisions.get(dec, 0) + 1
+        t1 = fpayload.get("top1_cosine")
+        mg = fpayload.get("margin")
+        if isinstance(t1, (int, float)):
+            top1_samples.append(round(float(t1), 4))
+        if isinstance(mg, (int, float)):
+            margin_samples.append(round(float(mg), 4))
+        last_scan_ts_ms = int(frow["ts_ms"])
+
+    if live_attention:
+        if "attention_score" in live_attention and live_attention["attention_score"] is not None:
+            attention_scores.append(float(live_attention["attention_score"]))
+        live_counts = live_attention.get("state_counts")
+        if isinstance(live_counts, dict):
+            for state_name in state_totals:
+                val = live_counts.get(state_name)
+                if isinstance(val, (int, float)):
+                    state_totals[state_name] += float(val)
+
+    total_state_samples = sum(state_totals.values())
+    if total_state_samples > 0:
+        breakdown = {k: round(v / total_state_samples, 4) for k, v in state_totals.items()}
+    else:
+        breakdown = {k: 0.0 for k in state_totals}
+
+    lock1_rate = round(lock1_first_correct / lock1_first_total, 4) if lock1_first_total > 0 else 0.0
+    lock2_mean = round(statistics.mean(lock2_latencies), 2) if lock2_latencies else 0.0
+    lock2_median = round(statistics.median(lock2_latencies), 2) if lock2_latencies else 0.0
+    att_score = round(attention_scores[-1], 1) if attention_scores else 100.0
+
+    face_audit = {
+        "total_scans": total_scans,
+        "decisions": decisions,
+        "top1_cosine_samples": top1_samples[-50:],
+        "margin_samples": margin_samples[-50:],
+        "mean_top1_cosine": round(statistics.mean(top1_samples), 4) if top1_samples else 0.0,
+        "mean_margin": round(statistics.mean(margin_samples), 4) if margin_samples else 0.0,
+        "last_scan_ts_ms": last_scan_ts_ms,
+    }
+
+    return TwinDiagnostics(
+        profile_id=profile_id,
+        display_name=display_name,
+        lock1_first_attempt_rate=lock1_rate,
+        lock2_mean_sec=lock2_mean,
+        lock2_median_sec=lock2_median,
+        attention_score=att_score,
+        attention_breakdown=breakdown,
+        rapid_tap_burst_count=rapid_tap_count,
+        position_bias_count=position_bias_count,
+        face_scan_audit=face_audit,
+        quota=quota_dict,
+    )
+
+
+def export_redacted_report(
+    conn: sqlite3.Connection,
+    *,
+    export_format: str = "json",
+    now_ts: int | None = None,
+) -> tuple[str, str]:
+    """Export redacted learning report (JSON or CSV), excluding secrets and biometric vectors."""
+    now = int(now_ts if now_ts is not None else time.time())
+
+    profiles = [
+        {
+            "profile_id": r["profile_id"],
+            "display_name": r["display_name"],
+            "theme_color": r["theme_color"],
+            "partner_id": r["partner_id"],
+            "avatar_style": r["avatar_style"],
+            "unlocked_parts": json.loads(r["unlocked_parts_json"]),
+            "equipped_parts": json.loads(r["equipped_parts_json"]),
+        }
+        for r in conn.execute("SELECT * FROM profiles ORDER BY profile_id ASC;").fetchall()
+    ]
+
+    stage_progress = [
+        dict(r)
+        for r in conn.execute(
+            "SELECT profile_id, stage_id, status, stars, independent_rate, cleared_at, updated_at "
+            "FROM stage_progress ORDER BY profile_id ASC, stage_id ASC;"
+        ).fetchall()
+    ]
+
+    daily_ledger = [
+        dict(r)
+        for r in conn.execute(
+            "SELECT profile_id, local_date, turn_index, active_seconds_used, wall_seconds_used, "
+            "turn_active_seconds, locker_visits_this_turn, status "
+            "FROM daily_usage_ledger ORDER BY local_date DESC, profile_id ASC;"
+        ).fetchall()
+    ]
+
+    telemetry_rows = [
+        {
+            "event_uuid": r["event_uuid"],
+            "ts_ms": r["ts_ms"],
+            "profile_id": r["profile_id"],
+            "content_version": r["content_version"],
+            "stage_id": r["stage_id"],
+            "slot_id": r["slot_id"],
+            "variant_id": r["variant_id"],
+            "event_type": r["event_type"],
+            "payload": json.loads(r["payload_json"]),
+        }
+        for r in conn.execute(
+            "SELECT event_uuid, ts_ms, profile_id, content_version, stage_id, slot_id, "
+            "variant_id, event_type, payload_json "
+            "FROM telemetry_events ORDER BY ts_ms DESC LIMIT 5000;"
+        ).fetchall()
+    ]
+
+    settings_rows = {
+        r["key"]: json.loads(r["value_json"])
+        for r in conn.execute(
+            "SELECT key, value_json FROM parent_settings WHERE key != 'pin_hash_scrypt';"
+        ).fetchall()
+    }
+
+    report = {
+        "exported_at": now,
+        "redacted": True,
+        "profiles": profiles,
+        "stage_progress": stage_progress,
+        "daily_usage_ledger": daily_ledger,
+        "parent_settings": settings_rows,
+        "telemetry_events": telemetry_rows,
+    }
+
+    if export_format == "csv":
+        buf = io.StringIO()
+        writer = csv.writer(buf)
+        writer.writerow(
+            [
+                "record_type",
+                "profile_id",
+                "date_or_stage",
+                "status",
+                "metric_1",
+                "metric_2",
+                "details",
+            ]
+        )
+        for sp in stage_progress:
+            writer.writerow(
+                [
+                    "stage_progress",
+                    sp["profile_id"],
+                    sp["stage_id"],
+                    sp["status"],
+                    sp["stars"],
+                    sp["independent_rate"],
+                    "",
+                ]
+            )
+        for dl in daily_ledger:
+            writer.writerow(
+                [
+                    "daily_usage",
+                    dl["profile_id"],
+                    dl["local_date"],
+                    dl["status"],
+                    dl["active_seconds_used"],
+                    dl["wall_seconds_used"],
+                    f"turn={dl['turn_index']}",
+                ]
+            )
+        for ev in telemetry_rows:
+            writer.writerow(
+                [
+                    f"telemetry:{ev['event_type']}",
+                    ev["profile_id"] or "",
+                    ev["stage_id"] or "",
+                    ev["content_version"],
+                    ev["ts_ms"],
+                    ev["variant_id"] or "",
+                    json.dumps(ev["payload"], ensure_ascii=False),
+                ]
+            )
+        return buf.getvalue(), "text/csv; charset=utf-8"
+
+    return json.dumps(report, ensure_ascii=False, indent=2), "application/json; charset=utf-8"

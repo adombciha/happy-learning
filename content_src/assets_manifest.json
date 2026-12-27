@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "core_assets": {
+    "bpmf_font": {
+      "filename": "BpmfGenSenRounded-Regular.ttf",
+      "target_path": "content_src/fonts/BpmfGenSenRounded-Regular.ttf",
+      "url": "https://github.com/ButTaiwan/bpmfvs/releases/download/v1.500/BpmfGenSenRounded.zip",
+      "zip_member": "BpmfGenSenRounded-R.ttf",
+      "sha256": null,
+      "license": "OFL-1.1",
+      "required": true
+    },
+    "bpmfvs_dict": {
+      "filename": "bpmfvs_map.json",
+      "target_path": "content_src/dict/bpmfvs_map.json",
+      "url": null,
+      "sha256": null,
+      "license": "CC0-1.0 / CC-BY-4.0 (g0v/moedict-data + ButTaiwan/bpmfvs)",
+      "required": false
+    }
+  },
+  "vision_models": {
+    "yunet": {
+      "filename": "face_detection_yunet_2023mar.onnx",
+      "target_dir": "models",
+      "url": "https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx",
+      "sha256": null
+    },
+    "sface": {
+      "filename": "face_recognition_sface_2021dec.onnx",
+      "target_dir": "models",
+      "url": "https://github.com/opencv/opencv_zoo/raw/main/models/face_recognition_sface/face_recognition_sface_2021dec.onnx",
+      "sha256": null
+    },
+    "landmarker": {
+      "filename": "face_landmarker.task",
+      "target_dir": "models",
+      "url": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/latest/face_landmarker.task",
+      "sha256": null
+    }
+  }
+}

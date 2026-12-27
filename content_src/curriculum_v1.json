@@ -1,0 +1,323 @@
+{
+  "schema_version": "1.0",
+  "concepts": {
+    "math_add_within_10": {
+      "concept_id": "math_add_within_10",
+      "min_pool_k": 6,
+      "allow_carry": false,
+      "allow_borrow": false,
+      "max_sum": 10
+    },
+    "math_sub_within_10": {
+      "concept_id": "math_sub_within_10",
+      "min_pool_k": 6,
+      "allow_carry": false,
+      "allow_borrow": false,
+      "max_sum": 10
+    },
+    "math_add_make10_treats": {
+      "concept_id": "math_add_make10_treats",
+      "min_pool_k": 6,
+      "allow_carry": true,
+      "allow_borrow": false,
+      "max_sum": 20
+    },
+    "math_add_make10_fish": {
+      "concept_id": "math_add_make10_fish",
+      "min_pool_k": 6,
+      "allow_carry": true,
+      "allow_borrow": false,
+      "max_sum": 20
+    },
+    "math_add_make10_yarn": {
+      "concept_id": "math_add_make10_yarn",
+      "min_pool_k": 6,
+      "allow_carry": true,
+      "allow_borrow": false,
+      "max_sum": 20
+    },
+    "math_sub_break10_apples": {
+      "concept_id": "math_sub_break10_apples",
+      "min_pool_k": 6,
+      "allow_carry": false,
+      "allow_borrow": true,
+      "max_sum": 20
+    },
+    "math_sub_break10_cones": {
+      "concept_id": "math_sub_break10_cones",
+      "min_pool_k": 6,
+      "allow_carry": false,
+      "allow_borrow": true,
+      "max_sum": 20
+    },
+    "math_sub_break10_stars": {
+      "concept_id": "math_sub_break10_stars",
+      "min_pool_k": 6,
+      "allow_carry": false,
+      "allow_borrow": true,
+      "max_sum": 20
+    },
+    "math_cmp_more_bar": {
+      "concept_id": "math_cmp_more_bar",
+      "min_pool_k": 6,
+      "allow_carry": true,
+      "allow_borrow": true,
+      "max_sum": 20
+    },
+    "math_cmp_less_bar": {
+      "concept_id": "math_cmp_less_bar",
+      "min_pool_k": 6,
+      "allow_carry": true,
+      "allow_borrow": true,
+      "max_sum": 20
+    },
+    "ethics_eco_recycle": {
+      "concept_id": "ethics_eco_recycle",
+      "min_pool_k": 1,
+      "allow_carry": false,
+      "allow_borrow": false,
+      "max_sum": 20
+    },
+    "math_boss_add_sub_20": {
+      "concept_id": "math_boss_add_sub_20",
+      "min_pool_k": 6,
+      "allow_carry": true,
+      "allow_borrow": true,
+      "max_sum": 20
+    },
+    "math_boss_cmp_20": {
+      "concept_id": "math_boss_cmp_20",
+      "min_pool_k": 6,
+      "allow_carry": true,
+      "allow_borrow": true,
+      "max_sum": 20
+    }
+  },
+  "stages": [
+    {
+      "stage_id": "stg_math_addsub10_001",
+      "order": 1,
+      "title_zh": "第1關：樹屋暖身任務",
+      "title_ivs": "樹屋暖身小任務",
+      "biome_id": "biome_treehouse",
+      "dispatch_beat_id": "beat_s1_01",
+      "unlock_after_stage_id": null,
+      "reward_part_ids": ["badge_rookie"],
+      "slots": [
+        {
+          "slot_id": "slot_s1_01",
+          "stage_id": "stg_math_addsub10_001",
+          "slot_kind": "drill",
+          "subject_id": "math",
+          "concept_id": "math_add_within_10",
+          "interaction_type": "two_lock_math_v1",
+          "pool_ref": "pool_s1_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 1
+        },
+        {
+          "slot_id": "slot_s1_02",
+          "stage_id": "stg_math_addsub10_001",
+          "slot_kind": "drill",
+          "subject_id": "math",
+          "concept_id": "math_sub_within_10",
+          "interaction_type": "two_lock_math_v1",
+          "pool_ref": "pool_s1_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 1
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_math_add20_002",
+      "order": 2,
+      "title_zh": "第2關：湊十巡邏大搜尋",
+      "title_ivs": "湊十巡邏大搜尋",
+      "biome_id": "biome_sunny_park",
+      "dispatch_beat_id": "beat_s2_01",
+      "unlock_after_stage_id": "stg_math_addsub10_001",
+      "reward_part_ids": ["hat_patrol_blue"],
+      "slots": [
+        {
+          "slot_id": "slot_s2_01",
+          "stage_id": "stg_math_add20_002",
+          "slot_kind": "drill",
+          "subject_id": "math",
+          "concept_id": "math_add_make10_treats",
+          "interaction_type": "two_lock_math_v1",
+          "pool_ref": "pool_s2_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 1
+        },
+        {
+          "slot_id": "slot_s2_02",
+          "stage_id": "stg_math_add20_002",
+          "slot_kind": "drill",
+          "subject_id": "math",
+          "concept_id": "math_add_make10_fish",
+          "interaction_type": "two_lock_math_v1",
+          "pool_ref": "pool_s2_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 1
+        },
+        {
+          "slot_id": "slot_s2_03",
+          "stage_id": "stg_math_add20_002",
+          "slot_kind": "drill",
+          "subject_id": "math",
+          "concept_id": "math_add_make10_yarn",
+          "interaction_type": "two_lock_math_v1",
+          "pool_ref": "pool_s2_03",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 1
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_math_sub20_003",
+      "order": 3,
+      "title_zh": "第3關：拆十消防補給站",
+      "title_ivs": "拆十消防補給站",
+      "biome_id": "biome_fire_station",
+      "dispatch_beat_id": "beat_s3_01",
+      "unlock_after_stage_id": "stg_math_add20_002",
+      "reward_part_ids": ["goggles_fire_red"],
+      "slots": [
+        {
+          "slot_id": "slot_s3_01",
+          "stage_id": "stg_math_sub20_003",
+          "slot_kind": "drill",
+          "subject_id": "math",
+          "concept_id": "math_sub_break10_apples",
+          "interaction_type": "two_lock_math_v1",
+          "pool_ref": "pool_s3_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 1
+        },
+        {
+          "slot_id": "slot_s3_02",
+          "stage_id": "stg_math_sub20_003",
+          "slot_kind": "drill",
+          "subject_id": "math",
+          "concept_id": "math_sub_break10_cones",
+          "interaction_type": "two_lock_math_v1",
+          "pool_ref": "pool_s3_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 1
+        },
+        {
+          "slot_id": "slot_s3_03",
+          "stage_id": "stg_math_sub20_003",
+          "slot_kind": "drill",
+          "subject_id": "math",
+          "concept_id": "math_sub_break10_stars",
+          "interaction_type": "two_lock_math_v1",
+          "pool_ref": "pool_s3_03",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 1
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_math_cmp_eco_004",
+      "order": 4,
+      "title_zh": "第4關：森林比一比與環保",
+      "title_ivs": "森林比一比看環保",
+      "biome_id": "biome_green_forest",
+      "dispatch_beat_id": "beat_s4_01",
+      "unlock_after_stage_id": "stg_math_sub20_003",
+      "reward_part_ids": ["vest_eco_green", "cape_eco_green"],
+      "slots": [
+        {
+          "slot_id": "slot_s4_01",
+          "stage_id": "stg_math_cmp_eco_004",
+          "slot_kind": "drill",
+          "subject_id": "math",
+          "concept_id": "math_cmp_more_bar",
+          "interaction_type": "two_lock_math_v1",
+          "pool_ref": "pool_s4_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 1
+        },
+        {
+          "slot_id": "slot_s4_02",
+          "stage_id": "stg_math_cmp_eco_004",
+          "slot_kind": "drill",
+          "subject_id": "math",
+          "concept_id": "math_cmp_less_bar",
+          "interaction_type": "two_lock_math_v1",
+          "pool_ref": "pool_s4_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 1
+        },
+        {
+          "slot_id": "slot_s4_eco_01",
+          "stage_id": "stg_math_cmp_eco_004",
+          "slot_kind": "story_beat",
+          "subject_id": "ethics",
+          "concept_id": "ethics_eco_recycle",
+          "interaction_type": "micro_comic_v1",
+          "pool_ref": "pool_ethics_eco_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 1
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_math_boss_005",
+      "order": 5,
+      "title_zh": "第5關：山頂總決戰",
+      "title_ivs": "山頂大決戰任務",
+      "biome_id": "biome_storm_peak",
+      "dispatch_beat_id": "beat_s5_01",
+      "unlock_after_stage_id": "stg_math_cmp_eco_004",
+      "reward_part_ids": ["hat_gold_captain", "frame_rescue_cruiser"],
+      "slots": [
+        {
+          "slot_id": "slot_s5_01",
+          "stage_id": "stg_math_boss_005",
+          "slot_kind": "boss_armor",
+          "subject_id": "math",
+          "concept_id": "math_boss_add_sub_20",
+          "interaction_type": "two_lock_math_v1",
+          "pool_ref": "pool_s5_01",
+          "recharge_pool_ref": "pool_s1_01",
+          "boss_damage_weight": 1
+        },
+        {
+          "slot_id": "slot_s5_02",
+          "stage_id": "stg_math_boss_005",
+          "slot_kind": "boss_armor",
+          "subject_id": "math",
+          "concept_id": "math_boss_cmp_20",
+          "interaction_type": "two_lock_math_v1",
+          "pool_ref": "pool_s5_02",
+          "recharge_pool_ref": "pool_s1_02",
+          "boss_damage_weight": 1
+        },
+        {
+          "slot_id": "slot_s5_03",
+          "stage_id": "stg_math_boss_005",
+          "slot_kind": "boss_armor",
+          "subject_id": "math",
+          "concept_id": "math_boss_add_sub_20",
+          "interaction_type": "two_lock_math_v1",
+          "pool_ref": "pool_s5_01",
+          "recharge_pool_ref": "pool_s1_01",
+          "boss_damage_weight": 1
+        },
+        {
+          "slot_id": "slot_s5_04",
+          "stage_id": "stg_math_boss_005",
+          "slot_kind": "boss_armor",
+          "subject_id": "math",
+          "concept_id": "math_boss_cmp_20",
+          "interaction_type": "two_lock_math_v1",
+          "pool_ref": "pool_s5_02",
+          "recharge_pool_ref": "pool_s1_02",
+          "boss_damage_weight": 1
+        }
+      ]
+    }
+  ]
+}

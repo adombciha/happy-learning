@@ -1,0 +1,9 @@
+{
+  "boss_litter_mech": {
+    "boss_id": "boss_litter_mech",
+    "name_zh": "亂丟怪獸機",
+    "name_ivs": "亂丟怪獸機",
+    "hp_max": 4,
+    "asset_path": "bosses/boss_litter_mech.svg"
+  }
+}

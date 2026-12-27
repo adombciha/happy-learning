@@ -1,0 +1,1299 @@
+"""Unit & integration tests for M3 core services, routes, quota, security, and encounters."""
+
+from __future__ import annotations
+
+import io
+import json
+import sqlite3
+import stat
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from typing import Any
+from zoneinfo import ZoneInfo
+
+import pytest
+from cryptography import x509
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import rsa
+from cryptography.x509.oid import NameOID
+from fastapi.testclient import TestClient
+from PIL import Image
+
+from app.config import Settings
+from app.main import create_app
+from app.schemas import TelemetryEventIn, UnlockTodayRequest
+from app.services import preflight
+from app.services.content_loader import ContentLoader
+from app.services.encounter_service import (
+    load_checkpoint_with_fallback,
+    start_stage,
+)
+from app.services.quota_service import (
+    apply_unlock_today,
+    ensure_today_ledger,
+    process_heartbeat,
+    settle_grace_or_cap,
+)
+from app.services.telemetry_service import (
+    compute_twin_diagnostics,
+    ingest_telemetry_batch,
+    purge_old_telemetry,
+)
+from tests.conftest import (
+    login_parent,
+    make_jpeg_bytes,
+    make_png_bytes,
+    pair_device,
+)
+
+
+def _start_twin_session(client: TestClient, profile_id: str = "twin_a") -> dict[str, Any]:
+    resp = client.post(
+        "/api/v1/sessions/start",
+        json={"profile_id": profile_id, "login_method": "fallback_tap"},
+    )
+    assert resp.status_code == 200, resp.text
+    return resp.json()
+
+
+def test_health_shell_404_and_assets_range_206(client: TestClient, test_workspace: Path) -> None:
+    hz = client.get("/healthz")
+    assert hz.status_code == 200
+    body = hz.json()
+    assert body["core_ready"] is True
+    assert body["vision_ready"] is False
+    assert body["active_pack_version"] == "v1.0.0"
+    assert body["tls_cert_days_remaining"] is None
+
+    # Unmatched /api/* must ALWAYS return 404 JSON, never HTML
+    not_found = client.get("/api/v1/does-not-exist")
+    assert not_found.status_code == 404
+    assert not_found.headers["content-type"].startswith("application/json")
+    assert not_found.json()["detail"] == "Not Found"
+
+    # /dev/font-audit requires parent_session
+    assert client.get("/dev/font-audit").status_code == 401
+    login_parent(client)
+    audit_html = client.get("/dev/font-audit")
+    assert audit_html.status_code == 200
+    assert "bpmf_subset.12345678.woff2" in audit_html.text
+
+    audit_data = client.get("/api/v1/parent/font-audit")
+    assert audit_data.status_code == 200
+    assert audit_data.json()["pack_version"] == "v1.0.0"
+
+    # /assets/ Range 206 + immutable
+    r206 = client.get(
+        "/assets/v1.0.0/audio/aud_test.12345678.m4a",
+        headers={"Range": "bytes=0-63"},
+    )
+    assert r206.status_code == 206
+    assert r206.headers["content-range"].startswith("bytes 0-63/")
+    assert "immutable" in r206.headers["cache-control"]
+    assert len(r206.content) == 64
+
+    # /world-assets/ local override precedence
+    local_assets = test_workspace / "world_registry" / "local" / "assets"
+    local_assets.mkdir(parents=True, exist_ok=True)
+    (local_assets / "cat_patrol.svg").write_text("<svg data-local='1'/>", encoding="utf-8")
+    wa = client.get("/world-assets/cat_patrol.svg")
+    assert wa.status_code == 200
+    assert "data-local='1'" in wa.text
+
+
+def test_pin_lockout_session_supersede_and_other_device_409(
+    client: TestClient, fastapi_app: Any
+) -> None:
+    # 5 failed PIN attempts -> 6th returns 429
+    for _ in range(5):
+        bad = client.post("/api/v1/parent/login", json={"pin": "0000"})
+        assert bad.status_code in (401, 429)
+    locked = client.post("/api/v1/parent/login", json={"pin": "2468"})
+    assert locked.status_code == 429
+    assert "retry-after" in {k.lower() for k in locked.headers}
+
+    # Clear lockout directly in DB to proceed with device tests
+    conn: sqlite3.Connection = fastapi_app.state.learning_conn
+    conn.execute("UPDATE parent_settings SET value_json = '0' WHERE key = 'pin_failed_attempts';")
+    conn.execute("UPDATE parent_settings SET value_json = '0' WHERE key = 'pin_locked_until_ts';")
+
+    # Pair Device 1
+    pair_device(client, "chromium")
+    # M1 face-scan returns unavailable
+    fs = client.post(
+        "/api/v1/auth/face-scan",
+        content=make_jpeg_bytes(),
+        headers={"Content-Type": "application/octet-stream"},
+    )
+    assert fs.status_code == 200
+    assert fs.json()["decision"] == "unavailable"
+
+    # Start session for twin_a on Device 1 & start S1
+    _start_twin_session(client, "twin_a")
+    enc = client.post("/api/v1/encounters/start", json={"stage_id": "stg_s1"}).json()
+    v1 = enc["variant"]
+    # Pass Lock 1
+    l1 = client.post(
+        "/api/v1/encounters/attempt",
+        json={
+            "attempt_id": "att_l1_supersede",
+            "turn_seq": 1,
+            "stage_id": "stg_s1",
+            "slot_id": v1["slot_id"],
+            "variant_id": v1["variant_id"],
+            "lock_step": 1,
+            "answer_payload": v1["payload"]["lock1_answer"],
+            "latency_ms": 500,
+        },
+    )
+    assert l1.status_code == 200
+    assert l1.json()["is_correct"] is True
+
+    # Same device supersedes own session and preserves active_encounter_checkpoint + lock1_passed!
+    resumed = _start_twin_session(client, "twin_a")
+    assert resumed["ui_phase"] == "ENCOUNTER"
+    assert resumed["checkpoint"]["boss_frame"]["lock1_passed"] is True
+    assert resumed["checkpoint"]["boss_frame"]["current_lock_step"] == 2
+
+    # Different device trying to start twin_a while lease active gets 409 Conflict
+    with TestClient(fastapi_app) as client2:
+        pair_device(client2, "webkit")
+        profs = client2.get("/api/v1/profiles").json()["profiles"]
+        twin_a_prof = next(p for p in profs if p["profile_id"] == "twin_a")
+        assert twin_a_prof["status"] == "active_other_device"
+
+        conflict = client2.post(
+            "/api/v1/sessions/start",
+            json={"profile_id": "twin_a", "login_method": "fallback_tap"},
+        )
+        assert conflict.status_code == 409
+
+
+def test_two_lock_idempotency_l2_guided_s4_eco_and_equipment_idor(
+    client: TestClient, fastapi_app: Any
+) -> None:
+    pair_device(client)
+    _start_twin_session(client, "twin_a")
+
+    # Locked S2 cannot start before S1 cleared
+    locked_s2 = client.post("/api/v1/encounters/start", json={"stage_id": "stg_s2"})
+    assert locked_s2.status_code == 409
+
+    # Start S1
+    s1 = client.post("/api/v1/encounters/start", json={"stage_id": "stg_s1"}).json()
+    v = s1["variant"]
+
+    # Lock 2 before Lock 1 -> 409
+    premature_l2 = client.post(
+        "/api/v1/encounters/attempt",
+        json={
+            "attempt_id": "att_premature",
+            "turn_seq": 1,
+            "stage_id": "stg_s1",
+            "slot_id": v["slot_id"],
+            "variant_id": v["variant_id"],
+            "lock_step": 2,
+            "answer_payload": v["payload"]["lock2_answer"],
+            "latency_ms": 400,
+        },
+    )
+    assert premature_l2.status_code == 409
+
+    # Miss twice on Lock 1 -> closure_spec returned, variant swapped, L2 activated on 2nd miss
+    for idx in range(2):
+        wrong = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": f"att_miss_{idx}",
+                "turn_seq": idx + 1,
+                "stage_id": "stg_s1",
+                "slot_id": v["slot_id"],
+                "variant_id": v["variant_id"],
+                "lock_step": 1,
+                "answer_payload": "cmp_diff",
+                "latency_ms": 800,
+            },
+        )
+        assert wrong.status_code == 200
+        wdata = wrong.json()
+        assert wdata["is_correct"] is False
+        assert wdata["closure_spec"]["duration_ms"] == 2000
+        assert wdata["next_variant"]["variant_id"] != v["variant_id"]
+        v = wdata["next_variant"]
+        if idx == 1:
+            assert wdata["scaffold_level"] == "L2"
+
+    # Pass Lock 1 & replay identical attempt_id for idempotency
+    l1_req = {
+        "attempt_id": "att_idem_l1",
+        "turn_seq": 3,
+        "stage_id": "stg_s1",
+        "slot_id": v["slot_id"],
+        "variant_id": v["variant_id"],
+        "lock_step": 1,
+        "answer_payload": v["payload"]["lock1_answer"],
+        "latency_ms": 900,
+    }
+    ok1 = client.post("/api/v1/encounters/attempt", json=l1_req)
+    ok1_replay = client.post("/api/v1/encounters/attempt", json=l1_req)
+    assert ok1.status_code == 200
+    assert ok1.json() == ok1_replay.json()
+
+    # Solve Lock 2 for slot 1 (assisted because L2) -> moves to slot 2
+    ok2 = client.post(
+        "/api/v1/encounters/attempt",
+        json={
+            "attempt_id": "att_s1_slot1_l2",
+            "turn_seq": 4,
+            "stage_id": "stg_s1",
+            "slot_id": v["slot_id"],
+            "variant_id": v["variant_id"],
+            "lock_step": 2,
+            "answer_payload": v["payload"]["lock2_answer"],
+            "latency_ms": 1100,
+        },
+    ).json()
+    assert ok2["is_correct"] is True
+    assert ok2["stage_cleared"] is False
+    v2 = ok2["next_variant"]
+
+    # Solve slot 2 independently (L0) -> stage clears, 1 star, unlocks badge_rookie & stg_s2
+    client.post(
+        "/api/v1/encounters/attempt",
+        json={
+            "attempt_id": "att_s1_slot2_l1",
+            "turn_seq": 5,
+            "stage_id": "stg_s1",
+            "slot_id": v2["slot_id"],
+            "variant_id": v2["variant_id"],
+            "lock_step": 1,
+            "answer_payload": v2["payload"]["lock1_answer"],
+            "latency_ms": 600,
+        },
+    )
+    cleared = client.post(
+        "/api/v1/encounters/attempt",
+        json={
+            "attempt_id": "att_s1_slot2_l2",
+            "turn_seq": 6,
+            "stage_id": "stg_s1",
+            "slot_id": v2["slot_id"],
+            "variant_id": v2["variant_id"],
+            "lock_step": 2,
+            "answer_payload": v2["payload"]["lock2_answer"],
+            "latency_ms": 700,
+        },
+    ).json()
+    assert cleared["stage_cleared"] is True
+    assert cleared["ui_phase"] == "REWARD_EQUIP"
+    assert cleared["stars"] == 1
+    assert "badge_rookie" in cleared["newly_unlocked_parts"]
+
+    # Equipment IDOR check: twin_a cannot modify twin_b
+    idor = client.put(
+        "/api/v1/profiles/twin_b/equipment",
+        json={"equipped_parts": {"chest_badge": "badge_rookie"}, "source": "reward_equip"},
+    )
+    assert idor.status_code == 403
+
+    # Locked part rejected
+    locked_eq = client.put(
+        "/api/v1/profiles/twin_a/equipment",
+        json={"equipped_parts": {"headgear": "hat_patrol_blue"}, "source": "reward_equip"},
+    )
+    assert locked_eq.status_code == 403
+
+    # Wrong layer rejected
+    wrong_layer = client.put(
+        "/api/v1/profiles/twin_a/equipment",
+        json={"equipped_parts": {"headgear": "badge_rookie"}, "source": "reward_equip"},
+    )
+    assert wrong_layer.status_code == 400
+
+    # Valid reward_equip succeeds
+    eq_ok = client.put(
+        "/api/v1/profiles/twin_a/equipment",
+        json={"equipped_parts": {"chest_badge": "badge_rookie"}, "source": "reward_equip"},
+    )
+    assert eq_ok.status_code == 200
+
+    # Gear locker requires entering, allows only 1 visit per turn, and expires after 60s
+    no_locker = client.put(
+        "/api/v1/profiles/twin_a/equipment",
+        json={"equipped_parts": {"chest_badge": "badge_rookie"}, "source": "gear_locker"},
+    )
+    assert no_locker.status_code == 403
+
+    sess_id = client.get("/api/v1/profiles").json()
+    _ = sess_id
+    # Get current session_id from DB for enter/exit
+    conn: sqlite3.Connection = fastapi_app.state.learning_conn
+    active_sid = conn.execute(
+        "SELECT session_id FROM sessions WHERE profile_id='twin_a' AND status='active';"
+    ).fetchone()["session_id"]
+
+    assert client.post(f"/api/v1/sessions/{active_sid}/locker/enter").status_code == 200
+    assert (
+        client.put(
+            "/api/v1/profiles/twin_a/equipment",
+            json={"equipped_parts": {"chest_badge": "badge_rookie"}, "source": "gear_locker"},
+        ).status_code
+        == 200
+    )
+    assert client.post(f"/api/v1/sessions/{active_sid}/locker/exit").status_code == 200
+    # Second visit in same turn -> 409
+    assert client.post(f"/api/v1/sessions/{active_sid}/locker/enter").status_code == 409
+
+    # S4 Eco micro_comic_v1 requires lock_step=null and completes only after both slots
+    s4 = client.post("/api/v1/encounters/start", json={"stage_id": "stg_s4"}).json()
+    v4 = s4["variant"]
+    client.post(
+        "/api/v1/encounters/attempt",
+        json={
+            "attempt_id": "att_s4_m1",
+            "turn_seq": 10,
+            "stage_id": "stg_s4",
+            "slot_id": v4["slot_id"],
+            "variant_id": v4["variant_id"],
+            "lock_step": 1,
+            "answer_payload": v4["payload"]["lock1_answer"],
+            "latency_ms": 500,
+        },
+    )
+    eco_step = client.post(
+        "/api/v1/encounters/attempt",
+        json={
+            "attempt_id": "att_s4_m2",
+            "turn_seq": 11,
+            "stage_id": "stg_s4",
+            "slot_id": v4["slot_id"],
+            "variant_id": v4["variant_id"],
+            "lock_step": 2,
+            "answer_payload": v4["payload"]["lock2_answer"],
+            "latency_ms": 500,
+        },
+    ).json()
+    assert eco_step["stage_cleared"] is False
+    eco_v = eco_step["next_variant"]
+    assert eco_v["interaction_type"] == "micro_comic_v1"
+    assert eco_v["current_lock_step"] is None
+
+    s4_clear = client.post(
+        "/api/v1/encounters/attempt",
+        json={
+            "attempt_id": "att_s4_eco",
+            "turn_seq": 12,
+            "stage_id": "stg_s4",
+            "slot_id": eco_v["slot_id"],
+            "variant_id": eco_v["variant_id"],
+            "lock_step": None,
+            "answer_payload": "opt_recycle",
+            "latency_ms": 1200,
+        },
+    ).json()
+    assert s4_clear["stage_cleared"] is True
+    assert s4_clear["stars"] == 3
+    assert "vest_eco_green" in s4_clear["newly_unlocked_parts"]
+
+
+def test_boss_recharge_subround_and_twin_cycle0_swap_and_missing_id_fallback(
+    client: TestClient, fastapi_app: Any
+) -> None:
+    pair_device(client)
+    conn: sqlite3.Connection = fastapi_app.state.learning_conn
+    loader: ContentLoader = fastapi_app.state.content_loader
+
+    # Twin A starts stg_s5 -> gets first variant from pool_s2_add
+    _start_twin_session(client, "twin_a")
+    s5_a = client.post("/api/v1/encounters/start", json={"stage_id": "stg_s5"}).json()
+    va = s5_a["variant"]
+    assert s5_a["checkpoint"]["boss_hp_max"] == 4
+
+    # Twin B starts stg_s2 (same pool_s2_add) -> cycle 0 collision swap avoids collision
+    # First unlock stg_s2 for twin_b directly for test
+    conn.execute(
+        "INSERT INTO stage_progress "
+        "(profile_id, stage_id, status, stars, independent_rate, updated_at) "
+        "VALUES ('twin_b', 'stg_s2', 'available', 0, 0.0, 1000);"
+    )
+    # Test same stage/slot collision explicitly via start_stage
+    res_b = start_stage(
+        conn,
+        loader,
+        profile_id="twin_b",
+        stage_id="stg_s5",
+        pack_version="v1.0.0",
+    )
+    assert res_b.variant["variant_id"] != va["variant_id"]
+
+    # Back to twin_a on S5: miss twice on boss_frame -> enters RECHARGE_SUBROUND
+    _start_twin_session(client, "twin_a")
+    curr = va
+    for i in range(2):
+        r = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": f"s5_miss_{i}",
+                "turn_seq": i + 1,
+                "stage_id": "stg_s5",
+                "slot_id": curr["slot_id"],
+                "variant_id": curr["variant_id"],
+                "lock_step": 1,
+                "answer_payload": "cmp_diff",
+                "latency_ms": 500,
+            },
+        ).json()
+        curr = r["next_variant"]
+    assert curr["slot_kind"] == "diagnostic_recharge"
+
+    # Complete recharge subround (L1 + L2) -> +1 recharge_charges, returns with L2
+    client.post(
+        "/api/v1/encounters/attempt",
+        json={
+            "attempt_id": "s5_rec_l1",
+            "turn_seq": 3,
+            "stage_id": "stg_s5",
+            "slot_id": curr["slot_id"],
+            "variant_id": curr["variant_id"],
+            "lock_step": 1,
+            "answer_payload": curr["payload"]["lock1_answer"],
+            "latency_ms": 400,
+        },
+    )
+    back = client.post(
+        "/api/v1/encounters/attempt",
+        json={
+            "attempt_id": "s5_rec_l2",
+            "turn_seq": 4,
+            "stage_id": "stg_s5",
+            "slot_id": curr["slot_id"],
+            "variant_id": curr["variant_id"],
+            "lock_step": 2,
+            "answer_payload": curr["payload"]["lock2_answer"],
+            "latency_ms": 400,
+        },
+    ).json()
+    assert back["recharge_charges"] == 1
+    assert back["boss_hp_current"] == 4
+    boss_v = back["next_variant"]
+    assert boss_v["scaffold_level"] == "L2"
+
+    # Solve L2 boss question -> 2 charges -> partner combo -1 HP, resets charges=0!
+    client.post(
+        "/api/v1/encounters/attempt",
+        json={
+            "attempt_id": "s5_l2_l1",
+            "turn_seq": 5,
+            "stage_id": "stg_s5",
+            "slot_id": boss_v["slot_id"],
+            "variant_id": boss_v["variant_id"],
+            "lock_step": 1,
+            "answer_payload": boss_v["payload"]["lock1_answer"],
+            "latency_ms": 500,
+        },
+    )
+    combo = client.post(
+        "/api/v1/encounters/attempt",
+        json={
+            "attempt_id": "s5_l2_l2",
+            "turn_seq": 6,
+            "stage_id": "stg_s5",
+            "slot_id": boss_v["slot_id"],
+            "variant_id": boss_v["variant_id"],
+            "lock_step": 2,
+            "answer_payload": boss_v["payload"]["lock2_answer"],
+            "latency_ms": 500,
+        },
+    ).json()
+    assert combo["boss_hp_current"] == 3
+    assert combo["recharge_charges"] == 0
+
+    # Missing-ID Fallback: corrupt active_variant_id, verify HP preserved & redraw
+    cp_row = conn.execute(
+        "SELECT boss_frame_json FROM active_encounter_checkpoint WHERE profile_id='twin_a';"
+    ).fetchone()
+    bf = json.loads(cp_row["boss_frame_json"])
+    bf["active_variant_id"] = "nonexistent_variant_after_rollback"
+    bf["lock1_passed"] = True
+    bf["current_lock_step"] = 2
+    conn.execute(
+        "UPDATE active_encounter_checkpoint SET boss_frame_json = ? WHERE profile_id='twin_a';",
+        (json.dumps(bf),),
+    )
+    recovered = load_checkpoint_with_fallback(conn, loader, "twin_a")
+    assert recovered is not None
+    assert recovered["boss_hp_current"] == 3
+    assert recovered["boss_frame"]["active_variant_id"] != "nonexistent_variant_after_rollback"
+    assert recovered["boss_frame"]["current_lock_step"] == 1
+    assert recovered["boss_frame"]["lock1_passed"] is False
+
+
+def test_quota_delta_clamp_twilight_grace_cooldown_single_rest_midnight_and_unlock(
+    fastapi_app: Any,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    base_ts = int(datetime(2026, 12, 27, 12, 0, tzinfo=ZoneInfo("Asia/Taipei")).timestamp())
+    monkeypatch.setattr("time.time", lambda: float(base_ts))
+
+    with TestClient(fastapi_app) as client:
+        conn: sqlite3.Connection = fastapi_app.state.learning_conn
+        pair_device(client)
+        _start_twin_session(client, "twin_a")
+        sess = dict(
+            conn.execute(
+                "SELECT * FROM sessions WHERE profile_id='twin_a' AND status='active';"
+            ).fetchone()
+        )
+        assert int(sess["last_heartbeat_ts"]) == base_ts
+
+        # 1. Server-clock delta clamp [0, 30] even if 500s elapsed
+        hb1 = process_heartbeat(
+            conn,
+            sess,
+            last_touch_age_sec=5.0,
+            client_state="STAGE_MAP",
+            now_ts=base_ts + 500,
+        )
+        assert hb1.active_remaining_sec == 1800 - 30
+        assert hb1.turn_remaining_sec == 600 - 30
+        assert hb1.wall_remaining_sec == 2700 - 30
+
+        # 2. Inactive > 20s & SIGNAL_LOST accrues wall_seconds_used ONLY
+        sess = dict(
+            conn.execute(
+                "SELECT * FROM sessions WHERE session_id = ?;", (sess["session_id"],)
+            ).fetchone()
+        )
+        hb2 = process_heartbeat(
+            conn,
+            sess,
+            last_touch_age_sec=65.0,
+            client_state="STAGE_MAP",
+            attention_state="SIGNAL_LOST",
+            now_ts=base_ts + 520,
+        )
+        assert hb2.active_remaining_sec == 1800 - 30
+        assert hb2.wall_remaining_sec == 2700 - 50
+
+        # 3. TWILIGHT when turn_remaining <= 120
+        ledger, _ = ensure_today_ledger(conn, "twin_a", now_ts=base_ts + 520)
+        conn.execute(
+            "UPDATE daily_usage_ledger SET turn_active_seconds = 500 "
+            "WHERE profile_id='twin_a' AND local_date=?;",
+            (ledger["local_date"],),
+        )
+        sess = dict(
+            conn.execute(
+                "SELECT * FROM sessions WHERE session_id = ?;", (sess["session_id"],)
+            ).fetchone()
+        )
+        hb3 = process_heartbeat(
+            conn,
+            sess,
+            last_touch_age_sec=2.0,
+            client_state="STAGE_MAP",
+            now_ts=base_ts + 530,
+        )
+        assert hb3.ledger_status == "twilight"
+        assert hb3.ui_phase == "STAGE_MAP"
+        # TWILIGHT forbids opening new stage
+        assert (
+            client.post("/api/v1/encounters/start", json={"stage_id": "stg_s1"}).status_code == 409
+        )
+
+        # 4. Hit turn_soft_cap -> enters GRACE, after 90s settles to TURN_COOLDOWN
+        conn.execute(
+            "UPDATE daily_usage_ledger SET turn_active_seconds = 595 "
+            "WHERE profile_id='twin_a' AND local_date=?;",
+            (ledger["local_date"],),
+        )
+        sess = dict(
+            conn.execute(
+                "SELECT * FROM sessions WHERE session_id = ?;", (sess["session_id"],)
+            ).fetchone()
+        )
+        hb_grace = process_heartbeat(
+            conn,
+            sess,
+            last_touch_age_sec=1.0,
+            client_state="ENCOUNTER",
+            now_ts=base_ts + 540,
+        )
+        assert hb_grace.ledger_status == "grace"
+
+        sess = dict(
+            conn.execute(
+                "SELECT * FROM sessions WHERE session_id = ?;", (sess["session_id"],)
+            ).fetchone()
+        )
+        hb_settled = process_heartbeat(
+            conn,
+            sess,
+            last_touch_age_sec=1.0,
+            client_state="ENCOUNTER",
+            now_ts=base_ts + 540 + 95,
+        )
+        assert hb_settled.ledger_status == "turn_cooldown"
+        assert hb_settled.ui_phase == "LOCKED"
+
+        # 5. If sibling twin_b is daily_locked, twin_a hitting turn cap gets SINGLE_REST (180s)
+        ensure_today_ledger(conn, "twin_b", now_ts=base_ts + 635)
+        conn.execute(
+            "UPDATE daily_usage_ledger SET status = 'daily_locked', active_seconds_used = 1800 "
+            "WHERE profile_id='twin_b' AND local_date=?;",
+            (ledger["local_date"],),
+        )
+        conn.execute(
+            "UPDATE daily_usage_ledger SET status = 'grace', turn_active_seconds = 600, "
+            "active_seconds_used = 600, grace_started_at_ts = ? "
+            "WHERE profile_id='twin_a' AND local_date=?;",
+            (base_ts + 600, ledger["local_date"]),
+        )
+        settled_solo, _ = settle_grace_or_cap(conn, "twin_a", now_ts=base_ts + 700)
+        assert settled_solo["status"] == "single_rest"
+        assert settled_solo["turn_cooldown_until_ts"] == (base_ts + 700 + 180)
+
+        # 6. Cross-midnight opens fresh ledger and prior day's cooldown does NOT block
+        next_day_ts = base_ts + 86400 + 3600
+        fresh, _ = ensure_today_ledger(conn, "twin_a", now_ts=next_day_ts)
+        assert fresh["local_date"] != ledger["local_date"]
+        assert fresh["status"] == "active"
+        assert fresh["active_seconds_used"] == 0
+
+        # 7. unlock_today unlocks daily_locked
+        conn.execute(
+            "UPDATE daily_usage_ledger SET status = 'daily_locked', active_seconds_used = 1800 "
+            "WHERE profile_id='twin_a' AND local_date=?;",
+            (fresh["local_date"],),
+        )
+        snap = apply_unlock_today(
+            conn,
+            UnlockTodayRequest(profile_id="twin_a", extra_active_seconds=600, reset_cooldown=True),
+            now_ts=next_day_ts + 10,
+        )
+        assert snap.ledger_status == "active"
+        assert snap.active_remaining_sec == 600
+
+
+def test_upload_guards_exif_strip_biometrics_wipe_names_fallback_and_export(
+    test_workspace: Path,
+) -> None:
+    # Add local/names.json with one valid char and one missing glyph ("龍") to test fallback
+    local_dir = test_workspace / "world_registry" / "local"
+    local_dir.mkdir(parents=True, exist_ok=True)
+    (local_dir / "names.json").write_text(
+        json.dumps(
+            {
+                "characters": {
+                    "patrol_blue": {"display_name": "波波龍"},
+                    "fire_red": {"display_name": "赤丸"},
+                },
+                "hq_name": "喵喵樹屋",
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+
+    settings = Settings(
+        app_host="127.0.0.1",
+        app_port=8000,
+        vision_enabled=False,
+        learning_db_path=test_workspace / "data" / "learning.db",
+        biometrics_db_path=test_workspace / "data" / "biometrics.db",
+        backup_dir=test_workspace / "backups",
+        avatar_dir=test_workspace / "data" / "avatars",
+        models_dir=test_workspace / "models",
+        active_pack_path=test_workspace / "content_packs" / "active_pack.json",
+        world_registry_dir=test_workspace / "world_registry",
+        world_registry_local_dir=local_dir,
+        assets_manifest_path=test_workspace / "assets_manifest.json",
+        parent_pin_initial="2468",
+    )
+    app = create_app(settings)
+
+    with TestClient(app) as client:
+        # Check names.json missing glyph fell back cleanly
+        loader: ContentLoader = app.state.content_loader
+        assert loader.world.hq_name == "喵喵樹屋"
+        assert loader.world.characters["patrol_blue"]["display_name"] == "波波"
+        assert len(loader.world.fallback_warnings) == 1
+
+        login_parent(client)
+
+        # Wrong Content-Type -> 415
+        bad_ct = client.post(
+            "/api/v1/parent/avatar/twin_a",
+            content=make_png_bytes(),
+            headers={"Content-Type": "image/png"},
+        )
+        assert bad_ct.status_code == 415
+
+        # > 100 KB raw stream (without Content-Length via chunked generator) -> 413
+        def _big_stream() -> Any:
+            yield b"\xff\xd8\xff" + b"A" * 60_000
+            yield b"B" * 45_000
+
+        too_big = client.post(
+            "/api/v1/parent/avatar/twin_a",
+            content=_big_stream(),
+            headers={"Content-Type": "application/octet-stream"},
+        )
+        assert too_big.status_code == 413
+
+        # 4 MP decompression bomb guard (> 4,000,000 pixels, tiny compressed PNG < 100 KB) -> 413
+        bomb_buf = io.BytesIO()
+        Image.new("1", (2500, 2000), 0).save(bomb_buf, format="PNG")
+        bomb_bytes = bomb_buf.getvalue()
+        assert len(bomb_bytes) < 102_400
+        bomb_resp = client.post(
+            "/api/v1/parent/avatar/twin_a",
+            content=bomb_bytes,
+            headers={"Content-Type": "application/octet-stream"},
+        )
+        assert bomb_resp.status_code == 413
+
+        # Valid JPEG with EXIF orientation tag -> transposed, saved WebP chmod 600, EXIF stripped
+        exif = Image.Exif()
+        exif[0x0112] = 6  # Rotate 90 CW
+        exif[0x010F] = "SecretCameraMake"
+        src_buf = io.BytesIO()
+        Image.new("RGB", (80, 40), (10, 120, 200)).save(src_buf, format="JPEG", exif=exif)
+        av_ok = client.post(
+            "/api/v1/parent/avatar/twin_a?style=cartoon&cx=0.5&cy=0.48&scale=1.0&rot_deg=0.0",
+            content=src_buf.getvalue(),
+            headers={"Content-Type": "application/octet-stream"},
+        )
+        assert av_ok.status_code == 200, av_ok.text
+        avatar_file = settings.avatar_dir / "twin_a.webp"
+        assert avatar_file.is_file()
+        assert stat.S_IMODE(avatar_file.stat().st_mode) == 0o600
+        with Image.open(avatar_file) as saved:
+            assert b"SecretCameraMake" not in saved.info.get("exif", b"")
+
+        # Toggling vision_enabled=true without [vision] deps/models -> 400
+        vis_toggle = client.post("/api/v1/parent/settings", json={"vision_enabled": True})
+        assert vis_toggle.status_code == 400
+
+        # Biometrics wipe scrubs telemetry & clears biometrics.db without deleting avatar
+        bio_conn: sqlite3.Connection = app.state.biometrics_conn
+        learn_conn: sqlite3.Connection = app.state.learning_conn
+        bio_conn.execute(
+            "INSERT INTO face_embeddings "
+            "(embedding_id, profile_id, vector_blob_512b, lighting_tag, created_at) "
+            "VALUES ('e1', 'twin_a', ?, 'normal', 1000);",
+            (b"\x01" * 512,),
+        )
+        learn_conn.execute(
+            "INSERT INTO devices "
+            "(device_id, device_token_hash, ua_family, last_seen_at, created_at) "
+            "VALUES ('d1', 'h1', 'chromium', 1000, 1000);"
+        )
+        learn_conn.execute(
+            "INSERT INTO telemetry_events "
+            "(event_uuid, ts_ms, profile_id, device_id, content_version, "
+            "event_type, payload_json) "
+            "VALUES ('f1', 1000, 'twin_a', 'd1', 'v1.0.0', 'face_scan_audit', ?);",
+            (
+                json.dumps(
+                    {
+                        "decision": "match",
+                        "top1_cosine": 0.61,
+                        "margin": 0.22,
+                        "faces_count": 1,
+                        "luma": 90.0,
+                        "matched_profile_id": "twin_a",
+                    }
+                ),
+            ),
+        )
+        wipe = client.delete("/api/v1/parent/biometrics")
+        assert wipe.status_code == 200
+        assert bio_conn.execute("SELECT COUNT(*) FROM face_embeddings;").fetchone()[0] == 0
+        scrubbed_row = json.loads(
+            learn_conn.execute(
+                "SELECT payload_json FROM telemetry_events WHERE event_uuid='f1';"
+            ).fetchone()["payload_json"]
+        )
+        assert scrubbed_row["top1_cosine"] is None
+        assert scrubbed_row["margin"] is None
+        assert scrubbed_row["matched_profile_id"] is None
+        assert avatar_file.is_file()  # avatar preserved!
+
+        # Single-twin avatar delete
+        del_av = client.delete("/api/v1/parent/avatar/twin_a")
+        assert del_av.status_code == 200
+        assert not avatar_file.exists()
+
+        # Diagnostics clamp lock2 latency at 30s
+        learn_conn.execute(
+            "INSERT INTO telemetry_events "
+            "(event_uuid, ts_ms, profile_id, device_id, content_version, "
+            "event_type, payload_json) "
+            "VALUES ('l2_1', 2000, 'twin_a', 'd1', 'v1.0.0', 'attempt_lock2', ?);",
+            (json.dumps({"latency_ms": 95000}),),
+        )
+        diag = compute_twin_diagnostics(
+            learn_conn, profile_id="twin_a", display_name="哥哥", quota_dict={}
+        )
+        assert diag.lock2_mean_sec == 30.0
+        assert diag.lock2_median_sec == 30.0
+
+        # Redacted export JSON & CSV excludes PIN hash and device_token_hash
+        exp_json = client.get("/api/v1/parent/export?format=json")
+        assert exp_json.status_code == 200
+        assert "pin_hash_scrypt" not in exp_json.text
+        assert "device_token_hash" not in exp_json.text
+
+        exp_csv = client.get("/api/v1/parent/export?format=csv")
+        assert exp_csv.status_code == 200
+        assert "text/csv" in exp_csv.headers["content-type"]
+
+
+def _write_test_tls_cert(
+    cert_path: Path,
+    key_path: Path,
+    *,
+    days_valid: int,
+    san_ips: list[str] | None = None,
+) -> None:
+    import ipaddress
+
+    key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    subject = issuer = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "localhost")])
+    now = datetime.now(UTC)
+    valid_before = now - timedelta(days=30 if days_valid < 0 else 1)
+    builder = (
+        x509.CertificateBuilder()
+        .subject_name(subject)
+        .issuer_name(issuer)
+        .public_key(key.public_key())
+        .serial_number(x509.random_serial_number())
+        .not_valid_before(valid_before)
+        .not_valid_after(now + timedelta(days=days_valid))
+    )
+    if san_ips is not None:
+        san_entries: list[x509.GeneralName] = [x509.DNSName("localhost")]
+        for ip_s in san_ips:
+            san_entries.append(x509.IPAddress(ipaddress.ip_address(ip_s)))
+        builder = builder.add_extension(
+            x509.SubjectAlternativeName(san_entries), critical=False
+        )
+    cert = builder.sign(key, hashes.SHA256())
+    cert_path.write_bytes(cert.public_bytes(serialization.Encoding.PEM))
+    key_path.write_bytes(
+        key.private_bytes(
+            serialization.Encoding.PEM,
+            serialization.PrivateFormat.TraditionalOpenSSL,
+            serialization.NoEncryption(),
+        )
+    )
+
+
+def test_preflight_tls_and_vision_checks(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert preflight.is_loopback_host("localhost") is True
+    assert preflight.is_loopback_host("127.0.0.1") is True
+    assert preflight.is_loopback_host("192.168.1.50") is False
+
+    # Non-loopback without TLS -> core_ready=False
+    lan_no_tls = Settings(app_host="192.168.1.50", active_pack_path=tmp_path / "missing.json")
+    rep_no_tls = preflight.evaluate_preflight(lan_no_tls)
+    assert rep_no_tls["core_ready"] is False
+    assert rep_no_tls["tls_cert_days_remaining"] is None
+
+    # Valid cert expiring in 10 days (< 30d warning) + missing SAN IP warning
+    cert_p = tmp_path / "leaf.pem"
+    key_p = tmp_path / "leaf.key"
+    _write_test_tls_cert(cert_p, key_p, days_valid=10, san_ips=["192.168.1.50"])
+    lan_warn = Settings(
+        app_host="192.168.1.50",
+        tls_cert_file=cert_p,
+        tls_key_file=key_p,
+        tls_san_ips="192.168.1.50,10.0.0.5",
+        active_pack_path=tmp_path / "missing.json",
+    )
+    rep_warn = preflight.evaluate_preflight(lan_warn)
+    assert rep_warn["core_ready"] is True
+    assert 8 <= int(rep_warn["tls_cert_days_remaining"]) <= 10
+    assert any("< 30 days" in w for w in rep_warn["warnings"])
+    assert any("10.0.0.5" in w for w in rep_warn["warnings"])
+
+    # Expired cert -> core_ready=False
+    _write_test_tls_cert(cert_p, key_p, days_valid=-2, san_ips=None)
+    rep_exp = preflight.evaluate_preflight(lan_warn)
+    assert rep_exp["core_ready"] is False
+    assert any("expired" in e.lower() for e in rep_exp["errors"])
+
+    # Missing cert file on disk -> error
+    missing_cert = Settings(
+        app_host="192.168.1.50",
+        tls_cert_file=tmp_path / "nope.pem",
+        tls_key_file=key_p,
+    )
+    assert preflight.evaluate_preflight(missing_cert)["core_ready"] is False
+
+    # Vision enabled without packages/models -> exit 1
+    vision_fail = Settings(
+        app_host="127.0.0.1",
+        vision_enabled=True,
+        active_pack_path=tmp_path / "missing.json",
+    )
+    monkeypatch.setattr(preflight, "get_settings", lambda: vision_fail)
+    assert preflight.main() == 1
+    out = json.loads(capsys.readouterr().out)
+    assert out["vision_ready"] is False
+
+    # Loopback with valid pack -> exit 0
+    (tmp_path / "active.json").write_text("{}", encoding="utf-8")
+    loopback_ok = Settings(
+        app_host="127.0.0.1",
+        vision_enabled=False,
+        active_pack_path=tmp_path / "active.json",
+    )
+    monkeypatch.setattr(preflight, "get_settings", lambda: loopback_ok)
+    assert preflight.main() == 0
+    capsys.readouterr()
+
+
+def test_telemetry_diagnostics_purge_and_csv_export(
+    client: TestClient, fastapi_app: Any
+) -> None:
+    pair_device(client)
+    sess = _start_twin_session(client, "twin_a")
+    sid = sess["session_id"]
+
+    # Send telemetry batch via route (including face_scan_audit extra fields stripped)
+    events = [
+        {
+            "event_uuid": "t_l1_ok",
+            "ts_ms": 1_750_000_001_000,
+            "profile_id": "twin_a",
+            "stage_id": "stg_s1",
+            "slot_id": "slot_s1_1",
+            "variant_id": "v_s1_add_1",
+            "event_type": "attempt_lock1",
+            "payload": {"is_first_attempt": True, "is_correct": True},
+        },
+        {
+            "event_uuid": "t_l1_bad",
+            "ts_ms": 1_750_000_002_000,
+            "profile_id": "twin_a",
+            "stage_id": "stg_s1",
+            "slot_id": "slot_s1_2",
+            "variant_id": "v_s1_sub_1",
+            "event_type": "attempt_lock1",
+            "payload": {"is_first_attempt": True, "is_correct": False},
+        },
+        {
+            "event_uuid": "t_l2_1",
+            "ts_ms": 1_750_000_003_000,
+            "profile_id": "twin_a",
+            "event_type": "attempt_lock2",
+            "payload": {"latency_ms": 4000},
+        },
+        {
+            "event_uuid": "t_burst",
+            "ts_ms": 1_750_000_004_000,
+            "profile_id": "twin_a",
+            "event_type": "rapid_tap_burst",
+            "payload": {"taps": 5},
+        },
+        {
+            "event_uuid": "t_bias",
+            "ts_ms": 1_750_000_005_000,
+            "profile_id": "twin_a",
+            "event_type": "position_bias",
+            "payload": {"index": 0},
+        },
+        {
+            "event_uuid": "t_att",
+            "ts_ms": 1_750_000_006_000,
+            "profile_id": "twin_a",
+            "event_type": "attention_summary",
+            "payload": {
+                "score": 88.5,
+                "state_counts": {"ENGAGED": 3, "THINKING_DOWN": 1, "OFF_AXIS": 0, "AWAY": 0},
+            },
+        },
+        {
+            "event_uuid": "t_face",
+            "ts_ms": 1_750_000_007_000,
+            "profile_id": "twin_a",
+            "event_type": "face_scan_audit",
+            "payload": {
+                "decision": "match",
+                "top1_cosine": 0.55,
+                "margin": 0.18,
+                "faces_count": 1,
+                "luma": 100.0,
+                "matched_profile_id": "twin_a",
+                "secret_raw_frame": "MUST_BE_STRIPPED",
+            },
+        },
+    ]
+    batch_resp = client.post("/api/v1/telemetry/batch", json={"events": events})
+    assert batch_resp.status_code == 200
+    assert batch_resp.json()["accepted"] == 7
+
+    # Duplicate event_uuid is idempotently ignored
+    dup_resp = client.post("/api/v1/telemetry/batch", json={"events": events})
+    assert dup_resp.status_code == 200
+    assert dup_resp.json()["accepted"] == 0
+
+    conn: sqlite3.Connection = fastapi_app.state.learning_conn
+    face_payload = json.loads(
+        conn.execute(
+            "SELECT payload_json FROM telemetry_events WHERE event_uuid='t_face';"
+        ).fetchone()["payload_json"]
+    )
+    assert "secret_raw_frame" not in face_payload
+
+    diag = compute_twin_diagnostics(
+        conn, profile_id="twin_a", display_name="哥哥", quota_dict={}
+    )
+    assert diag.lock1_first_attempt_rate == 0.5
+    assert diag.lock2_mean_sec == 4.0
+    assert diag.rapid_tap_burst_count == 1
+    assert diag.position_bias_count == 1
+    assert diag.attention_score == 88.5
+    assert diag.attention_breakdown["ENGAGED"] == 0.75
+    assert diag.attention_breakdown["THINKING_DOWN"] == 0.25
+    assert diag.face_scan_audit["total_scans"] == 1
+
+    # Old telemetry purge + empty batch
+    assert ingest_telemetry_batch(
+        conn, device_id="d1", session_id=sid, content_version="v1.0.0", events=[]
+    ) == 0
+    old_ev = TelemetryEventIn(
+        event_uuid="t_ancient",
+        ts_ms=1000,
+        profile_id="twin_a",
+        event_type="client_health",
+        payload={"ok": True},
+    )
+    assert (
+        ingest_telemetry_batch(
+            conn,
+            device_id=conn.execute("SELECT device_id FROM devices LIMIT 1;").fetchone()[0],
+            session_id=sid,
+            content_version="v1.0.0",
+            events=[old_ev],
+        )
+        == 1
+    )
+    assert purge_old_telemetry(conn, ttl_days=60, now_ts=1_750_000_010) >= 1
+
+    login_parent(client)
+    overview = client.get("/api/v1/parent/overview")
+    assert overview.status_code == 200
+    assert len(overview.json()["twins"]) == 2
+
+    csv_resp = client.get("/api/v1/parent/export?format=csv")
+    assert csv_resp.status_code == 200
+    assert "telemetry:attempt_lock1" in csv_resp.text
+
+
+def test_parent_settings_avatar_anchor_watchlist_and_asset_edge_cases(
+    client: TestClient, test_workspace: Path
+) -> None:
+    login_parent(client)
+
+    # Invalid timezone -> 400
+    assert (
+        client.post("/api/v1/parent/settings", json={"timezone": "Invalid/Zone"}).status_code
+        == 400
+    )
+
+    # Calibration mode toggle + frame checks
+    assert client.get("/api/v1/parent/calibration-frame/dev_x").status_code == 403
+    cal_on = client.post(
+        "/api/v1/parent/settings",
+        json={"calibration_mode": True, "turn_soft_cap_seconds": 900, "timezone": "Asia/Taipei"},
+    )
+    assert cal_on.status_code == 200
+    assert cal_on.json()["settings"]["calibration_mode_active"] is True
+    assert cal_on.json()["settings"]["turn_soft_cap_seconds"] == 900
+    assert client.get("/api/v1/parent/calibration-frame/dev_x").status_code == 404
+    cal_off = client.post("/api/v1/parent/settings", json={"calibration_mode": False})
+    assert cal_off.status_code == 200
+    assert cal_off.json()["settings"]["calibration_mode_active"] is False
+
+    # Enroll without vision -> 400, unknown profile -> 404
+    assert (
+        client.post(
+            "/api/v1/parent/enroll/twin_a",
+            content=make_jpeg_bytes(),
+            headers={"Content-Type": "application/octet-stream"},
+        ).status_code
+        == 400
+    )
+    assert (
+        client.post(
+            "/api/v1/parent/enroll/unknown_id",
+            content=make_jpeg_bytes(),
+            headers={"Content-Type": "application/octet-stream"},
+        ).status_code
+        == 404
+    )
+
+    # Avatar upload returns anchor & /api/v1/profiles exposes avatar_anchor
+    up = client.post(
+        "/api/v1/parent/avatar/twin_a?style=original&cx=0.45&cy=0.52&scale=1.1&rot_deg=5",
+        content=make_png_bytes(),
+        headers={"Content-Type": "application/octet-stream"},
+    )
+    assert up.status_code == 200
+    pair_device(client)
+    profs = client.get("/api/v1/profiles").json()["profiles"]
+    twin_a = next(p for p in profs if p["profile_id"] == "twin_a")
+    assert twin_a["avatar_anchor"] == {"cx": 0.45, "cy": 0.52, "scale": 1.1, "rot_deg": 5.0}
+    assert client.get("/api/v1/profiles/twin_a/avatar").status_code == 200
+    assert client.get("/api/v1/profiles/twin_b/avatar").status_code == 404
+
+    # Font-audit watchlist unwrapping if content_src/dict/polyphone_watchlist.json is wrapped
+    login_parent(client)
+    fa = client.get("/api/v1/parent/font-audit")
+    assert fa.status_code == 200
+    wl = fa.json()["watchlist"]
+    assert not (isinstance(wl, dict) and "watchlist" in wl and "schema_version" in wl)
+
+    # Parent unlock_today via API + vision_enabled=false toggle
+    un_resp = client.post(
+        "/api/v1/parent/settings",
+        json={
+            "vision_enabled": False,
+            "unlock_today": {
+                "profile_id": "twin_a",
+                "extra_active_seconds": 600,
+                "reset_cooldown": True,
+            },
+        },
+    )
+    assert un_resp.status_code == 200
+
+    # Calibration mode active + mock calibration frame returns JPEG
+    client.post("/api/v1/parent/settings", json={"calibration_mode": True})
+    app_vp = client.app.state.vision_port  # type: ignore[attr-defined]
+    app_vp.store_calibration_frame("dev_cal", make_jpeg_bytes())
+    assert app_vp.get_calibration_frame("dev_cal") is None  # NullVisionPort returns None
+
+    # ContentLoader error branches: bad SHA-256 & IVS validation
+    from app.services.content_loader import (
+        load_pack_version,
+        validate_ivs_text_against_manifest,
+    )
+
+    with pytest.raises(ValueError):
+
+        bad_missing = validate_ivs_text_against_manifest(
+            "龍\U000E01E0", {ord("波")}, {(ord("數"), 0xE01E1)}
+        )
+        assert len(bad_missing) >= 2
+        # Corrupt a tracked file to trigger SHA mismatch
+        pool_file = test_workspace / "content_packs" / "v1.0.0" / "pools" / "pool_s1_add.json"
+        orig_text = pool_file.read_text(encoding="utf-8")
+        pool_file.write_text(orig_text + " ", encoding="utf-8")
+        try:
+            load_pack_version(test_workspace / "content_packs" / "v1.0.0")
+        finally:
+            pool_file.write_text(orig_text, encoding="utf-8")
+
+    # Asset Range edge cases & HTML shells
+    r_open = client.get(
+        "/assets/v1.0.0/audio/aud_test.12345678.m4a", headers={"Range": "bytes=10-"}
+    )
+    assert r_open.status_code == 206
+    r_suffix = client.get(
+        "/assets/v1.0.0/audio/aud_test.12345678.m4a", headers={"Range": "bytes=-16"}
+    )
+    assert r_suffix.status_code == 206
+    assert len(r_suffix.content) == 16
+    assert (
+        client.get(
+            "/assets/v1.0.0/audio/aud_test.12345678.m4a", headers={"Range": "bytes=bad"}
+        ).status_code
+        == 416
+    )
+    assert (
+        client.get(
+            "/assets/v1.0.0/audio/aud_test.12345678.m4a", headers={"Range": "bytes=999999-"}
+        ).status_code
+        == 416
+    )
+    assert client.get("/assets/v1.0.0/../../etc/passwd").status_code == 404
+    assert client.get("/").status_code == 200
+    assert client.get("/parent/status").status_code == 200
+    if (Path("web/js/api_client.js")).is_file():
+        js_r = client.get("/js/api_client.js")
+        assert js_r.status_code == 200
+        assert js_r.headers["cache-control"] == "no-cache"
+    if (Path("web/styles/base.css")).is_file():
+        css_r = client.get("/styles/base.css")
+        assert css_r.status_code == 200
+        assert css_r.headers["cache-control"] == "no-cache"
+
+    # Logout revokes parent_session
+    assert client.post("/api/v1/parent/logout").status_code == 200
+    assert client.get("/api/v1/parent/settings").status_code == 401
+
+
+def test_grace_settles_on_lock2_and_replay_preserves_locked_fields(
+    client: TestClient, fastapi_app: Any, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    base_ts = int(datetime(2026, 12, 27, 12, 0, tzinfo=ZoneInfo("Asia/Taipei")).timestamp())
+    monkeypatch.setattr("time.time", lambda: float(base_ts))
+
+    pair_device(client)
+    client.post(
+        "/api/v1/sessions/start",
+        json={"profile_id": "twin_a", "login_method": "fallback_tap"},
+    )
+    v = client.post("/api/v1/encounters/start", json={"stage_id": "stg_s1"}).json()["variant"]
+
+    conn: sqlite3.Connection = fastapi_app.state.learning_conn
+    ledger, _ = ensure_today_ledger(conn, "twin_a", now_ts=base_ts)
+    conn.execute(
+        "UPDATE daily_usage_ledger SET status = 'grace', turn_active_seconds = 600, "
+        "active_seconds_used = 600, grace_started_at_ts = ? "
+        "WHERE profile_id = 'twin_a' AND local_date = ?;",
+        (base_ts, ledger["local_date"]),
+    )
+
+    # Lock 1 pass during GRACE preserves ENCOUNTER
+    r1 = client.post(
+        "/api/v1/encounters/attempt",
+        json={
+            "attempt_id": "grace_q_l1",
+            "turn_seq": 1,
+            "stage_id": "stg_s1",
+            "slot_id": v["slot_id"],
+            "variant_id": v["variant_id"],
+            "lock_step": 1,
+            "answer_payload": v["payload"]["lock1_answer"],
+            "latency_ms": 400,
+        },
+    )
+    assert r1.status_code == 200
+    assert r1.json()["ui_phase"] == "ENCOUNTER"
+
+    # Lock 2 pass settles GRACE -> LOCKED + ledger_status + rest_remaining_sec, and replay matches
+    req_l2 = {
+        "attempt_id": "grace_q_l2",
+        "turn_seq": 2,
+        "stage_id": "stg_s1",
+        "slot_id": v["slot_id"],
+        "variant_id": v["variant_id"],
+        "lock_step": 2,
+        "answer_payload": v["payload"]["lock2_answer"],
+        "latency_ms": 500,
+    }
+    r2 = client.post("/api/v1/encounters/attempt", json=req_l2)
+    r2_replay = client.post("/api/v1/encounters/attempt", json=req_l2)
+    assert r2.status_code == 200
+    data2 = r2.json()
+    assert data2 == r2_replay.json()
+    assert data2["ui_phase"] == "LOCKED"
+    assert data2["ledger_status"] == "turn_cooldown"
+    assert data2["rest_remaining_sec"] > 0

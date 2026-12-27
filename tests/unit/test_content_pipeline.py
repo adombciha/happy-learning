@@ -1,0 +1,692 @@
+"""Unit tests for M2 offline content pipeline, BpmfIVS validation, and mock TTS."""
+
+from __future__ import annotations
+
+import copy
+import io
+import json
+import math
+import shutil
+import struct
+import subprocess
+import sys
+import wave
+import zipfile
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+from scripts.fetch_assets import compute_sha256, download_with_verify, fetch_from_manifest
+from tools import build_audio_gemini, build_pack
+from tools.build_audio_gemini import (
+    AudioBuildError,
+    build_audio_assets,
+    collect_audio_cues,
+    compute_tts_cache_key,
+    generate_gemini_tts_audio,
+    probe_audio_duration_ms,
+    synthesize_mock_silence_m4a,
+    transcode_tts_to_m4a,
+)
+from tools.build_pack import (
+    PackBuildError,
+    build_content_pack,
+    rollback_active_pack,
+    verify_pack_integrity,
+)
+from tools.compile_bpmf_font import (
+    BpmfValidationError,
+    collect_and_validate_pack_texts,
+    compile_bpmf_font,
+    count_visible_chars,
+    load_bpmfvs_map,
+    load_polyphone_watchlist,
+    validate_ivs_text,
+    verify_woff2_cmap,
+)
+from tools.expand_and_validate import (
+    ContentValidationError,
+    expand_and_validate_all,
+    lint_role_callsign,
+    validate_math_variant,
+)
+from tools.generate_placeholder_assets import generate_all_placeholders
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+CONTENT_SRC = REPO_ROOT / "content_src"
+WORLD_DIR = REPO_ROOT / "world_registry"
+
+
+def test_expand_and_validate_all_13_templates_and_boss_convergence() -> None:
+    expanded = expand_and_validate_all(CONTENT_SRC, WORLD_DIR)
+    stages = expanded["curriculum_graph"]["stages"]
+    assert len(stages) == 5
+    assert len(expanded["pools"]) == 13
+    assert len(expanded["slots"]) == 15
+
+    # S4 must include math bar-compare and ethics_eco_01
+    s4 = next(s for s in stages if s["stage_id"] == "stg_math_cmp_eco_004")
+    s4_pools = {slot["pool_ref"] for slot in s4["slots"]}
+    assert {"pool_s4_01", "pool_s4_02", "pool_ethics_eco_01"}.issubset(s4_pools)
+
+    # S5 must have 4 boss_armor slots with recharge_pool_ref
+    s5 = next(s for s in stages if s["stage_id"] == "stg_math_boss_005")
+    armor_slots = [slot for slot in s5["slots"] if slot["slot_kind"] == "boss_armor"]
+    assert len(armor_slots) == 4
+    assert all(slot["recharge_pool_ref"] for slot in armor_slots)
+
+    # Every math pool has >= 4 variants with unique canonical_signatures
+    for pool_id, pool in expanded["pools"].items():
+        if pool["interaction_type"] == "two_lock_math_v1":
+            assert len(pool["variants"]) >= 4, pool_id
+            sigs = [
+                (v["canonical_signature"][0], tuple(v["canonical_signature"][1]))
+                for v in pool["variants"]
+            ]
+            assert len(set(sigs)) == len(sigs), f"Duplicate signature in {pool_id}"
+
+
+def test_four_way_consistency_negative_cases() -> None:
+    expanded = expand_and_validate_all(CONTENT_SRC, WORLD_DIR)
+    sample = copy.deepcopy(expanded["pools"]["pool_s2_01"]["variants"][0])
+
+    # Break (b) en_text number mismatch
+    bad_en = copy.deepcopy(sample)
+    bad_en["payload"]["en_text"] = "99 treats and 5 treats altogether."
+    with pytest.raises(ContentValidationError, match="4-way mismatch en_text"):
+        validate_math_variant(bad_en, singular="treat", plural="treats")
+
+    # Break (c) zh_tw number mismatch
+    bad_zh = copy.deepcopy(sample)
+    bad_zh["payload"]["zh_tw"] = "99個餅乾和5個餅乾，一共有幾個？"
+    with pytest.raises(ContentValidationError, match="4-way mismatch zh_tw"):
+        validate_math_variant(bad_zh, singular="treat", plural="treats")
+
+    # Break (d) visual_groups mismatch
+    bad_vg = copy.deepcopy(sample)
+    bad_vg["payload"]["visual_groups"] = [1, 1]
+    with pytest.raises(ContentValidationError, match="4-way mismatch visual_groups"):
+        validate_math_variant(bad_vg, singular="treat", plural="treats")
+
+
+def test_role_callsign_linter_positive_and_negative() -> None:
+    lint_role_callsign("Captain calling! Patrol Cat, go!", context="positive_test")
+    lint_role_callsign("Great job, Eco Cat!", context="positive_test")
+
+    for forbidden in ("Milo", "Bobo", "Akamaru", "Yaya", "Chase"):
+        with pytest.raises(ContentValidationError, match="Role-Callsign Linter"):
+            lint_role_callsign(f"Captain calling! {forbidden}, go!", context="negative_test")
+
+
+def test_bpmf_ivs_validation_and_negative_cases(tmp_path: Path) -> None:
+    dict_dir = CONTENT_SRC / "dict"
+    bpmfvs_map = load_bpmfvs_map(dict_dir)
+    watchlist = load_polyphone_watchlist(dict_dir)
+
+    # Full pack & world_registry passes
+    base_cps, ivs_pairs = collect_and_validate_pack_texts(
+        content_src_dir=CONTENT_SRC,
+        world_dir=WORLD_DIR,
+    )
+    assert len(base_cps) > 100
+    assert (ord("長"), 0xE01E1) in ivs_pairs
+    assert (ord("數"), 0xE01E1) in ivs_pairs
+
+    # Visible char count ignores IVS and punctuation
+    assert count_visible_chars("隊長\U000e01e1呼叫！小貓出發！") == 8
+
+    # Negative 1: unmarked watchlist polyphone outside safe words
+    with pytest.raises(BpmfValidationError, match="Unmarked watchlist polyphone"):
+        validate_ivs_text(
+            "你來幫我數餅乾！",
+            context="neg_polyphone",
+            bpmfvs_map=bpmfvs_map,
+            watchlist=watchlist,
+            enforce_visible_len=True,
+        )
+
+    # Negative 2: U+E01E0 hide-only misuse in ivs_required text
+    with pytest.raises(BpmfValidationError, match="U\\+E01E0 hide-only selector misuse"):
+        validate_ivs_text(
+            "隊長\U000e01e0呼叫！小貓出發！",
+            context="neg_e01e0_text",
+            bpmfvs_map=bpmfvs_map,
+            watchlist=watchlist,
+            enforce_visible_len=True,
+            zh_display_mode="ivs_required",
+        )
+
+    # Negative 3: U+E01E0 mapped in bpmfvs_map.json
+    bad_dict_dir = tmp_path / "dict"
+    shutil.copytree(dict_dir, bad_dict_dir)
+    bad_map = json.loads((bad_dict_dir / "bpmfvs_map.json").read_text(encoding="utf-8"))
+    bad_map["數"]["ㄕㄨˋ"] = "E01E0"
+    (bad_dict_dir / "bpmfvs_map.json").write_text(json.dumps(bad_map), encoding="utf-8")
+    with pytest.raises(BpmfValidationError, match="U\\+E01E0 hide-only"):
+        load_bpmfvs_map(bad_dict_dir)
+
+    # Negative 4: visible character count < 6 or > 10
+    with pytest.raises(BpmfValidationError, match="Visible char count"):
+        validate_ivs_text(
+            "小貓出發！",
+            context="neg_short",
+            bpmfvs_map=bpmfvs_map,
+            watchlist=watchlist,
+            enforce_visible_len=True,
+        )
+
+
+def test_woff2_fallback_stub_and_missing_format14_pair(tmp_path: Path) -> None:
+    pytest.importorskip("fontTools")
+    from fontTools.ttLib import TTFont
+
+    font_out_dir = tmp_path / "font_out"
+    meta = compile_bpmf_font(
+        output_dir=font_out_dir,
+        content_src_dir=CONTENT_SRC,
+        world_dir=WORLD_DIR,
+        font_ttf_path=tmp_path / "nonexistent.ttf",
+        strict=False,
+    )
+    assert meta["font_source"] == "fallback_stub"
+    assert meta["ivs_verified"] is False
+    woff2_path = font_out_dir / meta["font_file"]
+    assert woff2_path.is_file()
+
+    tt_ok = TTFont(str(woff2_path))
+    assert "glyf" in tt_ok and len(tt_ok.getTableData("glyf")) > 0
+    tt_ok.close()
+
+    # Negative: missing Format 14 pair must fail verify_woff2_cmap
+    missing_pair_list = [*[(int(b), int(i)) for b, i in meta["ivs_pairs"]], (0x4E00, 0xE01E5)]
+    with pytest.raises(BpmfValidationError, match="cmap Format 14 missing"):
+        verify_woff2_cmap(woff2_path, meta["base_codepoints"], missing_pair_list)
+
+    # Negative: removing Format 14 subtable completely must fail
+    broken_woff2 = tmp_path / "broken.woff2"
+    tt = TTFont(str(woff2_path))
+    tt["cmap"].tables = [t for t in tt["cmap"].tables if t.format != 14]
+    tt.flavor = "woff2"
+    tt.save(str(broken_woff2))
+    tt.close()
+    with pytest.raises(BpmfValidationError, match="missing cmap Format 14"):
+        verify_woff2_cmap(
+            broken_woff2,
+            meta["base_codepoints"],
+            [(int(b), int(i)) for b, i in meta["ivs_pairs"]],
+        )
+
+    # --strict without BpmfGenSenRounded-Regular.ttf must fail
+    with pytest.raises(FileNotFoundError, match="fetch_assets"):
+        compile_bpmf_font(
+            output_dir=font_out_dir,
+            content_src_dir=CONTENT_SRC,
+            world_dir=WORLD_DIR,
+            font_ttf_path=tmp_path / "nonexistent.ttf",
+            strict=True,
+        )
+
+
+def test_placeholder_assets_and_fetch_manifest(tmp_path: Path) -> None:
+    tmp_world = tmp_path / "world_registry"
+    shutil.copytree(WORLD_DIR, tmp_world)
+    written = generate_all_placeholders(tmp_world)
+    assert len(written) >= 25
+    assert (tmp_world / "assets" / "characters" / "patrol_blue.svg").is_file()
+    assert (tmp_world / "assets" / "parts" / "hat_patrol_blue.svg").is_file()
+    assert (tmp_world / "assets" / "items" / "treat.svg").is_file()
+    assert (tmp_world / "assets" / "sfx" / "sfx_click.wav").is_file()
+
+    # Check assets_manifest dry-run reads external manifest dynamically
+    manifest_results = fetch_from_manifest(
+        CONTENT_SRC / "assets_manifest.json",
+        root_dir=tmp_path,
+        with_vision=True,
+        dry_run=True,
+    )
+    asset_names = {entry["asset"] for entry in manifest_results}
+    assert {"bpmf_font", "vision:yunet", "vision:sface", "vision:landmarker"}.issubset(asset_names)
+    assert compute_sha256(CONTENT_SRC / "assets_manifest.json")
+
+
+def test_mock_silence_audio_and_cache_keys(tmp_path: Path) -> None:
+    if shutil.which("ffmpeg") is None or shutil.which("ffprobe") is None:
+        pytest.skip("ffmpeg/ffprobe not installed")
+
+    expanded = expand_and_validate_all(CONTENT_SRC, WORLD_DIR)
+    cues = collect_audio_cues(expanded)
+    assert "aud_dispatch_s1_01" in cues
+    assert "aud_victory_s5_01" in cues
+    assert "aud_eco_question_01" in cues
+
+    k1 = compute_tts_cache_key("Hello!", model="m1", voice="v1", prompt_version="v1")
+    k2 = compute_tts_cache_key("Hello!", model="m2", voice="v1", prompt_version="v1")
+    assert k1 != k2
+
+    sample_m4a = tmp_path / "sample.m4a"
+    dur_ms = synthesize_mock_silence_m4a("Captain calling! Patrol Cat, go!", sample_m4a)
+    assert 400 <= dur_ms <= 6000
+    assert probe_audio_duration_ms(sample_m4a) == dur_ms
+
+
+def test_mock_silence_full_pack_build_and_rollback(tmp_path: Path) -> None:
+    pytest.importorskip("fontTools")
+    if shutil.which("ffmpeg") is None or shutil.which("ffprobe") is None:
+        pytest.skip("ffmpeg/ffprobe not installed")
+
+    packs_dir = tmp_path / "content_packs"
+    cache_dir = tmp_path / "tts_cache"
+    res1 = build_content_pack(
+        "v1.0.0",
+        content_src_dir=CONTENT_SRC,
+        world_dir=WORLD_DIR,
+        packs_dir=packs_dir,
+        cache_dir=cache_dir,
+        font_ttf_path=tmp_path / "missing.ttf",
+        mock_silence=True,
+    )
+    assert res1["pack_version"] == "v1.0.0"
+    active_ptr = json.loads((packs_dir / "active_pack.json").read_text(encoding="utf-8"))
+    assert active_ptr["active_version"] == "v1.0.0"
+
+    manifest = verify_pack_integrity(packs_dir / "v1.0.0")
+    assert manifest["pack_version"] == "v1.0.0"
+    assert (packs_dir / "v1.0.0" / "audio_manifest.json").is_file()
+
+    # Build v1.0.1 and then rollback to v1.0.0
+    build_content_pack(
+        "v1.0.1",
+        content_src_dir=CONTENT_SRC,
+        world_dir=WORLD_DIR,
+        packs_dir=packs_dir,
+        cache_dir=cache_dir,
+        font_ttf_path=tmp_path / "missing.ttf",
+        mock_silence=True,
+    )
+    assert json.loads((packs_dir / "active_pack.json").read_text())["active_version"] == "v1.0.1"
+
+    rollback_active_pack("v1.0.0", packs_dir=packs_dir)
+    assert json.loads((packs_dir / "active_pack.json").read_text())["active_version"] == "v1.0.0"
+
+    # CLI entrypoint --version and --rollback
+    rc_build = build_pack.main(
+        [
+            "--version",
+            "v1.0.2",
+            "--mock-silence",
+            "--content-src",
+            str(CONTENT_SRC),
+            "--world-dir",
+            str(WORLD_DIR),
+            "--packs-dir",
+            str(packs_dir),
+            "--cache-dir",
+            str(cache_dir),
+            "--font-ttf",
+            str(tmp_path / "missing.ttf"),
+        ]
+    )
+    assert rc_build == 0
+    assert json.loads((packs_dir / "active_pack.json").read_text())["active_version"] == "v1.0.2"
+
+    rc_rb = build_pack.main(["--rollback", "v1.0.0", "--packs-dir", str(packs_dir)])
+    assert rc_rb == 0
+    assert json.loads((packs_dir / "active_pack.json").read_text())["active_version"] == "v1.0.0"
+
+
+def test_build_pack_integrity_and_rollback_errors(tmp_path: Path) -> None:
+    pytest.importorskip("fontTools")
+    if shutil.which("ffmpeg") is None or shutil.which("ffprobe") is None:
+        pytest.skip("ffmpeg/ffprobe not installed")
+
+    packs_dir = tmp_path / "content_packs"
+    with pytest.raises(PackBuildError, match="Invalid pack version"):
+        build_content_pack("1.0.0", packs_dir=packs_dir, mock_silence=True)
+
+    with pytest.raises(PackBuildError, match="does not exist"):
+        rollback_active_pack("v9.9.9", packs_dir=packs_dir)
+
+    with pytest.raises(PackBuildError, match="Missing manifest.json"):
+        verify_pack_integrity(tmp_path / "empty_pack")
+
+    build_content_pack(
+        "v1.0.0",
+        content_src_dir=CONTENT_SRC,
+        world_dir=WORLD_DIR,
+        packs_dir=packs_dir,
+        cache_dir=tmp_path / "cache",
+        font_ttf_path=tmp_path / "missing.ttf",
+        mock_silence=True,
+    )
+    pack_dir = packs_dir / "v1.0.0"
+    manifest = json.loads((pack_dir / "manifest.json").read_text(encoding="utf-8"))
+
+    # Corrupt a pool file -> SHA mismatch
+    first_pool = next(p for p in manifest["files_sha256"] if p.startswith("pools/"))
+    (pack_dir / first_pool).write_text("{}", encoding="utf-8")
+    with pytest.raises(PackBuildError, match="SHA-256 mismatch"):
+        verify_pack_integrity(pack_dir)
+
+    # Delete that pool file -> missing pack file
+    (pack_dir / first_pool).unlink()
+    with pytest.raises(PackBuildError, match="Missing pack file"):
+        verify_pack_integrity(pack_dir)
+
+    # Corrupt font file -> font SHA mismatch; delete -> missing font file
+    font_path = pack_dir / manifest["font_file"]
+    font_path.write_bytes(b"corrupt")
+    with pytest.raises(PackBuildError, match="Font SHA-256 mismatch"):
+        verify_pack_integrity(pack_dir)
+    font_path.unlink()
+    with pytest.raises(PackBuildError, match="Missing font file"):
+        verify_pack_integrity(pack_dir)
+
+
+def test_micro_comic_payload_panels_ivs_validated() -> None:
+    expanded = expand_and_validate_all(CONTENT_SRC, WORLD_DIR)
+    bad_expanded = copy.deepcopy(expanded)
+    eco_var = bad_expanded["pools"]["pool_ethics_eco_01"]["variants"][0]
+    eco_var["payload"]["panels"][0]["cue"]["transcript"]["zh_tw"]["ivs"] = "你來幫我數餅乾！"
+    with pytest.raises(BpmfValidationError, match="Unmarked watchlist polyphone"):
+        collect_and_validate_pack_texts(
+            content_src_dir=CONTENT_SRC,
+            world_dir=WORLD_DIR,
+            expanded=bad_expanded,
+        )
+
+
+def _make_wav_bytes(duration_sec: float = 1.0, sample_rate: int = 24000) -> bytes:
+    buf = io.BytesIO()
+    num_samples = int(sample_rate * duration_sec)
+    samples = [
+        int(8000 * math.sin(2.0 * math.pi * 440.0 * (i / sample_rate)))
+        for i in range(num_samples)
+    ]
+    with wave.open(buf, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sample_rate)
+        wf.writeframes(struct.pack(f"<{num_samples}h", *samples))
+    return buf.getvalue()
+
+
+def test_build_audio_gemini_cache_retry_transcode_and_bounds(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    if shutil.which("ffmpeg") is None or shutil.which("ffprobe") is None:
+        pytest.skip("ffmpeg/ffprobe not installed")
+
+    # Conflicting asset_id text error
+    bad_exp = {
+        "pools": {},
+        "mission_dispatch": {
+            "b1": {
+                "dispatch_cue": {
+                    "audio": {"asset_id": "aud_same", "locale": "en-US"},
+                    "transcript": {"en": "First cue."},
+                },
+                "victory_cue": {
+                    "audio": {"asset_id": "aud_same", "locale": "en-US"},
+                    "transcript": {"en": "Second cue."},
+                },
+            }
+        },
+    }
+    with pytest.raises(AudioBuildError, match="Conflicting text"):
+        collect_audio_cues(bad_exp)
+
+    # Probe bounds errors: empty file & out-of-range durations
+    empty_file = tmp_path / "empty.m4a"
+    empty_file.write_bytes(b"")
+    with pytest.raises(AudioBuildError, match="missing or empty"):
+        probe_audio_duration_ms(empty_file)
+
+    short_m4a = tmp_path / "short.m4a"
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-v",
+            "error",
+            "-f",
+            "lavfi",
+            "-i",
+            "anullsrc=r=48000:cl=mono",
+            "-t",
+            "0.15",
+            "-c:a",
+            "aac",
+            str(short_m4a),
+        ],
+        check=True,
+    )
+    with pytest.raises(AudioBuildError, match="out of bounds"):
+        probe_audio_duration_ms(short_m4a)
+
+    # Missing / empty API key & missing model checks in live mode
+    minimal_exp = {
+        "pools": {},
+        "mission_dispatch": {
+            "b1": {
+                "dispatch_cue": {
+                    "audio": {"asset_id": "aud_test_01", "locale": "en-US", "duration_ms": 0},
+                    "transcript": {"en": "Captain calling! Patrol Cat, go!"},
+                },
+                "victory_cue": {
+                    "audio": {"asset_id": "aud_test_02", "locale": "en-US", "duration_ms": 0},
+                    "transcript": {"en": "Great job, Patrol Cat!"},
+                },
+            }
+        },
+    }
+    with pytest.raises(AudioBuildError, match="GEMINI_API_KEY_FILE"):
+        build_audio_assets(
+            minimal_exp,
+            output_dir=tmp_path / "no_key",
+            cache_dir=tmp_path / "cache",
+            mock_silence=False,
+            api_key_file=tmp_path / "missing.key",
+            model="test-model",
+        )
+
+    key_file = tmp_path / "gemini.key"
+    key_file.write_text("", encoding="utf-8")
+    with pytest.raises(AudioBuildError, match="Empty API key"):
+        build_audio_assets(
+            minimal_exp,
+            output_dir=tmp_path / "empty_key",
+            cache_dir=tmp_path / "cache",
+            mock_silence=False,
+            api_key_file=key_file,
+            model="test-model",
+        )
+
+    key_file.write_text("dummy-test-key", encoding="utf-8")
+    with pytest.raises(AudioBuildError, match="GEMINI_TTS_MODEL"):
+        build_audio_assets(
+            minimal_exp,
+            output_dir=tmp_path / "no_model",
+            cache_dir=tmp_path / "cache",
+            mock_silence=False,
+            api_key_file=key_file,
+            model="",
+        )
+
+    # Mock google.genai Client with 2x HTTP 429 retries then valid WAV payload
+    wav_bytes = _make_wav_bytes(1.2)
+    attempts = {"count": 0}
+    sleeps: list[float] = []
+
+    class _RateLimitError(RuntimeError):
+        status_code = 429
+
+    class _FakeModels:
+        def generate_content(self, **kwargs: object) -> object:
+            attempts["count"] += 1
+            if attempts["count"] <= 2:
+                raise _RateLimitError("429 Resource Exhausted")
+            part = SimpleNamespace(
+                inline_data=SimpleNamespace(data=wav_bytes, mime_type="audio/wav")
+            )
+            return SimpleNamespace(
+                candidates=[SimpleNamespace(content=SimpleNamespace(parts=[part]))]
+            )
+
+    class _FakeClient:
+        def __init__(self, api_key: str) -> None:
+            assert api_key == "dummy-test-key"
+            self.models = _FakeModels()
+
+    fake_types = SimpleNamespace(
+        SpeechConfig=lambda **kw: kw,
+        VoiceConfig=lambda **kw: kw,
+        PrebuiltVoiceConfig=lambda **kw: kw,
+        GenerateContentConfig=lambda **kw: kw,
+    )
+    fake_genai = SimpleNamespace(Client=_FakeClient, types=fake_types)
+    fake_google = SimpleNamespace(genai=fake_genai)
+    monkeypatch.setitem(sys.modules, "google", fake_google)
+    monkeypatch.setitem(sys.modules, "google.genai", fake_genai)
+    monkeypatch.setitem(sys.modules, "google.genai.types", fake_types)
+
+    raw_out, mime = generate_gemini_tts_audio(
+        "Hello!",
+        api_key="dummy-test-key",
+        model="dyn-tts-model",
+        voice="dyn-voice",
+        prompt_version="v1",
+        sleep_fn=sleeps.append,
+    )
+    assert raw_out == wav_bytes
+    assert mime == "audio/wav"
+    assert sleeps == [1.0, 2.0]
+
+    # Transcode WAV -> M4A via ffmpeg atempo=0.85 + loudnorm + ffprobe
+    transcoded = tmp_path / "transcoded.m4a"
+    t_ms = transcode_tts_to_m4a(wav_bytes, "audio/wav", transcoded)
+    assert 1000 <= t_ms <= 2000
+
+    # Full build_audio_assets live cache miss -> cache hit with human_verified preserved
+    attempts["count"] = 0
+    monkeypatch.setattr(
+        build_audio_gemini,
+        "generate_gemini_tts_audio",
+        lambda *args, **kwargs: (
+            attempts.__setitem__("count", attempts["count"] + 1) or (wav_bytes, "audio/wav")
+        ),
+    )
+    cache_dir = tmp_path / "live_cache"
+    manifest1 = build_audio_assets(
+        minimal_exp,
+        output_dir=tmp_path / "live_out_1",
+        cache_dir=cache_dir,
+        mock_silence=False,
+        api_key_file=key_file,
+        model="dyn-tts-model",
+        voice="dyn-voice",
+        prompt_version="v1",
+    )
+    assert attempts["count"] == 2
+    assert len(manifest1["files"]) == 2
+    assert minimal_exp["mission_dispatch"]["b1"]["dispatch_cue"]["audio"]["duration_ms"] > 0
+
+    # Mark one cached metadata file as human_verified=True and confirm cache hit skips TTS call
+    k1 = compute_tts_cache_key(
+        "Captain calling! Patrol Cat, go!",
+        model="dyn-tts-model",
+        voice="dyn-voice",
+        prompt_version="v1",
+        mock_silence=False,
+    )
+    meta_path = cache_dir / f"{k1}.json"
+    meta_obj = json.loads(meta_path.read_text(encoding="utf-8"))
+    meta_obj["human_verified"] = True
+    meta_path.write_text(json.dumps(meta_obj), encoding="utf-8")
+
+    manifest2 = build_audio_assets(
+        minimal_exp,
+        output_dir=tmp_path / "live_out_2",
+        cache_dir=cache_dir,
+        mock_silence=False,
+        strict=True,
+        api_key_file=key_file,
+        model="dyn-tts-model",
+        voice="dyn-voice",
+        prompt_version="v1",
+    )
+    assert attempts["count"] == 2  # Cache hit: zero new TTS calls
+    assert manifest2["files"]["aud_test_01"]["human_verified"] is True
+    assert manifest2["files"]["aud_test_02"]["human_verified"] is False
+
+
+def test_fetch_assets_zip_member_and_errors(tmp_path: Path) -> None:
+    payload = b"fake-bpmf-ttf-bytes-for-zip-extraction"
+    archive_path = tmp_path / "font_release.zip"
+    with zipfile.ZipFile(archive_path, "w") as zf:
+        zf.writestr("BpmfGenSenRounded-R.ttf", payload)
+        zf.writestr("LICENSE.txt", b"OFL-1.1")
+
+    expected_sha = compute_sha256(archive_path)
+    assert expected_sha
+
+    dest = tmp_path / "out" / "BpmfGenSenRounded-Regular.ttf"
+    res = download_with_verify(
+        archive_path.as_uri(),
+        dest,
+        zip_member="BpmfGenSenRounded-R.ttf",
+    )
+    assert res["status"] == "downloaded"
+    assert dest.read_bytes() == payload
+    assert not dest.with_name(f".{dest.name}.zip.tmp").exists()
+
+    # SHA-256 match on cached file
+    cached = download_with_verify(
+        archive_path.as_uri(),
+        dest,
+        expected_sha256=res["sha256"],
+        zip_member="BpmfGenSenRounded-R.ttf",
+    )
+    assert cached["status"] == "cached"
+
+    # Missing zip member raises ValueError and cleans temp archive
+    missing_dest = tmp_path / "out" / "missing.ttf"
+    with pytest.raises(ValueError, match="not found in archive"):
+        download_with_verify(
+            archive_path.as_uri(),
+            missing_dest,
+            zip_member="DoesNotExist.ttf",
+        )
+    assert not missing_dest.exists()
+    assert not missing_dest.with_name(f".{missing_dest.name}.zip.tmp").exists()
+
+    # Path traversal member rejected before download
+    with pytest.raises(ValueError, match="Unsafe zip_member"):
+        download_with_verify(
+            archive_path.as_uri(),
+            missing_dest,
+            zip_member="../evil.ttf",
+        )
+
+    # Dry-run via manifest preserves zip_member metadata
+    manifest_file = tmp_path / "manifest.json"
+    manifest_file.write_text(
+        json.dumps(
+            {
+                "core_assets": {
+                    "bpmf_font": {
+                        "target_path": "fonts/font.ttf",
+                        "url": archive_path.as_uri(),
+                        "zip_member": "BpmfGenSenRounded-R.ttf",
+                    }
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    dry = fetch_from_manifest(manifest_file, root_dir=tmp_path, dry_run=True)
+    assert dry[0]["zip_member"] == "BpmfGenSenRounded-R.ttf"
+    live = fetch_from_manifest(manifest_file, root_dir=tmp_path)
+    assert live[0]["status"] == "downloaded"
+    assert (tmp_path / "fonts" / "font.ttf").read_bytes() == payload

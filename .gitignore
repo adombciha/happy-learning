@@ -22,8 +22,10 @@ certs/
 .env.*
 !.env.example
 
-# Child enrollment photos, local swappable custom media, and downloaded CV/TTS models
-assets/local_override/
+# Child enrollment photos, local swappable custom media, build outputs/caches, and downloaded CV/TTS models
+content_src/fonts/*.ttf
+content_packs/
+build_cache/
 world_registry/local/
 models/
 *.onnx
@@ -34,6 +36,10 @@ models/
 venv/
 __pycache__/
 *.py[cod]
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/

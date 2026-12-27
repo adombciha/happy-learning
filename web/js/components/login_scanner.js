@@ -1,0 +1,193 @@
+/**
+ * Meow Quest V1 — Cat-Ear Mirror Login Scanner & 1-Tap Twin Fallback Cards
+ */
+
+import { renderPaperDollSvg } from "./paper_doll_svg.js";
+
+function esc(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function statusBadgeText(profile) {
+  const sec = Number(profile.rest_remaining_sec || 0);
+  const mins = Math.max(1, Math.ceil(sec / 60));
+  switch (profile.status) {
+    case "turn_cooldown":
+      return `換手休息中（約 ${mins} 分鐘）`;
+    case "single_rest":
+      return `護眼短休中（${sec} 秒）`;
+    case "daily_locked":
+      return "今日任務已完成，明天見！";
+    case "active_other_device":
+      return "另一台裝置遊玩中";
+    case "active_same_device":
+      return "繼續冒險";
+    default:
+      return "準備出發！";
+  }
+}
+
+export function renderLoginScanner(
+  rootEl,
+  {
+    subPhase = "SCAN", // "SCAN" | "CONFIRM" | "FALLBACK_TAP"
+    profiles = [],
+    matchedProfile = null,
+    statusMessage = "對準貓耳小鏡子，準備刷臉登入！",
+    visionEnabled = false,
+    worldManifest = {},
+    onStartScan = null,
+    onConfirmProfile = null,
+    onFallbackTap = null,
+    onShowFallback = null,
+  } = {}
+) {
+  if (!rootEl) return;
+
+  const isDisabled = (p) =>
+    p.status === "turn_cooldown" ||
+    p.status === "single_rest" ||
+    p.status === "daily_locked" ||
+    p.status === "active_other_device";
+
+  if (subPhase === "CONFIRM" && matchedProfile) {
+    rootEl.innerHTML = `
+      <section class="mq-login-wrap" data-testid="login-confirm">
+        <div class="mq-card" style="text-align:center;max-width:460px;width:100%;">
+          <div class="mq-pill" style="margin-bottom:12px;">喵喵樹屋基地報到</div>
+          <h1 style="margin:0 0 12px;">歡迎 ${esc(matchedProfile.display_name)} 隊長！</h1>
+          <div id="confirm-doll-slot" style="display:flex;justify-content:center;margin:8px 0 16px;"></div>
+          <div class="mq-row" style="justify-content:center;">
+            <button type="button" id="btn-confirm-go" class="mq-btn mq-btn-primary" data-testid="btn-confirm-go">
+              點一下出發！
+            </button>
+            <button type="button" id="btn-not-me" class="mq-btn mq-btn-secondary" data-testid="btn-not-me">
+              換人登入
+            </button>
+          </div>
+        </div>
+      </section>
+    `;
+    const dollSlot = rootEl.querySelector("#confirm-doll-slot");
+    renderPaperDollSvg(dollSlot, {
+      profile: matchedProfile,
+      equippedParts: matchedProfile.equipped_parts || {},
+      avatarPartsCatalog: worldManifest.avatar_parts || {},
+      charactersCatalog: worldManifest.characters || {},
+      worldSha8: worldManifest.world_assets_sha8 || "",
+      size: 200,
+    });
+    rootEl.querySelector("#btn-confirm-go")?.addEventListener("pointerup", () => {
+      onConfirmProfile?.(matchedProfile);
+    });
+    rootEl.querySelector("#btn-not-me")?.addEventListener("pointerup", () => {
+      onShowFallback?.();
+    });
+    return;
+  }
+
+  const showFallbackGrid = subPhase === "FALLBACK_TAP" || !visionEnabled;
+
+  rootEl.innerHTML = `
+    <section class="mq-login-wrap" data-testid="login-screen">
+      <div class="mq-card" style="text-align:center;max-width:740px;width:100%;">
+        <div class="mq-pill" style="margin-bottom:10px;">Cat Tree HQ 貓貓救援大冒險</div>
+        <h1 style="margin:4px 0 8px;">${showFallbackGrid ? "點選你的救援隊員頭像" : "貓耳小鏡子刷臉登入"}</h1>
+        <p style="margin:0 0 18px;color:var(--ink-muted);font-weight:700;" data-testid="login-status-msg">
+          ${esc(statusMessage)}
+        </p>
+
+        ${
+          subPhase === "SCAN"
+            ? `
+          <div style="display:flex;flex-direction:column;align-items:center;gap:16px;margin-bottom:18px;">
+            <div class="mq-cat-mirror" aria-label="貓耳刷臉掃描框">
+              <svg viewBox="0 0 240 240" width="240" height="240">
+                <polygon points="40,86 58,18 104,58" fill="#FF8C42" stroke="#D96922" stroke-width="5" stroke-linejoin="round" />
+                <polygon points="200,86 182,18 136,58" fill="#FF8C42" stroke="#D96922" stroke-width="5" stroke-linejoin="round" />
+                <circle cx="120" cy="128" r="78" fill="#FFF9EE" stroke="#FF8C42" stroke-width="6" stroke-dasharray="10 8" />
+                <circle cx="94" cy="120" r="8" fill="#3A2C22" />
+                <circle cx="146" cy="120" r="8" fill="#3A2C22" />
+                <path d="M104,146 Q120,160 136,146" fill="none" stroke="#3A2C22" stroke-width="5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="mq-row" style="justify-content:center;">
+              <button type="button" id="btn-start-mission" class="mq-btn mq-btn-primary" data-testid="btn-start-mission">
+                開始救援任務
+              </button>
+              <button type="button" id="btn-manual-fallback" class="mq-btn mq-btn-secondary" data-testid="btn-manual-fallback">
+                改用頭像登入
+              </button>
+            </div>
+          </div>
+        `
+            : ""
+        }
+
+        ${
+          showFallbackGrid
+            ? `
+          <div class="mq-twin-grid" data-testid="fallback-twin-grid">
+            ${profiles
+              .map((p) => {
+                const disabled = isDisabled(p);
+                return `
+                <button
+                  type="button"
+                  class="mq-twin-card"
+                  data-profile-id="${esc(p.profile_id)}"
+                  data-disabled="${disabled ? "true" : "false"}"
+                  data-testid="twin-login-${esc(p.profile_id)}"
+                  ${disabled ? "disabled" : ""}
+                >
+                  <div class="mq-twin-doll" data-doll-for="${esc(p.profile_id)}"></div>
+                  <div style="font-size:1.4rem;font-weight:900;color:${esc(p.theme_color || "#3A2C22")};">
+                    ${esc(p.display_name)}
+                  </div>
+                  <div class="mq-pill">${esc(statusBadgeText(p))}</div>
+                </button>
+              `;
+              })
+              .join("")}
+          </div>
+        `
+            : ""
+        }
+      </div>
+    </section>
+  `;
+
+  if (subPhase === "SCAN") {
+    rootEl.querySelector("#btn-start-mission")?.addEventListener("pointerup", () => {
+      onStartScan?.();
+    });
+    rootEl.querySelector("#btn-manual-fallback")?.addEventListener("pointerup", () => {
+      onShowFallback?.();
+    });
+  }
+
+  if (showFallbackGrid) {
+    for (const p of profiles) {
+      const slot = rootEl.querySelector(`[data-doll-for="${CSS.escape(p.profile_id)}"]`);
+      renderPaperDollSvg(slot, {
+        profile: p,
+        equippedParts: p.equipped_parts || {},
+        avatarPartsCatalog: worldManifest.avatar_parts || {},
+        charactersCatalog: worldManifest.characters || {},
+        worldSha8: worldManifest.world_assets_sha8 || "",
+        size: 132,
+      });
+
+      const btn = rootEl.querySelector(`[data-profile-id="${CSS.escape(p.profile_id)}"]`);
+      if (btn && !isDisabled(p)) {
+        btn.addEventListener("pointerup", () => {
+          onFallbackTap?.(p);
+        });
+      }
+    }
+  }
+}

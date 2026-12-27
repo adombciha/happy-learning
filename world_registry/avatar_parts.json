@@ -1,0 +1,58 @@
+{
+  "badge_rookie": {
+    "part_id": "badge_rookie",
+    "layer": "chest_badge",
+    "name_zh": "新兵小徽章",
+    "name_ivs": "新兵小徽章",
+    "asset_path": "parts/badge_rookie.svg",
+    "unlock_stage_id": "stg_math_addsub10_001"
+  },
+  "hat_patrol_blue": {
+    "part_id": "hat_patrol_blue",
+    "layer": "headgear",
+    "name_zh": "偵探小藍帽",
+    "name_ivs": "偵探小藍帽",
+    "asset_path": "parts/hat_patrol_blue.svg",
+    "unlock_stage_id": "stg_math_add20_002"
+  },
+  "goggles_fire_red": {
+    "part_id": "goggles_fire_red",
+    "layer": "eyewear",
+    "name_zh": "消防護目鏡",
+    "name_ivs": "消防護目鏡",
+    "asset_path": "parts/goggles_fire_red.svg",
+    "unlock_stage_id": "stg_math_sub20_003"
+  },
+  "vest_eco_green": {
+    "part_id": "vest_eco_green",
+    "layer": "uniform_body",
+    "name_zh": "環保小背心",
+    "name_ivs": "環保小背心",
+    "asset_path": "parts/vest_eco_green.svg",
+    "unlock_stage_id": "stg_math_cmp_eco_004"
+  },
+  "cape_eco_green": {
+    "part_id": "cape_eco_green",
+    "layer": "cape_back",
+    "name_zh": "綠葉小披風",
+    "name_ivs": "綠葉小披風",
+    "asset_path": "parts/cape_eco_green.svg",
+    "unlock_stage_id": "stg_math_cmp_eco_004"
+  },
+  "hat_gold_captain": {
+    "part_id": "hat_gold_captain",
+    "layer": "headgear",
+    "name_zh": "黃金隊長帽",
+    "name_ivs": "黃金隊長\udb40\udde1帽",
+    "asset_path": "parts/hat_gold_captain.svg",
+    "unlock_stage_id": "stg_math_boss_005"
+  },
+  "frame_rescue_cruiser": {
+    "part_id": "frame_rescue_cruiser",
+    "layer": "vehicle_frame",
+    "name_zh": "救援巡邏艦",
+    "name_ivs": "救援巡邏艦",
+    "asset_path": "parts/frame_rescue_cruiser.svg",
+    "unlock_stage_id": "stg_math_boss_005"
+  }
+}

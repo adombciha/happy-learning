@@ -1,0 +1,200 @@
+"""Session lifecycle, authoritative heartbeat billing, and gear locker routes."""
+
+from __future__ import annotations
+
+import time
+from typing import Any
+
+from fastapi import APIRouter, HTTPException, Request, Response
+
+from app.routes.deps import (
+    AuthServiceDep,
+    ContentLoaderDep,
+    DeviceDep,
+    LearningConnDep,
+    SessionDep,
+    SettingsDep,
+    VisionPortDep,
+    is_secure_cookie,
+)
+from app.schemas import (
+    AttentionState,
+    HeartbeatRequest,
+    HeartbeatResponse,
+    LockerStatusResponse,
+    SessionEndResponse,
+    SessionStartRequest,
+    SessionStartResponse,
+    UIStatus,
+)
+from app.services.auth_service import AuthError
+from app.services.encounter_service import build_stage_manifest, load_checkpoint_with_fallback
+from app.services.quota_service import (
+    QuotaError,
+    build_quota_snapshot,
+    enter_gear_locker,
+    exit_gear_locker,
+    prepare_ledger_for_session_start,
+    process_heartbeat,
+)
+
+router = APIRouter(prefix="/api/v1/sessions", tags=["sessions"])
+
+
+def _verify_session_path(session: dict[str, Any], path_session_id: str) -> None:
+    if str(session["session_id"]) != path_session_id:
+        raise HTTPException(
+            status_code=403,
+            detail="Session token does not match session_id in path.",
+        )
+
+
+@router.post("/start", response_model=SessionStartResponse)
+def start_session(
+    body: SessionStartRequest,
+    request: Request,
+    response: Response,
+    device: DeviceDep,
+    learning_conn: LearningConnDep,
+    content_loader: ContentLoaderDep,
+    auth_service: AuthServiceDep,
+    settings: SettingsDep,
+) -> SessionStartResponse:
+    """Start a child play session, enforcing cooldowns, active lease, and pack pinning."""
+    now = int(time.time())
+    if content_loader.active_pack is None:
+        raise HTTPException(status_code=503, detail="No active content pack loaded.")
+
+    try:
+        ledger, cfg = prepare_ledger_for_session_start(learning_conn, body.profile_id, now_ts=now)
+    except QuotaError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+
+    checkpoint = load_checkpoint_with_fallback(
+        learning_conn, content_loader, body.profile_id, now_ts=now
+    )
+    pinned_version = (
+        str(checkpoint["content_pack_version"])
+        if checkpoint is not None
+        else content_loader.active_pack.pack_version
+    )
+    try:
+        pinned_pack = content_loader.get_pack(pinned_version)
+    except Exception:
+        pinned_pack = content_loader.active_pack
+        pinned_version = pinned_pack.pack_version
+
+    try:
+        session_id, raw_session_token = auth_service.create_session(
+            learning_conn,
+            profile_id=body.profile_id,
+            device_id=str(device["device_id"]),
+            content_pack_version=pinned_version,
+            baseline_yaw=body.baseline_yaw,
+            baseline_pitch=body.baseline_pitch,
+            now_ts=now,
+        )
+    except AuthError as exc:
+        raise HTTPException(
+            status_code=exc.status_code, detail=exc.detail, headers=exc.headers
+        ) from exc
+
+    response.set_cookie(
+        key="session_token",
+        value=raw_session_token,
+        httponly=True,
+        samesite="lax",
+        secure=is_secure_cookie(request, settings),
+        path="/",
+    )
+
+    ui_phase: UIStatus = "ENCOUNTER" if checkpoint is not None else "STAGE_MAP"
+    stage_manifest = build_stage_manifest(learning_conn, pinned_pack, body.profile_id)
+    world_manifest = content_loader.world.to_manifest_dict()
+    quota = build_quota_snapshot(ledger, cfg, now_ts=now)
+
+    return SessionStartResponse(
+        session_id=session_id,
+        ui_phase=ui_phase,
+        checkpoint=checkpoint,
+        stage_manifest=stage_manifest,
+        world_manifest=world_manifest,
+        quota=quota,
+    )
+
+
+@router.post("/{session_id}/end", response_model=SessionEndResponse)
+def end_session(
+    session_id: str,
+    response: Response,
+    session: SessionDep,
+    learning_conn: LearningConnDep,
+    auth_service: AuthServiceDep,
+    vision_port: VisionPortDep,
+) -> SessionEndResponse:
+    """Explicitly end an active session and release its lease."""
+    _verify_session_path(session, session_id)
+    auth_service.end_session(learning_conn, session_id)
+    engine = getattr(vision_port, "engine", None)
+    if engine is not None and hasattr(engine, "clear_session"):
+        engine.clear_session(session_id)
+    response.delete_cookie(key="session_token", path="/")
+    return SessionEndResponse(session_id=session_id, status="ended")
+
+
+@router.post("/{session_id}/heartbeat", response_model=HeartbeatResponse)
+def heartbeat(
+    session_id: str,
+    body: HeartbeatRequest,
+    session: SessionDep,
+    learning_conn: LearningConnDep,
+    vision_port: VisionPortDep,
+    settings: SettingsDep,
+) -> HeartbeatResponse:
+    """Process server-authoritative active billing and deliver nudge_ready exclusively here."""
+    _verify_session_path(session, session_id)
+
+    attention_state: AttentionState = "SIGNAL_LOST"
+    engine = getattr(vision_port, "engine", None)
+    if engine is not None and hasattr(engine, "get_session_summary"):
+        summary = engine.get_session_summary(session_id)
+        last_state = summary.get("last_state")
+        if last_state in {"ENGAGED", "THINKING_DOWN", "OFF_AXIS", "AWAY", "SIGNAL_LOST"}:
+            attention_state = last_state
+
+    nudge_ready = vision_port.consume_nudge(session_id)
+
+    return process_heartbeat(
+        learning_conn,
+        session,
+        last_touch_age_sec=body.last_touch_age_sec,
+        client_state=body.client_state,
+        attention_state=attention_state,
+        nudge_ready=nudge_ready,
+        backup_dir=settings.backup_dir,
+    )
+
+
+@router.post("/{session_id}/locker/enter", response_model=LockerStatusResponse)
+def locker_enter(
+    session_id: str,
+    session: SessionDep,
+    learning_conn: LearningConnDep,
+) -> LockerStatusResponse:
+    """Enter the gear locker (max 1 visit per turn, 60s timer)."""
+    _verify_session_path(session, session_id)
+    try:
+        return enter_gear_locker(learning_conn, str(session["profile_id"]))
+    except QuotaError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+
+
+@router.post("/{session_id}/locker/exit", response_model=LockerStatusResponse)
+def locker_exit(
+    session_id: str,
+    session: SessionDep,
+    learning_conn: LearningConnDep,
+) -> LockerStatusResponse:
+    """Exit the gear locker and clear active timer."""
+    _verify_session_path(session, session_id)
+    return exit_gear_locker(learning_conn, str(session["profile_id"]))

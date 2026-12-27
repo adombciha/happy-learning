@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="芽芽">
+  <rect width="512" height="512" rx="48" fill="#FFF9EE"/>
+  <circle cx="256" cy="272" r="184" fill="#22C55E" opacity="0.16"/>
+  <!-- Cat ears -->
+  <path d="M148 212 L134 106 L224 166 Z" fill="#DCFCE7" stroke="#334155" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M156 194 L148 128 L204 168 Z" fill="#FBCFE8"/>
+  <path d="M364 212 L378 106 L288 166 Z" fill="#DCFCE7" stroke="#334155" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M356 194 L364 128 L308 168 Z" fill="#FBCFE8"/>
+  <!-- Body / collar -->
+  <path d="M154 446 Q168 352 256 352 Q344 352 358 446 Z" fill="#22C55E" stroke="#334155" stroke-width="8" stroke-linejoin="round"/>
+  <circle cx="256" cy="396" r="26" fill="#FEF08A" stroke="#334155" stroke-width="5"/>
+  <text x="256" y="405" text-anchor="middle" font-size="24" font-weight="bold" fill="#334155">E</text>
+  <!-- Head -->
+  <ellipse cx="256" cy="248" rx="122" ry="104" fill="#DCFCE7" stroke="#334155" stroke-width="8"/>
+  <!-- Eyes & rosy cheeks -->
+  <circle cx="212" cy="238" r="16" fill="#1E293B"/>
+  <circle cx="207" cy="233" r="5" fill="#FFFFFF"/>
+  <circle cx="300" cy="238" r="16" fill="#1E293B"/>
+  <circle cx="295" cy="233" r="5" fill="#FFFFFF"/>
+  <ellipse cx="182" cy="264" rx="18" ry="10" fill="#FDA4AF" opacity="0.7"/>
+  <ellipse cx="330" cy="264" rx="18" ry="10" fill="#FDA4AF" opacity="0.7"/>
+  <!-- Nose & smile -->
+  <polygon points="248,256 264,256 256,266" fill="#FB7185"/>
+  <path d="M236 276 Q246 288 256 274 Q266 288 276 276" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+  <!-- Whiskers -->
+  <path d="M132 246 L176 252 M130 268 L176 266 M380 246 L336 252 M382 268 L336 266" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+  <path d="M168 148 Q256 84 344 148 L360 170 Q256 154 152 170 Z" fill="#22C55E" stroke="#334155" stroke-width="6" stroke-linejoin="round"/><circle cx="256" cy="134" r="16" fill="#FEF08A" stroke="#334155" stroke-width="4"/>
+</svg>
