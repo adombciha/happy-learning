@@ -2,7 +2,7 @@
 
 **Language:** English | [繁體中文](README.zh-TW.md)
 
-> **Project Status:** V1 Design Proposed (remediated after full Stage 5–9 design review, pending implementation). See the full V1 design document in [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md) and the superseded historical RFC in [docs/designs/happy_learning_rpg.md](docs/designs/happy_learning_rpg.md).
+> **Project Status:** V1 Design Proposed (remediated after full Stage 5–9 design review, pending implementation). See the full V1 design document in [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md).
 
 A self-hosted, local-network learning RPG built by a parent for fraternal twin brothers in Taiwan Grade 2 who have developmental delay and ADHD—and shared openly for other parents facing similar daily study challenges.
 
@@ -79,5 +79,3 @@ Standard workbooks and mainstream kids' learning apps rarely fit children who ha
 ## Project Documents
 
 - [V1 Formal Design Document (Traditional Chinese, Proposed)](docs/designs/meow_quest_v1_design.md)
-- [RFC / Concept Brief (Traditional Chinese)](docs/designs/happy_learning_rpg.md)
-- [Working Ideation Brief](concepts_brief.md)

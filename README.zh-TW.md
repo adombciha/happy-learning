@@ -2,7 +2,7 @@
 
 **語言：** [English](README.md) | 繁體中文
 
-> **專案狀態：** V1 正式設計提案（`Proposed` — 已完成 Stage 5–9 審閱並補齊規格，待進入實作）。完整規格請見 [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md) 與歷史上游 RFC [docs/designs/happy_learning_rpg.md](docs/designs/happy_learning_rpg.md)。
+> **專案狀態：** V1 正式設計提案（`Proposed` — 已完成 Stage 5–9 審閱並補齊規格，待進入實作）。完整規格請見 [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md)。
 
 這是一套由家長自建、運行於家庭區域網路的互動學習 RPG 軟體，專為台灣國小二年級、發展遲緩且專注力不足（ADHD）的異卵雙胞胎兄弟設計，並將設計與原始碼公開，希望能幫助其他面臨相似學習與教養情境的家長。
 
@@ -79,5 +79,3 @@
 ## 專案文件
 
 - [V1 正式設計文件（繁體中文，Proposed）](docs/designs/meow_quest_v1_design.md)
-- [RFC 與架構規格（繁體中文）](docs/designs/happy_learning_rpg.md)
-- [腦力激盪概念摘要](concepts_brief.md)

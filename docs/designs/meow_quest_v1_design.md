@@ -15,7 +15,7 @@
 
 ### 與上游 RFC 的關鍵差異（Delta from Upstream RFC）
 
-上游腦力激盪文件 [happy_learning_rpg.md](./happy_learning_rpg.md) 與 [concepts_brief.md](../../concepts_brief.md) 已標記為歷史參考，現行 V1 以下表決策為準：
+相較於早期腦力激盪階段（舊草稿已移除），現行 V1 以下表決策為準：
 
 | 面向 | 上游 RFC（歷史紀錄） | 現行 V1 設計（本文件） |
 | --- | --- | --- |
@@ -458,8 +458,6 @@ flowchart TB
 
 ## Additional Resources
 
-*   歷史 RFC（已被本文件取代，僅供脈絡查閱）：[happy_learning_rpg.md](./happy_learning_rpg.md)
-*   歷史腦力激盪概念摘要（已被本文件取代）：[concepts_brief.md](../../concepts_brief.md)
 *   雙語專案說明：[README.md](../../README.md) 與 [README.zh-TW.md](../../README.zh-TW.md)
 *   開源字型與台灣詞庫依賴：[ButTaiwan/bpmfvs](https://github.com/ButTaiwan/bpmfvs)（`BpmfGenSenRounded-Regular.ttf`，OFL 1.1）、[g0v/moedict-data](https://github.com/g0v/moedict-data)（台灣教育部破音字對照）
 *   開源視覺模型：[opencv/opencv_zoo](https://github.com/opencv/opencv_zoo)（`face_detection_yunet_2023mar.onnx`、`face_recognition_sface_2021dec.onnx`）與 Google MediaPipe `face_landmarker.task`
