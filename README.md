@@ -1,0 +1,82 @@
+# Pup Quest (Happy Learning)
+
+**Language:** English | [繁體中文](README.zh-TW.md)
+
+> **Project Status:** V1 Design Proposed (under review before implementation). See the full V1 design document in [docs/designs/pup_quest_v1_design.md](docs/designs/pup_quest_v1_design.md) and the upstream RFC in [docs/designs/happy_learning_rpg.md](docs/designs/happy_learning_rpg.md).
+
+A self-hosted, local-network learning RPG built by a parent for fraternal twin brothers in Taiwan Grade 2 who have developmental delay and ADHD—and shared openly for other parents facing similar daily study challenges.
+
+---
+
+## Part 1: Background & Motivation
+
+*(Author's Note: This section outlines the initial problem context. Deeper personal notes and family background details will be expanded here to help other parents understand the real-world reasoning behind each design trade-off.)*
+
+### Why This Project Exists
+
+Standard workbooks and mainstream kids' learning apps rarely fit children who have both developmental delay and attention deficit (ADHD). In our case, the twin brothers are in Grade 2 in Taiwan and face a specific combination of learning bottlenecks:
+
+1. **Word-problem comprehension breakdown**: They can already do basic addition and subtraction and read short 6–10 character Traditional Chinese sentences with vertical Zhuyin (Bopomofo). However, typical Grade 2 word problems are 25–40 characters long. Unable to map the text into a math relationship ("add together", "take away", "how many more"), they default to guessing random numbers.
+2. **Slow, error-prone calculation without timer pressure**: They still rely heavily on counting one-by-one on their fingers, leading to frequent mistakes and slow pace. Adding countdown timers only triggers ADHD anxiety and even faster random tapping.
+3. **Short attention spans during unsupervised daily practice**: Parents cannot always sit beside both children for 30 minutes every day to read prompts aloud or soothe frustration. Plain drill apps lose their attention in minutes, while traditional RPGs with heavy text, mazes, or "Game Over" resets cause meltdowns when no adult is present.
+4. **Motivation, bilingual exposure, and daily habits**: The twins stay engaged with rescue-dog themes (similar in spirit to PAW Patrol) and adventure progression (similar to Dragon Quest). Beyond math, we also want natural daily English listening exposure and practical character habits (environmental care, quiet voices in public, and self-protection).
+
+### Core Design Principles for Parents
+
+- **Understand the derivation, never reward blind guessing**: Every math word problem uses a two-lock gate. Children first choose the story-to-math relationship (`+` / `-`) before number choices even appear, then derive the result visually on a Ten-Frame or aligned bar diagram.
+- **No Game Over, no countdown timers, no sibling rankings**: Mistakes trigger a calm 1.5–3 second visual walkthrough, followed by a fresh isomorphic problem testing the same concept (preventing answer memorization). Boss battles use discrete armor plates with preserved progress—never wiping a stage on failure.
+- **Privacy-first and offline-capable at home**: Runs strictly on a parent's laptop over home Wi-Fi (never exposed to the public internet), with zero cloud subscription fees and zero raw camera images saved to disk.
+
+### Curriculum Roadmap (100 Stages, Starting Small)
+
+- **V1 Vertical Slice (5 Stages + 1 Character Beat)**: Focused on the twins' immediate bottleneck—Grade 2 addition/subtraction word-problem comprehension and Ten-Frame fluency within 10–20 (`altogether`, `left over`, `more/fewer` bar comparisons, and a mixed Boss battle), plus 1 visual micro-comic on environmental recycling.
+- **Stages 6–100 Expansion**: Five core math pillars (**addition, subtraction, multiplication & the 9×9 multiplication table, division, and analog clocks**), expanding horizontally into dedicated English, everyday character/ethics scenarios, and Chinese.
+
+---
+
+## Part 2: Technical Architecture & Details
+
+### High-Level Architecture
+
+- **Deployment Model**: Single-process Python **FastAPI** server + **SQLite (WAL mode)** running on a parent's Linux laptop over a private LAN, with OS keep-awake (`systemd-inhibit`) and automated daily SQLite online backups.
+- **Cross-Platform Web Client (V1 Laptop-First Launch)**: Zero-build **native ES Modules + HTML/CSS + SVG** served directly by FastAPI. Primary V1 launch runs on a single shared laptop (external mouse + isolated fullscreen browser profile) with 10-minute eye-protection turns, while keeping cross-platform Pointer Events support for tablets (Android Chrome, iPadOS standard Safari) (`≥ 64×64px` targets, Tap-to-Select instead of fine-motor dragging).
+- **Hard Isolation Inside V1 (`M1 Core → M2 Vision`)**: Controlled via a `VISION_ENABLED` flag so the core 5-stage Math RPG (M1) runs independently even if camera/HTTPS/ML components (M2) are disabled or fail at runtime.
+
+### Bilingual Sensory & Typography Pipeline
+
+- **Time-Separated English Audio + Vertical Zhuyin Subtitles**:
+  - **Audio**: 100% pre-generated static `en-US` mono `.m4a` clips (AAC-LC, `-16 LUFS`, no `.ogg`, no runtime Web Speech API), batch-compiled ahead of time via build-time Gemini API TTS with `sha256` content caching and `ffmpeg` normalization. Decoded per-stage into Web Audio `AudioBuffer` to avoid async playback blocks on Safari.
+  - **Subtitles**: Pinned 6–10 character Traditional Chinese action frames rendered with open-source **Bopomofo IVS (`BpmfIVS`)** WOFF2 fonts (polyphones annotated in readable source syntax like `數[ㄕㄨˇ]`, compiled to Unicode IVS selectors, and verified against `cmap` Format 14 `uvsDict` at build time).
+  - **Temporal Channel Separation**: Short hand demo (4–6s) → English audio-first window (1–4 concrete words at 0.8–0.85× speed while subtitles stay dim) → quiet subtitle reveal on audio end → card workspace (100% visually solvable even at zero volume).
+
+### Content, Retry Invariant & Save Architecture
+
+- **Three-Layer Normalized Schema**: `curriculum_graph` → `challenge_slot` → `variant_pool` with immutable semantic IDs and `active: false` soft retirement, plus a declarative external `world_registry` (allowing parents to swap rescue-pup artwork locally without touching code) and a locale-agnostic `LocalizedRichCue` object.
+- **Mandatory Isomorphic Retry Without Authoring Bloat**: Parents author ~10–15 parametric math word-problem templates instead of hand-writing every variant. A deterministic build script expands 4–8 verified isomorphic variants per slot (checking no-carry/no-borrow bounds, grammar, and 4-way consistency across math payload, audio script, subtitle, and visuals).
+- **Server-Authoritative State, Active-Time Billing & 10-Minute Turn Cap**:
+  - Per-profile isolated SQLite WAL tables (`variant_exposure`, two-frame `active_encounter_checkpoint` isolating `boss_frame` and `recharge_frame`, and `daily_usage_ledger`).
+  - Deterministic server-side Shuffle-Bag (`SHA-256` seeded per twin) prevents siblings from copying button positions and guarantees retries never repeat the immediately preceding variant.
+  - Active-time billing pauses after >60s of no touch and absence. Defaults to a 10-minute eye-protection turn soft cap + 10-minute sibling handoff cooldown (adjustable up to 30 min in `/parent/status`), a 30-minute daily active quota, and a 45-minute daily wall-clock hard cap—with twilight wind-down, 90–120s completion grace window, step-level auto-save, and parent PIN unlock.
+
+### Local HTTPS, OpenCV Face Pre-Selection & Dual-Audience Attention Scoring (M2)
+
+- **Local HTTPS (`mkcert`) & Standard Browser Mode**:
+  - Browsers block camera access (`navigator.mediaDevices`) on plain LAN HTTP. The laptop runs Uvicorn TLS with a `mkcert` leaf certificate (`≤ 365` days, SAN covering static DHCP IP + Avahi `.local`, `rootCA-key.pem` moved offline after signing, HSTS disabled).
+  - Because iPadOS Standalone PWAs suffer from cold-launch camera permission re-prompts (WebKit Bug `#215884`), tablets run in standard browser mode with persisted per-site camera permission paired with OS-level screen locking (iPadOS Guided Access with address-bar touch disabled / Android App Pinning).
+- **Zero-Training Fraternal Twin Face Login**:
+  - Runs on the Linux laptop inside an isolated **`multiprocessing` (`spawn`) worker** (`OMP_NUM_THREADS=1`, `cv2.setNumThreads(1)`, per-device `maxlen=1` latest-frame-wins queue, `timeout=1.0s` + circuit breaker) so CV never segfaults or blocks FastAPI/SQLite.
+  - Uses `opencv-python-headless >= 4.8.0` pretrained ONNX models (**`YuNet` + `SFace`**). Each twin enrolls with 5–10 home photos stored strictly as 128-D embeddings (~5 KB/twin, raw photos never written to disk).
+  - Applies closed-set double thresholds (`S_top1 >= 0.42–0.45`, sibling `margin >= 0.08–0.12`, 2/3-frame vote, `faces == 1`), with a 3–4 second automatic fallback to one-tap avatar buttons so unsupervised kids are never locked out.
+- **Multimodal Real-Time Attention Evaluation (Privacy & ADHD Guardrails)**:
+  - Tablets capture 0.5 FPS low-res JPEGs (`~10–18 KB` via raw `application/octet-stream`, never `UploadFile` or Base64 JSON) processed in RAM and immediately discarded (0 raw frames written to disk).
+  - Linux laptop runs stateless **MediaPipe `FaceLandmarker` (`RunningMode.IMAGE`)** calibrated against the login-time baseline `(yaw_0, pitch_0)` to cancel side-bezel tablet camera offsets.
+  - **Touch Overrides Camera**: Active card interaction within 15–20s always counts as engaged; downward head pitch (`THINKING_DOWN`, e.g., finger counting) is never penalized.
+  - **Asymmetric Output**: Parents see separate per-twin tabs on PIN-protected `/parent/status` (word-problem comprehension rate vs calculation speed/accuracy, 0–100 attention score, state breakdown, cert expiry alerts, 1-click biometric wipe); children never see camera previews or live numeric meters during math—only positive stage-clear badges and a calm story nudge after ≥20–25s confirmed absence (90–120s cooldown).
+
+---
+
+## Project Documents
+
+- [V1 Formal Design Document (Traditional Chinese, Proposed)](docs/designs/pup_quest_v1_design.md)
+- [RFC / Concept Brief (Traditional Chinese)](docs/designs/happy_learning_rpg.md)
+- [Working Ideation Brief](concepts_brief.md)
