@@ -15,12 +15,17 @@ from pydantic import BaseModel, Field
 LocaleCode = Literal["en-US", "zh-TW"]
 CueRole = Literal["narration", "prompt", "feedback", "dispatch"]
 ZhDisplayMode = Literal["ivs_required", "plain_fallback", "hidden"]
-MathOp = Literal["add", "sub", "cmp_diff"]
+MathOp = Literal["add", "sub", "cmp_diff", "mul", "div"]
 LayoutFrame = Literal[
     "ten_frame_single_v1",
     "ten_frame_merge_v1",
     "ten_frame_take_v1",
     "bar_compare_v1",
+    "place_value_blocks_v1",
+    "group_array_v1",
+    "group_array_5split_v1",
+    "group_basket_div_v1",
+    "clock_face_v1",
 ]
 InteractionType = Literal["two_lock_math_v1", "micro_comic_v1", "clock_face_v1"]
 SlotKind = Literal["drill", "boss_armor", "story_beat", "diagnostic_recharge"]
@@ -157,6 +162,32 @@ class MathVariant(BaseModel):
     payload: TwoLockMathPayload
 
 
+class ClockReadPayload(BaseModel):
+    op: Literal["clock_read"] = "clock_read"
+    hour: int = Field(..., ge=1, le=12)
+    minute: int = Field(..., ge=0, le=59)
+    elapsed_minutes: int = Field(0, ge=0, le=120)
+    target_hour: int = Field(..., ge=1, le=12)
+    target_minute: int = Field(..., ge=0, le=59)
+    lock1_options: list[int]
+    lock1_answer: int
+    lock2_options: list[int | str]
+    lock2_answer: int | str
+    visual_groups: list[int]
+    en_text: str
+    zh_tw: str
+
+
+class ClockVariant(BaseModel):
+    variant_id: str
+    pool_id: str
+    active: bool = True
+    canonical_signature: tuple[str, list[int]]
+    layout_frame: Literal["clock_face_v1"] = "clock_face_v1"
+    story_panels: list[StoryPanel]
+    payload: ClockReadPayload
+
+
 class EcoVariant(BaseModel):
     variant_id: str
     pool_id: str
@@ -200,6 +231,8 @@ class StageSpec(BaseModel):
     biome_id: str
     dispatch_beat_id: str
     unlock_after_stage_id: str | None = None
+    boss_id: str | None = None
+    chapter: int | None = None
     reward_part_ids: list[str]
     slots: list[ChallengeSlot]
 
@@ -380,7 +413,14 @@ class EncounterStartResponse(BaseModel):
 
 
 class ClosureSpec(BaseModel):
-    mode: Literal["merge_demo", "take_demo", "compare_demo"]
+    mode: Literal[
+        "merge_demo",
+        "take_demo",
+        "compare_demo",
+        "group_demo",
+        "share_demo",
+        "clock_demo",
+    ]
     highlight_groups: list[int]
     duration_ms: int = Field(2000, ge=0)
 
@@ -486,6 +526,26 @@ class ParentSettingsUpdate(BaseModel):
     telemetry_ttl_days: int | None = Field(None, ge=7, le=365)
 
 
+class StageProgressSummary(BaseModel):
+    stage_id: str
+    order: int
+    title_zh: str
+    status: Literal["locked", "available", "in_progress", "cleared"]
+    stars: int = Field(0, ge=0, le=3)
+    independent_rate: float = Field(0.0, ge=0.0, le=1.0)
+
+
+class ChapterDiagnostics(BaseModel):
+    chapter_index: int = Field(..., ge=1, le=4)
+    title_zh: str
+    stages_total: int = Field(0, ge=0)
+    stages_cleared: int = Field(0, ge=0)
+    stars_earned: int = Field(0, ge=0)
+    stars_max: int = Field(0, ge=0)
+    mean_independent_rate: float = Field(0.0, ge=0.0, le=1.0)
+    stages: list[StageProgressSummary] = Field(default_factory=list)
+
+
 class TwinDiagnostics(BaseModel):
     profile_id: str
     display_name: str
@@ -498,6 +558,7 @@ class TwinDiagnostics(BaseModel):
     position_bias_count: int
     face_scan_audit: dict[str, Any]
     quota: dict[str, Any]
+    chapter_progress: list[ChapterDiagnostics] = Field(default_factory=list)
 
 
 class ParentOverviewResponse(BaseModel):

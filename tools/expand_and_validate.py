@@ -57,6 +57,36 @@ ENGLISH_NUMBER_WORDS: dict[str, int] = {
     "eighteen": 18,
     "nineteen": 19,
     "twenty": 20,
+    "thirty": 30,
+    "forty": 40,
+    "fifty": 50,
+    "sixty": 60,
+    "seventy": 70,
+    "eighty": 80,
+    "ninety": 90,
+}
+
+TENS_NUMBER_WORDS: dict[str, int] = {
+    "twenty": 20,
+    "thirty": 30,
+    "forty": 40,
+    "fifty": 50,
+    "sixty": 60,
+    "seventy": 70,
+    "eighty": 80,
+    "ninety": 90,
+}
+
+ONES_NUMBER_WORDS: dict[str, int] = {
+    "one": 1,
+    "two": 2,
+    "three": 3,
+    "four": 4,
+    "five": 5,
+    "six": 6,
+    "seven": 7,
+    "eight": 8,
+    "nine": 9,
 }
 
 
@@ -72,16 +102,26 @@ def compute_math_answer(op: str, a: int, b: int) -> int:
         return a - b
     if op == "cmp_diff":
         return abs(a - b)
+    if op == "mul":
+        return a * b
+    if op == "div":
+        if b < 2 or a % b != 0:
+            raise ContentValidationError(f"Invalid exact division: {a} / {b}")
+        return a // b
     raise ContentValidationError(f"Unsupported math operation: {op!r}")
 
 
 def canonical_signature(op: str, operands: list[int]) -> tuple[str, list[int]]:
     """Compute canonical signature; addition normalizes operand order."""
+    if op == "clock_read":
+        if len(operands) != 3:
+            raise ContentValidationError(f"Expected 3 operands for clock_read, got {operands}")
+        return ("clock_read", [int(x) for x in operands])
     if len(operands) != 2:
         raise ContentValidationError(f"Expected 2 operands, got {operands}")
     if op == "add":
         return ("add", sorted(operands))
-    if op in {"sub", "cmp_diff"}:
+    if op in {"sub", "cmp_diff", "mul", "div"}:
         return (op, list(operands))
     raise ContentValidationError(f"Unsupported op for canonical_signature: {op!r}")
 
@@ -94,19 +134,37 @@ def make_audio_asset_id(text: str) -> str:
 
 
 def extract_numbers_from_english(text: str) -> list[int]:
-    """Extract digits and English number words (0-20) in order of appearance."""
-    tokens = re.findall(r"[A-Za-z]+|\d+", text.lower())
+    """Extract digits, H:MM clock literals, and English number words (including compound tens)."""
+    tokens = re.findall(r"\d+:\d+|[A-Za-z]+|\d+", text.lower())
     found: list[int] = []
-    for token in tokens:
-        if token.isdigit():
+    idx = 0
+    while idx < len(tokens):
+        token = tokens[idx]
+        if ":" in token:
+            parts = token.split(":", 1)
+            found.append(int(parts[0]))
+            found.append(int(parts[1]))
+            idx += 1
+        elif token.isdigit():
             found.append(int(token))
+            idx += 1
+        elif (
+            token in TENS_NUMBER_WORDS
+            and idx + 1 < len(tokens)
+            and tokens[idx + 1] in ONES_NUMBER_WORDS
+        ):
+            found.append(TENS_NUMBER_WORDS[token] + ONES_NUMBER_WORDS[tokens[idx + 1]])
+            idx += 2
         elif token in ENGLISH_NUMBER_WORDS:
             found.append(ENGLISH_NUMBER_WORDS[token])
+            idx += 1
+        else:
+            idx += 1
     return found
 
 
 def extract_numbers_from_zh(text: str) -> list[int]:
-    """Extract numeric literals from Traditional Chinese prompt text."""
+    """Extract numeric literals (including H點MM分 clock notation) from Traditional Chinese."""
     return [int(m) for m in re.findall(r"\d+", text)]
 
 
@@ -144,43 +202,149 @@ def lint_singular_plural(
         )
 
 
+def _deterministic_shuffle_options(options: list[Any], seed_key: str) -> list[Any]:
+    """Deterministically permute 4 options based on SHA-256 seed bytes."""
+    digest = hashlib.sha256(seed_key.encode("utf-8")).digest()
+    indexed = sorted(
+        enumerate(options),
+        key=lambda item: (digest[item[0] % len(digest)], str(item[1])),
+    )
+    return [val for _, val in indexed]
+
+
 def _generate_distractors(
     answer: int,
     max_val: int,
     seed_key: str,
+    *,
+    op: str = "add",
+    operands: tuple[int, int] | None = None,
 ) -> list[int]:
     """Deterministically generate 4 unique non-negative lock2_options including answer."""
-    candidates = [
-        answer - 1,
-        answer + 1,
-        answer - 2,
-        answer + 2,
-        answer + 3,
-        answer - 3,
-        answer + 10,
-        answer - 10,
-    ]
+    a, b = operands if operands is not None else (answer, 1)
+    if op == "mul":
+        candidates = [
+            a * max(1, b - 1),
+            a * (b + 1),
+            a + b,
+            answer + 2,
+            answer - 2,
+            answer + 10,
+            answer + 1,
+            answer - 1,
+        ]
+        min_bound = 0
+        upper_bound = max(100, max_val + 10)
+    elif op == "div":
+        candidates = [
+            answer + 1,
+            answer - 1,
+            b,
+            answer + 2,
+            max(1, answer - 2),
+            answer + 3,
+        ]
+        min_bound = 1
+        upper_bound = max(20, max_val + 4)
+    else:
+        candidates = [
+            answer - 1,
+            answer + 1,
+            answer - 2,
+            answer + 2,
+            answer + 3,
+            answer - 3,
+            answer + 10,
+            answer - 10,
+        ]
+        min_bound = 0
+        upper_bound = max(20, max_val + 4)
+
     distractors: list[int] = []
-    upper_bound = max(20, max_val + 4)
     for cand in candidates:
-        if cand != answer and 0 <= cand <= upper_bound and cand not in distractors:
+        if cand != answer and min_bound <= cand <= upper_bound and cand not in distractors:
             distractors.append(cand)
         if len(distractors) == 3:
             break
-    probe = 0
+    probe = min_bound
     while len(distractors) < 3:
         if probe != answer and probe not in distractors:
             distractors.append(probe)
         probe += 1
 
     options = [answer, *distractors[:3]]
-    digest = hashlib.sha256(seed_key.encode("utf-8")).digest()
-    # Deterministic permutation of 4 options based on hash bytes
-    indexed = sorted(
-        enumerate(options),
-        key=lambda item: (digest[item[0] % len(digest)], item[1]),
-    )
-    return [val for _, val in indexed]
+    return [int(v) for v in _deterministic_shuffle_options(options, seed_key)]
+
+
+def _compute_clock_target(hour: int, minute: int, elapsed_minutes: int) -> tuple[int, int]:
+    """Deterministically wrap 12-hour clock target (hour, minute) after elapsed_minutes."""
+    total_min = ((hour % 12) * 60) + minute + elapsed_minutes
+    wrapped = total_min % (12 * 60)
+    target_hour = wrapped // 60
+    if target_hour == 0:
+        target_hour = 12
+    target_minute = wrapped % 60
+    return target_hour, target_minute
+
+
+def _generate_clock_lock1_options(hour: int, seed_key: str) -> list[int]:
+    """Generate 4 unique hour choices in 1..12 including the target hour."""
+    candidates = [
+        hour,
+        (hour % 12) + 1,
+        ((hour - 2) % 12) + 1,
+        ((hour + 5) % 12) + 1,
+        ((hour + 2) % 12) + 1,
+    ]
+    unique: list[int] = []
+    for c in candidates:
+        if c not in unique:
+            unique.append(c)
+        if len(unique) == 4:
+            break
+    return [int(v) for v in _deterministic_shuffle_options(unique, f"{seed_key}:l1")]
+
+
+def _generate_clock_lock2_options(
+    *,
+    minute: int,
+    elapsed_minutes: int,
+    target_hour: int,
+    target_minute: int,
+    half_only: bool,
+    seed_key: str,
+) -> list[int | str]:
+    """Generate 4 unique Lock 2 options (minutes int or 'H:MM' string for elapsed time)."""
+    if elapsed_minutes == 0:
+        if half_only and minute in (0, 30):
+            unique_mins = [0, 15, 30, 45]
+        else:
+            candidates = [
+                minute,
+                (minute + 5) % 60,
+                (minute + 15) % 60,
+                (minute + 30) % 60,
+                (minute + 10) % 60,
+                (minute + 45) % 60,
+            ]
+            unique_mins = []
+            for m in candidates:
+                if m not in unique_mins:
+                    unique_mins.append(m)
+                if len(unique_mins) == 4:
+                    break
+        return [int(v) for v in _deterministic_shuffle_options(unique_mins, f"{seed_key}:l2")]
+
+    answer_str = f"{target_hour}:{target_minute:02d}"
+    unique_times: list[str] = [answer_str]
+    for offset in (15, -15, 30, 5, -5, 10, 20):
+        cand_h, cand_m = _compute_clock_target(target_hour, target_minute, offset)
+        cand_str = f"{cand_h}:{cand_m:02d}"
+        if cand_str not in unique_times:
+            unique_times.append(cand_str)
+        if len(unique_times) == 4:
+            break
+    return [str(v) for v in _deterministic_shuffle_options(unique_times, f"{seed_key}:l2")]
 
 
 def _render_math_case(
@@ -210,6 +374,8 @@ def _render_math_case(
         has_carry = (a % 10) + (b % 10) >= 10
         if not allow_carry and has_carry:
             raise ContentValidationError(f"{pool_id} case {a}+{b}: unexpected carry")
+        if template.get("require_carry") and not has_carry:
+            raise ContentValidationError(f"{pool_id} case {a}+{b}: expected carry")
         if answer > max_sum or answer < min_sum:
             raise ContentValidationError(
                 f"{pool_id} case {a}+{b}={answer} out of bounds [{min_sum}, {max_sum}]"
@@ -220,13 +386,47 @@ def _render_math_case(
         has_borrow = (a % 10) < (b % 10)
         if not allow_borrow and has_borrow:
             raise ContentValidationError(f"{pool_id} case {a}-{b}: unexpected borrow")
+        if template.get("require_borrow") and not has_borrow:
+            raise ContentValidationError(f"{pool_id} case {a}-{b}: expected borrow")
     elif op == "cmp_diff" and (a <= 0 or b <= 0 or max(a, b) > max_sum or answer < 1):
         raise ContentValidationError(f"{pool_id} case cmp({a},{b}) invalid")
+    elif op == "mul":
+        max_factor = int(template.get("max_factor", 9))
+        if not (1 <= a <= max_factor and 1 <= b <= max_factor):
+            raise ContentValidationError(f"{pool_id} case {a}*{b}: factor out of 1..{max_factor}")
+        if answer > max_sum or answer < min_sum:
+            raise ContentValidationError(
+                f"{pool_id} case {a}*{b}={answer} out of bounds [{min_sum}, {max_sum}]"
+            )
+    elif op == "div" and (
+        b < 2 or a < b or a % b != 0 or answer < max(1, min_sum) or answer > max_sum
+    ):
+        raise ContentValidationError(f"{pool_id} case {a}/{b}={answer} invalid division")
 
     singular = str(template["item_singular"])
     plural = str(template["item_plural"])
-    item_a = singular if a == 1 else plural
-    item_b = singular if b == 1 else plural
+    singular_a = str(
+        template.get("item_a_singular_by_op", {}).get(
+            op, template.get("item_a_singular", singular)
+        )
+    )
+    plural_a = str(
+        template.get("item_a_plural_by_op", {}).get(
+            op, template.get("item_a_plural", plural)
+        )
+    )
+    singular_b = str(
+        template.get("item_b_singular_by_op", {}).get(
+            op, template.get("item_b_singular", singular)
+        )
+    )
+    plural_b = str(
+        template.get("item_b_plural_by_op", {}).get(
+            op, template.get("item_b_plural", plural)
+        )
+    )
+    item_a = singular_a if a == 1 else plural_a
+    item_b = singular_b if b == 1 else plural_b
     fmt_ctx = {"a": a, "b": b, "item_a": item_a, "item_b": item_b}
 
     if "panel_templates_by_op" in template:
@@ -256,7 +456,7 @@ def _render_math_case(
         story_panels.append(
             {
                 "partner_id": partner_id,
-                "item_id": item_id,
+                "item_id": str(p_spec.get("item_id", item_id)),
                 "count": counts[p_idx],
                 "cue": {
                     "cue_role": "narration",
@@ -278,7 +478,13 @@ def _render_math_case(
         )
 
     variant_id = f"v_{template['template_id']}_{index + 1:03d}"
-    lock2_options = _generate_distractors(answer, max_sum, f"{pool_id}:{variant_id}:{answer}")
+    lock2_options = _generate_distractors(
+        answer,
+        max_sum,
+        f"{pool_id}:{variant_id}:{answer}",
+        op=op,
+        operands=(a, b),
+    )
     sig = canonical_signature(op, [a, b])
 
     variant = {
@@ -301,8 +507,223 @@ def _render_math_case(
             "zh_tw": payload_zh,
         },
     }
-    validate_math_variant(variant, singular=singular, plural=plural)
+    validate_math_variant(
+        variant,
+        singular_a=singular_a,
+        plural_a=plural_a,
+        singular_b=singular_b,
+        plural_b=plural_b,
+    )
     return variant
+
+
+def _render_clock_case(
+    template: dict[str, Any],
+    case: dict[str, Any],
+    index: int,
+) -> dict[str, Any]:
+    pool_id = str(template["pool_id"])
+    hour = int(case["hour"])
+    minute = int(case["minute"])
+    elapsed_minutes = int(case.get("elapsed_minutes", 0))
+    half_only = bool(template.get("half_only", False))
+
+    if not (1 <= hour <= 12) or not (0 <= minute < 60) or minute % 5 != 0:
+        raise ContentValidationError(f"{pool_id}[{index}]: invalid clock time {hour}:{minute:02d}")
+    if half_only and (minute not in (0, 30) or elapsed_minutes != 0):
+        raise ContentValidationError(
+            f"{pool_id}[{index}]: half_only template requires minute in {{0,30}} and elapsed=0"
+        )
+    if not (0 <= elapsed_minutes <= 120) or elapsed_minutes % 5 != 0:
+        raise ContentValidationError(
+            f"{pool_id}[{index}]: invalid elapsed_minutes {elapsed_minutes}"
+        )
+
+    target_hour, target_minute = _compute_clock_target(hour, minute, elapsed_minutes)
+    variant_id = f"v_{template['template_id']}_{index + 1:03d}"
+    seed_key = f"{pool_id}:{variant_id}:{hour}:{minute}:{elapsed_minutes}"
+    lock1_options = _generate_clock_lock1_options(hour, seed_key)
+    lock2_answer: int | str = (
+        minute if elapsed_minutes == 0 else f"{target_hour}:{target_minute:02d}"
+    )
+    lock2_options = _generate_clock_lock2_options(
+        minute=minute,
+        elapsed_minutes=elapsed_minutes,
+        target_hour=target_hour,
+        target_minute=target_minute,
+        half_only=half_only,
+        seed_key=seed_key,
+    )
+
+    time_en = f"{hour}:{minute:02d}"
+    time_zh = f"{hour}點{minute:02d}分"
+    fmt_ctx = {
+        "hour": hour,
+        "minute": minute,
+        "minute_pad": f"{minute:02d}",
+        "elapsed": elapsed_minutes,
+        "time_en": time_en,
+        "time_zh": time_zh,
+    }
+    if elapsed_minutes > 0 and "payload_en_template_elapsed" in template:
+        en_tpl = str(template["payload_en_template_elapsed"])
+        zh_tpl = str(template["payload_zh_template_elapsed"])
+    else:
+        en_tpl = str(template["payload_en_template"])
+        zh_tpl = str(template["payload_zh_template"])
+    payload_en = en_tpl.format(**fmt_ctx)
+    payload_zh = zh_tpl.format(**fmt_ctx)
+    partner_id = str(template["partner_id"])
+    item_id = str(template.get("item_id", "clock"))
+
+    if elapsed_minutes > 0 and "panel_templates_elapsed" in template:
+        panel_specs = template["panel_templates_elapsed"]
+    else:
+        panel_specs = template["panel_templates"]
+
+    story_panels: list[dict[str, Any]] = []
+    for p_idx, p_spec in enumerate(panel_specs):
+        p_en = str(p_spec["en"]).format(**fmt_ctx)
+        p_zh_plain = str(p_spec["zh_plain"]).format(**fmt_ctx)
+        p_zh_ivs = str(p_spec["zh_ivs"]).format(**fmt_ctx)
+        lint_role_callsign(p_en, context=f"{pool_id}[{index}].panel[{p_idx}]")
+        story_panels.append(
+            {
+                "partner_id": partner_id,
+                "item_id": item_id,
+                "count": 1,
+                "cue": {
+                    "cue_role": "narration",
+                    "audio": {
+                        "asset_id": make_audio_asset_id(p_en),
+                        "locale": "en-US",
+                        "duration_ms": 0,
+                    },
+                    "transcript": {
+                        "en": p_en,
+                        "zh_tw": {
+                            "plain": p_zh_plain,
+                            "ivs": p_zh_ivs,
+                        },
+                    },
+                    "zh_display_mode": "ivs_required",
+                },
+            }
+        )
+
+    visual_groups = (
+        [hour, minute] if elapsed_minutes == 0 else [hour, minute, elapsed_minutes]
+    )
+    sig = canonical_signature("clock_read", [hour, minute, elapsed_minutes])
+    variant = {
+        "variant_id": variant_id,
+        "pool_id": pool_id,
+        "active": True,
+        "canonical_signature": [sig[0], sig[1]],
+        "layout_frame": "clock_face_v1",
+        "story_panels": story_panels,
+        "payload": {
+            "op": "clock_read",
+            "hour": hour,
+            "minute": minute,
+            "elapsed_minutes": elapsed_minutes,
+            "target_hour": target_hour,
+            "target_minute": target_minute,
+            "lock1_options": lock1_options,
+            "lock1_answer": hour,
+            "lock2_options": lock2_options,
+            "lock2_answer": lock2_answer,
+            "visual_groups": visual_groups,
+            "en_text": payload_en,
+            "zh_tw": payload_zh,
+        },
+    }
+    validate_clock_variant(variant)
+    return variant
+
+
+def validate_clock_variant(variant: dict[str, Any]) -> None:
+    """Validate clock_read target math, Lock 1/Lock 2 options, 4-way match, and role callsigns."""
+    variant_id = str(variant["variant_id"])
+    payload = variant["payload"]
+    if str(payload.get("op")) != "clock_read":
+        raise ContentValidationError(f"{variant_id}: expected op == 'clock_read'")
+
+    hour = int(payload["hour"])
+    minute = int(payload["minute"])
+    elapsed_minutes = int(payload.get("elapsed_minutes", 0))
+    target_hour = int(payload["target_hour"])
+    target_minute = int(payload["target_minute"])
+
+    if not (1 <= hour <= 12) or not (0 <= minute < 60) or minute % 5 != 0:
+        raise ContentValidationError(f"{variant_id}: invalid clock time {hour}:{minute:02d}")
+    if not (0 <= elapsed_minutes <= 120) or elapsed_minutes % 5 != 0:
+        raise ContentValidationError(f"{variant_id}: invalid elapsed_minutes {elapsed_minutes}")
+
+    exp_h, exp_m = _compute_clock_target(hour, minute, elapsed_minutes)
+    if (target_hour, target_minute) != (exp_h, exp_m):
+        raise ContentValidationError(
+            f"{variant_id}: target time ({target_hour}:{target_minute:02d}) != "
+            f"expected ({exp_h}:{exp_m:02d})"
+        )
+
+    lock1_options = [int(x) for x in payload["lock1_options"]]
+    if len(lock1_options) != 4 or len(set(lock1_options)) != 4:
+        raise ContentValidationError(f"{variant_id}: invalid lock1_options {lock1_options}")
+    if any(not (1 <= h <= 12) for h in lock1_options):
+        raise ContentValidationError(f"{variant_id}: out-of-range hour in {lock1_options}")
+    if int(payload["lock1_answer"]) != hour or hour not in lock1_options:
+        raise ContentValidationError(f"{variant_id}: lock1_answer mismatch for hour {hour}")
+
+    lock2_options = list(payload["lock2_options"])
+    lock2_answer = payload["lock2_answer"]
+    if len(lock2_options) != 4 or len(set(lock2_options)) != 4:
+        raise ContentValidationError(f"{variant_id}: invalid lock2_options {lock2_options}")
+    if lock2_answer not in lock2_options:
+        raise ContentValidationError(f"{variant_id}: lock2_answer {lock2_answer!r} missing")
+    if elapsed_minutes == 0:
+        if int(lock2_answer) != minute:
+            raise ContentValidationError(f"{variant_id}: lock2_answer != minute {minute}")
+        if any(not isinstance(opt, int) or not (0 <= opt <= 59) for opt in lock2_options):
+            raise ContentValidationError(f"{variant_id}: invalid minute options {lock2_options}")
+    else:
+        exp_str = f"{target_hour}:{target_minute:02d}"
+        if str(lock2_answer) != exp_str:
+            raise ContentValidationError(f"{variant_id}: lock2_answer != {exp_str!r}")
+        if any(not re.fullmatch(r"\d{1,2}:\d{2}", str(opt)) for opt in lock2_options):
+            raise ContentValidationError(f"{variant_id}: invalid time options {lock2_options}")
+
+    en_text = str(payload["en_text"])
+    zh_tw = str(payload["zh_tw"])
+    visual_groups = [int(x) for x in payload["visual_groups"]]
+    expected_nums = [hour, minute] if elapsed_minutes == 0 else [hour, minute, elapsed_minutes]
+
+    lint_role_callsign(en_text, context=f"{variant_id}.payload.en_text")
+    panels = variant.get("story_panels", [])
+    if not (1 <= len(panels) <= 2):
+        raise ContentValidationError(f"{variant_id}: clock story_panels count must be 1 or 2")
+    for p_idx, panel in enumerate(panels):
+        if panel.get("item_id") != "clock" or int(panel.get("count", -1)) < 0:
+            raise ContentValidationError(f"{variant_id}.story_panels[{p_idx}]: invalid clock panel")
+        lint_role_callsign(
+            str(panel["cue"]["transcript"]["en"]),
+            context=f"{variant_id}.story_panels[{p_idx}]",
+        )
+
+    en_nums = extract_numbers_from_english(en_text)
+    zh_nums = extract_numbers_from_zh(zh_tw)
+    if en_nums != expected_nums:
+        raise ContentValidationError(
+            f"{variant_id}: 4-way mismatch en_text nums {en_nums} != {expected_nums}"
+        )
+    if zh_nums != expected_nums:
+        raise ContentValidationError(
+            f"{variant_id}: 4-way mismatch zh_tw nums {zh_nums} != {expected_nums}"
+        )
+    if visual_groups != expected_nums:
+        raise ContentValidationError(
+            f"{variant_id}: 4-way mismatch visual_groups {visual_groups} != {expected_nums}"
+        )
 
 
 def validate_math_variant(
@@ -310,6 +731,10 @@ def validate_math_variant(
     *,
     singular: str | None = None,
     plural: str | None = None,
+    singular_a: str | None = None,
+    plural_a: str | None = None,
+    singular_b: str | None = None,
+    plural_b: str | None = None,
 ) -> None:
     """Validate arithmetic, 4-way numeric match, options, and role-callsign linting."""
     variant_id = str(variant["variant_id"])
@@ -359,14 +784,24 @@ def validate_math_variant(
     # (d) visual_groups
     en_nums = extract_numbers_from_english(en_text)
     zh_nums = extract_numbers_from_zh(zh_tw)
-    if sorted(en_nums) != sorted(operands):
-        raise ContentValidationError(
-            f"{variant_id}: 4-way mismatch en_text nums {en_nums} != operands {operands}"
-        )
-    if sorted(zh_nums) != sorted(operands):
-        raise ContentValidationError(
-            f"{variant_id}: 4-way mismatch zh_tw nums {zh_nums} != operands {operands}"
-        )
+    if op in {"add", "cmp_diff"}:
+        if sorted(en_nums) != sorted(operands):
+            raise ContentValidationError(
+                f"{variant_id}: 4-way mismatch en_text nums {en_nums} != operands {operands}"
+            )
+        if sorted(zh_nums) != sorted(operands):
+            raise ContentValidationError(
+                f"{variant_id}: 4-way mismatch zh_tw nums {zh_nums} != operands {operands}"
+            )
+    else:
+        if en_nums != operands:
+            raise ContentValidationError(
+                f"{variant_id}: 4-way mismatch en_text nums {en_nums} != operands {operands}"
+            )
+        if zh_nums != operands:
+            raise ContentValidationError(
+                f"{variant_id}: 4-way mismatch zh_tw nums {zh_nums} != operands {operands}"
+            )
     if visual_groups != operands:
         raise ContentValidationError(
             f"{variant_id}: 4-way mismatch visual_groups {visual_groups} != operands {operands}"
@@ -375,13 +810,30 @@ def validate_math_variant(
         raise ContentValidationError(
             f"{variant_id}: sum(visual_groups)={sum(visual_groups)} != answer={expected_answer}"
         )
-
-    if singular and plural:
-        lint_singular_plural(
-            en_text, a, singular, plural, context=f"{variant_id}.payload.en_text[0]"
+    if op == "mul" and (visual_groups[0] * visual_groups[1]) != expected_answer:
+        raise ContentValidationError(
+            f"{variant_id}: visual_groups product != answer={expected_answer}"
         )
+    if op == "div" and (
+        visual_groups[1] < 2
+        or visual_groups[0] % visual_groups[1] != 0
+        or (visual_groups[0] // visual_groups[1]) != expected_answer
+    ):
+        raise ContentValidationError(
+            f"{variant_id}: visual_groups quotient != answer={expected_answer}"
+        )
+
+    eff_sing_a = singular_a or singular
+    eff_plur_a = plural_a or plural
+    eff_sing_b = singular_b or singular
+    eff_plur_b = plural_b or plural
+    if eff_sing_a and eff_plur_a:
         lint_singular_plural(
-            en_text, b, singular, plural, context=f"{variant_id}.payload.en_text[1]"
+            en_text, a, eff_sing_a, eff_plur_a, context=f"{variant_id}.payload.en_text[0]"
+        )
+    if eff_sing_b and eff_plur_b:
+        lint_singular_plural(
+            en_text, b, eff_sing_b, eff_plur_b, context=f"{variant_id}.payload.en_text[1]"
         )
 
     panels = variant.get("story_panels", [])
@@ -417,6 +869,11 @@ def validate_boss_convergence(curriculum: dict[str, Any], pools: dict[str, dict[
                 raise ContentValidationError(
                     f"Boss slot {slot['slot_id']} references unknown recharge_pool_ref "
                     f"{slot['recharge_pool_ref']!r}"
+                )
+            if pools[slot["recharge_pool_ref"]]["interaction_type"] != "two_lock_math_v1":
+                raise ContentValidationError(
+                    f"Boss slot {slot['slot_id']} recharge_pool_ref {slot['recharge_pool_ref']!r} "
+                    "must have interaction_type 'two_lock_math_v1'"
                 )
 
         # Path 1: pure independent L0 passes (1 HP damage per slot)
@@ -459,6 +916,7 @@ def _validate_with_pydantic(
     """Run app.schemas Pydantic v2 validation when pydantic is installed in the environment."""
     try:
         from app.schemas import (
+            ClockVariant,
             CurriculumGraph,
             EcoVariant,
             MathVariant,
@@ -478,6 +936,8 @@ def _validate_with_pydantic(
                 MathVariant.model_validate(variant)
             elif pool["interaction_type"] == "micro_comic_v1":
                 EcoVariant.model_validate(variant)
+            elif pool["interaction_type"] == "clock_face_v1":
+                ClockVariant.model_validate(variant)
     for beat in dispatch_data.values():
         MissionDispatchBeat.model_validate(beat)
 
@@ -486,21 +946,23 @@ def expand_and_validate_all(
     content_src_dir: Path = DEFAULT_CONTENT_SRC,
     world_dir: Path = DEFAULT_WORLD_DIR,
 ) -> dict[str, Any]:
-    """Expand all 13 templates and run full deterministic validation gates."""
+    """Expand all templates and run full deterministic validation gates."""
     curriculum_path = content_src_dir / "curriculum_v1.json"
     curriculum = json.loads(curriculum_path.read_text(encoding="utf-8"))
     concepts = curriculum.get("concepts", {})
     templates_dir = content_src_dir / "templates"
     template_files = sorted(templates_dir.glob("*.json"))
-    if len(template_files) != 13:
+    if len(template_files) < 13:
         raise ContentValidationError(
-            f"Expected exactly 13 template files in {templates_dir}, found {len(template_files)}"
+            f"Expected at least 13 template files in {templates_dir}, found {len(template_files)}"
         )
 
     pools: dict[str, dict[str, Any]] = {}
     for tpl_path in template_files:
         tpl = json.loads(tpl_path.read_text(encoding="utf-8"))
         pool_id = str(tpl["pool_id"])
+        if pool_id in pools:
+            raise ContentValidationError(f"Duplicate pool_id {pool_id!r} in {tpl_path}")
         concept_id = str(tpl["concept_id"])
         interaction_type = str(tpl["interaction_type"])
         concept_contract = concepts.get(concept_id)
@@ -531,6 +993,39 @@ def expand_and_validate_all(
                         f"Duplicate canonical_signature {key} in pool {pool_id}"
                     )
                 seen_sigs.add(key)
+
+            pools[pool_id] = {
+                "pool_id": pool_id,
+                "interaction_type": interaction_type,
+                "concept_id": concept_id,
+                "variants": variants,
+            }
+        elif interaction_type == "clock_face_v1":
+            cases = tpl["cases"]
+            variants = [
+                _render_clock_case(tpl, case, idx)
+                for idx, case in enumerate(cases)
+            ]
+            min_k = (
+                int(concept_contract["min_pool_k"])
+                if concept_contract
+                else int(tpl.get("min_pool_k", 4))
+            )
+            min_k = max(4, min_k)
+            if len(variants) < min_k:
+                raise ContentValidationError(
+                    f"Pool {pool_id} has {len(variants)} variants, requires >= {min_k}"
+                )
+            seen_clock_sigs: set[tuple[str, tuple[int, ...]]] = set()
+            for var in variants:
+                sig_op = str(var["canonical_signature"][0])
+                sig_ops = tuple(int(x) for x in var["canonical_signature"][1])
+                key = (sig_op, sig_ops)
+                if key in seen_clock_sigs:
+                    raise ContentValidationError(
+                        f"Duplicate canonical_signature {key} in pool {pool_id}"
+                    )
+                seen_clock_sigs.add(key)
 
             pools[pool_id] = {
                 "pool_id": pool_id,
@@ -591,6 +1086,11 @@ def expand_and_validate_all(
             if slot["pool_ref"] not in pools:
                 raise ContentValidationError(
                     f"Slot {slot_id} references missing pool {slot['pool_ref']!r}"
+                )
+            recharge_ref = slot.get("recharge_pool_ref")
+            if recharge_ref is not None and recharge_ref not in pools:
+                raise ContentValidationError(
+                    f"Slot {slot_id} references missing recharge_pool_ref {recharge_ref!r}"
                 )
             slots_by_id[slot_id] = slot
 

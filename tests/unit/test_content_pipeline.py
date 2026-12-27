@@ -47,9 +47,17 @@ from tools.compile_bpmf_font import (
 )
 from tools.expand_and_validate import (
     ContentValidationError,
+    canonical_signature,
+    compute_math_answer,
     expand_and_validate_all,
+    extract_numbers_from_english,
+    extract_numbers_from_zh,
     lint_role_callsign,
+    lint_singular_plural,
+    validate_boss_convergence,
+    validate_clock_variant,
     validate_math_variant,
+    validate_mission_dispatch_cues,
 )
 from tools.generate_placeholder_assets import generate_all_placeholders
 
@@ -58,33 +66,134 @@ CONTENT_SRC = REPO_ROOT / "content_src"
 WORLD_DIR = REPO_ROOT / "world_registry"
 
 
-def test_expand_and_validate_all_13_templates_and_boss_convergence() -> None:
+def test_expand_and_validate_all_s1_s20_and_boss_convergence() -> None:
     expanded = expand_and_validate_all(CONTENT_SRC, WORLD_DIR)
     stages = expanded["curriculum_graph"]["stages"]
-    assert len(stages) == 5
-    assert len(expanded["pools"]) == 13
-    assert len(expanded["slots"]) == 15
+    assert len(stages) == 20
+    assert len(expanded["pools"]) == 48
+    assert len(expanded["slots"]) == 54
 
-    # S4 must include math bar-compare and ethics_eco_01
-    s4 = next(s for s in stages if s["stage_id"] == "stg_math_cmp_eco_004")
-    s4_pools = {slot["pool_ref"] for slot in s4["slots"]}
-    assert {"pool_s4_01", "pool_s4_02", "pool_ethics_eco_01"}.issubset(s4_pools)
+    # S6 must unlock directly after S5 for 100% learning.db backward compatibility
+    s6 = next(s for s in stages if s["stage_id"] == "stg_math_add2d_nocarry_006")
+    assert s6["unlock_after_stage_id"] == "stg_math_boss_005"
 
-    # S5 must have 4 boss_armor slots with recharge_pool_ref
-    s5 = next(s for s in stages if s["stage_id"] == "stg_math_boss_005")
-    armor_slots = [slot for slot in s5["slots"] if slot["slot_kind"] == "boss_armor"]
-    assert len(armor_slots) == 4
-    assert all(slot["recharge_pool_ref"] for slot in armor_slots)
+    # S4, S9, S14, S19 must include their respective ethics micro-comics
+    expected_ethics = {
+        "stg_math_cmp_eco_004": "pool_ethics_eco_01",
+        "stg_math_2d_quiet_009": "pool_ethics_quiet_01",
+        "stg_math_mul_safety_014": "pool_ethics_safety_01",
+        "stg_math_daily_traffic_019": "pool_ethics_traffic_01",
+    }
+    for stage_id, comic_pool in expected_ethics.items():
+        stg = next(s for s in stages if s["stage_id"] == stage_id)
+        stg_pools = {slot["pool_ref"] for slot in stg["slots"]}
+        assert comic_pool in stg_pools, stage_id
 
-    # Every math pool has >= 4 variants with unique canonical_signatures
+    # S5, S10, S15, S20 must all have 4 boss_armor slots with valid recharge_pool_ref
+    for boss_stage_id in (
+        "stg_math_boss_005",
+        "stg_math_boss_ch2_010",
+        "stg_math_boss_ch3_015",
+        "stg_math_boss_final_020",
+    ):
+        bstg = next(s for s in stages if s["stage_id"] == boss_stage_id)
+        armor_slots = [slot for slot in bstg["slots"] if slot["slot_kind"] == "boss_armor"]
+        assert len(armor_slots) == 4, boss_stage_id
+        assert all(slot["recharge_pool_ref"] for slot in armor_slots), boss_stage_id
+
+    # S20 slot 4 must be clock_face_v1 and reward ultimate gear
+    s20 = next(s for s in stages if s["stage_id"] == "stg_math_boss_final_020")
+    assert s20["slots"][3]["interaction_type"] == "clock_face_v1"
+    assert {"hat_ultimate_hero", "frame_ultimate_skyship"}.issubset(set(s20["reward_part_ids"]))
+
+    # Every math & clock pool has >= 4 variants (target 6-8) with unique canonical_signatures
     for pool_id, pool in expanded["pools"].items():
-        if pool["interaction_type"] == "two_lock_math_v1":
-            assert len(pool["variants"]) >= 4, pool_id
+        if pool["interaction_type"] in ("two_lock_math_v1", "clock_face_v1"):
+            assert len(pool["variants"]) >= 6, pool_id
             sigs = [
                 (v["canonical_signature"][0], tuple(v["canonical_signature"][1]))
                 for v in pool["variants"]
             ]
             assert len(set(sigs)) == len(sigs), f"Duplicate signature in {pool_id}"
+
+    # All 20 mission dispatch beats present
+    for idx in range(1, 21):
+        assert f"beat_s{idx}_01" in expanded["mission_dispatch"]
+
+
+def test_mul_div_clock_expansion_and_four_way_errors() -> None:
+    assert compute_math_answer("mul", 7, 8) == 56
+    assert compute_math_answer("div", 24, 6) == 4
+    with pytest.raises(ContentValidationError, match="Invalid exact division"):
+        compute_math_answer("div", 25, 6)
+
+    assert canonical_signature("clock_read", [2, 15, 20]) == ("clock_read", [2, 15, 20])
+    assert extract_numbers_from_english("Twenty-four treats and thirty six cookies at 3:30.") == [
+        24,
+        36,
+        3,
+        30,
+    ]
+    assert extract_numbers_from_zh("從2點15分開始，過了20分鐘是幾點？") == [2, 15, 20]
+
+    lint_singular_plural("1 group with 5 treats each.", 1, "group", "groups", context="dual_a")
+    lint_singular_plural("1 group with 5 treats each.", 5, "treat", "treats", context="dual_b")
+
+    expanded = expand_and_validate_all(CONTENT_SRC, WORLD_DIR)
+
+    # Ordered op (mul) rejects swapped operands in en_text / zh_tw
+    mul_var = copy.deepcopy(expanded["pools"]["pool_s11_01"]["variants"][0])
+    assert mul_var["payload"]["op"] == "mul"
+    a, b = mul_var["payload"]["operands"]
+    bad_mul_en = copy.deepcopy(mul_var)
+    bad_mul_en["payload"]["en_text"] = f"{b} groups with {a} treats each."
+    with pytest.raises(ContentValidationError, match="4-way mismatch en_text"):
+        validate_math_variant(
+            bad_mul_en,
+            singular_a="group",
+            plural_a="groups",
+            singular_b="treat",
+            plural_b="treats",
+        )
+
+    bad_mul_vg = copy.deepcopy(mul_var)
+    bad_mul_vg["payload"]["visual_groups"] = [b, a]
+    with pytest.raises(ContentValidationError, match="4-way mismatch visual_groups"):
+        validate_math_variant(bad_mul_vg)
+
+    # Ordered op (div) rejects quotient mismatch / operand swap
+    div_var = copy.deepcopy(expanded["pools"]["pool_s18_01"]["variants"][0])
+    assert div_var["payload"]["op"] == "div"
+    da, db = div_var["payload"]["operands"]
+    bad_div_zh = copy.deepcopy(div_var)
+    bad_div_zh["payload"]["zh_tw"] = f"把{db}顆莓果平分放進{da}個籃子，每籃有幾顆？"
+    with pytest.raises(ContentValidationError, match="4-way mismatch zh_tw"):
+        validate_math_variant(bad_div_zh)
+
+    # Clock read (elapsed == 0 and elapsed > 0) 4-way checks
+    clock_read = copy.deepcopy(expanded["pools"]["pool_s16_02"]["variants"][0])
+    validate_clock_variant(clock_read)
+    assert clock_read["canonical_signature"] == ["clock_read", [2, 30, 0]]
+    bad_clock_zh = copy.deepcopy(clock_read)
+    bad_clock_zh["payload"]["zh_tw"] = "現在是9點00分，時鐘是幾點幾分？"
+    with pytest.raises(ContentValidationError, match="4-way mismatch zh_tw"):
+        validate_clock_variant(bad_clock_zh)
+
+    clock_elapsed = copy.deepcopy(expanded["pools"]["pool_s17_02"]["variants"][0])
+    validate_clock_variant(clock_elapsed)
+    assert clock_elapsed["payload"]["elapsed_minutes"] == 20
+    assert clock_elapsed["payload"]["lock2_answer"] == "2:35"
+    bad_target = copy.deepcopy(clock_elapsed)
+    bad_target["payload"]["target_minute"] = 55
+    with pytest.raises(ContentValidationError, match="target time"):
+        validate_clock_variant(bad_target)
+
+    # Boss convergence rejects missing recharge_pool_ref
+    bad_curr = copy.deepcopy(expanded["curriculum_graph"])
+    s20 = next(s for s in bad_curr["stages"] if s["stage_id"] == "stg_math_boss_final_020")
+    s20["slots"][3]["recharge_pool_ref"] = None
+    with pytest.raises(ContentValidationError, match="missing recharge_pool_ref"):
+        validate_boss_convergence(bad_curr, expanded["pools"])
 
 
 def test_four_way_consistency_negative_cases() -> None:
@@ -117,6 +226,13 @@ def test_role_callsign_linter_positive_and_negative() -> None:
     for forbidden in ("Milo", "Bobo", "Akamaru", "Yaya", "Chase"):
         with pytest.raises(ContentValidationError, match="Role-Callsign Linter"):
             lint_role_callsign(f"Captain calling! {forbidden}, go!", context="negative_test")
+
+    dispatch_data = json.loads((WORLD_DIR / "mission_dispatch.json").read_text(encoding="utf-8"))
+    validate_mission_dispatch_cues(dispatch_data)
+    bad_dispatch = copy.deepcopy(dispatch_data)
+    bad_dispatch["beat_s20_01"]["dispatch_cue"]["transcript"]["en"] = "Milo calling! Go!"
+    with pytest.raises(ContentValidationError, match="Role-Callsign Linter"):
+        validate_mission_dispatch_cues(bad_dispatch)
 
 
 def test_bpmf_ivs_validation_and_negative_cases(tmp_path: Path) -> None:
@@ -165,6 +281,15 @@ def test_bpmf_ivs_validation_and_negative_cases(tmp_path: Path) -> None:
     (bad_dict_dir / "bpmfvs_map.json").write_text(json.dumps(bad_map), encoding="utf-8")
     with pytest.raises(BpmfValidationError, match="U\\+E01E0 hide-only"):
         load_bpmfvs_map(bad_dict_dir)
+
+    # Corrupt biomes.json name_ivs with unmarked watchlist polyphone -> must fail
+    bad_world = tmp_path / "bad_world"
+    shutil.copytree(WORLD_DIR, bad_world)
+    biomes = json.loads((bad_world / "biomes.json").read_text(encoding="utf-8"))
+    biomes["biome_builder_yard"]["name_ivs"] = "數餅乾工地"
+    (bad_world / "biomes.json").write_text(json.dumps(biomes, ensure_ascii=False), encoding="utf-8")
+    with pytest.raises(BpmfValidationError, match="Unmarked watchlist polyphone"):
+        collect_and_validate_pack_texts(content_src_dir=CONTENT_SRC, world_dir=bad_world)
 
     # Negative 4: visible character count < 6 or > 10
     with pytest.raises(BpmfValidationError, match="Visible char count"):

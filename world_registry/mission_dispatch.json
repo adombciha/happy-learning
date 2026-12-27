@@ -183,5 +183,560 @@
       },
       "zh_display_mode": "ivs_required"
     }
+  },
+  "beat_s6_01": {
+    "beat_id": "beat_s6_01",
+    "stage_id": "stg_math_add2d_nocarry_006",
+    "partner_id": "builder_yellow",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s6_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Builder Cat, stack tens!",
+        "zh_tw": {
+          "plain": "隊長呼叫！疊好十條喔！",
+          "ivs": "隊長\udb40\udde1呼叫！疊好十條喔！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s6_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Great job, Builder Cat!",
+        "zh_tw": {
+          "plain": "十條積木疊好棒！",
+          "ivs": "十條積木疊好棒！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s7_01": {
+    "beat_id": "beat_s7_01",
+    "stage_id": "stg_math_add2d_carry_007",
+    "partner_id": "builder_yellow",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s7_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Builder Cat, bundle ten ones!",
+        "zh_tw": {
+          "plain": "十個小塊合起來！",
+          "ivs": "十個小塊合起來！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s7_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Awesome carry, Builder Cat!",
+        "zh_tw": {
+          "plain": "進位合成好厲害！",
+          "ivs": "進位合成好厲害！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s8_01": {
+    "beat_id": "beat_s8_01",
+    "stage_id": "stg_math_sub2d_008",
+    "partner_id": "builder_yellow",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s8_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Builder Cat, break a ten rod!",
+        "zh_tw": {
+          "plain": "拆開十條來減法！",
+          "ivs": "拆開十條來減法！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s8_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Well done, Builder Cat!",
+        "zh_tw": {
+          "plain": "拆十減法真順利！",
+          "ivs": "拆十減法真順利！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s9_01": {
+    "beat_id": "beat_s9_01",
+    "stage_id": "stg_math_2d_quiet_009",
+    "partner_id": "builder_yellow",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s9_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Builder Cat, use a quiet voice!",
+        "zh_tw": {
+          "plain": "輕聲細語來算題！",
+          "ivs": "輕聲細語來算題！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s9_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Quiet and kind, Builder Cat!",
+        "zh_tw": {
+          "plain": "輕聲守護最貼心！",
+          "ivs": "輕聲守護最貼心！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s10_01": {
+    "beat_id": "beat_s10_01",
+    "stage_id": "stg_math_boss_ch2_010",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s10_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Quiet the noise bot!",
+        "zh_tw": {
+          "plain": "隊長呼叫！關掉噪音機！",
+          "ivs": "隊長\udb40\udde1呼叫！關掉噪音機！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s10_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Great team! Quiet base restored!",
+        "zh_tw": {
+          "plain": "喧鬧魔王被收服了！",
+          "ivs": "喧鬧魔王被收服了！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s11_01": {
+    "beat_id": "beat_s11_01",
+    "stage_id": "stg_math_mul_2_5_011",
+    "partner_id": "sky_pink",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s11_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Sky Cat, group up!",
+        "zh_tw": {
+          "plain": "隊長呼叫！粉貓飛起來！",
+          "ivs": "隊長\udb40\udde1呼叫！粉貓飛起來！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s11_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Nice grouping, Sky Cat!",
+        "zh_tw": {
+          "plain": "乘法分組真順利！",
+          "ivs": "乘法分組真順利！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s12_01": {
+    "beat_id": "beat_s12_01",
+    "stage_id": "stg_math_mul_3_4_012",
+    "partner_id": "sky_pink",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s12_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Sky Cat, count equal groups!",
+        "zh_tw": {
+          "plain": "每組一樣多看一看！",
+          "ivs": "每組一樣多看一看！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s12_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Super flying, Sky Cat!",
+        "zh_tw": {
+          "plain": "三和四乘法過關！",
+          "ivs": "三和四乘法過關！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s13_01": {
+    "beat_id": "beat_s13_01",
+    "stage_id": "stg_math_mul_6_9_013",
+    "partner_id": "sky_pink",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s13_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Sky Cat, split into five groups!",
+        "zh_tw": {
+          "plain": "先算五組再合起來！",
+          "ivs": "先算五組再合起來！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s13_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Amazing split, Sky Cat!",
+        "zh_tw": {
+          "plain": "五組拆解超厲害！",
+          "ivs": "五組拆解超厲害！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s14_01": {
+    "beat_id": "beat_s14_01",
+    "stage_id": "stg_math_mul_safety_014",
+    "partner_id": "sky_pink",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s14_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Sky Cat, stay safe and smart!",
+        "zh_tw": {
+          "plain": "保護自己最聰明！",
+          "ivs": "保護自己最聰明！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s14_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Smart and safe, Sky Cat!",
+        "zh_tw": {
+          "plain": "安全守則記心裡！",
+          "ivs": "安全守則記心裡！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s15_01": {
+    "beat_id": "beat_s15_01",
+    "stage_id": "stg_math_boss_ch3_015",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s15_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Clear the sky maze!",
+        "zh_tw": {
+          "plain": "隊長呼叫！飛進迷霧區！",
+          "ivs": "隊長\udb40\udde1呼叫！飛進迷霧區！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s15_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Sky maze cleared, Rescue team!",
+        "zh_tw": {
+          "plain": "空中迷霧散開了！",
+          "ivs": "空中迷霧散開了！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s16_01": {
+    "beat_id": "beat_s16_01",
+    "stage_id": "stg_clock_hour_half_016",
+    "partner_id": "patrol_blue",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s16_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Patrol Cat, check time!",
+        "zh_tw": {
+          "plain": "隊長呼叫！看一看時鐘！",
+          "ivs": "隊長\udb40\udde1呼叫！看一看時鐘！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s16_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Right on time, Patrol Cat!",
+        "zh_tw": {
+          "plain": "整點半點難不倒！",
+          "ivs": "整點半點難不倒\udb40\udde1！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s17_01": {
+    "beat_id": "beat_s17_01",
+    "stage_id": "stg_clock_5min_elapsed_017",
+    "partner_id": "patrol_blue",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s17_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Patrol Cat, count by five minutes!",
+        "zh_tw": {
+          "plain": "長針跳格五分鐘！",
+          "ivs": "長針跳格五分鐘！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s17_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Time master, Patrol Cat!",
+        "zh_tw": {
+          "plain": "經過時間算對了！",
+          "ivs": "經過時間算對了！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s18_01": {
+    "beat_id": "beat_s18_01",
+    "stage_id": "stg_math_div_share_018",
+    "partner_id": "eco_green",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s18_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Eco Cat, share fairly!",
+        "zh_tw": {
+          "plain": "隊長呼叫！一起平分籃！",
+          "ivs": "隊長\udb40\udde1呼叫！一起平分籃！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s18_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Fair sharing, Eco Cat!",
+        "zh_tw": {
+          "plain": "大家平分真開心！",
+          "ivs": "大家平分真開心！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s19_01": {
+    "beat_id": "beat_s19_01",
+    "stage_id": "stg_math_daily_traffic_019",
+    "partner_id": "patrol_blue",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s19_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Patrol Cat, watch the crosswalk!",
+        "zh_tw": {
+          "plain": "排好隊伍過馬路！",
+          "ivs": "排好隊伍過馬路！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s19_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Safe crossing, Patrol Cat!",
+        "zh_tw": {
+          "plain": "安全排隊大家讚！",
+          "ivs": "安全排隊大家讚！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s20_01": {
+    "beat_id": "beat_s20_01",
+    "stage_id": "stg_math_boss_final_020",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s20_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Final rescue mission!",
+        "zh_tw": {
+          "plain": "隊長呼叫！終極總決戰！",
+          "ivs": "隊長\udb40\udde1呼叫！終極總決戰！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s20_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Grand victory! Ultimate Rescue team!",
+        "zh_tw": {
+          "plain": "總決戰勝利太棒了！",
+          "ivs": "總決戰勝利太棒了！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
   }
 }

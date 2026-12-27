@@ -8,7 +8,7 @@
         "ㄕㄨˇ": "E01E1",
         "ㄕㄨㄛˋ": "E01E2"
       },
-      "default_safe_words": ["數字", "數學", "總數", "倍數", "分數"]
+      "default_safe_words": ["數字", "數學", "總數", "倍數", "分數", "二位數"]
     },
     "還": {
       "default_reading": "ㄏㄞˊ",
@@ -29,21 +29,21 @@
       "alt_readings": {
         "ㄓㄤˇ": "E01E1"
       },
-      "default_safe_words": ["長條", "長短", "多長", "長方"]
+      "default_safe_words": ["長條", "長短", "多長", "長方", "長針"]
     },
     "看": {
       "default_reading": "ㄎㄢˋ",
       "alt_readings": {
         "ㄎㄢ": "E01E1"
       },
-      "default_safe_words": ["數一數看", "比一比看", "看一看", "看見", "看圖"]
+      "default_safe_words": ["數一數看", "比一比看", "看一看", "看見", "看圖", "看書", "停看聽"]
     },
     "分": {
       "default_reading": "ㄈㄣ",
       "alt_readings": {
         "ㄈㄣˋ": "E01E1"
       },
-      "default_safe_words": ["分類", "分開", "平分", "分鐘", "分組", "分出"]
+      "default_safe_words": ["分類", "分開", "平分", "分鐘", "分組", "分出", "五分", "分籃", "分享", "分給"]
     },
     "少": {
       "default_reading": "ㄕㄠˇ",
@@ -57,21 +57,21 @@
       "alt_readings": {
         "ㄏㄠˋ": "E01E1"
       },
-      "default_safe_words": ["好棒", "好乾淨", "收好", "排好", "好好"]
+      "default_safe_words": ["好棒", "好乾淨", "收好", "排好", "好好", "好看", "好排隊", "疊好", "好厲害", "剛好", "很好"]
     },
     "地": {
       "default_reading": "ㄉㄧˋ",
       "alt_readings": {
         "˙ㄉㄜ": "E01E1"
       },
-      "default_safe_words": ["基地", "草地", "地球", "地上", "地方"]
+      "default_safe_words": ["基地", "草地", "地球", "地上", "地方", "工地"]
     },
     "行": {
       "default_reading": "ㄒㄧㄥˊ",
       "alt_readings": {
         "ㄏㄤˊ": "E01E1"
       },
-      "default_safe_words": ["不行", "進行", "行動"]
+      "default_safe_words": ["不行", "進行", "行動", "飛行"]
     }
   }
 }

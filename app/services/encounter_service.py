@@ -34,6 +34,8 @@ from app.services.quota_service import (
     settle_grace_or_cap,
 )
 
+TWO_LOCK_INTERACTION_TYPES = ("two_lock_math_v1", "clock_face_v1")
+
 
 class EncounterError(Exception):
     """Domain encounter or equipment error mapped to HTTP status codes."""
@@ -338,7 +340,9 @@ def load_checkpoint_with_fallback(
             active_frame["last_served_variant_id"] = found_variant["variant_id"]
             active_frame["lock1_passed"] = False
             active_frame["current_lock_step"] = (
-                1 if slot["interaction_type"] == "two_lock_math_v1" or is_recharge else None
+                1
+                if slot["interaction_type"] in TWO_LOCK_INTERACTION_TYPES or is_recharge
+                else None
             )
             conn.execute(
                 """
@@ -444,7 +448,7 @@ def start_stage(
             slot_id=first_slot.slot_id,
             pool_id=first_slot.pool_ref,
         )
-        lock_step = 1 if first_slot.interaction_type == "two_lock_math_v1" else None
+        lock_step = 1 if first_slot.interaction_type in TWO_LOCK_INTERACTION_TYPES else None
         boss_frame: dict[str, Any] = {
             "slot_id": first_slot.slot_id,
             "slot_index": 0,
@@ -549,8 +553,24 @@ def _extract_answer_value(
     if isinstance(answer_payload, dict):
         if interaction_type == "two_lock_math_v1":
             if lock_step == 1:
-                return answer_payload.get("op", answer_payload.get("value"))
-            return answer_payload.get("answer", answer_payload.get("value"))
+                for key in ("op", "value"):
+                    if key in answer_payload and answer_payload[key] is not None:
+                        return answer_payload[key]
+                return None
+            for key in ("answer", "value"):
+                if key in answer_payload and answer_payload[key] is not None:
+                    return answer_payload[key]
+            return None
+        if interaction_type == "clock_face_v1":
+            if lock_step == 1:
+                for key in ("hour", "answer", "value"):
+                    if key in answer_payload and answer_payload[key] is not None:
+                        return answer_payload[key]
+                return None
+            for key in ("minute", "time", "answer", "value"):
+                if key in answer_payload and answer_payload[key] is not None:
+                    return answer_payload[key]
+            return None
         return answer_payload.get("option_id", answer_payload.get("value"))
     return answer_payload
 
@@ -563,11 +583,20 @@ def _build_closure_spec(variant: dict[str, Any], interaction_type: str) -> Closu
             "add": "merge_demo",
             "sub": "take_demo",
             "cmp_diff": "compare_demo",
+            "mul": "group_demo",
+            "div": "share_demo",
         }
         mode = mode_map.get(op, "merge_demo")
         groups = [int(x) for x in payload.get("visual_groups", [])]
         return ClosureSpec(
             mode=mode,  # type: ignore[arg-type]
+            highlight_groups=groups,
+            duration_ms=CLOSURE_DEMO_DURATION_MS,
+        )
+    if interaction_type == "clock_face_v1":
+        groups = [int(x) for x in payload.get("visual_groups", [])]
+        return ClosureSpec(
+            mode="clock_demo",
             highlight_groups=groups,
             duration_ms=CLOSURE_DEMO_DURATION_MS,
         )
@@ -655,9 +684,11 @@ def submit_attempt(
             raise EncounterError(409, f"Variant '{req.variant_id}' missing from active pack.")
 
         # 3. Validate lock_step & evaluate answer
-        if interaction_type == "two_lock_math_v1":
+        if interaction_type in TWO_LOCK_INTERACTION_TYPES:
             if req.lock_step not in (1, 2):
-                raise EncounterError(400, "two_lock_math_v1 requires lock_step=1 or lock_step=2.")
+                raise EncounterError(
+                    400, f"{interaction_type} requires lock_step=1 or lock_step=2."
+                )
             if req.lock_step == 2 and not bool(active_frame.get("lock1_passed", False)):
                 raise EncounterError(409, "Lock 1 must be passed before submitting Lock 2.")
             if req.lock_step == 1 and bool(active_frame.get("lock1_passed", False)):
@@ -665,12 +696,31 @@ def submit_attempt(
             val = _extract_answer_value(req.answer_payload, interaction_type, req.lock_step)
             payload = current_variant["payload"]
             if req.lock_step == 1:
-                is_correct = str(val) == str(payload["lock1_answer"])
+                expected_l1 = payload["lock1_answer"]
+                if isinstance(expected_l1, int) and not isinstance(expected_l1, bool):
+                    if val is None or isinstance(val, bool):
+                        is_correct = False
+                    else:
+                        try:
+                            is_correct = int(val) == int(expected_l1)
+                        except (ValueError, TypeError):
+                            is_correct = False
+                else:
+                    is_correct = val is not None and str(val) == str(expected_l1)
             else:
-                try:
-                    is_correct = int(val) == int(payload["lock2_answer"])
-                except (ValueError, TypeError):
-                    is_correct = False
+                expected_l2 = payload["lock2_answer"]
+                if isinstance(expected_l2, int) and not isinstance(expected_l2, bool):
+                    if val is None or isinstance(val, bool):
+                        is_correct = False
+                    else:
+                        try:
+                            is_correct = int(val) == int(expected_l2)
+                        except (ValueError, TypeError):
+                            is_correct = False
+                else:
+                    is_correct = (
+                        val is not None and str(val).strip() == str(expected_l2).strip()
+                    )
         else:
             if req.lock_step is not None:
                 raise EncounterError(400, f"{interaction_type} requires lock_step=null.")
@@ -691,10 +741,11 @@ def submit_attempt(
         response_scaffold = str(active_frame.get("scaffold_level", "L0"))
 
         # Update variant_exposure outcome
+        is_two_lock_l1 = (
+            is_correct and interaction_type in TWO_LOCK_INTERACTION_TYPES and req.lock_step == 1
+        )
         outcome_label = (
-            "lock1_ok"
-            if (is_correct and interaction_type == "two_lock_math_v1" and req.lock_step == 1)
-            else ("correct" if is_correct else "wrong")
+            "lock1_ok" if is_two_lock_l1 else ("correct" if is_correct else "wrong")
         )
         conn.execute(
             """
@@ -751,7 +802,7 @@ def submit_attempt(
             boss_frame["scaffold_level"] = "L0"
             boss_frame["lock1_passed"] = False
             boss_frame["current_lock_step"] = (
-                1 if target_slot.interaction_type == "two_lock_math_v1" else None
+                1 if target_slot.interaction_type in TWO_LOCK_INTERACTION_TYPES else None
             )
             nonlocal next_variant_out
             next_variant_out = _format_variant_response(
@@ -766,7 +817,7 @@ def submit_attempt(
             return False
 
         if is_correct:
-            if interaction_type == "two_lock_math_v1" and req.lock_step == 1:
+            if interaction_type in TWO_LOCK_INTERACTION_TYPES and req.lock_step == 1:
                 active_frame["lock1_passed"] = True
                 active_frame["current_lock_step"] = 2
                 l2_variant = copy.deepcopy(current_variant)
@@ -1012,7 +1063,7 @@ def submit_attempt(
                 boss_frame["last_served_variant_id"] = drawn["variant_id"]
                 boss_frame["lock1_passed"] = False
                 boss_frame["current_lock_step"] = (
-                    1 if slot["interaction_type"] == "two_lock_math_v1" else None
+                    1 if slot["interaction_type"] in TWO_LOCK_INTERACTION_TYPES else None
                 )
                 next_variant_out = _format_variant_response(
                     drawn,
@@ -1134,7 +1185,7 @@ def submit_attempt(
 
         # Settle grace ONLY when current question/item completes (Lock 2, micro_comic, or clear)
         question_finished = is_correct and (
-            interaction_type != "two_lock_math_v1" or req.lock_step == 2
+            interaction_type not in TWO_LOCK_INTERACTION_TYPES or req.lock_step == 2
         )
         ledger, _ = ensure_today_ledger(conn, profile_id, now)
         ledger_status_out: LedgerStatus | None = ledger["status"]

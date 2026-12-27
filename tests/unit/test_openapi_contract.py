@@ -8,6 +8,7 @@ from typing import Any
 import jsonschema
 from fastapi.testclient import TestClient
 
+from app.schemas import ClockVariant
 from tests.conftest import login_parent, make_jpeg_bytes, pair_device
 
 
@@ -121,3 +122,81 @@ def test_openapi_contract_exports_and_validates_m1_responses(client: TestClient)
     jsonschema.validate(
         instance=overview_json, schema=_resolve_schema(spec, "ParentOverviewResponse")
     )
+
+    # Verify M1 schema extensions in OpenAPI components & response payloads
+    schemas = spec["components"]["schemas"]
+    assert "ChapterDiagnostics" in schemas
+    assert "StageProgressSummary" in schemas
+
+    closure_modes = set(schemas["ClosureSpec"]["properties"]["mode"]["enum"])
+    expected_modes = {
+        "merge_demo",
+        "take_demo",
+        "compare_demo",
+        "group_demo",
+        "share_demo",
+        "clock_demo",
+    }
+    assert expected_modes.issubset(closure_modes)
+
+    for twin in overview_json["twins"]:
+        assert [c["chapter_index"] for c in twin["chapter_progress"]] == [1, 2, 3, 4]
+        assert twin["chapter_progress"][0]["stages_total"] == 4
+        for empty_ch in twin["chapter_progress"][1:]:
+            assert empty_ch["stages_total"] == 0
+            assert empty_ch["stars_max"] == 0
+            assert empty_ch["mean_independent_rate"] == 0.0
+
+    # Verify StageSpec exposes optional boss_id and chapter in stage_manifest
+    for stg in sess["stage_manifest"]["stages"]:
+        assert "boss_id" in stg
+        assert "chapter" in stg
+
+    # Verify ClockVariant schema validates both minute-int and elapsed H:MM payloads
+    clock_int = ClockVariant.model_validate(
+        {
+            "variant_id": "v_clk_int",
+            "pool_id": "pool_clk",
+            "canonical_signature": ("clock_read", [3, 30, 0]),
+            "story_panels": [],
+            "payload": {
+                "hour": 3,
+                "minute": 30,
+                "elapsed_minutes": 0,
+                "target_hour": 3,
+                "target_minute": 30,
+                "lock1_options": [3, 6, 9, 12],
+                "lock1_answer": 3,
+                "lock2_options": [0, 15, 30, 45],
+                "lock2_answer": 30,
+                "visual_groups": [3, 30],
+                "en_text": "The clock shows 3:30.",
+                "zh_tw": "現在是3點30分。",
+            },
+        }
+    )
+    assert clock_int.payload.lock2_answer == 30
+
+    clock_elapsed = ClockVariant.model_validate(
+        {
+            "variant_id": "v_clk_elapsed",
+            "pool_id": "pool_clk",
+            "canonical_signature": ("clock_read", [2, 15, 20]),
+            "story_panels": [],
+            "payload": {
+                "hour": 2,
+                "minute": 15,
+                "elapsed_minutes": 20,
+                "target_hour": 2,
+                "target_minute": 35,
+                "lock1_options": [2, 3, 4, 5],
+                "lock1_answer": 2,
+                "lock2_options": ["2:25", "2:30", "2:35", "2:45"],
+                "lock2_answer": "2:35",
+                "visual_groups": [2, 15, 20],
+                "en_text": "From 2:15, add 20 minutes.",
+                "zh_tw": "從2點15分經過20分鐘。",
+            },
+        }
+    )
+    assert clock_elapsed.payload.lock2_answer == "2:35"

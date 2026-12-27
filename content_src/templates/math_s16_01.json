@@ -1,0 +1,29 @@
+{
+  "template_id": "math_s16_01",
+  "pool_id": "pool_s16_01",
+  "concept_id": "clock_hour_only",
+  "interaction_type": "clock_face_v1",
+  "layout_frame": "clock_face_v1",
+  "half_only": true,
+  "min_pool_k": 6,
+  "partner_id": "patrol_blue",
+  "partner_callsign": "Patrol Cat",
+  "item_id": "clock",
+  "panel_templates": [
+    {
+      "en": "Patrol Cat checks the clock.",
+      "zh_plain": "現在是{hour}點整喔！",
+      "zh_ivs": "現在是{hour}點整喔！"
+    }
+  ],
+  "payload_en_template": "Look at the clock: {time_en}.",
+  "payload_zh_template": "現在是{time_zh}，時鐘是幾點幾分？",
+  "cases": [
+    {"hour": 1, "minute": 0, "elapsed_minutes": 0},
+    {"hour": 3, "minute": 0, "elapsed_minutes": 0},
+    {"hour": 6, "minute": 0, "elapsed_minutes": 0},
+    {"hour": 8, "minute": 0, "elapsed_minutes": 0},
+    {"hour": 10, "minute": 0, "elapsed_minutes": 0},
+    {"hour": 12, "minute": 0, "elapsed_minutes": 0}
+  ]
+}

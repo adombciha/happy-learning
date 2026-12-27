@@ -53,6 +53,7 @@ from app.services.quota_service import (
     ensure_today_ledger,
 )
 from app.services.telemetry_service import (
+    compute_chapter_progress,
     compute_twin_diagnostics,
     export_redacted_report,
     scrub_face_scan_audit_telemetry,
@@ -312,6 +313,9 @@ def get_parent_overview(
                 display_name=str(prof["display_name"]),
                 quota_dict=quota_dict,
                 live_attention=live_att,
+                chapter_progress=compute_chapter_progress(
+                    learning_conn, content_loader.active_pack, pid
+                ),
             )
         )
 
@@ -350,10 +354,24 @@ def get_font_audit_data(
     _: ParentAuthDep,
     content_loader: ContentLoaderDep,
 ) -> dict[str, Any]:
-    """Return S1-S5 BpmfIVS strings, watchlist, and local names.json overrides for audit."""
+    """Return S1-S20 BpmfIVS strings, watchlist, and local names.json overrides for audit."""
     pack = content_loader.active_pack
     strings: list[dict[str, str]] = []
     stages_summary: list[dict[str, Any]] = []
+
+    def _append_cue_zh(source: str, label: str, cue: Any) -> None:
+        if not isinstance(cue, dict):
+            return
+        zh = cue.get("transcript", {}).get("zh_tw", {})
+        if isinstance(zh, dict) and zh.get("ivs"):
+            strings.append(
+                {
+                    "source": source,
+                    "label": label,
+                    "plain": str(zh.get("plain", "")),
+                    "ivs": str(zh.get("ivs", "")),
+                }
+            )
 
     if pack is not None:
         for stage in sorted(pack.curriculum.stages, key=lambda s: s.order):
@@ -380,16 +398,42 @@ def get_font_audit_data(
                 for v in pool.variants:
                     vid = str(v.get("variant_id", ""))
                     for idx, panel in enumerate(v.get("story_panels", [])):
-                        zh = panel.get("cue", {}).get("transcript", {}).get("zh_tw", {})
-                        if isinstance(zh, dict) and zh.get("ivs"):
-                            strings.append(
-                                {
-                                    "source": f"{vid}:panel_{idx}",
-                                    "label": f"{slot.slot_id} panel",
-                                    "plain": str(zh.get("plain", "")),
-                                    "ivs": str(zh.get("ivs", "")),
-                                }
+                        if isinstance(panel, dict):
+                            _append_cue_zh(
+                                f"{vid}:panel_{idx}",
+                                f"{slot.slot_id} panel",
+                                panel.get("cue"),
                             )
+                    payload = v.get("payload")
+                    if isinstance(payload, dict):
+                        _append_cue_zh(
+                            f"{vid}:question_cue",
+                            f"{slot.slot_id} question",
+                            payload.get("question_cue"),
+                        )
+                        _append_cue_zh(
+                            f"{vid}:closure_cue",
+                            f"{slot.slot_id} closure",
+                            payload.get("closure_cue"),
+                        )
+                        for opt_idx, opt in enumerate(payload.get("options", [])):
+                            if isinstance(opt, dict) and (
+                                opt.get("label_ivs") or opt.get("zh_ivs")
+                            ):
+                                strings.append(
+                                    {
+                                        "source": f"{vid}:opt_{opt_idx}",
+                                        "label": f"{slot.slot_id} option",
+                                        "plain": str(
+                                            opt.get("label_zh")
+                                            or opt.get("zh_tw")
+                                            or opt.get("label", "")
+                                        ),
+                                        "ivs": str(
+                                            opt.get("label_ivs") or opt.get("zh_ivs", "")
+                                        ),
+                                    }
+                                )
 
     world = content_loader.world
     watchlist_path = Path("content_src/dict/polyphone_watchlist.json")

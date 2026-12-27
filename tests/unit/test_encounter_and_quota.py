@@ -21,10 +21,11 @@ from PIL import Image
 
 from app.config import Settings
 from app.main import create_app
-from app.schemas import TelemetryEventIn, UnlockTodayRequest
+from app.schemas import ClockVariant, TelemetryEventIn, UnlockTodayRequest
 from app.services import preflight
 from app.services.content_loader import ContentLoader
 from app.services.encounter_service import (
+    build_stage_manifest,
     load_checkpoint_with_fallback,
     start_stage,
 )
@@ -35,11 +36,15 @@ from app.services.quota_service import (
     settle_grace_or_cap,
 )
 from app.services.telemetry_service import (
+    compute_chapter_progress,
     compute_twin_diagnostics,
     ingest_telemetry_batch,
     purge_old_telemetry,
 )
 from tests.conftest import (
+    _make_cue,
+    _sha256_bytes,
+    build_test_pack_and_world,
     login_parent,
     make_jpeg_bytes,
     make_png_bytes,
@@ -1297,3 +1302,746 @@ def test_grace_settles_on_lock2_and_replay_preserves_locked_fields(
     assert data2["ui_phase"] == "LOCKED"
     assert data2["ledger_status"] == "turn_cooldown"
     assert data2["rest_remaining_sec"] > 0
+
+
+def _make_clock_variant(
+    variant_id: str,
+    pool_id: str,
+    hour: int,
+    minute: int,
+    elapsed_minutes: int = 0,
+) -> dict[str, Any]:
+    total_min = hour * 60 + minute + elapsed_minutes
+    target_hour = ((total_min // 60) % 12) or 12
+    target_minute = total_min % 60
+
+    lock1_opts = [hour]
+    cand_h = (hour % 12) + 1
+    while len(lock1_opts) < 4:
+        if cand_h not in lock1_opts:
+            lock1_opts.append(cand_h)
+        cand_h = (cand_h % 12) + 1
+
+    if elapsed_minutes == 0:
+        lock2_ans: int | str = minute
+        lock2_opts: list[int | str] = [minute]
+        for step in (0, 15, 30, 45, 5, 10, 20, 25):
+            if step not in lock2_opts:
+                lock2_opts.append(step)
+            if len(lock2_opts) == 4:
+                break
+        visual_groups = [hour, minute]
+        en_text = f"The clock shows {hour}:{minute:02d}."
+        zh_tw = f"現在是{hour}點{minute:02d}分，請問是幾點幾分？"
+    else:
+        lock2_ans = f"{target_hour}:{target_minute:02d}"
+        lock2_opts = [lock2_ans]
+        for offset in (5, 10, 15, 30):
+            m_tot = target_hour * 60 + target_minute + offset
+            oh = ((m_tot // 60) % 12) or 12
+            om = m_tot % 60
+            s = f"{oh}:{om:02d}"
+            if s not in lock2_opts:
+                lock2_opts.append(s)
+            if len(lock2_opts) == 4:
+                break
+        visual_groups = [hour, minute, elapsed_minutes]
+        en_text = f"From {hour}:{minute:02d}, add {elapsed_minutes} minutes."
+        zh_tw = f"從{hour}點{minute:02d}分經過{elapsed_minutes}分鐘後是幾點幾分？"
+
+    variant = {
+        "variant_id": variant_id,
+        "pool_id": pool_id,
+        "active": True,
+        "canonical_signature": ["clock_read", [hour, minute, elapsed_minutes]],
+        "layout_frame": "clock_face_v1",
+        "story_panels": [
+            {
+                "partner_id": "patrol_blue",
+                "item_id": "clock",
+                "count": 1,
+                "cue": _make_cue(en_text, f"時鐘任務{hour}點", f"時鐘任務{hour}點"),
+            }
+        ],
+        "payload": {
+            "op": "clock_read",
+            "hour": hour,
+            "minute": minute,
+            "elapsed_minutes": elapsed_minutes,
+            "target_hour": target_hour,
+            "target_minute": target_minute,
+            "lock1_options": lock1_opts,
+            "lock1_answer": hour,
+            "lock2_options": lock2_opts,
+            "lock2_answer": lock2_ans,
+            "visual_groups": visual_groups,
+            "en_text": en_text,
+            "zh_tw": zh_tw,
+        },
+    }
+    ClockVariant.model_validate(variant)
+    return variant
+
+
+def _make_mul_div_variant(
+    variant_id: str,
+    pool_id: str,
+    op: str,
+    a: int,
+    b: int,
+) -> dict[str, Any]:
+    if op == "mul":
+        ans = a * b
+        frame = "group_array_v1"
+        l1_opts = ["mul", "add"]
+    else:
+        ans = a // b
+        frame = "group_basket_div_v1"
+        l1_opts = ["div", "mul", "add"]
+
+    opts = [ans]
+    cand = max(1, ans - 1)
+    while len(opts) < 4:
+        if cand not in opts:
+            opts.append(cand)
+        cand += 1
+
+    return {
+        "variant_id": variant_id,
+        "pool_id": pool_id,
+        "active": True,
+        "canonical_signature": [op, [a, b]],
+        "layout_frame": frame,
+        "story_panels": [
+            {
+                "partner_id": "patrol_blue",
+                "item_id": "treat",
+                "count": a,
+                "cue": _make_cue(f"{a} and {b} treats.", f"有{a}與{b}", f"有{a}與{b}"),
+            }
+        ],
+        "payload": {
+            "op": op,
+            "operands": [a, b],
+            "answer": ans,
+            "lock1_options": l1_opts,
+            "lock1_answer": op,
+            "lock2_options": opts,
+            "lock2_answer": ans,
+            "visual_groups": [a, b],
+            "en_text": f"{a} and {b} treats.",
+            "zh_tw": "請問答案是多少？",
+        },
+    }
+
+
+def _build_multichapter_pack(root: Path, version: str = "v1.1.0") -> Path:
+    pack_dir = build_test_pack_and_world(root, version=version)
+    manifest_path = pack_dir / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    files_sha: dict[str, str] = dict(manifest["files_sha256"])
+
+    curriculum = json.loads((pack_dir / "curriculum_graph.json").read_text(encoding="utf-8"))
+    # Extend curriculum with S5 (boss_id), S6, S11 (mul),
+    # S16 (clock int), S17 (clock elapsed), S18 (div), S20 (final boss)
+    curriculum["stages"].append(
+        {
+            "stage_id": "stg_math_boss_005",
+            "order": 5,
+            "title_zh": "第五關魔王",
+            "title_ivs": "第五關魔王",
+            "biome_id": "biome_hq",
+            "dispatch_beat_id": "beat_s1",
+            "unlock_after_stage_id": "stg_s4",
+            "boss_id": "boss_litter_mech",
+            "chapter": 1,
+            "reward_part_ids": ["hat_gold_captain"],
+            "slots": [
+                {
+                    "slot_id": "slot_s5_compat_1",
+                    "stage_id": "stg_math_boss_005",
+                    "slot_kind": "drill",
+                    "subject_id": "math",
+                    "concept_id": "add20",
+                    "interaction_type": "two_lock_math_v1",
+                    "pool_ref": "pool_s2_add",
+                    "recharge_pool_ref": None,
+                    "boss_damage_weight": 1,
+                }
+            ],
+        }
+    )
+    extra_stages = [
+        {
+            "stage_id": "stg_math_add2d_nocarry_006",
+            "order": 6,
+            "title_zh": "第6關：整十與不進位加法",
+            "title_ivs": "第6關：整十與不進位加法",
+            "biome_id": "biome_hq",
+            "dispatch_beat_id": "beat_s1",
+            "unlock_after_stage_id": "stg_math_boss_005",
+            "chapter": 2,
+            "reward_part_ids": ["badge_rookie"],
+            "slots": [
+                {
+                    "slot_id": "slot_s6_1",
+                    "stage_id": "stg_math_add2d_nocarry_006",
+                    "slot_kind": "drill",
+                    "subject_id": "math",
+                    "concept_id": "add20",
+                    "interaction_type": "two_lock_math_v1",
+                    "pool_ref": "pool_s2_add",
+                    "recharge_pool_ref": None,
+                    "boss_damage_weight": 1,
+                }
+            ],
+        },
+        {
+            "stage_id": "stg_math_mul_2_5_011",
+            "order": 11,
+            "title_zh": "第11關：乘法入門",
+            "title_ivs": "第11關：乘法入門",
+            "biome_id": "biome_hq",
+            "dispatch_beat_id": "beat_s1",
+            "unlock_after_stage_id": "stg_math_add2d_nocarry_006",
+            "chapter": 3,
+            "reward_part_ids": ["badge_rookie"],
+            "slots": [
+                {
+                    "slot_id": "slot_s11_1",
+                    "stage_id": "stg_math_mul_2_5_011",
+                    "slot_kind": "drill",
+                    "subject_id": "math",
+                    "concept_id": "mul25",
+                    "interaction_type": "two_lock_math_v1",
+                    "pool_ref": "pool_s11_mul",
+                    "recharge_pool_ref": None,
+                    "boss_damage_weight": 1,
+                }
+            ],
+        },
+        {
+            "stage_id": "stg_clock_hour_half_016",
+            "order": 16,
+            "title_zh": "第16關：整點與半點時鐘",
+            "title_ivs": "第16關：整點與半點時鐘",
+            "biome_id": "biome_hq",
+            "dispatch_beat_id": "beat_s1",
+            "unlock_after_stage_id": None,
+            "chapter": 4,
+            "reward_part_ids": ["badge_rookie"],
+            "slots": [
+                {
+                    "slot_id": "slot_s16_1",
+                    "stage_id": "stg_clock_hour_half_016",
+                    "slot_kind": "drill",
+                    "subject_id": "math",
+                    "concept_id": "clock_basic",
+                    "interaction_type": "clock_face_v1",
+                    "pool_ref": "pool_s16_clock",
+                    "recharge_pool_ref": None,
+                    "boss_damage_weight": 1,
+                }
+            ],
+        },
+        {
+            "stage_id": "stg_clock_5min_elapsed_017",
+            "order": 17,
+            "title_zh": "第17關：經過時間時鐘",
+            "title_ivs": "第17關：經過時間時鐘",
+            "biome_id": "biome_hq",
+            "dispatch_beat_id": "beat_s1",
+            "unlock_after_stage_id": None,
+            "chapter": 4,
+            "reward_part_ids": ["badge_rookie"],
+            "slots": [
+                {
+                    "slot_id": "slot_s17_1",
+                    "stage_id": "stg_clock_5min_elapsed_017",
+                    "slot_kind": "drill",
+                    "subject_id": "math",
+                    "concept_id": "clock_elapsed",
+                    "interaction_type": "clock_face_v1",
+                    "pool_ref": "pool_s17_elapsed",
+                    "recharge_pool_ref": None,
+                    "boss_damage_weight": 1,
+                }
+            ],
+        },
+        {
+            "stage_id": "stg_math_div_share_018",
+            "order": 18,
+            "title_zh": "第18關：平分分籃小幫手",
+            "title_ivs": "第18關：平分分籃小幫手",
+            "biome_id": "biome_hq",
+            "dispatch_beat_id": "beat_s1",
+            "unlock_after_stage_id": None,
+            "chapter": 4,
+            "reward_part_ids": ["badge_rookie"],
+            "slots": [
+                {
+                    "slot_id": "slot_s18_1",
+                    "stage_id": "stg_math_div_share_018",
+                    "slot_kind": "drill",
+                    "subject_id": "math",
+                    "concept_id": "div_basic",
+                    "interaction_type": "two_lock_math_v1",
+                    "pool_ref": "pool_s18_div",
+                    "recharge_pool_ref": None,
+                    "boss_damage_weight": 1,
+                }
+            ],
+        },
+        {
+            "stage_id": "stg_math_boss_final_020",
+            "order": 20,
+            "title_zh": "第20關：終極總決戰魔王",
+            "title_ivs": "第20關：終極總決戰魔王",
+            "biome_id": "biome_hq",
+            "dispatch_beat_id": "beat_s1",
+            "unlock_after_stage_id": None,
+            "boss_id": "boss_time_dragon_mech",
+            "chapter": 4,
+            "reward_part_ids": ["hat_gold_captain"],
+            "slots": [
+                {
+                    "slot_id": "slot_s20_1",
+                    "stage_id": "stg_math_boss_final_020",
+                    "slot_kind": "boss_armor",
+                    "subject_id": "math",
+                    "concept_id": "add20",
+                    "interaction_type": "two_lock_math_v1",
+                    "pool_ref": "pool_s2_add",
+                    "recharge_pool_ref": "pool_recharge",
+                    "boss_damage_weight": 1,
+                },
+                {
+                    "slot_id": "slot_s20_2",
+                    "stage_id": "stg_math_boss_final_020",
+                    "slot_kind": "boss_armor",
+                    "subject_id": "math",
+                    "concept_id": "mul25",
+                    "interaction_type": "two_lock_math_v1",
+                    "pool_ref": "pool_s11_mul",
+                    "recharge_pool_ref": "pool_recharge",
+                    "boss_damage_weight": 1,
+                },
+                {
+                    "slot_id": "slot_s20_3",
+                    "stage_id": "stg_math_boss_final_020",
+                    "slot_kind": "boss_armor",
+                    "subject_id": "math",
+                    "concept_id": "div_basic",
+                    "interaction_type": "two_lock_math_v1",
+                    "pool_ref": "pool_s18_div",
+                    "recharge_pool_ref": "pool_recharge",
+                    "boss_damage_weight": 1,
+                },
+                {
+                    "slot_id": "slot_s20_4",
+                    "stage_id": "stg_math_boss_final_020",
+                    "slot_kind": "boss_armor",
+                    "subject_id": "math",
+                    "concept_id": "clock_basic",
+                    "interaction_type": "clock_face_v1",
+                    "pool_ref": "pool_s16_clock",
+                    "recharge_pool_ref": "pool_recharge",
+                    "boss_damage_weight": 1,
+                },
+            ],
+        },
+    ]
+    curriculum["stages"].extend(extra_stages)
+
+    extra_pools = {
+        "pool_s11_mul": {
+            "pool_id": "pool_s11_mul",
+            "interaction_type": "two_lock_math_v1",
+            "concept_id": "mul25",
+            "variants": [
+                _make_mul_div_variant(f"v_s11_mul_{i}", "pool_s11_mul", "mul", 2 + i, 5)
+                for i in range(1, 5)
+            ],
+        },
+        "pool_s18_div": {
+            "pool_id": "pool_s18_div",
+            "interaction_type": "two_lock_math_v1",
+            "concept_id": "div_basic",
+            "variants": [
+                _make_mul_div_variant(f"v_s18_div_{i}", "pool_s18_div", "div", 6 * i, 3)
+                for i in range(1, 5)
+            ],
+        },
+        "pool_s16_clock": {
+            "pool_id": "pool_s16_clock",
+            "interaction_type": "clock_face_v1",
+            "concept_id": "clock_basic",
+            "variants": [
+                _make_clock_variant("v_s16_clk_1", "pool_s16_clock", 3, 0, 0),
+                _make_clock_variant("v_s16_clk_2", "pool_s16_clock", 6, 30, 0),
+                _make_clock_variant("v_s16_clk_3", "pool_s16_clock", 9, 0, 0),
+                _make_clock_variant("v_s16_clk_4", "pool_s16_clock", 12, 30, 0),
+            ],
+        },
+        "pool_s17_elapsed": {
+            "pool_id": "pool_s17_elapsed",
+            "interaction_type": "clock_face_v1",
+            "concept_id": "clock_elapsed",
+            "variants": [
+                _make_clock_variant("v_s17_clk_1", "pool_s17_elapsed", 2, 15, 20),
+                _make_clock_variant("v_s17_clk_2", "pool_s17_elapsed", 4, 30, 15),
+                _make_clock_variant("v_s17_clk_3", "pool_s17_elapsed", 7, 45, 30),
+                _make_clock_variant("v_s17_clk_4", "pool_s17_elapsed", 11, 50, 20),
+            ],
+        },
+    }
+
+    def _write_tracked(rel: str, obj: Any) -> None:
+        raw = json.dumps(obj, ensure_ascii=False, indent=2).encode("utf-8")
+        (pack_dir / rel).write_bytes(raw)
+        files_sha[rel] = _sha256_bytes(raw)
+
+    _write_tracked("curriculum_graph.json", curriculum)
+    for pid, pool_obj in extra_pools.items():
+        _write_tracked(f"pools/{pid}.json", pool_obj)
+    for stg in curriculum["stages"]:
+        for slot in stg["slots"]:
+            _write_tracked(f"slots/{slot['slot_id']}.json", slot)
+
+    manifest["files_sha256"] = files_sha
+    manifest_bytes = json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8")
+    manifest_path.write_bytes(manifest_bytes)
+    (root / "content_packs" / "active_pack.json").write_text(
+        json.dumps(
+            {
+                "active_version": version,
+                "manifest_sha256": _sha256_bytes(manifest_bytes),
+                "updated_at": "2026-12-27T00:00:00Z",
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    return pack_dir
+
+
+def test_clock_mul_div_boss_id_s5_s6_compat_and_chapter_progress(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _build_multichapter_pack(tmp_path, version="v1.1.0")
+    settings = Settings(
+        app_host="127.0.0.1",
+        app_port=8000,
+        vision_enabled=False,
+        learning_db_path=tmp_path / "data" / "learning.db",
+        biometrics_db_path=tmp_path / "data" / "biometrics.db",
+        backup_dir=tmp_path / "backups",
+        avatar_dir=tmp_path / "data" / "avatars",
+        models_dir=tmp_path / "models",
+        active_pack_path=tmp_path / "content_packs" / "active_pack.json",
+        world_registry_dir=tmp_path / "world_registry",
+        world_registry_local_dir=tmp_path / "world_registry" / "local",
+        assets_manifest_path=tmp_path / "assets_manifest.json",
+        parent_pin_initial="2468",
+    )
+    base_ts = int(datetime(2026, 12, 27, 12, 0, tzinfo=ZoneInfo("Asia/Taipei")).timestamp())
+    monkeypatch.setattr("time.time", lambda: float(base_ts))
+
+    app = create_app(settings)
+    with TestClient(app) as client:
+        conn: sqlite3.Connection = app.state.learning_conn
+        loader: ContentLoader = app.state.content_loader
+        pack = loader.active_pack
+        assert pack is not None
+
+        # Simulate legacy S1-S5 cleared rows in learning.db (no S6-S20 rows)
+        for sid in ("stg_s1", "stg_s2", "stg_s4", "stg_math_boss_005"):
+            conn.execute(
+                "INSERT INTO stage_progress "
+                "(profile_id, stage_id, status, stars, independent_rate, cleared_at, updated_at) "
+                "VALUES ('twin_a', ?, 'cleared', 3, 1.0, ?, ?);",
+                (sid, base_ts, base_ts),
+            )
+        conn.commit()
+
+        # S5-cleared -> S6-available & S7/S11 locked automatically, plus boss_id exposed in manifest
+        manifest = build_stage_manifest(conn, pack, "twin_a")
+        stages_by_id = {s["stage_id"]: s for s in manifest["stages"]}
+        assert stages_by_id["stg_math_boss_005"]["boss_id"] == "boss_litter_mech"
+        assert stages_by_id["stg_math_boss_final_020"]["boss_id"] == "boss_time_dragon_mech"
+        assert stages_by_id["stg_math_add2d_nocarry_006"]["progress"]["status"] == "available"
+        assert stages_by_id["stg_math_mul_2_5_011"]["progress"]["status"] == "locked"
+
+        pair_device(client)
+        sess = _start_twin_session(client, "twin_a")
+        manifest_stages = {s["stage_id"]: s for s in sess["stage_manifest"]["stages"]}
+        assert manifest_stages["stg_math_boss_final_020"]["boss_id"] == "boss_time_dragon_mech"
+        assert manifest_stages["stg_math_add2d_nocarry_006"]["progress"]["status"] == "available"
+
+        # S6 can start immediately after S5 cleared
+        s6_start = client.post(
+            "/api/v1/encounters/start",
+            json={"stage_id": "stg_math_add2d_nocarry_006"},
+        )
+        assert s6_start.status_code == 200
+
+        # Clear S6 to unlock S11 (mul)
+        s6_v = s6_start.json()["variant"]
+        client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "s6_l1",
+                "turn_seq": 1,
+                "stage_id": "stg_math_add2d_nocarry_006",
+                "slot_id": s6_v["slot_id"],
+                "variant_id": s6_v["variant_id"],
+                "lock_step": 1,
+                "answer_payload": s6_v["payload"]["lock1_answer"],
+                "latency_ms": 400,
+            },
+        )
+        s6_done = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "s6_l2",
+                "turn_seq": 2,
+                "stage_id": "stg_math_add2d_nocarry_006",
+                "slot_id": s6_v["slot_id"],
+                "variant_id": s6_v["variant_id"],
+                "lock_step": 2,
+                "answer_payload": s6_v["payload"]["lock2_answer"],
+                "latency_ms": 400,
+            },
+        ).json()
+        assert s6_done["stage_cleared"] is True
+
+        # S11 mul: wrong answer returns closure_spec.mode == "group_demo", then pass L1+L2
+        s11 = client.post(
+            "/api/v1/encounters/start", json={"stage_id": "stg_math_mul_2_5_011"}
+        ).json()
+        v11 = s11["variant"]
+        wrong_mul = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "s11_wrong",
+                "turn_seq": 3,
+                "stage_id": "stg_math_mul_2_5_011",
+                "slot_id": v11["slot_id"],
+                "variant_id": v11["variant_id"],
+                "lock_step": 1,
+                "answer_payload": "add",
+                "latency_ms": 400,
+            },
+        ).json()
+        assert wrong_mul["is_correct"] is False
+        assert wrong_mul["closure_spec"]["mode"] == "group_demo"
+        v11 = wrong_mul["next_variant"]
+        assert client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "s11_l1",
+                "turn_seq": 4,
+                "stage_id": "stg_math_mul_2_5_011",
+                "slot_id": v11["slot_id"],
+                "variant_id": v11["variant_id"],
+                "lock_step": 1,
+                "answer_payload": {"op": "mul"},
+                "latency_ms": 400,
+            },
+        ).json()["is_correct"] is True
+        assert client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "s11_l2",
+                "turn_seq": 5,
+                "stage_id": "stg_math_mul_2_5_011",
+                "slot_id": v11["slot_id"],
+                "variant_id": v11["variant_id"],
+                "lock_step": 2,
+                "answer_payload": v11["payload"]["lock2_answer"],
+                "latency_ms": 400,
+            },
+        ).json()["stage_cleared"] is True
+
+        # S18 div: wrong answer returns closure_spec.mode == "share_demo", then pass L1+L2
+        s18 = client.post(
+            "/api/v1/encounters/start", json={"stage_id": "stg_math_div_share_018"}
+        ).json()
+        v18 = s18["variant"]
+        wrong_div = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "s18_wrong",
+                "turn_seq": 6,
+                "stage_id": "stg_math_div_share_018",
+                "slot_id": v18["slot_id"],
+                "variant_id": v18["variant_id"],
+                "lock_step": 1,
+                "answer_payload": "mul",
+                "latency_ms": 400,
+            },
+        ).json()
+        assert wrong_div["is_correct"] is False
+        assert wrong_div["closure_spec"]["mode"] == "share_demo"
+        v18 = wrong_div["next_variant"]
+        assert client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "s18_l1",
+                "turn_seq": 7,
+                "stage_id": "stg_math_div_share_018",
+                "slot_id": v18["slot_id"],
+                "variant_id": v18["variant_id"],
+                "lock_step": 1,
+                "answer_payload": {"op": "div"},
+                "latency_ms": 400,
+            },
+        ).json()["is_correct"] is True
+        assert client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "s18_l2",
+                "turn_seq": 8,
+                "stage_id": "stg_math_div_share_018",
+                "slot_id": v18["slot_id"],
+                "variant_id": v18["variant_id"],
+                "lock_step": 2,
+                "answer_payload": v18["payload"]["lock2_answer"],
+                "latency_ms": 400,
+            },
+        ).json()["stage_cleared"] is True
+
+        # S16 clock_face_v1 (minute int including 0) + wrong answer clock_demo + dict extraction
+        s16 = client.post(
+            "/api/v1/encounters/start", json={"stage_id": "stg_clock_hour_half_016"}
+        ).json()
+        v16 = s16["variant"]
+        assert v16["current_lock_step"] == 1
+        assert v16["interaction_type"] == "clock_face_v1"
+
+        wrong_clk = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "s16_wrong",
+                "turn_seq": 9,
+                "stage_id": "stg_clock_hour_half_016",
+                "slot_id": v16["slot_id"],
+                "variant_id": v16["variant_id"],
+                "lock_step": 1,
+                "answer_payload": {"hour": (v16["payload"]["lock1_answer"] % 12) + 1},
+                "latency_ms": 400,
+            },
+        ).json()
+        assert wrong_clk["is_correct"] is False
+        assert wrong_clk["closure_spec"]["mode"] == "clock_demo"
+        v16 = wrong_clk["next_variant"]
+
+        l1_clk = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "s16_l1",
+                "turn_seq": 10,
+                "stage_id": "stg_clock_hour_half_016",
+                "slot_id": v16["slot_id"],
+                "variant_id": v16["variant_id"],
+                "lock_step": 1,
+                "answer_payload": {"hour": v16["payload"]["lock1_answer"]},
+                "latency_ms": 400,
+            },
+        ).json()
+        assert l1_clk["is_correct"] is True
+        assert l1_clk["next_variant"]["current_lock_step"] == 2
+        assert l1_clk["next_variant"]["lock1_passed"] is True
+
+        l2_clk = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "s16_l2",
+                "turn_seq": 11,
+                "stage_id": "stg_clock_hour_half_016",
+                "slot_id": v16["slot_id"],
+                "variant_id": v16["variant_id"],
+                "lock_step": 2,
+                "answer_payload": {"minute": v16["payload"]["lock2_answer"]},
+                "latency_ms": 500,
+            },
+        ).json()
+        assert l2_clk["is_correct"] is True
+        assert l2_clk["stage_cleared"] is True
+
+        # S17 clock_face_v1 elapsed time ("H:MM") + GRACE Lock 1 -> Lock 2 without premature settle
+        s17 = client.post(
+            "/api/v1/encounters/start", json={"stage_id": "stg_clock_5min_elapsed_017"}
+        ).json()
+        v17 = s17["variant"]
+        assert isinstance(v17["payload"]["lock2_answer"], str)
+        assert ":" in v17["payload"]["lock2_answer"]
+
+        ledger, _ = ensure_today_ledger(conn, "twin_a", now_ts=base_ts)
+        conn.execute(
+            "UPDATE daily_usage_ledger SET status = 'grace', turn_active_seconds = 600, "
+            "active_seconds_used = 600, grace_started_at_ts = ? "
+            "WHERE profile_id = 'twin_a' AND local_date = ?;",
+            (base_ts, ledger["local_date"]),
+        )
+        conn.commit()
+
+        s17_l1 = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "s17_l1_grace",
+                "turn_seq": 12,
+                "stage_id": "stg_clock_5min_elapsed_017",
+                "slot_id": v17["slot_id"],
+                "variant_id": v17["variant_id"],
+                "lock_step": 1,
+                "answer_payload": v17["payload"]["lock1_answer"],
+                "latency_ms": 400,
+            },
+        ).json()
+        assert s17_l1["is_correct"] is True
+        assert s17_l1["ui_phase"] == "ENCOUNTER"
+        assert s17_l1["ledger_status"] == "grace"
+
+        s17_l2 = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "s17_l2_grace",
+                "turn_seq": 13,
+                "stage_id": "stg_clock_5min_elapsed_017",
+                "slot_id": v17["slot_id"],
+                "variant_id": v17["variant_id"],
+                "lock_step": 2,
+                "answer_payload": {"time": v17["payload"]["lock2_answer"]},
+                "latency_ms": 500,
+            },
+        ).json()
+        assert s17_l2["is_correct"] is True
+        assert s17_l2["stage_cleared"] is True
+        assert s17_l2["ui_phase"] == "LOCKED"
+        assert s17_l2["ledger_status"] == "turn_cooldown"
+
+        # /api/v1/parent/overview returns Ch1-Ch4 chapter_progress matching compute_chapter_progress
+        login_parent(client)
+        overview = client.get("/api/v1/parent/overview").json()
+        twin_a_ov = next(t for t in overview["twins"] if t["profile_id"] == "twin_a")
+        ch_prog = twin_a_ov["chapter_progress"]
+        assert [c["chapter_index"] for c in ch_prog] == [1, 2, 3, 4]
+        ch2 = ch_prog[1]
+        assert ch2["stages_total"] == 1
+        assert ch2["stages_cleared"] == 1
+        assert ch2["stars_earned"] == 3
+        assert ch2["stars_max"] == 3
+        ch4 = ch_prog[3]
+        assert ch4["stages_total"] == 4
+        assert ch4["stages_cleared"] == 3
+
+        direct_prog = [c.model_dump() for c in compute_chapter_progress(conn, pack, "twin_a")]
+        assert ch_prog == direct_prog
+
+        # /api/v1/parent/font-audit includes clock_face_v1 stage titles & panels
+        fa = client.get("/api/v1/parent/font-audit").json()
+        sources = {s["source"] for s in fa["strings"]}
+        assert "stage:stg_clock_hour_half_016" in sources
+        assert "v_s16_clk_1:panel_0" in sources
+        assert "v_eco_01:question_cue" in sources

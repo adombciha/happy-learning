@@ -2,7 +2,7 @@
 
 **Language:** English | [繁體中文](README.zh-TW.md)
 
-> **Project Status:** **V1.0.0 Implemented (Phases 1–6 Complete)** — M1 Core Math RPG, offline BpmfIVS/audio content pipeline, zero-build ES Module web client, isolated M2 local HTTPS + vision supervisor, and unit/Playwright E2E test suites are implemented. See the full V1 design document in [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md) and release notes in [CHANGELOG.md](CHANGELOG.md).
+> **Project Status:** **V1.1.0 Implemented (S1–S20, 4 Chapters × 5 Stages)** — Full 20-stage curriculum (addition/subtraction within 20, two-digit place-value add/sub, 9×9 multiplication with 5-group split, analog clocks & elapsed time, fair-share division, 4 character/safety micro-comics, and 4 multi-armor Boss battles), interactive SVG visual derivation components, 4-chapter stage map pagination, vertical Zhuyin non-clipping typography fixes, `/parent/status` chapter diagnostics, offline BpmfIVS/audio pipeline, isolated M2 local HTTPS + vision supervisor, and unit/Playwright E2E test suites are implemented. See [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md) and [CHANGELOG.md](CHANGELOG.md).
 
 A self-hosted, local-network learning RPG built by a parent for fraternal twin brothers in Taiwan Grade 2 who have developmental delay and ADHD—and shared openly for other parents facing similar daily study challenges.
 
@@ -19,18 +19,26 @@ Standard workbooks and mainstream kids' learning apps rarely fit children who ha
 1. **Word-problem comprehension breakdown**: They can already do basic addition and subtraction and read short 6–10 character Traditional Chinese sentences with vertical Zhuyin (Bopomofo). However, typical Grade 2 word problems are 25–40 characters long. Unable to map the text into a math relationship ("add together", "take away", "how many more"), they default to guessing random numbers.
 2. **Slow, error-prone calculation without timer pressure**: They still rely heavily on counting one-by-one on their fingers, leading to frequent mistakes and slow pace. Adding countdown timers only triggers ADHD anxiety and even faster random tapping.
 3. **Short attention spans during unsupervised daily practice**: Parents cannot always sit beside both children for 30 minutes every day to read prompts aloud or soothe frustration. Plain drill apps lose their attention in minutes, while traditional RPGs with heavy text, mazes, or "Game Over" resets cause meltdowns when no adult is present.
-4. **Motivation, bilingual exposure, and daily habits**: The twins stay engaged with original rescue-cat squad themes (Cat Tree HQ: Captain Milo and 5 color-coded rescue cats—Bolt, Blaze, Rusty, Pip, and Moss) and adventure progression (similar in spirit to Dragon Quest). Beyond math, we also want natural daily English listening exposure and practical character habits (environmental care, quiet voices in public, and self-protection).
+4. **Motivation, bilingual exposure, and daily habits**: The twins stay engaged with original rescue-cat squad themes (Cat Tree HQ: Captain and 5 color-coded rescue cats—Patrol Cat, Fire Cat, Builder Cat, Sky Cat, and Eco Cat) and adventure progression (similar in spirit to Dragon Quest). Beyond math, we also want natural daily English listening exposure and practical character habits (environmental care, quiet voices in public, self-protection, and queuing/traffic safety).
 
 ### Core Design Principles for Parents
 
-- **Understand the derivation, never reward blind guessing**: Every math word problem uses a two-lock gate. Children first choose the story-to-math relationship (`+` / `-`) before number choices even appear, then derive the result visually on a Ten-Frame or aligned bar diagram.
+- **Understand the derivation, never reward blind guessing**: Every math word problem and clock task uses a strict two-lock gate. Children first choose the story-to-math relationship (`+` / `-` / `×` / `÷`) or read the short hour hand before Lock 2 number/minute options even appear, then derive the result visually on Ten-Frames, bar diagrams, place-value blocks, group arrays/baskets, or an interactive analog clock.
 - **No Game Over, no countdown timers, no sibling rankings**: Mistakes trigger a calm 2.0-second visual walkthrough, followed by a fresh isomorphic problem testing the same concept (preventing answer memorization). Boss battles use discrete armor plates with preserved progress—never wiping a stage on failure.
+- **ADHD-friendly 4-chapter pagination**: Instead of overwhelming children with 20 cards at once, the Stage Map groups S1–S20 into 4 chapter tabs of 5 cards per page (single 5-column row on desktop).
 - **Privacy-first and offline-capable at home**: Runs strictly on a parent's laptop over home Wi-Fi (never exposed to the public internet) with zero cloud subscription fees. All 0.5 FPS in-session attention frames and login-scan snapshots are processed strictly in RAM (0 raw frames written to disk); the sole optional image on disk is 1 parent-confirmed static face portrait per twin for the paper-doll avatar, stored locally in `.gitignore`-excluded `data/avatars/` (`chmod 600`) with 1-click deletion.
 
-### Curriculum Roadmap (100 Stages, Starting Small)
+### Curriculum Roadmap (V1.1.0: S1–S20 Complete Across 4 Chapters)
 
-- **V1 Vertical Slice (5 Stages + 1 Character Beat + Paper-Doll Rewards)**: Focused on the twins' immediate bottleneck—Grade 2 addition/subtraction word-problem comprehension and Ten-Frame fluency within 10–20 (`altogether`, `left over`, `more/fewer` bar comparisons, and a mixed Boss battle), plus 1 visual micro-comic on environmental recycling starring Moss (Eco Cat), a 3–5s Cat Tree HQ Captain Milo mission dispatch cutscene, and S1–S5 layered SVG gear rewards worn on each child's face-portrait paper-doll avatar.
-- **Stages 6–100 Expansion**: Five core math pillars (**addition, subtraction, multiplication & the 9×9 multiplication table, division, and analog clocks**), expanding horizontally into dedicated English, everyday character/ethics scenarios, and Chinese.
+- **Chapter 1 (S1–S5) — Warm-up 10–20 Add/Sub/Compare & Eco Action**:
+  - Ten-Frame fluency within 10–20 (`altogether`, `left over`), aligned bar comparisons (`more`/`fewer`) via `ten_frame_svg.js` and `bar_compare_svg.js`, an environmental recycling micro-comic starring Eco Cat, Captain mission dispatches, and the Chapter 1 4-armor Boss (`boss_litter_mech`).
+- **Chapter 2 (S6–S10) — Two-Digit Add/Sub Within 99 & Public Quietness**:
+  - Interactive place-value blocks (`place_value_blocks_svg.js`: ten-rods + one-cubes) guiding tens-only addition, no-carry/carry addition (bundling 10 ones into 1 ten-rod), and no-borrow/borrow subtraction (breaking 1 ten-rod into 10 ones), a library/restaurant quiet-voice micro-comic starring Builder Cat, and the Chapter 2 4-armor Boss (`boss_noise_bot`).
+- **Chapter 3 (S11–S15) — 9×9 Multiplication (5-Group Split) & Self-Protection**:
+  - Equal-group array visuals (`group_array_svg.js`) distinguishing "equal groups (`×`)" vs "combine (`+`)" across `×2, ×5` (S11), `×3, ×4` (S12), and `×6–×9` (S13) with a built-in dashed `5 groups + remaining` split hint, a stranger/lost-seek-uniformed-adult safety micro-comic starring Sky Cat, and the Chapter 3 4-armor Boss (`boss_maze_drone`).
+- **Chapter 4 (S16–S20) — Analog Clocks, Fair-Share Division & Ultimate Finale**:
+  - Interactive analog clock (`clock_svg.js`) with two-lock short-hour then long-minute/elapsed-time gating (S16–S17), fair-share basket division via `group_array_svg.js` distinguishing "fair share (`÷`)" vs "equal groups (`×`)" (S18), daily routine + sharing + queue/traffic stop-look-listen micro-comic starring Patrol Cat (S19), and the 4-pillar final Boss (`boss_time_dragon_mech`, S20) unlocking ultimate rescue gear (`hat_ultimate_hero`, `frame_ultimate_skyship`).
+- **Future Expansion (S21–S100)**: Building outward into multi-step word problems, dedicated English, everyday character/ethics scenarios, and Chinese.
 
 ---
 
@@ -46,14 +54,14 @@ Standard workbooks and mainstream kids' learning apps rarely fit children who ha
 
 - **Time-Separated English Audio + Vertical Zhuyin Subtitles**:
   - **Audio**: Pre-generated static `en-US` mono `.m4a` clips (AAC-LC, 48 kHz, 64 kbps, `-16 LUFS`, no `.ogg`, no runtime Web Speech API), batch-compiled via build-time Gemini API TTS (`1.0×` natural generation → `ffmpeg atempo=0.85` pitch-preserving slowdown) with `sha256` content caching (keyed by model, voice, prompt version, and speed) and an offline `--mock-silence` mode for zero-key development. Decoded per-stage into Web Audio `AudioBuffer`.
-  - **Subtitles**: Pinned 6–10 character Traditional Chinese action frames rendered with **Bopomofo IVS (`BpmfIVS`, `BpmfGenSenRounded-Regular.ttf`)** subset WOFF2 fonts (default reading uses no IVS, `U+E01E0` hides Zhuyin, readings 2–6 use `U+E01E1`–`U+E01E5`, verified against `cmap` Format 4/12 and Format 14 `uvsDict`). When the external TTF is absent in offline dev builds, `compile_bpmf_font.py` emits a verified `fallback_stub` WOFF2 so `<link rel="preload">` and font loading never 404.
+  - **Subtitles**: Pinned 6–10 character Traditional Chinese action frames rendered with **Bopomofo IVS (`BpmfIVS`, `BpmfGenSenRounded-Regular.ttf`)** subset WOFF2 fonts (default reading uses no IVS, `U+E01E0` hides Zhuyin, readings 2–6 use `U+E01E1`–`U+E01E5`, verified against `cmap` Format 4/12 and Format 14 `uvsDict`). `.mq-story-zh` and `.mq-stage-zh` include generous vertical/horizontal clearance (`padding >= border-radius`, `line-height: 1.9`, `.zh-tcu` upright 2-digit numerals, `overflow: visible`) so vertical Bopomofo glyphs never clip in Chromium or WebKit. When the external TTF is absent in offline dev builds, `compile_bpmf_font.py` emits a verified `fallback_stub` WOFF2 so `<link rel="preload">` and font loading never 404.
   - **Temporal Channel Separation**: Short hand demo → English audio-first window (1–4 concrete words at 0.85× speed while subtitles stay dim) → quiet subtitle reveal on audio end → card workspace (100% visually solvable even at zero volume).
 
 ### Content, Retry Invariant & Save Architecture
 
-- **Three-Layer Normalized Schema & Local World Overrides**: `curriculum_graph` → `challenge_slot` → `variant_pool` with immutable semantic IDs and `active: false` soft retirement, plus a declarative external `world_registry` (original Cat Tree HQ roster: Captain Milo + 5 rescue cats Bolt, Blaze, Rusty, Pip, and Moss; mission dispatch beats; and layered SVG gear; `world_registry/local/` lets parents override artwork and `names.json` display names locally without touching code or re-recording role-callsign audio) and a locale-agnostic `LocalizedRichCue` object.
-- **Face-Portrait Paper-Doll Reward System**: Parents optionally confirm 1 static frontal portrait per twin in `/parent/enroll` (SVG helmet/goggles alignment guide overlay, lightweight local OpenCV cartoon filter or original crop, EXIF-transposed and stripped into `data/avatars/` at `chmod 600`, excluded from DB backups, served with `Cache-Control: private, no-store`, and independently deletable alongside a 1-click full wipe). Clearing S1–S5 unlocks pure-click layered SVG gear (`vehicle_frame`, `cape_back`, `uniform_body`, `eyewear`, `headgear`, `chest_badge`). Instant 1-tap equipping triggers on stage clear; the map Gear Locker is capped at 1 visit per turn and ≤ 60 seconds (zero dressing during math solving).
-- **Mandatory Isomorphic Retry Without Authoring Bloat**: Parents author ~13 parametric math/ethics templates (`content_src/templates/`) instead of hand-writing every variant. A deterministic build script expands verified isomorphic variants per slot (checking no-carry/no-borrow bounds, grammar, Role-Callsign Linter, Boss convergence, and 4-way consistency across math payload, audio script, subtitle, and visuals).
+- **Three-Layer Normalized Schema & Local World Overrides**: `curriculum_graph` → `challenge_slot` → `variant_pool` with immutable semantic IDs and `active: false` soft retirement, plus a declarative external `world_registry` (original Cat Tree HQ roster: Captain + 5 rescue cats Patrol Cat, Fire Cat, Builder Cat, Sky Cat, and Eco Cat; mission dispatch beats `beat_s1_01`–`beat_s20_01`; 4 chapter bosses; biomes; and layered SVG gear; `world_registry/local/` lets parents override artwork and `names.json` display names locally without touching code or re-recording role-callsign audio) and a locale-agnostic `LocalizedRichCue` object.
+- **Face-Portrait Paper-Doll Reward System**: Parents optionally confirm 1 static frontal portrait per twin in `/parent/enroll` (SVG helmet/goggles alignment guide overlay, lightweight local OpenCV cartoon filter or original crop, EXIF-transposed and stripped into `data/avatars/` at `chmod 600`, excluded from DB backups, served with `Cache-Control: private, no-store`, and independently deletable alongside a 1-click full wipe). Clearing S1–S20 unlocks pure-click layered SVG gear (`vehicle_frame`, `cape_back`, `uniform_body`, `eyewear`, `headgear`, `chest_badge`), culminating in the S20 ultimate rescue gear (`hat_ultimate_hero`, `frame_ultimate_skyship`). Instant 1-tap equipping triggers on stage clear; the map Gear Locker is capped at 1 visit per turn and ≤ 60 seconds (zero dressing during math solving).
+- **Mandatory Isomorphic Retry Without Authoring Bloat**: Parents author parametric math/ethics templates (`48` templates in `content_src/templates/` covering S1–S20 and 4 ethics comics) instead of hand-writing every variant. A deterministic build script (`tools/expand_and_validate.py`) expands verified isomorphic variants per slot without `eval()` (checking carry/borrow bounds, `mul`/`div` bounds, 12-hour `clock_read` elapsed arithmetic, grammar, Role-Callsign Linter, Boss convergence across S5/S10/S15/S20, and 4-way consistency across math/clock payload, audio script, subtitle, and visuals).
 - **Server-Authoritative State, Active-Time Billing & 10-Minute Turn Cap**:
   - Per-profile isolated SQLite WAL tables (`variant_exposure`, two-frame `active_encounter_checkpoint` isolating `boss_frame` and `recharge_frame`, and `daily_usage_ledger`).
   - Deterministic server-side Shuffle-Bag (`SHA-256` seeded per twin) prevents siblings from copying button positions and guarantees retries never repeat the immediately preceding variant.
@@ -93,11 +101,11 @@ happy-learning/
 │   └── vision/                  # M2-only isolated supervisor, spawn worker, enroll_helper, AttentionEngine
 ├── content_src/                 # Authoring sources, curriculum graph, BpmfIVS dicts, asset manifest
 │   ├── assets_manifest.json     # Declarative URLs & checksums for external font/dicts/models
-│   ├── curriculum_v1.json       # S1–S5 stage topology, slots, unlocks & reward IDs
+│   ├── curriculum_v1.json       # S1–S20 4-chapter stage topology, slots, unlocks & reward IDs
 │   ├── dict/                    # base_charset_tw_g2.txt, bpmfvs_map.json, polyphone_watchlist.json
-│   └── templates/               # Parametric math_s1..s5 & ethics_eco_01 templates
+│   └── templates/               # Parametric math_s1..s20 & 4 ethics micro-comic templates (48 files)
 ├── world_registry/              # Original Cat Tree HQ roster, mission dispatch, gear & placeholder assets
-│   └── assets/                  # Uniform SVGs (512x512) & placeholder WAV SFX
+│   └── assets/                  # Uniform SVGs (512x512 / 128x128 items) & placeholder WAV SFX
 ├── tools/                       # Offline content build pipeline
 │   ├── generate_placeholder_assets.py
 │   ├── expand_and_validate.py
@@ -185,20 +193,24 @@ happy-learning/
    ```
    *(Use `--dry-run` to preview planned downloads or `--force` to re-download.)*
 
-3. **Build & activate the immutable content pack (`content_packs/v1.0.0/` + `content_packs/active_pack.json`):**
+3. **Build & activate the immutable content pack (`content_packs/v1.1.0/` + `content_packs/active_pack.json`):**
 
    - **Offline / Zero-Key Development Build (`--mock-silence`):**
      ```bash
-     python -m tools.build_pack --version v1.0.0 --mock-silence
+     python -m tools.build_pack --version v1.1.0 --mock-silence
      ```
-     Expands and validates all templates, compiles & verifies the WOFF2 font (falling back to a verified `fallback_stub` WOFF2 if `BpmfGenSenRounded-Regular.ttf` is not downloaded), synthesizes valid silent AAC-LC `.m4a` clips via `ffmpeg`, and atomically updates `content_packs/active_pack.json`.
+     Expands and validates all S1–S20 templates, compiles & verifies the WOFF2 font (using local `content_src/fonts/BpmfGenSenRounded-Regular.ttf` for `font_source: "BpmfGenSenRounded-Regular"` and `ivs_verified: true`, or falling back to a verified `fallback_stub` WOFF2 if the TTF is not downloaded), synthesizes valid silent AAC-LC `.m4a` clips via `ffmpeg`, and atomically updates `content_packs/active_pack.json`.
+   - **Strict Font Validation Only (with local `BpmfGenSenRounded-Regular.ttf`):**
+     ```bash
+     python -m tools.compile_bpmf_font --strict
+     ```
    - **Strict Production Build (requires real `BpmfGenSenRounded-Regular.ttf` and live Gemini TTS env vars):**
      ```bash
-     python -m tools.build_pack --version v1.0.0 --strict
+     python -m tools.build_pack --version v1.1.0 --strict
      ```
    - **Instant Rollback to an Earlier Verified Pack:**
      ```bash
-     python -m tools.build_pack --rollback v1.0.0
+     python -m tools.build_pack --rollback v1.1.0
      ```
 
 ### Database Initialization & Admin CLI (`app.cli`)
@@ -277,9 +289,9 @@ Open `http://127.0.0.1:8000/` in a browser, or launch the isolated kiosk client:
 
 ### Parent & Developer Web Routes
 
-- **`/parent/status`** (PIN-protected, 15-min `parent_session` cookie): Per-twin isolated diagnostic tabs (Lock 1 comprehension rate, Lock 2 speed, 0–100 EMA attention score, blind-tap counters, face-scan audit metrics), system health indicators (TLS cert days remaining, font source/IVS verification, audio pack count, backup count), `VISION_ENABLED` toggle, `turn_soft_cap_seconds` (10 min / 30 min), `unlock_today`, 6-digit 5-minute device pairing code generator, and redacted JSON/CSV export.
+- **`/parent/status`** (PIN-protected, 15-min `parent_session` cookie): Per-twin isolated diagnostic tabs (Lock 1 comprehension rate, Lock 2 speed, 0–100 EMA attention score, blind-tap counters, face-scan audit metrics, and **4-chapter S1–S20 diagnostics** showing per-chapter cleared stage counts, earned stars, and mean independent solve rates across Chapters 1–4), system health indicators (TLS cert days remaining, font source/IVS verification, audio pack count, backup count), `VISION_ENABLED` toggle, `turn_soft_cap_seconds` (10 min / 30 min), `unlock_today`, 6-digit 5-minute device pairing code generator, and redacted JSON/CSV export.
 - **`/parent/enroll`** (PIN-protected): 60-second camera calibration preview (`calibration_mode`), SVG helmet/goggles alignment overlay, 5–10 enrollment photos per twin into `data/biometrics.db`, 1-photo static paper-doll portrait upload (`cartoon` or `original` + `cx`/`cy`/`scale`/`rot_deg` sliders) into `data/avatars/`, and separate `DELETE` biometrics, `DELETE` avatar, and 1-click full wipe controls.
-- **`/dev/font-audit`** (PIN-protected): Audits all S1–S5 vertical Zhuyin (`BpmfIVS`) strings, polyphone watchlist entries, and `world_registry/local/names.json` overrides against the active WOFF2 subset.
+- **`/dev/font-audit`** (PIN-protected): Audits all S1–S20 vertical Zhuyin (`BpmfIVS`) strings (including `clock_face_v1` panels/titles), polyphone watchlist entries, and `world_registry/local/names.json` overrides against the active WOFF2 subset.
 
 ### Verification, Linting, Typechecking & Tests
 
@@ -287,8 +299,8 @@ Run all checks from `/home/oss-gp/happy-learning` inside `.venv`:
 
 ```bash
 # Static lint & type checks
-ruff check app tools tests
-mypy app tools
+ruff check app tools tests scripts
+mypy app tools scripts/fetch_assets.py
 
 # M1-only unit tests (requires zero [vision] packages or TLS certs)
 pytest tests/unit -m "not vision" --cov=app --cov=tools --cov-fail-under=80

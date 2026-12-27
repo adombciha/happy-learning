@@ -87,6 +87,7 @@ class ParentDashboard {
     this.overview = null;
     this.settings = {};
     this.selectedTwinId = "twin_a";
+    this.selectedChapterByTwin = {};
     this.enrollTwinId = "twin_a";
     this.statusNotice = "";
     this.pairCodeInfo = null;
@@ -376,6 +377,16 @@ class ParentDashboard {
       });
     });
 
+    bodyEl.querySelectorAll("[data-parent-chapter-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const chIdx = Number(btn.dataset.parentChapterTab);
+        if (activeTwin && chIdx >= 1 && chIdx <= 4) {
+          this.selectedChapterByTwin[activeTwin.profile_id] = chIdx;
+          this.render();
+        }
+      });
+    });
+
     bodyEl.querySelector("#btn-unlock-today")?.addEventListener("click", async () => {
       if (!activeTwin) return;
       try {
@@ -438,6 +449,120 @@ class ParentDashboard {
     const attnScore = Math.round(Number(twin.attention_score ?? 100));
     const breakdown = twin.attention_breakdown || {};
 
+    const DEFAULT_CHAPTER_TITLES = [
+      "第 1 章・暖身與 20 以內加減",
+      "第 2 章・100 以內加減與輕聲",
+      "第 3 章・九九乘法與安全保護",
+      "第 4 章・時鐘平分與總決戰",
+    ];
+    const rawChapters = Array.isArray(twin.chapter_progress) ? twin.chapter_progress : [];
+    const chapterMap = new Map(rawChapters.map((c) => [Number(c.chapter_index), c]));
+    const chapters = [1, 2, 3, 4].map((idx) => {
+      const found = chapterMap.get(idx);
+      if (found) return found;
+      return {
+        chapter_index: idx,
+        title_zh: DEFAULT_CHAPTER_TITLES[idx - 1],
+        stages_total: 0,
+        stages_cleared: 0,
+        stars_earned: 0,
+        stars_max: 0,
+        mean_independent_rate: 0.0,
+        stages: [],
+      };
+    });
+
+    const activeChapterIdx = Number(this.selectedChapterByTwin[twin.profile_id] || 1);
+    const activeChapter = chapters.find((c) => Number(c.chapter_index) === activeChapterIdx) || chapters[0];
+    const statusLabels = {
+      cleared: "已通關",
+      in_progress: "進行中",
+      available: "可挑戰",
+      locked: "未解鎖",
+    };
+
+    const chapterProgressHtml = `
+      <div class="mq-chapter-progress-card" data-testid="parent-chapter-progress">
+        <div class="mq-row" style="justify-content:space-between;">
+          <h4 style="margin:0;font-size:1.08rem;">分章節學習進度（S1–S20）</h4>
+          <span class="mq-metric-label">點擊章節分頁查看各關卡狀態與獨立解題率</span>
+        </div>
+
+        <div class="mq-tab-bar" role="tablist" aria-label="章節進度分頁">
+          ${chapters
+            .map((ch) => {
+              const chIdx = Number(ch.chapter_index);
+              const selected = chIdx === activeChapterIdx;
+              const ratePct = Math.round(Number(ch.mean_independent_rate || 0) * 100);
+              return `
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="${selected ? "true" : "false"}"
+                  class="mq-tab-btn"
+                  data-parent-chapter-tab="${chIdx}"
+                  data-testid="parent-chapter-tab-${chIdx}"
+                >
+                  <div>第 ${chIdx} 章（${ch.stages_cleared ?? 0}/${ch.stages_total ?? 0}）</div>
+                  <div style="font-size:0.78rem;opacity:0.9;">
+                    ${ch.stars_earned ?? 0}/${ch.stars_max ?? 0} ★ · 獨立 ${ratePct}%
+                  </div>
+                </button>
+              `;
+            })
+            .join("")}
+        </div>
+
+        <div class="mq-chapter-summary-strip">
+          <span class="mq-pill">${esc(activeChapter.title_zh || `第 ${activeChapterIdx} 章`)}</span>
+          <span class="mq-pill">通關：${activeChapter.stages_cleared ?? 0} / ${activeChapter.stages_total ?? 0} 關</span>
+          <span class="mq-pill">總星等：${activeChapter.stars_earned ?? 0} / ${activeChapter.stars_max ?? 0} ★</span>
+          <span class="mq-pill">平均獨立解題率：${Math.round(Number(activeChapter.mean_independent_rate || 0) * 100)}%</span>
+        </div>
+
+        ${
+          (activeChapter.stages || []).length === 0
+            ? `<div style="color:var(--ink-muted);font-weight:700;">本章節目前無關卡資料</div>`
+            : `
+          <div class="mq-stage-table-wrap">
+            <table class="mq-stage-table">
+              <thead>
+                <tr>
+                  <th>關卡</th>
+                  <th>狀態</th>
+                  <th>星等</th>
+                  <th>獨立解題率</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${(activeChapter.stages || [])
+                  .map((stg) => {
+                    const stars = Number(stg.stars || 0);
+                    const starStr = "★".repeat(stars) + "☆".repeat(Math.max(0, 3 - stars));
+                    const ratePct = Math.round(Number(stg.independent_rate || 0) * 100);
+                    const st = stg.status || "locked";
+                    return `
+                      <tr data-testid="parent-stage-row-${esc(stg.stage_id)}" data-stage-status="${esc(st)}">
+                        <td><strong>${esc(stg.title_zh)}</strong></td>
+                        <td>
+                          <span class="mq-status-badge" data-status="${esc(st)}">
+                            ${esc(statusLabels[st] || st)}
+                          </span>
+                        </td>
+                        <td style="color:var(--accent-gold-dark);font-weight:800;">${esc(starStr)} (${stars}/3)</td>
+                        <td><strong>${ratePct}%</strong></td>
+                      </tr>
+                    `;
+                  })
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        `
+        }
+      </div>
+    `;
+
     return `
       <div data-testid="twin-metrics-${esc(twin.profile_id)}">
         <div class="mq-row" style="justify-content:space-between;margin-bottom:14px;">
@@ -486,6 +611,8 @@ class ParentDashboard {
             </span>
           </div>
         </div>
+
+        ${chapterProgressHtml}
       </div>
     `;
   }

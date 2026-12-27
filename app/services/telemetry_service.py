@@ -13,7 +13,20 @@ from typing import Any
 
 from app.config import LOCK2_LATENCY_CAP_SEC, TELEMETRY_TTL_DAYS
 from app.db.connection import purge_expired_records, transaction
-from app.schemas import TelemetryEventIn, TwinDiagnostics
+from app.schemas import (
+    ChapterDiagnostics,
+    StageProgressSummary,
+    TelemetryEventIn,
+    TwinDiagnostics,
+)
+from app.services.content_loader import LoadedPack
+
+CHAPTER_TITLES: dict[int, str] = {
+    1: "第 1 章・暖身與 20 以內加減",
+    2: "第 2 章・100 以內加減與輕聲",
+    3: "第 3 章・九九乘法與安全保護",
+    4: "第 4 章・時鐘平分與總決戰",
+}
 
 _FACE_AUDIT_ALLOWED_KEYS = (
     "decision",
@@ -131,6 +144,79 @@ def scrub_face_scan_audit_telemetry(conn: sqlite3.Connection) -> int:
     return updated
 
 
+def compute_chapter_progress(
+    conn: sqlite3.Connection,
+    pack: LoadedPack | None,
+    profile_id: str,
+) -> list[ChapterDiagnostics]:
+    """Compute Ch1-Ch4 stage progress summaries using build_stage_manifest unlock rules."""
+    stages_by_chapter: dict[int, list[StageProgressSummary]] = {1: [], 2: [], 3: [], 4: []}
+
+    if pack is not None:
+        rows = conn.execute(
+            "SELECT * FROM stage_progress WHERE profile_id = ?;",
+            (profile_id,),
+        ).fetchall()
+        progress_map: dict[str, dict[str, Any]] = {str(r["stage_id"]): dict(r) for r in rows}
+
+        for stage in sorted(pack.curriculum.stages, key=lambda s: s.order):
+            row = progress_map.get(stage.stage_id)
+            if row is not None:
+                status = str(row["status"])
+                stars = int(row["stars"])
+                independent_rate = float(row["independent_rate"])
+            else:
+                if stage.unlock_after_stage_id is None:
+                    status = "available"
+                else:
+                    prereq = progress_map.get(stage.unlock_after_stage_id)
+                    status = (
+                        "available" if (prereq and prereq["status"] == "cleared") else "locked"
+                    )
+                stars = 0
+                independent_rate = 0.0
+
+            ch_idx = (
+                stage.chapter
+                if stage.chapter in (1, 2, 3, 4)
+                else min(4, max(1, (stage.order - 1) // 5 + 1))
+            )
+            stages_by_chapter[ch_idx].append(
+                StageProgressSummary(
+                    stage_id=stage.stage_id,
+                    order=stage.order,
+                    title_zh=stage.title_zh,
+                    status=status,  # type: ignore[arg-type]
+                    stars=max(0, min(3, stars)),
+                    independent_rate=max(0.0, min(1.0, round(independent_rate, 4))),
+                )
+            )
+
+    chapters: list[ChapterDiagnostics] = []
+    for ch_idx in (1, 2, 3, 4):
+        ch_stages = stages_by_chapter[ch_idx]
+        total = len(ch_stages)
+        cleared = sum(1 for s in ch_stages if s.status == "cleared")
+        stars_earned = sum(s.stars for s in ch_stages)
+        stars_max = total * 3
+        mean_rate = (
+            round(sum(s.independent_rate for s in ch_stages) / total, 4) if total > 0 else 0.0
+        )
+        chapters.append(
+            ChapterDiagnostics(
+                chapter_index=ch_idx,
+                title_zh=CHAPTER_TITLES[ch_idx],
+                stages_total=total,
+                stages_cleared=cleared,
+                stars_earned=stars_earned,
+                stars_max=stars_max,
+                mean_independent_rate=mean_rate,
+                stages=ch_stages,
+            )
+        )
+    return chapters
+
+
 def compute_twin_diagnostics(
     conn: sqlite3.Connection,
     *,
@@ -138,6 +224,7 @@ def compute_twin_diagnostics(
     display_name: str,
     quota_dict: dict[str, Any],
     live_attention: dict[str, Any] | None = None,
+    chapter_progress: list[ChapterDiagnostics] | None = None,
 ) -> TwinDiagnostics:
     """Compute per-twin diagnostic metrics cleanly isolated from sibling data."""
     rows = conn.execute(
@@ -282,6 +369,7 @@ def compute_twin_diagnostics(
         position_bias_count=position_bias_count,
         face_scan_audit=face_audit,
         quota=quota_dict,
+        chapter_progress=chapter_progress if chapter_progress is not None else [],
     )
 
 

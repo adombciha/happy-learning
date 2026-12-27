@@ -173,9 +173,16 @@ body {
   writing-mode: vertical-rl;
   text-orientation: upright;
   letter-spacing: 0.08em;
-  line-height: 1.75;
+  line-height: 1.9;
   font-weight: 500;
   color: var(--ink-primary);
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+.zh-tcu {
+  text-combine-upright: all;
+  -webkit-text-combine: horizontal;
 }
 
 .zh-inline-bpmf {

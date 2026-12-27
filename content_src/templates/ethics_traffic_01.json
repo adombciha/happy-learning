@@ -1,0 +1,196 @@
+{
+  "template_id": "ethics_traffic_01",
+  "pool_id": "pool_ethics_traffic_01",
+  "concept_id": "ethics_queue_traffic",
+  "interaction_type": "micro_comic_v1",
+  "variants": [
+    {
+      "variant_id": "v_ethics_traffic_001",
+      "pool_id": "pool_ethics_traffic_01",
+      "active": true,
+      "story_panels": [
+        {
+          "partner_id": "patrol_blue",
+          "item_id": "cone",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_traffic_panel_01",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Patrol Cat waits at the crosswalk.",
+              "zh_tw": {
+                "plain": "大家排好隊等綠燈。",
+                "ivs": "大家排好隊等綠燈。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "patrol_blue",
+          "item_id": "cone",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_traffic_panel_02",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Look left and right before crossing.",
+              "zh_tw": {
+                "plain": "過馬路要停看聽喔！",
+                "ivs": "過馬路要停看聽喔！"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "patrol_blue",
+          "item_id": "bell",
+          "count": 1,
+          "cue": {
+            "cue_role": "prompt",
+            "audio": {
+              "asset_id": "aud_traffic_panel_03",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Listen carefully for turning cars.",
+              "zh_tw": {
+                "plain": "注意左右來車安全！",
+                "ivs": "注意左右來車安全！"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        }
+      ],
+      "payload": {
+        "theme_badge": "偵探藍貓 · 排隊與過馬路",
+        "accent_style": "blue",
+        "panels": [
+          {
+            "partner_id": "patrol_blue",
+            "item_id": "cone",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_traffic_panel_01",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Patrol Cat waits at the crosswalk.",
+                "zh_tw": {
+                  "plain": "大家排好隊等綠燈。",
+                  "ivs": "大家排好隊等綠燈。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "patrol_blue",
+            "item_id": "cone",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_traffic_panel_02",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Look left and right before crossing.",
+                "zh_tw": {
+                  "plain": "過馬路要停看聽喔！",
+                  "ivs": "過馬路要停看聽喔！"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "patrol_blue",
+            "item_id": "bell",
+            "count": 1,
+            "cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_traffic_panel_03",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Listen carefully for turning cars.",
+                "zh_tw": {
+                  "plain": "注意左右來車安全！",
+                  "ivs": "注意左右來車安全！"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          }
+        ],
+        "question_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_traffic_question_01",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "What keeps everyone safe at the street?",
+            "zh_tw": {
+              "plain": "過馬路排隊怎麼做？",
+              "ivs": "過馬路排隊怎麼做？"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "options": [
+          {
+            "option_id": "opt_stop_look_listen",
+            "label_en": "Wait in line, stop, look, listen",
+            "label_zh": "排隊等候停看聽",
+            "label_ivs": "排隊等候停看聽",
+            "icon_item_id": "cone"
+          },
+          {
+            "option_id": "opt_run_across",
+            "label_en": "Run across without looking",
+            "label_zh": "不注意車子就衝過",
+            "label_ivs": "不注意車子就衝過",
+            "icon_item_id": "bell"
+          }
+        ],
+        "correct_option_id": "opt_stop_look_listen",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_traffic_closure_01",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great! Patrol Cat waits and looks.",
+            "zh_tw": {
+              "plain": "排隊停看聽真安全！",
+              "ivs": "排隊停看聽真安全！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

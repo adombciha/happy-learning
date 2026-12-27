@@ -24,8 +24,8 @@ import { renderLoginScanner } from "./components/login_scanner.js";
 import { renderMissionDispatch } from "./components/mission_dispatch.js";
 import { renderPaperDollSvg } from "./components/paper_doll_svg.js";
 import { renderGearLocker } from "./components/gear_locker.js";
-import { renderStoryPanels } from "./components/story_panels.js";
-import { renderTwoLockMath } from "./components/two_lock_math.js";
+import { renderStoryPanels, formatVerticalZhHtml } from "./components/story_panels.js";
+import { renderTwoLockMath, normalizeLock2Value } from "./components/two_lock_math.js";
 import { renderBossArena } from "./components/boss_arena.js";
 import { renderEcoComic } from "./components/eco_comic.js";
 import {
@@ -76,6 +76,7 @@ class WorkspaceApp {
 
     this.currentStage = null;
     this.currentVariant = null;
+    this.activeChapter = null;
     this.turnSeq = 0;
     this.newlyUnlockedParts = [];
     this.lastStars = 3;
@@ -308,6 +309,7 @@ class WorkspaceApp {
       this.worldManifest = resp.world_manifest || {};
       this.quota = resp.quota || {};
       this.checkpoint = resp.checkpoint || null;
+      this.activeChapter = null;
       this.nudgeVisible = false;
       this.sm.setQuotaBanner(this.quota.ledger_status);
 
@@ -439,6 +441,7 @@ class WorkspaceApp {
     const sid = this.sessionId;
     this.sessionId = null;
     this.activeProfile = null;
+    this.activeChapter = null;
     this._stopSessionLoops();
     this.media.releaseStageAudio();
     if (sid) {
@@ -935,7 +938,7 @@ class WorkspaceApp {
         const opts = v.payload?.lock2_options || [];
         if (opts[idx] !== undefined) {
           e.preventDefault();
-          this._submitAnswer(2, Number(opts[idx]), idx);
+          this._submitAnswer(2, normalizeLock2Value(opts[idx]), idx);
         }
       } else if (this.sm.subPhase === SUB_PHASES.ECO_COMIC) {
         const opts = v.payload?.options || [];
@@ -1086,8 +1089,49 @@ class WorkspaceApp {
     }
   }
 
+  _resolveBossMeta() {
+    const bosses = this.worldManifest?.bosses || {};
+    return (
+      (this.currentStage?.boss_id && bosses[this.currentStage.boss_id]) ||
+      Object.values(bosses).find((b) => b?.stage_id === this.currentStage?.stage_id) ||
+      Object.values(bosses)[0] ||
+      {}
+    );
+  }
+
   _renderStageMap(mainEl) {
+    const CHAPTER_TITLES = [
+      "第 1 章・暖身與 20 以內加減",
+      "第 2 章・100 以內加減與輕聲",
+      "第 3 章・九九乘法與安全保護",
+      "第 4 章・時鐘平分與總決戰",
+    ];
     const stages = [...(this.stageManifest?.stages || [])].sort((a, b) => a.order - b.order);
+    const chapterOf = (stg) => {
+      const explicit = Number(stg?.chapter);
+      if (explicit >= 1 && explicit <= 4) return explicit;
+      return Math.max(1, Math.min(4, Math.ceil((Number(stg?.order) || 1) / 5)));
+    };
+    const chapters = { 1: [], 2: [], 3: [], 4: [] };
+    for (const stg of stages) {
+      chapters[chapterOf(stg)].push(stg);
+    }
+
+    if (this.activeChapter === null) {
+      const frontierStage = stages.find((s) => {
+        const st = s.progress?.status || "available";
+        return st === "available" || st === "in_progress";
+      });
+      if (frontierStage) {
+        this.activeChapter = chapterOf(frontierStage);
+      } else if (stages.length > 0 && stages.every((s) => s.progress?.status === "cleared")) {
+        this.activeChapter = chapterOf(stages[stages.length - 1]);
+      } else {
+        this.activeChapter = 1;
+      }
+    }
+
+    const visibleStages = chapters[this.activeChapter] || [];
     const lockerUsed = Number(this.quota?.locker_visits_this_turn || 0) >= 1;
     const isTwilightOrGrace =
       this.quota?.ledger_status === "twilight" || this.quota?.ledger_status === "grace";
@@ -1110,8 +1154,33 @@ class WorkspaceApp {
           </button>
         </div>
 
+        <div class="mq-chapter-tabs" role="tablist" aria-label="救援章節分頁">
+          ${[1, 2, 3, 4]
+            .map((ch) => {
+              const chStages = chapters[ch] || [];
+              const clearedCount = chStages.filter(
+                (s) => s.progress?.status === "cleared"
+              ).length;
+              const selected = this.activeChapter === ch;
+              return `
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="${selected ? "true" : "false"}"
+                  class="mq-chapter-tab"
+                  data-chapter-tab="${ch}"
+                  data-testid="chapter-tab-${ch}"
+                >
+                  <span>${esc(CHAPTER_TITLES[ch - 1])}</span>
+                  <span style="font-size:0.82rem;opacity:0.9;">${clearedCount}/${chStages.length} 關</span>
+                </button>
+              `;
+            })
+            .join("")}
+        </div>
+
         <div class="mq-stage-grid">
-          ${stages
+          ${visibleStages
             .map((stg) => {
               const status = stg.progress?.status || "available";
               const stars = Number(stg.progress?.stars || 0);
@@ -1130,9 +1199,9 @@ class WorkspaceApp {
                       <span class="mq-pill">第 ${esc(stg.order)} 關</span>
                       <span class="mq-stars">${esc(starText)}</span>
                     </div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;">
-                      <h2 style="margin:0;font-size:1.25rem;">${esc(stg.title_zh)}</h2>
-                      <div class="zh-vertical" style="font-size:1.2rem;">${esc(stg.title_ivs || stg.title_zh)}</div>
+                    <div class="mq-stage-title-row">
+                      <h2 style="margin:0;font-size:1.1rem;line-height:1.35;">${esc(stg.title_zh)}</h2>
+                      <div class="mq-stage-zh zh-vertical" data-testid="stage-zh-${esc(stg.stage_id)}">${formatVerticalZhHtml(stg.title_ivs || stg.title_zh)}</div>
                     </div>
                   </div>
                   <button
@@ -1164,10 +1233,20 @@ class WorkspaceApp {
       if (!lockerUsed) this._openGearLocker();
     });
 
+    mainEl.querySelectorAll("[data-chapter-tab]").forEach((tabBtn) => {
+      tabBtn.addEventListener("pointerup", () => {
+        const nextCh = Number(tabBtn.dataset.chapterTab);
+        if (nextCh >= 1 && nextCh <= 4 && nextCh !== this.activeChapter) {
+          this.activeChapter = nextCh;
+          this.render();
+        }
+      });
+    });
+
     mainEl.querySelectorAll("[data-start-stage]").forEach((btn) => {
       btn.addEventListener("pointerup", () => {
         const stgId = btn.dataset.startStage;
-        const stage = stages.find((s) => s.stage_id === stgId);
+        const stage = visibleStages.find((s) => s.stage_id === stgId);
         if (stage && stage.progress?.status !== "locked" && !isTwilightOrGrace) {
           this._startStageEncounter(stage);
         }
@@ -1216,7 +1295,7 @@ class WorkspaceApp {
       }
       if ((this.checkpoint?.boss_hp_max || 0) > 0) {
         mainEl.innerHTML = `<div id="boss-slot"></div>`;
-        const bossMeta = Object.values(this.worldManifest?.bosses || {})[0] || {};
+        const bossMeta = this._resolveBossMeta();
         renderBossArena(mainEl.querySelector("#boss-slot"), {
           bossMeta,
           worldSha8: this.worldManifest?.world_assets_sha8 || "",
@@ -1236,7 +1315,7 @@ class WorkspaceApp {
       <div id="interaction-slot"></div>
     `;
 
-    const bossMeta = Object.values(this.worldManifest?.bosses || {})[0] || {};
+    const bossMeta = this._resolveBossMeta();
     renderBossArena(mainEl.querySelector("#boss-slot"), {
       bossMeta,
       worldSha8: this.worldManifest?.world_assets_sha8 || "",
@@ -1253,6 +1332,7 @@ class WorkspaceApp {
         panels,
         worldManifest: this.worldManifest || {},
         subtitleLit: this.subtitleLit,
+        hideCountPill: this.currentVariant?.interaction_type === "clock_face_v1",
         onReplayCue: (cue) => this._replayActiveCue(cue),
       });
     }

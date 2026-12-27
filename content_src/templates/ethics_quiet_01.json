@@ -1,0 +1,196 @@
+{
+  "template_id": "ethics_quiet_01",
+  "pool_id": "pool_ethics_quiet_01",
+  "concept_id": "ethics_quiet_public",
+  "interaction_type": "micro_comic_v1",
+  "variants": [
+    {
+      "variant_id": "v_ethics_quiet_001",
+      "pool_id": "pool_ethics_quiet_01",
+      "active": true,
+      "story_panels": [
+        {
+          "partner_id": "builder_yellow",
+          "item_id": "book",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_quiet_panel_01",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Builder Cat enters the quiet library.",
+              "zh_tw": {
+                "plain": "走進安靜的圖書館。",
+                "ivs": "走進安靜的圖書館。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "builder_yellow",
+          "item_id": "book",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_quiet_panel_02",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Friends are reading books nearby.",
+              "zh_tw": {
+                "plain": "朋友正在專心看書。",
+                "ivs": "朋友正在專心看書。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "builder_yellow",
+          "item_id": "bell",
+          "count": 1,
+          "cue": {
+            "cue_role": "prompt",
+            "audio": {
+              "asset_id": "aud_quiet_panel_03",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "How should we talk inside?",
+              "zh_tw": {
+                "plain": "在裡面要怎麼說話？",
+                "ivs": "在裡面要怎麼說話？"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        }
+      ],
+      "payload": {
+        "theme_badge": "建築黃貓 · 輕聲細語守則",
+        "accent_style": "amber",
+        "panels": [
+          {
+            "partner_id": "builder_yellow",
+            "item_id": "book",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_quiet_panel_01",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Builder Cat enters the quiet library.",
+                "zh_tw": {
+                  "plain": "走進安靜的圖書館。",
+                  "ivs": "走進安靜的圖書館。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "builder_yellow",
+            "item_id": "book",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_quiet_panel_02",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Friends are reading books nearby.",
+                "zh_tw": {
+                  "plain": "朋友正在專心看書。",
+                  "ivs": "朋友正在專心看書。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "builder_yellow",
+            "item_id": "bell",
+            "count": 1,
+            "cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_quiet_panel_03",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "How should we talk inside?",
+                "zh_tw": {
+                  "plain": "在裡面要怎麼說話？",
+                  "ivs": "在裡面要怎麼說話？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          }
+        ],
+        "question_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_quiet_question_01",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which choice keeps the library peaceful?",
+            "zh_tw": {
+              "plain": "選哪個才不會吵到人？",
+              "ivs": "選哪個才不會吵到人？"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "options": [
+          {
+            "option_id": "opt_quiet_voice",
+            "label_en": "Use a soft quiet voice",
+            "label_zh": "用輕聲細語慢慢說",
+            "label_ivs": "用輕聲細語慢慢說",
+            "icon_item_id": "book"
+          },
+          {
+            "option_id": "opt_loud_shout",
+            "label_en": "Shout and run around",
+            "label_zh": "大聲喊叫到處跑跳",
+            "label_ivs": "大聲喊叫到處跑跳",
+            "icon_item_id": "bell"
+          }
+        ],
+        "correct_option_id": "opt_quiet_voice",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_quiet_closure_01",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great! Builder Cat speaks softly indoors.",
+            "zh_tw": {
+              "plain": "輕聲細語大家都喜歡！",
+              "ivs": "輕聲細語大家都喜歡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

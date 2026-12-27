@@ -9,6 +9,9 @@
 
 import { renderTenFrameSvg } from "./ten_frame_svg.js";
 import { renderBarCompareSvg } from "./bar_compare_svg.js";
+import { renderPlaceValueBlocksSvg } from "./place_value_blocks_svg.js";
+import { renderGroupArraySvg } from "./group_array_svg.js";
+import { renderClockSvg } from "./clock_svg.js";
 
 function esc(str) {
   return String(str ?? "")
@@ -18,10 +21,17 @@ function esc(str) {
     .replace(/"/g, "&quot;");
 }
 
+export function normalizeLock2Value(raw) {
+  const s = String(raw ?? "").trim();
+  return /^\d+$/.test(s) ? Number(s) : s;
+}
+
 const OP_LABELS = {
   add: { symbol: "+", title: "合起來（加法 ＋）", hint: "越變越多，合起來算總數" },
   sub: { symbol: "−", title: "拿走／剩下（減法 −）", hint: "用掉或拿走，看還剩多少" },
   cmp_diff: { symbol: "↔", title: "比多少（相差 −）", hint: "比誰多、比誰少，算相差" },
+  mul: { symbol: "×", title: "每組一樣多（乘法 ×）", hint: "幾組各有幾個，每組數量一樣多" },
+  div: { symbol: "÷", title: "平分給大家（除法 ÷）", hint: "全部平分成一樣多的幾份" },
 };
 
 export function renderTwoLockMath(
@@ -44,6 +54,11 @@ export function renderTwoLockMath(
   const lock1Passed = Boolean(variant.lock1_passed) || Number(variant.current_lock_step) === 2;
   const scaffoldLevel = variant.scaffold_level || "L0";
   const layoutFrame = variant.layout_frame || "ten_frame_merge_v1";
+  const isClock =
+    variant.interaction_type === "clock_face_v1" ||
+    layoutFrame === "clock_face_v1" ||
+    payload.op === "clock_read";
+  const elapsedMinutes = Number(payload.elapsed_minutes || 0);
   const lock1Options = payload.lock1_options || ["add", "sub"];
   const lock2Options = payload.lock2_options || [];
   const isClosure = subPhase === "CLOSURE_DEMO";
@@ -66,6 +81,22 @@ export function renderTwoLockMath(
   const questionEn = payload.en_text || "";
   const questionZh = payload.zh_tw || "";
 
+  const lock1BadgeText = lock1Passed
+    ? "第一鎖已解開 ✓"
+    : isClock
+    ? "第一鎖：先看短針認幾點"
+    : "第一鎖：先選運算關係";
+
+  const lock1Prompt = isClock
+    ? "第一鎖：先看橘色短針，現在是幾點？（長針選項已鎖定）"
+    : "這題是要怎麼算呢？（數字卡已鎖定，解開第一鎖才會出現）";
+
+  const lock2Prompt = isClock
+    ? elapsedMinutes > 0
+      ? `第二鎖：過了 ${elapsedMinutes} 分鐘，目標是幾點幾分？`
+      : "第二鎖：再看藍色長針，是幾分呢？"
+    : "第二鎖：選出正確答案！";
+
   containerEl.innerHTML = `
     <section
       class="mq-card mq-lock-section ${flipAnimate ? "mq-card-flip-anim" : ""}"
@@ -76,7 +107,7 @@ export function renderTwoLockMath(
       <div class="mq-row" style="justify-content:space-between;">
         <div class="mq-row">
           <span class="mq-pill" style="background:${lock1Passed ? "#DDF5E4" : "#FFE6CC"};">
-            ${lock1Passed ? "第一鎖已解開 ✓" : "第一鎖：先選運算關係"}
+            ${esc(lock1BadgeText)}
           </span>
           ${l2Banner}
         </div>
@@ -99,14 +130,33 @@ export function renderTwoLockMath(
           ? `
         <div class="mq-lock-section" data-testid="lock1-panel">
           <div style="text-align:center;font-weight:800;font-size:1.15rem;">
-            這題是要怎麼算呢？（數字卡已鎖定，解開第一鎖才會出現）
+            ${esc(lock1Prompt)}
           </div>
           <div class="mq-lock-options">
             ${lock1Options
               .map((opKey, idx) => {
-                const meta = OP_LABELS[opKey] || { symbol: opKey, title: opKey, hint: "" };
                 const isGuided =
-                  scaffoldLevel === "guided_completion" && guidedAnswer === opKey;
+                  scaffoldLevel === "guided_completion" &&
+                  guidedAnswer !== null &&
+                  guidedAnswer !== undefined &&
+                  String(guidedAnswer) === String(opKey);
+                if (isClock) {
+                  return `
+                  <button
+                    type="button"
+                    class="mq-btn mq-btn-blue mq-option-btn"
+                    data-lock1-op="${esc(opKey)}"
+                    data-opt-idx="${idx}"
+                    data-guided="${isGuided ? "true" : "false"}"
+                    data-testid="lock1-opt-${esc(opKey)}"
+                    ${isDisabled ? 'disabled aria-disabled="true"' : ""}
+                  >
+                    <span style="font-size:1.55rem;">${esc(opKey)} 點</span>
+                    <span style="font-size:0.8rem;opacity:0.9;">[${idx + 1}]</span>
+                  </button>
+                `;
+                }
+                const meta = OP_LABELS[opKey] || { symbol: opKey, title: opKey, hint: "" };
                 return `
                   <button
                     type="button"
@@ -130,13 +180,21 @@ export function renderTwoLockMath(
           : `
         <div class="mq-lock-section" data-testid="lock2-panel">
           <div style="text-align:center;font-weight:800;font-size:1.15rem;">
-            第二鎖：選出正確答案！
+            ${esc(lock2Prompt)}
           </div>
           <div class="mq-lock-options">
             ${lock2Options
               .map((val, idx) => {
                 const isGuided =
-                  scaffoldLevel === "guided_completion" && Number(guidedAnswer) === Number(val);
+                  scaffoldLevel === "guided_completion" &&
+                  guidedAnswer !== null &&
+                  guidedAnswer !== undefined &&
+                  String(guidedAnswer) === String(val);
+                const displayVal = isClock
+                  ? elapsedMinutes > 0
+                    ? String(val)
+                    : `${String(val).padStart(2, "0")} 分`
+                  : String(val);
                 return `
                   <button
                     type="button"
@@ -147,7 +205,7 @@ export function renderTwoLockMath(
                     data-testid="lock2-opt-${idx}"
                     ${isDisabled ? 'disabled aria-disabled="true"' : ""}
                   >
-                    <span>${esc(val)}</span>
+                    <span>${esc(displayVal)}</span>
                     <span style="font-size:0.8rem;opacity:0.9;">[${idx + 1}]</span>
                   </button>
                 `;
@@ -161,9 +219,40 @@ export function renderTwoLockMath(
   `;
 
   const visualSlot = containerEl.querySelector("#math-visual-slot");
-  if (layoutFrame === "bar_compare_v1") {
+  if (isClock) {
+    renderClockSvg(visualSlot, {
+      hour: payload.hour ?? payload.visual_groups?.[0] ?? 12,
+      minute: payload.minute ?? payload.visual_groups?.[1] ?? 0,
+      elapsedMinutes,
+      lock1Passed,
+      scaffoldLevel,
+      closureSpec,
+      handDemoActive: isHandDemo,
+    });
+  } else if (layoutFrame === "bar_compare_v1") {
     renderBarCompareSvg(visualSlot, {
       visualGroups: payload.visual_groups || payload.operands || [],
+      scaffoldLevel,
+      closureSpec,
+      handDemoActive: isHandDemo,
+    });
+  } else if (layoutFrame === "place_value_blocks_v1") {
+    renderPlaceValueBlocksSvg(visualSlot, {
+      visualGroups: payload.visual_groups || payload.operands || [],
+      op: payload.op || "add",
+      scaffoldLevel,
+      closureSpec,
+      handDemoActive: isHandDemo,
+    });
+  } else if (
+    layoutFrame === "group_array_v1" ||
+    layoutFrame === "group_array_5split_v1" ||
+    layoutFrame === "group_basket_div_v1"
+  ) {
+    renderGroupArraySvg(visualSlot, {
+      layoutFrame,
+      visualGroups: payload.visual_groups || payload.operands || [],
+      op: payload.op || (layoutFrame === "group_basket_div_v1" ? "div" : "mul"),
       scaffoldLevel,
       closureSpec,
       handDemoActive: isHandDemo,
@@ -186,12 +275,12 @@ export function renderTwoLockMath(
   if (!isDisabled) {
     containerEl.querySelectorAll("[data-lock1-op]").forEach((btn) => {
       btn.addEventListener("pointerup", () => {
-        onSelectLock1?.(btn.dataset.lock1Op, Number(btn.dataset.optIdx));
+        onSelectLock1?.(normalizeLock2Value(btn.dataset.lock1Op), Number(btn.dataset.optIdx));
       });
     });
     containerEl.querySelectorAll("[data-lock2-val]").forEach((btn) => {
       btn.addEventListener("pointerup", () => {
-        onSelectLock2?.(Number(btn.dataset.lock2Val), Number(btn.dataset.optIdx));
+        onSelectLock2?.(normalizeLock2Value(btn.dataset.lock2Val), Number(btn.dataset.optIdx));
       });
     });
   }

@@ -1,0 +1,42 @@
+{
+  "template_id": "math_s9_02",
+  "pool_id": "pool_s9_02",
+  "concept_id": "math_2d_life_sub",
+  "interaction_type": "two_lock_math_v1",
+  "layout_frame": "place_value_blocks_v1",
+  "op": "sub",
+  "lock1_options": ["add", "sub"],
+  "allow_carry": false,
+  "allow_borrow": true,
+  "min_sum": 1,
+  "max_sum": 99,
+  "min_pool_k": 6,
+  "partner_id": "builder_yellow",
+  "partner_callsign": "Builder Cat",
+  "item_id": "book",
+  "item_singular": "book",
+  "item_plural": "books",
+  "item_zh": "故事書",
+  "panel_templates": [
+    {
+      "en": "The library has {a} {item_a}.",
+      "zh_plain": "桌上有{a}本故事書。",
+      "zh_ivs": "桌上有{a}本故事書。"
+    },
+    {
+      "en": "Lends {b} {item_b} out.",
+      "zh_plain": "借出了{b}本故事書。",
+      "zh_ivs": "借出了{b}本故事書。"
+    }
+  ],
+  "payload_en_template": "{a} {item_a} take away {b} {item_b}.",
+  "payload_zh_template": "{a}本故事書借出{b}本故事書，還剩下幾本？",
+  "cases": [
+    {"a": 45, "b": 18},
+    {"a": 52, "b": 27},
+    {"a": 64, "b": 31},
+    {"a": 71, "b": 25},
+    {"a": 83, "b": 46},
+    {"a": 56, "b": 24}
+  ]
+}

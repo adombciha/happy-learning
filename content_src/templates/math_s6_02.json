@@ -1,0 +1,42 @@
+{
+  "template_id": "math_s6_02",
+  "pool_id": "pool_s6_02",
+  "concept_id": "math_add2d_nocarry",
+  "interaction_type": "two_lock_math_v1",
+  "layout_frame": "place_value_blocks_v1",
+  "op": "add",
+  "lock1_options": ["add", "sub"],
+  "allow_carry": false,
+  "allow_borrow": false,
+  "min_sum": 20,
+  "max_sum": 99,
+  "min_pool_k": 6,
+  "partner_id": "builder_yellow",
+  "partner_callsign": "Builder Cat",
+  "item_id": "helmet",
+  "item_singular": "helmet",
+  "item_plural": "helmets",
+  "item_zh": "頭盔",
+  "panel_templates": [
+    {
+      "en": "Builder Cat packs {a} {item_a}.",
+      "zh_plain": "箱子有{a}頂頭盔。",
+      "zh_ivs": "箱子有{a}頂頭盔。"
+    },
+    {
+      "en": "Brings {b} more {item_b}.",
+      "zh_plain": "又放進{b}頂頭盔。",
+      "zh_ivs": "又放進{b}頂頭盔。"
+    }
+  ],
+  "payload_en_template": "{a} {item_a} and {b} {item_b} altogether.",
+  "payload_zh_template": "{a}頂頭盔和{b}頂頭盔，一共有幾頂？",
+  "cases": [
+    {"a": 23, "b": 14},
+    {"a": 32, "b": 25},
+    {"a": 41, "b": 36},
+    {"a": 54, "b": 23},
+    {"a": 31, "b": 47},
+    {"a": 62, "b": 15}
+  ]
+}

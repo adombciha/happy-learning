@@ -57,13 +57,16 @@
       line-height: 1.5;
     }
     .audit-bpmf-box {
-      font-size: 1.75rem;
-      line-height: 1.65;
-      padding: 8px;
+      font-size: 1.55rem;
+      line-height: 1.9;
+      padding: 14px 12px;
       background: #FFFDF8;
       border-radius: 12px;
       border: 1px dashed var(--border-warm);
       min-height: 130px;
+      flex-shrink: 0;
+      white-space: nowrap;
+      overflow: visible;
     }
     .audit-section {
       margin-top: 28px;
@@ -77,7 +80,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
         <div>
           <h1 style="margin:0 0 6px;">Meow Quest BpmfIVS 直式注音字型稽核</h1>
-          <p style="margin:0;color:var(--ink-muted);">驗證 S1–S5 直式注音、破音字 IVS 變體選擇子與本地角色覆寫字元</p>
+          <p style="margin:0;color:var(--ink-muted);">驗證 S1–S20 直式注音、破音字 IVS 變體選擇子與本地角色覆寫字元</p>
         </div>
         <a class="mq-btn mq-btn-secondary" href="/parent/status">返回家長控制台</a>
       </div>
@@ -95,7 +98,7 @@
     </section>
 
     <section class="audit-section">
-      <h2>2. S1–S5 關卡與題庫直式注音字串</h2>
+      <h2>2. S1–S20 關卡與題庫直式注音字串</h2>
       <div id="curriculum-grid" class="audit-grid"></div>
     </section>
 

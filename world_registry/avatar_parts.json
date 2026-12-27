@@ -54,5 +54,133 @@
     "name_ivs": "救援巡邏艦",
     "asset_path": "parts/frame_rescue_cruiser.svg",
     "unlock_stage_id": "stg_math_boss_005"
+  },
+  "badge_builder": {
+    "part_id": "badge_builder",
+    "layer": "chest_badge",
+    "name_zh": "工程小徽章",
+    "name_ivs": "工程小徽章",
+    "asset_path": "parts/badge_builder.svg",
+    "unlock_stage_id": "stg_math_add2d_nocarry_006"
+  },
+  "hat_builder_yellow": {
+    "part_id": "hat_builder_yellow",
+    "layer": "headgear",
+    "name_zh": "黃色工程帽",
+    "name_ivs": "黃色工程帽",
+    "asset_path": "parts/hat_builder_yellow.svg",
+    "unlock_stage_id": "stg_math_add2d_carry_007"
+  },
+  "goggles_builder_amber": {
+    "part_id": "goggles_builder_amber",
+    "layer": "eyewear",
+    "name_zh": "琥珀護目鏡",
+    "name_ivs": "琥珀護目鏡",
+    "asset_path": "parts/goggles_builder_amber.svg",
+    "unlock_stage_id": "stg_math_sub2d_008"
+  },
+  "vest_builder_orange": {
+    "part_id": "vest_builder_orange",
+    "layer": "uniform_body",
+    "name_zh": "橘色工程背心",
+    "name_ivs": "橘色工程背心",
+    "asset_path": "parts/vest_builder_orange.svg",
+    "unlock_stage_id": "stg_math_2d_quiet_009"
+  },
+  "frame_builder_loader": {
+    "part_id": "frame_builder_loader",
+    "layer": "vehicle_frame",
+    "name_zh": "工程鏟裝車",
+    "name_ivs": "工程鏟裝車",
+    "asset_path": "parts/frame_builder_loader.svg",
+    "unlock_stage_id": "stg_math_boss_ch2_010"
+  },
+  "badge_sky_wing": {
+    "part_id": "badge_sky_wing",
+    "layer": "chest_badge",
+    "name_zh": "飛翼小徽章",
+    "name_ivs": "飛翼小徽章",
+    "asset_path": "parts/badge_sky_wing.svg",
+    "unlock_stage_id": "stg_math_mul_2_5_011"
+  },
+  "goggles_sky_pink": {
+    "part_id": "goggles_sky_pink",
+    "layer": "eyewear",
+    "name_zh": "粉紅飛行鏡",
+    "name_ivs": "粉紅飛行鏡",
+    "asset_path": "parts/goggles_sky_pink.svg",
+    "unlock_stage_id": "stg_math_mul_3_4_012"
+  },
+  "cape_sky_pink": {
+    "part_id": "cape_sky_pink",
+    "layer": "cape_back",
+    "name_zh": "雲朵小披風",
+    "name_ivs": "雲朵小披風",
+    "asset_path": "parts/cape_sky_pink.svg",
+    "unlock_stage_id": "stg_math_mul_6_9_013"
+  },
+  "hat_sky_pilot": {
+    "part_id": "hat_sky_pilot",
+    "layer": "headgear",
+    "name_zh": "飛行頭盔帽",
+    "name_ivs": "飛行頭盔帽",
+    "asset_path": "parts/hat_sky_pilot.svg",
+    "unlock_stage_id": "stg_math_mul_safety_014"
+  },
+  "frame_sky_jet": {
+    "part_id": "frame_sky_jet",
+    "layer": "vehicle_frame",
+    "name_zh": "粉紅噴射機",
+    "name_ivs": "粉紅噴射機",
+    "asset_path": "parts/frame_sky_jet.svg",
+    "unlock_stage_id": "stg_math_boss_ch3_015"
+  },
+  "badge_time_star": {
+    "part_id": "badge_time_star",
+    "layer": "chest_badge",
+    "name_zh": "時光星徽章",
+    "name_ivs": "時光星徽章",
+    "asset_path": "parts/badge_time_star.svg",
+    "unlock_stage_id": "stg_clock_hour_half_016"
+  },
+  "goggles_star_chrono": {
+    "part_id": "goggles_star_chrono",
+    "layer": "eyewear",
+    "name_zh": "星光計時鏡",
+    "name_ivs": "星光計時鏡",
+    "asset_path": "parts/goggles_star_chrono.svg",
+    "unlock_stage_id": "stg_clock_5min_elapsed_017"
+  },
+  "vest_rescue_hero": {
+    "part_id": "vest_rescue_hero",
+    "layer": "uniform_body",
+    "name_zh": "英雄救援服",
+    "name_ivs": "英雄救援服",
+    "asset_path": "parts/vest_rescue_hero.svg",
+    "unlock_stage_id": "stg_math_div_share_018"
+  },
+  "cape_ultimate_star": {
+    "part_id": "cape_ultimate_star",
+    "layer": "cape_back",
+    "name_zh": "閃亮星披風",
+    "name_ivs": "閃亮星披風",
+    "asset_path": "parts/cape_ultimate_star.svg",
+    "unlock_stage_id": "stg_math_daily_traffic_019"
+  },
+  "hat_ultimate_hero": {
+    "part_id": "hat_ultimate_hero",
+    "layer": "headgear",
+    "name_zh": "終極英雄冠",
+    "name_ivs": "終極英雄冠\udb40\udde1",
+    "asset_path": "parts/hat_ultimate_hero.svg",
+    "unlock_stage_id": "stg_math_boss_final_020"
+  },
+  "frame_ultimate_skyship": {
+    "part_id": "frame_ultimate_skyship",
+    "layer": "vehicle_frame",
+    "name_zh": "終極飛空艦",
+    "name_ivs": "終極飛空艦",
+    "asset_path": "parts/frame_ultimate_skyship.svg",
+    "unlock_stage_id": "stg_math_boss_final_020"
   }
 }

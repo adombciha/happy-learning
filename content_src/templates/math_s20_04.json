@@ -1,0 +1,43 @@
+{
+  "template_id": "math_s20_04",
+  "pool_id": "pool_s20_04",
+  "concept_id": "clock_boss_final",
+  "interaction_type": "clock_face_v1",
+  "layout_frame": "clock_face_v1",
+  "half_only": false,
+  "min_pool_k": 6,
+  "partner_id": "patrol_blue",
+  "partner_callsign": "Patrol Cat",
+  "item_id": "clock",
+  "panel_templates": [
+    {
+      "en": "Patrol Cat reads the dragon clock.",
+      "zh_plain": "飛龍機時鐘{hour}點喔！",
+      "zh_ivs": "飛龍機時鐘{hour}點喔！"
+    }
+  ],
+  "panel_templates_elapsed": [
+    {
+      "en": "Starts at {time_en}, adds {elapsed} minutes.",
+      "zh_plain": "從{hour}點{minute_pad}分開始算。",
+      "zh_ivs": "從{hour}點{minute_pad}分開始算。"
+    },
+    {
+      "en": "Find the target clock time.",
+      "zh_plain": "過了{elapsed}分鐘到幾點？",
+      "zh_ivs": "過了{elapsed}分鐘到幾點？"
+    }
+  ],
+  "payload_en_template": "Dragon clock shows {time_en}.",
+  "payload_zh_template": "飛龍機時鐘是{time_zh}，現在幾點幾分？",
+  "payload_en_template_elapsed": "From {time_en}, wait {elapsed} minutes.",
+  "payload_zh_template_elapsed": "從{time_zh}開始，過了{elapsed}分鐘是幾點幾分？",
+  "cases": [
+    {"hour": 3, "minute": 0, "elapsed_minutes": 0},
+    {"hour": 6, "minute": 30, "elapsed_minutes": 0},
+    {"hour": 9, "minute": 25, "elapsed_minutes": 0},
+    {"hour": 2, "minute": 15, "elapsed_minutes": 30},
+    {"hour": 5, "minute": 40, "elapsed_minutes": 20},
+    {"hour": 10, "minute": 45, "elapsed_minutes": 30}
+  ]
+}

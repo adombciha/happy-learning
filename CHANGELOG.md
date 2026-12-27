@@ -5,6 +5,32 @@ All notable changes to **Meow Quest: Cat Rescue Squad (Happy Learning)** will be
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-27
+
+### Added
+
+- **Stages S6–S20 Curriculum Across Chapters 2–4 (20 Stages Total)**:
+  - Preserved 100% backward compatibility for existing S1–S5 `learning.db` state (`stg_math_add2d_nocarry_006` unlocks directly after `stg_math_boss_005`).
+  - **Chapter 2 (S6–S10)**: Two-digit addition & subtraction within 99 (tens, no-carry, carry bundling 10 ones into 1 ten-rod, no-borrow, borrow breaking 1 ten-rod into 10 ones), quiet-voice public etiquette micro-comic starring Builder Cat (`ethics_quiet_01`), and Chapter 2 4-armor Boss (`boss_noise_bot`).
+  - **Chapter 3 (S11–S15)**: 9×9 multiplication via equal groups (`×2/×5`, `×3/×4`, `×6–×9` with built-in dashed 5-group split hint), self-protection stranger/lost-safety micro-comic starring Sky Cat (`ethics_safety_01`), and Chapter 3 4-armor Boss (`boss_maze_drone`).
+  - **Chapter 4 (S16–S20)**: Analog clock reading (hour/half-hour, 5-minute ticks, elapsed time), fair-share basket division (`÷`), daily routine + sharing + queue/traffic stop-look-listen micro-comic starring Patrol Cat (`ethics_traffic_01`), and 4-pillar final Boss (`boss_time_dragon_mech`) unlocking ultimate rescue gear (`hat_ultimate_hero`, `frame_ultimate_skyship`).
+- **Interactive Visual Components & Strict Two-Lock Gating (`web/js/components/`)**:
+  - Added `place_value_blocks_svg.js` (ten-rods + one-cubes with carry-bundle and borrow-break-ten closure/L2 demonstrations).
+  - Added `group_array_svg.js` (equal-group multiplication trays with `mul-5split-hint` dashed divider + fair-share basket division `group_basket_div_v1`).
+  - Added `clock_svg.js` (interactive analog clock with Lock 1 short hour-hand focus, Lock 2 minute/elapsed-time focus, outer 5-minute helpers, and elapsed sweep arc).
+  - Generalized `eco_comic.js` across all 4 ethics micro-comics and updated `two_lock_math.js` + `ui_workspace.js` to enforce `mul`/`div`/`clock_read` two-lock gating without premature option exposure.
+- **Stage Map 4-Chapter Pagination & Parent Chapter Diagnostics**:
+  - Updated `ui_workspace.js` and `workspace.css` to render 4 chapter tabs with 5 stage cards per page (single 5-column desktop row) and per-stage boss metadata lookup, resetting active chapter cleanly on player switch.
+  - Extended `app/schemas.py`, `app/services/telemetry_service.py`, `app/routes/parent.py`, and `web/js/parent_dashboard.js` with `ChapterDiagnostics` (`chapter_progress`) for `/parent/status` per-chapter cleared counts, stars, and independent solve rates, plus S1–S20 `/dev/font-audit` coverage.
+- **Offline Content Pipeline & World Registry (`content_src/`, `world_registry/`, `tools/`)**:
+  - Added `ClockReadPayload` / `ClockVariant`, `mul` / `div` / `clock_read` deterministic expansion without `eval()`, 4-way numeric/text/visual consistency checks, Boss convergence checks across S5/S10/S15/S20, Role-Callsign Linter enforcement, and expanded `BpmfGenSenRounded-Regular` charset/IVS verification (`v1.1.0` pack).
+  - Added S6–S20 biomes, bosses, mission dispatch beats (`beat_s6_01`–`beat_s20_01`), layered avatar parts, and uniform placeholder SVGs (`tools/generate_placeholder_assets.py`).
+
+### Fixed
+
+- **Vertical Zhuyin (`BpmfIVS`) Non-Clipping Layout**: Fixed vertical Bopomofo edge clipping on `.mq-story-zh` (`story_panels.js`), `.mq-stage-zh` (`ui_workspace.js`), and `eco_comic.js` across Chromium and WebKit (`padding >= border-radius`, `line-height: 1.9`, `.zh-tcu` horizontal 2-digit numerals, `overflow: visible`, and `min-height: 260px` stage cards).
+- **Clock Two-Lock Grace & String Coercion**: Included `clock_face_v1` in `TWO_LOCK_INTERACTION_TYPES` (`app/services/encounter_service.py`) so Lock 1 during `grace` never triggers premature question completion, and preserved string `"H:MM"` Lock 2 answers across UI buttons and keyboard shortcuts (`normalizeLock2Value`).
+
 ## [1.0.0] - 2026-12-27
 
 ### Added

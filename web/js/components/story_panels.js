@@ -15,6 +15,13 @@ function worldImg(path, sha8) {
   return `/world-assets/${clean}${sha8 ? `?v=${encodeURIComponent(sha8)}` : ""}`;
 }
 
+export function formatVerticalZhHtml(text) {
+  const trimmed = String(text ?? "").trim();
+  return esc(trimmed).replace(/\d+/g, (m) =>
+    m.length === 2 ? `<span class="zh-tcu">${m}</span>` : m
+  );
+}
+
 export function renderStoryPanels(
   containerEl,
   {
@@ -22,6 +29,7 @@ export function renderStoryPanels(
     worldManifest = {},
     subtitleLit = false,
     activePanelIndex = -1,
+    hideCountPill = false,
     onReplayCue = null,
   } = {}
 ) {
@@ -44,11 +52,12 @@ export function renderStoryPanels(
           const showZh = panel.cue?.zh_display_mode !== "hidden";
           const isLit = subtitleLit || (activePanelIndex >= 0 && idx < activePanelIndex);
 
-          const maxIcons = Math.min(10, Math.max(0, Number(panel.count) || 0));
+          const maxIcons = hideCountPill ? 1 : Math.min(10, Math.max(0, Number(panel.count) || 0));
+          const iconSize = hideCountPill ? 34 : 26;
           const iconsHtml = Array.from({ length: maxIcons })
             .map(
               () =>
-                `<img src="${esc(itemUrl)}" alt="${esc(panel.item_id)}" width="26" height="26" />`
+                `<img src="${esc(itemUrl)}" alt="${esc(panel.item_id)}" width="${iconSize}" height="${iconSize}" />`
             )
             .join("");
 
@@ -57,7 +66,11 @@ export function renderStoryPanels(
               <div class="mq-story-visual">
                 <div class="mq-row" style="justify-content:center;gap:10px;">
                   <img src="${esc(charUrl)}" alt="${esc(charMeta.display_name || panel.partner_id)}" width="58" height="58" />
-                  <span class="mq-pill" style="font-size:1.1rem;">${esc(panel.count)}</span>
+                  ${
+                    hideCountPill
+                      ? ""
+                      : `<span class="mq-pill" style="font-size:1.1rem;">${esc(panel.count)}</span>`
+                  }
                 </div>
                 <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:160px;">
                   ${iconsHtml}
@@ -73,15 +86,11 @@ export function renderStoryPanels(
               </div>
               ${
                 showZh
-                  ? `
-                <div
+                  ? `<div
                   class="mq-story-zh zh-vertical ${isLit ? "zh-subtitle-lit" : "zh-subtitle-dim"}"
                   data-testid="story-zh-${idx}"
                   data-lit="${isLit ? "true" : "false"}"
-                >
-                  ${esc(zhText)}
-                </div>
-              `
+                >${formatVerticalZhHtml(zhText)}</div>`
                   : ""
               }
             </article>

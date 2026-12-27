@@ -1,6 +1,8 @@
 /**
- * Meow Quest V1 — Moss Eco-Recycling Micro-Comic (micro_comic_v1)
+ * Meow Quest V1.1 — Ethics & Life Micro-Comic (micro_comic_v1: S4, S9, S14, S19)
  */
+
+import { formatVerticalZhHtml } from "./story_panels.js";
 
 function esc(str) {
   return String(str ?? "")
@@ -14,6 +16,53 @@ function worldImg(path, sha8) {
   const clean = String(path || "").replace(/^\/+/, "");
   return `/world-assets/${clean}${sha8 ? `?v=${encodeURIComponent(sha8)}` : ""}`;
 }
+
+const PARTNER_THEMES = {
+  eco_green: {
+    badge: "環保綠貓 · 小小回收行動",
+    pillBg: "#DDF5E4",
+    pillBorder: "#3B9150",
+    boxBg: "#F2FBF5",
+    boxBorder: "#58B970",
+    textColor: "var(--accent-green-dark)",
+    btnClass: "mq-btn-green",
+  },
+  builder_yellow: {
+    badge: "建築黃貓 · 輕聲細語守則",
+    pillBg: "#FFF3CF",
+    pillBorder: "#C9981B",
+    boxBg: "#FFF9E6",
+    boxBorder: "#E0A82E",
+    textColor: "#9A6F08",
+    btnClass: "mq-btn-gold",
+  },
+  sky_pink: {
+    badge: "氣象粉貓 · 自我保護守則",
+    pillBg: "#FFE6EE",
+    pillBorder: "#C7526E",
+    boxBg: "#FFF4F7",
+    boxBorder: "#F47C98",
+    textColor: "var(--accent-pink-dark)",
+    btnClass: "mq-btn-primary",
+  },
+  patrol_blue: {
+    badge: "偵探藍貓 · 排隊與過馬路",
+    pillBg: "#E3F1FF",
+    pillBorder: "#2C6CB5",
+    boxBg: "#F2F8FF",
+    boxBorder: "#4A90E2",
+    textColor: "var(--accent-blue-dark)",
+    btnClass: "mq-btn-blue",
+  },
+};
+
+const ACCENT_PRESETS = {
+  green: PARTNER_THEMES.eco_green,
+  gold: PARTNER_THEMES.builder_yellow,
+  yellow: PARTNER_THEMES.builder_yellow,
+  pink: PARTNER_THEMES.sky_pink,
+  blue: PARTNER_THEMES.patrol_blue,
+};
 
 export function renderEcoComic(
   containerEl,
@@ -31,16 +80,30 @@ export function renderEcoComic(
 
   const payload = variant.payload || {};
   const questionCue = payload.question_cue || {};
-  const qEn = questionCue.transcript?.en || "Where should this bottle go?";
-  const qZh = questionCue.transcript?.zh_tw?.ivs || questionCue.transcript?.zh_tw?.plain || "環保分類選哪一個？";
+  const qEn = questionCue.transcript?.en || "What should we do next?";
+  const qZh =
+    questionCue.transcript?.zh_tw?.ivs ||
+    questionCue.transcript?.zh_tw?.plain ||
+    "想一想該怎麼做呢？";
   const options = payload.options || [];
   const sha8 = worldManifest.world_assets_sha8 || "";
   const isDisabled = Boolean(inputsDisabled);
 
+  const firstPartnerId =
+    variant.story_panels?.[0]?.partner_id ||
+    payload.panels?.[0]?.partner_id ||
+    "eco_green";
+  const baseTheme =
+    (payload.accent_style && ACCENT_PRESETS[payload.accent_style]) ||
+    PARTNER_THEMES[firstPartnerId] ||
+    PARTNER_THEMES.eco_green;
+  const badgeText = payload.theme_badge || baseTheme.badge;
+  const defaultOptIcon = `characters/${firstPartnerId}.svg`;
+
   containerEl.innerHTML = `
     <section class="mq-card mq-lock-section" data-testid="eco-comic">
       <div class="mq-row" style="justify-content:space-between;">
-        <span class="mq-pill" style="background:#DDF5E4;border-color:#3B9150;">環保綠貓 · 小小回收行動</span>
+        <span class="mq-pill" style="background:${esc(baseTheme.pillBg)};border-color:${esc(baseTheme.pillBorder)};" data-testid="eco-theme-badge">${esc(badgeText)}</span>
         <button type="button" id="btn-eco-replay" class="mq-btn mq-btn-secondary" style="padding:8px 16px;font-size:0.95rem;">
           再聽題目 (Space)
         </button>
@@ -54,12 +117,11 @@ export function renderEcoComic(
 
       <div style="display:flex;align-items:center;justify-content:center;gap:18px;padding:10px;">
         <div
-          class="zh-vertical ${subtitleLit ? "zh-subtitle-lit" : "zh-subtitle-dim"}"
-          style="font-size:1.6rem;min-height:130px;padding:8px 12px;background:#F2FBF5;border-radius:14px;border:2px solid #58B970;"
-        >
-          ${esc(qZh)}
-        </div>
-        <div style="font-size:1.25rem;font-weight:800;color:var(--accent-green-dark);">
+          class="mq-eco-zh zh-vertical ${subtitleLit ? "zh-subtitle-lit" : "zh-subtitle-dim"}"
+          data-testid="eco-question-zh"
+          style="background:${esc(baseTheme.boxBg)};border:2px solid ${esc(baseTheme.boxBorder)};"
+        >${formatVerticalZhHtml(qZh)}</div>
+        <div style="font-size:1.25rem;font-weight:800;color:${esc(baseTheme.textColor)};">
           ${esc(qEn)}
         </div>
       </div>
@@ -67,11 +129,11 @@ export function renderEcoComic(
       <div class="mq-lock-options">
         ${options
           .map((opt, idx) => {
-            const iconPath = opt.icon_item_id ? `items/${opt.icon_item_id}.svg` : "characters/eco_green.svg";
+            const iconPath = opt.icon_item_id ? `items/${opt.icon_item_id}.svg` : defaultOptIcon;
             return `
             <button
               type="button"
-              class="mq-btn mq-btn-green mq-option-btn"
+              class="mq-btn ${esc(baseTheme.btnClass)} mq-option-btn"
               data-eco-option="${esc(opt.option_id)}"
               data-opt-idx="${idx}"
               data-testid="eco-opt-${esc(opt.option_id)}"

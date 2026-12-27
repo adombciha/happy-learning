@@ -2,7 +2,7 @@
 
 **語言：** [English](README.md) | 繁體中文
 
-> **專案狀態：** **V1.0.0 已實作完成（Phase 1–6 全數就緒）** —— 已完成 M1 核心數學 RPG、離線 BpmfIVS／語音內容管線、零編譯原生 ES Module 網頁前端、隔離式 M2 本機 HTTPS＋視覺監督行程，以及完整單元測試與 Playwright E2E 測試。完整設計規格請見 [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md)，版本異動紀錄請見 [CHANGELOG.md](CHANGELOG.md)。
+> **專案狀態：** **V1.1.0 已實作完成（第 1–20 關，4 章節 × 5 關全數就緒）** —— 已完成 S1–S20 完整 20 關課程（20 以內加減比較、100 以內二位數進退位加減、九九乘法 5 組拆解、時鐘與經過時間、平分除法、4 個品德／安全微漫畫與 4 場 4 面護甲魔王戰）、互動 SVG 視覺推算元件、關卡地圖 4 章節分頁、直式注音不裁切排版修復、`/parent/status` 分章節診斷、離線 BpmfIVS／語音內容管線、隔離式 M2 本機 HTTPS＋視覺監督行程，以及完整單元測試與 Playwright E2E 測試。完整設計規格請見 [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md)，版本異動紀錄請見 [CHANGELOG.md](CHANGELOG.md)。
 
 這是一套由家長自建、運行於家庭區域網路的互動學習 RPG 軟體，專為台灣國小二年級、發展遲緩且專注力不足（ADHD）的異卵雙胞胎兄弟設計，並將設計與原始碼公開，希望能幫助其他面臨相似學習與教養情境的家長。
 
@@ -19,18 +19,26 @@
 1. **應用題看不懂題意，直接亂猜答案**：兄弟倆其實已經會基本加減法，也能自行讀懂 6–10 字附直式注音的短句；但台灣小二數學應用題動輒 25–40 字，他們難以把長文字轉譯成加減或比較關係，最後就隨便抓兩個數字亂回答。
 2. **計算常出錯且速度慢，但不能用計時器硬逼**：目前仍習慣逐一數手指，缺少「湊十／拆十」的視覺數感組塊；若為了提速加上倒數計時，反而會引發 ADHD 焦慮與更嚴重的衝動亂點。
 3. **每日 30 分鐘需要無人介入也能穩定練習**：家長無法每天全程坐在兩台平板旁讀題與安撫情緒。太單調的練習幾分鐘就會分心；而傳統 RPG 大量文字對話、走迷宮或「Game Over 重打」機制，在沒有大人陪伴時極易引發挫敗拒玩。
-4. **動機、語言沉浸與品德習慣**：改採原創貓貓救援隊題材（喵喵樹屋基地：米樂隊長＋5 隻色系職能救援貓「波波／赤丸／橘寶／桃桃／芽芽」）與勇者鬥惡龍式的冒險闖關，降低既有商業卡通商標與視覺混淆風險；除了數學，也希望順便建立日常英文聽力輸入，並把環保、公共場合輕聲細語、自我保護等品德觀念自然放進故事裡。
+4. **動機、語言沉浸與品德習慣**：改採原創貓貓救援隊題材（喵喵樹屋基地：米樂隊長＋5 隻色系職能救援貓「波波／赤丸／橘寶／桃桃／芽芽」）與勇者鬥惡龍式的冒險闖關，降低既有商業卡通商標與視覺混淆風險；除了數學，也希望順便建立日常英文聽力輸入，並把環保、公共場合輕聲細語、自我保護與排隊過馬路等品德觀念自然放進故事裡。
 
 ### 給其他家長的核心設計原則
 
-- **訓練推算分析，不獎勵亂猜**：每道數學應用題都採「強制兩鎖作答」——先選出故事對應的加減關係卡，過關後才解鎖數字選項，並在十格框或對齊條狀圖上視覺化推算。
+- **訓練推算分析，不獎勵亂猜**：每道數學應用題與時鐘題都採「強制兩鎖作答」——先選出故事對應的加減乘除關係卡（`+` / `-` / `×` / `÷`）或先認短針「幾點」，過關後才顯示第二鎖選項，並在十格框、對齊條狀圖、位值積木、分組點陣／分籃或互動類比時鐘上視覺化推算。
 - **無 Game Over、無倒數計時、無兄弟排名**：答錯時先用 2.0 秒溫和動畫示範正確推算，接著換出一道「同概念方向、不同數值」的新同構題重試（防背答案）。Boss 戰保留殘血與破甲進度，永不清空整關重打。
+- **ADHD 低干擾 4 章節分頁**：關卡地圖依章節分頁顯示，每頁僅呈現 5 張關卡卡片（桌機單列 5 欄對齊），避免一次面對 20 張卡片造成視覺過載。
 - **純家庭區網、零雲端費用、重視兒童隱私**：伺服器跑在家長筆電上且不對外網開放，零外部訂閱費。課中 0.5 FPS 專注影格與登入掃描快照僅在記憶體即時推論後丟棄（0 原始影格落盤）；唯一選配落地影像為家長主動確認之每童至多 1 張靜態紙娃娃頭像，僅存於 `.gitignore` 排除之 `data/avatars/`（`chmod 600`）並支援一鍵同步刪除。
 
-### 100 關學習藍圖（由小切片驗證起步）
+### 學習藍圖（V1.1.0：第 1–20 關 4 章節全數實作）
 
-- **V1 垂直切片（5 關＋1 個品德微漫畫＋紙娃娃裝備獎勵）**：直攻雙胞胎當下最大痛點——10–20 以內小二加減應用題理解與十格框流暢度（「一共有」、「還剩下」、「比誰多／比誰少」條狀圖比較與綜合 Boss 戰），穿插 1 個環保綠貓「芽芽」資源回收微漫畫，並搭配每關 3–5 秒喵喵樹屋基地「米樂隊長」派任務過場與 S1–S5 真人頭像紙娃娃分層 SVG 裝備解鎖迴圈。
-- **第 6–100 關擴張**：完整覆蓋五大數學主線（**加法、減法、乘法與九九乘法表、除法、時鐘**），並橫向展開英文、日常品德（公共輕聲、多節點自我保護）與國文。
+- **第 1 章（S1–S5）—— 20 以內加減比較暖身 ＋ 環保行動**：
+  - 10–20 以內加減與十格框（`ten_frame_svg.js`）、誰比誰多／少條狀圖（`bar_compare_svg.js`）、「芽芽」資源回收微漫畫，以及第 1 章 4 面護甲魔王戰（`boss_litter_mech`）。
+- **第 2 章（S6–S10）—— 100 以內二位數加減 ＋ 公共場合輕聲細語**：
+  - 位值積木視覺推算（`place_value_blocks_svg.js`：十條＋個塊），涵蓋整十與不進位加法、進位合成（10 個方塊合成 1 條十條）、不退位與退位拆十減法（拆 1 條十條變成 10 個方塊）、生活加減應用與「橘寶」圖書館／餐廳輕聲細語微漫畫，以及第 2 章 4 面護甲魔王戰（`boss_noise_bot`）。
+- **第 3 章（S11–S15）—— 九九乘法（5 組拆解） ＋ 自我保護**：
+  - 分組點陣視覺推算（`group_array_svg.js`），第一鎖辨別「每組一樣多（乘法 ×）」與「合起來（加法 ＋）」，循序涵蓋 ×2、×5（S11）、×3、×4（S12）與 ×6–×9（S13 內建「拆成 5 組＋剩餘組」虛線輔助提示），搭配「桃桃」不跟陌生人走／迷路找制服大人自我保護微漫畫，以及第 3 章 4 面護甲魔王戰（`boss_maze_drone`）。
+- **第 4 章（S16–S20）—— 類比時鐘、平分除法 ＋ 終極總決戰**：
+  - 互動類比時鐘（`clock_svg.js`）兩鎖判讀整點／半點、5 分鐘跳格與經過時間（S16–S17）；`group_array_svg.js` 擴充分籃平分除法（`group_basket_div_v1`），第一鎖辨別「平分給大家（除法 ÷）」與「每組一樣多（乘法 ×）」（S18）；日常作息＋平分＋「波波」輪流排隊與過馬路停看聽微漫畫（S19）；以及結合加減乘除與時鐘四大主線的第 20 關終極 4 面護甲總決戰（`boss_time_dragon_mech`），通關解鎖終極貓貓救援隊紙娃娃裝備（`hat_ultimate_hero`、`frame_ultimate_skyship`）。
+- **後續擴展（S21–S100）**：持續延伸至多步驟應用題、專屬英文、日常品德與國文內容。
 
 ---
 
@@ -46,14 +54,14 @@
 
 - **純英文預製語音＋常駐直式注音字幕**：
   - **語音**：離線預製單聲道 `en-US` `.m4a`（AAC-LC、48 kHz、64 kbps、`-16 LUFS`，禁用 `.ogg` 與 Web Speech API），建置期透過 Gemini API 以自然 `1.0×` 生成再經 `ffmpeg atempo=0.85` 保音高調慢，以 `sha256`（含模型名、聲線、Prompt 版號與語速）快取並支援 `--mock-silence` 離線無金鑰開發；前端按關卡預解碼至 `AudioBuffer`。
-  - **台灣直式注音**：常駐 6–10 字繁體中文動作框架字幕，採用開源 **Bopomofo IVS（`BpmfIVS`、`BpmfGenSenRounded-Regular.ttf`）** 子集 WOFF2 字型（預設第 1 讀音不加 IVS、`U+E01E0` 隱藏注音、第 2–6 讀音為 `U+E01E1`–`U+E01E5`，並分別驗證 `cmap` Format 4/12 與 Format 14 `uvsDict`）。離線開發環境若尚未下載外部 TTF，`compile_bpmf_font.py` 會產生經 `cmap` 驗證的 `fallback_stub` WOFF2，確保 `<link rel="preload">` 與前端載字不發生 404。
+  - **台灣直式注音**：常駐 6–10 字繁體中文動作框架字幕，採用開源 **Bopomofo IVS（`BpmfIVS`、`BpmfGenSenRounded-Regular.ttf`）** 子集 WOFF2 字型（預設第 1 讀音不加 IVS、`U+E01E0` 隱藏注音、第 2–6 讀音為 `U+E01E1`–`U+E01E5`，並分別驗證 `cmap` Format 4/12 與 Format 14 `uvsDict`）。題目上方故事面板右側直式注音（`.mq-story-zh`）與關卡地圖卡片直式注音副標（`.mq-stage-zh`）皆已修正為 `padding >= border-radius`、`line-height: 1.9`、`.zh-tcu` 兩位數合排與 `overflow: visible`，確保 Chromium 與 WebKit 上下左右皆零裁切。離線開發環境若尚未下載外部 TTF，`compile_bpmf_font.py` 會產生經 `cmap` 驗證的 `fallback_stub` WOFF2，確保 `<link rel="preload">` 與前端載字不發生 404。
   - **時間相位分離**：短手部示範 → 1–4 詞短英文語音優先窗（0.85× 語速，注音暗態不跳動）→ 語音結束後靜音亮起常駐注音 → 卡片操作區（0 音量下仍 100% 可靠視覺解題）。
 
 ### 題庫結構、重試換題與存檔一致性
 
-- **三層正規化 Schema 與本機世界覆寫**：拆分 `curriculum_graph` → `challenge_slot` → `variant_pool`（不可變語意 ID、`active: false` 軟下架），搭配外部宣告式 `world_registry`（原創喵喵樹屋基地 6 位角色：米樂隊長＋波波／赤丸／橘寶／桃桃／芽芽、派任務過場節拍與分層 SVG 裝備；家長可於 `.gitignore` 排除之 `world_registry/local/` 零改碼覆寫圖檔與 `names.json` 顯示名稱，英文音檔採職能代號不需重錄）與語系資料化 `LocalizedRichCue`（預留雙色時鐘 `clock_face_v1` 與未來國文科 `zh-TW` 語音）。
-- **真人頭像紙娃娃穿戴系統**：家長可於 `/parent/enroll` 主動建檔每童至多 1 張靜態正面頭像（附 SVG 頭盔／護目鏡對位框，可選本機 OpenCV 卡通化濾鏡或原臉裁切，轉正並剝除 EXIF 存於 `data/avatars/`、`chmod 600`、排除於 DB 備份、`Cache-Control: private, no-store`，支援獨立刪除與一鍵全清）。通關 S1–S5 依序解鎖純點擊分層 SVG 裝備（`vehicle_frame`、`cape_back`、`uniform_body`、`eyewear`、`headgear`、`chest_badge`）；過關當下提供單鍵立即穿戴，地圖上的裝備櫃則受「每輪 10 分鐘內限進 1 次、單次 ≤ 60 秒」護欄約束（答題期間零換裝）。
-- **參數化模板自動展開**：家長僅需維護約 13 份參數化數學／品德模板（`content_src/templates/`），建置腳本確定性展開同構變體池並執行數學邊界、單複數文法、職能代號檢查（Role-Callsign Linter）、Boss 收斂性與音畫四向一致驗證。
+- **三層正規化 Schema 與本機世界覆寫**：拆分 `curriculum_graph` → `challenge_slot` → `variant_pool`（不可變語意 ID、`active: false` 軟下架），搭配外部宣告式 `world_registry`（原創喵喵樹屋基地 6 位角色：米樂隊長＋波波／赤丸／橘寶／桃桃／芽芽、S1–S20 派任務過場節拍、4 位章節魔王、新場景與分層 SVG 裝備；家長可於 `.gitignore` 排除之 `world_registry/local/` 零改碼覆寫圖檔與 `names.json` 顯示名稱，英文音檔採職能代號不需重錄）與語系資料化 `LocalizedRichCue`（支援 `two_lock_math_v1`、`micro_comic_v1` 與雙色時鐘 `clock_face_v1`）。
+- **真人頭像紙娃娃穿戴系統**：家長可於 `/parent/enroll` 主動建檔每童至多 1 張靜態正面頭像（附 SVG 頭盔／護目鏡對位框，可選本機 OpenCV 卡通化濾鏡或原臉裁切，轉正並剝除 EXIF 存於 `data/avatars/`、`chmod 600`、排除於 DB 備份、`Cache-Control: private, no-store`，支援獨立刪除與一鍵全清）。通關 S1–S20 依序解鎖純點擊分層 SVG 裝備（`vehicle_frame`、`cape_back`、`uniform_body`、`eyewear`、`headgear`、`chest_badge`），並在 S20 解鎖終極救援裝備（`hat_ultimate_hero`、`frame_ultimate_skyship`）；過關當下提供單鍵立即穿戴，地圖上的裝備櫃則受「每輪 10 分鐘內限進 1 次、單次 ≤ 60 秒」護欄約束（答題期間零換裝）。
+- **參數化模板自動展開**：家長僅需維護 48 份參數化數學／品德模板（`content_src/templates/` 涵蓋 S1–S20 與 4 篇品德微漫畫），建置腳本（`tools/expand_and_validate.py`）於完全不使用 `eval()` 下確定性展開同構變體池並執行進退位邊界、`mul`/`div` 整除邊界、12 小時制 `clock_read` 經過時間算術、單複數文法、職能代號檢查（Role-Callsign Linter）、S5/S10/S15/S20 Boss 收斂性與音畫四向一致驗證。
 - **伺服器權威狀態、活躍計時與 10 分鐘護眼輪流制**：
   - SQLite WAL 依 `profile_id` 隔離三表（`variant_exposure`、具 `boss_frame`＋`recharge_frame` 雙框架之 `active_encounter_checkpoint`、`daily_usage_ledger`）。
   - 後端確定性 Shuffle-Bag（依雙胞胎帳號 `SHA-256` 種子錯開首題與選項順序）防互抄並確保重試永不重複上一題。
@@ -93,11 +101,11 @@ happy-learning/
 │   └── vision/                  # 僅 M2 載入之隔離監督器、spawn worker、enroll_helper、AttentionEngine
 ├── content_src/                 # 題庫源檔、課程圖、BpmfIVS 字典與資產清單
 │   ├── assets_manifest.json     # 外部字型、字典與視覺模型之宣告式 URL 與校驗碼
-│   ├── curriculum_v1.json       # S1–S5 關卡拓樸、格位、解鎖依賴與獎勵裝備 ID
+│   ├── curriculum_v1.json       # S1–S20 四章節關卡拓樸、格位、解鎖依賴與獎勵裝備 ID
 │   ├── dict/                    # base_charset_tw_g2.txt, bpmfvs_map.json, polyphone_watchlist.json
-│   └── templates/               # 參數化數學 math_s1..s5 與品德 ethics_eco_01 模板
+│   └── templates/               # 參數化數學 math_s1..s20 與 4 篇品德微漫畫模板（共 48 份）
 ├── world_registry/              # 原創喵喵樹屋角色、派任務過場、裝備與佔位 SVG/WAV 資產
-│   └── assets/                  # 統一規格 SVG（512x512）與佔位 WAV 音效
+│   └── assets/                  # 統一規格 SVG（512x512 角色/場景/裝備 與 128x128 道具）及佔位 WAV 音效
 ├── tools/                       # 離線內容建置管線
 │   ├── generate_placeholder_assets.py
 │   ├── expand_and_validate.py
@@ -185,20 +193,24 @@ happy-learning/
    ```
    *（支援 `--dry-run` 預覽下載清單或 `--force` 強制重新下載。）*
 
-3. **建置並切換不可變內容包（`content_packs/v1.0.0/` 與 `content_packs/active_pack.json`）：**
+3. **建置並切換不可變內容包（`content_packs/v1.1.0/` 與 `content_packs/active_pack.json`）：**
 
    - **離線／無金鑰開發建置（`--mock-silence`）：**
      ```bash
-     python -m tools.build_pack --version v1.0.0 --mock-silence
+     python -m tools.build_pack --version v1.1.0 --mock-silence
      ```
-     確定性展開並驗證所有題目模板、編譯與校驗 WOFF2 字型（若未下載 `BpmfGenSenRounded-Regular.ttf` 則產生經 `cmap` 驗證的 `fallback_stub` WOFF2）、透過 `ffmpeg` 合成規格一致的靜音 AAC-LC `.m4a` 音檔，並原子切換 `content_packs/active_pack.json`。
+     確定性展開並驗證 S1–S20 全部題目模板、編譯與校驗 WOFF2 字型（若本機已有 `content_src/fonts/BpmfGenSenRounded-Regular.ttf` 則產出 `font_source: "BpmfGenSenRounded-Regular"` 且 `ivs_verified: true`，否則產生經 `cmap` 驗證的 `fallback_stub` WOFF2）、透過 `ffmpeg` 合成規格一致的靜音 AAC-LC `.m4a` 音檔，並原子切換 `content_packs/active_pack.json`。
+   - **嚴格直式注音字型驗證（搭配本機 `BpmfGenSenRounded-Regular.ttf`）：**
+     ```bash
+     python -m tools.compile_bpmf_font --strict
+     ```
    - **嚴格正式建置（須已下載真實 `BpmfGenSenRounded-Regular.ttf` 並設定 Gemini TTS 環境變數）：**
      ```bash
-     python -m tools.build_pack --version v1.0.0 --strict
+     python -m tools.build_pack --version v1.1.0 --strict
      ```
    - **秒級回滾至既有已驗證版本：**
      ```bash
-     python -m tools.build_pack --rollback v1.0.0
+     python -m tools.build_pack --rollback v1.1.0
      ```
 
 ### 資料庫初始化與管理 CLI（`app.cli`）
@@ -277,9 +289,9 @@ python -m app.cli preflight
 
 ### 家長與開發者管理路由
 
-- **`/parent/status`**（PIN 保護，15 分鐘 `parent_session` Cookie）：雙胞胎獨立診斷分頁（第一鎖首次正確率、第二鎖計算秒數、0–100 EMA 專注分數、盲猜統計、刷臉稽核分數）、系統健康燈號（TLS 憑證剩餘天數、字型來源與 IVS 驗證、音檔數量、備份數量）、`VISION_ENABLED` 開關、單輪護眼上限（10 分鐘／30 分鐘）、今日加時解鎖（`unlock_today`）、5 分鐘有效 6 位數裝置配對碼，以及脫敏 JSON／CSV 匯出。
+- **`/parent/status`**（PIN 保護，15 分鐘 `parent_session` Cookie）：雙胞胎獨立診斷分頁（第一鎖首次正確率、第二鎖計算秒數、0–100 EMA 專注分數、盲猜統計、刷臉稽核分數，以及 **S1–S20 分章節學習進度**——支援切換第 1–4 章查看各章通關數、星等與平均獨立解題率）、系統健康燈號（TLS 憑證剩餘天數、字型來源與 IVS 驗證、音檔數量、備份數量）、`VISION_ENABLED` 開關、單輪護眼上限（10 分鐘／30 分鐘）、今日加時解鎖（`unlock_today`）、5 分鐘有效 6 位數裝置配對碼，以及脫敏 JSON／CSV 匯出。
 - **`/parent/enroll`**（PIN 保護）：60 秒相機校準預覽（`calibration_mode`）、SVG 頭盔／護目鏡對位框、每童 5–10 張刷臉特徵註冊至 `data/biometrics.db`、每童至多 1 張靜態紙娃娃頭像上傳（`cartoon`／`original`＋`cx`/`cy`/`scale`/`rot_deg` 微調滑桿）存於 `data/avatars/`，以及獨立 `DELETE` 生物特徵、`DELETE` 紙娃娃頭像與一鍵全部清除按鈕。
-- **`/dev/font-audit`**（PIN 保護）：檢視 S1–S5 全部直式注音（`BpmfIVS`）字串、破音字觀察清單與 `world_registry/local/names.json` 本機覆寫字元之實際字型渲染。
+- **`/dev/font-audit`**（PIN 保護）：檢視 S1–S20 全部直式注音（`BpmfIVS`）字串（含 `clock_face_v1` 面板與標題）、破音字觀察清單與 `world_registry/local/names.json` 本機覆寫字元之實際字型渲染。
 
 ### 驗證、程式碼檢查、型別檢查與測試
 
@@ -287,8 +299,8 @@ python -m app.cli preflight
 
 ```bash
 # 靜態檢查與型別檢查
-ruff check app tools tests
-mypy app tools
+ruff check app tools tests scripts
+mypy app tools scripts/fetch_assets.py
 
 # 僅 M1 單元測試（完全不需安裝 [vision] 套件或 TLS 憑證）
 pytest tests/unit -m "not vision" --cov=app --cov=tools --cov-fail-under=80

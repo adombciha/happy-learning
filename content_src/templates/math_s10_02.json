@@ -1,0 +1,62 @@
+{
+  "template_id": "math_s10_02",
+  "pool_id": "pool_s10_02",
+  "concept_id": "math_boss_2d_carry_borrow",
+  "interaction_type": "two_lock_math_v1",
+  "layout_frame": "place_value_blocks_v1",
+  "op": "add",
+  "lock1_options": ["add", "sub"],
+  "allow_carry": true,
+  "allow_borrow": true,
+  "min_sum": 1,
+  "max_sum": 99,
+  "min_pool_k": 6,
+  "partner_id": "builder_yellow",
+  "partner_callsign": "Builder Cat",
+  "item_id": "cookie",
+  "item_singular": "cookie",
+  "item_plural": "cookies",
+  "item_zh": "餅乾",
+  "panel_templates_by_op": {
+    "add": [
+      {
+        "en": "Patrol Cat brings {a} {item_a}.",
+        "zh_plain": "隊裡有{a}塊餅乾。",
+        "zh_ivs": "隊裡有{a}塊餅乾。"
+      },
+      {
+        "en": "Adds {b} more {item_b}.",
+        "zh_plain": "又送來{b}塊餅乾。",
+        "zh_ivs": "又送來{b}塊餅乾。"
+      }
+    ],
+    "sub": [
+      {
+        "en": "Fire Cat packs {a} {item_a}.",
+        "zh_plain": "盒裡有{a}塊餅乾。",
+        "zh_ivs": "盒裡有{a}塊餅乾。"
+      },
+      {
+        "en": "Shares {b} {item_b} out.",
+        "zh_plain": "分給了{b}塊餅乾。",
+        "zh_ivs": "分給了{b}塊餅乾。"
+      }
+    ]
+  },
+  "payload_en_templates_by_op": {
+    "add": "{a} {item_a} and {b} {item_b} altogether.",
+    "sub": "{a} {item_a} take away {b} {item_b}."
+  },
+  "payload_zh_templates_by_op": {
+    "add": "{a}塊餅乾和{b}塊餅乾，一共有幾塊？",
+    "sub": "{a}塊餅乾分給{b}塊餅乾，還剩下幾塊？"
+  },
+  "cases": [
+    {"op": "add", "layout_frame": "place_value_blocks_v1", "a": 39, "b": 24},
+    {"op": "sub", "layout_frame": "place_value_blocks_v1", "a": 51, "b": 26},
+    {"op": "add", "layout_frame": "place_value_blocks_v1", "a": 48, "b": 35},
+    {"op": "sub", "layout_frame": "place_value_blocks_v1", "a": 72, "b": 38},
+    {"op": "add", "layout_frame": "place_value_blocks_v1", "a": 56, "b": 27},
+    {"op": "sub", "layout_frame": "place_value_blocks_v1", "a": 84, "b": 49}
+  ]
+}

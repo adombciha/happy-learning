@@ -312,6 +312,32 @@ def collect_and_validate_pack_texts(
             enforce_len=False,
         )
 
+    # 6. world_registry/biomes.json
+    biomes_path = world_dir / "biomes.json"
+    if biomes_path.is_file():
+        biomes_data = json.loads(biomes_path.read_text(encoding="utf-8"))
+        for biome_id, biome_obj in biomes_data.items():
+            name_ivs = biome_obj.get("name_ivs") or biome_obj.get("name_zh")
+            if name_ivs:
+                _check(
+                    str(name_ivs),
+                    f"biomes.{biome_id}.name_ivs",
+                    enforce_len=False,
+                )
+
+    # 7. world_registry/bosses.json
+    bosses_path = world_dir / "bosses.json"
+    if bosses_path.is_file():
+        bosses_data = json.loads(bosses_path.read_text(encoding="utf-8"))
+        for boss_id, boss_obj in bosses_data.items():
+            name_ivs = boss_obj.get("name_ivs") or boss_obj.get("name_zh")
+            if name_ivs:
+                _check(
+                    str(name_ivs),
+                    f"bosses.{boss_id}.name_ivs",
+                    enforce_len=False,
+                )
+
     # Also ensure every IVS pair declared in bpmfvs_map.json is included in compiled subset
     for ch, readings in bpmfvs_map.items():
         base_cps.add(ord(ch))

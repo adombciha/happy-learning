@@ -38,5 +38,77 @@
     "bg_color": "#EEF2FF",
     "accent_color": "#6366F1",
     "asset_path": "biomes/biome_storm_peak.svg"
+  },
+  "biome_builder_yard": {
+    "biome_id": "biome_builder_yard",
+    "name_zh": "建築工地基地",
+    "name_ivs": "建築工地基地",
+    "bg_color": "#FFF7ED",
+    "accent_color": "#F97316",
+    "asset_path": "biomes/biome_builder_yard.svg"
+  },
+  "biome_quiet_library": {
+    "biome_id": "biome_quiet_library",
+    "name_zh": "安靜圖書館",
+    "name_ivs": "安靜圖書館",
+    "bg_color": "#FEFCE8",
+    "accent_color": "#EAB308",
+    "asset_path": "biomes/biome_quiet_library.svg"
+  },
+  "biome_cloud_fortress": {
+    "biome_id": "biome_cloud_fortress",
+    "name_zh": "雲端迷霧堡",
+    "name_ivs": "雲端迷霧堡",
+    "bg_color": "#F5F3FF",
+    "accent_color": "#8B5CF6",
+    "asset_path": "biomes/biome_cloud_fortress.svg"
+  },
+  "biome_sky_meadow": {
+    "biome_id": "biome_sky_meadow",
+    "name_zh": "天空大草原",
+    "name_ivs": "天空大草原",
+    "bg_color": "#FDF2F8",
+    "accent_color": "#EC4899",
+    "asset_path": "biomes/biome_sky_meadow.svg"
+  },
+  "biome_safety_plaza": {
+    "biome_id": "biome_safety_plaza",
+    "name_zh": "安全小廣場",
+    "name_ivs": "安全小廣場",
+    "bg_color": "#EFF6FF",
+    "accent_color": "#2563EB",
+    "asset_path": "biomes/biome_safety_plaza.svg"
+  },
+  "biome_star_observatory": {
+    "biome_id": "biome_star_observatory",
+    "name_zh": "星空觀測站",
+    "name_ivs": "星空觀測站",
+    "bg_color": "#EEF2FF",
+    "accent_color": "#4F46E5",
+    "asset_path": "biomes/biome_star_observatory.svg"
+  },
+  "biome_clock_tower": {
+    "biome_id": "biome_clock_tower",
+    "name_zh": "魔法大鐘樓",
+    "name_ivs": "魔法大鐘樓",
+    "bg_color": "#F0F9FF",
+    "accent_color": "#0284C7",
+    "asset_path": "biomes/biome_clock_tower.svg"
+  },
+  "biome_sharing_orchard": {
+    "biome_id": "biome_sharing_orchard",
+    "name_zh": "分享大果園",
+    "name_ivs": "分享大果園",
+    "bg_color": "#F0FDF4",
+    "accent_color": "#16A34A",
+    "asset_path": "biomes/biome_sharing_orchard.svg"
+  },
+  "biome_grand_citadel": {
+    "biome_id": "biome_grand_citadel",
+    "name_zh": "救援總部城",
+    "name_ivs": "救援總部城",
+    "bg_color": "#FFFBEB",
+    "accent_color": "#D97706",
+    "asset_path": "biomes/biome_grand_citadel.svg"
   }
 }

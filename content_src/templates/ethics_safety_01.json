@@ -1,0 +1,196 @@
+{
+  "template_id": "ethics_safety_01",
+  "pool_id": "pool_ethics_safety_01",
+  "concept_id": "ethics_safety_stranger",
+  "interaction_type": "micro_comic_v1",
+  "variants": [
+    {
+      "variant_id": "v_ethics_safety_001",
+      "pool_id": "pool_ethics_safety_01",
+      "active": true,
+      "story_panels": [
+        {
+          "partner_id": "sky_pink",
+          "item_id": "ticket",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_safety_panel_01",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Sky Cat gets lost at the plaza.",
+              "zh_tw": {
+                "plain": "在廣場上走失迷路。",
+                "ivs": "在廣場上走失迷路。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "sky_pink",
+          "item_id": "treat",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_safety_panel_02",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "A stranger offers candy to leave.",
+              "zh_tw": {
+                "plain": "陌生人給糖要帶走。",
+                "ivs": "陌生人給糖要帶走。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "sky_pink",
+          "item_id": "bell",
+          "count": 1,
+          "cue": {
+            "cue_role": "prompt",
+            "audio": {
+              "asset_id": "aud_safety_panel_03",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Who should Sky Cat ask for help?",
+              "zh_tw": {
+                "plain": "迷路了要找誰幫忙？",
+                "ivs": "迷路了要找誰幫忙？"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        }
+      ],
+      "payload": {
+        "theme_badge": "氣象粉貓 · 自我保護守則",
+        "accent_style": "pink",
+        "panels": [
+          {
+            "partner_id": "sky_pink",
+            "item_id": "ticket",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_safety_panel_01",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Sky Cat gets lost at the plaza.",
+                "zh_tw": {
+                  "plain": "在廣場上走失迷路。",
+                  "ivs": "在廣場上走失迷路。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "sky_pink",
+            "item_id": "treat",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_safety_panel_02",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "A stranger offers candy to leave.",
+                "zh_tw": {
+                  "plain": "陌生人給糖要帶走。",
+                  "ivs": "陌生人給糖要帶走。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "sky_pink",
+            "item_id": "bell",
+            "count": 1,
+            "cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_safety_panel_03",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Who should Sky Cat ask for help?",
+                "zh_tw": {
+                  "plain": "迷路了要找誰幫忙？",
+                  "ivs": "迷路了要找誰幫忙？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          }
+        ],
+        "question_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_safety_question_01",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which choice keeps Sky Cat safe?",
+            "zh_tw": {
+              "plain": "遇到陌生人該怎麼做？",
+              "ivs": "遇到陌生人該怎麼做？"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "options": [
+          {
+            "option_id": "opt_seek_uniform",
+            "label_en": "Find a uniformed helper nearby",
+            "label_zh": "找穿制服的大人幫忙",
+            "label_ivs": "找穿制服的大人幫忙",
+            "icon_item_id": "bell"
+          },
+          {
+            "option_id": "opt_follow_stranger",
+            "label_en": "Go away with the stranger",
+            "label_zh": "跟著陌生人一起走開",
+            "label_ivs": "跟著陌生人一起走開",
+            "icon_item_id": "treat"
+          }
+        ],
+        "correct_option_id": "opt_seek_uniform",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_safety_closure_01",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Safe! Ask uniformed helpers and stay put.",
+            "zh_tw": {
+              "plain": "找制服大人最安全喔！",
+              "ivs": "找制服大人最安全喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

@@ -36,10 +36,56 @@
   gap: 16px;
 }
 
+.mq-chapter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.mq-chapter-tab {
+  flex: 1 1 200px;
+  min-height: 64px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 3px solid var(--border-warm);
+  border-bottom-width: 5px;
+  background: var(--bg-card-soft);
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 0.96rem;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  touch-action: manipulation;
+  transition: transform 90ms ease, background 120ms ease;
+}
+
+.mq-chapter-tab[aria-selected="true"] {
+  background: var(--accent-blue);
+  color: var(--ink-light);
+  border-color: var(--accent-blue-dark);
+}
+
+.mq-chapter-tab:focus-visible {
+  outline: 4px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
 .mq-stage-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 16px;
+}
+
+@media (min-width: 960px) {
+  .mq-stage-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 }
 
 .mq-stage-card {
@@ -47,12 +93,32 @@
   border: 3px solid var(--border-warm);
   border-bottom: 6px solid var(--border-shadow);
   border-radius: var(--radius-lg);
-  padding: 18px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 14px;
-  min-height: 220px;
+  min-height: 260px;
+  overflow: visible;
+}
+
+.mq-stage-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 12px;
+  flex: 1;
+}
+
+.mq-stage-zh {
+  font-size: 1.15rem;
+  padding: 12px 10px;
+  border-radius: 10px;
+  background: #FFF7E4;
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow: visible;
 }
 
 .mq-stage-card[data-status="locked"] {
@@ -160,6 +226,7 @@
   justify-content: space-between;
   gap: 14px;
   min-height: 150px;
+  overflow: visible;
 }
 
 .mq-story-visual {
@@ -171,11 +238,24 @@
 }
 
 .mq-story-zh {
-  font-size: 1.55rem;
+  font-size: 1.35rem;
   min-height: 120px;
-  padding: 6px;
+  padding: 14px 12px;
   border-radius: 12px;
   background: #FFF7E4;
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.mq-eco-zh {
+  font-size: 1.35rem;
+  min-height: 130px;
+  padding: 14px 12px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow: visible;
 }
 
 /* Two-Lock Math */
