@@ -5,6 +5,12 @@ All notable changes to **Meow Quest: Cat Rescue Squad (Happy Learning)** will be
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Added repository-wide **Apache License 2.0** (`LICENSE`), declared `license = { file = "LICENSE" }` and OSI classifier in `pyproject.toml`, and documented code vs. external asset licenses in `README.md` and `README.zh-TW.md`.
+
 ## [1.2.0] - 2026-12-27
 
 ### Added

@@ -7,7 +7,13 @@ name = "meow-quest"
 version = "1.0.0"
 description = "Meow Quest: Cat Rescue Squad (Happy Learning) V1 — Local Math RPG & Attention-Aware Learning Server"
 readme = "README.md"
+license = { file = "LICENSE" }
 requires-python = ">=3.11"
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+]
 dependencies = [
     "fastapi>=0.115.0",
     "starlette>=0.41.0",

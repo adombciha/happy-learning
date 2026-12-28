@@ -333,3 +333,10 @@ pytest tests/e2e
 
 - [V1 Formal Design Document (Traditional Chinese)](docs/designs/meow_quest_v1_design.md)
 - [Changelog](CHANGELOG.md)
+- [License (Apache-2.0)](LICENSE)
+
+---
+
+## License
+
+This project's source code and original assets are licensed under the [Apache License 2.0](LICENSE). External third-party fonts, dictionaries, and optional vision models fetched via `scripts/fetch_assets.py` remain governed by their respective upstream licenses listed in [content_src/assets_manifest.json](content_src/assets_manifest.json) (for example, `OFL-1.1` for `BpmfGenSenRounded-Regular.ttf` and `CC0-1.0 / CC-BY-4.0` for `bpmfvs_map.json`).

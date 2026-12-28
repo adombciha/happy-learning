@@ -333,3 +333,10 @@ pytest tests/e2e
 
 - [V1 正式設計文件（繁體中文）](docs/designs/meow_quest_v1_design.md)
 - [版本變更紀錄（CHANGELOG）](CHANGELOG.md)
+- [授權條款（Apache-2.0）](LICENSE)
+
+---
+
+## 授權條款
+
+本專案程式碼與原創素材採用 [Apache License 2.0](LICENSE) 授權。透過 `scripts/fetch_assets.py` 下載之第三方外部字型、字典與選配視覺模型，依 [content_src/assets_manifest.json](content_src/assets_manifest.json) 所列之各自上游授權條款規範（例如 `BpmfGenSenRounded-Regular.ttf` 為 `OFL-1.1`、`bpmfvs_map.json` 為 `CC0-1.0 / CC-BY-4.0`）。
