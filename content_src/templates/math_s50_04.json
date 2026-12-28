@@ -36,11 +36,11 @@
     ]
   },
   "payload_en_templates_by_mode": {
-    "identify": "Eco Cat shades {frac_en} of the pizza.",
+    "identify": "Look at the shaded part. What fraction is it?",
     "compare": "Compare {frac_en} and {cfrac_en}, which is {goal_en}?"
   },
   "payload_zh_templates_by_mode": {
-    "identify": "塗色部分佔了{frac_zh}，這是幾分之幾？",
+    "identify": "看看塗色部分，這是幾分之幾？",
     "compare": "比較{frac_zh}和{cfrac_zh}，哪一個{goal_zh}？"
   },
   "cases": [

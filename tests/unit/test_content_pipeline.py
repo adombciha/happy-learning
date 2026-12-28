@@ -926,17 +926,27 @@ def test_v12_operators_fraction_four_way_and_world_asset_checks(tmp_path: Path) 
     with pytest.raises(ContentValidationError, match="4-way mismatch visual_groups"):
         validate_math_variant(bad_rem)
 
-    # 5. Fraction identify & compare + Mandarin "X分之Y" 4-way validation
+    # 5. Fraction identify anti-spoiler & compare Mandarin "X分之Y" 4-way validation
     frac_id = copy.deepcopy(expanded["pools"]["pool_s46_01"]["variants"][0])
     validate_fraction_variant(frac_id)
 
     bad_frac_zh = copy.deepcopy(frac_id)
     bad_frac_zh["payload"]["zh_tw"] = "塗色佔了3分之1，這是多少？"
-    with pytest.raises(ContentValidationError, match="fraction 4-way mismatch"):
+    with pytest.raises(ContentValidationError, match="must not reveal fraction answer"):
         validate_fraction_variant(bad_frac_zh)
+
+    bad_frac_en = copy.deepcopy(frac_id)
+    bad_frac_en["payload"]["en_text"] = "Eco Cat shades 1/3 of the pizza."
+    with pytest.raises(ContentValidationError, match="must not reveal fraction answer"):
+        validate_fraction_variant(bad_frac_en)
 
     frac_cmp = copy.deepcopy(expanded["pools"]["pool_s47_01"]["variants"][0])
     validate_fraction_variant(frac_cmp)
+
+    bad_frac_cmp_zh = copy.deepcopy(frac_cmp)
+    bad_frac_cmp_zh["payload"]["zh_tw"] = "比較4分之1和4分之3，哪一個比較大？"
+    with pytest.raises(ContentValidationError, match="fraction 4-way mismatch"):
+        validate_fraction_variant(bad_frac_cmp_zh)
 
     bad_frac_goal = copy.deepcopy(frac_cmp)
     bad_frac_goal["payload"]["compare_goal"] = (

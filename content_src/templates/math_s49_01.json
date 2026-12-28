@@ -21,8 +21,8 @@
       "zh_ivs": "數\udb40\udde1一數\udb40\udde1看分享幾等份？"
     }
   ],
-  "payload_en_template": "Eco Cat shades {frac_en} of the pizza.",
-  "payload_zh_template": "塗色部分佔了{frac_zh}，這是幾分之幾？",
+  "payload_en_template": "Look at the shared pizza. What fraction is it?",
+  "payload_zh_template": "看看塗色部分，這是幾分之幾？",
   "cases": [
     {"numerator": 1, "denominator": 2},
     {"numerator": 2, "denominator": 2},

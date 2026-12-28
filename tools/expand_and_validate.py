@@ -1290,12 +1290,16 @@ def validate_fraction_variant(variant: dict[str, Any]) -> None:
     zh_fracs = [(int(n), int(d)) for d, n in re.findall(r"(\d+)分之(\d+)", zh_tw)]
 
     if mode == "identify":
-        expected_fracs = [(numerator, denominator)]
         if lock2_answer != f"{numerator}/{denominator}":
             raise ContentValidationError(f"{variant_id}: lock2_answer mismatch for identify")
         if visual_groups != [numerator, denominator]:
             raise ContentValidationError(
                 f"{variant_id}: visual_groups {visual_groups} != {[numerator, denominator]}"
+            )
+        if en_fracs or zh_fracs:
+            raise ContentValidationError(
+                f"{variant_id}: identify prompt must not reveal fraction answer "
+                f"(en={en_fracs}, zh={zh_fracs})"
             )
     else:
         compare_numerator = int(payload["compare_numerator"])
@@ -1323,12 +1327,11 @@ def validate_fraction_variant(variant: dict[str, Any]) -> None:
                 f"{variant_id}: visual_groups {visual_groups} != "
                 f"{[numerator, compare_numerator, denominator]}"
             )
-
-    if en_fracs != zh_fracs or en_fracs != expected_fracs:
-        raise ContentValidationError(
-            f"{variant_id}: fraction 4-way mismatch en={en_fracs}, "
-            f"zh={zh_fracs}, expected={expected_fracs}"
-        )
+        if en_fracs != zh_fracs or en_fracs != expected_fracs:
+            raise ContentValidationError(
+                f"{variant_id}: fraction 4-way mismatch en={en_fracs}, "
+                f"zh={zh_fracs}, expected={expected_fracs}"
+            )
 
 
 def validate_boss_convergence(curriculum: dict[str, Any], pools: dict[str, dict[str, Any]]) -> None:
