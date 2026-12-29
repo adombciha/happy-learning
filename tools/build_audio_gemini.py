@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -11,12 +12,18 @@ import shutil
 import subprocess
 import sys
 import time
+import urllib.error
+import urllib.request
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 DEFAULT_CACHE_DIR = Path("build_cache/tts")
 DEFAULT_TTS_API_VERSION = "v1beta"
+DEFAULT_TTS_ENGINE = "gemini"
+SUPPORTED_TTS_ENGINES = ("gemini", "gcp-tts")
+GCP_TTS_ENDPOINT = "https://texttospeech.googleapis.com/v1/text:synthesize"
+GCP_TTS_SCOPES = ("https://www.googleapis.com/auth/cloud-platform",)
 MIN_AUDIO_SEC = 0.4
 MAX_AUDIO_SEC = 8.0
 MAX_RETRIES = 6
@@ -52,14 +59,15 @@ def compute_tts_cache_key(
 def collect_audio_cues(
     expanded: dict[str, Any],
 ) -> dict[str, dict[str, Any]]:
-    """Collect unique audio cues from expanded templates and mission_dispatch.json."""
+    """Collect unique audio cues and speaker attribution from expanded templates and dispatch."""
     cues: dict[str, dict[str, Any]] = {}
 
-    def _register(cue: dict[str, Any], source: str) -> None:
+    def _register(cue: dict[str, Any], source: str, speaker_id: str = "narrator") -> None:
         audio_ref = cue["audio"]
         asset_id = str(audio_ref["asset_id"])
         en_text = normalize_en_text(str(cue["transcript"]["en"]))
         locale = str(audio_ref.get("locale", "en-US"))
+        clean_speaker = (speaker_id or "narrator").strip() or "narrator"
         if asset_id in cues:
             existing_text = cues[asset_id]["text"]
             if existing_text != en_text:
@@ -67,45 +75,125 @@ def collect_audio_cues(
                     f"Conflicting text for asset_id {asset_id!r} ({source}): "
                     f"{existing_text!r} vs {en_text!r}"
                 )
+            cues[asset_id]["_speakers"].add(clean_speaker)
             return
         cues[asset_id] = {
             "asset_id": asset_id,
             "locale": locale,
             "text": en_text,
             "source": source,
+            "_speakers": {clean_speaker},
         }
 
     for pool_id, pool in expanded["pools"].items():
         for variant in pool["variants"]:
             vid = str(variant["variant_id"])
             for p_idx, panel in enumerate(variant.get("story_panels", [])):
-                _register(panel["cue"], f"{pool_id}.{vid}.story_panels[{p_idx}]")
+                _register(
+                    panel["cue"],
+                    f"{pool_id}.{vid}.story_panels[{p_idx}]",
+                    speaker_id=str(panel.get("partner_id") or "narrator"),
+                )
             if pool["interaction_type"] == "micro_comic_v1":
                 payload = variant["payload"]
                 for p_idx, panel in enumerate(payload.get("panels", [])):
-                    _register(panel["cue"], f"{pool_id}.{vid}.payload.panels[{p_idx}]")
-                _register(payload["question_cue"], f"{pool_id}.{vid}.question_cue")
-                _register(payload["closure_cue"], f"{pool_id}.{vid}.closure_cue")
+                    _register(
+                        panel["cue"],
+                        f"{pool_id}.{vid}.payload.panels[{p_idx}]",
+                        speaker_id=str(panel.get("partner_id") or "narrator"),
+                    )
+                _register(payload["question_cue"], f"{pool_id}.{vid}.question_cue", "narrator")
+                _register(payload["closure_cue"], f"{pool_id}.{vid}.closure_cue", "narrator")
             elif pool["interaction_type"] in {"tower_hanoi_v1", "rule_grid_v1", "math_path_v1"}:
                 payload = variant["payload"]
                 for ob_idx, ob_cue in enumerate(payload.get("onboarding_cues", [])):
-                    _register(ob_cue, f"{pool_id}.{vid}.onboarding_cues[{ob_idx}]")
+                    _register(
+                        ob_cue,
+                        f"{pool_id}.{vid}.onboarding_cues[{ob_idx}]",
+                        speaker_id="captain_milo",
+                    )
                 for rc_idx, rc in enumerate(payload.get("rule_check_templates", [])):
                     if isinstance(rc, dict) and isinstance(rc.get("prompt_cue"), dict):
                         _register(
                             rc["prompt_cue"],
                             f"{pool_id}.{vid}.rule_check_templates[{rc_idx}].prompt_cue",
+                            speaker_id="captain_milo",
                         )
 
     for rule_id, entry in expanded.get("rule_feedback_catalog", {}).items():
         if isinstance(entry, dict) and isinstance(entry.get("cue"), dict):
-            _register(entry["cue"], f"rule_feedback_catalog.{rule_id}")
+            _register(entry["cue"], f"rule_feedback_catalog.{rule_id}", speaker_id="narrator")
 
     for beat_id, beat in expanded["mission_dispatch"].items():
-        _register(beat["dispatch_cue"], f"mission_dispatch.{beat_id}.dispatch_cue")
-        _register(beat["victory_cue"], f"mission_dispatch.{beat_id}.victory_cue")
+        _register(
+            beat["dispatch_cue"],
+            f"mission_dispatch.{beat_id}.dispatch_cue",
+            speaker_id="captain_milo",
+        )
+        _register(
+            beat["victory_cue"],
+            f"mission_dispatch.{beat_id}.victory_cue",
+            speaker_id=str(beat.get("partner_id") or "captain_milo"),
+        )
+
+    for cue_obj in cues.values():
+        speakers = sorted(cue_obj.pop("_speakers"))
+        cue_obj["speakers"] = speakers
+        cue_obj["speaker_id"] = speakers[0] if len(speakers) == 1 else "shared"
 
     return cues
+
+
+def _load_voice_map(voice_map_file: Path | None) -> tuple[str | None, dict[str, str]]:
+    """Load optional JSON mapping speaker_id -> TTS voice name."""
+    if voice_map_file is None:
+        return None, {}
+    path = Path(voice_map_file).expanduser()
+    if not path.is_file():
+        raise AudioBuildError(f"Voice map file does not exist: {path}")
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise AudioBuildError(f"Failed to parse voice map JSON {path}: {exc}") from exc
+    if not isinstance(raw, dict):
+        raise AudioBuildError(f"Voice map JSON must be an object: {path}")
+    default_voice_raw = raw.get("default_voice")
+    if default_voice_raw is not None and not isinstance(default_voice_raw, str):
+        raise AudioBuildError(f"voice_map.default_voice must be a string: {path}")
+    default_voice = default_voice_raw.strip() if isinstance(default_voice_raw, str) else None
+    if default_voice == "":
+        default_voice = None
+    speakers_raw = raw.get("speakers", {})
+    if not isinstance(speakers_raw, dict):
+        raise AudioBuildError(f"voice_map.speakers must be an object: {path}")
+    speaker_voices: dict[str, str] = {}
+    for spk, voice_val in speakers_raw.items():
+        if not isinstance(spk, str) or not isinstance(voice_val, str):
+            raise AudioBuildError(f"voice_map.speakers entries must map string -> string: {path}")
+        clean_spk = spk.strip()
+        clean_voice = voice_val.strip()
+        if clean_spk and clean_voice:
+            speaker_voices[clean_spk] = clean_voice
+    return default_voice, speaker_voices
+
+
+def _resolve_cue_voice(
+    cue: dict[str, Any],
+    *,
+    fallback_voice: str,
+    default_voice: str | None,
+    speaker_voices: dict[str, str],
+) -> tuple[str, str]:
+    """Resolve (voice_name, resolved_speaker_id) for a cue, keeping shared cues neutral."""
+    speakers = list(cue.get("speakers") or [cue.get("speaker_id") or "narrator"])
+    base_default = (default_voice or fallback_voice or "").strip()
+    distinct_voices = {speaker_voices.get(spk) or base_default for spk in speakers}
+    if len(distinct_voices) == 1:
+        sole_voice = next(iter(distinct_voices))
+        sole_speaker = speakers[0] if len(speakers) == 1 else "shared"
+        return sole_voice, sole_speaker
+    narrator_voice = (speaker_voices.get("narrator") or base_default).strip()
+    return narrator_voice, "narrator"
 
 
 def probe_audio_duration_ms(m4a_path: Path) -> int:
@@ -356,8 +444,166 @@ def generate_gemini_tts_audio(
     raise last_exc
 
 
+def _load_gcp_credentials(credentials_file: Path | None) -> Any:
+    """Load OAuth2 credentials from a service account JSON file or ADC."""
+    import google.auth
+    from google.oauth2 import service_account
+
+    if credentials_file is not None:
+        key_path = Path(credentials_file).expanduser()
+        if not key_path.is_file():
+            raise AudioBuildError(
+                f"GCP TTS credentials file does not exist: {key_path}"
+            )
+        try:
+            return service_account.Credentials.from_service_account_file(
+                str(key_path),
+                scopes=list(GCP_TTS_SCOPES),
+            )
+        except Exception as exc:
+            raise AudioBuildError(
+                f"Failed to load GCP service account JSON {key_path}: {exc}"
+            ) from exc
+
+    try:
+        credentials, _project_id = google.auth.default(scopes=list(GCP_TTS_SCOPES))
+        return credentials
+    except Exception as exc:
+        raise AudioBuildError(
+            "Unable to load GCP credentials for --tts-engine gcp-tts. Provide "
+            "--credentials-file or set GCP_TTS_CREDENTIALS_FILE / GOOGLE_APPLICATION_CREDENTIALS."
+        ) from exc
+
+
+def _get_gcp_access_token(credentials: Any) -> tuple[str, str | None]:
+    """Refresh OAuth2 credentials if needed and return (bearer_token, quota_project_id)."""
+    if not getattr(credentials, "valid", False) or not getattr(credentials, "token", None):
+        from google.auth.transport.requests import Request
+
+        credentials.refresh(Request())
+    token = getattr(credentials, "token", None)
+    if not token:
+        raise AudioBuildError("GCP OAuth2 credentials returned an empty access token.")
+    quota_project = getattr(credentials, "quota_project_id", None)
+    return str(token), str(quota_project) if quota_project else None
+
+
+def _derive_gcp_language_code(voice: str, fallback_locale: str) -> str:
+    """Derive BCP-47 language code from a Cloud TTS voice name or fallback locale."""
+    match = re.match(r"^([a-z]{2,3}-[A-Z]{2})-", voice.strip())
+    if match:
+        return match.group(1)
+    return (fallback_locale or "en-US").strip() or "en-US"
+
+
+def generate_gcp_tts_audio(
+    en_text: str,
+    *,
+    voice: str,
+    locale: str = "en-US",
+    credentials: Any | None = None,
+    credentials_file: Path | None = None,
+    sleep_fn: Callable[[float], None] = time.sleep,
+    urlopen_fn: Callable[..., Any] | None = None,
+) -> tuple[bytes, str]:
+    """Call Google Cloud Text-to-Speech v1 REST API returning (wav_bytes, mime_type)."""
+    clean_voice = voice.strip()
+    if not clean_voice:
+        raise AudioBuildError(
+            "Voice name must be set via --voice / --tts-voice or GEMINI_TTS_VOICE "
+            "when using --tts-engine gcp-tts."
+        )
+    creds = credentials if credentials is not None else _load_gcp_credentials(credentials_file)
+    opener = urlopen_fn if urlopen_fn is not None else urllib.request.urlopen
+
+    payload = {
+        "input": {"text": en_text},
+        "voice": {
+            "languageCode": _derive_gcp_language_code(clean_voice, locale),
+            "name": clean_voice,
+        },
+        "audioConfig": {
+            "audioEncoding": "LINEAR16",
+            "sampleRateHertz": 24000,
+        },
+    }
+    body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+
+    last_exc: Exception | None = None
+    for attempt in range(MAX_RETRIES):
+        try:
+            token, quota_project = _get_gcp_access_token(creds)
+            headers = {
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json; charset=utf-8",
+            }
+            if quota_project:
+                headers["x-goog-user-project"] = quota_project
+            req = urllib.request.Request(
+                GCP_TTS_ENDPOINT,
+                data=body,
+                headers=headers,
+                method="POST",
+            )
+            with opener(req, timeout=30) as resp:
+                raw_json = resp.read().decode("utf-8")
+            parsed = json.loads(raw_json)
+            audio_b64 = parsed.get("audioContent")
+            if not audio_b64 or not isinstance(audio_b64, str):
+                raise AudioBuildError(
+                    f"GCP TTS returned empty audioContent for {en_text!r}."
+                )
+            audio_bytes = base64.b64decode(audio_b64)
+            if not audio_bytes:
+                raise AudioBuildError(
+                    f"GCP TTS decoded empty audio bytes for {en_text!r}."
+                )
+            return audio_bytes, "audio/wav"
+        except urllib.error.HTTPError as exc:
+            detail = ""
+            try:
+                detail = exc.read().decode("utf-8", errors="replace")[:500]
+            except Exception:
+                detail = str(exc.reason)
+            if exc.code in (400, 401, 403, 404):
+                raise AudioBuildError(
+                    f"GCP TTS HTTP {exc.code} for {en_text!r}: {detail}"
+                ) from exc
+            err = AudioBuildError(f"GCP TTS HTTP {exc.code} for {en_text!r}: {detail}")
+            last_exc = err
+            if attempt < MAX_RETRIES - 1 and (exc.code == 429 or 500 <= exc.code < 600):
+                delay = _retry_delay_seconds(err, attempt)
+                print(
+                    f"[tts retry {attempt + 1}/{MAX_RETRIES - 1}] {en_text!r}: "
+                    f"{err} (wait {delay:.1f}s)",
+                    file=sys.stderr,
+                    flush=True,
+                )
+                sleep_fn(delay)
+                continue
+            raise err from exc
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last_exc = exc
+            if attempt < MAX_RETRIES - 1:
+                delay = _retry_delay_seconds(exc, attempt)
+                print(
+                    f"[tts retry {attempt + 1}/{MAX_RETRIES - 1}] {en_text!r}: "
+                    f"{exc} (wait {delay:.1f}s)",
+                    file=sys.stderr,
+                    flush=True,
+                )
+                sleep_fn(delay)
+                continue
+            raise
+    assert last_exc is not None
+    raise last_exc
+
+
 def _resolve_tts_config(
     *,
+    tts_engine: str | None = None,
+    credentials_file: Path | None = None,
+    voice_map_file: Path | None = None,
     api_key_file: Path | None = None,
     model: str | None = None,
     voice: str | None = None,
@@ -365,6 +611,31 @@ def _resolve_tts_config(
     api_version: str | None = None,
     delay_sec: float | None = None,
 ) -> dict[str, Any]:
+    env_engine = os.environ.get("TTS_ENGINE", "").strip().lower() or DEFAULT_TTS_ENGINE
+    resolved_engine = (
+        tts_engine if tts_engine is not None else env_engine
+    ).strip().lower() or DEFAULT_TTS_ENGINE
+    if resolved_engine not in SUPPORTED_TTS_ENGINES:
+        raise AudioBuildError(
+            f"Unsupported TTS engine {resolved_engine!r}; expected one of {SUPPORTED_TTS_ENGINES}."
+        )
+
+    env_creds = (
+        os.environ.get("GCP_TTS_CREDENTIALS_FILE", "").strip()
+        or os.environ.get("GOOGLE_APPLICATION_CREDENTIALS", "").strip()
+    )
+    resolved_creds = (
+        Path(credentials_file).expanduser()
+        if credentials_file is not None
+        else (Path(env_creds).expanduser() if env_creds else None)
+    )
+    env_voice_map = os.environ.get("TTS_VOICE_MAP_FILE", "").strip()
+    resolved_voice_map = (
+        Path(voice_map_file).expanduser()
+        if voice_map_file is not None
+        else (Path(env_voice_map).expanduser() if env_voice_map else None)
+    )
+
     env_key_file = os.environ.get("GEMINI_API_KEY_FILE", "").strip()
     env_model = os.environ.get("GEMINI_TTS_MODEL", "").strip()
     env_voice = os.environ.get("GEMINI_TTS_VOICE", "").strip()
@@ -390,6 +661,9 @@ def _resolve_tts_config(
     resolved_delay = max(0.0, float(delay_sec)) if delay_sec is not None else env_delay
 
     return {
+        "tts_engine": resolved_engine,
+        "credentials_file": resolved_creds,
+        "voice_map_file": resolved_voice_map,
         "api_key_file": resolved_key_file,
         "model": resolved_model,
         "voice": resolved_voice,
@@ -443,6 +717,9 @@ def build_audio_assets(
     cache_dir: Path = DEFAULT_CACHE_DIR,
     mock_silence: bool = False,
     strict: bool = False,
+    tts_engine: str | None = None,
+    credentials_file: Path | None = None,
+    voice_map_file: Path | None = None,
     api_key_file: Path | None = None,
     model: str | None = None,
     voice: str | None = None,
@@ -454,6 +731,9 @@ def build_audio_assets(
 ) -> dict[str, Any]:
     """Generate/cache all AOT audio .m4a files and return audio_manifest dict."""
     cfg = _resolve_tts_config(
+        tts_engine=tts_engine,
+        credentials_file=credentials_file,
+        voice_map_file=voice_map_file,
         api_key_file=api_key_file,
         model=model,
         voice=voice,
@@ -461,23 +741,45 @@ def build_audio_assets(
         api_version=api_version,
         delay_sec=delay_sec,
     )
-    api_key = ""
-    if not mock_silence:
-        key_path = cfg["api_key_file"]
-        if key_path is None or not Path(key_path).is_file():
-            raise AudioBuildError(
-                "GEMINI_API_KEY_FILE must point to an existing API key file "
-                "when --mock-silence is not set."
-            )
-        api_key = Path(key_path).read_text(encoding="utf-8").strip()
-        if not api_key:
-            raise AudioBuildError(f"Empty API key file: {key_path}")
-        if not cfg["model"]:
-            raise AudioBuildError(
-                "GEMINI_TTS_MODEL must be set in environment or passed via --model."
-            )
-
+    vm_default_voice, vm_speaker_voices = _load_voice_map(cfg["voice_map_file"])
     cues = collect_audio_cues(expanded)
+    resolved_cue_voices: dict[str, tuple[str, str]] = {
+        asset_id: _resolve_cue_voice(
+            cue,
+            fallback_voice=cfg["voice"],
+            default_voice=vm_default_voice,
+            speaker_voices=vm_speaker_voices,
+        )
+        for asset_id, cue in cues.items()
+    }
+    api_key = ""
+    gcp_creds: Any | None = None
+    if not mock_silence:
+        if cfg["tts_engine"] == "gcp-tts":
+            missing_voice_ids = [
+                aid for aid, (v_name, _spk) in resolved_cue_voices.items() if not v_name
+            ]
+            if (not cues and not cfg["voice"] and not vm_default_voice) or missing_voice_ids:
+                raise AudioBuildError(
+                    "Voice name must be set via --voice / --tts-voice, --voice-map-file, "
+                    "or GEMINI_TTS_VOICE when using --tts-engine gcp-tts."
+                )
+            gcp_creds = _load_gcp_credentials(cfg["credentials_file"])
+        else:
+            key_path = cfg["api_key_file"]
+            if key_path is None or not Path(key_path).is_file():
+                raise AudioBuildError(
+                    "GEMINI_API_KEY_FILE must point to an existing API key file "
+                    "when --mock-silence is not set."
+                )
+            api_key = Path(key_path).read_text(encoding="utf-8").strip()
+            if not api_key:
+                raise AudioBuildError(f"Empty API key file: {key_path}")
+            if not cfg["model"]:
+                raise AudioBuildError(
+                    "GEMINI_TTS_MODEL must be set in environment or passed via --model."
+                )
+
     total_cues = len(cues)
     cache_dir.mkdir(parents=True, exist_ok=True)
     audio_out_dir = output_dir / "audio"
@@ -489,12 +791,14 @@ def build_audio_assets(
     remaining_uncached = 0
     live_requests = 0
 
+    cache_model = "gcp-tts" if cfg["tts_engine"] == "gcp-tts" else (cfg["model"] or "unset")
     for idx, (asset_id, cue) in enumerate(sorted(cues.items()), start=1):
         en_text = str(cue["text"])
+        cue_voice, resolved_speaker = resolved_cue_voices[asset_id]
         cache_key = compute_tts_cache_key(
             en_text,
-            model=cfg["model"] or "unset",
-            voice=cfg["voice"] or "unset",
+            model=cache_model,
+            voice=cue_voice or "unset",
             prompt_version=cfg["prompt_version"],
             mock_silence=mock_silence,
         )
@@ -526,15 +830,24 @@ def build_audio_assets(
             else:
                 if live_requests > 0 and cfg["delay_sec"] > 0.0:
                     sleep_fn(cfg["delay_sec"])
-                raw_bytes, mime_type = generate_gemini_tts_audio(
-                    en_text,
-                    api_key=api_key,
-                    model=cfg["model"],
-                    voice=cfg["voice"],
-                    prompt_version=cfg["prompt_version"],
-                    api_version=cfg["api_version"],
-                    sleep_fn=sleep_fn,
-                )
+                if cfg["tts_engine"] == "gcp-tts":
+                    raw_bytes, mime_type = generate_gcp_tts_audio(
+                        en_text,
+                        voice=cue_voice,
+                        locale=str(cue["locale"]),
+                        credentials=gcp_creds,
+                        sleep_fn=sleep_fn,
+                    )
+                else:
+                    raw_bytes, mime_type = generate_gemini_tts_audio(
+                        en_text,
+                        api_key=api_key,
+                        model=cfg["model"],
+                        voice=cue_voice,
+                        prompt_version=cfg["prompt_version"],
+                        api_version=cfg["api_version"],
+                        sleep_fn=sleep_fn,
+                    )
                 live_requests += 1
                 duration_ms = transcode_tts_to_m4a(raw_bytes, mime_type, cached_m4a)
             generated_new += 1
@@ -544,6 +857,8 @@ def build_audio_assets(
                         "asset_id": asset_id,
                         "text": en_text,
                         "duration_ms": duration_ms,
+                        "voice": cue_voice,
+                        "speaker_id": resolved_speaker,
                         "human_verified": False,
                         "mock_silence": mock_silence,
                     },
@@ -575,6 +890,8 @@ def build_audio_assets(
             "duration_ms": duration_ms,
             "locale": cue["locale"],
             "text": en_text,
+            "voice": cue_voice,
+            "speaker_id": resolved_speaker,
             "human_verified": human_verified,
         }
 
@@ -602,6 +919,14 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR)
     parser.add_argument("--mock-silence", action="store_true")
     parser.add_argument("--strict", action="store_true")
+    parser.add_argument(
+        "--tts-engine",
+        type=str,
+        choices=list(SUPPORTED_TTS_ENGINES),
+        default=None,
+    )
+    parser.add_argument("--credentials-file", type=Path, default=None)
+    parser.add_argument("--voice-map-file", type=Path, default=None)
     parser.add_argument("--api-key-file", type=Path, default=None)
     parser.add_argument("--model", type=str, default=None)
     parser.add_argument("--voice", type=str, default=None)
@@ -623,6 +948,9 @@ def main(argv: list[str] | None = None) -> int:
         cache_dir=args.cache_dir,
         mock_silence=args.mock_silence,
         strict=args.strict,
+        tts_engine=args.tts_engine,
+        credentials_file=args.credentials_file,
+        voice_map_file=args.voice_map_file,
         api_key_file=args.api_key_file,
         model=args.model,
         voice=args.voice,

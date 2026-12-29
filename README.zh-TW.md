@@ -198,7 +198,7 @@ happy-learning/
    - `APP_HOST` / `APP_PORT`：M1 本機開發預設為 `127.0.0.1` / `8000`。
    - `VISION_ENABLED`：`false` 為 M1 純觸控／滑鼠模式；`true` 為 M2 相機與專注力監督模式。
    - `PARENT_PIN_INITIAL`：選填初始家長 PIN（4–32 字元，執行 `init-db` 時以 `scrypt` 雜湊寫入）。
-   - `GEMINI_API_KEY_FILE`、`GEMINI_TTS_MODEL`、`GEMINI_TTS_VOICE`、`GEMINI_TTS_API_VERSION`（預設 `v1beta`，可用 `--api-version` / `--tts-api-version` 覆寫）、`GEMINI_TTS_DELAY_SEC`（請求間隔秒數，可用 `--delay-sec` / `--tts-delay-sec` 覆寫）、`PROMPT_TEMPLATE_VERSION`：僅供離線建置時呼叫 Gemini TTS 使用（`MAX_AUDIO_SEC = 8.0`、含 `retry-after` 退避與 `--max-new` 分批快取續跑；金鑰存於 repo 外部檔案，例如 `~/keys/...`）。
+   - `TTS_ENGINE`（預設 `gemini`，或 `gcp-tts` 使用 Google Cloud Text-to-Speech Neural2／Chirp 3 HD）、`GCP_TTS_CREDENTIALS_FILE`（repo 外部服務帳號 JSON 或 ADC，可用 `--credentials-file` / `--tts-credentials-file` 覆寫）、`TTS_VOICE_MAP_FILE`（選填角色配音對照 JSON，可用 `--voice-map-file` / `--tts-voice-map-file` 覆寫）、`GEMINI_API_KEY_FILE`、`GEMINI_TTS_MODEL`、`GEMINI_TTS_VOICE`、`GEMINI_TTS_API_VERSION`（預設 `v1beta`，可用 `--api-version` / `--tts-api-version` 覆寫）、`GEMINI_TTS_DELAY_SEC`（請求間隔秒數，可用 `--delay-sec` / `--tts-delay-sec` 覆寫）、`PROMPT_TEMPLATE_VERSION`：僅供離線建置時呼叫 TTS 使用（`MAX_AUDIO_SEC = 8.0`、含 `retry-after` 退避與 `--max-new` 分批快取續跑；憑證與金鑰存於 repo 外部檔案，例如 `~/keys/...`）。
    - `YUNET_MODEL_FILE`、`SFACE_MODEL_FILE`、`LANDMARKER_MODEL_FILE`：選填覆寫 `MODELS_DIR` 內的模型檔名（留空時自動從 `content_src/assets_manifest.json` 動態解析）。
 
 ### 下載資產與建置內容包

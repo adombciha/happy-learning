@@ -28,6 +28,7 @@ from tools.build_audio_gemini import (
     build_audio_assets,
     collect_audio_cues,
     compute_tts_cache_key,
+    generate_gcp_tts_audio,
     generate_gemini_tts_audio,
     probe_audio_duration_ms,
     synthesize_mock_silence_m4a,
@@ -1205,3 +1206,327 @@ def test_v12_operators_fraction_four_way_and_world_asset_checks(tmp_path: Path) 
     bad_stage_curr["stages"][49]["boss_id"] = "boss_nonexistent_050"
     with pytest.raises(ContentValidationError, match="unknown boss_id"):
         validate_world_asset_references(bad_stage_curr, expanded["pools"], WORLD_DIR)
+
+
+def test_build_audio_gcp_tts_auth_retry_and_cache(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    if shutil.which("ffmpeg") is None or shutil.which("ffprobe") is None:
+        pytest.skip("ffmpeg/ffprobe not installed")
+
+    import base64
+    import urllib.error
+
+    wav_bytes = _make_wav_bytes(1.1)
+    audio_b64 = base64.b64encode(wav_bytes).decode("ascii")
+
+    class _FakeCreds:
+        valid = True
+        token = "fake-oauth-token"
+        quota_project_id = "demo-quota-proj"
+
+        def refresh(self, request: object) -> None:
+            self.valid = True
+            self.token = "fake-oauth-token"
+
+    class _FakeResp:
+        def __init__(self, payload: dict[str, object]) -> None:
+            self._data = json.dumps(payload).encode("utf-8")
+
+        def read(self) -> bytes:
+            return self._data
+
+        def __enter__(self) -> _FakeResp:
+            return self
+
+        def __exit__(self, *args: object) -> bool:
+            return False
+
+    seen_reqs: list[tuple[dict[str, str], dict[str, object]]] = []
+    calls = {"count": 0}
+    sleeps: list[float] = []
+
+    def _urlopen_429_then_ok(req: object, timeout: int = 30) -> _FakeResp:
+        headers = {k.lower(): v for k, v in req.header_items()}  # type: ignore[attr-defined]
+        body = json.loads(req.data.decode("utf-8"))  # type: ignore[attr-defined]
+        seen_reqs.append((headers, body))
+        calls["count"] += 1
+        if calls["count"] == 1:
+            raise urllib.error.HTTPError(
+                req.full_url,  # type: ignore[attr-defined]
+                429,
+                "Too Many Requests",
+                hdrs=None,  # type: ignore[arg-type]
+                fp=io.BytesIO(b"rate limit, retry-after: 3s"),
+            )
+        return _FakeResp({"audioContent": audio_b64})
+
+    raw_out, mime = generate_gcp_tts_audio(
+        "Captain calling! Patrol Cat, go!",
+        voice="en-US-Chirp3-HD-Kore",
+        locale="en-US",
+        credentials=_FakeCreds(),
+        sleep_fn=sleeps.append,
+        urlopen_fn=_urlopen_429_then_ok,
+    )
+    assert raw_out == wav_bytes
+    assert mime == "audio/wav"
+    assert calls["count"] == 2
+    assert sleeps == [3.0]
+    req_headers, req_body = seen_reqs[0]
+    assert req_headers["authorization"] == "Bearer fake-oauth-token"
+    assert req_headers["x-goog-user-project"] == "demo-quota-proj"
+    assert req_body["voice"] == {"languageCode": "en-US", "name": "en-US-Chirp3-HD-Kore"}
+    assert req_body["audioConfig"] == {"audioEncoding": "LINEAR16", "sampleRateHertz": 24000}
+
+    # HTTP 403 must fail fast without retrying/sleeping
+    err_sleeps: list[float] = []
+
+    def _urlopen_403(req: object, timeout: int = 30) -> _FakeResp:
+        raise urllib.error.HTTPError(
+            req.full_url,  # type: ignore[attr-defined]
+            403,
+            "Forbidden",
+            hdrs=None,  # type: ignore[arg-type]
+            fp=io.BytesIO(b"Cloud Text-to-Speech API has not been used"),
+        )
+
+    with pytest.raises(AudioBuildError, match="HTTP 403"):
+        generate_gcp_tts_audio(
+            "Hello!",
+            voice="en-US-Neural2-F",
+            credentials=_FakeCreds(),
+            sleep_fn=err_sleeps.append,
+            urlopen_fn=_urlopen_403,
+        )
+    assert err_sleeps == []
+
+    # Engine & voice validation
+    minimal_exp = {
+        "pools": {},
+        "mission_dispatch": {
+            "b1": {
+                "dispatch_cue": {
+                    "audio": {"asset_id": "aud_gcp_01", "locale": "en-US", "duration_ms": 0},
+                    "transcript": {"en": "Hello rescue team!"},
+                },
+                "victory_cue": {
+                    "audio": {"asset_id": "aud_gcp_02", "locale": "en-US", "duration_ms": 0},
+                    "transcript": {"en": "Great job!"},
+                },
+            }
+        },
+    }
+    with pytest.raises(AudioBuildError, match="Unsupported TTS engine"):
+        build_audio_assets(
+            minimal_exp,
+            output_dir=tmp_path / "bad_engine",
+            cache_dir=tmp_path / "cache",
+            mock_silence=False,
+            tts_engine="unknown",
+        )
+    with pytest.raises(AudioBuildError, match="Voice name must be set"):
+        build_audio_assets(
+            minimal_exp,
+            output_dir=tmp_path / "no_voice",
+            cache_dir=tmp_path / "cache",
+            mock_silence=False,
+            tts_engine="gcp-tts",
+            voice="",
+        )
+
+    # End-to-end cache miss -> transcode -> cache hit with distinct gcp-tts cache key
+    k_gemini = compute_tts_cache_key(
+        "Hello rescue team!", model="m1", voice="v1", prompt_version="v1"
+    )
+    k_gcp = compute_tts_cache_key(
+        "Hello rescue team!", model="gcp-tts", voice="v1", prompt_version="v1"
+    )
+    assert k_gemini != k_gcp
+
+    gen_calls = {"count": 0}
+    monkeypatch.setattr(build_audio_gemini, "_load_gcp_credentials", lambda _p: _FakeCreds())
+    monkeypatch.setattr(
+        build_audio_gemini,
+        "generate_gcp_tts_audio",
+        lambda *args, **kwargs: (
+            gen_calls.__setitem__("count", gen_calls["count"] + 1) or (wav_bytes, "audio/wav")
+        ),
+    )
+    cache_dir = tmp_path / "gcp_cache"
+    m1 = build_audio_assets(
+        minimal_exp,
+        output_dir=tmp_path / "gcp_out_1",
+        cache_dir=cache_dir,
+        mock_silence=False,
+        tts_engine="gcp-tts",
+        voice="en-US-Neural2-F",
+        prompt_version="v1",
+    )
+    assert gen_calls["count"] == 2
+    assert m1["generated_new"] == 2
+    assert m1["cached_reused"] == 0
+
+    m2 = build_audio_assets(
+        minimal_exp,
+        output_dir=tmp_path / "gcp_out_2",
+        cache_dir=cache_dir,
+        mock_silence=False,
+        tts_engine="gcp-tts",
+        voice="en-US-Neural2-F",
+        prompt_version="v1",
+    )
+    assert gen_calls["count"] == 2
+    assert m2["generated_new"] == 0
+    assert m2["cached_reused"] == 2
+
+
+def test_build_audio_voice_map_per_speaker(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    if shutil.which("ffmpeg") is None or shutil.which("ffprobe") is None:
+        pytest.skip("ffmpeg/ffprobe not installed")
+
+    wav_bytes = _make_wav_bytes(1.1)
+    voice_map_path = tmp_path / "voice_map.json"
+    voice_map_path.write_text(
+        json.dumps(
+            {
+                "default_voice": "en-US-Chirp3-HD-Kore",
+                "speakers": {
+                    "captain_milo": "en-US-Chirp3-HD-Charon",
+                    "patrol_blue": "en-US-Chirp3-HD-Kore",
+                    "eco_green": "en-US-Chirp3-HD-Enceladus",
+                    "sky_pink": "en-US-Chirp3-HD-Leda",
+                    "narrator": "en-US-Chirp3-HD-Kore",
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    exp = {
+        "pools": {
+            "p1": {
+                "interaction_type": "two_lock_math_v1",
+                "variants": [
+                    {
+                        "variant_id": "v1",
+                        "story_panels": [
+                            {
+                                "partner_id": "eco_green",
+                                "cue": {
+                                    "audio": {"asset_id": "aud_eco", "locale": "en-US"},
+                                    "transcript": {"en": "Eco cat counts 3 apples."},
+                                },
+                            },
+                            {
+                                "partner_id": "sky_pink",
+                                "cue": {
+                                    "audio": {"asset_id": "aud_sky", "locale": "en-US"},
+                                    "transcript": {"en": "Sky cat finds 2 stars."},
+                                },
+                            },
+                            {
+                                "partner_id": "eco_green",
+                                "cue": {
+                                    "audio": {"asset_id": "aud_shared", "locale": "en-US"},
+                                    "transcript": {"en": "Count together!"},
+                                },
+                            },
+                            {
+                                "partner_id": "sky_pink",
+                                "cue": {
+                                    "audio": {"asset_id": "aud_shared", "locale": "en-US"},
+                                    "transcript": {"en": "Count together!"},
+                                },
+                            },
+                        ],
+                    }
+                ],
+            }
+        },
+        "mission_dispatch": {
+            "b1": {
+                "partner_id": "patrol_blue",
+                "dispatch_cue": {
+                    "audio": {"asset_id": "aud_disp", "locale": "en-US", "duration_ms": 0},
+                    "transcript": {"en": "Captain calling! Go!"},
+                },
+                "victory_cue": {
+                    "audio": {"asset_id": "aud_vic", "locale": "en-US", "duration_ms": 0},
+                    "transcript": {"en": "Mission clear!"},
+                },
+            }
+        },
+    }
+
+    seen_voices: dict[str, str] = {}
+
+    class _FakeCreds:
+        valid = True
+        token = "fake-tok"
+        quota_project_id = None
+
+    monkeypatch.setattr(build_audio_gemini, "_load_gcp_credentials", lambda _p: _FakeCreds())
+
+    def _fake_gcp(en_text: str, *, voice: str, **kwargs: object) -> tuple[bytes, str]:
+        seen_voices[en_text] = voice
+        return wav_bytes, "audio/wav"
+
+    monkeypatch.setattr(build_audio_gemini, "generate_gcp_tts_audio", _fake_gcp)
+
+    manifest = build_audio_assets(
+        exp,
+        output_dir=tmp_path / "vm_out_1",
+        cache_dir=tmp_path / "vm_cache",
+        mock_silence=False,
+        tts_engine="gcp-tts",
+        voice_map_file=voice_map_path,
+    )
+    assert seen_voices["Captain calling! Go!"] == "en-US-Chirp3-HD-Charon"
+    assert seen_voices["Mission clear!"] == "en-US-Chirp3-HD-Kore"
+    assert seen_voices["Eco cat counts 3 apples."] == "en-US-Chirp3-HD-Enceladus"
+    assert seen_voices["Sky cat finds 2 stars."] == "en-US-Chirp3-HD-Leda"
+    # Shared across male (eco_green) + female (sky_pink) -> neutral narrator/default
+    assert seen_voices["Count together!"] == "en-US-Chirp3-HD-Kore"
+    assert manifest["files"]["aud_shared"]["speaker_id"] == "narrator"
+    assert manifest["files"]["aud_eco"]["voice"] == "en-US-Chirp3-HD-Enceladus"
+
+    # Re-run hits 100% cache
+    seen_voices.clear()
+    m2 = build_audio_assets(
+        exp,
+        output_dir=tmp_path / "vm_out_2",
+        cache_dir=tmp_path / "vm_cache",
+        mock_silence=False,
+        tts_engine="gcp-tts",
+        voice_map_file=voice_map_path,
+    )
+    assert seen_voices == {}
+    assert m2["cached_reused"] == 5
+
+    # Missing / invalid voice map file errors clearly
+    with pytest.raises(AudioBuildError, match="does not exist"):
+        build_audio_assets(
+            exp,
+            output_dir=tmp_path / "vm_missing",
+            cache_dir=tmp_path / "vm_cache",
+            mock_silence=False,
+            tts_engine="gcp-tts",
+            voice_map_file=tmp_path / "missing_vm.json",
+        )
+    bad_vm = tmp_path / "bad_vm.json"
+    bad_vm.write_text('{"speakers": "not-a-dict"}', encoding="utf-8")
+    with pytest.raises(AudioBuildError, match="must be an object"):
+        build_audio_assets(
+            exp,
+            output_dir=tmp_path / "vm_bad",
+            cache_dir=tmp_path / "vm_cache",
+            mock_silence=False,
+            tts_engine="gcp-tts",
+            voice_map_file=bad_vm,
+        )
+

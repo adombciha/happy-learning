@@ -116,6 +116,9 @@ def build_content_pack(
     font_ttf_path: Path = DEFAULT_FONT_TTF,
     mock_silence: bool = False,
     strict: bool = False,
+    tts_engine: str | None = None,
+    tts_credentials_file: Path | None = None,
+    tts_voice_map_file: Path | None = None,
     api_key_file: Path | None = None,
     tts_model: str | None = None,
     tts_voice: str | None = None,
@@ -152,6 +155,9 @@ def build_content_pack(
             cache_dir=cache_dir,
             mock_silence=mock_silence,
             strict=strict,
+            tts_engine=tts_engine,
+            credentials_file=tts_credentials_file,
+            voice_map_file=tts_voice_map_file,
             api_key_file=api_key_file,
             model=tts_model,
             voice=tts_voice,
@@ -269,6 +275,14 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--packs-dir", type=Path, default=DEFAULT_PACKS_DIR)
     parser.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR)
     parser.add_argument("--font-ttf", type=Path, default=DEFAULT_FONT_TTF)
+    parser.add_argument(
+        "--tts-engine",
+        type=str,
+        choices=["gemini", "gcp-tts"],
+        default=None,
+    )
+    parser.add_argument("--tts-credentials-file", type=Path, default=None)
+    parser.add_argument("--tts-voice-map-file", type=Path, default=None)
     parser.add_argument("--api-key-file", type=Path, default=None)
     parser.add_argument("--tts-model", type=str, default=None)
     parser.add_argument("--tts-voice", type=str, default=None)
@@ -297,6 +311,9 @@ def main(argv: list[str] | None = None) -> int:
         font_ttf_path=args.font_ttf,
         mock_silence=args.mock_silence,
         strict=args.strict,
+        tts_engine=args.tts_engine,
+        tts_credentials_file=args.tts_credentials_file,
+        tts_voice_map_file=args.tts_voice_map_file,
         api_key_file=args.api_key_file,
         tts_model=args.tts_model,
         tts_voice=args.tts_voice,
