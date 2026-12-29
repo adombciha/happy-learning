@@ -1,0 +1,632 @@
+{
+  "template_id": "logic_20_mathpath3_master",
+  "pool_id": "pool_logic_20_02",
+  "concept_id": "logic_master2_mathpath3",
+  "interaction_type": "math_path_v1",
+  "variants": [
+    {
+      "variant_id": "v_logic_20_mathpath3_master_001",
+      "pool_id": "pool_logic_20_02",
+      "active": true,
+      "story_panels": [],
+      "payload": {
+        "start_value": 10,
+        "boss_target": 48,
+        "layers": [
+          [
+            {
+              "node_id": "l0a",
+              "op": "add",
+              "operand": 6,
+              "label": "+6"
+            },
+            {
+              "node_id": "l0b",
+              "op": "sub",
+              "operand": 2,
+              "label": "−2"
+            }
+          ],
+          [
+            {
+              "node_id": "l1a",
+              "op": "mul",
+              "operand": 3,
+              "label": "×3"
+            },
+            {
+              "node_id": "l1b",
+              "op": "div",
+              "operand": 2,
+              "label": "÷2"
+            }
+          ],
+          [
+            {
+              "node_id": "l2a",
+              "op": "add",
+              "operand": 8,
+              "label": "+8"
+            },
+            {
+              "node_id": "l2b",
+              "op": "sub",
+              "operand": 4,
+              "label": "−4"
+            }
+          ]
+        ],
+        "optimal_steps": 3,
+        "rule_badge_ids": [
+          "badge_top_only",
+          "badge_dead_end"
+        ],
+        "rule_check_templates": [
+          {
+            "check_id": "chk_mp_order",
+            "rule_id": "RULE_TOP_ONLY",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_mp_order",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Pick the first open layer!",
+                "zh_tw": {
+                  "plain": "要先點哪一層路線呢？",
+                  "ivs": "要先點哪一層路線呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_mp_seq",
+                "visual_kind": "rule_badge",
+                "visual_payload": {
+                  "mode": "sequential"
+                },
+                "label_zh": "先點眼前這一層",
+                "label_ivs": "先點眼前這一層",
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_mp_skip",
+                "visual_kind": "rule_badge",
+                "visual_payload": {
+                  "mode": "skip"
+                },
+                "label_zh": "跳過前面先亂選",
+                "label_ivs": "跳過前面先亂選",
+                "is_correct": false
+              }
+            ]
+          }
+        ],
+        "onboarding_cues": []
+      }
+    },
+    {
+      "variant_id": "v_logic_20_mathpath3_master_002",
+      "pool_id": "pool_logic_20_02",
+      "active": true,
+      "story_panels": [],
+      "payload": {
+        "start_value": 12,
+        "boss_target": 52,
+        "layers": [
+          [
+            {
+              "node_id": "l0a",
+              "op": "add",
+              "operand": 4,
+              "label": "+4"
+            },
+            {
+              "node_id": "l0b",
+              "op": "sub",
+              "operand": 4,
+              "label": "−4"
+            }
+          ],
+          [
+            {
+              "node_id": "l1a",
+              "op": "mul",
+              "operand": 3,
+              "label": "×3"
+            },
+            {
+              "node_id": "l1b",
+              "op": "div",
+              "operand": 2,
+              "label": "÷2"
+            }
+          ],
+          [
+            {
+              "node_id": "l2a",
+              "op": "add",
+              "operand": 10,
+              "label": "+10"
+            },
+            {
+              "node_id": "l2b",
+              "op": "sub",
+              "operand": 3,
+              "label": "−3"
+            }
+          ]
+        ],
+        "optimal_steps": 3,
+        "rule_badge_ids": [
+          "badge_top_only",
+          "badge_dead_end"
+        ],
+        "rule_check_templates": [
+          {
+            "check_id": "chk_mp_order",
+            "rule_id": "RULE_TOP_ONLY",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_mp_order",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Pick the first open layer!",
+                "zh_tw": {
+                  "plain": "要先點哪一層路線呢？",
+                  "ivs": "要先點哪一層路線呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_mp_seq",
+                "visual_kind": "rule_badge",
+                "visual_payload": {
+                  "mode": "sequential"
+                },
+                "label_zh": "先點眼前這一層",
+                "label_ivs": "先點眼前這一層",
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_mp_skip",
+                "visual_kind": "rule_badge",
+                "visual_payload": {
+                  "mode": "skip"
+                },
+                "label_zh": "跳過前面先亂選",
+                "label_ivs": "跳過前面先亂選",
+                "is_correct": false
+              }
+            ]
+          }
+        ],
+        "onboarding_cues": []
+      }
+    },
+    {
+      "variant_id": "v_logic_20_mathpath3_master_003",
+      "pool_id": "pool_logic_20_02",
+      "active": true,
+      "story_panels": [],
+      "payload": {
+        "start_value": 8,
+        "boss_target": 44,
+        "layers": [
+          [
+            {
+              "node_id": "l0a",
+              "op": "add",
+              "operand": 8,
+              "label": "+8"
+            },
+            {
+              "node_id": "l0b",
+              "op": "add",
+              "operand": 4,
+              "label": "+4"
+            }
+          ],
+          [
+            {
+              "node_id": "l1a",
+              "op": "mul",
+              "operand": 3,
+              "label": "×3"
+            },
+            {
+              "node_id": "l1b",
+              "op": "div",
+              "operand": 2,
+              "label": "÷2"
+            }
+          ],
+          [
+            {
+              "node_id": "l2a",
+              "op": "add",
+              "operand": 6,
+              "label": "+6"
+            },
+            {
+              "node_id": "l2b",
+              "op": "sub",
+              "operand": 4,
+              "label": "−4"
+            }
+          ]
+        ],
+        "optimal_steps": 3,
+        "rule_badge_ids": [
+          "badge_top_only",
+          "badge_dead_end"
+        ],
+        "rule_check_templates": [
+          {
+            "check_id": "chk_mp_order",
+            "rule_id": "RULE_TOP_ONLY",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_mp_order",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Pick the first open layer!",
+                "zh_tw": {
+                  "plain": "要先點哪一層路線呢？",
+                  "ivs": "要先點哪一層路線呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_mp_seq",
+                "visual_kind": "rule_badge",
+                "visual_payload": {
+                  "mode": "sequential"
+                },
+                "label_zh": "先點眼前這一層",
+                "label_ivs": "先點眼前這一層",
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_mp_skip",
+                "visual_kind": "rule_badge",
+                "visual_payload": {
+                  "mode": "skip"
+                },
+                "label_zh": "跳過前面先亂選",
+                "label_ivs": "跳過前面先亂選",
+                "is_correct": false
+              }
+            ]
+          }
+        ],
+        "onboarding_cues": []
+      }
+    },
+    {
+      "variant_id": "v_logic_20_mathpath3_master_004",
+      "pool_id": "pool_logic_20_02",
+      "active": true,
+      "story_panels": [],
+      "payload": {
+        "start_value": 14,
+        "boss_target": 58,
+        "layers": [
+          [
+            {
+              "node_id": "l0a",
+              "op": "add",
+              "operand": 4,
+              "label": "+4"
+            },
+            {
+              "node_id": "l0b",
+              "op": "sub",
+              "operand": 2,
+              "label": "−2"
+            }
+          ],
+          [
+            {
+              "node_id": "l1a",
+              "op": "mul",
+              "operand": 3,
+              "label": "×3"
+            },
+            {
+              "node_id": "l1b",
+              "op": "div",
+              "operand": 2,
+              "label": "÷2"
+            }
+          ],
+          [
+            {
+              "node_id": "l2a",
+              "op": "add",
+              "operand": 9,
+              "label": "+9"
+            },
+            {
+              "node_id": "l2b",
+              "op": "sub",
+              "operand": 5,
+              "label": "−5"
+            }
+          ]
+        ],
+        "optimal_steps": 3,
+        "rule_badge_ids": [
+          "badge_top_only",
+          "badge_dead_end"
+        ],
+        "rule_check_templates": [
+          {
+            "check_id": "chk_mp_order",
+            "rule_id": "RULE_TOP_ONLY",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_mp_order",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Pick the first open layer!",
+                "zh_tw": {
+                  "plain": "要先點哪一層路線呢？",
+                  "ivs": "要先點哪一層路線呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_mp_seq",
+                "visual_kind": "rule_badge",
+                "visual_payload": {
+                  "mode": "sequential"
+                },
+                "label_zh": "先點眼前這一層",
+                "label_ivs": "先點眼前這一層",
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_mp_skip",
+                "visual_kind": "rule_badge",
+                "visual_payload": {
+                  "mode": "skip"
+                },
+                "label_zh": "跳過前面先亂選",
+                "label_ivs": "跳過前面先亂選",
+                "is_correct": false
+              }
+            ]
+          }
+        ],
+        "onboarding_cues": []
+      }
+    },
+    {
+      "variant_id": "v_logic_20_mathpath3_master_005",
+      "pool_id": "pool_logic_20_02",
+      "active": true,
+      "story_panels": [],
+      "payload": {
+        "start_value": 16,
+        "boss_target": 62,
+        "layers": [
+          [
+            {
+              "node_id": "l0a",
+              "op": "add",
+              "operand": 4,
+              "label": "+4"
+            },
+            {
+              "node_id": "l0b",
+              "op": "sub",
+              "operand": 4,
+              "label": "−4"
+            }
+          ],
+          [
+            {
+              "node_id": "l1a",
+              "op": "mul",
+              "operand": 3,
+              "label": "×3"
+            },
+            {
+              "node_id": "l1b",
+              "op": "div",
+              "operand": 2,
+              "label": "÷2"
+            }
+          ],
+          [
+            {
+              "node_id": "l2a",
+              "op": "add",
+              "operand": 8,
+              "label": "+8"
+            },
+            {
+              "node_id": "l2b",
+              "op": "sub",
+              "operand": 2,
+              "label": "−2"
+            }
+          ]
+        ],
+        "optimal_steps": 3,
+        "rule_badge_ids": [
+          "badge_top_only",
+          "badge_dead_end"
+        ],
+        "rule_check_templates": [
+          {
+            "check_id": "chk_mp_order",
+            "rule_id": "RULE_TOP_ONLY",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_mp_order",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Pick the first open layer!",
+                "zh_tw": {
+                  "plain": "要先點哪一層路線呢？",
+                  "ivs": "要先點哪一層路線呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_mp_seq",
+                "visual_kind": "rule_badge",
+                "visual_payload": {
+                  "mode": "sequential"
+                },
+                "label_zh": "先點眼前這一層",
+                "label_ivs": "先點眼前這一層",
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_mp_skip",
+                "visual_kind": "rule_badge",
+                "visual_payload": {
+                  "mode": "skip"
+                },
+                "label_zh": "跳過前面先亂選",
+                "label_ivs": "跳過前面先亂選",
+                "is_correct": false
+              }
+            ]
+          }
+        ],
+        "onboarding_cues": []
+      }
+    },
+    {
+      "variant_id": "v_logic_20_mathpath3_master_006",
+      "pool_id": "pool_logic_20_02",
+      "active": true,
+      "story_panels": [],
+      "payload": {
+        "start_value": 18,
+        "boss_target": 68,
+        "layers": [
+          [
+            {
+              "node_id": "l0a",
+              "op": "add",
+              "operand": 6,
+              "label": "+6"
+            },
+            {
+              "node_id": "l0b",
+              "op": "sub",
+              "operand": 6,
+              "label": "−6"
+            }
+          ],
+          [
+            {
+              "node_id": "l1a",
+              "op": "mul",
+              "operand": 3,
+              "label": "×3"
+            },
+            {
+              "node_id": "l1b",
+              "op": "div",
+              "operand": 2,
+              "label": "÷2"
+            }
+          ],
+          [
+            {
+              "node_id": "l2a",
+              "op": "add",
+              "operand": 10,
+              "label": "+10"
+            },
+            {
+              "node_id": "l2b",
+              "op": "sub",
+              "operand": 4,
+              "label": "−4"
+            }
+          ]
+        ],
+        "optimal_steps": 3,
+        "rule_badge_ids": [
+          "badge_top_only",
+          "badge_dead_end"
+        ],
+        "rule_check_templates": [
+          {
+            "check_id": "chk_mp_order",
+            "rule_id": "RULE_TOP_ONLY",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_mp_order",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Pick the first open layer!",
+                "zh_tw": {
+                  "plain": "要先點哪一層路線呢？",
+                  "ivs": "要先點哪一層路線呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_mp_seq",
+                "visual_kind": "rule_badge",
+                "visual_payload": {
+                  "mode": "sequential"
+                },
+                "label_zh": "先點眼前這一層",
+                "label_ivs": "先點眼前這一層",
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_mp_skip",
+                "visual_kind": "rule_badge",
+                "visual_payload": {
+                  "mode": "skip"
+                },
+                "label_zh": "跳過前面先亂選",
+                "label_ivs": "跳過前面先亂選",
+                "is_correct": false
+              }
+            ]
+          }
+        ],
+        "onboarding_cues": []
+      }
+    }
+  ]
+}

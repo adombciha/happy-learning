@@ -628,6 +628,58 @@ class ParentDashboard {
         </div>
 
         ${chapterProgressHtml}
+
+        ${this._renderReasoningDiagnosticsHtml(twin)}
+      </div>
+    `;
+  }
+
+  _renderReasoningDiagnosticsHtml(twin) {
+    const rd = twin.reasoning_diagnostics || {};
+    const RULE_LABELS = {
+      RULE_BIG_ON_SMALL: "大盤壓小盤",
+      RULE_TOP_ONLY: "只能拿頂盤",
+      RULE_ROW_DUP: "橫行重複",
+      RULE_COL_DUP: "直行重複",
+      RULE_BOX_DUP: "小宮格重複",
+      RULE_CELL_BLOCKED: "誤點障礙格",
+      RULE_GIVEN_LOCKED: "誤改固定格",
+      RULE_DEAD_END: "進入死局",
+    };
+    const byRule = rd.violation_by_rule || {};
+    const entries = Object.entries(byRule).sort((a, b) => Number(b[1]) - Number(a[1]));
+    const accPct = Math.round(Number(rd.rule_check_accuracy || 0) * 100);
+    return `
+      <div class="mq-reasoning-diag-card" data-testid="parent-reasoning-diagnostics">
+        <div class="mq-row" style="justify-content:space-between;">
+          <h4 style="margin:0;font-size:1.08rem;">規則推理診斷（邏輯挑戰關）</h4>
+          <span class="mq-metric-label">與核心數學題指標分開統計</span>
+        </div>
+        <div class="mq-metrics-grid" style="margin-top:10px;">
+          <div class="mq-metric-card">
+            <span class="mq-metric-label">違規總次數</span>
+            <span class="mq-metric-val" data-testid="rd-total-violations">${rd.total_violations ?? 0}</span>
+          </div>
+          <div class="mq-metric-card">
+            <span class="mq-metric-label">規則確認卡正確率（答對 / 總計）</span>
+            <span class="mq-metric-val" data-testid="rd-rule-check-acc">${accPct}%</span>
+            <span style="font-size:0.8rem;color:var(--ink-muted);">${rd.rule_check_first_try_correct ?? 0} / ${rd.rule_check_total ?? 0} 次</span>
+          </div>
+          <div class="mq-metric-card">
+            <span class="mq-metric-label">繞圈救援 / 死局提示</span>
+            <span class="mq-metric-val" data-testid="rd-rescue-deadend">${rd.loop_rescue_count ?? 0} / ${rd.dead_end_count ?? 0}</span>
+          </div>
+        </div>
+        ${
+          entries.length === 0
+            ? `<div style="margin-top:10px;color:var(--ink-muted);font-weight:700;">尚無規則違規紀錄</div>`
+            : `<div class="mq-reasoning-rule-pills" data-testid="rd-rule-breakdown">${entries
+                .map(
+                  ([rid, cnt]) =>
+                    `<span class="mq-pill">${esc(RULE_LABELS[rid] || rid)}：${Number(cnt)} 次</span>`
+                )
+                .join("")}</div>`
+        }
       </div>
     `;
   }

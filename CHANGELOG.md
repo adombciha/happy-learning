@@ -10,10 +10,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Added repository-wide **Apache License 2.0** (`LICENSE`), declared `license = { file = "LICENSE" }` and OSI classifier in `pyproject.toml`, and documented code vs. external asset licenses in `README.md` and `README.zh-TW.md`.
+- Added optional local character nickname BpmfIVS subset support in `tools/compile_bpmf_font.py` (collecting `world_registry/local/names.json` glyphs when present, plus `乖`, `湯`, `餃`, `阿`, `董` entries in `content_src/dict/bpmfvs_map.json` and `content_src/dict/base_charset_tw_g2.txt`), polished character portrait cards (`web/js/components/mission_dispatch.js`, `web/js/components/story_panels.js`, `web/styles/workspace.css`), hid inline fallback ears behind loaded character portraits (`web/js/components/paper_doll_svg.js`), and documented the canonical design system (`DESIGN.md` compact map, `.impeccable/design-full.md`, and `.impeccable/design.json` sidecar).
+
+### Fixed
+
+- Updated `tools/build_audio_gemini.py` to send clean verbatim English cues to Gemini TTS (keeping `prompt_version` strictly in cache keys so instructions are never spoken aloud), fall back to `Say: "<text>"` after `FinishReason.OTHER` empty payloads, and treat `DEADLINE_EXCEEDED` timeouts as retryable, with regression assertions in `tests/unit/test_content_pipeline.py`.
+
+## [1.4.0] - 2026-12-29
+
+### Added
+
+- **Phase 2 Track A (`5×5`/`6×6` Zone-Zoom & Reasoning Diagnostics)**:
+  - Added `app/db/migrations/002_learning_reasoning_telemetry.sql` (`PRAGMA user_version = 2` for `learning.db`) expanding `telemetry_events.event_type` with `puzzle_step_violation`, `puzzle_rule_check`, and `puzzle_loop_rescue` while preserving existing rows and indexes.
+  - Extended `RuleGridPayload` (`grid_size: 3..6`, `focus_mode: "none" | "zone_zoom"`) and `app/services/puzzle_engine.py` (`6×6` `2×3` subgrid validation, `max_nodes = 2000` bounded runtime backtracking with conservative truncation fallback).
+  - Updated `app/services/encounter_service.py` to emit dedicated reasoning telemetry events (never `attempt_lock1`/`attempt_lock2`) and `app/services/telemetry_service.py` + `web/js/parent_dashboard.js` to display `reasoning_diagnostics` per twin.
+  - Added `5×5`/`6×6` split desktop layout, two-step zone-zoom selector, read-only mini locator grid, and `查看全盤` button in `web/js/components/grid_board_svg.js`, `rule_puzzle.js`, and `web/styles/workspace.css`.
+- **Phase 2 Track B (`math_path_v1` 2–3 Layer Arithmetic Paths)**:
+  - Added `"math_path_v1"`, `MathPathNode`, and `MathPathPayload` in `app/schemas.py` and full server-authoritative evaluation (`choose_node`, Zero Game Over `board_solvable=False` + `RULE_DEAD_END`, `undo`/`reset`/`hint` `path_node`, out-of-order `RULE_TOP_ONLY`, and 2-violation rule check) in `app/services/puzzle_engine.py` and `app/services/encounter_service.py`.
+  - Added `validate_math_path_pool()` in `tools/expand_and_validate.py` and pure-tap horizontal board component `web/js/components/math_path_svg.js` (`>=88×88px` nodes, live running total vs. boss target).
+- **Phase 2 Track C (`S51–S100` Ch11–Ch20, 10 Phase 2 Challenges & 20-Chapter Volume Pager)**:
+  - Expanded curriculum to **20 chapters / 120 stages (`100` core + `20` logic challenges) / 284 slots / 250 pools / 1,404 variants** while freezing `S1–S50` and `logic 101..110` verbatim (`S51` unlocks directly after `stg_math_boss_halfway_050`).
+  - Added Chapters 11–20 (`S51–S100` Grade-3 bridge: 3-digit double-carry add, double-borrow sub/compare, high `6–9` mul & missing factor, 2-step `mul_add`/`mul_sub`, exact/remainder division, hundred-dollar coins & change, meters/cm conversion & ruler ops, 45–120 min cross-hour clocks, fractions mastery, and the `S100` 4-armor Grand Aurora Boss with 6-piece legendary gear set) plus 10 Grade-3 ethics micro-comics (`ethics_g3_ch11_01`–`ethics_g3_ch20_01`).
+  - Added 10 Phase 2 parallel `logic_challenge` stages (`order: 111..120`), alternating `math_path_v1` (2-layer `+/-` → 2-layer `+/-/*` → 3-layer `+/-/*` → 3-layer `+/-/*/÷` → 3×3 boss maze) and `rule_grid_v1` `5×5`/`6×6` `zone_zoom` (with and without blocked cells), culminating in dual-slot `stg_logic_master_20`.
+  - Added 10-chapter volume pager (`.mq-chapter-pager`: `第 1–10 章` / `第 11–20 章`) in `web/js/ui_workspace.js` and `web/styles/workspace.css` to maintain zero vertical scroll at `1280×800` and `1024×768`.
+  - Upgraded `tools/generate_placeholder_assets.py` with Ch11–Ch20 boss palettes and deterministic layer-aligned paper-doll part SVGs; relaxed `validate_chapters_and_frozen_s1_s50()` in `tools/expand_and_validate.py` to keep `S1–S50` frozen while supporting `S1–S100` and `order 101..120`.
+  - Compiled and verified `v1.4.0` content pack (`font_source: "BpmfGenSenRounded-Regular"`, `ivs_verified: true`, `files_count: 2647`, `audio_count: 2109`, rollback drill `v1.4.0 <-> v1.3.0` passed).
 
 ### Fixed
 
 - Updated `tools/build_audio_gemini.py` to default `genai.Client` `http_options.api_version` to `v1beta` (configurable via `GEMINI_TTS_API_VERSION` or `--api-version`, avoiding `speechConfig` rejection on the default API version) and to parse PCM sample rate dynamically from the returned `mime_type`.
+- Hardened `tools/build_audio_gemini.py` and `tools/build_pack.py` for full-pack live TTS runs: raised `MAX_AUDIO_SEC` to `8.0s`, expanded retry backoff (`MAX_RETRIES = 6` with `retry-after` parsing), added `--delay-sec` / `GEMINI_TTS_DELAY_SEC`, `--max-new` resumable batch pre-warming, stderr progress output, and forwarded `--tts-api-version` / `--tts-delay-sec` through `tools/build_pack.py`.
+- Treated transient Gemini TTS `empty audio payload` (`FinishReason.OTHER`), timeout, and connection reset errors as retryable in `tools/build_audio_gemini.py`, including `finish_reasons` diagnostics and stderr retry logs.
 
 ## [1.3.0] - 2026-12-28
 

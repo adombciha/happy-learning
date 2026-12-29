@@ -9,6 +9,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import time
 from collections.abc import Callable
 from pathlib import Path
@@ -17,8 +18,9 @@ from typing import Any
 DEFAULT_CACHE_DIR = Path("build_cache/tts")
 DEFAULT_TTS_API_VERSION = "v1beta"
 MIN_AUDIO_SEC = 0.4
-MAX_AUDIO_SEC = 6.0
-MAX_RETRIES = 4
+MAX_AUDIO_SEC = 8.0
+MAX_RETRIES = 6
+RETRY_BACKOFF_SECONDS = (2.0, 5.0, 15.0, 30.0, 60.0)
 
 
 class AudioBuildError(RuntimeError):
@@ -84,7 +86,7 @@ def collect_audio_cues(
                     _register(panel["cue"], f"{pool_id}.{vid}.payload.panels[{p_idx}]")
                 _register(payload["question_cue"], f"{pool_id}.{vid}.question_cue")
                 _register(payload["closure_cue"], f"{pool_id}.{vid}.closure_cue")
-            elif pool["interaction_type"] in {"tower_hanoi_v1", "rule_grid_v1"}:
+            elif pool["interaction_type"] in {"tower_hanoi_v1", "rule_grid_v1", "math_path_v1"}:
                 payload = variant["payload"]
                 for ob_idx, ob_cue in enumerate(payload.get("onboarding_cues", [])):
                     _register(ob_cue, f"{pool_id}.{vid}.onboarding_cues[{ob_idx}]")
@@ -107,7 +109,7 @@ def collect_audio_cues(
 
 
 def probe_audio_duration_ms(m4a_path: Path) -> int:
-    """Run ffprobe to verify non-empty audio and duration within [0.4s, 6.0s]."""
+    """Run ffprobe to verify non-empty audio and duration within [0.4s, 8.0s]."""
     if not m4a_path.is_file() or m4a_path.stat().st_size == 0:
         raise AudioBuildError(f"Audio file is missing or empty: {m4a_path}")
 
@@ -236,8 +238,36 @@ def _is_retryable_error(exc: Exception) -> bool:
     msg = str(exc).lower()
     return any(
         tok in msg
-        for tok in ("429", "500", "502", "503", "504", "rate limit", "resource exhausted")
+        for tok in (
+            "429",
+            "500",
+            "502",
+            "503",
+            "504",
+            "rate limit",
+            "resource exhausted",
+            "empty audio payload",
+            "finish_reason",
+            "deadline_exceeded",
+            "deadline exceeded",
+            "timeout",
+            "timed out",
+            "temporarily unavailable",
+            "connection reset",
+            "connection aborted",
+            "remoteprotocolerror",
+        )
     )
+
+
+def _retry_delay_seconds(exc: Exception, attempt: int) -> float:
+    """Compute retry backoff delay, honoring explicit retry-after hints when present."""
+    msg = str(exc)
+    match = re.search(r"retry[- ]?(?:after|in)\s*[:=]?\s*(\d+(?:\.\d+)?)\s*s?", msg, re.IGNORECASE)
+    if match:
+        hinted = float(match.group(1))
+        return max(1.0, min(90.0, hinted))
+    return RETRY_BACKOFF_SECONDS[min(attempt, len(RETRY_BACKOFF_SECONDS) - 1)]
 
 
 def generate_gemini_tts_audio(
@@ -250,7 +280,7 @@ def generate_gemini_tts_audio(
     api_version: str | None = DEFAULT_TTS_API_VERSION,
     sleep_fn: Callable[[float], None] = time.sleep,
 ) -> tuple[bytes, str]:
-    """Call google-genai generate_content at natural 1.0x speed with 4x exponential backoff."""
+    """Call google-genai generate_content at natural 1.0x speed with retry backoff."""
     from google import genai
     from google.genai import types
 
@@ -264,10 +294,8 @@ def generate_gemini_tts_audio(
         client = genai.Client(api_key=api_key, http_options=http_opts)
     else:
         client = genai.Client(api_key=api_key)
-    prompt_text = (
-        f"Speak clearly and warmly for a young child learning English "
-        f"(prompt_version={prompt_version}): {en_text}"
-    )
+    # Keep prompt_version strictly in compute_tts_cache_key; send clean verbatim text to TTS
+    _ = prompt_version
 
     speech_cfg = None
     if voice:
@@ -282,8 +310,10 @@ def generate_gemini_tts_audio(
     )
 
     last_exc: Exception | None = None
+    use_say_fallback = False
     for attempt in range(MAX_RETRIES):
         try:
+            prompt_text = f'Say: "{en_text}"' if use_say_fallback else en_text
             response = client.models.generate_content(
                 model=model,
                 contents=prompt_text,
@@ -303,11 +333,23 @@ def generate_gemini_tts_audio(
                             raw_bytes = base64.b64decode(raw_bytes)
                         mime_type = str(getattr(inline_data, "mime_type", "audio/L16"))
                         return bytes(raw_bytes), mime_type
-            raise AudioBuildError(f"Gemini TTS returned empty audio payload for {en_text!r}")
+            finish_reasons = [str(getattr(c, "finish_reason", "")) for c in candidates]
+            use_say_fallback = True
+            raise AudioBuildError(
+                f"Gemini TTS returned empty audio payload for {en_text!r} "
+                f"(finish_reasons={finish_reasons})"
+            )
         except Exception as exc:
             last_exc = exc
             if attempt < MAX_RETRIES - 1 and _is_retryable_error(exc):
-                sleep_fn(float(2**attempt))
+                delay = _retry_delay_seconds(exc, attempt)
+                print(
+                    f"[tts retry {attempt + 1}/{MAX_RETRIES - 1}] {en_text!r}: "
+                    f"{exc} (wait {delay:.1f}s)",
+                    file=sys.stderr,
+                    flush=True,
+                )
+                sleep_fn(delay)
                 continue
             raise
     assert last_exc is not None
@@ -321,6 +363,7 @@ def _resolve_tts_config(
     voice: str | None = None,
     prompt_version: str | None = None,
     api_version: str | None = None,
+    delay_sec: float | None = None,
 ) -> dict[str, Any]:
     env_key_file = os.environ.get("GEMINI_API_KEY_FILE", "").strip()
     env_model = os.environ.get("GEMINI_TTS_MODEL", "").strip()
@@ -329,6 +372,11 @@ def _resolve_tts_config(
     env_api_version = (
         os.environ.get("GEMINI_TTS_API_VERSION", "").strip() or DEFAULT_TTS_API_VERSION
     )
+    env_delay_raw = os.environ.get("GEMINI_TTS_DELAY_SEC", "").strip()
+    try:
+        env_delay = max(0.0, float(env_delay_raw)) if env_delay_raw else 0.0
+    except ValueError:
+        env_delay = 0.0
 
     resolved_key_file = api_key_file or (Path(env_key_file).expanduser() if env_key_file else None)
     resolved_model = (model if model is not None else env_model).strip()
@@ -339,6 +387,7 @@ def _resolve_tts_config(
     resolved_api_version = (
         api_version if api_version is not None else env_api_version
     ).strip() or DEFAULT_TTS_API_VERSION
+    resolved_delay = max(0.0, float(delay_sec)) if delay_sec is not None else env_delay
 
     return {
         "api_key_file": resolved_key_file,
@@ -346,6 +395,7 @@ def _resolve_tts_config(
         "voice": resolved_voice,
         "prompt_version": resolved_prompt_ver,
         "api_version": resolved_api_version,
+        "delay_sec": resolved_delay,
     }
 
 
@@ -369,7 +419,7 @@ def _update_cue_durations(
                     _apply(panel["cue"])
                 _apply(payload["question_cue"])
                 _apply(payload["closure_cue"])
-            elif pool["interaction_type"] in {"tower_hanoi_v1", "rule_grid_v1"}:
+            elif pool["interaction_type"] in {"tower_hanoi_v1", "rule_grid_v1", "math_path_v1"}:
                 payload = variant["payload"]
                 for ob_cue in payload.get("onboarding_cues", []):
                     _apply(ob_cue)
@@ -398,6 +448,9 @@ def build_audio_assets(
     voice: str | None = None,
     prompt_version: str | None = None,
     api_version: str | None = None,
+    delay_sec: float | None = None,
+    max_new: int | None = None,
+    sleep_fn: Callable[[float], None] = time.sleep,
 ) -> dict[str, Any]:
     """Generate/cache all AOT audio .m4a files and return audio_manifest dict."""
     cfg = _resolve_tts_config(
@@ -406,6 +459,7 @@ def build_audio_assets(
         voice=voice,
         prompt_version=prompt_version,
         api_version=api_version,
+        delay_sec=delay_sec,
     )
     api_key = ""
     if not mock_silence:
@@ -424,12 +478,18 @@ def build_audio_assets(
             )
 
     cues = collect_audio_cues(expanded)
+    total_cues = len(cues)
     cache_dir.mkdir(parents=True, exist_ok=True)
     audio_out_dir = output_dir / "audio"
     audio_out_dir.mkdir(parents=True, exist_ok=True)
 
     manifest_files: dict[str, dict[str, Any]] = {}
-    for asset_id, cue in sorted(cues.items()):
+    generated_new = 0
+    cached_reused = 0
+    remaining_uncached = 0
+    live_requests = 0
+
+    for idx, (asset_id, cue) in enumerate(sorted(cues.items()), start=1):
         en_text = str(cue["text"])
         cache_key = compute_tts_cache_key(
             en_text,
@@ -450,10 +510,22 @@ def build_audio_assets(
                     human_verified = bool(meta_obj.get("human_verified", False))
                 except (OSError, ValueError):
                     human_verified = False
+            cached_reused += 1
+            if not mock_silence:
+                print(
+                    f"[tts {idx}/{total_cues}] cached {asset_id} ({duration_ms}ms)",
+                    file=sys.stderr,
+                    flush=True,
+                )
         else:
+            if max_new is not None and generated_new >= max_new:
+                remaining_uncached += 1
+                continue
             if mock_silence:
                 duration_ms = synthesize_mock_silence_m4a(en_text, cached_m4a)
             else:
+                if live_requests > 0 and cfg["delay_sec"] > 0.0:
+                    sleep_fn(cfg["delay_sec"])
                 raw_bytes, mime_type = generate_gemini_tts_audio(
                     en_text,
                     api_key=api_key,
@@ -461,8 +533,11 @@ def build_audio_assets(
                     voice=cfg["voice"],
                     prompt_version=cfg["prompt_version"],
                     api_version=cfg["api_version"],
+                    sleep_fn=sleep_fn,
                 )
+                live_requests += 1
                 duration_ms = transcode_tts_to_m4a(raw_bytes, mime_type, cached_m4a)
+            generated_new += 1
             cached_meta.write_text(
                 json.dumps(
                     {
@@ -477,6 +552,12 @@ def build_audio_assets(
                 ),
                 encoding="utf-8",
             )
+            if not mock_silence:
+                print(
+                    f"[tts {idx}/{total_cues}] generated {asset_id} ({duration_ms}ms)",
+                    file=sys.stderr,
+                    flush=True,
+                )
 
         if strict and not mock_silence and not human_verified:
             # Surface unverified TTS warning in manifest; do not block initial generation
@@ -502,6 +583,9 @@ def build_audio_assets(
     audio_manifest = {
         "schema_version": "1.0",
         "mock_silence": mock_silence,
+        "generated_new": generated_new,
+        "cached_reused": cached_reused,
+        "remaining_uncached": remaining_uncached,
         "files": manifest_files,
     }
     return audio_manifest
@@ -523,6 +607,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--voice", type=str, default=None)
     parser.add_argument("--prompt-version", type=str, default=None)
     parser.add_argument("--api-version", type=str, default=None)
+    parser.add_argument("--delay-sec", type=float, default=None)
+    parser.add_argument("--max-new", type=int, default=None)
     return parser
 
 
@@ -542,6 +628,8 @@ def main(argv: list[str] | None = None) -> int:
         voice=args.voice,
         prompt_version=args.prompt_version,
         api_version=args.api_version,
+        delay_sec=args.delay_sec,
+        max_new=args.max_new,
     )
     (args.output_dir / "audio_manifest.json").write_text(
         json.dumps(audio_manifest, indent=2, ensure_ascii=False),
@@ -552,6 +640,9 @@ def main(argv: list[str] | None = None) -> int:
             {
                 "status": "ok",
                 "audio_files": len(audio_manifest["files"]),
+                "generated_new": audio_manifest["generated_new"],
+                "cached_reused": audio_manifest["cached_reused"],
+                "remaining_uncached": audio_manifest["remaining_uncached"],
                 "mock_silence": args.mock_silence,
             }
         )

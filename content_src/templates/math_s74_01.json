@@ -1,0 +1,67 @@
+{
+  "template_id": "math_s74_01",
+  "pool_id": "pool_s74_01",
+  "concept_id": "g3_div_life_a",
+  "interaction_type": "two_lock_math_v1",
+  "layout_frame": "group_basket_div_v1",
+  "op": "div",
+  "lock1_options": [
+    "div",
+    "mul",
+    "add"
+  ],
+  "allow_carry": false,
+  "allow_borrow": false,
+  "min_sum": 1,
+  "max_sum": 81,
+  "min_pool_k": 6,
+  "partner_id": "eco_green",
+  "partner_callsign": "Eco Cat",
+  "item_id": "cupcake",
+  "item_singular": "cupcake",
+  "item_plural": "cupcakes",
+  "panel_templates": [
+    {
+      "en": "Eco Cat picks {a} {item_a}.",
+      "zh_plain": "共有{a}個蛋糕喔。",
+      "zh_ivs": "共有{a}個蛋糕喔。"
+    },
+    {
+      "en": "Shares into {b} {item_b}.",
+      "zh_plain": "平分進{b}個籃子。",
+      "zh_ivs": "平分進{b}個籃子。"
+    }
+  ],
+  "payload_en_template": "Share {a} {item_a} equally into {b} {item_b}.",
+  "payload_zh_template": "把{a}個蛋糕平分放進{b}個籃子，每籃有幾個？",
+  "cases": [
+    {
+      "a": 18,
+      "b": 6
+    },
+    {
+      "a": 27,
+      "b": 3
+    },
+    {
+      "a": 36,
+      "b": 4
+    },
+    {
+      "a": 42,
+      "b": 7
+    },
+    {
+      "a": 48,
+      "b": 6
+    },
+    {
+      "a": 72,
+      "b": 8
+    }
+  ],
+  "item_a_singular": "cupcake",
+  "item_a_plural": "cupcakes",
+  "item_b_singular": "basket",
+  "item_b_plural": "baskets"
+}

@@ -1,0 +1,194 @@
+{
+  "template_id": "ethics_g3_ch20_01",
+  "pool_id": "pool_ethics_g3_ch20_01",
+  "concept_id": "ethics_g3_team_pride",
+  "interaction_type": "micro_comic_v1",
+  "variants": [
+    {
+      "variant_id": "v_ethics_g3_ch20_01_001",
+      "pool_id": "pool_ethics_g3_ch20_01",
+      "active": true,
+      "story_panels": [
+        {
+          "partner_id": "captain_milo",
+          "item_id": "star",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_ethics_g3_ch20_01_p1",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "The rescue team finishes ninety.",
+              "zh_tw": {
+                "plain": "救援小隊走過九十關。",
+                "ivs": "救援小隊走過九十關。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "captain_milo",
+          "item_id": "book",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_ethics_g3_ch20_01_p2",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Every cat helped each other.",
+              "zh_tw": {
+                "plain": "每位夥伴都互相幫忙。",
+                "ivs": "每位夥伴都互相幫忙。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "captain_milo",
+          "item_id": "helmet",
+          "count": 1,
+          "cue": {
+            "cue_role": "prompt",
+            "audio": {
+              "asset_id": "aud_ethics_g3_ch20_01_p3",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "What makes our team strong?",
+              "zh_tw": {
+                "plain": "團隊最大的力量是誰？",
+                "ivs": "團隊最大的力量是誰？"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        }
+      ],
+      "payload": {
+        "panels": [
+          {
+            "partner_id": "captain_milo",
+            "item_id": "star",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_ethics_g3_ch20_01_p1",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "The rescue team finishes ninety.",
+                "zh_tw": {
+                  "plain": "救援小隊走過九十關。",
+                  "ivs": "救援小隊走過九十關。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "captain_milo",
+            "item_id": "book",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_ethics_g3_ch20_01_p2",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Every cat helped each other.",
+                "zh_tw": {
+                  "plain": "每位夥伴都互相幫忙。",
+                  "ivs": "每位夥伴都互相幫忙。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "captain_milo",
+            "item_id": "helmet",
+            "count": 1,
+            "cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_ethics_g3_ch20_01_p3",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "What makes our team strong?",
+                "zh_tw": {
+                  "plain": "團隊最大的力量是誰？",
+                  "ivs": "團隊最大的力量是誰？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          }
+        ],
+        "question_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_ethics_g3_ch20_01_q",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick our true team spirit.",
+            "zh_tw": {
+              "plain": "選哪個是團隊真神呢？",
+              "ivs": "選哪個是團隊真神呢？"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "options": [
+          {
+            "option_id": "opt_team_love",
+            "label_en": "Care, learn and help all",
+            "label_zh": "互助學律一起向前衝",
+            "label_ivs": "互助學律一起向前衝",
+            "icon_item_id": "star"
+          },
+          {
+            "option_id": "opt_boss_alone",
+            "label_en": "Show off alone and brag",
+            "label_zh": "不聽朋友自己大聲喊",
+            "label_ivs": "不聽朋友自己大聲喊",
+            "icon_item_id": "cone"
+          }
+        ],
+        "correct_option_id": "opt_team_love",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_ethics_g3_ch20_01_c",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Together we shine brightest!",
+            "zh_tw": {
+              "plain": "齊心互助就能發光亮！",
+              "ivs": "齊心互助就能發光亮！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

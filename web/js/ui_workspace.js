@@ -35,7 +35,7 @@ import {
   renderQuotaBanner,
 } from "./components/twilight_overlay.js";
 
-const STATEFUL_PUZZLE_TYPES = new Set(["tower_hanoi_v1", "rule_grid_v1"]);
+const STATEFUL_PUZZLE_TYPES = new Set(["tower_hanoi_v1", "rule_grid_v1", "math_path_v1"]);
 
 const DEFAULT_CHAPTER_TITLES = [
   "第 1 章・20以內加減",
@@ -1324,6 +1324,43 @@ class WorkspaceApp {
       }
     }
 
+    const CHAPTERS_PER_PAGE = 10;
+    const totalPages = Math.max(1, Math.ceil(sortedChapterIndices.length / CHAPTERS_PER_PAGE));
+    const activePos = Math.max(0, sortedChapterIndices.indexOf(this.activeChapter));
+    const currentPage = Math.floor(activePos / CHAPTERS_PER_PAGE);
+    const pageChapterIndices = sortedChapterIndices.slice(
+      currentPage * CHAPTERS_PER_PAGE,
+      (currentPage + 1) * CHAPTERS_PER_PAGE
+    );
+
+    const chapterPagerHtml =
+      totalPages > 1
+        ? `
+          <div class="mq-chapter-pager" role="group" aria-label="章節冊數切換" data-testid="chapter-pager">
+            ${Array.from({ length: totalPages }, (_, pIdx) => {
+              const slice = sortedChapterIndices.slice(
+                pIdx * CHAPTERS_PER_PAGE,
+                (pIdx + 1) * CHAPTERS_PER_PAGE
+              );
+              const firstCh = slice[0];
+              const lastCh = slice[slice.length - 1];
+              const pressed = pIdx === currentPage;
+              return `
+                <button
+                  type="button"
+                  class="mq-btn mq-chapter-page-btn ${pressed ? "mq-btn-blue" : "mq-btn-secondary"}"
+                  data-chapter-page="${pIdx}"
+                  data-testid="chapter-page-${pIdx}"
+                  aria-pressed="${pressed ? "true" : "false"}"
+                >
+                  第 ${firstCh}–${lastCh} 章
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `
+        : "";
+
     const visibleStages = chaptersByIdx.get(this.activeChapter) || [];
     const coreStages = visibleStages.filter((s) => s.stage_track !== "logic_challenge");
     const logicStages = visibleStages.filter((s) => s.stage_track === "logic_challenge");
@@ -1340,6 +1377,7 @@ class WorkspaceApp {
             <span class="mq-pill">${esc(this.worldManifest?.hq_name || "喵喵樹屋基地")}</span>
             <h1 style="margin:0;font-size:1.3rem;">選擇救援關卡</h1>
           </div>
+          ${chapterPagerHtml}
           <button
             type="button"
             id="btn-open-locker"
@@ -1352,7 +1390,7 @@ class WorkspaceApp {
         </div>
 
         <div class="mq-chapter-tabs" role="tablist" aria-label="救援章節分頁">
-          ${sortedChapterIndices
+          ${pageChapterIndices
             .map((ch) => {
               const chStages = chaptersByIdx.get(ch) || [];
               const chCoreStages = chStages.filter((s) => s.stage_track !== "logic_challenge");
@@ -1560,6 +1598,18 @@ class WorkspaceApp {
 
     mainEl.querySelector("#btn-open-locker")?.addEventListener("pointerup", () => {
       if (!lockerUsed) this._openGearLocker();
+    });
+
+    mainEl.querySelectorAll("[data-chapter-page]").forEach((pageBtn) => {
+      pageBtn.addEventListener("pointerup", () => {
+        const pIdx = Number(pageBtn.dataset.chapterPage);
+        const pageFirstChapter = sortedChapterIndices[pIdx * CHAPTERS_PER_PAGE];
+        if (pageFirstChapter !== undefined && pageFirstChapter !== this.activeChapter) {
+          this.activeChapter = pageFirstChapter;
+          this.pendingResumeStageId = null;
+          this.render();
+        }
+      });
     });
 
     mainEl.querySelectorAll("[data-chapter-tab]").forEach((tabBtn) => {

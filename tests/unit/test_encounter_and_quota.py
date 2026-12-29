@@ -3526,3 +3526,131 @@ def test_parent_font_audit_v13_pack_entries_ivs_ok(tmp_path: Path) -> None:
         failed = [s for s in strings if s.get("ivs_ok") is not True]
         assert failed == [], f"Unexpected ivs_ok failures: {failed[:5]}"
 
+
+def test_reasoning_telemetry_emission_and_parent_overview(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Verify server emits reasoning events (not lock1/lock2) and aggregates in parent overview."""
+    _build_v13_logic_pack(tmp_path, version="v1.3.0")
+    settings = Settings(
+        app_host="127.0.0.1",
+        app_port=8000,
+        vision_enabled=False,
+        learning_db_path=tmp_path / "data" / "learning.db",
+        biometrics_db_path=tmp_path / "data" / "biometrics.db",
+        backup_dir=tmp_path / "backups",
+        avatar_dir=tmp_path / "data" / "avatars",
+        models_dir=tmp_path / "models",
+        active_pack_path=tmp_path / "content_packs" / "active_pack.json",
+        world_registry_dir=tmp_path / "world_registry",
+        world_registry_local_dir=tmp_path / "world_registry" / "local",
+        assets_manifest_path=tmp_path / "assets_manifest.json",
+        parent_pin_initial="2468",
+    )
+    now_box = {
+        "ts": int(datetime(2026, 12, 29, 12, 0, tzinfo=ZoneInfo("Asia/Taipei")).timestamp())
+    }
+    monkeypatch.setattr("time.time", lambda: float(now_box["ts"]))
+
+    app = create_app(settings)
+    with TestClient(app) as client:
+        conn: sqlite3.Connection = app.state.learning_conn
+        pair_device(client)
+        _start_twin_session(client, "twin_a")
+
+        start_resp = client.post(
+            "/api/v1/encounters/start",
+            json={"stage_id": "stg_logic_hanoi2_01", "resume": False},
+        )
+        assert start_resp.status_code == 200
+        v_h = start_resp.json()["variant"]
+
+        # Move disk 1 from peg 0 to peg 1 (legal)
+        m1 = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "rt_m1",
+                "turn_seq": 1,
+                "stage_id": "stg_logic_hanoi2_01",
+                "slot_id": v_h["slot_id"],
+                "variant_id": v_h["variant_id"],
+                "expected_step_seq": 0,
+                "answer_payload": {"action": "move", "from_peg": 0, "to_peg": 1},
+                "latency_ms": 200,
+            },
+        )
+        assert m1.status_code == 200 and m1.json()["step_status"] == "applied"
+
+        # Two consecutive RULE_BIG_ON_SMALL violations -> illegal_reverted then rule_check_required
+        v1 = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "rt_v1",
+                "turn_seq": 2,
+                "stage_id": "stg_logic_hanoi2_01",
+                "slot_id": v_h["slot_id"],
+                "variant_id": v_h["variant_id"],
+                "expected_step_seq": 1,
+                "answer_payload": {"action": "move", "from_peg": 0, "to_peg": 1},
+                "latency_ms": 200,
+            },
+        )
+        assert v1.status_code == 200 and v1.json()["step_status"] == "illegal_reverted"
+
+        v2 = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "rt_v2",
+                "turn_seq": 3,
+                "stage_id": "stg_logic_hanoi2_01",
+                "slot_id": v_h["slot_id"],
+                "variant_id": v_h["variant_id"],
+                "expected_step_seq": 1,
+                "answer_payload": {"action": "move", "from_peg": 0, "to_peg": 1},
+                "latency_ms": 200,
+            },
+        )
+        assert v2.status_code == 200 and v2.json()["step_status"] == "rule_check_required"
+        rc_prompt = v2.json()["rule_check_prompt"]
+        correct_opt = next(o["option_id"] for o in rc_prompt["options"] if o["is_correct"])
+
+        rc_ans = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "rt_rc",
+                "turn_seq": 4,
+                "stage_id": "stg_logic_hanoi2_01",
+                "slot_id": v_h["slot_id"],
+                "variant_id": v_h["variant_id"],
+                "expected_step_seq": 1,
+                "answer_payload": {
+                    "action": "rule_check_answer",
+                    "check_id": rc_prompt["check_id"],
+                    "selected_option_id": correct_opt,
+                },
+                "latency_ms": 300,
+            },
+        )
+        assert rc_ans.status_code == 200 and rc_ans.json()["step_status"] == "applied"
+
+        # Zero attempt_lock1/attempt_lock2 emitted for stateful puzzle
+        math_cnt = int(
+            conn.execute(
+                "SELECT COUNT(*) FROM telemetry_events "
+                "WHERE event_type IN ('attempt_lock1', 'attempt_lock2');"
+            ).fetchone()[0]
+        )
+        assert math_cnt == 0
+
+        # Parent overview surfaces reasoning_diagnostics cleanly
+        login_parent(client)
+        ov = client.get("/api/v1/parent/overview")
+        assert ov.status_code == 200
+        twin_a = next(t for t in ov.json()["twins"] if t["profile_id"] == "twin_a")
+        rd = twin_a["reasoning_diagnostics"]
+        assert rd["total_violations"] == 2
+        assert rd["violation_by_rule"]["RULE_BIG_ON_SMALL"] == 2
+        assert rd["rule_check_total"] == 1
+        assert rd["rule_check_first_try_correct"] == 1
+        assert rd["rule_check_accuracy"] == pytest.approx(1.0)
+

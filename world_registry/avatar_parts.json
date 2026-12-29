@@ -43,7 +43,7 @@
     "part_id": "hat_gold_captain",
     "layer": "headgear",
     "name_zh": "黃金隊長帽",
-    "name_ivs": "黃金隊長\udb40\udde1帽",
+    "name_ivs": "黃金隊長󠇡帽",
     "asset_path": "parts/hat_gold_captain.svg",
     "unlock_stage_id": "stg_math_boss_005"
   },
@@ -171,7 +171,7 @@
     "part_id": "hat_ultimate_hero",
     "layer": "headgear",
     "name_zh": "終極英雄冠",
-    "name_ivs": "終極英雄冠\udb40\udde1",
+    "name_ivs": "終極英雄冠󠇡",
     "asset_path": "parts/hat_ultimate_hero.svg",
     "unlock_stage_id": "stg_math_boss_final_020"
   },
@@ -219,7 +219,7 @@
     "part_id": "hat_aqua_captain",
     "layer": "headgear",
     "name_zh": "水滴隊長帽",
-    "name_ivs": "水滴隊長\udb40\udde1帽",
+    "name_ivs": "水滴隊長󠇡帽",
     "asset_path": "parts/hat_aqua_captain.svg",
     "unlock_stage_id": "stg_math_boss_ch5_025"
   },
@@ -459,7 +459,7 @@
     "part_id": "hat_legend_prism",
     "layer": "headgear",
     "name_zh": "傳奇稜鏡冠",
-    "name_ivs": "傳奇稜鏡冠\udb40\udde1",
+    "name_ivs": "傳奇稜鏡冠󠇡",
     "asset_path": "parts/hat_legend_prism.svg",
     "unlock_stage_id": "stg_math_boss_halfway_050"
   },
@@ -563,7 +563,7 @@
     "part_id": "hat_logic_crown",
     "layer": "headgear",
     "name_zh": "推理小皇冠",
-    "name_ivs": "推理小皇冠\udb40\udde1",
+    "name_ivs": "推理小皇冠󠇡",
     "asset_path": "parts/logic_hat_crown.svg",
     "unlock_stage_id": "stg_logic_hanoi4_full_08"
   },
@@ -590,5 +590,533 @@
     "name_ivs": "思考領航飛船",
     "asset_path": "parts/logic_frame_airship.svg",
     "unlock_stage_id": "stg_logic_master_10"
+  },
+  "badge_g3_c11_1": {
+    "part_id": "badge_g3_c11_1",
+    "layer": "chest_badge",
+    "name_zh": "連進銅星章",
+    "name_ivs": "連進銅星章",
+    "asset_path": "parts/badge_g3_c11_1.svg",
+    "unlock_stage_id": "stg_g3_add3d_carry_051"
+  },
+  "goggles_g3_c11_2": {
+    "part_id": "goggles_g3_c11_2",
+    "layer": "eyewear",
+    "name_zh": "進位護目鏡",
+    "name_ivs": "進位護目鏡",
+    "asset_path": "parts/goggles_g3_c11_2.svg",
+    "unlock_stage_id": "stg_g3_add3d_cascade_052"
+  },
+  "vest_g3_c11_3": {
+    "part_id": "vest_g3_c11_3",
+    "layer": "uniform_body",
+    "name_zh": "水站工程服",
+    "name_ivs": "水站工程服",
+    "asset_path": "parts/vest_g3_c11_3.svg",
+    "unlock_stage_id": "stg_g3_add3d_bar_053"
+  },
+  "cape_g3_c11_4": {
+    "part_id": "cape_g3_c11_4",
+    "layer": "cape_back",
+    "name_zh": "互助藍披風",
+    "name_ivs": "互助藍披風",
+    "asset_path": "parts/cape_g3_c11_4.svg",
+    "unlock_stage_id": "stg_g3_add3d_kind_054"
+  },
+  "hat_g3_c11_5": {
+    "part_id": "hat_g3_c11_5",
+    "layer": "headgear",
+    "name_zh": "百位連進冠",
+    "name_ivs": "百位連進冠",
+    "asset_path": "parts/hat_g3_c11_5.svg",
+    "unlock_stage_id": "stg_g3_boss_c11_055"
+  },
+  "badge_g3_c12_1": {
+    "part_id": "badge_g3_c12_1",
+    "layer": "chest_badge",
+    "name_zh": "退位銅星章",
+    "name_ivs": "退位銅星章",
+    "asset_path": "parts/badge_g3_c12_1.svg",
+    "unlock_stage_id": "stg_g3_sub3d_borrow_056"
+  },
+  "goggles_g3_c12_2": {
+    "part_id": "goggles_g3_c12_2",
+    "layer": "eyewear",
+    "name_zh": "退位護目鏡",
+    "name_ivs": "退位護目鏡",
+    "asset_path": "parts/goggles_g3_c12_2.svg",
+    "unlock_stage_id": "stg_g3_sub3d_zero_057"
+  },
+  "vest_g3_c12_3": {
+    "part_id": "vest_g3_c12_3",
+    "layer": "uniform_body",
+    "name_zh": "建築銀戰服",
+    "name_ivs": "建築銀戰服",
+    "asset_path": "parts/vest_g3_c12_3.svg",
+    "unlock_stage_id": "stg_g3_cmp3d_diff_058"
+  },
+  "cape_g3_c12_4": {
+    "part_id": "cape_g3_c12_4",
+    "layer": "cape_back",
+    "name_zh": "誠實黃披風",
+    "name_ivs": "誠實黃披風",
+    "asset_path": "parts/cape_g3_c12_4.svg",
+    "unlock_stage_id": "stg_g3_sub3d_trust_059"
+  },
+  "hat_g3_c12_5": {
+    "part_id": "hat_g3_c12_5",
+    "layer": "headgear",
+    "name_zh": "退位工程帽",
+    "name_ivs": "退位工程帽",
+    "asset_path": "parts/hat_g3_c12_5.svg",
+    "unlock_stage_id": "stg_g3_boss_c12_060"
+  },
+  "badge_g3_c13_1": {
+    "part_id": "badge_g3_c13_1",
+    "layer": "chest_badge",
+    "name_zh": "乘法高星章",
+    "name_ivs": "乘法高星章",
+    "asset_path": "parts/badge_g3_c13_1.svg",
+    "unlock_stage_id": "stg_g3_mul_high_061"
+  },
+  "goggles_g3_c13_2": {
+    "part_id": "goggles_g3_c13_2",
+    "layer": "eyewear",
+    "name_zh": "未知放大鏡",
+    "name_ivs": "未知放大鏡",
+    "asset_path": "parts/goggles_g3_c13_2.svg",
+    "unlock_stage_id": "stg_g3_mmul_high_062"
+  },
+  "vest_g3_c13_3": {
+    "part_id": "vest_g3_c13_3",
+    "layer": "uniform_body",
+    "name_zh": "方陣天空服",
+    "name_ivs": "方陣天空服",
+    "asset_path": "parts/vest_g3_c13_3.svg",
+    "unlock_stage_id": "stg_g3_mul_square_063"
+  },
+  "cape_g3_c13_4": {
+    "part_id": "cape_g3_c13_4",
+    "layer": "cape_back",
+    "name_zh": "公平粉披風",
+    "name_ivs": "公平粉披風",
+    "asset_path": "parts/cape_g3_c13_4.svg",
+    "unlock_stage_id": "stg_g3_mul_fair_064"
+  },
+  "hat_g3_c13_5": {
+    "part_id": "hat_g3_c13_5",
+    "layer": "headgear",
+    "name_zh": "方陣星空冠",
+    "name_ivs": "方陣星空冠",
+    "asset_path": "parts/hat_g3_c13_5.svg",
+    "unlock_stage_id": "stg_g3_boss_c13_065"
+  },
+  "badge_g3_c14_1": {
+    "part_id": "badge_g3_c14_1",
+    "layer": "chest_badge",
+    "name_zh": "兩步藍星章",
+    "name_ivs": "兩步藍星章",
+    "asset_path": "parts/badge_g3_c14_1.svg",
+    "unlock_stage_id": "stg_g3_muladd_066"
+  },
+  "goggles_g3_c14_2": {
+    "part_id": "goggles_g3_c14_2",
+    "layer": "eyewear",
+    "name_zh": "兩步藍眼鏡",
+    "name_ivs": "兩步藍眼鏡",
+    "asset_path": "parts/goggles_g3_c14_2.svg",
+    "unlock_stage_id": "stg_g3_mulsub_067"
+  },
+  "vest_g3_c14_3": {
+    "part_id": "vest_g3_c14_3",
+    "layer": "uniform_body",
+    "name_zh": "兩步微風服",
+    "name_ivs": "兩步微風服",
+    "asset_path": "parts/vest_g3_c14_3.svg",
+    "unlock_stage_id": "stg_g3_mul2step_mix_068"
+  },
+  "cape_g3_c14_4": {
+    "part_id": "cape_g3_c14_4",
+    "layer": "cape_back",
+    "name_zh": "冷靜微風披",
+    "name_ivs": "冷靜微風披",
+    "asset_path": "parts/cape_g3_c14_4.svg",
+    "unlock_stage_id": "stg_g3_mul2step_calm_069"
+  },
+  "hat_g3_c14_5": {
+    "part_id": "hat_g3_c14_5",
+    "layer": "headgear",
+    "name_zh": "兩步微風冠",
+    "name_ivs": "兩步微風冠",
+    "asset_path": "parts/hat_g3_c14_5.svg",
+    "unlock_stage_id": "stg_g3_boss_c14_070"
+  },
+  "badge_g3_c15_1": {
+    "part_id": "badge_g3_c15_1",
+    "layer": "chest_badge",
+    "name_zh": "平分綠星章",
+    "name_ivs": "平分綠星章",
+    "asset_path": "parts/badge_g3_c15_1.svg",
+    "unlock_stage_id": "stg_g3_div_exact_071"
+  },
+  "goggles_g3_c15_2": {
+    "part_id": "goggles_g3_c15_2",
+    "layer": "eyewear",
+    "name_zh": "餘數偵測鏡",
+    "name_ivs": "餘數偵測鏡",
+    "asset_path": "parts/goggles_g3_c15_2.svg",
+    "unlock_stage_id": "stg_g3_div_rem_072"
+  },
+  "vest_g3_c15_3": {
+    "part_id": "vest_g3_c15_3",
+    "layer": "uniform_body",
+    "name_zh": "果園分享服",
+    "name_ivs": "果園分享服",
+    "asset_path": "parts/vest_g3_c15_3.svg",
+    "unlock_stage_id": "stg_g3_div_high_073"
+  },
+  "cape_g3_c15_4": {
+    "part_id": "cape_g3_c15_4",
+    "layer": "cape_back",
+    "name_zh": "分享綠披風",
+    "name_ivs": "分享綠披風",
+    "asset_path": "parts/cape_g3_c15_4.svg",
+    "unlock_stage_id": "stg_g3_div_share_074"
+  },
+  "hat_g3_c15_5": {
+    "part_id": "hat_g3_c15_5",
+    "layer": "headgear",
+    "name_zh": "餘數果園冠",
+    "name_ivs": "餘數果園冠",
+    "asset_path": "parts/hat_g3_c15_5.svg",
+    "unlock_stage_id": "stg_g3_boss_c15_075"
+  },
+  "badge_g3_c16_1": {
+    "part_id": "badge_g3_c16_1",
+    "layer": "chest_badge",
+    "name_zh": "市集金星章",
+    "name_ivs": "市集金星章",
+    "asset_path": "parts/badge_g3_c16_1.svg",
+    "unlock_stage_id": "stg_g3_coin_sum_076"
+  },
+  "goggles_g3_c16_2": {
+    "part_id": "goggles_g3_c16_2",
+    "layer": "eyewear",
+    "name_zh": "金幣掃描鏡",
+    "name_ivs": "金幣掃描鏡",
+    "asset_path": "parts/goggles_g3_c16_2.svg",
+    "unlock_stage_id": "stg_g3_coin_change_077"
+  },
+  "vest_g3_c16_3": {
+    "part_id": "vest_g3_c16_3",
+    "layer": "uniform_body",
+    "name_zh": "市集金幣服",
+    "name_ivs": "市集金幣服",
+    "asset_path": "parts/vest_g3_c16_3.svg",
+    "unlock_stage_id": "stg_g3_coin_shop_078"
+  },
+  "cape_g3_c16_4": {
+    "part_id": "cape_g3_c16_4",
+    "layer": "cape_back",
+    "name_zh": "金幣守門披",
+    "name_ivs": "金幣守門披",
+    "asset_path": "parts/cape_g3_c16_4.svg",
+    "unlock_stage_id": "stg_g3_coin_save_079"
+  },
+  "hat_g3_c16_5": {
+    "part_id": "hat_g3_c16_5",
+    "layer": "headgear",
+    "name_zh": "金幣市集冠",
+    "name_ivs": "金幣市集冠",
+    "asset_path": "parts/hat_g3_c16_5.svg",
+    "unlock_stage_id": "stg_g3_boss_c16_080"
+  },
+  "badge_g3_c17_1": {
+    "part_id": "badge_g3_c17_1",
+    "layer": "chest_badge",
+    "name_zh": "尺規綠星章",
+    "name_ivs": "尺規綠星章",
+    "asset_path": "parts/badge_g3_c17_1.svg",
+    "unlock_stage_id": "stg_g3_len_conv_081"
+  },
+  "goggles_g3_c17_2": {
+    "part_id": "goggles_g3_c17_2",
+    "layer": "eyewear",
+    "name_zh": "尺規量測鏡",
+    "name_ivs": "尺規量測鏡",
+    "asset_path": "parts/goggles_g3_c17_2.svg",
+    "unlock_stage_id": "stg_g3_len_addsub_082"
+  },
+  "vest_g3_c17_3": {
+    "part_id": "vest_g3_c17_3",
+    "layer": "uniform_body",
+    "name_zh": "測量黃戰服",
+    "name_ivs": "測量黃戰服",
+    "asset_path": "parts/vest_g3_c17_3.svg",
+    "unlock_stage_id": "stg_g3_len_cmp_083"
+  },
+  "cape_g3_c17_4": {
+    "part_id": "cape_g3_c17_4",
+    "layer": "cape_back",
+    "name_zh": "量測綠披風",
+    "name_ivs": "量測綠披風",
+    "asset_path": "parts/cape_g3_c17_4.svg",
+    "unlock_stage_id": "stg_g3_len_safe_084"
+  },
+  "hat_g3_c17_5": {
+    "part_id": "hat_g3_c17_5",
+    "layer": "headgear",
+    "name_zh": "長尺測量冠",
+    "name_ivs": "長尺測量冠",
+    "asset_path": "parts/hat_g3_c17_5.svg",
+    "unlock_stage_id": "stg_g3_boss_c17_085"
+  },
+  "badge_g3_c18_1": {
+    "part_id": "badge_g3_c18_1",
+    "layer": "chest_badge",
+    "name_zh": "鐘樓藍星章",
+    "name_ivs": "鐘樓藍星章",
+    "asset_path": "parts/badge_g3_c18_1.svg",
+    "unlock_stage_id": "stg_g3_clock_45_086"
+  },
+  "goggles_g3_c18_2": {
+    "part_id": "goggles_g3_c18_2",
+    "layer": "eyewear",
+    "name_zh": "時光星空鏡",
+    "name_ivs": "時光星空鏡",
+    "asset_path": "parts/goggles_g3_c18_2.svg",
+    "unlock_stage_id": "stg_g3_clock_90_087"
+  },
+  "vest_g3_c18_3": {
+    "part_id": "vest_g3_c18_3",
+    "layer": "uniform_body",
+    "name_zh": "鐘樓守時服",
+    "name_ivs": "鐘樓守時服",
+    "asset_path": "parts/vest_g3_c18_3.svg",
+    "unlock_stage_id": "stg_g3_clock_wrap_088"
+  },
+  "cape_g3_c18_4": {
+    "part_id": "cape_g3_c18_4",
+    "layer": "cape_back",
+    "name_zh": "守時藍披風",
+    "name_ivs": "守時藍披風",
+    "asset_path": "parts/cape_g3_c18_4.svg",
+    "unlock_stage_id": "stg_g3_clock_time_089"
+  },
+  "hat_g3_c18_5": {
+    "part_id": "hat_g3_c18_5",
+    "layer": "headgear",
+    "name_zh": "時光時鐘冠",
+    "name_ivs": "時光時鐘冠",
+    "asset_path": "parts/hat_g3_c18_5.svg",
+    "unlock_stage_id": "stg_g3_boss_c18_090"
+  },
+  "badge_g3_c19_1": {
+    "part_id": "badge_g3_c19_1",
+    "layer": "chest_badge",
+    "name_zh": "稜鏡彩星章",
+    "name_ivs": "稜鏡彩星章",
+    "asset_path": "parts/badge_g3_c19_1.svg",
+    "unlock_stage_id": "stg_g3_frac_id_091"
+  },
+  "goggles_g3_c19_2": {
+    "part_id": "goggles_g3_c19_2",
+    "layer": "eyewear",
+    "name_zh": "稜鏡比色鏡",
+    "name_ivs": "稜鏡比色鏡",
+    "asset_path": "parts/goggles_g3_c19_2.svg",
+    "unlock_stage_id": "stg_g3_frac_cmp_092"
+  },
+  "vest_g3_c19_3": {
+    "part_id": "vest_g3_c19_3",
+    "layer": "uniform_body",
+    "name_zh": "稜鏡彩虹服",
+    "name_ivs": "稜鏡彩虹服",
+    "asset_path": "parts/vest_g3_c19_3.svg",
+    "unlock_stage_id": "stg_g3_frac_adv_093"
+  },
+  "cape_g3_c19_4": {
+    "part_id": "cape_g3_c19_4",
+    "layer": "cape_back",
+    "name_zh": "靜聽彩披風",
+    "name_ivs": "靜聽彩披風",
+    "asset_path": "parts/cape_g3_c19_4.svg",
+    "unlock_stage_id": "stg_g3_frac_listen_094"
+  },
+  "hat_g3_c19_5": {
+    "part_id": "hat_g3_c19_5",
+    "layer": "headgear",
+    "name_zh": "魔鏡稜鏡冠",
+    "name_ivs": "魔鏡稜鏡冠",
+    "asset_path": "parts/hat_g3_c19_5.svg",
+    "unlock_stage_id": "stg_g3_boss_c19_095"
+  },
+  "badge_g3_c20_1": {
+    "part_id": "badge_g3_c20_1",
+    "layer": "chest_badge",
+    "name_zh": "極光光光章",
+    "name_ivs": "極光光光章",
+    "asset_path": "parts/badge_g3_c20_1.svg",
+    "unlock_stage_id": "stg_g3_rev_3d_096"
+  },
+  "goggles_g3_c20_2": {
+    "part_id": "goggles_g3_c20_2",
+    "layer": "eyewear",
+    "name_zh": "極光領航鏡",
+    "name_ivs": "極光領航鏡",
+    "asset_path": "parts/goggles_g3_c20_2.svg",
+    "unlock_stage_id": "stg_g3_rev_md_097"
+  },
+  "vest_g3_c20_3": {
+    "part_id": "vest_g3_c20_3",
+    "layer": "uniform_body",
+    "name_zh": "極光守護服",
+    "name_ivs": "極光守護服",
+    "asset_path": "parts/vest_g3_c20_3.svg",
+    "unlock_stage_id": "stg_g3_rev_cf_098"
+  },
+  "cape_g3_c20_4": {
+    "part_id": "cape_g3_c20_4",
+    "layer": "cape_back",
+    "name_zh": "極光光輝披",
+    "name_ivs": "極光光輝披",
+    "asset_path": "parts/cape_g3_c20_4.svg",
+    "unlock_stage_id": "stg_g3_rev_team_099"
+  },
+  "hat_grand_aurora": {
+    "part_id": "hat_grand_aurora",
+    "layer": "headgear",
+    "name_zh": "極光傳奇冠",
+    "name_ivs": "極光傳奇冠",
+    "asset_path": "parts/hat_grand_aurora.svg",
+    "unlock_stage_id": "stg_math_boss_g3_final_100"
+  },
+  "goggles_grand_aurora": {
+    "part_id": "goggles_grand_aurora",
+    "layer": "eyewear",
+    "name_zh": "極光星光鏡",
+    "name_ivs": "極光星光鏡",
+    "asset_path": "parts/goggles_grand_aurora.svg",
+    "unlock_stage_id": "stg_math_boss_g3_final_100"
+  },
+  "vest_grand_aurora": {
+    "part_id": "vest_grand_aurora",
+    "layer": "uniform_body",
+    "name_zh": "極光光明服",
+    "name_ivs": "極光光明服",
+    "asset_path": "parts/vest_grand_aurora.svg",
+    "unlock_stage_id": "stg_math_boss_g3_final_100"
+  },
+  "cape_grand_aurora": {
+    "part_id": "cape_grand_aurora",
+    "layer": "cape_back",
+    "name_zh": "極光彩虹披",
+    "name_ivs": "極光彩虹披",
+    "asset_path": "parts/cape_grand_aurora.svg",
+    "unlock_stage_id": "stg_math_boss_g3_final_100"
+  },
+  "badge_grand_aurora": {
+    "part_id": "badge_grand_aurora",
+    "layer": "chest_badge",
+    "name_zh": "極光百關章",
+    "name_ivs": "極光百關章",
+    "asset_path": "parts/badge_grand_aurora.svg",
+    "unlock_stage_id": "stg_math_boss_g3_final_100"
+  },
+  "frame_grand_aurora": {
+    "part_id": "frame_grand_aurora",
+    "layer": "vehicle_frame",
+    "name_zh": "極光傳奇艦",
+    "name_ivs": "極光傳奇艦",
+    "asset_path": "parts/frame_grand_aurora.svg",
+    "unlock_stage_id": "stg_math_boss_g3_final_100"
+  },
+  "badge_logic_11": {
+    "part_id": "badge_logic_11",
+    "layer": "chest_badge",
+    "name_zh": "路線銅星章",
+    "name_ivs": "路線銅星章",
+    "asset_path": "parts/badge_logic_11.svg",
+    "unlock_stage_id": "stg_logic_mathpath_11"
+  },
+  "goggles_logic_12": {
+    "part_id": "goggles_logic_12",
+    "layer": "eyewear",
+    "name_zh": "五宮放大鏡",
+    "name_ivs": "五宮放大鏡",
+    "asset_path": "parts/goggles_logic_12.svg",
+    "unlock_stage_id": "stg_logic_grid5_easy_12"
+  },
+  "hat_logic_13": {
+    "part_id": "hat_logic_13",
+    "layer": "headgear",
+    "name_zh": "乘法探索帽",
+    "name_ivs": "乘法探索帽",
+    "asset_path": "parts/hat_logic_13.svg",
+    "unlock_stage_id": "stg_logic_mathpath_13"
+  },
+  "cape_logic_14": {
+    "part_id": "cape_logic_14",
+    "layer": "cape_back",
+    "name_zh": "繞道風行披",
+    "name_ivs": "繞道風行󠇡披",
+    "asset_path": "parts/cape_logic_14.svg",
+    "unlock_stage_id": "stg_logic_grid5_block_14"
+  },
+  "vest_logic_15": {
+    "part_id": "vest_logic_15",
+    "layer": "uniform_body",
+    "name_zh": "三層領航服",
+    "name_ivs": "三層領航服",
+    "asset_path": "parts/vest_logic_15.svg",
+    "unlock_stage_id": "stg_logic_mathpath_15"
+  },
+  "frame_logic_16": {
+    "part_id": "frame_logic_16",
+    "layer": "vehicle_frame",
+    "name_zh": "六宮探索號",
+    "name_ivs": "六宮探索號",
+    "asset_path": "parts/frame_logic_16.svg",
+    "unlock_stage_id": "stg_logic_grid6_easy_16"
+  },
+  "badge_logic_17": {
+    "part_id": "badge_logic_17",
+    "layer": "chest_badge",
+    "name_zh": "四算銀星章",
+    "name_ivs": "四算銀星章",
+    "asset_path": "parts/badge_logic_17.svg",
+    "unlock_stage_id": "stg_logic_mathpath_17"
+  },
+  "hat_logic_18": {
+    "part_id": "hat_logic_18",
+    "layer": "headgear",
+    "name_zh": "六宮大師帽",
+    "name_ivs": "六宮大師帽",
+    "asset_path": "parts/hat_logic_18.svg",
+    "unlock_stage_id": "stg_logic_grid6_block_18"
+  },
+  "cape_logic_19": {
+    "part_id": "cape_logic_19",
+    "layer": "cape_back",
+    "name_zh": "路線極光披",
+    "name_ivs": "路線極光披",
+    "asset_path": "parts/cape_logic_19.svg",
+    "unlock_stage_id": "stg_logic_mathpath_19"
+  },
+  "badge_logic_master_20": {
+    "part_id": "badge_logic_master_20",
+    "layer": "chest_badge",
+    "name_zh": "極光大師徽",
+    "name_ivs": "極光大師徽",
+    "asset_path": "parts/badge_logic_master_20.svg",
+    "unlock_stage_id": "stg_logic_master_20"
+  },
+  "frame_logic_master_20": {
+    "part_id": "frame_logic_master_20",
+    "layer": "vehicle_frame",
+    "name_zh": "極光飛翔號",
+    "name_ivs": "極光飛翔號",
+    "asset_path": "parts/frame_logic_master_20.svg",
+    "unlock_stage_id": "stg_logic_master_20"
   }
 }

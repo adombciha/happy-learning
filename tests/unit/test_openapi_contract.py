@@ -343,6 +343,43 @@ def test_openapi_contract_exports_and_validates_m1_responses(client: TestClient)
         }
     )
     assert grid_p.grid_size == 3
+    assert grid_p.focus_mode == "none"
+
+    from app.schemas import MathPathPayload
+
+    grid_6_p = RuleGridPayload.model_validate(
+        {
+            "grid_size": 6,
+            "subgrid_shape": [2, 3],
+            "focus_mode": "zone_zoom",
+            "symbol_set": ["a", "b", "c", "d", "e", "f"],
+            "given_cells": [],
+            "blocked_cells": [],
+            "solution_grid": [["a"] * 6 for _ in range(6)],
+            "optimal_steps": 6,
+        }
+    )
+    assert grid_6_p.grid_size == 6
+    assert grid_6_p.focus_mode == "zone_zoom"
+
+    mp_p = MathPathPayload.model_validate(
+        {
+            "start_value": 4,
+            "boss_target": 20,
+            "layers": [
+                [
+                    {"node_id": "a1", "op": "add", "operand": 4, "label": "＋4"},
+                    {"node_id": "a2", "op": "sub", "operand": 1, "label": "－1"},
+                ],
+                [
+                    {"node_id": "b1", "op": "mul", "operand": 3, "label": "×3"},
+                    {"node_id": "b2", "op": "add", "operand": 5, "label": "＋5"},
+                ],
+            ],
+            "optimal_steps": 2,
+        }
+    )
+    assert mp_p.boss_target == 20
 
     # Verify solution_grid never appears in serialized session/encounter payloads
     for resp_obj in (sess, enc, att):

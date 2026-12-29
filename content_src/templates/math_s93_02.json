@@ -1,0 +1,59 @@
+{
+  "template_id": "math_s93_02",
+  "pool_id": "pool_s93_02",
+  "concept_id": "g3_frac_pie_small",
+  "interaction_type": "fraction_v1",
+  "mode": "compare",
+  "layout_frame": "fraction_pie_v1",
+  "min_pool_k": 6,
+  "partner_id": "eco_green",
+  "partner_callsign": "Eco Cat",
+  "item_id": "pizza",
+  "panel_templates": [
+    {
+      "en": "Eco Cat serves two snacks.",
+      "zh_plain": "兩盤點心平分幾等份？",
+      "zh_ivs": "兩盤點心平分幾等份？"
+    },
+    {
+      "en": "Compare which shaded part is smaller.",
+      "zh_plain": "比一比看哪個更小呀？",
+      "zh_ivs": "比一比看哪個更小呀？"
+    }
+  ],
+  "payload_en_template": "Compare {frac_en} and {cfrac_en}, which is {goal_en}?",
+  "payload_zh_template": "比較{frac_zh}和{cfrac_zh}，哪一個{goal_zh}？",
+  "cases": [
+    {
+      "numerator": 2,
+      "compare_numerator": 1,
+      "denominator": 3
+    },
+    {
+      "numerator": 3,
+      "compare_numerator": 1,
+      "denominator": 4
+    },
+    {
+      "numerator": 3,
+      "compare_numerator": 2,
+      "denominator": 4
+    },
+    {
+      "numerator": 2,
+      "compare_numerator": 1,
+      "denominator": 4
+    },
+    {
+      "numerator": 3,
+      "compare_numerator": 1,
+      "denominator": 3
+    },
+    {
+      "numerator": 4,
+      "compare_numerator": 3,
+      "denominator": 4
+    }
+  ],
+  "compare_goal": "smaller"
+}

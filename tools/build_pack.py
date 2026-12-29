@@ -120,6 +120,8 @@ def build_content_pack(
     tts_model: str | None = None,
     tts_voice: str | None = None,
     prompt_version: str | None = None,
+    tts_api_version: str | None = None,
+    tts_delay_sec: float | None = None,
 ) -> dict[str, Any]:
     """Build an immutable content pack and atomically update active_pack.json."""
     _validate_version_tag(version)
@@ -154,6 +156,8 @@ def build_content_pack(
             model=tts_model,
             voice=tts_voice,
             prompt_version=prompt_version,
+            api_version=tts_api_version,
+            delay_sec=tts_delay_sec,
         )
         _atomic_write_json(staging_dir / "audio_manifest.json", audio_manifest)
 
@@ -269,6 +273,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--tts-model", type=str, default=None)
     parser.add_argument("--tts-voice", type=str, default=None)
     parser.add_argument("--prompt-version", type=str, default=None)
+    parser.add_argument("--tts-api-version", type=str, default=None)
+    parser.add_argument("--tts-delay-sec", type=float, default=None)
     return parser
 
 
@@ -295,6 +301,8 @@ def main(argv: list[str] | None = None) -> int:
         tts_model=args.tts_model,
         tts_voice=args.tts_voice,
         prompt_version=args.prompt_version,
+        tts_api_version=args.tts_api_version,
+        tts_delay_sec=args.tts_delay_sec,
     )
     print(json.dumps({"status": "ok", "action": "build", **result}, indent=2))
     return 0

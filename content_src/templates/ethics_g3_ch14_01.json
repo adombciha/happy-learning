@@ -1,0 +1,194 @@
+{
+  "template_id": "ethics_g3_ch14_01",
+  "pool_id": "pool_ethics_g3_ch14_01",
+  "concept_id": "ethics_g3_calm_mistake",
+  "interaction_type": "micro_comic_v1",
+  "variants": [
+    {
+      "variant_id": "v_ethics_g3_ch14_01_001",
+      "pool_id": "pool_ethics_g3_ch14_01",
+      "active": true,
+      "story_panels": [
+        {
+          "partner_id": "sky_pink",
+          "item_id": "star",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_ethics_g3_ch14_01_p1",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Sky Cat makes a small error.",
+              "zh_tw": {
+                "plain": "算題時不小心算掉啦。",
+                "ivs": "算題時不小心算掉啦。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "sky_pink",
+          "item_id": "clock",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_ethics_g3_ch14_01_p2",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Feels a little frustrated.",
+              "zh_tw": {
+                "plain": "心裡有點急急忙忙的。",
+                "ivs": "心裡有點急急忙忙的。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "sky_pink",
+          "item_id": "ribbon",
+          "count": 1,
+          "cue": {
+            "cue_role": "prompt",
+            "audio": {
+              "asset_id": "aud_ethics_g3_ch14_01_p3",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "What helps calm down?",
+              "zh_tw": {
+                "plain": "怎麼樣可以靜下心呢？",
+                "ivs": "怎麼樣可以靜下心呢？"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        }
+      ],
+      "payload": {
+        "panels": [
+          {
+            "partner_id": "sky_pink",
+            "item_id": "star",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_ethics_g3_ch14_01_p1",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Sky Cat makes a small error.",
+                "zh_tw": {
+                  "plain": "算題時不小心算掉啦。",
+                  "ivs": "算題時不小心算掉啦。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "sky_pink",
+            "item_id": "clock",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_ethics_g3_ch14_01_p2",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Feels a little frustrated.",
+                "zh_tw": {
+                  "plain": "心裡有點急急忙忙的。",
+                  "ivs": "心裡有點急急忙忙的。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "sky_pink",
+            "item_id": "ribbon",
+            "count": 1,
+            "cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_ethics_g3_ch14_01_p3",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "What helps calm down?",
+                "zh_tw": {
+                  "plain": "怎麼樣可以靜下心呢？",
+                  "ivs": "怎麼樣可以靜下心呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          }
+        ],
+        "question_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_ethics_g3_ch14_01_q",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the calm recovery way.",
+            "zh_tw": {
+              "plain": "選哪個方法能冷靜呢？",
+              "ivs": "選哪個方法能冷靜呢？"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "options": [
+          {
+            "option_id": "opt_breathe_retry",
+            "label_en": "Breathe deeply and check",
+            "label_zh": "深呼吸慢慢再算一次",
+            "label_ivs": "深呼吸慢慢再算一次",
+            "icon_item_id": "clock"
+          },
+          {
+            "option_id": "opt_shout_quit",
+            "label_en": "Get angry and stop trying",
+            "label_zh": "生氣丟開不再試一次",
+            "label_ivs": "生氣丟開不再試一次",
+            "icon_item_id": "cone"
+          }
+        ],
+        "correct_option_id": "opt_breathe_retry",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_ethics_g3_ch14_01_c",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Calm minds find smart answers!",
+            "zh_tw": {
+              "plain": "冷靜思考就能找出來！",
+              "ivs": "冷靜思考就能找出來！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

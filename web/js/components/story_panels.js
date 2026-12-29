@@ -65,7 +65,7 @@ export function renderStoryPanels(
             <article class="mq-story-panel" data-panel-idx="${idx}" data-testid="story-panel-${idx}">
               <div class="mq-story-visual">
                 <div class="mq-row" style="justify-content:center;gap:10px;">
-                  <img src="${esc(charUrl)}" alt="${esc(charMeta.display_name || panel.partner_id)}" width="58" height="58" />
+                  <img class="mq-story-cat-avatar" src="${esc(charUrl)}" alt="${esc(charMeta.display_name || panel.partner_id)}" width="58" height="58" />
                   ${
                     hideCountPill
                       ? ""

@@ -78,5 +78,85 @@
     "name_ivs": "稜鏡守護機",
     "hp_max": 4,
     "asset_path": "bosses/boss_prism_guardian_mech.svg"
+  },
+  "boss_cascade_carry_mech": {
+    "boss_id": "boss_cascade_carry_mech",
+    "stage_id": "stg_g3_boss_c11_055",
+    "name_zh": "連進發電怪",
+    "name_ivs": "連進發電怪",
+    "hp_max": 4,
+    "asset_path": "bosses/boss_cascade_carry_mech.svg"
+  },
+  "boss_borrow_block_mech": {
+    "boss_id": "boss_borrow_block_mech",
+    "stage_id": "stg_g3_boss_c12_060",
+    "name_zh": "退位方塊怪",
+    "name_ivs": "退位方塊怪",
+    "hp_max": 4,
+    "asset_path": "bosses/boss_borrow_block_mech.svg"
+  },
+  "boss_array_grid_mech": {
+    "boss_id": "boss_array_grid_mech",
+    "stage_id": "stg_g3_boss_c13_065",
+    "name_zh": "方陣魔王機",
+    "name_ivs": "方陣魔王機",
+    "hp_max": 4,
+    "asset_path": "bosses/boss_array_grid_mech.svg"
+  },
+  "boss_twostep_gear_mech": {
+    "boss_id": "boss_twostep_gear_mech",
+    "stage_id": "stg_g3_boss_c14_070",
+    "name_zh": "兩步機械怪",
+    "name_ivs": "兩步機械怪",
+    "hp_max": 4,
+    "asset_path": "bosses/boss_twostep_gear_mech.svg"
+  },
+  "boss_remainder_bot": {
+    "boss_id": "boss_remainder_bot",
+    "stage_id": "stg_g3_boss_c15_075",
+    "name_zh": "餘數機器怪",
+    "name_ivs": "餘數機器怪",
+    "hp_max": 4,
+    "asset_path": "bosses/boss_remainder_bot.svg"
+  },
+  "boss_vault_counter_mech": {
+    "boss_id": "boss_vault_counter_mech",
+    "stage_id": "stg_g3_boss_c16_080",
+    "name_zh": "金庫大怪獸",
+    "name_ivs": "金庫大怪獸",
+    "hp_max": 4,
+    "asset_path": "bosses/boss_vault_counter_mech.svg"
+  },
+  "boss_gauge_titan_mech": {
+    "boss_id": "boss_gauge_titan_mech",
+    "stage_id": "stg_g3_boss_c17_085",
+    "name_zh": "長尺大大人",
+    "name_ivs": "長尺大大人",
+    "hp_max": 4,
+    "asset_path": "bosses/boss_gauge_titan_mech.svg"
+  },
+  "boss_chrono_gear_mech": {
+    "boss_id": "boss_chrono_gear_mech",
+    "stage_id": "stg_g3_boss_c18_090",
+    "name_zh": "時光時鐘怪",
+    "name_ivs": "時光時鐘怪",
+    "hp_max": 4,
+    "asset_path": "bosses/boss_chrono_gear_mech.svg"
+  },
+  "boss_fraction_mirror_mech": {
+    "boss_id": "boss_fraction_mirror_mech",
+    "stage_id": "stg_g3_boss_c19_095",
+    "name_zh": "分數魔鏡怪",
+    "name_ivs": "分數魔鏡怪",
+    "hp_max": 4,
+    "asset_path": "bosses/boss_fraction_mirror_mech.svg"
+  },
+  "boss_grand_aurora_mech": {
+    "boss_id": "boss_grand_aurora_mech",
+    "stage_id": "stg_math_boss_g3_final_100",
+    "name_zh": "極光守護機",
+    "name_ivs": "極光守護機",
+    "hp_max": 4,
+    "asset_path": "bosses/boss_grand_aurora_mech.svg"
   }
 }

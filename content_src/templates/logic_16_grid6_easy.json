@@ -1,0 +1,2573 @@
+{
+  "template_id": "logic_16_grid6_easy",
+  "pool_id": "pool_logic_16_01",
+  "concept_id": "logic_grid_6x6_zone",
+  "interaction_type": "rule_grid_v1",
+  "variants": [
+    {
+      "variant_id": "v_logic_16_grid6_easy_001",
+      "pool_id": "pool_logic_16_01",
+      "active": true,
+      "story_panels": [],
+      "payload": {
+        "grid_size": 6,
+        "subgrid_shape": [
+          2,
+          3
+        ],
+        "focus_mode": "zone_zoom",
+        "symbol_set": [
+          "fish",
+          "apple",
+          "star",
+          "bell",
+          "leaf",
+          "cookie"
+        ],
+        "given_cells": [
+          {
+            "row": 0,
+            "col": 1,
+            "symbol": "apple"
+          },
+          {
+            "row": 0,
+            "col": 2,
+            "symbol": "star"
+          },
+          {
+            "row": 0,
+            "col": 3,
+            "symbol": "bell"
+          },
+          {
+            "row": 0,
+            "col": 4,
+            "symbol": "leaf"
+          },
+          {
+            "row": 0,
+            "col": 5,
+            "symbol": "cookie"
+          },
+          {
+            "row": 1,
+            "col": 0,
+            "symbol": "bell"
+          },
+          {
+            "row": 1,
+            "col": 1,
+            "symbol": "leaf"
+          },
+          {
+            "row": 1,
+            "col": 2,
+            "symbol": "cookie"
+          },
+          {
+            "row": 1,
+            "col": 4,
+            "symbol": "apple"
+          },
+          {
+            "row": 1,
+            "col": 5,
+            "symbol": "star"
+          },
+          {
+            "row": 2,
+            "col": 0,
+            "symbol": "apple"
+          },
+          {
+            "row": 2,
+            "col": 2,
+            "symbol": "bell"
+          },
+          {
+            "row": 2,
+            "col": 3,
+            "symbol": "leaf"
+          },
+          {
+            "row": 2,
+            "col": 4,
+            "symbol": "cookie"
+          },
+          {
+            "row": 2,
+            "col": 5,
+            "symbol": "fish"
+          },
+          {
+            "row": 3,
+            "col": 0,
+            "symbol": "leaf"
+          },
+          {
+            "row": 3,
+            "col": 1,
+            "symbol": "cookie"
+          },
+          {
+            "row": 3,
+            "col": 2,
+            "symbol": "fish"
+          },
+          {
+            "row": 3,
+            "col": 3,
+            "symbol": "apple"
+          },
+          {
+            "row": 3,
+            "col": 5,
+            "symbol": "bell"
+          },
+          {
+            "row": 4,
+            "col": 0,
+            "symbol": "star"
+          },
+          {
+            "row": 4,
+            "col": 1,
+            "symbol": "bell"
+          },
+          {
+            "row": 4,
+            "col": 3,
+            "symbol": "cookie"
+          },
+          {
+            "row": 4,
+            "col": 4,
+            "symbol": "fish"
+          },
+          {
+            "row": 4,
+            "col": 5,
+            "symbol": "apple"
+          },
+          {
+            "row": 5,
+            "col": 0,
+            "symbol": "cookie"
+          },
+          {
+            "row": 5,
+            "col": 1,
+            "symbol": "fish"
+          },
+          {
+            "row": 5,
+            "col": 2,
+            "symbol": "apple"
+          },
+          {
+            "row": 5,
+            "col": 3,
+            "symbol": "star"
+          },
+          {
+            "row": 5,
+            "col": 4,
+            "symbol": "bell"
+          },
+          {
+            "row": 5,
+            "col": 5,
+            "symbol": "leaf"
+          }
+        ],
+        "blocked_cells": [],
+        "solution_grid": [
+          [
+            "fish",
+            "apple",
+            "star",
+            "bell",
+            "leaf",
+            "cookie"
+          ],
+          [
+            "bell",
+            "leaf",
+            "cookie",
+            "fish",
+            "apple",
+            "star"
+          ],
+          [
+            "apple",
+            "star",
+            "bell",
+            "leaf",
+            "cookie",
+            "fish"
+          ],
+          [
+            "leaf",
+            "cookie",
+            "fish",
+            "apple",
+            "star",
+            "bell"
+          ],
+          [
+            "star",
+            "bell",
+            "leaf",
+            "cookie",
+            "fish",
+            "apple"
+          ],
+          [
+            "cookie",
+            "fish",
+            "apple",
+            "star",
+            "bell",
+            "leaf"
+          ]
+        ],
+        "optimal_steps": 5,
+        "rule_badge_ids": [
+          "badge_row_dup",
+          "badge_col_dup",
+          "badge_given_locked",
+          "badge_box_dup"
+        ],
+        "rule_check_templates": [
+          {
+            "check_id": "chk_row_dup",
+            "rule_id": "RULE_ROW_DUP",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_row_dup",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which row has no duplicates?",
+                "zh_tw": {
+                  "plain": "哪一橫行沒有重複呢？",
+                  "ivs": "哪一橫行󠇡沒有重󠇡複呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_row_ok",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "row",
+                  "items": [
+                    "fish",
+                    "apple",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_row_bad",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "row",
+                  "items": [
+                    "fish",
+                    "fish",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_col_dup",
+            "rule_id": "RULE_COL_DUP",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_col_dup",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which column has no duplicates?",
+                "zh_tw": {
+                  "plain": "哪一直行沒有重複呢？",
+                  "ivs": "哪一直行󠇡沒有重󠇡複呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_col_ok",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "col",
+                  "items": [
+                    "fish",
+                    "apple",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_col_bad",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "col",
+                  "items": [
+                    "fish",
+                    "fish",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_given_locked",
+            "rule_id": "RULE_GIVEN_LOCKED",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_given_locked",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which cell can we change?",
+                "zh_tw": {
+                  "plain": "哪一格可以放新圖案？",
+                  "ivs": "哪一格可以放新圖案？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_empty",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "cell_kind": "empty",
+                  "symbol": "fish"
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_locked",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "cell_kind": "locked",
+                  "symbol": "fish"
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_box_dup",
+            "rule_id": "RULE_BOX_DUP",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_box_dup",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which box has no duplicates?",
+                "zh_tw": {
+                  "plain": "哪一小區沒有重複呢？",
+                  "ivs": "哪一小區沒有重󠇡複呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_box_ok",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "box",
+                  "items": [
+                    "fish",
+                    "apple",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_box_bad",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "box",
+                  "items": [
+                    "fish",
+                    "fish",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": false
+              }
+            ]
+          }
+        ],
+        "onboarding_cues": []
+      }
+    },
+    {
+      "variant_id": "v_logic_16_grid6_easy_002",
+      "pool_id": "pool_logic_16_01",
+      "active": true,
+      "story_panels": [],
+      "payload": {
+        "grid_size": 6,
+        "subgrid_shape": [
+          2,
+          3
+        ],
+        "focus_mode": "zone_zoom",
+        "symbol_set": [
+          "fish",
+          "apple",
+          "star",
+          "bell",
+          "leaf",
+          "cookie"
+        ],
+        "given_cells": [
+          {
+            "row": 0,
+            "col": 0,
+            "symbol": "cookie"
+          },
+          {
+            "row": 0,
+            "col": 1,
+            "symbol": "leaf"
+          },
+          {
+            "row": 0,
+            "col": 3,
+            "symbol": "apple"
+          },
+          {
+            "row": 0,
+            "col": 4,
+            "symbol": "star"
+          },
+          {
+            "row": 0,
+            "col": 5,
+            "symbol": "bell"
+          },
+          {
+            "row": 1,
+            "col": 0,
+            "symbol": "star"
+          },
+          {
+            "row": 1,
+            "col": 1,
+            "symbol": "apple"
+          },
+          {
+            "row": 1,
+            "col": 2,
+            "symbol": "bell"
+          },
+          {
+            "row": 1,
+            "col": 3,
+            "symbol": "leaf"
+          },
+          {
+            "row": 1,
+            "col": 4,
+            "symbol": "cookie"
+          },
+          {
+            "row": 2,
+            "col": 0,
+            "symbol": "bell"
+          },
+          {
+            "row": 2,
+            "col": 1,
+            "symbol": "star"
+          },
+          {
+            "row": 2,
+            "col": 2,
+            "symbol": "leaf"
+          },
+          {
+            "row": 2,
+            "col": 4,
+            "symbol": "fish"
+          },
+          {
+            "row": 2,
+            "col": 5,
+            "symbol": "apple"
+          },
+          {
+            "row": 3,
+            "col": 1,
+            "symbol": "cookie"
+          },
+          {
+            "row": 3,
+            "col": 2,
+            "symbol": "apple"
+          },
+          {
+            "row": 3,
+            "col": 3,
+            "symbol": "star"
+          },
+          {
+            "row": 3,
+            "col": 4,
+            "symbol": "bell"
+          },
+          {
+            "row": 3,
+            "col": 5,
+            "symbol": "leaf"
+          },
+          {
+            "row": 4,
+            "col": 0,
+            "symbol": "leaf"
+          },
+          {
+            "row": 4,
+            "col": 1,
+            "symbol": "bell"
+          },
+          {
+            "row": 4,
+            "col": 2,
+            "symbol": "cookie"
+          },
+          {
+            "row": 4,
+            "col": 3,
+            "symbol": "fish"
+          },
+          {
+            "row": 4,
+            "col": 5,
+            "symbol": "star"
+          },
+          {
+            "row": 5,
+            "col": 0,
+            "symbol": "apple"
+          },
+          {
+            "row": 5,
+            "col": 2,
+            "symbol": "star"
+          },
+          {
+            "row": 5,
+            "col": 3,
+            "symbol": "bell"
+          },
+          {
+            "row": 5,
+            "col": 4,
+            "symbol": "leaf"
+          },
+          {
+            "row": 5,
+            "col": 5,
+            "symbol": "cookie"
+          }
+        ],
+        "blocked_cells": [],
+        "solution_grid": [
+          [
+            "cookie",
+            "leaf",
+            "fish",
+            "apple",
+            "star",
+            "bell"
+          ],
+          [
+            "star",
+            "apple",
+            "bell",
+            "leaf",
+            "cookie",
+            "fish"
+          ],
+          [
+            "bell",
+            "star",
+            "leaf",
+            "cookie",
+            "fish",
+            "apple"
+          ],
+          [
+            "fish",
+            "cookie",
+            "apple",
+            "star",
+            "bell",
+            "leaf"
+          ],
+          [
+            "leaf",
+            "bell",
+            "cookie",
+            "fish",
+            "apple",
+            "star"
+          ],
+          [
+            "apple",
+            "fish",
+            "star",
+            "bell",
+            "leaf",
+            "cookie"
+          ]
+        ],
+        "optimal_steps": 6,
+        "rule_badge_ids": [
+          "badge_row_dup",
+          "badge_col_dup",
+          "badge_given_locked",
+          "badge_box_dup"
+        ],
+        "rule_check_templates": [
+          {
+            "check_id": "chk_row_dup",
+            "rule_id": "RULE_ROW_DUP",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_row_dup",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which row has no duplicates?",
+                "zh_tw": {
+                  "plain": "哪一橫行沒有重複呢？",
+                  "ivs": "哪一橫行󠇡沒有重󠇡複呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_row_ok",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "row",
+                  "items": [
+                    "fish",
+                    "apple",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_row_bad",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "row",
+                  "items": [
+                    "fish",
+                    "fish",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_col_dup",
+            "rule_id": "RULE_COL_DUP",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_col_dup",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which column has no duplicates?",
+                "zh_tw": {
+                  "plain": "哪一直行沒有重複呢？",
+                  "ivs": "哪一直行󠇡沒有重󠇡複呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_col_ok",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "col",
+                  "items": [
+                    "fish",
+                    "apple",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_col_bad",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "col",
+                  "items": [
+                    "fish",
+                    "fish",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_given_locked",
+            "rule_id": "RULE_GIVEN_LOCKED",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_given_locked",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which cell can we change?",
+                "zh_tw": {
+                  "plain": "哪一格可以放新圖案？",
+                  "ivs": "哪一格可以放新圖案？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_empty",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "cell_kind": "empty",
+                  "symbol": "fish"
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_locked",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "cell_kind": "locked",
+                  "symbol": "fish"
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_box_dup",
+            "rule_id": "RULE_BOX_DUP",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_box_dup",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which box has no duplicates?",
+                "zh_tw": {
+                  "plain": "哪一小區沒有重複呢？",
+                  "ivs": "哪一小區沒有重󠇡複呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_box_ok",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "box",
+                  "items": [
+                    "fish",
+                    "apple",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_box_bad",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "box",
+                  "items": [
+                    "fish",
+                    "fish",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": false
+              }
+            ]
+          }
+        ],
+        "onboarding_cues": []
+      }
+    },
+    {
+      "variant_id": "v_logic_16_grid6_easy_003",
+      "pool_id": "pool_logic_16_01",
+      "active": true,
+      "story_panels": [],
+      "payload": {
+        "grid_size": 6,
+        "subgrid_shape": [
+          2,
+          3
+        ],
+        "focus_mode": "zone_zoom",
+        "symbol_set": [
+          "fish",
+          "apple",
+          "star",
+          "bell",
+          "leaf",
+          "cookie"
+        ],
+        "given_cells": [
+          {
+            "row": 0,
+            "col": 0,
+            "symbol": "star"
+          },
+          {
+            "row": 0,
+            "col": 1,
+            "symbol": "bell"
+          },
+          {
+            "row": 0,
+            "col": 2,
+            "symbol": "leaf"
+          },
+          {
+            "row": 0,
+            "col": 3,
+            "symbol": "apple"
+          },
+          {
+            "row": 0,
+            "col": 4,
+            "symbol": "fish"
+          },
+          {
+            "row": 1,
+            "col": 0,
+            "symbol": "cookie"
+          },
+          {
+            "row": 1,
+            "col": 2,
+            "symbol": "apple"
+          },
+          {
+            "row": 1,
+            "col": 3,
+            "symbol": "leaf"
+          },
+          {
+            "row": 1,
+            "col": 4,
+            "symbol": "bell"
+          },
+          {
+            "row": 1,
+            "col": 5,
+            "symbol": "star"
+          },
+          {
+            "row": 2,
+            "col": 0,
+            "symbol": "fish"
+          },
+          {
+            "row": 2,
+            "col": 1,
+            "symbol": "apple"
+          },
+          {
+            "row": 2,
+            "col": 2,
+            "symbol": "star"
+          },
+          {
+            "row": 2,
+            "col": 3,
+            "symbol": "cookie"
+          },
+          {
+            "row": 2,
+            "col": 5,
+            "symbol": "bell"
+          },
+          {
+            "row": 3,
+            "col": 0,
+            "symbol": "bell"
+          },
+          {
+            "row": 3,
+            "col": 1,
+            "symbol": "leaf"
+          },
+          {
+            "row": 3,
+            "col": 3,
+            "symbol": "star"
+          },
+          {
+            "row": 3,
+            "col": 4,
+            "symbol": "apple"
+          },
+          {
+            "row": 3,
+            "col": 5,
+            "symbol": "fish"
+          },
+          {
+            "row": 4,
+            "col": 0,
+            "symbol": "leaf"
+          },
+          {
+            "row": 4,
+            "col": 1,
+            "symbol": "cookie"
+          },
+          {
+            "row": 4,
+            "col": 2,
+            "symbol": "fish"
+          },
+          {
+            "row": 4,
+            "col": 3,
+            "symbol": "bell"
+          },
+          {
+            "row": 4,
+            "col": 4,
+            "symbol": "star"
+          },
+          {
+            "row": 4,
+            "col": 5,
+            "symbol": "apple"
+          },
+          {
+            "row": 5,
+            "col": 1,
+            "symbol": "star"
+          },
+          {
+            "row": 5,
+            "col": 2,
+            "symbol": "bell"
+          },
+          {
+            "row": 5,
+            "col": 3,
+            "symbol": "fish"
+          },
+          {
+            "row": 5,
+            "col": 4,
+            "symbol": "cookie"
+          },
+          {
+            "row": 5,
+            "col": 5,
+            "symbol": "leaf"
+          }
+        ],
+        "blocked_cells": [],
+        "solution_grid": [
+          [
+            "star",
+            "bell",
+            "leaf",
+            "apple",
+            "fish",
+            "cookie"
+          ],
+          [
+            "cookie",
+            "fish",
+            "apple",
+            "leaf",
+            "bell",
+            "star"
+          ],
+          [
+            "fish",
+            "apple",
+            "star",
+            "cookie",
+            "leaf",
+            "bell"
+          ],
+          [
+            "bell",
+            "leaf",
+            "cookie",
+            "star",
+            "apple",
+            "fish"
+          ],
+          [
+            "leaf",
+            "cookie",
+            "fish",
+            "bell",
+            "star",
+            "apple"
+          ],
+          [
+            "apple",
+            "star",
+            "bell",
+            "fish",
+            "cookie",
+            "leaf"
+          ]
+        ],
+        "optimal_steps": 5,
+        "rule_badge_ids": [
+          "badge_row_dup",
+          "badge_col_dup",
+          "badge_given_locked",
+          "badge_box_dup"
+        ],
+        "rule_check_templates": [
+          {
+            "check_id": "chk_row_dup",
+            "rule_id": "RULE_ROW_DUP",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_row_dup",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which row has no duplicates?",
+                "zh_tw": {
+                  "plain": "哪一橫行沒有重複呢？",
+                  "ivs": "哪一橫行󠇡沒有重󠇡複呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_row_ok",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "row",
+                  "items": [
+                    "fish",
+                    "apple",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_row_bad",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "row",
+                  "items": [
+                    "fish",
+                    "fish",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_col_dup",
+            "rule_id": "RULE_COL_DUP",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_col_dup",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which column has no duplicates?",
+                "zh_tw": {
+                  "plain": "哪一直行沒有重複呢？",
+                  "ivs": "哪一直行󠇡沒有重󠇡複呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_col_ok",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "col",
+                  "items": [
+                    "fish",
+                    "apple",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_col_bad",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "col",
+                  "items": [
+                    "fish",
+                    "fish",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_given_locked",
+            "rule_id": "RULE_GIVEN_LOCKED",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_given_locked",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which cell can we change?",
+                "zh_tw": {
+                  "plain": "哪一格可以放新圖案？",
+                  "ivs": "哪一格可以放新圖案？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_empty",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "cell_kind": "empty",
+                  "symbol": "fish"
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_locked",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "cell_kind": "locked",
+                  "symbol": "fish"
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_box_dup",
+            "rule_id": "RULE_BOX_DUP",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_box_dup",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which box has no duplicates?",
+                "zh_tw": {
+                  "plain": "哪一小區沒有重複呢？",
+                  "ivs": "哪一小區沒有重󠇡複呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_box_ok",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "box",
+                  "items": [
+                    "fish",
+                    "apple",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_box_bad",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "box",
+                  "items": [
+                    "fish",
+                    "fish",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": false
+              }
+            ]
+          }
+        ],
+        "onboarding_cues": []
+      }
+    },
+    {
+      "variant_id": "v_logic_16_grid6_easy_004",
+      "pool_id": "pool_logic_16_01",
+      "active": true,
+      "story_panels": [],
+      "payload": {
+        "grid_size": 6,
+        "subgrid_shape": [
+          2,
+          3
+        ],
+        "focus_mode": "zone_zoom",
+        "symbol_set": [
+          "fish",
+          "apple",
+          "star",
+          "bell",
+          "leaf",
+          "cookie"
+        ],
+        "given_cells": [
+          {
+            "row": 0,
+            "col": 0,
+            "symbol": "fish"
+          },
+          {
+            "row": 0,
+            "col": 2,
+            "symbol": "star"
+          },
+          {
+            "row": 0,
+            "col": 3,
+            "symbol": "bell"
+          },
+          {
+            "row": 0,
+            "col": 4,
+            "symbol": "leaf"
+          },
+          {
+            "row": 0,
+            "col": 5,
+            "symbol": "cookie"
+          },
+          {
+            "row": 1,
+            "col": 0,
+            "symbol": "bell"
+          },
+          {
+            "row": 1,
+            "col": 1,
+            "symbol": "leaf"
+          },
+          {
+            "row": 1,
+            "col": 2,
+            "symbol": "cookie"
+          },
+          {
+            "row": 1,
+            "col": 3,
+            "symbol": "fish"
+          },
+          {
+            "row": 1,
+            "col": 5,
+            "symbol": "star"
+          },
+          {
+            "row": 2,
+            "col": 1,
+            "symbol": "star"
+          },
+          {
+            "row": 2,
+            "col": 2,
+            "symbol": "bell"
+          },
+          {
+            "row": 2,
+            "col": 3,
+            "symbol": "leaf"
+          },
+          {
+            "row": 2,
+            "col": 4,
+            "symbol": "cookie"
+          },
+          {
+            "row": 2,
+            "col": 5,
+            "symbol": "fish"
+          },
+          {
+            "row": 3,
+            "col": 0,
+            "symbol": "leaf"
+          },
+          {
+            "row": 3,
+            "col": 1,
+            "symbol": "cookie"
+          },
+          {
+            "row": 3,
+            "col": 2,
+            "symbol": "fish"
+          },
+          {
+            "row": 3,
+            "col": 3,
+            "symbol": "apple"
+          },
+          {
+            "row": 3,
+            "col": 4,
+            "symbol": "star"
+          },
+          {
+            "row": 4,
+            "col": 0,
+            "symbol": "cookie"
+          },
+          {
+            "row": 4,
+            "col": 1,
+            "symbol": "fish"
+          },
+          {
+            "row": 4,
+            "col": 2,
+            "symbol": "apple"
+          },
+          {
+            "row": 4,
+            "col": 4,
+            "symbol": "bell"
+          },
+          {
+            "row": 4,
+            "col": 5,
+            "symbol": "leaf"
+          },
+          {
+            "row": 5,
+            "col": 0,
+            "symbol": "star"
+          },
+          {
+            "row": 5,
+            "col": 1,
+            "symbol": "bell"
+          },
+          {
+            "row": 5,
+            "col": 3,
+            "symbol": "cookie"
+          },
+          {
+            "row": 5,
+            "col": 4,
+            "symbol": "fish"
+          },
+          {
+            "row": 5,
+            "col": 5,
+            "symbol": "apple"
+          }
+        ],
+        "blocked_cells": [],
+        "solution_grid": [
+          [
+            "fish",
+            "apple",
+            "star",
+            "bell",
+            "leaf",
+            "cookie"
+          ],
+          [
+            "bell",
+            "leaf",
+            "cookie",
+            "fish",
+            "apple",
+            "star"
+          ],
+          [
+            "apple",
+            "star",
+            "bell",
+            "leaf",
+            "cookie",
+            "fish"
+          ],
+          [
+            "leaf",
+            "cookie",
+            "fish",
+            "apple",
+            "star",
+            "bell"
+          ],
+          [
+            "cookie",
+            "fish",
+            "apple",
+            "star",
+            "bell",
+            "leaf"
+          ],
+          [
+            "star",
+            "bell",
+            "leaf",
+            "cookie",
+            "fish",
+            "apple"
+          ]
+        ],
+        "optimal_steps": 6,
+        "rule_badge_ids": [
+          "badge_row_dup",
+          "badge_col_dup",
+          "badge_given_locked",
+          "badge_box_dup"
+        ],
+        "rule_check_templates": [
+          {
+            "check_id": "chk_row_dup",
+            "rule_id": "RULE_ROW_DUP",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_row_dup",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which row has no duplicates?",
+                "zh_tw": {
+                  "plain": "哪一橫行沒有重複呢？",
+                  "ivs": "哪一橫行󠇡沒有重󠇡複呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_row_ok",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "row",
+                  "items": [
+                    "fish",
+                    "apple",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_row_bad",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "row",
+                  "items": [
+                    "fish",
+                    "fish",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_col_dup",
+            "rule_id": "RULE_COL_DUP",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_col_dup",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which column has no duplicates?",
+                "zh_tw": {
+                  "plain": "哪一直行沒有重複呢？",
+                  "ivs": "哪一直行󠇡沒有重󠇡複呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_col_ok",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "col",
+                  "items": [
+                    "fish",
+                    "apple",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_col_bad",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "col",
+                  "items": [
+                    "fish",
+                    "fish",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_given_locked",
+            "rule_id": "RULE_GIVEN_LOCKED",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_given_locked",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which cell can we change?",
+                "zh_tw": {
+                  "plain": "哪一格可以放新圖案？",
+                  "ivs": "哪一格可以放新圖案？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_empty",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "cell_kind": "empty",
+                  "symbol": "fish"
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_locked",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "cell_kind": "locked",
+                  "symbol": "fish"
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_box_dup",
+            "rule_id": "RULE_BOX_DUP",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_box_dup",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which box has no duplicates?",
+                "zh_tw": {
+                  "plain": "哪一小區沒有重複呢？",
+                  "ivs": "哪一小區沒有重󠇡複呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_box_ok",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "box",
+                  "items": [
+                    "fish",
+                    "apple",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_box_bad",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "box",
+                  "items": [
+                    "fish",
+                    "fish",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": false
+              }
+            ]
+          }
+        ],
+        "onboarding_cues": []
+      }
+    },
+    {
+      "variant_id": "v_logic_16_grid6_easy_005",
+      "pool_id": "pool_logic_16_01",
+      "active": true,
+      "story_panels": [],
+      "payload": {
+        "grid_size": 6,
+        "subgrid_shape": [
+          2,
+          3
+        ],
+        "focus_mode": "zone_zoom",
+        "symbol_set": [
+          "fish",
+          "apple",
+          "star",
+          "bell",
+          "leaf",
+          "cookie"
+        ],
+        "given_cells": [
+          {
+            "row": 0,
+            "col": 0,
+            "symbol": "cookie"
+          },
+          {
+            "row": 0,
+            "col": 1,
+            "symbol": "fish"
+          },
+          {
+            "row": 0,
+            "col": 2,
+            "symbol": "apple"
+          },
+          {
+            "row": 0,
+            "col": 4,
+            "symbol": "bell"
+          },
+          {
+            "row": 0,
+            "col": 5,
+            "symbol": "leaf"
+          },
+          {
+            "row": 1,
+            "col": 1,
+            "symbol": "bell"
+          },
+          {
+            "row": 1,
+            "col": 2,
+            "symbol": "leaf"
+          },
+          {
+            "row": 1,
+            "col": 3,
+            "symbol": "cookie"
+          },
+          {
+            "row": 1,
+            "col": 4,
+            "symbol": "fish"
+          },
+          {
+            "row": 1,
+            "col": 5,
+            "symbol": "apple"
+          },
+          {
+            "row": 2,
+            "col": 0,
+            "symbol": "leaf"
+          },
+          {
+            "row": 2,
+            "col": 1,
+            "symbol": "cookie"
+          },
+          {
+            "row": 2,
+            "col": 2,
+            "symbol": "fish"
+          },
+          {
+            "row": 2,
+            "col": 3,
+            "symbol": "apple"
+          },
+          {
+            "row": 2,
+            "col": 4,
+            "symbol": "star"
+          },
+          {
+            "row": 3,
+            "col": 0,
+            "symbol": "apple"
+          },
+          {
+            "row": 3,
+            "col": 1,
+            "symbol": "star"
+          },
+          {
+            "row": 3,
+            "col": 2,
+            "symbol": "bell"
+          },
+          {
+            "row": 3,
+            "col": 3,
+            "symbol": "leaf"
+          },
+          {
+            "row": 3,
+            "col": 4,
+            "symbol": "cookie"
+          },
+          {
+            "row": 3,
+            "col": 5,
+            "symbol": "fish"
+          },
+          {
+            "row": 4,
+            "col": 0,
+            "symbol": "fish"
+          },
+          {
+            "row": 4,
+            "col": 2,
+            "symbol": "star"
+          },
+          {
+            "row": 4,
+            "col": 3,
+            "symbol": "bell"
+          },
+          {
+            "row": 4,
+            "col": 4,
+            "symbol": "leaf"
+          },
+          {
+            "row": 4,
+            "col": 5,
+            "symbol": "cookie"
+          },
+          {
+            "row": 5,
+            "col": 0,
+            "symbol": "bell"
+          },
+          {
+            "row": 5,
+            "col": 1,
+            "symbol": "leaf"
+          },
+          {
+            "row": 5,
+            "col": 2,
+            "symbol": "cookie"
+          },
+          {
+            "row": 5,
+            "col": 3,
+            "symbol": "fish"
+          },
+          {
+            "row": 5,
+            "col": 5,
+            "symbol": "star"
+          }
+        ],
+        "blocked_cells": [],
+        "solution_grid": [
+          [
+            "cookie",
+            "fish",
+            "apple",
+            "star",
+            "bell",
+            "leaf"
+          ],
+          [
+            "star",
+            "bell",
+            "leaf",
+            "cookie",
+            "fish",
+            "apple"
+          ],
+          [
+            "leaf",
+            "cookie",
+            "fish",
+            "apple",
+            "star",
+            "bell"
+          ],
+          [
+            "apple",
+            "star",
+            "bell",
+            "leaf",
+            "cookie",
+            "fish"
+          ],
+          [
+            "fish",
+            "apple",
+            "star",
+            "bell",
+            "leaf",
+            "cookie"
+          ],
+          [
+            "bell",
+            "leaf",
+            "cookie",
+            "fish",
+            "apple",
+            "star"
+          ]
+        ],
+        "optimal_steps": 5,
+        "rule_badge_ids": [
+          "badge_row_dup",
+          "badge_col_dup",
+          "badge_given_locked",
+          "badge_box_dup"
+        ],
+        "rule_check_templates": [
+          {
+            "check_id": "chk_row_dup",
+            "rule_id": "RULE_ROW_DUP",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_row_dup",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which row has no duplicates?",
+                "zh_tw": {
+                  "plain": "哪一橫行沒有重複呢？",
+                  "ivs": "哪一橫行󠇡沒有重󠇡複呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_row_ok",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "row",
+                  "items": [
+                    "fish",
+                    "apple",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_row_bad",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "row",
+                  "items": [
+                    "fish",
+                    "fish",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_col_dup",
+            "rule_id": "RULE_COL_DUP",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_col_dup",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which column has no duplicates?",
+                "zh_tw": {
+                  "plain": "哪一直行沒有重複呢？",
+                  "ivs": "哪一直行󠇡沒有重󠇡複呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_col_ok",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "col",
+                  "items": [
+                    "fish",
+                    "apple",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_col_bad",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "col",
+                  "items": [
+                    "fish",
+                    "fish",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_given_locked",
+            "rule_id": "RULE_GIVEN_LOCKED",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_given_locked",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which cell can we change?",
+                "zh_tw": {
+                  "plain": "哪一格可以放新圖案？",
+                  "ivs": "哪一格可以放新圖案？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_empty",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "cell_kind": "empty",
+                  "symbol": "fish"
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_locked",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "cell_kind": "locked",
+                  "symbol": "fish"
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_box_dup",
+            "rule_id": "RULE_BOX_DUP",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_box_dup",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which box has no duplicates?",
+                "zh_tw": {
+                  "plain": "哪一小區沒有重複呢？",
+                  "ivs": "哪一小區沒有重󠇡複呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_box_ok",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "box",
+                  "items": [
+                    "fish",
+                    "apple",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_box_bad",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "box",
+                  "items": [
+                    "fish",
+                    "fish",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": false
+              }
+            ]
+          }
+        ],
+        "onboarding_cues": []
+      }
+    },
+    {
+      "variant_id": "v_logic_16_grid6_easy_006",
+      "pool_id": "pool_logic_16_01",
+      "active": true,
+      "story_panels": [],
+      "payload": {
+        "grid_size": 6,
+        "subgrid_shape": [
+          2,
+          3
+        ],
+        "focus_mode": "zone_zoom",
+        "symbol_set": [
+          "fish",
+          "apple",
+          "star",
+          "bell",
+          "leaf",
+          "cookie"
+        ],
+        "given_cells": [
+          {
+            "row": 0,
+            "col": 0,
+            "symbol": "fish"
+          },
+          {
+            "row": 0,
+            "col": 1,
+            "symbol": "cookie"
+          },
+          {
+            "row": 0,
+            "col": 2,
+            "symbol": "apple"
+          },
+          {
+            "row": 0,
+            "col": 3,
+            "symbol": "star"
+          },
+          {
+            "row": 0,
+            "col": 5,
+            "symbol": "leaf"
+          },
+          {
+            "row": 1,
+            "col": 0,
+            "symbol": "bell"
+          },
+          {
+            "row": 1,
+            "col": 1,
+            "symbol": "star"
+          },
+          {
+            "row": 1,
+            "col": 3,
+            "symbol": "cookie"
+          },
+          {
+            "row": 1,
+            "col": 4,
+            "symbol": "fish"
+          },
+          {
+            "row": 1,
+            "col": 5,
+            "symbol": "apple"
+          },
+          {
+            "row": 2,
+            "col": 1,
+            "symbol": "apple"
+          },
+          {
+            "row": 2,
+            "col": 2,
+            "symbol": "bell"
+          },
+          {
+            "row": 2,
+            "col": 3,
+            "symbol": "leaf"
+          },
+          {
+            "row": 2,
+            "col": 4,
+            "symbol": "cookie"
+          },
+          {
+            "row": 2,
+            "col": 5,
+            "symbol": "fish"
+          },
+          {
+            "row": 3,
+            "col": 0,
+            "symbol": "cookie"
+          },
+          {
+            "row": 3,
+            "col": 1,
+            "symbol": "leaf"
+          },
+          {
+            "row": 3,
+            "col": 2,
+            "symbol": "fish"
+          },
+          {
+            "row": 3,
+            "col": 4,
+            "symbol": "star"
+          },
+          {
+            "row": 3,
+            "col": 5,
+            "symbol": "bell"
+          },
+          {
+            "row": 4,
+            "col": 0,
+            "symbol": "apple"
+          },
+          {
+            "row": 4,
+            "col": 1,
+            "symbol": "fish"
+          },
+          {
+            "row": 4,
+            "col": 2,
+            "symbol": "star"
+          },
+          {
+            "row": 4,
+            "col": 3,
+            "symbol": "bell"
+          },
+          {
+            "row": 4,
+            "col": 4,
+            "symbol": "leaf"
+          },
+          {
+            "row": 5,
+            "col": 0,
+            "symbol": "leaf"
+          },
+          {
+            "row": 5,
+            "col": 2,
+            "symbol": "cookie"
+          },
+          {
+            "row": 5,
+            "col": 3,
+            "symbol": "fish"
+          },
+          {
+            "row": 5,
+            "col": 4,
+            "symbol": "apple"
+          },
+          {
+            "row": 5,
+            "col": 5,
+            "symbol": "star"
+          }
+        ],
+        "blocked_cells": [],
+        "solution_grid": [
+          [
+            "fish",
+            "cookie",
+            "apple",
+            "star",
+            "bell",
+            "leaf"
+          ],
+          [
+            "bell",
+            "star",
+            "leaf",
+            "cookie",
+            "fish",
+            "apple"
+          ],
+          [
+            "star",
+            "apple",
+            "bell",
+            "leaf",
+            "cookie",
+            "fish"
+          ],
+          [
+            "cookie",
+            "leaf",
+            "fish",
+            "apple",
+            "star",
+            "bell"
+          ],
+          [
+            "apple",
+            "fish",
+            "star",
+            "bell",
+            "leaf",
+            "cookie"
+          ],
+          [
+            "leaf",
+            "bell",
+            "cookie",
+            "fish",
+            "apple",
+            "star"
+          ]
+        ],
+        "optimal_steps": 6,
+        "rule_badge_ids": [
+          "badge_row_dup",
+          "badge_col_dup",
+          "badge_given_locked",
+          "badge_box_dup"
+        ],
+        "rule_check_templates": [
+          {
+            "check_id": "chk_row_dup",
+            "rule_id": "RULE_ROW_DUP",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_row_dup",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which row has no duplicates?",
+                "zh_tw": {
+                  "plain": "哪一橫行沒有重複呢？",
+                  "ivs": "哪一橫行󠇡沒有重󠇡複呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_row_ok",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "row",
+                  "items": [
+                    "fish",
+                    "apple",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_row_bad",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "row",
+                  "items": [
+                    "fish",
+                    "fish",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_col_dup",
+            "rule_id": "RULE_COL_DUP",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_col_dup",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which column has no duplicates?",
+                "zh_tw": {
+                  "plain": "哪一直行沒有重複呢？",
+                  "ivs": "哪一直行󠇡沒有重󠇡複呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_col_ok",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "col",
+                  "items": [
+                    "fish",
+                    "apple",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_col_bad",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "col",
+                  "items": [
+                    "fish",
+                    "fish",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_given_locked",
+            "rule_id": "RULE_GIVEN_LOCKED",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_given_locked",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which cell can we change?",
+                "zh_tw": {
+                  "plain": "哪一格可以放新圖案？",
+                  "ivs": "哪一格可以放新圖案？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_empty",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "cell_kind": "empty",
+                  "symbol": "fish"
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_locked",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "cell_kind": "locked",
+                  "symbol": "fish"
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_box_dup",
+            "rule_id": "RULE_BOX_DUP",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_box_dup",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which box has no duplicates?",
+                "zh_tw": {
+                  "plain": "哪一小區沒有重複呢？",
+                  "ivs": "哪一小區沒有重󠇡複呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_box_ok",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "box",
+                  "items": [
+                    "fish",
+                    "apple",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_box_bad",
+                "visual_kind": "grid_strip",
+                "visual_payload": {
+                  "axis": "box",
+                  "items": [
+                    "fish",
+                    "fish",
+                    "star",
+                    "bell"
+                  ]
+                },
+                "is_correct": false
+              }
+            ]
+          }
+        ],
+        "onboarding_cues": []
+      }
+    }
+  ]
+}

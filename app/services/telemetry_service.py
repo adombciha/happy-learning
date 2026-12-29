@@ -15,6 +15,7 @@ from app.config import LOCK2_LATENCY_CAP_SEC, TELEMETRY_TTL_DAYS
 from app.db.connection import purge_expired_records, transaction
 from app.schemas import (
     ChapterDiagnostics,
+    ReasoningDiagnostics,
     StageProgressSummary,
     TelemetryEventIn,
     TwinDiagnostics,
@@ -263,6 +264,12 @@ def compute_twin_diagnostics(
     lock2_latencies: list[float] = []
     rapid_tap_count = 0
     position_bias_count = 0
+    puzzle_violation_total = 0
+    violation_by_rule: dict[str, int] = {}
+    rule_check_total = 0
+    rule_check_correct = 0
+    loop_rescue_count = 0
+    dead_end_count = 0
 
     attention_scores: list[float] = []
     state_totals: dict[str, float] = {
@@ -300,6 +307,19 @@ def compute_twin_diagnostics(
             rapid_tap_count += 1
         elif etype == "position_bias":
             position_bias_count += 1
+        elif etype == "puzzle_step_violation":
+            puzzle_violation_total += 1
+            rule_id = str(payload.get("rule_id") or "UNKNOWN")
+            violation_by_rule[rule_id] = violation_by_rule.get(rule_id, 0) + 1
+        elif etype == "puzzle_rule_check":
+            rule_check_total += 1
+            if bool(payload.get("is_correct", False)):
+                rule_check_correct += 1
+        elif etype == "puzzle_loop_rescue":
+            if str(payload.get("kind", "loop_rescue")) == "dead_end":
+                dead_end_count += 1
+            else:
+                loop_rescue_count += 1
         elif etype == "attention_summary":
             if "score" in payload and payload["score"] is not None:
                 with contextlib.suppress(ValueError, TypeError):
@@ -378,6 +398,18 @@ def compute_twin_diagnostics(
         "last_scan_ts_ms": last_scan_ts_ms,
     }
 
+    reasoning_diag = ReasoningDiagnostics(
+        total_violations=puzzle_violation_total,
+        violation_by_rule=violation_by_rule,
+        rule_check_total=rule_check_total,
+        rule_check_first_try_correct=rule_check_correct,
+        rule_check_accuracy=(
+            round(rule_check_correct / rule_check_total, 4) if rule_check_total > 0 else 0.0
+        ),
+        loop_rescue_count=loop_rescue_count,
+        dead_end_count=dead_end_count,
+    )
+
     return TwinDiagnostics(
         profile_id=profile_id,
         display_name=display_name,
@@ -391,6 +423,7 @@ def compute_twin_diagnostics(
         face_scan_audit=face_audit,
         quota=quota_dict,
         chapter_progress=chapter_progress if chapter_progress is not None else [],
+        reasoning_diagnostics=reasoning_diag,
     )
 
 

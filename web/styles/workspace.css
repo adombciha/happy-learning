@@ -50,6 +50,19 @@
   padding: 8px 14px;
 }
 
+.mq-chapter-pager {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mq-chapter-page-btn {
+  min-height: 44px;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
 .mq-chapter-tabs {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
@@ -254,6 +267,40 @@
   align-items: center;
   justify-content: center;
   gap: 24px;
+}
+
+.mq-dispatch-portrait {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.mq-dispatch-portrait img {
+  width: 148px;
+  height: 148px;
+  object-fit: cover;
+  border-radius: 22px;
+  background: var(--bg-card-soft);
+  border: 3px solid var(--border-warm);
+  box-shadow: 0 5px 0 var(--border-shadow), 0 8px 16px rgba(84, 62, 42, 0.14);
+}
+
+.mq-dispatch-portrait-name {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  letter-spacing: 0.02em;
+}
+
+.mq-story-cat-avatar {
+  width: 58px;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 14px;
+  background: var(--bg-card-soft);
+  border: 2px solid var(--border-warm);
 }
 
 /* Story Panels */
@@ -931,4 +978,285 @@
 .mq-rc-cell.is-blocked {
   background: #D8D1C7;
   border: 3px solid #9C9286;
+}
+
+/* Phase 2 Track A: 5x5 / 6x6 zone-zoom & split desktop layout */
+.mq-grid-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.mq-grid-wrap.is-split .mq-grid-body {
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.mq-grid-wrap.is-split .mq-grid-palette {
+  max-width: 240px;
+  justify-content: flex-start;
+}
+
+.mq-grid-zones {
+  display: grid;
+  grid-template-columns: repeat(var(--zone-cols, 2), minmax(150px, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.mq-grid-zone-card {
+  min-width: 150px;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.mq-zone-title {
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+.mq-zone-meta {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+
+.mq-grid-zoom-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.mq-grid-zoom-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.mq-grid-zoom-back-btn {
+  min-width: 88px;
+  min-height: 64px;
+}
+
+.mq-grid-board-frame.is-zoomed .mq-grid-cell.is-zoomed {
+  min-width: 72px;
+  min-height: 72px;
+}
+
+.mq-grid-mini-locator {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-n, 6), 8px);
+  gap: 2px;
+  padding: 4px;
+  border-radius: 8px;
+  border: 2px solid var(--border-soft);
+  background: #FFFDF7;
+}
+
+.mq-mini-cell {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: #EAE2D3;
+}
+
+.mq-mini-cell.is-filled {
+  background: #B8C4D4;
+}
+
+.mq-mini-cell.is-active-zone {
+  background: var(--accent-blue);
+}
+
+/* Phase 2 Track B: 3-layer arithmetic path vs. boss number (math_path_v1) */
+.mq-math-path-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.mq-math-path-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-soft);
+  background: #FFFDF7;
+}
+
+.mq-mp-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 96px;
+}
+
+.mq-mp-stat-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.mq-mp-stat-val {
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: var(--ink-primary);
+}
+
+.mq-mp-stat.is-current .mq-mp-stat-val {
+  color: var(--accent-blue-dark);
+}
+
+.mq-mp-stat.is-boss .mq-mp-stat-val {
+  color: #C44A4A;
+}
+
+.mq-mp-vs {
+  font-weight: 900;
+  font-size: 1.1rem;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: #FFE4E1;
+  color: #C44A4A;
+}
+
+.mq-mp-trail {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+.mq-mp-arrow {
+  font-weight: 900;
+  color: var(--ink-muted);
+}
+
+.mq-mp-callout {
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-weight: 800;
+  font-size: 0.98rem;
+}
+
+.mq-mp-callout.is-win {
+  background: #E8F9ED;
+  border: 2px solid #58B970;
+  color: #2F7D43;
+}
+
+.mq-mp-callout.is-dead-end {
+  background: #FFF1E0;
+  border: 2px solid #E59A38;
+  color: #9A5508;
+}
+
+.mq-math-path-layers {
+  display: grid;
+  grid-template-columns: repeat(var(--mp-layers, 3), minmax(160px, 1fr));
+  gap: 16px;
+  width: 100%;
+  max-width: 720px;
+}
+
+.mq-math-path-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-soft);
+  background: #FBF7EF;
+}
+
+.mq-math-path-col.is-active {
+  border-color: var(--accent-blue);
+  background: #F0F7FF;
+}
+
+.mq-math-path-col.is-done {
+  border-color: #58B970;
+  background: #F2FBF4;
+}
+
+.mq-mp-col-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.mq-mp-col-state {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.mq-mp-col-nodes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mq-math-path-node {
+  min-width: 88px;
+  min-height: 88px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.mq-math-path-node[data-chosen="true"] {
+  background: #E8F9ED;
+  border-color: #58B970;
+  color: #2F7D43;
+}
+
+.mq-math-path-node[data-hint="true"] {
+  border-color: #C9981B;
+  box-shadow: 0 0 0 4px rgba(201, 152, 27, 0.35);
+}
+
+.mq-math-path-node[data-conflict="true"] {
+  border-color: #F26C6C;
+  background: #FFE4E1;
+}
+
+.mq-mp-op {
+  font-size: 1.55rem;
+  font-weight: 900;
+}
+
+.mq-mp-tag {
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: #58B970;
+  color: #FFFFFF;
+}
+
+.mq-mp-tag.is-hint {
+  background: #C9981B;
 }

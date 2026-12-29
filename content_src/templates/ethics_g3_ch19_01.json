@@ -1,0 +1,194 @@
+{
+  "template_id": "ethics_g3_ch19_01",
+  "pool_id": "pool_ethics_g3_ch19_01",
+  "concept_id": "ethics_g3_listen_peer",
+  "interaction_type": "micro_comic_v1",
+  "variants": [
+    {
+      "variant_id": "v_ethics_g3_ch19_01_001",
+      "pool_id": "pool_ethics_g3_ch19_01",
+      "active": true,
+      "story_panels": [
+        {
+          "partner_id": "eco_green",
+          "item_id": "pizza",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_ethics_g3_ch19_01_p1",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Friend shares a new idea.",
+              "zh_tw": {
+                "plain": "朋友說了一個新主意。",
+                "ivs": "朋友說了一個新主意。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "eco_green",
+          "item_id": "cake",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_ethics_g3_ch19_01_p2",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "It sounds quite different.",
+              "zh_tw": {
+                "plain": "跟自己念的不太一樣。",
+                "ivs": "跟自己念的不太一樣。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "eco_green",
+          "item_id": "star",
+          "count": 1,
+          "cue": {
+            "cue_role": "prompt",
+            "audio": {
+              "asset_id": "aud_ethics_g3_ch19_01_p3",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "How should Eco Cat respond?",
+              "zh_tw": {
+                "plain": "我們應該怎麼回應呢？",
+                "ivs": "我們應該怎麼回應呢？"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        }
+      ],
+      "payload": {
+        "panels": [
+          {
+            "partner_id": "eco_green",
+            "item_id": "pizza",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_ethics_g3_ch19_01_p1",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Friend shares a new idea.",
+                "zh_tw": {
+                  "plain": "朋友說了一個新主意。",
+                  "ivs": "朋友說了一個新主意。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "eco_green",
+            "item_id": "cake",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_ethics_g3_ch19_01_p2",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "It sounds quite different.",
+                "zh_tw": {
+                  "plain": "跟自己念的不太一樣。",
+                  "ivs": "跟自己念的不太一樣。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "eco_green",
+            "item_id": "star",
+            "count": 1,
+            "cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_ethics_g3_ch19_01_p3",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "How should Eco Cat respond?",
+                "zh_tw": {
+                  "plain": "我們應該怎麼回應呢？",
+                  "ivs": "我們應該怎麼回應呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          }
+        ],
+        "question_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_ethics_g3_ch19_01_q",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the respectful reply.",
+            "zh_tw": {
+              "plain": "選哪個回算最有尊重？",
+              "ivs": "選哪個回算最有尊重？"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "options": [
+          {
+            "option_id": "opt_listen_respect",
+            "label_en": "Listen and talk politely",
+            "label_zh": "專心聽完並尊重說說",
+            "label_ivs": "專心聽完並尊重說說",
+            "icon_item_id": "star"
+          },
+          {
+            "option_id": "opt_interrupt_no",
+            "label_en": "Interrupt and say no",
+            "label_zh": "打掉對方說全部不對",
+            "label_ivs": "打掉對方說全部不對",
+            "icon_item_id": "cone"
+          }
+        ],
+        "correct_option_id": "opt_listen_respect",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_ethics_g3_ch19_01_c",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Listening builds great ideas!",
+            "zh_tw": {
+              "plain": "尊重靜聽讓合作更棒！",
+              "ivs": "尊重靜聽讓合作更棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

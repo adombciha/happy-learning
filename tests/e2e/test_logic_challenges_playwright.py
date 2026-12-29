@@ -23,7 +23,10 @@ from urllib.request import urlopen
 import pytest
 from playwright.sync_api import expect, sync_playwright
 
-from app.services.puzzle_engine import solve_rule_grid_unique_naked_single
+from app.services.puzzle_engine import (
+    evaluate_math_path_payload,
+    solve_rule_grid_unique_naked_single,
+)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 ACTIVE_PACK_PATH = REPO_ROOT / "content_packs" / "active_pack.json"
@@ -53,8 +56,8 @@ def isolated_v13_server(tmp_path_factory: pytest.TempPathFactory) -> Iterator[di
     if not ACTIVE_PACK_PATH.is_file():
         pytest.skip("content_packs/active_pack.json missing")
     active_meta = json.loads(ACTIVE_PACK_PATH.read_text(encoding="utf-8"))
-    if active_meta.get("active_version") != "v1.3.0":
-        pytest.skip("v1.3.0 pack not active")
+    if active_meta.get("active_version") not in {"v1.3.0", "v1.4.0"}:
+        pytest.skip("v1.3.0/v1.4.0 pack not active")
 
     tmp_dir = tmp_path_factory.mktemp("logic_v13_e2e")
     port = _find_free_port()
@@ -664,3 +667,248 @@ def test_logic_challenges_pure_tap_resume_and_parent_audit(
     assert page_errors == [], f"Page errors: {page_errors}"
     assert unexpected_http == [], f"Unexpected HTTP >=400: {unexpected_http}"
     assert leaked_solution_grid == [], f"solution_grid leaked in: {leaked_solution_grid}"
+
+
+@pytest.mark.parametrize("viewport", [(1280, 800), (1024, 768)])
+def test_phase2_zone_zoom_math_path_and_reasoning_diagnostics(
+    isolated_v13_server: dict[str, Any], viewport: tuple[int, int]
+) -> None:
+    """Verify Ch11-20 pager, math_path_v1, 6x6 zone_zoom, and parent reasoning diagnostics."""
+    active_meta = json.loads(ACTIVE_PACK_PATH.read_text(encoding="utf-8"))
+    if active_meta.get("active_version") != "v1.4.0":
+        pytest.skip("v1.4.0 pack not active")
+
+    base_url = isolated_v13_server["base_url"]
+    learning_db: Path = isolated_v13_server["learning_db"]
+    vw, vh = viewport
+
+    # Seed S50, S51, S52, S76, S77 cleared so Ch11 math_path and Ch16 6x6 zone_zoom are unlocked
+    conn = sqlite3.connect(str(learning_db))
+    try:
+        for stg_id in (
+            "stg_math_boss_halfway_050",
+            "stg_g3_add3d_carry_051",
+            "stg_g3_add3d_cascade_052",
+            "stg_g3_coin_sum_076",
+            "stg_g3_coin_change_077",
+        ):
+            conn.execute(
+                """
+                INSERT OR REPLACE INTO stage_progress (
+                    profile_id, stage_id, status, stars, independent_rate, cleared_at, updated_at
+                ) VALUES ('twin_a', ?, 'cleared', 3, 1.0, 1000, 1000);
+                """,
+                (stg_id,),
+            )
+        conn.commit()
+    finally:
+        conn.close()
+
+    console_errors: list[str] = []
+    page_errors: list[str] = []
+    unexpected_http: list[str] = []
+    captured_start_variants: list[dict[str, Any]] = []
+    expected_probe_401 = {"/api/v1/parent/overview", "/api/v1/parent/settings", "/api/v1/profiles"}
+
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(headless=True)
+        context = browser.new_context(viewport={"width": vw, "height": vh})
+        page = context.new_page()
+
+        page.on(
+            "console",
+            lambda m: console_errors.append(m.text) if m.type == "error" else None,
+        )
+        page.on("pageerror", lambda err: page_errors.append(str(err)))
+
+        def on_response(resp: Any) -> None:
+            if not resp.url.startswith(base_url):
+                return
+            path = resp.url[len(base_url) :].split("?", 1)[0]
+            if resp.status >= 400:
+                if not (resp.status == 401 and path in expected_probe_401):
+                    unexpected_http.append(f"{resp.status} {path}")
+                return
+            if path == "/api/v1/encounters/start" and "application/json" in (
+                resp.headers.get("content-type", "")
+            ):
+                body = json.loads(resp.text())
+                if isinstance(body, dict) and body.get("variant"):
+                    captured_start_variants.append(body["variant"])
+
+        page.on("response", on_response)
+
+        # 1. Parent login & pair code
+        page.goto(f"{base_url}/parent/status", wait_until="networkidle")
+        page.locator('[data-testid="input-parent-pin"]').fill("1234")
+        page.locator('[data-testid="btn-parent-login"]').click()
+        page.locator('[data-testid="twin-diagnostics-section"]').wait_for(
+            state="visible", timeout=8000
+        )
+        page.locator('[data-testid="btn-gen-pair-code"]').click()
+        page.wait_for_function(
+            """() => {
+                const el = document.querySelector('[data-testid="pair-code-display"]');
+                return el && /^\\d{6}$/.test(el.textContent.trim());
+            }""",
+            timeout=5000,
+        )
+        pair_code = page.locator('[data-testid="pair-code-display"]').inner_text().strip()
+
+        # 2. Pair child workspace & login as twin_a
+        page.goto(f"{base_url}/", wait_until="networkidle")
+        page.locator('[data-testid="input-pair-code"]').fill(pair_code)
+        page.locator('[data-testid="btn-submit-pair"]').click()
+        page.locator('[data-testid="fallback-twin-grid"]').wait_for(state="visible", timeout=8000)
+        page.locator('[data-testid="twin-login-twin_a"]').click()
+        page.locator('[data-testid="stage-map"]').wait_for(state="visible", timeout=8000)
+
+        # Verify 20-chapter pager (Page 1 = Ch11-20) has zero vertical scroll
+        expect(page.locator('[data-testid="chapter-pager"]')).to_be_visible()
+        _safe_click(
+            page,
+            page.locator('[data-testid="chapter-page-1"]'),
+            settled_js='() => !!document.querySelector(\'[data-testid="chapter-tab-11"]\')',
+        )
+        expect(page.locator('[data-testid="chapter-tab-20"]')).to_be_visible()
+        _assert_zero_vertical_scroll(page, f"stage_map_ch11_20_{vw}x{vh}")
+
+        # 3. Play Ch11 math_path_v1: out-of-order RULE_TOP_ONLY + losing branch RULE_DEAD_END + Undo
+        _safe_click(
+            page,
+            page.locator('[data-testid="btn-start-stg_logic_mathpath_11"]'),
+            settled_js='() => document.getElementById("app-root")?.dataset.phase !== "STAGE_MAP"',
+        )
+        page.locator('[data-testid="btn-dispatch-continue"]').wait_for(
+            state="visible", timeout=8000
+        )
+        _safe_click(
+            page,
+            page.locator('[data-testid="btn-dispatch-continue"]'),
+            settled_js='() => !!document.querySelector("[data-testid=logic-onboarding]")',
+        )
+        _safe_click(
+            page,
+            page.locator('[data-testid="btn-onboarding-start"]'),
+            settled_js='() => !!document.querySelector("[data-testid=math-path-board]")',
+        )
+        page.locator('[data-testid="math-path-board"]').wait_for(state="visible", timeout=5000)
+        page.wait_for_timeout(450)
+        _assert_zero_vertical_scroll(page, f"math_path_{vw}x{vh}")
+
+        mp_payload = captured_start_variants[-1]["payload"]
+        ev = evaluate_math_path_payload(mp_payload)
+        assert ev["winning_paths"] and ev["losing_paths"]
+        lose_path = ev["losing_paths"][0][0]
+        win_path = ev["winning_paths"][0][0]
+
+        # Out-of-order tap on layer 1 before layer 0 -> RULE_TOP_ONLY feedback
+        _safe_click(page, page.locator(f'[data-testid="math-path-node-1-{lose_path[1]}"]'))
+        page.locator('[data-testid="rule-feedback-banner"]').wait_for(state="visible", timeout=3000)
+        page.wait_for_timeout(1300)
+
+        # Follow losing branch -> RULE_DEAD_END (Zero Game Over callout)
+        for l_idx, nid in enumerate(lose_path):
+            _safe_click(page, page.locator(f'[data-testid="math-path-node-{l_idx}-{nid}"]'))
+            page.wait_for_timeout(320)
+        page.locator('[data-testid="math-path-dead-end"]').wait_for(state="visible", timeout=4000)
+
+        # Reset & follow winning branch
+        _safe_click(page, page.locator('[data-testid="btn-puzzle-reset"]'))
+        page.wait_for_timeout(320)
+        for l_idx, nid in enumerate(win_path):
+            _safe_click(page, page.locator(f'[data-testid="math-path-node-{l_idx}-{nid}"]'))
+            page.wait_for_timeout(320)
+
+        page.locator('[data-testid="reward-equip-view"]').wait_for(state="visible", timeout=8000)
+        _safe_click(
+            page,
+            page.locator('[data-testid="btn-locker-done"]'),
+            settled_js='() => !!document.querySelector("[data-testid=stage-map]")',
+        )
+
+        # 4. Play Ch16 6x6 rule_grid_v1 zone_zoom
+        _safe_click(
+            page,
+            page.locator('[data-testid="chapter-tab-16"]'),
+            settled_js=(
+                '() => document.querySelector(\'[data-testid="chapter-tab-16"]\')'
+                '?.getAttribute("aria-selected") === "true"'
+            ),
+        )
+        _safe_click(
+            page,
+            page.locator('[data-testid="btn-start-stg_logic_grid6_easy_16"]'),
+            settled_js='() => document.getElementById("app-root")?.dataset.phase !== "STAGE_MAP"',
+        )
+        page.locator('[data-testid="btn-dispatch-continue"]').wait_for(
+            state="visible", timeout=8000
+        )
+        _safe_click(
+            page,
+            page.locator('[data-testid="btn-dispatch-continue"]'),
+            settled_js='() => !!document.querySelector("[data-testid=rule-grid-board]")',
+        )
+        page.locator('[data-testid="rule-grid-board"]').wait_for(state="visible", timeout=5000)
+        page.wait_for_timeout(450)
+        _assert_zero_vertical_scroll(page, f"grid6_{vw}x{vh}")
+
+        g_payload = captured_start_variants[-1]["payload"]
+        sol_info = solve_rule_grid_unique_naked_single(g_payload)
+        assert sol_info["valid_setup"] is True and sol_info["solution_grid"] is not None
+        solution_grid = sol_info["solution_grid"]
+        given_set = {(int(g["row"]), int(g["col"])) for g in g_payload["given_cells"]}
+        blocked_set = {(int(b["row"]), int(b["col"])) for b in g_payload.get("blocked_cells", [])}
+        empty_cells = [
+            (r, c)
+            for r in range(6)
+            for c in range(6)
+            if (r, c) not in given_set and (r, c) not in blocked_set
+        ]
+
+        if vw >= 960:
+            expect(page.locator(".mq-grid-wrap.is-split")).to_be_visible()
+        expect(page.locator('[data-testid="grid-zone-selector"]')).to_be_visible()
+        for r, c in empty_cells:
+            zone_id = f"z_{(r // 2) * 2}_{(c // 3) * 3}"
+            if page.locator('[data-testid="grid-zone-selector"]').count() > 0:
+                _safe_click(page, page.locator(f'[data-testid="grid-zone-{zone_id}"]'))
+                page.locator('[data-testid="grid-mini-locator"]').wait_for(
+                    state="visible", timeout=3000
+                )
+            sym = str(solution_grid[r][c])
+            _safe_click(page, page.locator(f'[data-testid="grid-symbol-{sym}"]'))
+            _safe_click(page, page.locator(f'[data-testid="grid-cell-{r}-{c}"]'))
+            page.wait_for_timeout(240)
+            if page.locator('[data-testid="grid-zone-back"]').count() > 0:
+                _safe_click(page, page.locator('[data-testid="grid-zone-back"]'))
+                page.wait_for_timeout(160)
+
+        page.locator('[data-testid="reward-equip-view"]').wait_for(state="visible", timeout=8000)
+
+        # 5. Verify Parent Dashboard 20 chapter tabs & reasoning diagnostics card
+        page.goto(f"{base_url}/parent/status", wait_until="networkidle")
+        page.locator('[data-testid="twin-diagnostics-section"]').wait_for(
+            state="visible", timeout=8000
+        )
+        expect(page.locator('[data-testid="parent-chapter-tab-11"]')).to_be_visible()
+        expect(page.locator('[data-testid="parent-chapter-tab-20"]')).to_be_visible()
+        expect(page.locator('[data-testid="parent-reasoning-diagnostics"]')).to_be_visible()
+        viol_val = int(page.locator('[data-testid="rd-total-violations"]').inner_text().strip())
+        assert viol_val >= 1, f"Expected >= 1 puzzle violation in diagnostics, got {viol_val}"
+        rd_rescue_txt = page.locator('[data-testid="rd-rescue-deadend"]').inner_text().strip()
+        assert int(rd_rescue_txt.split("/")[-1].strip()) >= 1, rd_rescue_txt
+        scroll_w = page.evaluate(
+            "() => document.documentElement.scrollWidth <= window.innerWidth + 1"
+        )
+        assert scroll_w, f"Parent dashboard horizontal overflow at {vw}x{vh}"
+
+        context.close()
+        browser.close()
+
+    real_console_errors = [
+        err for err in console_errors if "the server responded with a status of 401" not in err
+    ]
+    assert real_console_errors == [], f"Console errors: {real_console_errors}"
+    assert page_errors == [], f"Page errors: {page_errors}"
+    assert unexpected_http == [], f"Unexpected HTTP >=400: {unexpected_http}"

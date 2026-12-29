@@ -37,9 +37,9 @@ function worldAssetUrl(assetPath, worldSha8) {
   return `/world-assets/${clean}${suffix}`;
 }
 
-function buildInlineFallbackCatSvg(themeColor = "#4A90E2") {
+function buildInlineFallbackCatSvg(themeColor = "#4A90E2", { hidden = false } = {}) {
   return `
-    <g data-role="inline-cat-fallback">
+    <g data-role="inline-cat-fallback"${hidden ? ' style="display:none;"' : ""}>
       <circle cx="256" cy="230" r="90" fill="#FFE6C2" stroke="${esc(themeColor)}" stroke-width="8" />
       <polygon points="182,175 196,116 232,158" fill="#FFE6C2" stroke="${esc(themeColor)}" stroke-width="7" stroke-linejoin="round" />
       <polygon points="330,175 316,116 280,158" fill="#FFE6C2" stroke="${esc(themeColor)}" stroke-width="7" stroke-linejoin="round" />
@@ -159,7 +159,7 @@ export function renderPaperDollSvg(
       <!-- 4. face_portrait -->
       <g data-layer="face_portrait">
         <g data-role="default-cat-fallback" ${useCustomPhoto ? 'style="display:none;"' : ""}>
-          ${buildInlineFallbackCatSvg(themeColor)}
+          ${buildInlineFallbackCatSvg(themeColor, { hidden: Boolean(partnerImgUrl) })}
           <image
             data-role="partner-cat-svg"
             href="${esc(partnerImgUrl)}"
@@ -215,9 +215,14 @@ export function renderPaperDollSvg(
     });
   }
   const partnerImgEl = svgEl?.querySelector('image[data-role="partner-cat-svg"]');
+  const inlineFallbackEl = svgEl?.querySelector('g[data-role="inline-cat-fallback"]');
   if (partnerImgEl) {
+    partnerImgEl.addEventListener("load", () => {
+      if (inlineFallbackEl) inlineFallbackEl.style.display = "none";
+    });
     partnerImgEl.addEventListener("error", () => {
       partnerImgEl.style.display = "none";
+      if (inlineFallbackEl) inlineFallbackEl.style.display = "";
     });
   }
   return svgEl;

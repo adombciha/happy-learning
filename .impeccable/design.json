@@ -1,0 +1,494 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T00:44:00+08:00",
+  "title": "Design System: Meow Quest (Happy Learning)",
+  "extensions": {
+    "colorMeta": {
+      "sky-canvas": {
+        "role": "neutral",
+        "displayName": "Sky Canvas",
+        "canonical": "#EBF6FF",
+        "tonalRamp": [
+          "#1E3445",
+          "#355570",
+          "#517899",
+          "#749FC2",
+          "#9CC2E0",
+          "#BFE0F5",
+          "#DDF0FC",
+          "#F3FAFF"
+        ]
+      },
+      "sky-deep": {
+        "role": "neutral",
+        "displayName": "Sky Deep",
+        "canonical": "#D5ECFF",
+        "tonalRamp": [
+          "#1B3042",
+          "#30506B",
+          "#4B7394",
+          "#6C98BD",
+          "#92BBE0",
+          "#B6D8F2",
+          "#D5ECFF",
+          "#EEF7FF"
+        ]
+      },
+      "parchment-card": {
+        "role": "neutral",
+        "displayName": "Parchment Card",
+        "canonical": "#FFF9EE",
+        "tonalRamp": [
+          "#3A2E1E",
+          "#5A4A35",
+          "#7C684E",
+          "#A18B6E",
+          "#C4AF92",
+          "#E2D1B8",
+          "#F5EADA",
+          "#FFFDF7"
+        ]
+      },
+      "parchment-soft": {
+        "role": "neutral",
+        "displayName": "Parchment Soft",
+        "canonical": "#FFFDF7",
+        "tonalRamp": [
+          "#3B3226",
+          "#5D5040",
+          "#81715D",
+          "#A69580",
+          "#C9B9A5",
+          "#E6DBC9",
+          "#F7F1E6",
+          "#FFFDF7"
+        ]
+      },
+      "treehouse-wood": {
+        "role": "neutral",
+        "displayName": "Treehouse Wood",
+        "canonical": "#F6DFB8",
+        "tonalRamp": [
+          "#3A2B14",
+          "#5F4724",
+          "#866739",
+          "#B08A52",
+          "#D3AF76",
+          "#EACFA0",
+          "#F6DFB8",
+          "#FCF4E6"
+        ]
+      },
+      "warm-border": {
+        "role": "neutral",
+        "displayName": "Warm Border",
+        "canonical": "#E3C9A2",
+        "tonalRamp": [
+          "#362918",
+          "#574329",
+          "#7B613F",
+          "#A08159",
+          "#C2A47B",
+          "#DEC29A",
+          "#EFE0C6",
+          "#FAF4EA"
+        ]
+      },
+      "ledge-shadow": {
+        "role": "neutral",
+        "displayName": "Ledge Shadow",
+        "canonical": "#C7A472",
+        "tonalRamp": [
+          "#2F2212",
+          "#4E3A21",
+          "#705533",
+          "#94744A",
+          "#B49265",
+          "#CEB189",
+          "#E5D2B7",
+          "#F7EFE3"
+        ]
+      },
+      "espresso-ink": {
+        "role": "neutral",
+        "displayName": "Espresso Ink",
+        "canonical": "#3A2C22",
+        "tonalRamp": [
+          "#1F1712",
+          "#3A2C22",
+          "#594538",
+          "#7A6252",
+          "#9D8474",
+          "#C0ABA0",
+          "#E0D4CC",
+          "#F5F0EC"
+        ]
+      },
+      "cocoa-muted": {
+        "role": "neutral",
+        "displayName": "Cocoa Muted",
+        "canonical": "#766150",
+        "tonalRamp": [
+          "#261E18",
+          "#42352B",
+          "#604E40",
+          "#766150",
+          "#9A8675",
+          "#BBAE9F",
+          "#DCD3CB",
+          "#F4F0EC"
+        ]
+      },
+      "pure-white": {
+        "role": "neutral",
+        "displayName": "Pure White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#242424",
+          "#454545",
+          "#6B6B6B",
+          "#919191",
+          "#B5B5B5",
+          "#D6D6D6",
+          "#EDEDED",
+          "#FFFFFF"
+        ]
+      },
+      "rescue-orange": {
+        "role": "primary",
+        "displayName": "Rescue Orange",
+        "canonical": "#FF8C42",
+        "tonalRamp": [
+          "#4A2008",
+          "#753510",
+          "#A64E1A",
+          "#D96922",
+          "#FF8C42",
+          "#FFAD75",
+          "#FFD1B0",
+          "#FFF0E6"
+        ]
+      },
+      "rescue-orange-deep": {
+        "role": "primary",
+        "displayName": "Rescue Orange Deep",
+        "canonical": "#D96922",
+        "tonalRamp": [
+          "#3D1A06",
+          "#642C0D",
+          "#914114",
+          "#BD581C",
+          "#D96922",
+          "#E88E54",
+          "#F5BE98",
+          "#FDECE0"
+        ]
+      },
+      "patrol-blue": {
+        "role": "primary",
+        "displayName": "Patrol Blue",
+        "canonical": "#4A90E2",
+        "tonalRamp": [
+          "#0F2640",
+          "#1A3E69",
+          "#245894",
+          "#2C6CB5",
+          "#4A90E2",
+          "#78B0EE",
+          "#AED1F7",
+          "#E6F2FD"
+        ]
+      },
+      "patrol-blue-deep": {
+        "role": "primary",
+        "displayName": "Patrol Blue Deep",
+        "canonical": "#2C6CB5",
+        "tonalRamp": [
+          "#0D2138",
+          "#163559",
+          "#214D80",
+          "#2C6CB5",
+          "#4F89CC",
+          "#80ACE0",
+          "#B5CFF0",
+          "#E8F1FB"
+        ]
+      },
+      "meadow-green": {
+        "role": "secondary",
+        "displayName": "Meadow Green",
+        "canonical": "#58B970",
+        "tonalRamp": [
+          "#13361C",
+          "#20542D",
+          "#2E733F",
+          "#3B9150",
+          "#58B970",
+          "#82CE94",
+          "#B4E3BF",
+          "#E8F7EC"
+        ]
+      },
+      "meadow-green-deep": {
+        "role": "secondary",
+        "displayName": "Meadow Green Deep",
+        "canonical": "#3B9150",
+        "tonalRamp": [
+          "#102C17",
+          "#1B4826",
+          "#2A693A",
+          "#3B9150",
+          "#5CAE70",
+          "#85C595",
+          "#B7DFC1",
+          "#EAF6ED"
+        ]
+      },
+      "star-gold": {
+        "role": "secondary",
+        "displayName": "Star Gold",
+        "canonical": "#F7C948",
+        "tonalRamp": [
+          "#423006",
+          "#6B4E0C",
+          "#997014",
+          "#C9981B",
+          "#F7C948",
+          "#FADB78",
+          "#FCE9AD",
+          "#FEF7E0"
+        ]
+      },
+      "star-gold-deep": {
+        "role": "secondary",
+        "displayName": "Star Gold Deep",
+        "canonical": "#C9981B",
+        "tonalRamp": [
+          "#382805",
+          "#5B420A",
+          "#825F11",
+          "#A87C16",
+          "#C9981B",
+          "#DEB64E",
+          "#EDD38A",
+          "#FAF2D8"
+        ]
+      },
+      "blossom-pink": {
+        "role": "tertiary",
+        "displayName": "Blossom Pink",
+        "canonical": "#F47C98",
+        "tonalRamp": [
+          "#421420",
+          "#6B2235",
+          "#99344E",
+          "#C7526E",
+          "#F47C98",
+          "#F7A1B5",
+          "#FBC9D5",
+          "#FDEEF2"
+        ]
+      },
+      "blossom-pink-deep": {
+        "role": "tertiary",
+        "displayName": "Blossom Pink Deep",
+        "canonical": "#C7526E",
+        "tonalRamp": [
+          "#38111B",
+          "#5D1E2E",
+          "#872F46",
+          "#B0425D",
+          "#C7526E",
+          "#DC7C93",
+          "#EDB0BE",
+          "#FBE8ED"
+        ]
+      },
+      "coral-alert": {
+        "role": "tertiary",
+        "displayName": "Coral Alert",
+        "canonical": "#F26C6C",
+        "tonalRamp": [
+          "#421313",
+          "#6B2020",
+          "#963030",
+          "#C44A4A",
+          "#F26C6C",
+          "#F69494",
+          "#FBC2C2",
+          "#FDECEC"
+        ]
+      },
+      "coral-alert-deep": {
+        "role": "tertiary",
+        "displayName": "Coral Alert Deep",
+        "canonical": "#C44A4A",
+        "tonalRamp": [
+          "#381010",
+          "#5D1B1B",
+          "#852A2A",
+          "#AD3C3C",
+          "#C44A4A",
+          "#D97474",
+          "#EBA8A8",
+          "#FAE6E6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Landing titles and victory headers."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Mission dispatch titles and card headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Button labels, English cues, and friendly instructions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Status pills, chapter counters, and portrait captions."
+      },
+      "zhuyin-vertical": {
+        "displayName": "Vertical Zhuyin",
+        "purpose": "Short upright Bopomofo story and dispatch frames synced to English audio."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-ambient",
+        "value": "0 8px 20px rgba(84, 62, 42, 0.10)",
+        "purpose": "Warm ambient shadow for parchment cards."
+      },
+      {
+        "name": "portrait-ledge",
+        "value": "0 5px 0 #C7A472, 0 8px 16px rgba(84, 62, 42, 0.14)",
+        "purpose": "Rounded portrait tactile bottom ledge and ambient lift."
+      },
+      {
+        "name": "parked-ring",
+        "value": "0 0 0 4px rgba(247, 201, 72, 0.45)",
+        "purpose": "Gold halo highlighting a paused/resumable stage card."
+      }
+    ],
+    "motion": [
+      {
+        "name": "press-tactile",
+        "value": "90ms ease",
+        "purpose": "Chunky downward button press response."
+      },
+      {
+        "name": "subtitle-reveal",
+        "value": "280ms ease",
+        "purpose": "Gentle dim-to-lit transition for vertical Zhuyin after English audio ends."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stage-grid-5col",
+        "value": "960px"
+      },
+      {
+        "name": "tablet-landscape",
+        "value": "1024px"
+      },
+      {
+        "name": "desktop-standard",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary rescue CTA with tactile wooden-ledge press state.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">準備好出發！</button>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; justify-content:center; min-width:64px; min-height:64px; padding:12px 22px; border-radius:18px; border:3px solid #D96922; border-bottom-width:5px; background:#FF8C42; color:#FFFFFF; font-family:\"Noto Sans TC\",sans-serif; font-size:1.15rem; font-weight:800; cursor:pointer; transition:transform 90ms ease,border-bottom-width 90ms ease; } .ds-btn-primary:hover { filter:brightness(1.04); } .ds-btn-primary:active { transform:translateY(3px); border-bottom-width:2px; } .ds-btn-primary:focus-visible { outline:4px solid #F7C948; outline-offset:2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Warm parchment secondary action such as replay audio or return.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\">再聽一次</button>",
+      "css": ".ds-btn-secondary { display:inline-flex; align-items:center; justify-content:center; min-width:64px; min-height:64px; padding:12px 22px; border-radius:18px; border:3px solid #E3C9A2; border-bottom:5px solid #C7A472; background:#FFFDF7; color:#3A2C22; font-family:\"Noto Sans TC\",sans-serif; font-size:1.15rem; font-weight:800; cursor:pointer; transition:transform 90ms ease,border-bottom-width 90ms ease; } .ds-btn-secondary:hover { background:#FFF9EE; } .ds-btn-secondary:active { transform:translateY(3px); border-bottom-width:2px; } .ds-btn-secondary:focus-visible { outline:4px solid #F7C948; outline-offset:2px; }"
+    },
+    {
+      "name": "Warm Parchment Card",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Main elevated storybook surface with warm border and bottom wood ledge.",
+      "html": "<div class=\"ds-card\"><strong>第1關：樹屋暖身任務</strong><p>完成救援任務，領取帥氣裝備！</p></div>",
+      "css": ".ds-card { background:#FFF9EE; color:#3A2C22; border:3px solid #E3C9A2; border-bottom:6px solid #C7A472; border-radius:24px; padding:20px; box-shadow:0 8px 20px rgba(84,62,42,0.10); font-family:\"Noto Sans TC\",sans-serif; }"
+    },
+    {
+      "name": "Wood Status Pill",
+      "kind": "chip",
+      "refersTo": "status-pill",
+      "description": "Rounded wood-tinted badge for HQ name, star counts, or mode labels.",
+      "html": "<span class=\"ds-pill\">喵喵樹屋基地 · 小乖隊長</span>",
+      "css": ".ds-pill { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px; background:#F6DFB8; border:2px solid #E3C9A2; color:#3A2C22; font-family:\"Noto Sans TC\",sans-serif; font-weight:700; font-size:0.95rem; }"
+    },
+    {
+      "name": "Chapter Tab",
+      "kind": "nav",
+      "refersTo": "chapter-tab",
+      "description": "Chapter selector tab with active Patrol Blue state and 64px hit target.",
+      "html": "<button type=\"button\" class=\"ds-tab\" aria-selected=\"true\">第1章 · 2/5 關</button>",
+      "css": ".ds-tab { min-height:64px; padding:4px 12px; border-radius:18px; border:3px solid #2C6CB5; border-bottom-width:5px; background:#4A90E2; color:#FFFFFF; font-family:\"Noto Sans TC\",sans-serif; font-weight:800; font-size:0.9rem; cursor:pointer; } .ds-tab:focus-visible { outline:4px solid #F7C948; outline-offset:2px; }"
+    },
+    {
+      "name": "Rescue Portrait Frame",
+      "kind": "custom",
+      "refersTo": "card-surface",
+      "description": "Rounded bust portrait frame with dual shadow ledge and nickname caption.",
+      "html": "<figure class=\"ds-portrait\"><div class=\"ds-portrait-art\"><svg viewBox=\"0 0 64 64\" width=\"64\" height=\"64\"><circle cx=\"32\" cy=\"32\" r=\"24\" fill=\"#F6DFB8\" stroke=\"#E3C9A2\" stroke-width=\"3\"/><circle cx=\"24\" cy=\"30\" r=\"3\" fill=\"#3A2C22\"/><circle cx=\"40\" cy=\"30\" r=\"3\" fill=\"#3A2C22\"/><path d=\"M26 40 Q32 45 38 40\" fill=\"none\" stroke=\"#3A2C22\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg></div><figcaption class=\"ds-portrait-name\">小乖隊長</figcaption></figure>",
+      "css": ".ds-portrait { margin:0; display:inline-flex; flex-direction:column; align-items:center; gap:8px; font-family:\"Noto Sans TC\",sans-serif; } .ds-portrait-art { width:148px; height:148px; border-radius:22px; background:#FFFDF7; border:3px solid #E3C9A2; box-shadow:0 5px 0 #C7A472,0 8px 16px rgba(84,62,42,0.14); display:flex; align-items:center; justify-content:center; } .ds-portrait-name { font-size:1rem; font-weight:800; color:#3A2C22; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sunny Treehouse Picture Book",
+    "overview": "Meow Quest is a warm, low-stress, Q-version picture-book rescue RPG built for Taiwan Grade 2 fraternal twins with developmental delay and ADHD. Every screen is designed for calm focus under bright indoor family-room lighting: a soft sky gradient (`#EBF6FF` to `#D5ECFF`) cradles warm cream parchment cards (`#FFF9EE`) framed by chunky wooden borders (`#E3C9A2` with `#C7A472` bottom ledges).\n\nClinical grays, flashing countdown timers, Game Over resets, and sibling rankings are explicitly rejected. Controls favor confident pure-tap (`Tap-Source -> Tap-Target`) interaction on generous `64px` targets with tactile downward press states instead of fine-motor dragging.",
+    "keyCharacteristics": [
+      "Warm sunlit storybook palette grounded in parchment, sky blue, and wood trim (zero clinical grays).",
+      "Generous `64px` minimum touch targets with `16px` spacing gaps and zero vertical scroll on desktop/tablet child views (`1280×800`, `1024×768`).",
+      "Channel-separated Taiwan vertical Bopomofo (`BpmfSubset` IVS) that dims during `0.85×` English audio and lights up gently on completion.",
+      "Tactile wooden-ledge depth on cards and buttons, paired with soft warm drop shadows."
+    ],
+    "rules": [
+      {
+        "name": "The Zero Clinical Gray Rule",
+        "body": "Never introduce cold neutral grays (`#808080`, `#E5E7EB`, `#F3F4F6`) for surfaces, borders, or copy; tint every neutral toward cream parchment (`#FFF9EE`), sky (`#EBF6FF`), or warm espresso (`#3A2C22`).",
+        "section": "colors"
+      },
+      {
+        "name": "The Channel Separation Rule",
+        "body": "Vertical Zhuyin frames stay dimmed (`.zh-subtitle-dim`, `opacity: 0.35`) while the `0.85×` English audio cue plays, then transition smoothly (`280ms ease`) to full contrast (`.zh-subtitle-lit`, `opacity: 1`) on completion.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do keep every interactive child target at least `64×64px` (`--touch-min: 64px`) with at least `16px` (`--gap-base: 16px`) spacing between adjacent buttons.",
+      "Do use warm cream (`#FFF9EE`), sky (`#EBF6FF`), wood (`#E3C9A2` / `#C7A472`), and espresso (`#3A2C22`) tokens for all surfaces, borders, and copy.",
+      "Do use `box-shadow` ledges on rounded portrait frames (`22px` radius) instead of uneven thick `border-bottom` strokes.",
+      "Do set `overflow: visible`, `line-height: 1.9`, and generous padding on `.zh-vertical` blocks so Zhuyin tone marks never clip.",
+      "Do keep character portrait heads bare and centered inside `512×512` canvases so paper-doll eyewear and headgear align cleanly."
+    ],
+    "donts": [
+      "Don't introduce cold clinical grays, neon alerts, countdown timers, Game Over penalties, or sibling leaderboards anywhere in the child workspace.",
+      "Don't rely on drag-and-drop gestures as the only way to solve puzzles; keep every interaction pure-tap (`Tap-Source -> Tap-Target`).",
+      "Don't clip `.zh-vertical` containers with `overflow: hidden` or tight line-heights below `1.9`.",
+      "Don't commit personal cat photos, portraits, or custom nicknames inside `world_registry/local/` to git."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "88c01c73112505b06f3154509a40e2077c0be3663582b06b962483409a628d24"
+  }
+}

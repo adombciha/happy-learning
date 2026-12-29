@@ -1,0 +1,194 @@
+{
+  "template_id": "ethics_g3_ch15_01",
+  "pool_id": "pool_ethics_g3_ch15_01",
+  "concept_id": "ethics_g3_share_extra",
+  "interaction_type": "micro_comic_v1",
+  "variants": [
+    {
+      "variant_id": "v_ethics_g3_ch15_01_001",
+      "pool_id": "pool_ethics_g3_ch15_01",
+      "active": true,
+      "story_panels": [
+        {
+          "partner_id": "eco_green",
+          "item_id": "apple",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_ethics_g3_ch15_01_p1",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "One extra apple is left over.",
+              "zh_tw": {
+                "plain": "平分蘋果還有多一顆。",
+                "ivs": "平分蘋果還有多一顆。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "eco_green",
+          "item_id": "orange",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_ethics_g3_ch15_01_p2",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Both cats look at it.",
+              "zh_tw": {
+                "plain": "兩隻小貓看見大蘋果。",
+                "ivs": "兩隻小貓看見大蘋果。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "eco_green",
+          "item_id": "star",
+          "count": 1,
+          "cue": {
+            "cue_role": "prompt",
+            "audio": {
+              "asset_id": "aud_ethics_g3_ch15_01_p3",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "What is the kindest plan?",
+              "zh_tw": {
+                "plain": "怎麼處聽最友善公平？",
+                "ivs": "怎麼處聽最友善公平？"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        }
+      ],
+      "payload": {
+        "panels": [
+          {
+            "partner_id": "eco_green",
+            "item_id": "apple",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_ethics_g3_ch15_01_p1",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "One extra apple is left over.",
+                "zh_tw": {
+                  "plain": "平分蘋果還有多一顆。",
+                  "ivs": "平分蘋果還有多一顆。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "eco_green",
+            "item_id": "orange",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_ethics_g3_ch15_01_p2",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Both cats look at it.",
+                "zh_tw": {
+                  "plain": "兩隻小貓看見大蘋果。",
+                  "ivs": "兩隻小貓看見大蘋果。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "eco_green",
+            "item_id": "star",
+            "count": 1,
+            "cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_ethics_g3_ch15_01_p3",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "What is the kindest plan?",
+                "zh_tw": {
+                  "plain": "怎麼處聽最友善公平？",
+                  "ivs": "怎麼處聽最友善公平？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          }
+        ],
+        "question_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_ethics_g3_ch15_01_q",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Choose the generous way.",
+            "zh_tw": {
+              "plain": "選哪個方法最友善呢？",
+              "ivs": "選哪個方法最友善呢？"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "options": [
+          {
+            "option_id": "opt_cut_share",
+            "label_en": "Slice it to share equally",
+            "label_zh": "一起平分開平分享用",
+            "label_ivs": "一起平分開平分享用",
+            "icon_item_id": "apple"
+          },
+          {
+            "option_id": "opt_hide_eat",
+            "label_en": "Hide it and eat alone",
+            "label_zh": "藏起來自己偷偷吃掉",
+            "label_ivs": "藏起來自己偷偷吃掉",
+            "icon_item_id": "orange"
+          }
+        ],
+        "correct_option_id": "opt_cut_share",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_ethics_g3_ch15_01_c",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Sharing makes treats sweeter!",
+            "zh_tw": {
+              "plain": "一起分享點心更快樂！",
+              "ivs": "一起分享點心更快樂！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

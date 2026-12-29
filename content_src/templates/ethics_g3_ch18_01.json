@@ -1,0 +1,194 @@
+{
+  "template_id": "ethics_g3_ch18_01",
+  "pool_id": "pool_ethics_g3_ch18_01",
+  "concept_id": "ethics_g3_punctual",
+  "interaction_type": "micro_comic_v1",
+  "variants": [
+    {
+      "variant_id": "v_ethics_g3_ch18_01_001",
+      "pool_id": "pool_ethics_g3_ch18_01",
+      "active": true,
+      "story_panels": [
+        {
+          "partner_id": "patrol_blue",
+          "item_id": "clock",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_ethics_g3_ch18_01_p1",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Alarm rings for morning time.",
+              "zh_tw": {
+                "plain": "鬧鐘響了該起起啦。",
+                "ivs": "鬧鐘響了該起起啦。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "patrol_blue",
+          "item_id": "star",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_ethics_g3_ch18_01_p2",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Team meets at the park.",
+              "zh_tw": {
+                "plain": "大家說準準時集合。",
+                "ivs": "大家說準準時集合。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "patrol_blue",
+          "item_id": "bell",
+          "count": 1,
+          "cue": {
+            "cue_role": "prompt",
+            "audio": {
+              "asset_id": "aud_ethics_g3_ch18_01_p3",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "What should Patrol Cat do?",
+              "zh_tw": {
+                "plain": "守時的小貓怎麼做呢？",
+                "ivs": "守時的小貓怎麼做呢？"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        }
+      ],
+      "payload": {
+        "panels": [
+          {
+            "partner_id": "patrol_blue",
+            "item_id": "clock",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_ethics_g3_ch18_01_p1",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Alarm rings for morning time.",
+                "zh_tw": {
+                  "plain": "鬧鐘響了該起起啦。",
+                  "ivs": "鬧鐘響了該起起啦。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "patrol_blue",
+            "item_id": "star",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_ethics_g3_ch18_01_p2",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Team meets at the park.",
+                "zh_tw": {
+                  "plain": "大家說準準時集合。",
+                  "ivs": "大家說準準時集合。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "patrol_blue",
+            "item_id": "bell",
+            "count": 1,
+            "cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_ethics_g3_ch18_01_p3",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "What should Patrol Cat do?",
+                "zh_tw": {
+                  "plain": "守時的小貓怎麼做呢？",
+                  "ivs": "守時的小貓怎麼做呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          }
+        ],
+        "question_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_ethics_g3_ch18_01_q",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the punctual choice.",
+            "zh_tw": {
+              "plain": "選哪個才是守時行動？",
+              "ivs": "選哪個才是守時行動？"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "options": [
+          {
+            "option_id": "opt_on_time",
+            "label_en": "Get ready and arrive early",
+            "label_zh": "整聽書包準時到集合",
+            "label_ivs": "整聽書包準時到集合",
+            "icon_item_id": "clock"
+          },
+          {
+            "option_id": "opt_stay_bed",
+            "label_en": "Keep sleeping very late",
+            "label_zh": "一直慢慢讓大家等慢",
+            "label_ivs": "一直慢慢讓大家等慢",
+            "icon_item_id": "cone"
+          }
+        ],
+        "correct_option_id": "opt_on_time",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_ethics_g3_ch18_01_c",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Being on time shows respect!",
+            "zh_tw": {
+              "plain": "準時出發最尊重朋友！",
+              "ivs": "準時出發最尊重朋友！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

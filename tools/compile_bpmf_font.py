@@ -288,7 +288,7 @@ def collect_and_validate_pack_texts(
                         f"{pool_id}.{vid}.options[{o_idx}]",
                         enforce_len=True,
                     )
-            elif pool["interaction_type"] in {"tower_hanoi_v1", "rule_grid_v1"}:
+            elif pool["interaction_type"] in {"tower_hanoi_v1", "rule_grid_v1", "math_path_v1"}:
                 payload = variant["payload"]
                 for ob_idx, ob_cue in enumerate(payload.get("onboarding_cues", [])):
                     _check(
@@ -385,6 +385,29 @@ def collect_and_validate_pack_texts(
                     f"bosses.{boss_id}.name_ivs",
                     enforce_len=False,
                 )
+
+    # 8. Optional local display name overrides (world_registry/local/names.json, gitignored)
+    local_names_path = world_dir / "local" / "names.json"
+    if local_names_path.is_file():
+        local_data = json.loads(local_names_path.read_text(encoding="utf-8"))
+        local_texts: list[str] = []
+        if isinstance(local_data.get("hq_name"), str):
+            local_texts.append(local_data["hq_name"])
+        local_chars = local_data.get("characters", {})
+        if isinstance(local_chars, dict):
+            for entry in local_chars.values():
+                if not isinstance(entry, dict):
+                    continue
+                if isinstance(entry.get("display_name"), str):
+                    local_texts.append(entry["display_name"])
+                if isinstance(entry.get("zh_ivs"), str):
+                    local_texts.append(entry["zh_ivs"])
+        for txt in local_texts:
+            for ch, ivs_cp, _idx in parse_ivs_units(txt):
+                if is_hanzi(ch) or ("0" <= ch <= "9"):
+                    base_cps.add(ord(ch))
+                if ivs_cp is not None and ivs_cp != IVS_HIDE_ONLY:
+                    ivs_pairs.add((ord(ch), ivs_cp))
 
     # Also ensure every IVS pair declared in bpmfvs_map.json is included in compiled subset
     for ch, readings in bpmfvs_map.items():

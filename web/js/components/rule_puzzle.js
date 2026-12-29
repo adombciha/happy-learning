@@ -13,6 +13,7 @@
 import { SUB_PHASES } from "../state_machine.js";
 import { renderHanoiBoardSvg } from "./hanoi_board_svg.js";
 import { renderGridBoardSvg, SYMBOL_ZH } from "./grid_board_svg.js";
+import { renderMathPathSvg } from "./math_path_svg.js";
 import { formatVerticalZhHtml } from "./story_panels.js";
 
 function esc(str) {
@@ -194,6 +195,7 @@ export class RulePuzzleController {
 
     this.selectedPeg = null;
     this.selectedSymbol = null;
+    this.selectedZone = null;
 
     this._inFlight = false;
     this._pendingQueue = [];
@@ -222,13 +224,25 @@ export class RulePuzzleController {
     this.boardStepSeq = Number(puzzleState.board_step_seq ?? 0);
     this.scaffoldLevel = puzzleState.max_scaffold_used || variant?.scaffold_level || "L0";
     this.pendingRuleCheck = puzzleState.pending_rule_check || null;
-    this.boardSolvable = variant?.interaction_type === "rule_grid_v1" ? true : null;
+    this.boardSolvable =
+      variant?.interaction_type === "rule_grid_v1" ||
+      variant?.interaction_type === "math_path_v1"
+        ? true
+        : null;
 
     if (puzzleState.board_state) {
       this.boardState = structuredClone(puzzleState.board_state);
     } else if (variant?.interaction_type === "tower_hanoi_v1") {
       this.boardState = {
         pegs: (variant.payload?.initial_pegs || [[], [], []]).map((p) => [...p]),
+      };
+    } else if (variant?.interaction_type === "math_path_v1") {
+      const startVal = Number(variant.payload?.start_value || 0);
+      this.boardState = {
+        current_value: startVal,
+        chosen_nodes: [],
+        layer_values: [startVal],
+        boss_target: Number(variant.payload?.boss_target || 1),
       };
     } else {
       const n = Number(variant?.payload?.grid_size || 3);
@@ -240,6 +254,7 @@ export class RulePuzzleController {
     }
 
     this.selectedPeg = null;
+    this.selectedZone = null;
     if (variant?.interaction_type === "rule_grid_v1") {
       this.selectedSymbol = variant.payload?.symbol_set?.[0] || null;
     } else {
@@ -400,6 +415,21 @@ export class RulePuzzleController {
       row,
       col,
       symbol: symbolToPlace,
+    });
+  }
+
+  _handleMathPathNodeTap(layerIndex, nodeId) {
+    if (this._revertContext) {
+      this._emitIllegalTapTelemetry();
+      return;
+    }
+    if (!this.sm.canAcceptAnswerTap()) {
+      return;
+    }
+    this._enqueueAction({
+      action: "choose_node",
+      layer_index: layerIndex,
+      node_id: nodeId,
     });
   }
 
@@ -658,6 +688,8 @@ export class RulePuzzleController {
               ? this.selectedPeg !== null
                 ? "已拿起最上層圓盤！點另一根柱子放下（再點原柱可取消）"
                 : "點一根柱子拿起最上面的圓盤，全部搬到目標柱！"
+              : itype === "math_path_v1"
+              ? "從第 1 層依序點選卡片，讓最後的數字比魔王大！"
               : "先選下方圖示，再點格子放上去（每橫行／每直行不可重複）"
           }</span>
         </div>
@@ -781,10 +813,12 @@ export class RulePuzzleController {
         disabled: Boolean(this._revertContext),
         onPegTap: (pegIdx) => this._handleHanoiPegTap(pegIdx),
       });
-    } else {
+    } else if (itype === "rule_grid_v1") {
       renderGridBoardSvg(mountEl, {
         gridSize: Number(payload.grid_size || 3),
         subgridShape: payload.subgrid_shape || null,
+        focusMode: payload.focus_mode || "none",
+        selectedZone: this.selectedZone,
         symbolSet: payload.symbol_set || [],
         cells: this.boardState?.cells || [],
         givenCells: payload.given_cells || [],
@@ -800,7 +834,23 @@ export class RulePuzzleController {
           this.selectedSymbol = sym;
           this.onRenderNeeded?.();
         },
+        onSelectZone: (zoneId) => {
+          this.selectedZone = zoneId;
+          this.onRenderNeeded?.();
+        },
         onTapCell: (r, c) => this._handleGridCellTap(r, c),
+      });
+    } else if (itype === "math_path_v1") {
+      renderMathPathSvg(mountEl, {
+        startValue: Number(payload.start_value || 0),
+        bossTarget: Number(payload.boss_target || 1),
+        layers: payload.layers || [],
+        boardState: this.boardState,
+        boardSolvable: this.boardSolvable,
+        hintSpec: this.hintSpec,
+        revertContext: this._revertContext,
+        disabled: Boolean(this._revertContext),
+        onChooseNode: (layerIdx, nodeId) => this._handleMathPathNodeTap(layerIdx, nodeId),
       });
     }
   }

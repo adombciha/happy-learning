@@ -9,6 +9,7 @@ import logging
 import random
 import sqlite3
 import time
+import uuid
 from pathlib import Path
 from typing import Any
 
@@ -958,6 +959,79 @@ def submit_attempt(
             rule_check_prompt_out = step_res.rule_check_prompt
             hint_spec_out = step_res.hint_spec
             board_solvable_out = step_res.board_solvable
+
+            # Emit dedicated reasoning telemetry events (never attempt_lock1/attempt_lock2)
+            action_name = str(req.answer_payload.get("action", "")).strip()
+            device_id = str(session.get("device_id") or "")
+            if device_id:
+                tel_ts_ms = int(now * 1000)
+
+                def _emit_puzzle_tel(event_type: str, tel_payload: dict[str, Any]) -> None:
+                    conn.execute(
+                        """
+                        INSERT INTO telemetry_events (
+                            event_uuid, ts_ms, profile_id, device_id, session_id,
+                            content_version, stage_id, slot_id, variant_id,
+                            event_type, payload_json
+                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                        """,
+                        (
+                            str(uuid.uuid4()),
+                            tel_ts_ms,
+                            profile_id,
+                            device_id,
+                            session_id,
+                            pack_version,
+                            req.stage_id,
+                            req.slot_id,
+                            req.variant_id,
+                            event_type,
+                            json.dumps(tel_payload),
+                        ),
+                    )
+
+                if step_res.step_status in {"illegal_reverted", "rule_check_required"}:
+                    _emit_puzzle_tel(
+                        "puzzle_step_violation",
+                        {
+                            "rule_id": step_res.violated_rule_id or "UNKNOWN",
+                            "step_status": step_res.step_status,
+                            "interaction_type": interaction_type,
+                        },
+                    )
+                if action_name == "rule_check_answer":
+                    _emit_puzzle_tel(
+                        "puzzle_rule_check",
+                        {
+                            "is_correct": bool(step_res.is_correct),
+                            "rule_id": step_res.violated_rule_id or "",
+                            "interaction_type": interaction_type,
+                        },
+                    )
+                if (
+                    action_name == "move"
+                    and step_res.step_status == "applied"
+                    and step_res.hint_spec is not None
+                ):
+                    _emit_puzzle_tel(
+                        "puzzle_loop_rescue",
+                        {
+                            "kind": "loop_rescue",
+                            "scaffold_level": step_res.scaffold_level,
+                            "interaction_type": interaction_type,
+                        },
+                    )
+                elif (
+                    action_name in {"place", "choose_node"}
+                    and step_res.board_solvable is False
+                ):
+                    _emit_puzzle_tel(
+                        "puzzle_loop_rescue",
+                        {
+                            "kind": "dead_end",
+                            "interaction_type": interaction_type,
+                        },
+                    )
 
             if step_res.step_status in {"solved", "illegal_reverted"}:
                 outcome_label = "correct" if step_res.step_status == "solved" else "wrong"

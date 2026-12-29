@@ -1631,6 +1631,42 @@ def validate_rule_grid_pool(
         _lint_logic_cues(payload, f"{pool_id}[{v_idx}]")
 
 
+def validate_math_path_pool(
+    pool_id: str,
+    variants: list[dict[str, Any]],
+    *,
+    min_k: int,
+) -> None:
+    """Validate math_path_v1 pool: valid integer ops, >=1 winning and >=1 losing path."""
+    from app.services.puzzle_engine import evaluate_math_path_payload
+
+    if len(variants) < min_k:
+        raise ContentValidationError(
+            f"Pool {pool_id} has {len(variants)} variants, requires >= {min_k}"
+        )
+
+    for v_idx, var in enumerate(variants):
+        vid = str(var["variant_id"])
+        payload = var["payload"]
+        res = evaluate_math_path_payload(payload)
+        if not res["valid_setup"]:
+            raise ContentValidationError(f"{pool_id}.{vid}: invalid math path {res['errors']}")
+        if not res["winning_paths"]:
+            raise ContentValidationError(
+                f"{pool_id}.{vid}: math path must have at least one winning path (> boss_target)"
+            )
+        if not res["losing_paths"]:
+            raise ContentValidationError(
+                f"{pool_id}.{vid}: math path must have at least one losing path (<= boss_target)"
+            )
+        expected_steps = len(payload["layers"])
+        if int(payload["optimal_steps"]) != expected_steps:
+            raise ContentValidationError(
+                f"{pool_id}.{vid}: optimal_steps {payload['optimal_steps']} != {expected_steps}"
+            )
+        _lint_logic_cues(payload, f"{pool_id}[{v_idx}]")
+
+
 def validate_rule_feedback_catalog(catalog: dict[str, Any]) -> None:
     """Validate closed-set 8-rule feedback catalog and English callsign rules."""
     if set(catalog.keys()) != REQUIRED_RULE_FEEDBACK_IDS:
@@ -1663,22 +1699,46 @@ def validate_chapters_and_frozen_s1_s50(curriculum: dict[str, Any]) -> None:
                     f"Stage {stg['stage_id']} has chapter={ch_val!r} not in chapters[]"
                 )
 
-    core_stages = [s for s in stages if s.get("stage_track", "core") == "core"]
-    if len(core_stages) != 50 or [int(s["order"]) for s in core_stages] != list(range(1, 51)):
+    core_stages = sorted(
+        (s for s in stages if s.get("stage_track", "core") == "core"),
+        key=lambda s: int(s["order"]),
+    )
+    if len(core_stages) < 50 or [int(s["order"]) for s in core_stages] != list(
+        range(1, len(core_stages) + 1)
+    ):
         raise ContentValidationError(
-            "Core stages S1-S50 must remain intact with orders 1..50"
+            "Core stages must start with S1-S50 and use contiguous orders 1..N"
+        )
+    if core_stages[49]["stage_id"] != "stg_math_boss_halfway_050":
+        raise ContentValidationError(
+            "Frozen S1-S50 anchor mismatch: order 50 must be stg_math_boss_halfway_050"
+        )
+    if (
+        len(core_stages) > 50
+        and core_stages[50].get("unlock_after_stage_id") != "stg_math_boss_halfway_050"
+    ):
+        raise ContentValidationError(
+            "Stage order 51 must unlock after stg_math_boss_halfway_050"
         )
 
     logic_stages = [s for s in stages if s.get("stage_track") == "logic_challenge"]
+    max_logic_order = 100 + max(10, len(chapters))
+    seen_logic_orders: set[int] = set()
     for stg in logic_stages:
         if stg.get("boss_id") is not None:
             raise ContentValidationError(
                 f"Logic stage {stg['stage_id']} must have boss_id=null"
             )
-        if not (101 <= int(stg["order"]) <= 110):
+        logic_order = int(stg["order"])
+        if not (101 <= logic_order <= max_logic_order):
             raise ContentValidationError(
-                f"Logic stage {stg['stage_id']} order {stg['order']} outside 101..110"
+                f"Logic stage {stg['stage_id']} order {logic_order} outside 101..{max_logic_order}"
             )
+        if logic_order in seen_logic_orders:
+            raise ContentValidationError(
+                f"Duplicate logic stage order {logic_order} on {stg['stage_id']}"
+            )
+        seen_logic_orders.add(logic_order)
         for sl in stg["slots"]:
             if int(sl.get("boss_damage_weight", 0)) != 0:
                 raise ContentValidationError(
@@ -1699,6 +1759,7 @@ def _validate_with_pydantic(
             CurriculumGraph,
             EcoVariant,
             FractionVariant,
+            MathPathPayload,
             MathVariant,
             MissionDispatchBeat,
             RuleFeedbackCue,
@@ -1731,6 +1792,8 @@ def _validate_with_pydantic(
                 TowerHanoiPayload.model_validate(variant["payload"])
             elif pool["interaction_type"] == "rule_grid_v1":
                 RuleGridPayload.model_validate(variant["payload"])
+            elif pool["interaction_type"] == "math_path_v1":
+                MathPathPayload.model_validate(variant["payload"])
     for beat in dispatch_data.values():
         MissionDispatchBeat.model_validate(beat)
     if rule_catalog:
@@ -1928,6 +1991,21 @@ def expand_and_validate_all(
                 "concept_id": concept_id,
                 "variants": variants,
             }
+        elif interaction_type == "math_path_v1":
+            variants = tpl["variants"]
+            min_k = (
+                int(concept_contract["min_pool_k"])
+                if concept_contract
+                else int(tpl.get("min_pool_k", 6))
+            )
+            min_k = max(4, min_k)
+            validate_math_path_pool(pool_id, variants, min_k=min_k)
+            pools[pool_id] = {
+                "pool_id": pool_id,
+                "interaction_type": interaction_type,
+                "concept_id": concept_id,
+                "variants": variants,
+            }
         else:
             raise ContentValidationError(f"Unsupported interaction_type: {interaction_type!r}")
 
@@ -1972,7 +2050,7 @@ def expand_and_validate_all(
     catalog_path = content_src_dir / "rule_feedback_catalog.json"
     rule_catalog: dict[str, Any] = {}
     has_logic_pools = any(
-        p["interaction_type"] in {"tower_hanoi_v1", "rule_grid_v1"}
+        p["interaction_type"] in {"tower_hanoi_v1", "rule_grid_v1", "math_path_v1"}
         for p in pools.values()
     )
     if catalog_path.is_file():

@@ -1,0 +1,52 @@
+{
+  "template_id": "math_s94_01",
+  "pool_id": "pool_s94_01",
+  "concept_id": "g3_frac_life_id",
+  "interaction_type": "fraction_v1",
+  "mode": "identify",
+  "layout_frame": "fraction_pie_v1",
+  "min_pool_k": 6,
+  "partner_id": "eco_green",
+  "partner_callsign": "Eco Cat",
+  "item_id": "pizza",
+  "panel_templates": [
+    {
+      "en": "Eco Cat cuts the snack equally.",
+      "zh_plain": "點心平分成幾等份呢？",
+      "zh_ivs": "點心平分成幾等份呢？"
+    },
+    {
+      "en": "Count the shaded snack parts.",
+      "zh_plain": "數一數看塗色有幾份？",
+      "zh_ivs": "數󠇡一數󠇡看塗色有幾份？"
+    }
+  ],
+  "payload_en_template": "Look at the shaded snack. What fraction is it?",
+  "payload_zh_template": "看看塗色部分，這是幾分之幾？",
+  "cases": [
+    {
+      "numerator": 2,
+      "denominator": 2
+    },
+    {
+      "numerator": 1,
+      "denominator": 2
+    },
+    {
+      "numerator": 3,
+      "denominator": 3
+    },
+    {
+      "numerator": 4,
+      "denominator": 4
+    },
+    {
+      "numerator": 2,
+      "denominator": 3
+    },
+    {
+      "numerator": 3,
+      "denominator": 4
+    }
+  ]
+}

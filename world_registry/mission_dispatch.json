@@ -14,7 +14,7 @@
         "en": "Captain calling! Patrol Cat, go!",
         "zh_tw": {
           "plain": "隊長呼叫！小貓出發！",
-          "ivs": "隊長\udb40\udde1呼叫！小貓出發！"
+          "ivs": "隊長󠇡呼叫！小貓出發！"
         }
       },
       "zh_display_mode": "ivs_required"
@@ -51,7 +51,7 @@
         "en": "Captain calling! Patrol Cat, count!",
         "zh_tw": {
           "plain": "隊長呼叫！數一數看！",
-          "ivs": "隊長\udb40\udde1呼叫！數\udb40\udde1一數\udb40\udde1看！"
+          "ivs": "隊長󠇡呼叫！數󠇡一數󠇡看！"
         }
       },
       "zh_display_mode": "ivs_required"
@@ -88,7 +88,7 @@
         "en": "Captain calling! Fire Cat, go!",
         "zh_tw": {
           "plain": "隊長呼叫！消防出發！",
-          "ivs": "隊長\udb40\udde1呼叫！消防出發！"
+          "ivs": "隊長󠇡呼叫！消防出發！"
         }
       },
       "zh_display_mode": "ivs_required"
@@ -125,7 +125,7 @@
         "en": "Captain calling! Eco Cat, go!",
         "zh_tw": {
           "plain": "隊長呼叫！環保出發！",
-          "ivs": "隊長\udb40\udde1呼叫！環保出發！"
+          "ivs": "隊長󠇡呼叫！環保出發！"
         }
       },
       "zh_display_mode": "ivs_required"
@@ -162,7 +162,7 @@
         "en": "Captain calling! Rescue team, go!",
         "zh_tw": {
           "plain": "隊長呼叫！全隊出動！",
-          "ivs": "隊長\udb40\udde1呼叫！全隊出動！"
+          "ivs": "隊長󠇡呼叫！全隊出動！"
         }
       },
       "zh_display_mode": "ivs_required"
@@ -199,7 +199,7 @@
         "en": "Captain calling! Builder Cat, stack tens!",
         "zh_tw": {
           "plain": "隊長呼叫！疊好十條喔！",
-          "ivs": "隊長\udb40\udde1呼叫！疊好十條喔！"
+          "ivs": "隊長󠇡呼叫！疊好十條喔！"
         }
       },
       "zh_display_mode": "ivs_required"
@@ -347,7 +347,7 @@
         "en": "Captain calling! Quiet the noise bot!",
         "zh_tw": {
           "plain": "隊長呼叫！關掉噪音機！",
-          "ivs": "隊長\udb40\udde1呼叫！關掉噪音機！"
+          "ivs": "隊長󠇡呼叫！關掉噪音機！"
         }
       },
       "zh_display_mode": "ivs_required"
@@ -384,7 +384,7 @@
         "en": "Captain calling! Sky Cat, group up!",
         "zh_tw": {
           "plain": "隊長呼叫！粉貓飛起來！",
-          "ivs": "隊長\udb40\udde1呼叫！粉貓飛起來！"
+          "ivs": "隊長󠇡呼叫！粉貓飛起來！"
         }
       },
       "zh_display_mode": "ivs_required"
@@ -532,7 +532,7 @@
         "en": "Captain calling! Clear the sky maze!",
         "zh_tw": {
           "plain": "隊長呼叫！飛進迷霧區！",
-          "ivs": "隊長\udb40\udde1呼叫！飛進迷霧區！"
+          "ivs": "隊長󠇡呼叫！飛進迷霧區！"
         }
       },
       "zh_display_mode": "ivs_required"
@@ -569,7 +569,7 @@
         "en": "Captain calling! Patrol Cat, check time!",
         "zh_tw": {
           "plain": "隊長呼叫！看一看時鐘！",
-          "ivs": "隊長\udb40\udde1呼叫！看一看時鐘！"
+          "ivs": "隊長󠇡呼叫！看一看時鐘！"
         }
       },
       "zh_display_mode": "ivs_required"
@@ -585,7 +585,7 @@
         "en": "Right on time, Patrol Cat!",
         "zh_tw": {
           "plain": "整點半點難不倒！",
-          "ivs": "整點半點難不倒\udb40\udde1！"
+          "ivs": "整點半點難不倒󠇡！"
         }
       },
       "zh_display_mode": "ivs_required"
@@ -643,7 +643,7 @@
         "en": "Captain calling! Eco Cat, share fairly!",
         "zh_tw": {
           "plain": "隊長呼叫！一起平分籃！",
-          "ivs": "隊長\udb40\udde1呼叫！一起平分籃！"
+          "ivs": "隊長󠇡呼叫！一起平分籃！"
         }
       },
       "zh_display_mode": "ivs_required"
@@ -717,7 +717,7 @@
         "en": "Captain calling! Final rescue mission!",
         "zh_tw": {
           "plain": "隊長呼叫！終極總決戰！",
-          "ivs": "隊長\udb40\udde1呼叫！終極總決戰！"
+          "ivs": "隊長󠇡呼叫！終極總決戰！"
         }
       },
       "zh_display_mode": "ivs_required"
@@ -754,7 +754,7 @@
         "en": "Captain calling! Builder Cat, stack hundreds!",
         "zh_tw": {
           "plain": "隊長呼叫！疊百塊板！",
-          "ivs": "隊長\udb40\udde1呼叫！疊百塊板！"
+          "ivs": "隊長󠇡呼叫！疊百塊板！"
         }
       },
       "zh_display_mode": "ivs_required"
@@ -902,7 +902,7 @@
         "en": "Captain calling! Stop the leak bot!",
         "zh_tw": {
           "plain": "隊長呼叫！關緊水龍頭！",
-          "ivs": "隊長\udb40\udde1呼叫！關緊水龍頭！"
+          "ivs": "隊長󠇡呼叫！關緊水龍頭！"
         }
       },
       "zh_display_mode": "ivs_required"
@@ -939,7 +939,7 @@
         "en": "Captain calling! Patrol Cat, count coins!",
         "zh_tw": {
           "plain": "隊長呼叫！數一數錢幣！",
-          "ivs": "隊長\udb40\udde1呼叫！數\udb40\udde1一數\udb40\udde1錢幣！"
+          "ivs": "隊長󠇡呼叫！數󠇡一數󠇡錢幣！"
         }
       },
       "zh_display_mode": "ivs_required"
@@ -1087,7 +1087,7 @@
         "en": "Captain calling! Face the coin mech!",
         "zh_tw": {
           "plain": "隊長呼叫！對付投幣機！",
-          "ivs": "隊長\udb40\udde1呼叫！對付投幣機！"
+          "ivs": "隊長󠇡呼叫！對付投幣機！"
         }
       },
       "zh_display_mode": "ivs_required"
@@ -1124,7 +1124,7 @@
         "en": "Captain calling! Builder Cat, align zero!",
         "zh_tw": {
           "plain": "隊長呼叫！對齊零刻度！",
-          "ivs": "隊長\udb40\udde1呼叫！對齊零刻度！"
+          "ivs": "隊長󠇡呼叫！對齊零刻度！"
         }
       },
       "zh_display_mode": "ivs_required"
@@ -1272,7 +1272,7 @@
         "en": "Captain calling! Measure the stretch mech!",
         "zh_tw": {
           "plain": "隊長呼叫！量出伸縮怪！",
-          "ivs": "隊長\udb40\udde1呼叫！量出伸縮怪！"
+          "ivs": "隊長󠇡呼叫！量出伸縮怪！"
         }
       },
       "zh_display_mode": "ivs_required"
@@ -1309,7 +1309,7 @@
         "en": "Captain calling! Sky Cat, flip arrays!",
         "zh_tw": {
           "plain": "隊長呼叫！轉一轉陣列！",
-          "ivs": "隊長\udb40\udde1呼叫！轉一轉陣列！"
+          "ivs": "隊長󠇡呼叫！轉一轉陣列！"
         }
       },
       "zh_display_mode": "ivs_required"
@@ -1457,7 +1457,7 @@
         "en": "Captain calling! Calm the storm mech!",
         "zh_tw": {
           "plain": "隊長呼叫！吹散暴風機！",
-          "ivs": "隊長\udb40\udde1呼叫！吹散暴風機！"
+          "ivs": "隊長󠇡呼叫！吹散暴風機！"
         }
       },
       "zh_display_mode": "ivs_required"
@@ -1494,7 +1494,7 @@
         "en": "Captain calling! Patrol Cat, check quarters!",
         "zh_tw": {
           "plain": "隊長呼叫！讀一刻三刻！",
-          "ivs": "隊長\udb40\udde1呼叫！讀一刻三刻！"
+          "ivs": "隊長󠇡呼叫！讀一刻三刻！"
         }
       },
       "zh_display_mode": "ivs_required"
@@ -1642,7 +1642,7 @@
         "en": "Captain calling! Clear screen static mech!",
         "zh_tw": {
           "plain": "隊長呼叫！關掉迷幻怪！",
-          "ivs": "隊長\udb40\udde1呼叫！關掉迷幻怪！"
+          "ivs": "隊長󠇡呼叫！關掉迷幻怪！"
         }
       },
       "zh_display_mode": "ivs_required"
@@ -1679,7 +1679,7 @@
         "en": "Captain calling! Eco Cat, slice fairly!",
         "zh_tw": {
           "plain": "隊長呼叫！平分算分數！",
-          "ivs": "隊長\udb40\udde1呼叫！平分算分數！"
+          "ivs": "隊長󠇡呼叫！平分算分數！"
         }
       },
       "zh_display_mode": "ivs_required"
@@ -1753,7 +1753,7 @@
         "en": "Eco Cat, count all shaded parts!",
         "zh_tw": {
           "plain": "數一數看塗色幾等份！",
-          "ivs": "數\udb40\udde1一數\udb40\udde1看塗色幾等份！"
+          "ivs": "數󠇡一數󠇡看塗色幾等份！"
         }
       },
       "zh_display_mode": "ivs_required"
@@ -1827,7 +1827,7 @@
         "en": "Captain calling! Halfway prism challenge!",
         "zh_tw": {
           "plain": "隊長呼叫！半程總決戰！",
-          "ivs": "隊長\udb40\udde1呼叫！半程總決戰！"
+          "ivs": "隊長󠇡呼叫！半程總決戰！"
         }
       },
       "zh_display_mode": "ivs_required"
@@ -1864,7 +1864,7 @@
         "en": "Captain calling! Stack two rings!",
         "zh_tw": {
           "plain": "隊長呼叫！疊好兩層！",
-          "ivs": "隊長\udb40\udde1呼叫！疊好兩層！"
+          "ivs": "隊長󠇡呼叫！疊好兩層！"
         }
       },
       "zh_display_mode": "ivs_required"
@@ -2160,7 +2160,7 @@
         "en": "Captain calling! Solve the hard grid!",
         "zh_tw": {
           "plain": "隊長呼叫！大師方陣！",
-          "ivs": "隊長\udb40\udde1呼叫！大師方陣！"
+          "ivs": "隊長󠇡呼叫！大師方陣！"
         }
       },
       "zh_display_mode": "ivs_required"
@@ -2197,7 +2197,7 @@
         "en": "Captain calling! Dual logic test!",
         "zh_tw": {
           "plain": "隊長呼叫！雙重試煉！",
-          "ivs": "隊長\udb40\udde1呼叫！雙重\udb40\udde1試煉！"
+          "ivs": "隊長󠇡呼叫！雙重󠇡試煉！"
         }
       },
       "zh_display_mode": "ivs_required"
@@ -2213,7 +2213,2227 @@
         "en": "Grandmaster logic heroes!",
         "zh_tw": {
           "plain": "雙重總試煉大獲全勝！",
-          "ivs": "雙重\udb40\udde1總試煉大獲全勝！"
+          "ivs": "雙重󠇡總試煉大獲全勝！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s51_01": {
+    "beat_id": "beat_s51_01",
+    "stage_id": "stg_g3_add3d_carry_051",
+    "partner_id": "builder_yellow",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s51_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Builder Cat, add three-digit blocks!",
+        "zh_tw": {
+          "plain": "先從個位相加進位！",
+          "ivs": "先從個位相加進位！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s51_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Three-digit carry done, Builder Cat!",
+        "zh_tw": {
+          "plain": "進位加法完成真好棒！",
+          "ivs": "進位加法完成真好棒！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s52_01": {
+    "beat_id": "beat_s52_01",
+    "stage_id": "stg_g3_add3d_cascade_052",
+    "partner_id": "builder_yellow",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s52_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Builder Cat, carry twice carefully!",
+        "zh_tw": {
+          "plain": "連續進位算真清楚喔！",
+          "ivs": "連續進位算真清楚喔！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s52_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Double carry mastered, team!",
+        "zh_tw": {
+          "plain": "連續進位全都算對囉！",
+          "ivs": "連續進位全都算對囉！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s53_01": {
+    "beat_id": "beat_s53_01",
+    "stage_id": "stg_g3_add3d_bar_053",
+    "partner_id": "eco_green",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s53_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Eco Cat, sum the tall bars!",
+        "zh_tw": {
+          "plain": "把兩條數字合起來算！",
+          "ivs": "把兩條數字合起來算！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s53_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Tall bar sums solved, Eco Cat!",
+        "zh_tw": {
+          "plain": "長條加法計算真好棒！",
+          "ivs": "長條加法計算真好棒！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s54_01": {
+    "beat_id": "beat_s54_01",
+    "stage_id": "stg_g3_add3d_kind_054",
+    "partner_id": "eco_green",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s54_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Eco Cat, add up and lend a hand!",
+        "zh_tw": {
+          "plain": "算完題目都要懂互助！",
+          "ivs": "算完題目都要懂互助！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s54_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Helpful and sharp, Eco Cat!",
+        "zh_tw": {
+          "plain": "互助真神真是太棒啦！",
+          "ivs": "互助真神真是太棒啦！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s55_01": {
+    "beat_id": "beat_s55_01",
+    "stage_id": "stg_g3_boss_c11_055",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s55_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Stop the carry mech!",
+        "zh_tw": {
+          "plain": "隊長󠇡！開連進鎖盾！",
+          "ivs": "隊長󠇡！開連進鎖盾！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s55_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Carry mech defeated, team!",
+        "zh_tw": {
+          "plain": "連進大魔王被打敗啦！",
+          "ivs": "連進大魔王被打敗啦！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s56_01": {
+    "beat_id": "beat_s56_01",
+    "stage_id": "stg_g3_sub3d_borrow_056",
+    "partner_id": "builder_yellow",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s56_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Builder Cat, borrow across tens and hundreds!",
+        "zh_tw": {
+          "plain": "跨十跨百借位算清楚！",
+          "ivs": "跨十跨百借位算清楚！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s56_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Borrowing solved cleanly, team!",
+        "zh_tw": {
+          "plain": "連續退位減法好好棒！",
+          "ivs": "連續退位減法好好棒！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s57_01": {
+    "beat_id": "beat_s57_01",
+    "stage_id": "stg_g3_sub3d_zero_057",
+    "partner_id": "patrol_blue",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s57_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Patrol Cat, borrow from the hundreds!",
+        "zh_tw": {
+          "plain": "從百位一路借位回來！",
+          "ivs": "從百位一路借位回來！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s57_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Zero-borrow cleared, Patrol Cat!",
+        "zh_tw": {
+          "plain": "整百退位全都全對囉！",
+          "ivs": "整百退位全都全對囉！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s58_01": {
+    "beat_id": "beat_s58_01",
+    "stage_id": "stg_g3_cmp3d_diff_058",
+    "partner_id": "builder_yellow",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s58_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Builder Cat, compare the two boxes!",
+        "zh_tw": {
+          "plain": "比一比看兩箱差多少！",
+          "ivs": "比一比看兩箱差多少！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s58_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Difference found, Builder Cat!",
+        "zh_tw": {
+          "plain": "相差數字算得真正確！",
+          "ivs": "相差數字算得真正確！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s59_01": {
+    "beat_id": "beat_s59_01",
+    "stage_id": "stg_g3_sub3d_trust_059",
+    "partner_id": "builder_yellow",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s59_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Builder Cat, borrow and return kindly!",
+        "zh_tw": {
+          "plain": "借東西要記得還回去！",
+          "ivs": "借東西要記得還󠇡回去！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s59_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Trustworthy teamwork, team!",
+        "zh_tw": {
+          "plain": "守誠實的小貓最棒啦！",
+          "ivs": "守誠實的小貓最棒啦！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s60_01": {
+    "beat_id": "beat_s60_01",
+    "stage_id": "stg_g3_boss_c12_060",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s60_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Break the borrow mech!",
+        "zh_tw": {
+          "plain": "隊長󠇡！開退位鎖盾！",
+          "ivs": "隊長󠇡！開退位鎖盾！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s60_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Borrow mech cleared, team!",
+        "zh_tw": {
+          "plain": "退位方塊怪被打敗啦！",
+          "ivs": "退位方塊怪被打敗啦！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s61_01": {
+    "beat_id": "beat_s61_01",
+    "stage_id": "stg_g3_mul_high_061",
+    "partner_id": "sky_pink",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s61_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Sky Cat, practice six to nine tables!",
+        "zh_tw": {
+          "plain": "六六八九乘法一起算！",
+          "ivs": "六六八九乘法一起算！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s61_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "High tables cleared, Sky Cat!",
+        "zh_tw": {
+          "plain": "高高乘法全都記快囉！",
+          "ivs": "高高乘法全都記快囉！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s62_01": {
+    "beat_id": "beat_s62_01",
+    "stage_id": "stg_g3_mmul_high_062",
+    "partner_id": "sky_pink",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s62_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Sky Cat, find the missing factor!",
+        "zh_tw": {
+          "plain": "找出乘法裡的未知字！",
+          "ivs": "找出乘法裡的未知字！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s62_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Missing factors nailed, team!",
+        "zh_tw": {
+          "plain": "未知乘數找得超快喔！",
+          "ivs": "未知乘數找得超快喔！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s63_01": {
+    "beat_id": "beat_s63_01",
+    "stage_id": "stg_g3_mul_square_063",
+    "partner_id": "sky_pink",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s63_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Sky Cat, check equal square arrays!",
+        "zh_tw": {
+          "plain": "相同大小的方陣乘法！",
+          "ivs": "相同大小的方陣乘法！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s63_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Square arrays solved, Sky Cat!",
+        "zh_tw": {
+          "plain": "方陣乘法算得真好棒！",
+          "ivs": "方陣乘法算得真好棒！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s64_01": {
+    "beat_id": "beat_s64_01",
+    "stage_id": "stg_g3_mul_fair_064",
+    "partner_id": "sky_pink",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s64_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Sky Cat, share fair turns together!",
+        "zh_tw": {
+          "plain": "排隊交換大家更開心！",
+          "ivs": "排隊交換大家更開心！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s64_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Fair play heroes, team!",
+        "zh_tw": {
+          "plain": "懂得交換真是太棒啦！",
+          "ivs": "懂得交換真是太棒啦！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s65_01": {
+    "beat_id": "beat_s65_01",
+    "stage_id": "stg_g3_boss_c13_065",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s65_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Break the array mech!",
+        "zh_tw": {
+          "plain": "隊長󠇡！開方陣鎖盾！",
+          "ivs": "隊長󠇡！開方陣鎖盾！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s65_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Array mech defeated, team!",
+        "zh_tw": {
+          "plain": "方陣魔王機被打敗啦！",
+          "ivs": "方陣魔王機被打敗啦！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s66_01": {
+    "beat_id": "beat_s66_01",
+    "stage_id": "stg_g3_muladd_066",
+    "partner_id": "sky_pink",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s66_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Sky Cat, multiply first then add!",
+        "zh_tw": {
+          "plain": "記得先算乘法再相加！",
+          "ivs": "記得先算乘法再相加！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s66_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Mul-add mastered, Sky Cat!",
+        "zh_tw": {
+          "plain": "先乘再加更算更快啦！",
+          "ivs": "先乘再加更算更快啦！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s67_01": {
+    "beat_id": "beat_s67_01",
+    "stage_id": "stg_g3_mulsub_067",
+    "partner_id": "fire_red",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s67_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Fire Cat, multiply first then subtract!",
+        "zh_tw": {
+          "plain": "先算總數再減掉幾個！",
+          "ivs": "先算總數再減掉幾個！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s67_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Mul-sub done cleanly, Fire Cat!",
+        "zh_tw": {
+          "plain": "先乘再減算得好棒喔！",
+          "ivs": "先乘再減算得好棒喔！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s68_01": {
+    "beat_id": "beat_s68_01",
+    "stage_id": "stg_g3_mul2step_mix_068",
+    "partner_id": "builder_yellow",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s68_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Builder Cat, check plus or minus!",
+        "zh_tw": {
+          "plain": "認清要加還是要減喔！",
+          "ivs": "認清要加還是要減喔！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s68_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Mixed steps solved, team!",
+        "zh_tw": {
+          "plain": "合合兩步驟難不倒你！",
+          "ivs": "合合兩步驟難不倒你！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s69_01": {
+    "beat_id": "beat_s69_01",
+    "stage_id": "stg_g3_mul2step_calm_069",
+    "partner_id": "sky_pink",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s69_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Sky Cat, pause and breathe calmly!",
+        "zh_tw": {
+          "plain": "慢慢呼吸讀題最清楚！",
+          "ivs": "慢慢呼吸讀題最清楚！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s69_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Steady breathing works, team!",
+        "zh_tw": {
+          "plain": "冷靜思考真的好厲害！",
+          "ivs": "冷靜思考真的好厲害！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s70_01": {
+    "beat_id": "beat_s70_01",
+    "stage_id": "stg_g3_boss_c14_070",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s70_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Stop the two-step mech!",
+        "zh_tw": {
+          "plain": "隊長󠇡！開兩步鎖盾！",
+          "ivs": "隊長󠇡！開兩步鎖盾！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s70_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Two-step mech cleared, team!",
+        "zh_tw": {
+          "plain": "兩步驟魔王被打敗啦！",
+          "ivs": "兩步驟魔王被打敗啦！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s71_01": {
+    "beat_id": "beat_s71_01",
+    "stage_id": "stg_g3_div_exact_071",
+    "partner_id": "eco_green",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s71_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Eco Cat, share the fruit evenly!",
+        "zh_tw": {
+          "plain": "把水果平平分進籃子！",
+          "ivs": "把水果平平分進籃子！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s71_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Equal shares done, Eco Cat!",
+        "zh_tw": {
+          "plain": "平分算得真的真整齊！",
+          "ivs": "平分算得真的真整齊！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s72_01": {
+    "beat_id": "beat_s72_01",
+    "stage_id": "stg_g3_div_rem_072",
+    "partner_id": "eco_green",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s72_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Eco Cat, count the leftover fruit!",
+        "zh_tw": {
+          "plain": "平分完算還剩幾個喔！",
+          "ivs": "平分完算還剩幾個喔！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s72_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Remainders counted, Eco Cat!",
+        "zh_tw": {
+          "plain": "餘數全部都算正確啦！",
+          "ivs": "餘數全部都算正確啦！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s73_01": {
+    "beat_id": "beat_s73_01",
+    "stage_id": "stg_g3_div_high_073",
+    "partner_id": "builder_yellow",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s73_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Builder Cat, share big stacks cleanly!",
+        "zh_tw": {
+          "plain": "數字平分跟餘數挑戰！",
+          "ivs": "數字平分跟餘數挑戰！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s73_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Big shares solved, Builder Cat!",
+        "zh_tw": {
+          "plain": "高高平分全都過關啦！",
+          "ivs": "高高平分全都過關啦！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s74_01": {
+    "beat_id": "beat_s74_01",
+    "stage_id": "stg_g3_div_share_074",
+    "partner_id": "eco_green",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s74_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Eco Cat, share the extra treat!",
+        "zh_tw": {
+          "plain": "多出一顆都能平分喔！",
+          "ivs": "多出一顆都能平分喔！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s74_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Sweet sharing, Eco Cat!",
+        "zh_tw": {
+          "plain": "懂得分享最貼心啦！",
+          "ivs": "懂得分享最貼心啦！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s75_01": {
+    "beat_id": "beat_s75_01",
+    "stage_id": "stg_g3_boss_c15_075",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s75_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Clear the remainder bot!",
+        "zh_tw": {
+          "plain": "隊長󠇡！開餘數鎖盾！",
+          "ivs": "隊長󠇡！開餘數鎖盾！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s75_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Remainder bot stopped, team!",
+        "zh_tw": {
+          "plain": "餘數機器怪被打敗啦！",
+          "ivs": "餘數機器怪被打敗啦！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s76_01": {
+    "beat_id": "beat_s76_01",
+    "stage_id": "stg_g3_coin_sum_076",
+    "partner_id": "patrol_blue",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s76_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Patrol Cat, add the market coins!",
+        "zh_tw": {
+          "plain": "兩個商品合計多少元？",
+          "ivs": "兩個商品合計多少元？"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s76_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Market totals nailed, team!",
+        "zh_tw": {
+          "plain": "百元合計都算正確啦！",
+          "ivs": "百元合計都算正確啦！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s77_01": {
+    "beat_id": "beat_s77_01",
+    "stage_id": "stg_g3_coin_change_077",
+    "partner_id": "patrol_blue",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s77_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Patrol Cat, count the change carefully!",
+        "zh_tw": {
+          "plain": "付百元大鈔要找幾元？",
+          "ivs": "付百元大鈔要找幾元？"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s77_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Exact change returned, team!",
+        "zh_tw": {
+          "plain": "大鈔找零算得超清楚！",
+          "ivs": "大鈔找零算得超清楚！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s78_01": {
+    "beat_id": "beat_s78_01",
+    "stage_id": "stg_g3_coin_shop_078",
+    "partner_id": "patrol_blue",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s78_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Patrol Cat, buy packs and add extras!",
+        "zh_tw": {
+          "plain": "多包價格算總數字喔！",
+          "ivs": "多包價格算總數字喔！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s78_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Shopping math solved, team!",
+        "zh_tw": {
+          "plain": "計算金幣真是好棒喔！",
+          "ivs": "計算金幣真是好棒喔！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s79_01": {
+    "beat_id": "beat_s79_01",
+    "stage_id": "stg_g3_coin_save_079",
+    "partner_id": "patrol_blue",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s79_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Patrol Cat, plan coins wisely today!",
+        "zh_tw": {
+          "plain": "買東西前先分開算喔！",
+          "ivs": "買東西前先分開算喔！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s79_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Smart saver badge earned!",
+        "zh_tw": {
+          "plain": "懂得存錢真是好棒喔！",
+          "ivs": "懂得存錢真是好棒喔！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s80_01": {
+    "beat_id": "beat_s80_01",
+    "stage_id": "stg_g3_boss_c16_080",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s80_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Break the vault mech!",
+        "zh_tw": {
+          "plain": "隊長󠇡！開金庫鎖盾！",
+          "ivs": "隊長󠇡！開金庫鎖盾！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s80_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Vault mech defeated, team!",
+        "zh_tw": {
+          "plain": "金庫大魔王被打敗啦！",
+          "ivs": "金庫大魔王被打敗啦！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s81_01": {
+    "beat_id": "beat_s81_01",
+    "stage_id": "stg_g3_len_conv_081",
+    "partner_id": "builder_yellow",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s81_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Builder Cat, turn meters into centimeters!",
+        "zh_tw": {
+          "plain": "一公尺就是一百公分！",
+          "ivs": "一公尺就是一百公分！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s81_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Unit conversion cleared, team!",
+        "zh_tw": {
+          "plain": "公尺公分換算真好棒！",
+          "ivs": "公尺公分換算真好棒！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s82_01": {
+    "beat_id": "beat_s82_01",
+    "stage_id": "stg_g3_len_addsub_082",
+    "partner_id": "builder_yellow",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s82_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Builder Cat, join and trim lengths!",
+        "zh_tw": {
+          "plain": "把長度接起來再收短！",
+          "ivs": "把長度接起來再收短！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s82_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Lengths measured, Builder Cat!",
+        "zh_tw": {
+          "plain": "長度加減全都全對囉！",
+          "ivs": "長度加減全都全對囉！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s83_01": {
+    "beat_id": "beat_s83_01",
+    "stage_id": "stg_g3_len_cmp_083",
+    "partner_id": "builder_yellow",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s83_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Builder Cat, compare two ruler bars!",
+        "zh_tw": {
+          "plain": "比一比兩條相差多少！",
+          "ivs": "比一比兩條相差多少！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s83_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Length gaps solved, team!",
+        "zh_tw": {
+          "plain": "長短差額算得真清楚！",
+          "ivs": "長短差額算得真清楚！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s84_01": {
+    "beat_id": "beat_s84_01",
+    "stage_id": "stg_g3_len_safe_084",
+    "partner_id": "builder_yellow",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s84_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Builder Cat, measure before cutting!",
+        "zh_tw": {
+          "plain": "先量清楚再動手才棒！",
+          "ivs": "先量清楚再動手才棒！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s84_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Safe careful builder, team!",
+        "zh_tw": {
+          "plain": "細心認清真的真安心！",
+          "ivs": "細心認清真的真安心！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s85_01": {
+    "beat_id": "beat_s85_01",
+    "stage_id": "stg_g3_boss_c17_085",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s85_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Measure the gauge titan!",
+        "zh_tw": {
+          "plain": "隊長󠇡！開長尺鎖盾！",
+          "ivs": "隊長󠇡！開長尺鎖盾！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s85_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Gauge titan cleared, team!",
+        "zh_tw": {
+          "plain": "長尺大大人被打敗啦！",
+          "ivs": "長尺大大人被打敗啦！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s86_01": {
+    "beat_id": "beat_s86_01",
+    "stage_id": "stg_g3_clock_45_086",
+    "partner_id": "patrol_blue",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s86_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Patrol Cat, add forty-five minutes!",
+        "zh_tw": {
+          "plain": "五分一格跨整點算準！",
+          "ivs": "五分一格跨整點算準！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s86_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Clock reading sharp, Patrol Cat!",
+        "zh_tw": {
+          "plain": "跨整點時鐘算得真快！",
+          "ivs": "跨整點時鐘算得真快！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s87_01": {
+    "beat_id": "beat_s87_01",
+    "stage_id": "stg_g3_clock_90_087",
+    "partner_id": "patrol_blue",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s87_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Patrol Cat, push clocks forward!",
+        "zh_tw": {
+          "plain": "過了九十分鐘是幾點？",
+          "ivs": "過了九十分鐘是幾點？"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s87_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Long elapsed time solved, team!",
+        "zh_tw": {
+          "plain": "多時段推算全都算對！",
+          "ivs": "多時段推算全都算對！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s88_01": {
+    "beat_id": "beat_s88_01",
+    "stage_id": "stg_g3_clock_wrap_088",
+    "partner_id": "patrol_blue",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s88_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Patrol Cat, watch the twelve wrap!",
+        "zh_tw": {
+          "plain": "跨過十二點變成一點！",
+          "ivs": "跨過十二點變成一點！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s88_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Twelve-hour wrap mastered, team!",
+        "zh_tw": {
+          "plain": "跨十二點都算超準確！",
+          "ivs": "跨十二點都算超準確！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s89_01": {
+    "beat_id": "beat_s89_01",
+    "stage_id": "stg_g3_clock_time_089",
+    "partner_id": "patrol_blue",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s89_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Patrol Cat, arrive right on time!",
+        "zh_tw": {
+          "plain": "準時出發大家不著急！",
+          "ivs": "準時出發大家不著急！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s89_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Punctual hero badge earned!",
+        "zh_tw": {
+          "plain": "守時安排真是好好樣！",
+          "ivs": "守時安排真是好好樣！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s90_01": {
+    "beat_id": "beat_s90_01",
+    "stage_id": "stg_g3_boss_c18_090",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s90_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Fix the chrono mech!",
+        "zh_tw": {
+          "plain": "隊長󠇡！開時光鎖盾！",
+          "ivs": "隊長󠇡！開時光鎖盾！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s90_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Chrono mech cleared, team!",
+        "zh_tw": {
+          "plain": "時光時鐘怪被打敗啦！",
+          "ivs": "時光時鐘怪被打敗啦！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s91_01": {
+    "beat_id": "beat_s91_01",
+    "stage_id": "stg_g3_frac_id_091",
+    "partner_id": "eco_green",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s91_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Eco Cat, spot every shaded fraction!",
+        "zh_tw": {
+          "plain": "看圖認出幾分之幾喔！",
+          "ivs": "看圖認出幾分之幾喔！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s91_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Fractions spotted cleanly, team!",
+        "zh_tw": {
+          "plain": "分數圖示全部全對囉！",
+          "ivs": "分數圖示全部全對囉！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s92_01": {
+    "beat_id": "beat_s92_01",
+    "stage_id": "stg_g3_frac_cmp_092",
+    "partner_id": "eco_green",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s92_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Eco Cat, compare the shaded parts!",
+        "zh_tw": {
+          "plain": "同分母分數比誰大小！",
+          "ivs": "同分母分數比誰大小！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s92_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Fraction compare done, team!",
+        "zh_tw": {
+          "plain": "大小比較算得真準確！",
+          "ivs": "大小比較算得真準確！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s93_01": {
+    "beat_id": "beat_s93_01",
+    "stage_id": "stg_g3_frac_adv_093",
+    "partner_id": "eco_green",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s93_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Eco Cat, switch bars and pies!",
+        "zh_tw": {
+          "plain": "圓盤長條一起比大小！",
+          "ivs": "圓盤長條一起比大小！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s93_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Bar and pie master, Eco Cat!",
+        "zh_tw": {
+          "plain": "雙倍分數比較全過關！",
+          "ivs": "雙倍分數比較全過關！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s94_01": {
+    "beat_id": "beat_s94_01",
+    "stage_id": "stg_g3_frac_listen_094",
+    "partner_id": "eco_green",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s94_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Eco Cat, listen kindly to ideas!",
+        "zh_tw": {
+          "plain": "專心聽朋友說完主意！",
+          "ivs": "專心聽朋友說完主意！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s94_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Great listener, Eco Cat!",
+        "zh_tw": {
+          "plain": "懂得靜聽真有尊重喔！",
+          "ivs": "懂得靜聽真有尊重喔！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s95_01": {
+    "beat_id": "beat_s95_01",
+    "stage_id": "stg_g3_boss_c19_095",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s95_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Break the mirror mech!",
+        "zh_tw": {
+          "plain": "隊長󠇡！開魔鏡鎖盾！",
+          "ivs": "隊長󠇡！開魔鏡鎖盾！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s95_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Mirror mech cleared, team!",
+        "zh_tw": {
+          "plain": "分數魔鏡怪被打敗啦！",
+          "ivs": "分數魔鏡怪被打敗啦！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s96_01": {
+    "beat_id": "beat_s96_01",
+    "stage_id": "stg_g3_rev_3d_096",
+    "partner_id": "builder_yellow",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s96_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Builder Cat, final three-digit warm up!",
+        "zh_tw": {
+          "plain": "總決戰前百位暖身啦！",
+          "ivs": "總決戰前百位暖身啦！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s96_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Three-digit review complete!",
+        "zh_tw": {
+          "plain": "三位數總複律過關啦！",
+          "ivs": "三位數總複律過關啦！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s97_01": {
+    "beat_id": "beat_s97_01",
+    "stage_id": "stg_g3_rev_md_097",
+    "partner_id": "sky_pink",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s97_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Sky Cat, review steps and remainders!",
+        "zh_tw": {
+          "plain": "乘加和餘數一起暖身！",
+          "ivs": "乘加和餘數一起暖身！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s97_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Steps and remainders ready!",
+        "zh_tw": {
+          "plain": "乘加餘數總複律完成！",
+          "ivs": "乘加餘數總複律完成！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s98_01": {
+    "beat_id": "beat_s98_01",
+    "stage_id": "stg_g3_rev_cf_098",
+    "partner_id": "patrol_blue",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s98_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Patrol Cat, check clocks and fractions!",
+        "zh_tw": {
+          "plain": "時鐘跟分數總複律囉！",
+          "ivs": "時鐘跟分數總複律囉！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s98_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Clocks and fractions ready!",
+        "zh_tw": {
+          "plain": "時鐘分數總複律過關！",
+          "ivs": "時鐘分數總複律過關！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s99_01": {
+    "beat_id": "beat_s99_01",
+    "stage_id": "stg_g3_rev_team_099",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s99_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Celebrate teamwork!",
+        "zh_tw": {
+          "plain": "隊長󠇡！齊心迎總戰！",
+          "ivs": "隊長󠇡！齊心迎總戰！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s99_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Ready for grand finale!",
+        "zh_tw": {
+          "plain": "團隊真神閃閃發亮啦！",
+          "ivs": "團隊真神閃閃發亮啦！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_s100_01": {
+    "beat_id": "beat_s100_01",
+    "stage_id": "stg_math_boss_g3_final_100",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_s100_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Grand aurora battle!",
+        "zh_tw": {
+          "plain": "隊長󠇡！極光總決戰！",
+          "ivs": "隊長󠇡！極光總決戰！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_s100_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Grand aurora victory, heroes!",
+        "zh_tw": {
+          "plain": "一百關總決戰大獲全勝！",
+          "ivs": "一百關總決戰大獲全勝！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_logic_11": {
+    "beat_id": "beat_logic_11",
+    "stage_id": "stg_logic_mathpath_11",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_logic_11",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Beat the boss number!",
+        "zh_tw": {
+          "plain": "隊長呼叫！選路過關！",
+          "ivs": "隊長󠇡！選路過關！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_logic_11",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Math path cleared, heroes!",
+        "zh_tw": {
+          "plain": "雙層數字路線過關囉！",
+          "ivs": "雙層數字路線過關囉！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_logic_12": {
+    "beat_id": "beat_logic_12",
+    "stage_id": "stg_logic_grid5_easy_12",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_logic_12",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Zoom the five grid!",
+        "zh_tw": {
+          "plain": "隊長呼叫！五宮挑戰！",
+          "ivs": "隊長󠇡！五宮挑戰！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_logic_12",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Five-by-five grid cleared!",
+        "zh_tw": {
+          "plain": "五宮放大挑戰過關啦！",
+          "ivs": "五宮放大挑戰過關啦！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_logic_13": {
+    "beat_id": "beat_logic_13",
+    "stage_id": "stg_logic_mathpath_13",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_logic_13",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Multiply your path!",
+        "zh_tw": {
+          "plain": "隊長呼叫！乘法路線！",
+          "ivs": "隊長󠇡！乘法路線！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_logic_13",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Multiply path mastered!",
+        "zh_tw": {
+          "plain": "雙層乘法路線過關囉！",
+          "ivs": "雙層乘法路線過關囉！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_logic_14": {
+    "beat_id": "beat_logic_14",
+    "stage_id": "stg_logic_grid5_block_14",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_logic_14",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Skip the stone cells!",
+        "zh_tw": {
+          "plain": "隊長呼叫！繞開石頭！",
+          "ivs": "隊長󠇡！繞開石頭！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_logic_14",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Stone maze solved cleanly!",
+        "zh_tw": {
+          "plain": "五宮石頭繞道過關啦！",
+          "ivs": "五宮石頭繞道過關啦！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_logic_15": {
+    "beat_id": "beat_logic_15",
+    "stage_id": "stg_logic_mathpath_15",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_logic_15",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Three-layer math path!",
+        "zh_tw": {
+          "plain": "隊長呼叫！三層路線！",
+          "ivs": "隊長󠇡！三層路線！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_logic_15",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Three-layer path conquered!",
+        "zh_tw": {
+          "plain": "三層數字挑戰過關啦！",
+          "ivs": "三層數字挑戰過關啦！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_logic_16": {
+    "beat_id": "beat_logic_16",
+    "stage_id": "stg_logic_grid6_easy_16",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_logic_16",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Six-by-six zone zoom!",
+        "zh_tw": {
+          "plain": "隊長呼叫！六宮小區！",
+          "ivs": "隊長󠇡！六宮小區！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_logic_16",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Six-by-six grid solved!",
+        "zh_tw": {
+          "plain": "六宮小區初試過關啦！",
+          "ivs": "六宮小區初試過關啦！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_logic_17": {
+    "beat_id": "beat_logic_17",
+    "stage_id": "stg_logic_mathpath_17",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_logic_17",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Watch the divide path!",
+        "zh_tw": {
+          "plain": "隊長呼叫！平分路線！",
+          "ivs": "隊長󠇡！平分路線！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_logic_17",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "All four ops mastered!",
+        "zh_tw": {
+          "plain": "加減乘平分全過關啦！",
+          "ivs": "加減乘平分全過關啦！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_logic_18": {
+    "beat_id": "beat_logic_18",
+    "stage_id": "stg_logic_grid6_block_18",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_logic_18",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Hard six-grid stones!",
+        "zh_tw": {
+          "plain": "隊長呼叫！六宮繞道！",
+          "ivs": "隊長󠇡！六宮繞道！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_logic_18",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Six-grid stones cleared!",
+        "zh_tw": {
+          "plain": "六宮石頭繞道過關囉！",
+          "ivs": "六宮石頭繞道過關囉！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_logic_19": {
+    "beat_id": "beat_logic_19",
+    "stage_id": "stg_logic_mathpath_19",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_logic_19",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Master the math maze!",
+        "zh_tw": {
+          "plain": "隊長呼叫！九格試煉！",
+          "ivs": "隊長󠇡！九格試煉！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_logic_19",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Math maze conquered, heroes!",
+        "zh_tw": {
+          "plain": "九格數字試煉過關啦！",
+          "ivs": "九格數字試煉過關啦！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_logic_20": {
+    "beat_id": "beat_logic_20",
+    "stage_id": "stg_logic_master_20",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_logic_20",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Final dual logic test!",
+        "zh_tw": {
+          "plain": "隊長呼叫！終極雙戰！",
+          "ivs": "隊長󠇡！終極雙戰！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_logic_20",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Phase two grandmasters, hooray!",
+        "zh_tw": {
+          "plain": "終極雙重試煉大成功！",
+          "ivs": "雙倍終極試煉大成功！"
         }
       },
       "zh_display_mode": "ivs_required"

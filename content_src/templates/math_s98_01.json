@@ -1,0 +1,59 @@
+{
+  "template_id": "math_s98_01",
+  "pool_id": "pool_s98_01",
+  "concept_id": "g3_rev_clock",
+  "interaction_type": "clock_face_v1",
+  "layout_frame": "clock_face_v1",
+  "half_only": false,
+  "quarter_only": false,
+  "min_pool_k": 6,
+  "partner_id": "patrol_blue",
+  "partner_callsign": "Patrol Cat",
+  "item_id": "clock",
+  "panel_templates": [
+    {
+      "en": "Patrol Cat starts at {time_en}.",
+      "zh_plain": "從{hour}點{minute_pad}分開始。",
+      "zh_ivs": "從{hour}點{minute_pad}分開始。"
+    },
+    {
+      "en": "Wait {elapsed} minutes across hour.",
+      "zh_plain": "過了{elapsed}分鐘到幾點？",
+      "zh_ivs": "過了{elapsed}分鐘到幾點？"
+    }
+  ],
+  "payload_en_template": "From {time_en}, wait {elapsed} minutes.",
+  "payload_zh_template": "從{time_zh}開始，過了{elapsed}分鐘是幾點幾分？",
+  "cases": [
+    {
+      "hour": 2,
+      "minute": 45,
+      "elapsed_minutes": 85
+    },
+    {
+      "hour": 4,
+      "minute": 35,
+      "elapsed_minutes": 95
+    },
+    {
+      "hour": 6,
+      "minute": 50,
+      "elapsed_minutes": 75
+    },
+    {
+      "hour": 8,
+      "minute": 40,
+      "elapsed_minutes": 90
+    },
+    {
+      "hour": 10,
+      "minute": 55,
+      "elapsed_minutes": 80
+    },
+    {
+      "hour": 11,
+      "minute": 35,
+      "elapsed_minutes": 100
+    }
+  ]
+}

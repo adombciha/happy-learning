@@ -742,3 +742,249 @@ def test_canonical_state_hash_determinism() -> None:
     )
     assert g1 == g2 == "fish,.,star|.,star,.|star,fish,."
     assert g1 != g3
+
+
+def test_rule_grid_5x5_and_6x6_zone_zoom_and_truncation_safety() -> None:
+    # 5x5 Latin square (no subgrid), leave 3 blanks solvable by naked single
+    sol_5 = [
+        ["a", "b", "c", "d", "e"],
+        ["b", "c", "d", "e", "a"],
+        ["c", "d", "e", "a", "b"],
+        ["d", "e", "a", "b", "c"],
+        ["e", "a", "b", "c", "d"],
+    ]
+    given_5 = [
+        {"row": r, "col": c, "symbol": sol_5[r][c]}
+        for r in range(5)
+        for c in range(5)
+        if (r, c) not in {(0, 0), (1, 1), (2, 2)}
+    ]
+    payload_5 = {
+        "grid_size": 5,
+        "subgrid_shape": None,
+        "focus_mode": "zone_zoom",
+        "symbol_set": ["a", "b", "c", "d", "e"],
+        "given_cells": given_5,
+        "blocked_cells": [],
+        "solution_grid": sol_5,
+        "optimal_steps": 3,
+    }
+    res_5 = solve_rule_grid_unique_naked_single(payload_5)
+    assert res_5["valid_setup"] is True
+    assert res_5["solution_count"] == 1
+    assert res_5["naked_single_solvable"] is True
+    assert res_5["search_truncated"] is False
+
+    # 6x6 with 2x3 subgrids
+    sol_6 = [
+        ["a", "b", "c", "d", "e", "f"],
+        ["d", "e", "f", "a", "b", "c"],
+        ["b", "c", "a", "e", "f", "d"],
+        ["e", "f", "d", "b", "c", "a"],
+        ["c", "a", "b", "f", "d", "e"],
+        ["f", "d", "e", "c", "a", "b"],
+    ]
+    given_6 = [
+        {"row": r, "col": c, "symbol": sol_6[r][c]}
+        for r in range(6)
+        for c in range(6)
+        if (r, c) not in {(0, 0), (0, 1), (1, 3), (2, 2)}
+    ]
+    payload_6 = {
+        "grid_size": 6,
+        "subgrid_shape": [2, 3],
+        "focus_mode": "zone_zoom",
+        "symbol_set": ["a", "b", "c", "d", "e", "f"],
+        "given_cells": given_6,
+        "blocked_cells": [],
+        "solution_grid": sol_6,
+        "optimal_steps": 4,
+    }
+    res_6 = solve_rule_grid_unique_naked_single(payload_6)
+    assert res_6["valid_setup"] is True
+    assert res_6["solution_count"] == 1
+    assert res_6["naked_single_solvable"] is True
+
+    # Invalid 6x6 subgrid_shape rejected
+    bad_6 = {**payload_6, "subgrid_shape": [3, 2]}
+    res_bad = solve_rule_grid_unique_naked_single(bad_6)
+    assert res_bad["valid_setup"] is False
+
+    # Verify RULE_BOX_DUP on 6x6 2x3 box (remove row/col conflict for 'e' at (0,0) first)
+    var_6 = {"interaction_type": "rule_grid_v1", "payload": payload_6}
+    st_6 = initial_puzzle_state(var_6)
+    st_6["board_state"]["cells"][0][4] = None  # remove 'e' from row 0
+    st_6["board_state"]["cells"][3][0] = None  # remove 'e' from col 0
+    dup_box = apply_action(
+        var_6,
+        st_6,
+        {"action": "place", "row": 0, "col": 0, "symbol": "e"},
+        DEFAULT_RULE_FEEDBACK_CATALOG,
+    )
+    assert dup_box.step_status == "illegal_reverted"
+    assert dup_box.violated_rule_id == "RULE_BOX_DUP"
+
+    # sanitize_variant_for_client strips solution_grid
+    sanitized = sanitize_variant_for_client(var_6)
+    assert "solution_grid" not in sanitized["payload"]
+    assert "solution_grid" in var_6["payload"]
+
+    # Truncated runtime backtracking conservatively returns board_solvable=True
+    partial_6 = [[None for _ in range(6)] for _ in range(6)]
+    for g in payload_6["given_cells"]:
+        partial_6[g["row"]][g["col"]] = g["symbol"]
+    trunc = solve_rule_grid_unique_naked_single(payload_6, current_cells=partial_6, max_nodes=1)
+    assert trunc["search_truncated"] is True
+    assert trunc["board_solvable"] is True
+
+    # Explicit zero-candidate cell still marks RULE_DEAD_END even with max_nodes=1
+    dead_grid = [[None for _ in range(6)] for _ in range(6)]
+    for g in payload_6["given_cells"]:
+        dead_grid[g["row"]][g["col"]] = g["symbol"]
+    dead_grid[0][1] = "b"
+    dead_grid[1][3] = "a"
+    dead_grid[2][2] = "a"
+    # Build minimal dead-end payload where row/col/box eliminates all 6 symbols at (0, 0)
+    dead_payload = {
+        "grid_size": 6,
+        "subgrid_shape": [2, 3],
+        "focus_mode": "zone_zoom",
+        "symbol_set": ["a", "b", "c", "d", "e", "f"],
+        "given_cells": [],
+        "blocked_cells": [],
+        "optimal_steps": 6,
+    }
+    dead_only = [[None for _ in range(6)] for _ in range(6)]
+    for sym, (r, c) in zip(
+        ["a", "b", "c", "d", "e", "f"],
+        [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (1, 0)],
+        strict=True,
+    ):
+        dead_only[r][c] = sym
+    dead = solve_rule_grid_unique_naked_single(dead_payload, current_cells=dead_only, max_nodes=1)
+    assert dead["board_solvable"] is False
+    assert {"row": 0, "col": 0} in dead["dead_end_cells"]
+
+
+def test_math_path_v1_winning_losing_undo_hints_and_validation() -> None:
+    from app.services.puzzle_engine import evaluate_math_path_payload
+
+    payload = {
+        "start_value": 4,
+        "boss_target": 20,
+        "layers": [
+            [
+                {"node_id": "a1", "op": "add", "operand": 4, "label": "＋4"},
+                {"node_id": "a2", "op": "sub", "operand": 1, "label": "－1"},
+            ],
+            [
+                {"node_id": "b1", "op": "mul", "operand": 3, "label": "×3"},
+                {"node_id": "b2", "op": "add", "operand": 5, "label": "＋5"},
+            ],
+            [
+                {"node_id": "c1", "op": "add", "operand": 2, "label": "＋2"},
+                {"node_id": "c2", "op": "sub", "operand": 1, "label": "－1"},
+            ],
+        ],
+        "optimal_steps": 3,
+    }
+    ev = evaluate_math_path_payload(payload)
+    assert ev["valid_setup"] is True
+    assert ev["total_paths"] == 8
+    assert len(ev["winning_paths"]) >= 1
+    assert len(ev["losing_paths"]) >= 1
+
+    variant = {"interaction_type": "math_path_v1", "payload": payload}
+    state = initial_puzzle_state(variant)
+
+    # Out-of-order layer tap -> illegal_reverted (RULE_TOP_ONLY)
+    bad_order = apply_action(
+        variant,
+        state,
+        {"action": "choose_node", "layer_index": 1, "node_id": "b1"},
+        DEFAULT_RULE_FEEDBACK_CATALOG,
+    )
+    assert bad_order.step_status == "illegal_reverted"
+    assert bad_order.violated_rule_id == "RULE_TOP_ONLY"
+    state = bad_order.puzzle_state
+
+    # Second consecutive out-of-order tap -> rule_check_required
+    bad_order2 = apply_action(
+        variant,
+        state,
+        {"action": "choose_node", "layer_index": 2, "node_id": "c1"},
+        DEFAULT_RULE_FEEDBACK_CATALOG,
+    )
+    assert bad_order2.step_status == "rule_check_required"
+    assert bad_order2.rule_check_prompt is not None
+    state = bad_order2.puzzle_state
+
+    # Pass rule check
+    ok_opt = next(
+        o["option_id"] for o in bad_order2.rule_check_prompt["options"] if o["is_correct"]
+    )
+    cleared_rc = apply_action(
+        variant,
+        state,
+        {
+            "action": "rule_check_answer",
+            "check_id": bad_order2.rule_check_prompt["check_id"],
+            "selected_option_id": ok_opt,
+        },
+        DEFAULT_RULE_FEEDBACK_CATALOG,
+    )
+    assert cleared_rc.step_status == "applied"
+    state = cleared_rc.puzzle_state
+
+    # Choose losing branch: 4 -> 3 (a2) -> 8 (b2) -> 10 (c1) <= 20 (zero Game Over!)
+    r1 = apply_action(variant, state, {"action": "choose_node", "layer_index": 0, "node_id": "a2"})
+    assert r1.step_status == "applied" and r1.board_state["current_value"] == 3
+    # Prefix (3) can never beat 20 even with *3 + 2 = 11
+    assert r1.board_solvable is False
+    assert r1.hint_spec is not None and r1.hint_spec["kind"] == "dead_end_undo"
+
+    # Undo restores start_value 4 and board_solvable True
+    u1 = apply_action(variant, r1.puzzle_state, {"action": "undo"})
+    assert u1.step_status == "applied"
+    assert u1.board_state["current_value"] == 4
+    assert u1.board_solvable is True
+
+    # Hint points to winning path node a1
+    h1 = apply_action(variant, u1.puzzle_state, {"action": "hint"})
+    assert h1.hint_spec is not None
+    assert h1.hint_spec["kind"] == "path_node"
+    assert h1.hint_spec["node_id"] == "a1"
+
+    # Complete winning path: 4 -> 8 (a1) -> 24 (b1) -> 26 (c1) > 20
+    w1 = apply_action(
+        variant, h1.puzzle_state, {"action": "choose_node", "layer_index": 0, "node_id": "a1"}
+    )
+    w2 = apply_action(
+        variant, w1.puzzle_state, {"action": "choose_node", "layer_index": 1, "node_id": "b1"}
+    )
+    w3 = apply_action(
+        variant, w2.puzzle_state, {"action": "choose_node", "layer_index": 2, "node_id": "c1"}
+    )
+    assert w3.step_status == "solved"
+    assert w3.board_state["current_value"] == 26
+    assert w3.slot_score == 0.5  # L2 hint used
+
+    # Reject non-integer division in evaluate_math_path_payload
+    bad_div = {
+        "start_value": 5,
+        "boss_target": 10,
+        "layers": [
+            [
+                {"node_id": "d1", "op": "div", "operand": 2, "label": "÷2"},
+                {"node_id": "d2", "op": "add", "operand": 2, "label": "＋2"},
+            ],
+            [
+                {"node_id": "e1", "op": "mul", "operand": 2, "label": "×2"},
+                {"node_id": "e2", "op": "add", "operand": 1, "label": "＋1"},
+            ],
+        ],
+        "optimal_steps": 2,
+    }
+    ev_bad = evaluate_math_path_payload(bad_div)
+    assert ev_bad["valid_setup"] is False
+    assert ev_bad["errors"]

@@ -1,0 +1,194 @@
+{
+  "template_id": "ethics_g3_ch11_01",
+  "pool_id": "pool_ethics_g3_ch11_01",
+  "concept_id": "ethics_g3_share_note",
+  "interaction_type": "micro_comic_v1",
+  "variants": [
+    {
+      "variant_id": "v_ethics_g3_ch11_01_001",
+      "pool_id": "pool_ethics_g3_ch11_01",
+      "active": true,
+      "story_panels": [
+        {
+          "partner_id": "eco_green",
+          "item_id": "book",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_ethics_g3_ch11_01_p1",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Classmate drops all books.",
+              "zh_tw": {
+                "plain": "同學的書本掉滿地上。",
+                "ivs": "同學的書本掉滿地上。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "eco_green",
+          "item_id": "pencil",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_ethics_g3_ch11_01_p2",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Others walk past fast.",
+              "zh_tw": {
+                "plain": "大家急忙走過去沒停。",
+                "ivs": "大家急忙走過去沒停。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "eco_green",
+          "item_id": "star",
+          "count": 1,
+          "cue": {
+            "cue_role": "prompt",
+            "audio": {
+              "asset_id": "aud_ethics_g3_ch11_01_p3",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "What should Eco Cat do?",
+              "zh_tw": {
+                "plain": "這時我們該怎麼做呢？",
+                "ivs": "這時我們該怎麼做呢？"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        }
+      ],
+      "payload": {
+        "panels": [
+          {
+            "partner_id": "eco_green",
+            "item_id": "book",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_ethics_g3_ch11_01_p1",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Classmate drops all books.",
+                "zh_tw": {
+                  "plain": "同學的書本掉滿地上。",
+                  "ivs": "同學的書本掉滿地上。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "eco_green",
+            "item_id": "pencil",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_ethics_g3_ch11_01_p2",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Others walk past fast.",
+                "zh_tw": {
+                  "plain": "大家急忙走過去沒停。",
+                  "ivs": "大家急忙走過去沒停。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "eco_green",
+            "item_id": "star",
+            "count": 1,
+            "cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_ethics_g3_ch11_01_p3",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "What should Eco Cat do?",
+                "zh_tw": {
+                  "plain": "這時我們該怎麼做呢？",
+                  "ivs": "這時我們該怎麼做呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          }
+        ],
+        "question_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_ethics_g3_ch11_01_q",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the kind helper action.",
+            "zh_tw": {
+              "plain": "選哪個是友善的幫忙？",
+              "ivs": "選哪個是友善的幫忙？"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "options": [
+          {
+            "option_id": "opt_help_pick",
+            "label_en": "Help pick up the books",
+            "label_zh": "一起來一起幫忙撿書",
+            "label_ivs": "一起來一起幫忙撿書",
+            "icon_item_id": "book"
+          },
+          {
+            "option_id": "opt_ignore_walk",
+            "label_en": "Step over and walk away",
+            "label_zh": "假裝沒看見快步走開",
+            "label_ivs": "假裝沒看見快步走開",
+            "icon_item_id": "cone"
+          }
+        ],
+        "correct_option_id": "opt_help_pick",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_ethics_g3_ch11_01_c",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Kindness helps the whole team!",
+            "zh_tw": {
+              "plain": "主動幫忙讓大家暖亮！",
+              "ivs": "主動幫忙讓大家暖亮！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

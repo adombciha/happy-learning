@@ -144,13 +144,13 @@ def test_dual_db_migration_pragmas_and_chmod_600(tmp_path: Path) -> None:
         assert stat.S_IMODE(settings.learning_db_path.stat().st_mode) == 0o600
         assert stat.S_IMODE(settings.biometrics_db_path.stat().st_mode) == 0o600
 
-        for conn in (learning_conn, biometrics_conn):
+        for conn, expected_ver in ((learning_conn, 2), (biometrics_conn, 1)):
             journal_mode = str(conn.execute("PRAGMA journal_mode;").fetchone()[0]).lower()
             fk_enabled = int(conn.execute("PRAGMA foreign_keys;").fetchone()[0])
             user_version = int(conn.execute("PRAGMA user_version;").fetchone()[0])
             assert journal_mode == "wal"
             assert fk_enabled == 1
-            assert user_version == 1
+            assert user_version == expected_ver
 
         learning_tables = {
             row["name"]
@@ -192,7 +192,7 @@ def test_dual_db_migration_pragmas_and_chmod_600(tmp_path: Path) -> None:
             )
 
         # Re-running migrations is idempotent
-        assert run_migrations(learning_conn, "learning") == 1
+        assert run_migrations(learning_conn, "learning") == 2
         assert run_migrations(biometrics_conn, "biometrics") == 1
     finally:
         learning_conn.close()
@@ -742,3 +742,68 @@ def test_updated_schema_fields() -> None:
     )
     assert attempt_resp.ledger_status == "grace"
     assert attempt_resp.rest_remaining_sec == 120
+
+
+def test_learning_v1_to_v2_reasoning_telemetry_migration(tmp_path: Path) -> None:
+    """Verify upgrading a v1 learning.db preserves existing telemetry rows and allows v2 events."""
+    from app.db.connection import (
+        MIGRATIONS_DIR,
+        _split_sql_statements,
+        open_learning_db,
+        run_migrations,
+    )
+
+    db_path = tmp_path / "legacy_v1.db"
+    conn = open_learning_db(db_path)
+    try:
+        v1_sql = (MIGRATIONS_DIR / "001_learning_init.sql").read_text(encoding="utf-8")
+        for stmt in _split_sql_statements(v1_sql):
+            conn.execute(stmt)
+        conn.execute("PRAGMA user_version = 1;")
+        conn.execute(
+            "INSERT INTO profiles (profile_id, display_name, theme_color, partner_id, created_at) "
+            "VALUES ('twin_a', '哥哥', '#3B82F6', 'patrol_blue', 1000);"
+        )
+        conn.execute(
+            "INSERT INTO telemetry_events (event_uuid, ts_ms, profile_id, device_id, session_id, "
+            "content_version, stage_id, slot_id, variant_id, event_type, payload_json) "
+            "VALUES ('ev-v1-1', 1000, 'twin_a', 'dev-1', 'sess-1', 'v1.2.0', "
+            "'stg_math_addsub10_001', 'slot_1', 'var_1', 'attempt_lock1', "
+            "'{\"is_correct\": true}');"
+        )
+
+        # Upgrade to latest (v2)
+        new_ver = run_migrations(conn, "learning")
+        assert new_ver == 2
+        row = conn.execute(
+            "SELECT event_type, content_version FROM telemetry_events WHERE event_uuid = 'ev-v1-1';"
+        ).fetchone()
+        assert row is not None
+        assert row["event_type"] == "attempt_lock1"
+        assert row["content_version"] == "v1.2.0"
+
+        # New reasoning event types pass CHECK constraint
+        for idx, ev_type in enumerate(
+            ("puzzle_step_violation", "puzzle_rule_check", "puzzle_loop_rescue"), start=1
+        ):
+            conn.execute(
+                "INSERT INTO telemetry_events (event_uuid, ts_ms, profile_id, device_id, "
+                "session_id, content_version, stage_id, slot_id, variant_id, event_type, "
+                "payload_json) "
+                "VALUES (?, ?, 'twin_a', 'dev-1', 'sess-1', 'v1.3.0', "
+                "'stg_logic_hanoi2_01', 'slot_1', 'var_1', ?, '{}');",
+                (f"ev-v2-{idx}", 2000 + idx, ev_type),
+            )
+        count = int(conn.execute("SELECT COUNT(*) FROM telemetry_events;").fetchone()[0])
+        assert count == 4
+
+        # Existing indexes preserved
+        indexes = {
+            r["name"]
+            for r in conn.execute(
+                "SELECT name FROM sqlite_master WHERE type='index' AND tbl_name='telemetry_events';"
+            ).fetchall()
+        }
+        assert {"idx_telemetry_profile_ts", "idx_telemetry_type_ts"}.issubset(indexes)
+    finally:
+        conn.close()

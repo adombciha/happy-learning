@@ -6,6 +6,7 @@ Pure stdlib implementation so it runs in both M1 dev and CI without optional dep
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import struct
@@ -85,6 +86,16 @@ def _boss_svg(name: str, boss_id: str = "boss_litter_mech") -> str:
         "boss_spiral_storm_mech": ("#F0F9FF", "#BAE6FD", "#0284C7", "#EC4899"),
         "boss_screen_static_mech": ("#EFF6FF", "#BFDBFE", "#3B82F6", "#A855F7"),
         "boss_prism_guardian_mech": ("#FDF4FF", "#F5D0FE", "#9333EA", "#F43F5E"),
+        "boss_cascade_carry_mech": ("#ECFEFF", "#CFFAFE", "#0891B2", "#FACC15"),
+        "boss_borrow_block_mech": ("#FFF7ED", "#FFEDD5", "#EA580C", "#38BDF8"),
+        "boss_array_grid_mech": ("#FDF2F8", "#FCE7F3", "#DB2777", "#34D399"),
+        "boss_twostep_gear_mech": ("#F0F9FF", "#E0F2FE", "#0369A1", "#F59E0B"),
+        "boss_remainder_bot": ("#F0FDF4", "#DCFCE7", "#15803D", "#FB7185"),
+        "boss_vault_counter_mech": ("#FEFCE8", "#FEF08A", "#CA8A04", "#3B82F6"),
+        "boss_gauge_titan_mech": ("#ECFDF5", "#D1FAE5", "#047857", "#F97316"),
+        "boss_chrono_gear_mech": ("#EEF2FF", "#E0E7FF", "#4338CA", "#F472B6"),
+        "boss_fraction_mirror_mech": ("#FAF5FF", "#F3E8FF", "#7E22CE", "#22D3EE"),
+        "boss_grand_aurora_mech": ("#FFFBEB", "#FDE68A", "#B45309", "#A855F7"),
     }
     bg, halo, chassis, gem = palettes.get(
         boss_id, ("#EEF2FF", "#C7D2FE", "#94A3B8", "#38BDF8")
@@ -146,6 +157,38 @@ def _boss_svg(name: str, boss_id: str = "boss_litter_mech") -> str:
             'stroke="#334155" stroke-width="5"/>'
             '<polygon points="408,132 438,200 378,200" fill="#38BDF8" '
             'stroke="#334155" stroke-width="5"/>'
+        )
+    elif boss_id in {
+        "boss_cascade_carry_mech",
+        "boss_borrow_block_mech",
+        "boss_vault_counter_mech",
+    }:
+        extra = (
+            '<rect x="74" y="168" width="52" height="72" rx="12" fill="#FDE047" '
+            'stroke="#334155" stroke-width="6"/>'
+            '<rect x="386" y="168" width="52" height="72" rx="12" fill="#FDE047" '
+            'stroke="#334155" stroke-width="6"/>'
+        )
+    elif boss_id in {"boss_array_grid_mech", "boss_twostep_gear_mech", "boss_chrono_gear_mech"}:
+        extra = (
+            '<circle cx="102" cy="184" r="30" fill="#FBCFE8" '
+            'stroke="#334155" stroke-width="6"/>'
+            '<circle cx="410" cy="184" r="30" fill="#BAE6FD" '
+            'stroke="#334155" stroke-width="6"/>'
+        )
+    elif boss_id in {"boss_remainder_bot", "boss_gauge_titan_mech"}:
+        extra = (
+            '<polygon points="98,144 128,224 68,224" fill="#86EFAC" '
+            'stroke="#334155" stroke-width="6"/>'
+            '<polygon points="414,144 444,224 384,224" fill="#86EFAC" '
+            'stroke="#334155" stroke-width="6"/>'
+        )
+    elif boss_id in {"boss_fraction_mirror_mech", "boss_grand_aurora_mech"}:
+        extra = (
+            '<path d="M98 140 L52 96 L124 218 Z" fill="#C084FC" '
+            'stroke="#334155" stroke-width="6"/>'
+            '<path d="M414 140 L460 96 L388 218 Z" fill="#38BDF8" '
+            'stroke="#334155" stroke-width="6"/>'
         )
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" '
@@ -215,7 +258,7 @@ def _vehicle_svg(name: str, body_color: str) -> str:
     )
 
 
-def _part_svg(part_id: str) -> str:
+def _part_svg(part_id: str, layer: str | None = None) -> str:
     """Return a 512x512 transparent paper-doll layer SVG aligned to portrait coordinates."""
     layers: dict[str, str] = {
         "badge_rookie": (
@@ -813,7 +856,88 @@ def _part_svg(part_id: str) -> str:
             "</g>"
         ),
     }
-    body = layers.get(part_id, '<circle cx="256" cy="256" r="48" fill="#FDE047"/>')
+    if part_id in layers:
+        body = layers[part_id]
+    else:
+        palette = [
+            ("#3B82F6", "#93C5FD", "#FEF08A"),
+            ("#EC4899", "#F9A8D4", "#FEF08A"),
+            ("#10B981", "#6EE7B7", "#FDE047"),
+            ("#8B5CF6", "#C4B5FD", "#FBCFE8"),
+            ("#F59E0B", "#FDE68A", "#BAE6FD"),
+            ("#06B6D4", "#67E8F9", "#FDE047"),
+            ("#EF4444", "#FCA5A5", "#FEF08A"),
+            ("#0D9488", "#5EEAD4", "#FEF08A"),
+        ]
+        digest = hashlib.sha256(part_id.encode("utf-8")).digest()
+        primary, secondary, accent = palette[digest[0] % len(palette)]
+        eff_layer = (layer or "").strip()
+        if eff_layer == "headgear":
+            body = (
+                f'<g id="headgear">'
+                f'<path d="M150 158 L178 88 L226 124 L256 72 L286 124 L334 88 L362 158 Z" '
+                f'fill="{primary}" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
+                f'<rect x="148" y="154" width="216" height="22" rx="10" '
+                f'fill="{accent}" stroke="#334155" stroke-width="6"/>'
+                f'<circle cx="256" cy="126" r="14" fill="{secondary}" '
+                f'stroke="#334155" stroke-width="4"/>'
+                f"</g>"
+            )
+        elif eff_layer == "eyewear":
+            body = (
+                f'<g id="eyewear">'
+                f'<rect x="164" y="208" width="78" height="50" rx="20" '
+                f'fill="{secondary}" fill-opacity="0.72" stroke="{primary}" stroke-width="8"/>'
+                f'<rect x="270" y="208" width="78" height="50" rx="20" '
+                f'fill="{secondary}" fill-opacity="0.72" stroke="{primary}" stroke-width="8"/>'
+                f'<line x1="242" y1="233" x2="270" y2="233" '
+                f'stroke="#334155" stroke-width="8" stroke-linecap="round"/>'
+                f"</g>"
+            )
+        elif eff_layer == "uniform_body":
+            body = (
+                f'<g id="uniform_body">'
+                f'<path d="M150 472 L176 346 Q256 364 336 346 L362 472 Z" '
+                f'fill="{primary}" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
+                f'<path d="M232 354 L256 410 L280 354" '
+                f'fill="{accent}" stroke="#334155" stroke-width="5"/>'
+                f'<circle cx="256" cy="426" r="14" fill="{secondary}" '
+                f'stroke="#334155" stroke-width="4"/>'
+                f"</g>"
+            )
+        elif eff_layer == "cape_back":
+            body = (
+                f'<g id="cape_back">'
+                f'<path d="M160 334 Q92 416 76 490 L436 490 Q420 416 352 334 Z" '
+                f'fill="{primary}" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
+                f'<path d="M126 456 Q256 420 386 456" fill="none" '
+                f'stroke="{accent}" stroke-width="8" stroke-linecap="round"/>'
+                f"</g>"
+            )
+        elif eff_layer == "vehicle_frame":
+            body = (
+                f'<g id="vehicle_frame">'
+                f'<path d="M44 382 L90 470 Q256 506 422 470 L468 382 Q256 416 44 382 Z" '
+                f'fill="{primary}" fill-opacity="0.9" stroke="#334155" '
+                f'stroke-width="8" stroke-linejoin="round"/>'
+                f'<circle cx="136" cy="436" r="15" fill="{accent}" '
+                f'stroke="#334155" stroke-width="4"/>'
+                f'<circle cx="376" cy="436" r="15" fill="{accent}" '
+                f'stroke="#334155" stroke-width="4"/>'
+                f'<ellipse cx="256" cy="444" rx="46" ry="14" fill="{secondary}" '
+                f'stroke="#334155" stroke-width="4"/>'
+                f"</g>"
+            )
+        else:
+            body = (
+                f'<g id="chest_badge">'
+                f'<polygon points="256,372 286,396 274,432 238,432 226,396" '
+                f'fill="{primary}" stroke="#334155" stroke-width="6" stroke-linejoin="round"/>'
+                f'<polygon points="256,386 263,401 279,403 267,413 271,426 '
+                f'256,419 241,426 245,413 233,403 249,401" '
+                f'fill="{accent}" stroke="#334155" stroke-width="3"/>'
+                f"</g>"
+            )
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" '
         f'width="512" height="512" role="img" aria-label="{part_id}">\n  {body}\n</svg>\n'
@@ -1117,7 +1241,10 @@ def generate_all_placeholders(world_dir: Path = DEFAULT_WORLD_DIR) -> list[Path]
     for part_id, part_obj in parts_data.items():
         out = assets_dir / str(part_obj["asset_path"])
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(_part_svg(part_id), encoding="utf-8")
+        out.write_text(
+            _part_svg(part_id, layer=str(part_obj.get("layer", ""))),
+            encoding="utf-8",
+        )
         written.append(out)
 
     for item_id in (

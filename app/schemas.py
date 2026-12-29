@@ -52,8 +52,11 @@ InteractionType = Literal[
     "fraction_v1",
     "tower_hanoi_v1",
     "rule_grid_v1",
+    "math_path_v1",
 ]
-STATEFUL_PUZZLE_INTERACTION_TYPES = frozenset({"tower_hanoi_v1", "rule_grid_v1"})
+STATEFUL_PUZZLE_INTERACTION_TYPES = frozenset(
+    {"tower_hanoi_v1", "rule_grid_v1", "math_path_v1"}
+)
 SlotKind = Literal["drill", "boss_armor", "story_beat", "diagnostic_recharge", "logic_challenge"]
 StageTrack = Literal["core", "logic_challenge"]
 PuzzleStepStatus = Literal[
@@ -123,6 +126,9 @@ TelemetryEventType = Literal[
     "position_bias",
     "attention_summary",
     "client_health",
+    "puzzle_step_violation",
+    "puzzle_rule_check",
+    "puzzle_loop_rescue",
 ]
 
 
@@ -276,13 +282,31 @@ class TowerHanoiPayload(BaseModel):
 
 
 class RuleGridPayload(BaseModel):
-    grid_size: Literal[3, 4]
+    grid_size: Literal[3, 4, 5, 6]
     subgrid_shape: tuple[int, int] | None = None
+    focus_mode: Literal["none", "zone_zoom"] = "none"
     symbol_set: list[str]
     given_cells: list[dict[str, Any]] = Field(default_factory=list)
     blocked_cells: list[dict[str, int]] = Field(default_factory=list)
     solution_grid: list[list[str | None]]
     optimal_steps: int = Field(..., ge=1)
+    rule_badge_ids: list[str] = Field(default_factory=list)
+    rule_check_templates: list[dict[str, Any]] = Field(default_factory=list)
+    onboarding_cues: list[LocalizedRichCue] = Field(default_factory=list)
+
+
+class MathPathNode(BaseModel):
+    node_id: str
+    op: Literal["add", "sub", "mul", "div"]
+    operand: int = Field(..., ge=1)
+    label: str
+
+
+class MathPathPayload(BaseModel):
+    start_value: int = Field(..., ge=0)
+    boss_target: int = Field(..., ge=1)
+    layers: list[list[MathPathNode]]
+    optimal_steps: int = Field(..., ge=2, le=3)
     rule_badge_ids: list[str] = Field(default_factory=list)
     rule_check_templates: list[dict[str, Any]] = Field(default_factory=list)
     onboarding_cues: list[LocalizedRichCue] = Field(default_factory=list)
@@ -664,6 +688,16 @@ class ChapterDiagnostics(BaseModel):
     stages: list[StageProgressSummary] = Field(default_factory=list)
 
 
+class ReasoningDiagnostics(BaseModel):
+    total_violations: int = 0
+    violation_by_rule: dict[str, int] = Field(default_factory=dict)
+    rule_check_total: int = 0
+    rule_check_first_try_correct: int = 0
+    rule_check_accuracy: float = 0.0
+    loop_rescue_count: int = 0
+    dead_end_count: int = 0
+
+
 class TwinDiagnostics(BaseModel):
     profile_id: str
     display_name: str
@@ -677,6 +711,7 @@ class TwinDiagnostics(BaseModel):
     face_scan_audit: dict[str, Any]
     quota: dict[str, Any]
     chapter_progress: list[ChapterDiagnostics] = Field(default_factory=list)
+    reasoning_diagnostics: ReasoningDiagnostics = Field(default_factory=ReasoningDiagnostics)
 
 
 class ParentOverviewResponse(BaseModel):

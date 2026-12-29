@@ -1,0 +1,194 @@
+{
+  "template_id": "ethics_g3_ch12_01",
+  "pool_id": "pool_ethics_g3_ch12_01",
+  "concept_id": "ethics_g3_return_tool",
+  "interaction_type": "micro_comic_v1",
+  "variants": [
+    {
+      "variant_id": "v_ethics_g3_ch12_01_001",
+      "pool_id": "pool_ethics_g3_ch12_01",
+      "active": true,
+      "story_panels": [
+        {
+          "partner_id": "builder_yellow",
+          "item_id": "ruler",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_ethics_g3_ch12_01_p1",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Builder Cat borrows a ruler.",
+              "zh_tw": {
+                "plain": "隊友跟同學借一把尺。",
+                "ivs": "隊友跟同學借一把尺。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "builder_yellow",
+          "item_id": "block",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_ethics_g3_ch12_01_p2",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "The project is now finished.",
+              "zh_tw": {
+                "plain": "作品全部都快做完啦。",
+                "ivs": "作品全部都快做完啦。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "builder_yellow",
+          "item_id": "star",
+          "count": 1,
+          "cue": {
+            "cue_role": "prompt",
+            "audio": {
+              "asset_id": "aud_ethics_g3_ch12_01_p3",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "What should we do next?",
+              "zh_tw": {
+                "plain": "這時候應該怎麼做呢？",
+                "ivs": "這時候應該怎麼做呢？"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        }
+      ],
+      "payload": {
+        "panels": [
+          {
+            "partner_id": "builder_yellow",
+            "item_id": "ruler",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_ethics_g3_ch12_01_p1",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Builder Cat borrows a ruler.",
+                "zh_tw": {
+                  "plain": "隊友跟同學借一把尺。",
+                  "ivs": "隊友跟同學借一把尺。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "builder_yellow",
+            "item_id": "block",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_ethics_g3_ch12_01_p2",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "The project is now finished.",
+                "zh_tw": {
+                  "plain": "作品全部都快做完啦。",
+                  "ivs": "作品全部都快做完啦。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "builder_yellow",
+            "item_id": "star",
+            "count": 1,
+            "cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_ethics_g3_ch12_01_p3",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "What should we do next?",
+                "zh_tw": {
+                  "plain": "這時候應該怎麼做呢？",
+                  "ivs": "這時候應該怎麼做呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          }
+        ],
+        "question_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_ethics_g3_ch12_01_q",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Choose the responsible action.",
+            "zh_tw": {
+              "plain": "選哪個是友善真行動？",
+              "ivs": "選哪個是友善真行動？"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "options": [
+          {
+            "option_id": "opt_return_thanks",
+            "label_en": "Return it and say thanks",
+            "label_zh": "主動送回並道聲好棒",
+            "label_ivs": "主動送回並道聲好棒",
+            "icon_item_id": "ruler"
+          },
+          {
+            "option_id": "opt_keep_secret",
+            "label_en": "Hide it inside my bag",
+            "label_zh": "偷偷收進自己的袋子",
+            "label_ivs": "偷偷收進自己的袋子",
+            "icon_item_id": "block"
+          }
+        ],
+        "correct_option_id": "opt_return_thanks",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_ethics_g3_ch12_01_c",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Returning tools builds trust!",
+            "zh_tw": {
+              "plain": "借東西送回真懂誠實！",
+              "ivs": "借東西送回真懂誠實！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

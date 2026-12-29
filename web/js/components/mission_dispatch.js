@@ -55,13 +55,15 @@ export function renderMissionDispatch(
       ${mode === "victory" ? `<div class="mq-stars" style="font-size:2rem;">${esc(starStr)}</div>` : ""}
 
       <div class="mq-dispatch-stage">
-        <img
-          src="${esc(resolveWorldImg(captain.asset_path, sha8))}"
-          alt="${esc(captain.display_name || "米樂隊長")}"
-          width="148"
-          height="148"
-          style="border-radius:20px;background:#FFFDF7;border:3px solid var(--border-warm);padding:6px;"
-        />
+        <figure class="mq-dispatch-portrait">
+          <img
+            src="${esc(resolveWorldImg(captain.asset_path, sha8))}"
+            alt="${esc(captain.display_name || "米樂隊長")}"
+            width="148"
+            height="148"
+          />
+          <figcaption class="mq-dispatch-portrait-name">${esc(captain.display_name || "米樂隊長")}</figcaption>
+        </figure>
         <div
           class="zh-vertical ${subtitleLit ? "zh-subtitle-lit" : "zh-subtitle-dim"}"
           style="font-size:1.85rem;min-height:140px;padding:10px 14px;background:#FFF6DF;border-radius:16px;border:2px solid var(--border-warm);"
@@ -69,13 +71,15 @@ export function renderMissionDispatch(
         >
           ${esc(zhText)}
         </div>
-        <img
-          src="${esc(resolveWorldImg(partner.asset_path, sha8))}"
-          alt="${esc(partner.display_name || "救援貓")}"
-          width="148"
-          height="148"
-          style="border-radius:20px;background:#FFFDF7;border:3px solid var(--border-warm);padding:6px;"
-        />
+        <figure class="mq-dispatch-portrait">
+          <img
+            src="${esc(resolveWorldImg(partner.asset_path, sha8))}"
+            alt="${esc(partner.display_name || "救援貓")}"
+            width="148"
+            height="148"
+          />
+          <figcaption class="mq-dispatch-portrait-name">${esc(partner.display_name || "救援貓")}</figcaption>
+        </figure>
       </div>
 
       <div style="font-size:1.25rem;font-weight:800;color:var(--accent-blue-dark);">

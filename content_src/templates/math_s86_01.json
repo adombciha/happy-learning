@@ -1,0 +1,53 @@
+{
+  "template_id": "math_s86_01",
+  "pool_id": "pool_s86_01",
+  "concept_id": "g3_clock_read_5m",
+  "interaction_type": "clock_face_v1",
+  "layout_frame": "clock_face_v1",
+  "half_only": false,
+  "quarter_only": false,
+  "min_pool_k": 6,
+  "partner_id": "patrol_blue",
+  "partner_callsign": "Patrol Cat",
+  "item_id": "clock",
+  "panel_templates": [
+    {
+      "en": "Patrol Cat checks the clock.",
+      "zh_plain": "看一看時鐘長短針。",
+      "zh_ivs": "看一看時鐘長短針。"
+    },
+    {
+      "en": "Read {time_en} carefully now.",
+      "zh_plain": "現在是{hour}點{minute_pad}分鐘。",
+      "zh_ivs": "現在是{hour}點{minute_pad}分鐘。"
+    }
+  ],
+  "payload_en_template": "The clock shows {time_en}.",
+  "payload_zh_template": "現在是{time_zh}，快選出正確時間？",
+  "cases": [
+    {
+      "hour": 1,
+      "minute": 25
+    },
+    {
+      "hour": 3,
+      "minute": 40
+    },
+    {
+      "hour": 5,
+      "minute": 55
+    },
+    {
+      "hour": 7,
+      "minute": 10
+    },
+    {
+      "hour": 9,
+      "minute": 35
+    },
+    {
+      "hour": 11,
+      "minute": 50
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "template_id": "ethics_g3_ch16_01",
+  "pool_id": "pool_ethics_g3_ch16_01",
+  "concept_id": "ethics_g3_save_money",
+  "interaction_type": "micro_comic_v1",
+  "variants": [
+    {
+      "variant_id": "v_ethics_g3_ch16_01_001",
+      "pool_id": "pool_ethics_g3_ch16_01",
+      "active": true,
+      "story_panels": [
+        {
+          "partner_id": "patrol_blue",
+          "item_id": "coin",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_ethics_g3_ch16_01_p1",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Patrol Cat gets pocket coins.",
+              "zh_tw": {
+                "plain": "拿到這天存下來的錢。",
+                "ivs": "拿到這天存下來的錢。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "patrol_blue",
+          "item_id": "book",
+          "count": 1,
+          "cue": {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_ethics_g3_ch16_01_p2",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Sees a toy and a notebook.",
+              "zh_tw": {
+                "plain": "看見積木還有筆記本。",
+                "ivs": "看見積木還有筆記本。"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        },
+        {
+          "partner_id": "patrol_blue",
+          "item_id": "star",
+          "count": 1,
+          "cue": {
+            "cue_role": "prompt",
+            "audio": {
+              "asset_id": "aud_ethics_g3_ch16_01_p3",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "What is the wise habit?",
+              "zh_tw": {
+                "plain": "先怎麼安排才聰明呢？",
+                "ivs": "先怎麼安排才聰明呢？"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        }
+      ],
+      "payload": {
+        "panels": [
+          {
+            "partner_id": "patrol_blue",
+            "item_id": "coin",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_ethics_g3_ch16_01_p1",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Patrol Cat gets pocket coins.",
+                "zh_tw": {
+                  "plain": "拿到這天存下來的錢。",
+                  "ivs": "拿到這天存下來的錢。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "patrol_blue",
+            "item_id": "book",
+            "count": 1,
+            "cue": {
+              "cue_role": "narration",
+              "audio": {
+                "asset_id": "aud_ethics_g3_ch16_01_p2",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Sees a toy and a notebook.",
+                "zh_tw": {
+                  "plain": "看見積木還有筆記本。",
+                  "ivs": "看見積木還有筆記本。"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          },
+          {
+            "partner_id": "patrol_blue",
+            "item_id": "star",
+            "count": 1,
+            "cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_ethics_g3_ch16_01_p3",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "What is the wise habit?",
+                "zh_tw": {
+                  "plain": "先怎麼安排才聰明呢？",
+                  "ivs": "先怎麼安排才聰明呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            }
+          }
+        ],
+        "question_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_ethics_g3_ch16_01_q",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the wise budget habit.",
+            "zh_tw": {
+              "plain": "選哪個用錢真規律呢？",
+              "ivs": "選哪個用錢真規律呢？"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "options": [
+          {
+            "option_id": "opt_need_save",
+            "label_en": "Buy needed items and save",
+            "label_zh": "先買要要的再存起來",
+            "label_ivs": "先買要要的再存起來",
+            "icon_item_id": "notebook"
+          },
+          {
+            "option_id": "opt_spend_all",
+            "label_en": "Spend all coins right away",
+            "label_zh": "一次全部花光不存錢",
+            "label_ivs": "一次全部花光不存錢",
+            "icon_item_id": "coin"
+          }
+        ],
+        "correct_option_id": "opt_need_save",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_ethics_g3_ch16_01_c",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Saving helps future plans!",
+            "zh_tw": {
+              "plain": "懂得存錢真是真規律！",
+              "ivs": "懂得存錢真是真規律！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

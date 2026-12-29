@@ -17,7 +17,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from app.services.puzzle_engine import solve_rule_grid_unique_naked_single
+from app.services.puzzle_engine import (
+    evaluate_math_path_payload,
+    solve_rule_grid_unique_naked_single,
+)
 from scripts.fetch_assets import compute_sha256, download_with_verify, fetch_from_manifest
 from tools import build_audio_gemini, build_pack
 from tools.build_audio_gemini import (
@@ -73,25 +76,25 @@ def test_expand_and_validate_all_s1_s50_and_boss_convergence() -> None:
     expanded = expand_and_validate_all(CONTENT_SRC, WORLD_DIR)
     stages = expanded["curriculum_graph"]["stages"]
     chapters = expanded["curriculum_graph"].get("chapters", [])
-    assert len(chapters) == 10
-    assert [c["chapter_index"] for c in chapters] == list(range(1, 11))
+    assert len(chapters) == 20
+    assert [c["chapter_index"] for c in chapters] == list(range(1, 21))
 
     core_stages = [s for s in stages if s.get("stage_track", "core") == "core"]
     logic_stages = [s for s in stages if s.get("stage_track") == "logic_challenge"]
-    assert len(stages) == 60
-    assert len(core_stages) == 50
-    assert len(logic_stages) == 10
-    assert len(expanded["pools"]) == 127
-    assert len(expanded["slots"]) == 143
+    assert len(stages) == 120
+    assert len(core_stages) == 100
+    assert len(logic_stages) == 20
+    assert len(expanded["pools"]) == 250
+    assert len(expanded["slots"]) == 284
 
     # S1-S5 must have explicit chapter == 1 while preserving core invariants
     for order_idx in range(1, 6):
         stg = next(s for s in core_stages if int(s["order"]) == order_idx)
         assert stg["chapter"] == 1
 
-    # All 10 logic_challenge stages span order 101..110, chapters 1..10, non-boss
-    assert [int(s["order"]) for s in logic_stages] == list(range(101, 111))
-    assert [int(s["chapter"]) for s in logic_stages] == list(range(1, 11))
+    # All 20 logic_challenge stages span order 101..120, chapters 1..20, non-boss
+    assert [int(s["order"]) for s in logic_stages] == list(range(101, 121))
+    assert [int(s["chapter"]) for s in logic_stages] == list(range(1, 21))
     for idx, lstg in enumerate(logic_stages, start=1):
         assert lstg["boss_id"] is None
         assert f"beat_logic_{idx:02d}" in expanded["mission_dispatch"]
@@ -99,12 +102,15 @@ def test_expand_and_validate_all_s1_s50_and_boss_convergence() -> None:
             assert slot["slot_kind"] == "logic_challenge"
             assert slot["boss_damage_weight"] == 0
 
-    # S6 must unlock directly after S5 and S21 directly after S20 for learning.db compatibility
+    # S6 unlocks after S5, S21 after S20, and S51 after S50 for learning.db compatibility
     s6 = next(s for s in stages if s["stage_id"] == "stg_math_add2d_nocarry_006")
     assert s6["unlock_after_stage_id"] == "stg_math_boss_005"
     s21 = next(s for s in stages if s["stage_id"] == "stg_math_add3d_hundreds_021")
     assert s21["unlock_after_stage_id"] == "stg_math_boss_final_020"
     assert s21["chapter"] == 5
+    s51 = next(s for s in core_stages if int(s["order"]) == 51)
+    assert s51["unlock_after_stage_id"] == "stg_math_boss_halfway_050"
+    assert s51["chapter"] == 11
 
     # S4, S9, S14, S19, S24, S29, S34, S39, S44, S49 must include their ethics micro-comics
     expected_ethics = {
@@ -124,20 +130,11 @@ def test_expand_and_validate_all_s1_s50_and_boss_convergence() -> None:
         stg_pools = {slot["pool_ref"] for slot in stg["slots"]}
         assert comic_pool in stg_pools, stage_id
 
-    # All 10 boss stages (S5..S50) must have 4 boss_armor slots with valid recharge_pool_ref
-    for boss_stage_id in (
-        "stg_math_boss_005",
-        "stg_math_boss_ch2_010",
-        "stg_math_boss_ch3_015",
-        "stg_math_boss_final_020",
-        "stg_math_boss_ch5_025",
-        "stg_math_boss_ch6_030",
-        "stg_math_boss_ch7_035",
-        "stg_math_boss_ch8_040",
-        "stg_math_boss_ch9_045",
-        "stg_math_boss_halfway_050",
-    ):
-        bstg = next(s for s in stages if s["stage_id"] == boss_stage_id)
+    # All 20 boss stages (S5..S100) must have 4 boss_armor slots with valid recharge_pool_ref
+    boss_stages = [s for s in core_stages if int(s["order"]) % 5 == 0]
+    assert len(boss_stages) == 20
+    for bstg in boss_stages:
+        boss_stage_id = bstg["stage_id"]
         armor_slots = [slot for slot in bstg["slots"] if slot["slot_kind"] == "boss_armor"]
         assert len(armor_slots) == 4, boss_stage_id
         assert all(slot["recharge_pool_ref"] for slot in armor_slots), boss_stage_id
@@ -188,6 +185,23 @@ def test_expand_and_validate_all_s1_s50_and_boss_convergence() -> None:
                 assert sol["valid_setup"] is True, f"{pool_id}/{v['variant_id']}: {sol['errors']}"
                 assert sol["solution_count"] == 1, v["variant_id"]
                 assert sol["naked_single_solvable"] is True, v["variant_id"]
+        elif itype == "math_path_v1":
+            assert len(pool["variants"]) >= 6, pool_id
+            for v in pool["variants"]:
+                ev = evaluate_math_path_payload(v["payload"])
+                assert ev["valid_setup"] is True, f"{pool_id}/{v['variant_id']}: {ev['errors']}"
+                assert len(ev["winning_paths"]) >= 1, v["variant_id"]
+                assert len(ev["losing_paths"]) >= 1, v["variant_id"]
+
+    # Confirm Phase 2 5x5 and 6x6 zone_zoom rule_grid pools exist
+    zone_sizes = {
+        int(v["payload"]["grid_size"])
+        for pool in expanded["pools"].values()
+        if pool["interaction_type"] == "rule_grid_v1"
+        for v in pool["variants"]
+        if v["payload"].get("focus_mode") == "zone_zoom"
+    }
+    assert {5, 6}.issubset(zone_sizes)
 
     # Validate closed-set 8-rule feedback catalog (6 <= visible_chars <= 10)
     catalog_path = CONTENT_SRC / "rule_feedback_catalog.json"
@@ -207,8 +221,8 @@ def test_expand_and_validate_all_s1_s50_and_boss_convergence() -> None:
         ivs = entry["cue"]["transcript"]["zh_tw"]["ivs"]
         assert 6 <= count_visible_chars(ivs) <= 10, rid
 
-    # All 50 mission dispatch beats present and all world asset references valid
-    for idx in range(1, 51):
+    # All 100 mission dispatch beats present and all world asset references valid
+    for idx in range(1, 101):
         assert f"beat_s{idx}_01" in expanded["mission_dispatch"]
     validate_world_asset_references(expanded["curriculum_graph"], expanded["pools"], WORLD_DIR)
 
@@ -514,7 +528,7 @@ def test_mock_silence_full_pack_build_and_rollback(tmp_path: Path) -> None:
     built_cg = json.loads(
         (packs_dir / "v1.0.0" / "curriculum_graph.json").read_text(encoding="utf-8")
     )
-    assert len(built_cg.get("chapters", [])) == 10
+    assert len(built_cg.get("chapters", [])) == 20
 
     # Build v1.0.1 and then rollback to v1.0.0
     build_content_pack(
@@ -740,12 +754,14 @@ def test_build_audio_gemini_cache_retry_transcode_and_bounds(
     wav_bytes = _make_wav_bytes(1.2)
     attempts = {"count": 0}
     sleeps: list[float] = []
+    seen_contents: list[object] = []
 
     class _RateLimitError(RuntimeError):
         status_code = 429
 
     class _FakeModels:
         def generate_content(self, **kwargs: object) -> object:
+            seen_contents.append(kwargs.get("contents"))
             attempts["count"] += 1
             if attempts["count"] <= 2:
                 raise _RateLimitError("429 Resource Exhausted")
@@ -787,7 +803,8 @@ def test_build_audio_gemini_cache_retry_transcode_and_bounds(
     )
     assert raw_out == wav_bytes
     assert mime == "audio/wav"
-    assert sleeps == [1.0, 2.0]
+    assert sleeps == [2.0, 5.0]
+    assert seen_contents[-1] == "Hello!"
     assert seen_http_options[-1] == {"api_version": "v1beta"}
 
     # Explicit api_version override passes through to Client http_options
@@ -802,6 +819,54 @@ def test_build_audio_gemini_cache_retry_transcode_and_bounds(
         sleep_fn=sleeps.append,
     )
     assert seen_http_options[-1] == {"api_version": "v1alpha"}
+
+    # Transient empty audio payload (e.g. FinishReason.OTHER) retries cleanly with Say fallback
+    empty_calls = {"count": 0}
+    empty_sleeps: list[float] = []
+    empty_contents: list[object] = []
+
+    class _EmptyThenOkModels:
+        def generate_content(self, **kwargs: object) -> object:
+            empty_contents.append(kwargs.get("contents"))
+            empty_calls["count"] += 1
+            if empty_calls["count"] == 1:
+                return SimpleNamespace(
+                    candidates=[
+                        SimpleNamespace(
+                            finish_reason="OTHER",
+                            content=SimpleNamespace(parts=[]),
+                        )
+                    ]
+                )
+            part = SimpleNamespace(
+                inline_data=SimpleNamespace(data=wav_bytes, mime_type="audio/wav")
+            )
+            return SimpleNamespace(
+                candidates=[SimpleNamespace(content=SimpleNamespace(parts=[part]))]
+            )
+
+    class _EmptyThenOkClient:
+        def __init__(self, api_key: str, http_options: object = None) -> None:
+            self.models = _EmptyThenOkModels()
+
+    fake_genai.Client = _EmptyThenOkClient
+    raw_empty_retry, mime_empty_retry = generate_gemini_tts_audio(
+        "Patrol Cat keeps 450 stickers.",
+        api_key="dummy-test-key",
+        model="dyn-tts-model",
+        voice="dyn-voice",
+        prompt_version="v1",
+        sleep_fn=empty_sleeps.append,
+    )
+    assert raw_empty_retry == wav_bytes
+    assert mime_empty_retry == "audio/wav"
+    assert empty_calls["count"] == 2
+    assert empty_sleeps == [2.0]
+    assert empty_contents == [
+        "Patrol Cat keeps 450 stickers.",
+        'Say: "Patrol Cat keeps 450 stickers."',
+    ]
+    fake_genai.Client = _FakeClient
 
     # Transcode WAV -> M4A via ffmpeg atempo=0.85 + loudnorm + ffprobe
     transcoded = tmp_path / "transcoded.m4a"
@@ -842,9 +907,84 @@ def test_build_audio_gemini_cache_retry_transcode_and_bounds(
     )
     assert attempts["count"] == 2
     assert len(manifest1["files"]) == 2
+    assert manifest1["generated_new"] == 2
+    assert manifest1["cached_reused"] == 0
+    assert manifest1["remaining_uncached"] == 0
     assert minimal_exp["mission_dispatch"]["b1"]["dispatch_cue"]["audio"]["duration_ms"] > 0
 
+    # Batch pre-warming (--max-new) and pacing (--delay-sec)
+    batch_sleeps: list[float] = []
+    batch_calls = {"count": 0}
+    monkeypatch.setattr(
+        build_audio_gemini,
+        "generate_gemini_tts_audio",
+        lambda *args, **kwargs: (
+            batch_calls.__setitem__("count", batch_calls["count"] + 1) or (wav_bytes, "audio/wav")
+        ),
+    )
+    batch_cache = tmp_path / "batch_cache"
+    batch1 = build_audio_assets(
+        minimal_exp,
+        output_dir=tmp_path / "batch_out_1",
+        cache_dir=batch_cache,
+        mock_silence=False,
+        api_key_file=key_file,
+        model="dyn-tts-model",
+        voice="dyn-voice",
+        prompt_version="v1",
+        delay_sec=0.25,
+        max_new=1,
+        sleep_fn=batch_sleeps.append,
+    )
+    assert batch_calls["count"] == 1
+    assert batch1["generated_new"] == 1
+    assert batch1["cached_reused"] == 0
+    assert batch1["remaining_uncached"] == 1
+    assert batch_sleeps == []
+
+    batch2 = build_audio_assets(
+        minimal_exp,
+        output_dir=tmp_path / "batch_out_2",
+        cache_dir=batch_cache,
+        mock_silence=False,
+        api_key_file=key_file,
+        model="dyn-tts-model",
+        voice="dyn-voice",
+        prompt_version="v1",
+        delay_sec=0.25,
+        max_new=5,
+        sleep_fn=batch_sleeps.append,
+    )
+    assert batch_calls["count"] == 2
+    assert batch2["generated_new"] == 1
+    assert batch2["cached_reused"] == 1
+    assert batch2["remaining_uncached"] == 0
+    assert batch_sleeps == []
+
+    # Pacing sleeps between consecutive live requests
+    pace_sleeps: list[float] = []
+    build_audio_assets(
+        minimal_exp,
+        output_dir=tmp_path / "pace_out",
+        cache_dir=tmp_path / "pace_cache",
+        mock_silence=False,
+        api_key_file=key_file,
+        model="dyn-tts-model",
+        voice="dyn-voice",
+        prompt_version="v1",
+        delay_sec=0.5,
+        sleep_fn=pace_sleeps.append,
+    )
+    assert pace_sleeps == [0.5]
+
     # Mark one cached metadata file as human_verified=True and confirm cache hit skips TTS call
+    monkeypatch.setattr(
+        build_audio_gemini,
+        "generate_gemini_tts_audio",
+        lambda *args, **kwargs: (
+            attempts.__setitem__("count", attempts["count"] + 1) or (wav_bytes, "audio/wav")
+        ),
+    )
     k1 = compute_tts_cache_key(
         "Captain calling! Patrol Cat, go!",
         model="dyn-tts-model",

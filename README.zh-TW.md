@@ -2,7 +2,7 @@
 
 **語言：** [English](README.md) | 繁體中文
 
-> **專案狀態：** **V1.3.0 已實作完成（第 1–50 關主線 ＋ 第 1–10 章平行邏輯挑戰關卡全數就緒）** —— 已完成 S1–S50 完整 50 關 10 章節主線課程，並新增 Model B-Branch 非阻斷平行「邏輯挑戰帶（`logic_challenge`）」共 10 關（`tower_hanoi_v1` 2→4 盤含 3 階段里程碑與 `rule_grid_v1` 3×3／4×4 含禁放障礙格，第 10 章為雙槽總試煉並解鎖 11 件挑戰關限定紙娃娃裝備）、伺服器權威規則引擎 `puzzle_engine.py`、`checkpoint_schema_version = 2` 單列續玩（支援 Q3 2 選 1 續玩確認條與跨關切換覆寫警告）、閉集無座標 `rule_feedback_catalog.json`（8 句 7 字口語 `BpmfIVS`＋英文語音）、挑戰關 4 階離散 `slot_score`、由 `chapters[]` SSOT 動態驅動之關卡地圖（`.mq-logic-stage-band`）、`/parent/status` 主線與挑戰關分章診斷、`/dev/font-audit` 逐筆 `ivs_ok` 稽核、離線 BpmfIVS／語音內容管線（`v1.3.0` 內容包：`chapters: 10`、`stages: 60`〔`50` 主線＋`10` 挑戰〕、`slots: 143`、`pools: 127`、`variants: 716`）、`v1.3.0 <-> v1.2.0` 回滾相容、隔離式 M2 本機 HTTPS＋視覺監督行程，以及完整單元測試與 Playwright E2E 測試。完整設計規格請見 [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md) 與 [docs/designs/rule_based_reasoning_puzzles.md](docs/designs/rule_based_reasoning_puzzles.md)，版本異動紀錄請見 [CHANGELOG.md](CHANGELOG.md)。
+> **專案狀態：** **V1.4.0 已實作完成（第 1–100 關 20 章主線 ＋ 20 關平行邏輯挑戰 ＋ Phase 2 Track A/B/C 全數就緒）** —— 保留凍結 `S1–S50` 並擴充 `S51–S100` 三年級銜接課程（Ch11–Ch20，含 10 篇品德微漫畫與 `S100` 極光傳奇 6 件套），並新增 10 關 Phase 2 平行挑戰關（`order: 111..120`：交替 `math_path_v1` 2–3 層加減乘平分路線對決魔王目標與 `5×5`/`6×6` `rule_grid_v1` `zone_zoom` 桌機雙欄／平板分區放大＋縮略定位格）；新增 `002_learning_reasoning_telemetry.sql`（`PRAGMA user_version = 2`）與 `/parent/status`「規則推理診斷」面板、20 章冊數切換分頁器（`.mq-chapter-pager`，維持 `1280×800` 與 `1024×768` 零垂直捲動）、強化可續跑之 Gemini TTS 批次建置器（`--max-new`、`--delay-sec`、`--tts-api-version`），以及 `v1.4.0` 內容包（`chapters: 20`、`stages: 120`、`slots: 284`、`pools: 250`、`variants: 1,404`、`files_count: 2,647`、`audio_count: 2,109`、`ivs_verified: true`、`v1.4.0 <-> v1.3.0` 回滾演練通過）。完整設計規格請見 [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md) 與 [docs/designs/rule_based_reasoning_puzzles.md](docs/designs/rule_based_reasoning_puzzles.md)，版本異動紀錄請見 [CHANGELOG.md](CHANGELOG.md)。
 
 這是一套由家長自建、運行於家庭區域網路的互動學習 RPG 軟體，專為台灣國小二年級、發展遲緩且專注力不足（ADHD）的異卵雙胞胎兄弟設計，並將設計與原始碼公開，希望能幫助其他面臨相似學習與教養情境的家長。
 
@@ -28,7 +28,7 @@
 - **ADHD 低干擾章節分頁與非阻斷平行分支**：關卡地圖改依 `chapters[]` 單一事實來源動態收納章節分頁（桌機採 5×2 整齊格線排列），每頁嚴格只呈現當章的 5 張主線卡片（桌機單列 5 欄對齊），並將各章 1 關非阻斷「邏輯挑戰帶（`.mq-logic-stage-band`）」配置於主線下方。
 - **純家庭區網、零雲端費用、重視兒童隱私**：伺服器跑在家長筆電上且不對外網開放，零外部訂閱費。課中 0.5 FPS 專注影格與登入掃描快照僅在記憶體即時推論後丟棄（0 原始影格落盤）；唯一選配落地影像為家長主動確認之每童至多 1 張靜態紙娃娃頭像，僅存於 `.gitignore` 排除之 `data/avatars/`（`chmod 600`）並支援一鍵同步刪除。
 
-### 學習藍圖（V1.2.0：第 1–50 關 10 章節全數實作）
+### 學習藍圖（V1.4.0：第 1–100 關 20 章主線 ＋ 20 關平行邏輯挑戰全數實作）
 
 - **第 1 章（S1–S5）—— 20 以內加減比較暖身 ＋ 環保行動**：
   - 10–20 以內加減與十格框（`ten_frame_svg.js`）、誰比誰多／少條狀圖（`bar_compare_svg.js`）、「芽芽」資源回收微漫畫（`ethics_eco_01`，S4），以及第 1 章 4 面護甲魔王戰（`boss_litter_mech`，S5）。
@@ -55,7 +55,8 @@
   - **河內塔（`tower_hanoi_v1`，純點擊柱塔）**：Ch1 2 盤 3 步入門搭配「Show-One, Try-One」微教學（`stg_logic_hanoi2_01`、`demo_hanoi_v1`）→ Ch3 3 盤 7 步（`stg_logic_hanoi3_03`）→ Ch6 4 盤中局過渡（`stg_logic_hanoi4_mid_06`）→ Ch8 完整 4 盤 15 步含 3 個 `goal_prefix` 盤面里程碑（`stg_logic_hanoi4_full_08`）→ Ch10 總試煉第 2 槽（`stg_logic_master_10`），整柱觸控熱區 `≥180×240px`，並涵蓋全部 6 組 `(start_peg, goal_peg)` 排列。
   - **規則圖示網格（`rule_grid_v1`，純點擊方陣）**：Ch2 `3×3` 入門搭配微教學（`stg_logic_grid3_easy_02`、`demo_grid_v1`）→ Ch4 `3×3` 含石頭禁放格（`stg_logic_grid3_block_04`）→ Ch5 `4×4` 含 `2×2` 小宮格（`stg_logic_grid4_easy_05`）→ Ch7 `4×4` 含禁放格（`stg_logic_grid4_block_07`）→ Ch9 `4×4` 進階無猜排除（`stg_logic_grid4_hard_09`）→ Ch10 雙槽總試煉第 1 槽（`stg_logic_master_10`：`4×4` 規則網格 ＋ 完整 4 盤河內塔）。
   - **11 件挑戰關限定紙娃娃裝備**：`badge_logic_bronze`、`goggles_logic_lens`、`hat_logic_beret`、`cape_logic_compass`、`vest_logic_grid`、`frame_logic_rover`、`badge_logic_silver`、`hat_logic_crown`、`cape_logic_aurora`、`badge_logic_grandmaster`、`frame_logic_airship`。
-- **後續擴展（S51–S100）**：持續延伸至多步驟應用題、專屬英文、日常品德與國文內容。
+- **第 11–20 章（`S51–S100`，V1.4.0 三年級銜接課程）**：保留凍結 `S1–S50` 並擴充 50 關主線（三位數連續進位加、連續退位減與比較、高階 `6–9` 乘法與未知數、兩步驟 `mul_add`/`mul_sub`、整除與餘數除法、百元錢幣與找零、公尺公分換算與長尺加減、`45–120` 分鐘跨整點時鐘、分數辨識與比較綜合、10 篇品德微漫畫，以及 `S100` 極光總決戰魔王解鎖極光傳奇 6 件套）。關卡地圖透過冊數分頁器（`.mq-chapter-pager`：`第 1–10 章`／`第 11–20 章`）維持 `1280×800` 與 `1024×768` 零垂直捲動。
+- **Phase 2 平行邏輯挑戰帶（`order: 111..120`，V1.4.0）**：於第 11–20 章各新增 1 關非阻斷挑戰關，交替 **`math_path_v1`**（2–3 層加減乘平分算式路線對決魔王目標，零 Game Over 可 Undo/Reset 重試）與 **`rule_grid_v1` `5×5`/`6×6` `focus_mode: "zone_zoom"`**（桌機雙欄＋平板兩段式分區放大與縮略定位格），並於第 20 章以雙槽 `stg_logic_master_20` 收尾。
 
 ---
 
@@ -197,7 +198,7 @@ happy-learning/
    - `APP_HOST` / `APP_PORT`：M1 本機開發預設為 `127.0.0.1` / `8000`。
    - `VISION_ENABLED`：`false` 為 M1 純觸控／滑鼠模式；`true` 為 M2 相機與專注力監督模式。
    - `PARENT_PIN_INITIAL`：選填初始家長 PIN（4–32 字元，執行 `init-db` 時以 `scrypt` 雜湊寫入）。
-   - `GEMINI_API_KEY_FILE`、`GEMINI_TTS_MODEL`、`GEMINI_TTS_VOICE`、`GEMINI_TTS_API_VERSION`（預設 `v1beta`，可用 `--api-version` 覆寫）、`PROMPT_TEMPLATE_VERSION`：僅供離線建置時呼叫 Gemini TTS 使用（金鑰存於 repo 外部檔案，例如 `~/keys/...`）。
+   - `GEMINI_API_KEY_FILE`、`GEMINI_TTS_MODEL`、`GEMINI_TTS_VOICE`、`GEMINI_TTS_API_VERSION`（預設 `v1beta`，可用 `--api-version` / `--tts-api-version` 覆寫）、`GEMINI_TTS_DELAY_SEC`（請求間隔秒數，可用 `--delay-sec` / `--tts-delay-sec` 覆寫）、`PROMPT_TEMPLATE_VERSION`：僅供離線建置時呼叫 Gemini TTS 使用（`MAX_AUDIO_SEC = 8.0`、含 `retry-after` 退避與 `--max-new` 分批快取續跑；金鑰存於 repo 外部檔案，例如 `~/keys/...`）。
    - `YUNET_MODEL_FILE`、`SFACE_MODEL_FILE`、`LANDMARKER_MODEL_FILE`：選填覆寫 `MODELS_DIR` 內的模型檔名（留空時自動從 `content_src/assets_manifest.json` 動態解析）。
 
 ### 下載資產與建置內容包

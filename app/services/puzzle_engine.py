@@ -155,7 +155,7 @@ class PuzzleStepResult:
 
 def _infer_interaction_type(variant: dict[str, Any]) -> str:
     explicit = variant.get("interaction_type")
-    if isinstance(explicit, str) and explicit in {"tower_hanoi_v1", "rule_grid_v1"}:
+    if isinstance(explicit, str) and explicit in {"tower_hanoi_v1", "rule_grid_v1", "math_path_v1"}:
         return explicit
     payload = variant.get("payload", {})
     if isinstance(payload, dict):
@@ -163,6 +163,8 @@ def _infer_interaction_type(variant: dict[str, Any]) -> str:
             return "tower_hanoi_v1"
         if "grid_size" in payload or "given_cells" in payload:
             return "rule_grid_v1"
+        if "layers" in payload and "boss_target" in payload:
+            return "math_path_v1"
     raise ValueError("Unable to infer stateful puzzle interaction_type from variant.")
 
 
@@ -203,6 +205,10 @@ def canonical_state_hash(interaction_type: str, board_state: dict[str, Any]) -> 
     if interaction_type == "tower_hanoi_v1":
         pegs = board_state.get("pegs", [])
         return "|".join(",".join(str(d) for d in peg) for peg in pegs)
+    if interaction_type == "math_path_v1":
+        chosen = board_state.get("chosen_nodes", [])
+        cur_val = board_state.get("current_value", 0)
+        return "math_path:" + ",".join(str(n) for n in chosen) + f"={cur_val}"
     cells = board_state.get("cells", [])
     return "|".join(
         ",".join(str(cell) if cell is not None else "." for cell in row)
@@ -213,6 +219,14 @@ def canonical_state_hash(interaction_type: str, board_state: dict[str, Any]) -> 
 def _initial_board_state(interaction_type: str, payload: dict[str, Any]) -> dict[str, Any]:
     if interaction_type == "tower_hanoi_v1":
         return {"pegs": [list(peg) for peg in payload["initial_pegs"]]}
+    if interaction_type == "math_path_v1":
+        start_val = int(payload["start_value"])
+        return {
+            "current_value": start_val,
+            "chosen_nodes": [],
+            "layer_values": [start_val],
+            "boss_target": int(payload["boss_target"]),
+        }
 
     grid_size = int(payload["grid_size"])
     cells: list[list[str | None]] = [[None for _ in range(grid_size)] for _ in range(grid_size)]
@@ -221,6 +235,120 @@ def _initial_board_state(interaction_type: str, payload: dict[str, Any]) -> dict
         c = int(given["col"])
         cells[r][c] = str(given["symbol"])
     return {"cells": cells}
+
+
+def _apply_math_op(val: int, op: str, operand: int) -> int | None:
+    """Apply arithmetic op returning non-negative exact integer, or None if invalid."""
+    if op == "add":
+        res = val + operand
+    elif op == "sub":
+        res = val - operand
+    elif op == "mul":
+        res = val * operand
+    elif op == "div":
+        if operand <= 0 or val % operand != 0:
+            return None
+        res = val // operand
+    else:
+        return None
+    return res if res >= 0 else None
+
+
+def evaluate_math_path_payload(payload: dict[str, Any]) -> dict[str, Any]:
+    """Exhaustively validate all paths in a 2- or 3-layer math_path_v1 payload (<= 27 paths)."""
+    errors: list[str] = []
+    layers = payload.get("layers", [])
+    if not isinstance(layers, list) or not (2 <= len(layers) <= 3):
+        return {
+            "valid_setup": False,
+            "total_paths": 0,
+            "winning_paths": [],
+            "losing_paths": [],
+            "errors": ["math_path_v1 requires 2 or 3 layers."],
+        }
+    for l_idx, layer in enumerate(layers):
+        if not isinstance(layer, list) or not (2 <= len(layer) <= 3):
+            errors.append(f"Layer {l_idx} must contain 2 or 3 nodes.")
+        else:
+            seen_ids: set[str] = set()
+            for node in layer:
+                nid = str(node.get("node_id", ""))
+                if not nid or nid in seen_ids:
+                    errors.append(f"Duplicate or empty node_id '{nid}' in layer {l_idx}.")
+                seen_ids.add(nid)
+                if int(node.get("operand", 0)) < 1:
+                    errors.append(f"Node '{nid}' operand must be >= 1.")
+
+    if errors:
+        return {
+            "valid_setup": False,
+            "total_paths": 0,
+            "winning_paths": [],
+            "losing_paths": [],
+            "errors": errors,
+        }
+
+    start_val = int(payload["start_value"])
+    boss_target = int(payload["boss_target"])
+    winning: list[tuple[list[str], int]] = []
+    losing: list[tuple[list[str], int]] = []
+
+    def _dfs(l_idx: int, cur_val: int, chosen: list[str]) -> None:
+        if l_idx == len(layers):
+            if cur_val > boss_target:
+                winning.append((list(chosen), cur_val))
+            else:
+                losing.append((list(chosen), cur_val))
+            return
+        for node in layers[l_idx]:
+            nid = str(node["node_id"])
+            nxt = _apply_math_op(cur_val, str(node["op"]), int(node["operand"]))
+            if nxt is None:
+                errors.append(
+                    f"Invalid intermediate value along path {chosen + [nid]} "
+                    f"({cur_val} {node['op']} {node['operand']})."
+                )
+                continue
+            chosen.append(nid)
+            _dfs(l_idx + 1, nxt, chosen)
+            chosen.pop()
+
+    _dfs(0, start_val, [])
+    return {
+        "valid_setup": len(errors) == 0,
+        "total_paths": len(winning) + len(losing),
+        "winning_paths": winning,
+        "losing_paths": losing,
+        "errors": errors,
+    }
+
+
+def _math_path_best_next_node(
+    payload: dict[str, Any],
+    chosen_nodes: list[str],
+    current_value: int,
+) -> str | None:
+    """Return the first node_id in the next layer that can still beat boss_target, or None."""
+    layers = payload.get("layers", [])
+    start_layer = len(chosen_nodes)
+    if start_layer >= len(layers):
+        return None
+    boss_target = int(payload["boss_target"])
+
+    def _can_win(l_idx: int, val: int) -> bool:
+        if l_idx == len(layers):
+            return val > boss_target
+        for node in layers[l_idx]:
+            nxt = _apply_math_op(val, str(node["op"]), int(node["operand"]))
+            if nxt is not None and _can_win(l_idx + 1, nxt):
+                return True
+        return False
+
+    for node in layers[start_layer]:
+        nxt = _apply_math_op(current_value, str(node["op"]), int(node["operand"]))
+        if nxt is not None and _can_win(start_layer + 1, nxt):
+            return str(node["node_id"])
+    return None
 
 
 def initial_puzzle_state(variant: dict[str, Any]) -> dict[str, Any]:
@@ -365,18 +493,21 @@ def _candidates_for_cell(
 def solve_rule_grid_unique_naked_single(
     payload: dict[str, Any],
     current_cells: list[list[str | None]] | None = None,
+    max_nodes: int = 2000,
 ) -> dict[str, Any]:
     """Validate/solve rule_grid_v1 via naked-single propagation and bounded uniqueness search."""
     errors: list[str] = []
     grid_size = int(payload["grid_size"])
     symbol_set = [str(s) for s in payload.get("symbol_set", [])]
     subgrid_shape = payload.get("subgrid_shape")
-    if grid_size not in (3, 4):
+    if grid_size not in (3, 4, 5, 6):
         errors.append(f"Unsupported grid_size={grid_size}")
     if len(symbol_set) != grid_size or len(set(symbol_set)) != grid_size:
         errors.append("symbol_set must contain grid_size unique symbols.")
     if grid_size == 4 and tuple(subgrid_shape or ()) != (2, 2):
         errors.append("4x4 rule_grid_v1 requires subgrid_shape=[2, 2].")
+    if grid_size == 6 and tuple(subgrid_shape or ()) != (2, 3):
+        errors.append("6x6 rule_grid_v1 requires subgrid_shape=[2, 3].")
 
     blocked_set: set[tuple[int, int]] = set()
     for blk in payload.get("blocked_cells", []):
@@ -432,6 +563,7 @@ def solve_rule_grid_unique_naked_single(
             "solution_count": 0,
             "naked_single_solvable": False,
             "board_solvable": False,
+            "search_truncated": False,
             "solution_grid": None,
             "dead_end_cells": [],
             "naked_single_hint": None,
@@ -478,12 +610,19 @@ def solve_rule_grid_unique_naked_single(
         for c in range(grid_size)
     )
 
-    # Bounded backtracking up to 2 solutions
+    # Bounded backtracking up to 2 solutions (capped at max_nodes)
     bt_grid = copy.deepcopy(work_grid)
     solutions: list[list[list[str | None]]] = []
+    nodes_visited = 0
+    search_truncated = False
 
     def _backtrack() -> None:
-        if len(solutions) >= 2:
+        nonlocal nodes_visited, search_truncated
+        if len(solutions) >= 2 or search_truncated:
+            return
+        nodes_visited += 1
+        if max_nodes > 0 and nodes_visited > max_nodes:
+            search_truncated = True
             return
         best_cell: tuple[int, int] | None = None
         best_cands: list[str] | None = None
@@ -512,7 +651,7 @@ def solve_rule_grid_unique_naked_single(
             bt_grid[rr][cc] = cand
             _backtrack()
             bt_grid[rr][cc] = None
-            if len(solutions) >= 2:
+            if len(solutions) >= 2 or search_truncated:
                 return
 
     if not dead_end_cells:
@@ -520,7 +659,16 @@ def solve_rule_grid_unique_naked_single(
 
     solution_count = len(solutions)
     first_sol = solutions[0] if solutions else None
-    board_solvable = solution_count >= 1
+    if (
+        current_cells is not None
+        and search_truncated
+        and solution_count == 0
+        and not dead_end_cells
+    ):
+        # Conservatively avoid false-positive dead-end warnings on truncated runtime searches
+        board_solvable = True
+    else:
+        board_solvable = solution_count >= 1
 
     # If no immediate naked single exists on partial board but board is solvable,
     # pick the first empty non-blocked cell from the solution for explicit hint requests.
@@ -543,6 +691,7 @@ def solve_rule_grid_unique_naked_single(
         "solution_count": solution_count,
         "naked_single_solvable": naked_single_solvable,
         "board_solvable": board_solvable,
+        "search_truncated": search_truncated,
         "solution_grid": first_sol,
         "dead_end_cells": dead_end_cells,
         "naked_single_hint": first_naked_single,
@@ -649,7 +798,7 @@ def apply_action(
     action = str(action_payload["action"]).strip()
 
     pending = state.get("pending_rule_check")
-    if pending is not None and action in {"move", "place", "hint", "undo"}:
+    if pending is not None and action in {"move", "place", "choose_node", "hint", "undo"}:
         rid = str(pending.get("rule_id", ""))
         return PuzzleStepResult(
             step_status="rule_check_required",
@@ -737,7 +886,9 @@ def apply_action(
             board_state=copy.deepcopy(fresh_board),
             board_step_seq=int(state["board_step_seq"]),
             puzzle_state=state,
-            board_solvable=(True if interaction_type == "rule_grid_v1" else None),
+            board_solvable=(
+                True if interaction_type in {"rule_grid_v1", "math_path_v1"} else None
+            ),
             scaffold_level=str(state.get("max_scaffold_used", "L0")),
         )
 
@@ -754,6 +905,16 @@ def apply_action(
                 payload, current_cells=state["board_state"]["cells"]
             )
             solvable = bool(sol["board_solvable"])
+        elif interaction_type == "math_path_v1":
+            bs = state["board_state"]
+            solvable = (
+                int(bs["current_value"]) > int(payload["boss_target"])
+                if len(bs["chosen_nodes"]) >= len(payload["layers"])
+                else _math_path_best_next_node(
+                    payload, list(bs["chosen_nodes"]), int(bs["current_value"])
+                )
+                is not None
+            )
         return PuzzleStepResult(
             step_status="applied",
             is_correct=True,
@@ -789,6 +950,29 @@ def apply_action(
                     "to_peg": tp,
                     "disk": pegs[fp][-1],
                     "remaining_steps": dist,
+                    "scaffold_level": new_scaffold,
+                }
+        elif interaction_type == "math_path_v1":
+            bs = state["board_state"]
+            chosen = list(bs["chosen_nodes"])
+            cur_val = int(bs["current_value"])
+            best_nid = _math_path_best_next_node(payload, chosen, cur_val)
+            solvable = best_nid is not None
+            if best_nid is not None:
+                hint_spec = {
+                    "kind": "path_node",
+                    "layer_index": len(chosen),
+                    "node_id": best_nid,
+                    "scaffold_level": new_scaffold,
+                }
+            else:
+                hint_spec = {
+                    "kind": "dead_end_undo",
+                    "rule_id": "RULE_DEAD_END",
+                    "suggest_action": "undo",
+                    "current_value": cur_val,
+                    "boss_target": int(payload["boss_target"]),
+                    "cue": _resolve_rule_cue("RULE_DEAD_END", rule_catalog),
                     "scaffold_level": new_scaffold,
                 }
         else:
@@ -1146,6 +1330,111 @@ def apply_action(
             puzzle_state=state,
             hint_spec=hint_spec,
             board_solvable=board_solvable,
+            scaffold_level=str(state.get("max_scaffold_used", "L0")),
+        )
+
+    if action == "choose_node":
+        if interaction_type != "math_path_v1":
+            raise ValueError("Action 'choose_node' is only valid for math_path_v1.")
+        try:
+            layer_index = int(action_payload["layer_index"])
+            node_id = str(action_payload["node_id"])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise ValueError("choose_node requires integer layer_index and node_id.") from exc
+
+        layers = payload.get("layers", [])
+        bs = state["board_state"]
+        chosen_nodes: list[str] = list(bs.get("chosen_nodes", []))
+        if layer_index != len(chosen_nodes) or not (0 <= layer_index < len(layers)):
+            return _build_violation_result(
+                state,
+                payload,
+                rule_catalog,
+                rule_id="RULE_TOP_ONLY",
+                conflict_targets=[
+                    {"kind": "path_node", "layer_index": layer_index, "node_id": node_id},
+                    {"kind": "badge", "rule_badge_id": _RULE_BADGE_MAP["RULE_TOP_ONLY"]},
+                ],
+            )
+
+        node = next(
+            (n for n in layers[layer_index] if str(n.get("node_id")) == node_id),
+            None,
+        )
+        if node is None:
+            raise ValueError(f"Unknown node_id '{node_id}' in layer {layer_index}.")
+
+        cur_val = int(bs["current_value"])
+        new_val = _apply_math_op(cur_val, str(node["op"]), int(node["operand"]))
+        if new_val is None:
+            raise ValueError(
+                f"Invalid operation for math_path_v1: {cur_val} {node['op']} {node['operand']}"
+            )
+
+        _push_undo_snapshot(state, bs)
+        chosen_nodes.append(node_id)
+        layer_values = list(bs.get("layer_values", [int(payload["start_value"])]))
+        layer_values.append(new_val)
+        bs["current_value"] = new_val
+        bs["chosen_nodes"] = chosen_nodes
+        bs["layer_values"] = layer_values
+        state["board_step_seq"] = int(state["board_step_seq"]) + 1
+        state["consecutive_violations_on_step"] = 0
+        state["legal_moves_since_reset"] = int(state.get("legal_moves_since_reset", 0)) + 1
+
+        h = canonical_state_hash("math_path_v1", bs)
+        _record_visit(state, h)
+
+        boss_target = int(payload["boss_target"])
+        if len(chosen_nodes) == len(layers):
+            if new_val > boss_target:
+                return PuzzleStepResult(
+                    step_status="solved",
+                    is_correct=True,
+                    board_state=copy.deepcopy(bs),
+                    board_step_seq=int(state["board_step_seq"]),
+                    puzzle_state=state,
+                    board_solvable=True,
+                    scaffold_level=str(state.get("max_scaffold_used", "L0")),
+                    slot_score=compute_logic_slot_score(state),
+                )
+            return PuzzleStepResult(
+                step_status="applied",
+                is_correct=True,
+                board_state=copy.deepcopy(bs),
+                board_step_seq=int(state["board_step_seq"]),
+                puzzle_state=state,
+                hint_spec={
+                    "kind": "dead_end_undo",
+                    "rule_id": "RULE_DEAD_END",
+                    "suggest_action": "undo",
+                    "current_value": new_val,
+                    "boss_target": boss_target,
+                    "cue": _resolve_rule_cue("RULE_DEAD_END", rule_catalog),
+                },
+                board_solvable=False,
+                scaffold_level=str(state.get("max_scaffold_used", "L0")),
+            )
+
+        solvable_mid = _math_path_best_next_node(payload, chosen_nodes, new_val) is not None
+        mid_hint = None
+        if not solvable_mid:
+            mid_hint = {
+                "kind": "dead_end_undo",
+                "rule_id": "RULE_DEAD_END",
+                "suggest_action": "undo",
+                "current_value": new_val,
+                "boss_target": boss_target,
+                "cue": _resolve_rule_cue("RULE_DEAD_END", rule_catalog),
+            }
+        return PuzzleStepResult(
+            step_status="applied",
+            is_correct=True,
+            board_state=copy.deepcopy(bs),
+            board_step_seq=int(state["board_step_seq"]),
+            puzzle_state=state,
+            hint_spec=mid_hint,
+            board_solvable=solvable_mid,
             scaffold_level=str(state.get("max_scaffold_used", "L0")),
         )
 
