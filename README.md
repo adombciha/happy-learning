@@ -197,7 +197,7 @@ happy-learning/
    - `APP_HOST` / `APP_PORT`: Defaults to `127.0.0.1` / `8000` for M1 local play.
    - `VISION_ENABLED`: `false` for M1 touch-only mode; `true` for M2 camera & attention supervisor.
    - `PARENT_PIN_INITIAL`: Optional initial parent PIN (4–32 chars, hashed with `scrypt` on `init-db`).
-   - `GEMINI_API_KEY_FILE`, `GEMINI_TTS_MODEL`, `GEMINI_TTS_VOICE`, `PROMPT_TEMPLATE_VERSION`: Build-time-only config for live Gemini TTS generation (keys loaded from a file outside the repo, e.g., `~/keys/...`).
+   - `GEMINI_API_KEY_FILE`, `GEMINI_TTS_MODEL`, `GEMINI_TTS_VOICE`, `GEMINI_TTS_API_VERSION` (defaults to `v1beta`; override with `--api-version`), `PROMPT_TEMPLATE_VERSION`: Build-time-only config for live Gemini TTS generation (keys loaded from a file outside the repo, e.g., `~/keys/...`).
    - `YUNET_MODEL_FILE`, `SFACE_MODEL_FILE`, `LANDMARKER_MODEL_FILE`: Optional overrides inside `MODELS_DIR` (derived dynamically from `content_src/assets_manifest.json` when blank).
 
 ### Fetching Assets & Building a Content Pack

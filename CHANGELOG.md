@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Added repository-wide **Apache License 2.0** (`LICENSE`), declared `license = { file = "LICENSE" }` and OSI classifier in `pyproject.toml`, and documented code vs. external asset licenses in `README.md` and `README.zh-TW.md`.
 
+### Fixed
+
+- Updated `tools/build_audio_gemini.py` to default `genai.Client` `http_options.api_version` to `v1beta` (configurable via `GEMINI_TTS_API_VERSION` or `--api-version`, avoiding `speechConfig` rejection on the default API version) and to parse PCM sample rate dynamically from the returned `mime_type`.
+
 ## [1.3.0] - 2026-12-28
 
 ### Added

@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import time
@@ -14,6 +15,7 @@ from pathlib import Path
 from typing import Any
 
 DEFAULT_CACHE_DIR = Path("build_cache/tts")
+DEFAULT_TTS_API_VERSION = "v1beta"
 MIN_AUDIO_SEC = 0.4
 MAX_AUDIO_SEC = 6.0
 MAX_RETRIES = 4
@@ -187,7 +189,9 @@ def transcode_tts_to_m4a(raw_audio_bytes: bytes, mime_type: str, out_path: Path)
 
     input_args: list[str] = []
     if not is_wav:
-        input_args = ["-f", "s16le", "-ar", "24000", "-ac", "1"]
+        rate_match = re.search(r"rate=(\d+)", mime_type, re.IGNORECASE)
+        sample_rate = rate_match.group(1) if rate_match else "24000"
+        input_args = ["-f", "s16le", "-ar", sample_rate, "-ac", "1"]
 
     cmd = [
         "ffmpeg",
@@ -243,13 +247,23 @@ def generate_gemini_tts_audio(
     model: str,
     voice: str,
     prompt_version: str,
+    api_version: str | None = DEFAULT_TTS_API_VERSION,
     sleep_fn: Callable[[float], None] = time.sleep,
 ) -> tuple[bytes, str]:
     """Call google-genai generate_content at natural 1.0x speed with 4x exponential backoff."""
     from google import genai
     from google.genai import types
 
-    client = genai.Client(api_key=api_key)
+    resolved_api_version = (api_version or "").strip()
+    if resolved_api_version:
+        http_opts = (
+            types.HttpOptions(api_version=resolved_api_version)
+            if hasattr(types, "HttpOptions")
+            else {"api_version": resolved_api_version}
+        )
+        client = genai.Client(api_key=api_key, http_options=http_opts)
+    else:
+        client = genai.Client(api_key=api_key)
     prompt_text = (
         f"Speak clearly and warmly for a young child learning English "
         f"(prompt_version={prompt_version}): {en_text}"
@@ -306,11 +320,15 @@ def _resolve_tts_config(
     model: str | None = None,
     voice: str | None = None,
     prompt_version: str | None = None,
+    api_version: str | None = None,
 ) -> dict[str, Any]:
     env_key_file = os.environ.get("GEMINI_API_KEY_FILE", "").strip()
     env_model = os.environ.get("GEMINI_TTS_MODEL", "").strip()
     env_voice = os.environ.get("GEMINI_TTS_VOICE", "").strip()
     env_prompt_ver = os.environ.get("PROMPT_TEMPLATE_VERSION", "v1").strip() or "v1"
+    env_api_version = (
+        os.environ.get("GEMINI_TTS_API_VERSION", "").strip() or DEFAULT_TTS_API_VERSION
+    )
 
     resolved_key_file = api_key_file or (Path(env_key_file).expanduser() if env_key_file else None)
     resolved_model = (model if model is not None else env_model).strip()
@@ -318,12 +336,16 @@ def _resolve_tts_config(
     resolved_prompt_ver = (
         prompt_version if prompt_version is not None else env_prompt_ver
     ).strip() or "v1"
+    resolved_api_version = (
+        api_version if api_version is not None else env_api_version
+    ).strip() or DEFAULT_TTS_API_VERSION
 
     return {
         "api_key_file": resolved_key_file,
         "model": resolved_model,
         "voice": resolved_voice,
         "prompt_version": resolved_prompt_ver,
+        "api_version": resolved_api_version,
     }
 
 
@@ -375,6 +397,7 @@ def build_audio_assets(
     model: str | None = None,
     voice: str | None = None,
     prompt_version: str | None = None,
+    api_version: str | None = None,
 ) -> dict[str, Any]:
     """Generate/cache all AOT audio .m4a files and return audio_manifest dict."""
     cfg = _resolve_tts_config(
@@ -382,6 +405,7 @@ def build_audio_assets(
         model=model,
         voice=voice,
         prompt_version=prompt_version,
+        api_version=api_version,
     )
     api_key = ""
     if not mock_silence:
@@ -436,6 +460,7 @@ def build_audio_assets(
                     model=cfg["model"],
                     voice=cfg["voice"],
                     prompt_version=cfg["prompt_version"],
+                    api_version=cfg["api_version"],
                 )
                 duration_ms = transcode_tts_to_m4a(raw_bytes, mime_type, cached_m4a)
             cached_meta.write_text(
@@ -497,6 +522,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--model", type=str, default=None)
     parser.add_argument("--voice", type=str, default=None)
     parser.add_argument("--prompt-version", type=str, default=None)
+    parser.add_argument("--api-version", type=str, default=None)
     return parser
 
 
@@ -515,6 +541,7 @@ def main(argv: list[str] | None = None) -> int:
         model=args.model,
         voice=args.voice,
         prompt_version=args.prompt_version,
+        api_version=args.api_version,
     )
     (args.output_dir / "audio_manifest.json").write_text(
         json.dumps(audio_manifest, indent=2, ensure_ascii=False),

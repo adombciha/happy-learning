@@ -197,7 +197,7 @@ happy-learning/
    - `APP_HOST` / `APP_PORT`：M1 本機開發預設為 `127.0.0.1` / `8000`。
    - `VISION_ENABLED`：`false` 為 M1 純觸控／滑鼠模式；`true` 為 M2 相機與專注力監督模式。
    - `PARENT_PIN_INITIAL`：選填初始家長 PIN（4–32 字元，執行 `init-db` 時以 `scrypt` 雜湊寫入）。
-   - `GEMINI_API_KEY_FILE`、`GEMINI_TTS_MODEL`、`GEMINI_TTS_VOICE`、`PROMPT_TEMPLATE_VERSION`：僅供離線建置時呼叫 Gemini TTS 使用（金鑰存於 repo 外部檔案，例如 `~/keys/...`）。
+   - `GEMINI_API_KEY_FILE`、`GEMINI_TTS_MODEL`、`GEMINI_TTS_VOICE`、`GEMINI_TTS_API_VERSION`（預設 `v1beta`，可用 `--api-version` 覆寫）、`PROMPT_TEMPLATE_VERSION`：僅供離線建置時呼叫 Gemini TTS 使用（金鑰存於 repo 外部檔案，例如 `~/keys/...`）。
    - `YUNET_MODEL_FILE`、`SFACE_MODEL_FILE`、`LANDMARKER_MODEL_FILE`：選填覆寫 `MODELS_DIR` 內的模型檔名（留空時自動從 `content_src/assets_manifest.json` 動態解析）。
 
 ### 下載資產與建置內容包

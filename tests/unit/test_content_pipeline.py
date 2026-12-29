@@ -756,12 +756,16 @@ def test_build_audio_gemini_cache_retry_transcode_and_bounds(
                 candidates=[SimpleNamespace(content=SimpleNamespace(parts=[part]))]
             )
 
+    seen_http_options: list[object] = []
+
     class _FakeClient:
-        def __init__(self, api_key: str) -> None:
+        def __init__(self, api_key: str, http_options: object = None) -> None:
             assert api_key == "dummy-test-key"
+            seen_http_options.append(http_options)
             self.models = _FakeModels()
 
     fake_types = SimpleNamespace(
+        HttpOptions=lambda **kw: kw,
         SpeechConfig=lambda **kw: kw,
         VoiceConfig=lambda **kw: kw,
         PrebuiltVoiceConfig=lambda **kw: kw,
@@ -784,11 +788,37 @@ def test_build_audio_gemini_cache_retry_transcode_and_bounds(
     assert raw_out == wav_bytes
     assert mime == "audio/wav"
     assert sleeps == [1.0, 2.0]
+    assert seen_http_options[-1] == {"api_version": "v1beta"}
+
+    # Explicit api_version override passes through to Client http_options
+    attempts["count"] = 2
+    generate_gemini_tts_audio(
+        "Hello again!",
+        api_key="dummy-test-key",
+        model="dyn-tts-model",
+        voice="dyn-voice",
+        prompt_version="v1",
+        api_version="v1alpha",
+        sleep_fn=sleeps.append,
+    )
+    assert seen_http_options[-1] == {"api_version": "v1alpha"}
 
     # Transcode WAV -> M4A via ffmpeg atempo=0.85 + loudnorm + ffprobe
     transcoded = tmp_path / "transcoded.m4a"
     t_ms = transcode_tts_to_m4a(wav_bytes, "audio/wav", transcoded)
     assert 1000 <= t_ms <= 2000
+
+    # Transcode raw s16le PCM with explicit rate=24000 mime parameter
+    import math
+    import struct
+
+    pcm_bytes = struct.pack(
+        "<" + "h" * 24000,
+        *(int(12000 * math.sin(2.0 * math.pi * 440.0 * i / 24000.0)) for i in range(24000)),
+    )  # 1.0s 440Hz tone at 24kHz mono s16le
+    pcm_out = tmp_path / "transcoded_pcm.m4a"
+    pcm_ms = transcode_tts_to_m4a(pcm_bytes, "audio/L16;codec=pcm;rate=24000", pcm_out)
+    assert pcm_out.is_file() and 1000 <= pcm_ms <= 2000
 
     # Full build_audio_assets live cache miss -> cache hit with human_verified preserved
     attempts["count"] = 0
