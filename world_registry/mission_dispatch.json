@@ -1848,5 +1848,375 @@
       },
       "zh_display_mode": "ivs_required"
     }
+  },
+  "beat_logic_01": {
+    "beat_id": "beat_logic_01",
+    "stage_id": "stg_logic_hanoi2_01",
+    "partner_id": "patrol_blue",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_logic_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Stack two rings!",
+        "zh_tw": {
+          "plain": "隊長呼叫！疊好兩層！",
+          "ivs": "隊長\udb40\udde1呼叫！疊好兩層！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_logic_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Nice ring stacking, Patrol Cat!",
+        "zh_tw": {
+          "plain": "兩層圓盤疊好太棒！",
+          "ivs": "兩層圓盤疊好太棒！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_logic_02": {
+    "beat_id": "beat_logic_02",
+    "stage_id": "stg_logic_grid3_easy_02",
+    "partner_id": "builder_yellow",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_logic_02",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Builder Cat, fill the grid!",
+        "zh_tw": {
+          "plain": "建築小貓來排方陣！",
+          "ivs": "建築小貓來排方陣！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_logic_02",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Neat grid work, Builder Cat!",
+        "zh_tw": {
+          "plain": "小方陣排好真整齊！",
+          "ivs": "小方陣排好真整齊！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_logic_03": {
+    "beat_id": "beat_logic_03",
+    "stage_id": "stg_logic_hanoi3_03",
+    "partner_id": "sky_pink",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_logic_03",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Sky Cat, stack three rings!",
+        "zh_tw": {
+          "plain": "天空小貓疊三層塔！",
+          "ivs": "天空小貓疊三層塔！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_logic_03",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Great three-ring tower, Sky Cat!",
+        "zh_tw": {
+          "plain": "三層救援塔完成啦！",
+          "ivs": "三層救援塔完成啦！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_logic_04": {
+    "beat_id": "beat_logic_04",
+    "stage_id": "stg_logic_grid3_block_04",
+    "partner_id": "fire_red",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_logic_04",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Fire Cat, skip the rocks!",
+        "zh_tw": {
+          "plain": "消防小貓閃開石頭！",
+          "ivs": "消防小貓閃開石頭！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_logic_04",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Smart moves, Fire Cat!",
+        "zh_tw": {
+          "plain": "避開石頭排好方陣！",
+          "ivs": "避開石頭排好方陣！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_logic_05": {
+    "beat_id": "beat_logic_05",
+    "stage_id": "stg_logic_grid4_easy_05",
+    "partner_id": "eco_green",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_logic_05",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Eco Cat, solve the four-box grid!",
+        "zh_tw": {
+          "plain": "環保小貓挑戰四宮格！",
+          "ivs": "環保小貓挑戰四宮格！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_logic_05",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Box rule mastered, Eco Cat!",
+        "zh_tw": {
+          "plain": "四宮格挑戰成功囉！",
+          "ivs": "四宮格挑戰成功囉！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_logic_06": {
+    "beat_id": "beat_logic_06",
+    "stage_id": "stg_logic_hanoi4_mid_06",
+    "partner_id": "builder_yellow",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_logic_06",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Builder Cat, finish the four-ring stack!",
+        "zh_tw": {
+          "plain": "完成剩下的四層塔！",
+          "ivs": "完成剩下的四層塔！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_logic_06",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Midway tower solved, Builder Cat!",
+        "zh_tw": {
+          "plain": "四盤中局順利完成！",
+          "ivs": "四盤中局順利完成！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_logic_07": {
+    "beat_id": "beat_logic_07",
+    "stage_id": "stg_logic_grid4_block_07",
+    "partner_id": "patrol_blue",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_logic_07",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Patrol Cat, solve around the rocks!",
+        "zh_tw": {
+          "plain": "閃過石頭解四宮格！",
+          "ivs": "閃過石頭解四宮格！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_logic_07",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Clever grid path, Patrol Cat!",
+        "zh_tw": {
+          "plain": "繞道方陣解開太棒！",
+          "ivs": "繞道方陣解開太棒！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_logic_08": {
+    "beat_id": "beat_logic_08",
+    "stage_id": "stg_logic_hanoi4_full_08",
+    "partner_id": "sky_pink",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_logic_08",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Sky Cat, move all four rings!",
+        "zh_tw": {
+          "plain": "四層大救援出發囉！",
+          "ivs": "四層大救援出發囉！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_logic_08",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Four-ring champion, Sky Cat!",
+        "zh_tw": {
+          "plain": "四層大救援大成功！",
+          "ivs": "四層大救援大成功！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_logic_09": {
+    "beat_id": "beat_logic_09",
+    "stage_id": "stg_logic_grid4_hard_09",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_logic_09",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Solve the hard grid!",
+        "zh_tw": {
+          "plain": "隊長呼叫！大師方陣！",
+          "ivs": "隊長\udb40\udde1呼叫！大師方陣！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_logic_09",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Master logic work, team!",
+        "zh_tw": {
+          "plain": "邏輯大師陣過關啦！",
+          "ivs": "邏輯大師陣過關啦！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_logic_10": {
+    "beat_id": "beat_logic_10",
+    "stage_id": "stg_logic_master_10",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_logic_10",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Captain calling! Dual logic test!",
+        "zh_tw": {
+          "plain": "隊長呼叫！雙重試煉！",
+          "ivs": "隊長\udb40\udde1呼叫！雙重\udb40\udde1試煉！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_logic_10",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Grandmaster logic heroes!",
+        "zh_tw": {
+          "plain": "雙重總試煉大獲全勝！",
+          "ivs": "雙重\udb40\udde1總試煉大獲全勝！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
   }
 }

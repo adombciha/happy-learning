@@ -19,6 +19,7 @@ from app.schemas import (
     CurriculumGraph,
     LocalNameOverrides,
     MissionDispatchBeat,
+    RuleFeedbackCue,
     StageSpec,
     VariantPool,
 )
@@ -90,6 +91,7 @@ class LoadedPack:
     slots_by_id: dict[str, dict[str, Any]]
     pools_by_id: dict[str, VariantPool]
     audio_manifest: dict[str, Any]
+    rule_feedback_catalog: dict[str, Any] = field(default_factory=dict)
 
     @property
     def font_href(self) -> str:
@@ -221,6 +223,29 @@ def load_pack_version(pack_dir: Path) -> LoadedPack:
         if isinstance(loaded_audio, dict):
             audio_manifest = loaded_audio
 
+    catalog_path = pack_dir / "rule_feedback_catalog.json"
+    rule_feedback_catalog: dict[str, Any] = {}
+    if catalog_path.is_file():
+        raw_catalog = _read_json(catalog_path)
+        entries_raw: Any = raw_catalog
+        if isinstance(raw_catalog, dict) and "cues" in raw_catalog and isinstance(
+            raw_catalog["cues"], (dict, list)
+        ):
+            entries_raw = raw_catalog["cues"]
+
+        if isinstance(entries_raw, dict):
+            for key, item in entries_raw.items():
+                if key == "schema_version" or not isinstance(item, dict):
+                    continue
+                normalized = {"rule_id": key, **item} if "rule_id" not in item else item
+                cue_obj = RuleFeedbackCue.model_validate(normalized)
+                rule_feedback_catalog[cue_obj.rule_id] = cue_obj.model_dump()
+        elif isinstance(entries_raw, list):
+            for item in entries_raw:
+                if isinstance(item, dict):
+                    cue_obj = RuleFeedbackCue.model_validate(item)
+                    rule_feedback_catalog[cue_obj.rule_id] = cue_obj.model_dump()
+
     return LoadedPack(
         pack_version=manifest.pack_version,
         pack_dir=pack_dir,
@@ -229,6 +254,7 @@ def load_pack_version(pack_dir: Path) -> LoadedPack:
         slots_by_id=slots_by_id,
         pools_by_id=pools_by_id,
         audio_manifest=audio_manifest,
+        rule_feedback_catalog=rule_feedback_catalog,
     )
 
 

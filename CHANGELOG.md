@@ -11,6 +11,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Added repository-wide **Apache License 2.0** (`LICENSE`), declared `license = { file = "LICENSE" }` and OSI classifier in `pyproject.toml`, and documented code vs. external asset licenses in `README.md` and `README.zh-TW.md`.
 
+## [1.3.0] - 2026-12-28
+
+### Added
+
+- **Model B-Branch Parallel `logic_challenge` Track Across Chapters 1–10 (`60` Stages Total)**:
+  - Frozen `S1–S50` core stages verbatim (backfilling explicit `"chapter": 1` on `S1–S5`) and introduced top-level `chapters[]` SSOT (`ChapterSpec`) in `content_src/curriculum_v1.json`.
+  - Added 10 non-blocking parallel `logic_challenge` stages (`order: 101..110`, unlocking after each chapter's 2nd core stage) rendered in `.mq-logic-stage-band` below each chapter's 5-card core row:
+    - **`tower_hanoi_v1`**: Ch1 2-disk intro with `Show-One, Try-One` micro-onboarding (`stg_logic_hanoi2_01`, `demo_hanoi_v1`), Ch3 3-disk (`stg_logic_hanoi3_03`), Ch6 4-disk midgame (`stg_logic_hanoi4_mid_06`), Ch8 4-disk full 15-step with 3 `goal_prefix` milestones (`stg_logic_hanoi4_full_08`), and Ch10 slot 2 (`stg_logic_master_10`), with all 6 `(start_peg, goal_peg)` permutations.
+    - **`rule_grid_v1`**: Ch2 `3×3` easy with micro-onboarding (`stg_logic_grid3_easy_02`, `demo_grid_v1`), Ch4 `3×3` with blocked rock cells (`stg_logic_grid3_block_04`), Ch5 `4×4` with `2×2` subgrids (`stg_logic_grid4_easy_05`), Ch7 `4×4` with blocked cells (`stg_logic_grid4_block_07`), Ch9 `4×4` advanced naked-single (`stg_logic_grid4_hard_09`), and Ch10 2-slot finale (`stg_logic_master_10`: `rule_grid_v1` `4×4` + `tower_hanoi_v1` 4-disk full).
+  - Added 11 unlockable logic avatar parts (`badge_logic_bronze`, `goggles_logic_lens`, `hat_logic_beret`, `cape_logic_compass`, `vest_logic_grid`, `frame_logic_rover`, `badge_logic_silver`, `hat_logic_crown`, `cape_logic_aurora`, `badge_logic_grandmaster`, `frame_logic_airship`), SVG assets (`world_registry/assets/parts/logic_*.svg`), and dispatch beats (`beat_logic_01`–`beat_logic_10`).
+- **Closed-Set Coordinate-Free Rule Feedback (`content_src/rule_feedback_catalog.json`)**:
+  - Added 8 closed-set rule cues (`RULE_BIG_ON_SMALL`, `RULE_TOP_ONLY`, `RULE_ROW_DUP`, `RULE_COL_DUP`, `RULE_BOX_DUP`, `RULE_CELL_BLOCKED`, `RULE_GIVEN_LOCKED`, `RULE_DEAD_END`), each formatted as a 7-character `BpmfIVS` cue (including `U+E01E1` polyphone selectors for `行` `ㄏㄤˊ` and `重` `ㄔㄨㄥˊ`) paired with `0.85×` `.m4a` audio cues and tracked in `files_sha256`.
+- **Server-Authoritative Puzzle Engine, Single-Row v2 Checkpoints & Discrete Scoring (`app/`)**:
+  - Added pure-Python `app/services/puzzle_engine.py` shared by `encounter_service.py` and `tools/expand_and_validate.py`, with `sanitize_variant_for_client()` stripping `rule_grid_v1.solution_grid` from all API responses.
+  - Supports `move`, `place`, `undo`, `reset`, `hint`, and `rule_check_answer`, enforcing `expected_step_seq` monotonicity (`stale_seq_sync` resync without `attempt_receipts` pollution), bounded `undo_stack` (`MAX_UNDO_STACK_LEN = 50`) and `visit_counts` (`MAX_VISIT_COUNTS_KEYS = 100`), BFS loop detection (`<= 81` states), and unique naked-single / bounded dead-end detection (`board_solvable` + `RULE_DEAD_END`).
+  - Persists `checkpoint_schema_version = 2` and `puzzle_state` inside single-row `active_encounter_checkpoint.boss_frame_json` with zero SQLite DDL changes (`PRAGMA user_version = 1`).
+  - Updated `app/routes/sessions.py` (`start_session`) to boot parked stateful puzzle checkpoints into `STAGE_MAP` for the Q3 2-choice resume bar (`resume: true` / `resume: false`) and cross-stage overwrite warning, enforced `grace` settlement strictly on `step_status in {"solved", "milestone_reached"}`, and applied scoped 4-tier discrete `slot_score ∈ {1.0, 0.8, 0.5, 0.25}` (`3★ >= 0.85`, `2★ >= 0.50`, `1★ < 0.50`) to `logic_challenge` stages.
+  - Added active-pack orphan checkpoint cleanup in `load_checkpoint_with_fallback()` and visible-part filtering + hidden-layer preservation in `list_profiles()` and `update_equipment()` for safe `v1.3.0 <-> v1.2.0` rollbacks.
+- **Pure-Tap Puzzle UI, Dynamic Chapters & Font Audit (`web/`)**:
+  - Added `web/js/components/rule_puzzle.js`, `hanoi_board_svg.js`, and `grid_board_svg.js` with `Tap-Source -> Tap-Target` controls (`>=64×64px` targets, `>=180×240px` whole-peg Hanoi hotzones, zero vertical scroll at `1280×800` & `1024×768`), 3-stage causal in-place revert animations (`0.8–1.2s`), 2-consecutive-error 2-choice visual rule check cards, and Undo/Reset/Hint buttons.
+  - Updated `web/js/state_machine.js` (`LOGIC_ONBOARDING`, `LOGIC_BOARD`, `LOGIC_RULE_CHECK`, `PUZZLE_STEP_DEBOUNCE_MS = 220`, `recordIllegalPuzzleTap()` telemetry isolation) and `web/js/ui_workspace.js` / `web/styles/workspace.css` (dynamic `chapters[]`, `.mq-logic-stage-band`, Q3 resume bar, overwrite confirmation modal).
+  - Removed `10`-chapter hardcoding in `app/schemas.py`, `app/services/telemetry_service.py`, `web/js/parent_dashboard.js`, and `web/font_audit.html`, adding `邏輯挑戰` badges in `/parent/status` and per-entry `ivs_ok` validation in `/dev/font-audit`.
+- **AOT Build Pipeline & `v1.3.0` Pack (`tools/`)**:
+  - Extended `tools/expand_and_validate.py`, `tools/compile_bpmf_font.py`, `tools/build_audio_gemini.py`, `tools/build_pack.py`, and `tools/generate_placeholder_assets.py` to preserve `chapters[]`, validate logic pools and `rule_feedback_catalog.json`, and compile `v1.3.0` (`chapters: 10`, `stages: 60`, `slots: 143`, `pools: 127`, `variants: 716`, `font_source: BpmfGenSenRounded-Regular`, `ivs_verified: true`) with `--mock-silence` support.
+  - Isolated `tests/e2e/test_s6_s20_playwright.py` and `tests/e2e/test_s21_s50_playwright.py` via temporary pack directories and `ACTIVE_PACK_PATH` so running v1.2.0 E2E suites never modifies `content_packs/active_pack.json` or `content_packs/v1.2.0/`.
+
 ## [1.2.0] - 2026-12-27
 
 ### Added

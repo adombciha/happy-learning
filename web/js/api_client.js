@@ -175,10 +175,13 @@ export class ApiClient {
   }
 
   // ---- Encounters & Equipment ----
-  startEncounter(stageId) {
+  startEncounter(stageId, { resume = true } = {}) {
     return this._fetchJson("/api/v1/encounters/start", {
       method: "POST",
-      body: JSON.stringify({ stage_id: stageId }),
+      body: JSON.stringify({
+        stage_id: stageId,
+        resume: Boolean(resume),
+      }),
     });
   }
 

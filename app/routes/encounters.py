@@ -36,6 +36,7 @@ def encounter_start(
             profile_id=str(session["profile_id"]),
             stage_id=body.stage_id,
             pack_version=str(session["content_pack_version"]),
+            resume=body.resume,
         )
     except EncounterError as exc:
         raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc

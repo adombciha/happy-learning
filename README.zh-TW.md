@@ -2,7 +2,7 @@
 
 **語言：** [English](README.md) | 繁體中文
 
-> **專案狀態：** **V1.2.0 已實作完成（第 1–50 關，10 章節 × 5 關全數就緒）** —— 已完成 S1–S50 完整 50 關 10 章節課程（20 以內加減比較、100 以內二位數加減、九九乘法 5 組拆解、時鐘與平分除法、千以內三位數加減、台灣錢幣與找零、公分／公尺直尺測量、進階乘法與兩步驟應用題、刻鐘／跨整點時鐘與餘數除法、等分與基礎分數 `1/2`–`1/4`、10 個品德／安全微漫畫與 10 場 4 面護甲魔王戰，並於第 50 關解鎖傳奇 6 件套紙娃娃裝備）、互動 SVG 視覺推算元件（`place_value_blocks_svg.js`、`coin_purse_svg.js`、`ruler_measure_svg.js`、`group_array_svg.js`、`clock_svg.js`、`fraction_pie_svg.js`）、關卡地圖 10 章節分頁（5×2 章節頁籤＋單列 5 欄關卡卡）、直式注音不裁切排版、`/parent/status` 10 章節診斷、離線 BpmfIVS／語音內容管線（`v1.2.0` 內容包：`stages: 50`、`slots: 132`、`pools: 116`、`variants: 650`）、隔離式 M2 本機 HTTPS＋視覺監督行程，以及完整單元測試與 Playwright E2E 測試。完整設計規格請見 [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md)，版本異動紀錄請見 [CHANGELOG.md](CHANGELOG.md)。
+> **專案狀態：** **V1.3.0 已實作完成（第 1–50 關主線 ＋ 第 1–10 章平行邏輯挑戰關卡全數就緒）** —— 已完成 S1–S50 完整 50 關 10 章節主線課程，並新增 Model B-Branch 非阻斷平行「邏輯挑戰帶（`logic_challenge`）」共 10 關（`tower_hanoi_v1` 2→4 盤含 3 階段里程碑與 `rule_grid_v1` 3×3／4×4 含禁放障礙格，第 10 章為雙槽總試煉並解鎖 11 件挑戰關限定紙娃娃裝備）、伺服器權威規則引擎 `puzzle_engine.py`、`checkpoint_schema_version = 2` 單列續玩（支援 Q3 2 選 1 續玩確認條與跨關切換覆寫警告）、閉集無座標 `rule_feedback_catalog.json`（8 句 7 字口語 `BpmfIVS`＋英文語音）、挑戰關 4 階離散 `slot_score`、由 `chapters[]` SSOT 動態驅動之關卡地圖（`.mq-logic-stage-band`）、`/parent/status` 主線與挑戰關分章診斷、`/dev/font-audit` 逐筆 `ivs_ok` 稽核、離線 BpmfIVS／語音內容管線（`v1.3.0` 內容包：`chapters: 10`、`stages: 60`〔`50` 主線＋`10` 挑戰〕、`slots: 143`、`pools: 127`、`variants: 716`）、`v1.3.0 <-> v1.2.0` 回滾相容、隔離式 M2 本機 HTTPS＋視覺監督行程，以及完整單元測試與 Playwright E2E 測試。完整設計規格請見 [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md) 與 [docs/designs/rule_based_reasoning_puzzles.md](docs/designs/rule_based_reasoning_puzzles.md)，版本異動紀錄請見 [CHANGELOG.md](CHANGELOG.md)。
 
 這是一套由家長自建、運行於家庭區域網路的互動學習 RPG 軟體，專為台灣國小二年級、發展遲緩且專注力不足（ADHD）的異卵雙胞胎兄弟設計，並將設計與原始碼公開，希望能幫助其他面臨相似學習與教養情境的家長。
 
@@ -23,9 +23,9 @@
 
 ### 給其他家長的核心設計原則
 
-- **訓練推算分析，不獎勵亂猜**：每道數學應用題、時鐘題與分數題都採「強制兩鎖作答」——先選出故事對應的算式關係卡（`+` / `-` / `×` / `÷` / `m→cm` / `?×` / `×,+` / `×,−` / `÷…`）、付錢或找零意圖、短針「幾點」或「平分成幾等份」，過關後才顯示第二鎖數字／分鐘／分數選項，並在十格框、對齊條狀圖、位值積木、錢幣包、直尺、分組點陣／餘數分籃、互動類比時鐘或分數圓餅／長條圖上視覺化推算。
-- **無 Game Over、無倒數計時、無兄弟排名**：答錯時先用 2.0 秒溫和動畫示範正確推算，接著換出一道「同概念方向、不同數值」的新同構題重試（防背答案）。Boss 戰保留殘血與破甲進度，永不清空整關重打。
-- **ADHD 低干擾 10 章節分頁**：關卡地圖將 S1–S50 依章節收納為 10 個章節分頁（桌機採 5×2 整齊格線排列），每頁嚴格只呈現當章的 5 張關卡卡片（桌機單列 5 欄對齊），避免一次面對 50 張卡片造成視覺過載。
+- **訓練推算分析，不獎勵亂猜**：每道數學應用題、時鐘題與分數題都採「強制兩鎖作答」——先選出故事對應的算式關係卡（`+` / `-` / `×` / `÷` / `m→cm` / `?×` / `×,+` / `×,−` / `÷…`）、付錢或找零意圖、短針「幾點」或「平分成幾等份」，過關後才顯示第二鎖數字／分鐘／分數選項，並在十格框、對齊條狀圖、位值積木、錢幣包、直尺、分組點陣／餘數分籃、互動類比時鐘或分數圓餅／長條圖上視覺化推算。V1.3 新增的平行邏輯挑戰關卡（`tower_hanoi_v1`、`rule_grid_v1`）進一步透過純點擊（`Tap-Source → Tap-Target`）、三段式原地因果動畫撤回、連錯 2 次 2 選 1 視覺規則確認卡與 BFS／無猜排除救援羅盤，訓練多步驟規則抑制與推導。
+- **無 Game Over、無倒數計時、無兄弟排名**：主線關卡答錯時先用 2.0 秒溫和動畫示範正確推算，接著換出一道「同概念方向、不同數值」的新同構題重試（防背答案）；多步驟邏輯挑戰關違規時保留原盤面不換題，就地以 `0.8–1.2s` 標示衝突目標與規則徽章並顯示 7 字直式注音短句，且常駐退一步／重排本盤／提示按鈕。Boss 戰保留殘血與破甲進度，永不清空整關重打。
+- **ADHD 低干擾章節分頁與非阻斷平行分支**：關卡地圖改依 `chapters[]` 單一事實來源動態收納章節分頁（桌機採 5×2 整齊格線排列），每頁嚴格只呈現當章的 5 張主線卡片（桌機單列 5 欄對齊），並將各章 1 關非阻斷「邏輯挑戰帶（`.mq-logic-stage-band`）」配置於主線下方。
 - **純家庭區網、零雲端費用、重視兒童隱私**：伺服器跑在家長筆電上且不對外網開放，零外部訂閱費。課中 0.5 FPS 專注影格與登入掃描快照僅在記憶體即時推論後丟棄（0 原始影格落盤）；唯一選配落地影像為家長主動確認之每童至多 1 張靜態紙娃娃頭像，僅存於 `.gitignore` 排除之 `data/avatars/`（`chmod 600`）並支援一鍵同步刪除。
 
 ### 學習藍圖（V1.2.0：第 1–50 關 10 章節全數實作）
@@ -50,6 +50,11 @@
   - 擴充 `clock_svg.js` 支援 `15/30/45` 分鐘刻鐘與跨整點經過時間（顯示目標整點虛線短針提示），並擴充 `group_array_svg.js` 呈現平分後仍有剩餘的餘數分籃與餘數托盤（`div_rem`、`group_basket_rem_v1`），搭配螢幕時間管理／網路安全自我保護微漫畫（`ethics_cybersafety_01`，S44）及第 9 章 4 面護甲魔王戰（`boss_screen_static_mech`，S45）。
 - **第 10 章（S46–S50）—— 等分與基礎分數（1/2、1/3、1/4）、尊重包容 ＋ 半程綜合總決戰**：
   - 新增互動分數圖卡（`fraction_pie_svg.js`：圓形披薩／蛋糕 `fraction_pie_v1` 與長條圖 `fraction_bar_v1`），第一鎖辨識等分與分母（「平分成 2/3/4 等份」或「沒有平分」），第二鎖數出塗色份數或進行同分母比大小與平分應用題，搭配尊重差異與包容微漫畫（`ethics_respect_01`，S49），以及涵蓋三位數加減／錢幣、直尺／兩步驟／餘數、跨整點時鐘與分數的第 50 關 4 面護甲半程綜合魔王戰（`boss_prism_guardian_mech`），通關解鎖 **S50 傳奇 6 件套紙娃娃裝備**（`hat_legend_prism`、`goggles_legend_prism`、`vest_legend_prism`、`cape_legend_prism`、`badge_legend_prism`、`frame_legend_prism`）。
+- **平行邏輯挑戰帶（V1.3.0 —— 第 1–10 章 Model B-Branch 非阻斷分支）**：
+  - 第 1–10 章各於主線 5 欄卡片下方配置 1 關全寬 `logic_challenge` 挑戰關（`order: 101..110`、`stg_logic_hanoi2_01`–`stg_logic_master_10`），以各章第 2 關為前置條件（`unlock_after_stage_id`），呈現於 `.mq-logic-stage-band`，即使挑戰關暫未通過也絕不阻斷 `S1–S50` 主線推進。
+  - **河內塔（`tower_hanoi_v1`，純點擊柱塔）**：Ch1 2 盤 3 步入門搭配「Show-One, Try-One」微教學（`stg_logic_hanoi2_01`、`demo_hanoi_v1`）→ Ch3 3 盤 7 步（`stg_logic_hanoi3_03`）→ Ch6 4 盤中局過渡（`stg_logic_hanoi4_mid_06`）→ Ch8 完整 4 盤 15 步含 3 個 `goal_prefix` 盤面里程碑（`stg_logic_hanoi4_full_08`）→ Ch10 總試煉第 2 槽（`stg_logic_master_10`），整柱觸控熱區 `≥180×240px`，並涵蓋全部 6 組 `(start_peg, goal_peg)` 排列。
+  - **規則圖示網格（`rule_grid_v1`，純點擊方陣）**：Ch2 `3×3` 入門搭配微教學（`stg_logic_grid3_easy_02`、`demo_grid_v1`）→ Ch4 `3×3` 含石頭禁放格（`stg_logic_grid3_block_04`）→ Ch5 `4×4` 含 `2×2` 小宮格（`stg_logic_grid4_easy_05`）→ Ch7 `4×4` 含禁放格（`stg_logic_grid4_block_07`）→ Ch9 `4×4` 進階無猜排除（`stg_logic_grid4_hard_09`）→ Ch10 雙槽總試煉第 1 槽（`stg_logic_master_10`：`4×4` 規則網格 ＋ 完整 4 盤河內塔）。
+  - **11 件挑戰關限定紙娃娃裝備**：`badge_logic_bronze`、`goggles_logic_lens`、`hat_logic_beret`、`cape_logic_compass`、`vest_logic_grid`、`frame_logic_rover`、`badge_logic_silver`、`hat_logic_crown`、`cape_logic_aurora`、`badge_logic_grandmaster`、`frame_logic_airship`。
 - **後續擴展（S51–S100）**：持續延伸至多步驟應用題、專屬英文、日常品德與國文內容。
 
 ---
@@ -69,11 +74,19 @@
   - **台灣直式注音**：常駐 6–10 字繁體中文動作框架字幕，採用開源 **Bopomofo IVS（`BpmfIVS`、`BpmfGenSenRounded-Regular.ttf`）** 子集 WOFF2 字型（預設第 1 讀音不加 IVS、`U+E01E0` 隱藏注音、第 2–6 讀音為 `U+E01E1`–`U+E01E5`，並分別驗證 `cmap` Format 4/12 與 Format 14 `uvsDict`）。題目上方故事面板右側直式注音（`.mq-story-zh`）與關卡地圖卡片直式注音副標（`.mq-stage-zh`）皆已修正為 `padding >= border-radius`、`line-height: 1.9`、`.zh-tcu` 兩位數合排與 `overflow: visible`，確保 Chromium 與 WebKit 上下左右皆零裁切。離線開發環境若尚未下載外部 TTF，`compile_bpmf_font.py` 會產生經 `cmap` 驗證的 `fallback_stub` WOFF2，確保 `<link rel="preload">` 與前端載字不發生 404。
   - **時間相位分離**：短手部示範 → 1–4 詞短英文語音優先窗（0.85× 語速，注音暗態不跳動）→ 語音結束後靜音亮起常駐注音 → 卡片操作區（0 音量下仍 100% 可靠視覺解題）。
 
+### 多步驟規則推理引擎、單列續玩與回滾相容（V1.3.0）
+
+- **伺服器權威純 Python 規則引擎（`app/services/puzzle_engine.py`）**：統一供執行期遭遇戰與建置期驗證（`tools/expand_and_validate.py`）共用，並由 `sanitize_variant_for_client()` 確保 `rule_grid_v1.solution_grid` 永不出現在任何 API 回應中。支援 `move`、`place`、`undo`、`reset`、`hint` 與 `rule_check_answer`，具 `expected_step_seq` 單調序號檢查（過期請求回傳 `stale_seq_sync` 同步盤面且不寫入 `attempt_receipts`）、上限保護（`MAX_UNDO_STACK_LEN = 50`、`MAX_VISIT_COUNTS_KEYS = 100`）、河內塔 `<= 81` 態 BFS 防繞圈偵測、規則網格唯一解／無猜排除與死局偵測（`board_solvable`／`RULE_DEAD_END`），以及僅限 `logic_challenge` 的 4 階離散 `slot_score ∈ {1.0, 0.8, 0.5, 0.25}` 計分。
+- **閉集無座標規則回饋目錄（`content_src/rule_feedback_catalog.json`）**：封裝 8 條規則回饋（`RULE_BIG_ON_SMALL`、`RULE_TOP_ONLY`、`RULE_ROW_DUP`、`RULE_COL_DUP`、`RULE_BOX_DUP`、`RULE_CELL_BLOCKED`、`RULE_GIVEN_LOCKED`、`RULE_DEAD_END`），每句皆嚴格符合 7 字口語 `BpmfIVS`（含 `橫行／直行` 與 `重複` 之 `U+E01E1` 破音字變體）並附預製 `0.85×` `.m4a` 英文語音，納入 `files_sha256` 打包驗證。
+- **純點擊前端元件、去抖動與指標隔離（`web/js/`）**：`rule_puzzle.js`、`hanoi_board_svg.js` 與 `grid_board_svg.js` 實作 `Tap-Source → Tap-Target` 操作（`≥64×64px` 按鈕與格子、`≥180×240px` 河內塔整柱熱區、於 `1280×800` 與 `1024×768` 維持零垂直捲動）、`0.8–1.2s` 三段式原地因果撤回、連錯 2 次 2 選 1 視覺規則確認卡與常駐 Undo／Reset／Hint 控制。`state_machine.js` 對合法步採用 `PUZZLE_STEP_DEBOUNCE_MS = 220`（違規維持 `1200ms`），並隔離多步驟點擊不呼叫 `recordAnswerTap()`，僅於 3 秒內 ≥4 次非法操作時以 `recordIllegalPuzzleTap()` 記錄 `rapid_tap_burst`（`source: "illegal_puzzle_tap"`），不寫入 `attempt_lock1`／`attempt_lock2` 或 `position_bias`。
+- **單列 `checkpoint_schema_version = 2`、Q3 續玩與 `grace` 結算**：於既有 `active_encounter_checkpoint.boss_frame_json` 寫入 `puzzle_state`（零 SQLite DDL 變更，維持 `PRAGMA user_version = 1`）。登入若偵測到暫存中的挑戰關，`POST /api/v1/sessions/start` 回傳 `ui_phase = "STAGE_MAP"`，點擊高亮關卡開啟 Q3 2 選 1 續玩確認條（「繼續上次盤面」`resume: true`／「重新開始這盤」`resume: false`）；切換其他關卡前先彈出覆寫確認警告。`grace` 寬限期間僅於 `step_status in {"solved", "milestone_reached"}` 才設 `question_finished = True`，挑戰關星等採 `3★ >= 0.85`、`2★ >= 0.50`、`1★ < 0.50`（不更動 `S1–S50` 門檻）。
+- **內容包回滾相容（`v1.3.0 <-> v1.2.0`）**：`load_checkpoint_with_fallback()` 依 `content_loader.active_pack` 檢查 `stage_id`，當回滾至 `v1.2.0` 而遇挑戰關孤兒 checkpoint 時在交易內安全刪除並回傳 `None`；`list_profiles()` 與 `update_equipment()` 依作用中內容包過濾可見裝備並保留資料庫內暫隱層的裝備記錄。
+
 ### 題庫結構、重試換題與存檔一致性
 
-- **三層正規化 Schema 與本機世界覆寫**：拆分 `curriculum_graph` → `challenge_slot` → `variant_pool`（保留 S1–S20 不可變語意 ID 確保既有 `learning.db` 於 S20 通關後無縫解鎖 S21、`active: false` 軟下架），搭配外部宣告式 `world_registry`（原創喵喵樹屋基地 6 位角色：米樂隊長＋波波／赤丸／橘寶／桃桃／芽芽、S1–S50 派任務過場節拍 `beat_s1_01`–`beat_s50_01`、10 位章節魔王、10 個新場景與分層 SVG 裝備；家長可於 `.gitignore` 排除之 `world_registry/local/` 零改碼覆寫圖檔與 `names.json` 顯示名稱，英文音檔採職能代號不需重錄）與語系資料化 `LocalizedRichCue`（支援 `two_lock_math_v1`、`clock_face_v1`、`fraction_v1` 與 `micro_comic_v1`）。
-- **真人頭像紙娃娃穿戴系統**：家長可於 `/parent/enroll` 主動建檔每童至多 1 張靜態正面頭像（附 SVG 頭盔／護目鏡對位框，可選本機 OpenCV 卡通化濾鏡或原臉裁切，轉正並剝除 EXIF 存於 `data/avatars/`、`chmod 600`、排除於 DB 備份、`Cache-Control: private, no-store`，支援獨立刪除與一鍵全清）。通關 S1–S50 依序解鎖純點擊分層 SVG 裝備（`vehicle_frame`、`cape_back`、`uniform_body`、`eyewear`、`headgear`、`chest_badge`），包含 S20 終極裝備（`hat_ultimate_hero`、`frame_ultimate_skyship`）及 S50 通關解鎖的**傳奇 6 件套紙娃娃裝備**（`hat_legend_prism`、`goggles_legend_prism`、`vest_legend_prism`、`cape_legend_prism`、`badge_legend_prism`、`frame_legend_prism`）；過關當下提供單鍵立即穿戴，地圖上的裝備櫃則受「每輪 10 分鐘內限進 1 次、單次 ≤ 60 秒」護欄約束（答題期間零換裝）。
-- **參數化模板自動展開**：家長僅需維護 116 份參數化數學／時鐘／分數／品德模板（`content_src/templates/` 涵蓋 S1–S50 與 10 篇品德微漫畫，展開為 132 個格位與 650 個不重複變體），建置腳本（`tools/expand_and_validate.py`）於完全不使用 `eval()` 下確定性展開同構變體池並執行二／三位數進退位邊界、`mul`/`div`/`div_rem`/`missing_mul`/`mul_add`/`mul_sub`/`m_to_cm` 算術邊界、12 小時制 `clock_read` 跨整點經過時間算術、中文「X分之Y」與英文「Y/X」分數四向驗證、單複數文法、職能代號檢查（Role-Callsign Linter）、世界資產引用交叉檢查，以及 S5–S50 全 10 位魔王戰收斂性驗證。
+- **三層正規化 Schema 與本機世界覆寫**：拆分 `curriculum_graph`（`chapters[]` SSOT ＋ `stages[]`）→ `challenge_slot` → `variant_pool`（保留 S1–S50 不可變語意 ID 確保既有 `learning.db` 無縫升級，為 `S1–S5` 補齊 `"chapter": 1`，並預留 `51..100` 給未來主線後於 `order: 101..110` 配置平行挑戰關、`active: false` 軟下架），搭配外部宣告式 `world_registry`（原創喵喵樹屋基地 6 位角色：米樂隊長＋波波／赤丸／橘寶／桃桃／芽芽、S1–S50 派任務過場節拍 `beat_s1_01`–`beat_s50_01` 與 `beat_logic_01`–`beat_logic_10`、10 位章節魔王、10 個新場景與含 11 件挑戰限定裝備在內之分層 SVG 裝備；家長可於 `.gitignore` 排除之 `world_registry/local/` 零改碼覆寫圖檔與 `names.json` 顯示名稱，英文音檔採職能代號不需重錄）與語系資料化 `LocalizedRichCue`。
+- **真人頭像紙娃娃穿戴系統**：家長可於 `/parent/enroll` 主動建檔每童至多 1 張靜態正面頭像（附 SVG 頭盔／護目鏡對位框，可選本機 OpenCV 卡通化濾鏡或原臉裁切，轉正並剝除 EXIF 存於 `data/avatars/`、`chmod 600`、排除於 DB 備份、`Cache-Control: private, no-store`，支援獨立刪除與一鍵全清）。通關 S1–S50 與 10 關邏輯挑戰依序解鎖純點擊分層 SVG 裝備（`vehicle_frame`、`cape_back`、`uniform_body`、`eyewear`、`headgear`、`chest_badge`），包含 S20 終極裝備（`hat_ultimate_hero`、`frame_ultimate_skyship`）、S50 通關解鎖的**傳奇 6 件套紙娃娃裝備**（`hat_legend_prism`、`goggles_legend_prism`、`vest_legend_prism`、`cape_legend_prism`、`badge_legend_prism`、`frame_legend_prism`），以及 **11 件邏輯挑戰裝備**（`badge_logic_bronze` 至 `frame_logic_airship`）；過關當下提供單鍵立即穿戴，地圖上的裝備櫃則受「每輪 10 分鐘內限進 1 次、單次 ≤ 60 秒」護欄約束（解題期間零換裝）。
+- **參數化模板自動展開**：家長僅需維護 127 份參數化模板（`content_src/templates/` 涵蓋 S1–S50、10 篇品德微漫畫與 11 份邏輯謎題池，展開為 143 個格位與 716 個不重複變體），建置腳本（`tools/expand_and_validate.py`）於完全不使用 `eval()` 下確定性展開同構變體池並執行二／三位數進退位邊界、`mul`/`div`/`div_rem`/`missing_mul`/`mul_add`/`mul_sub`/`m_to_cm` 算術邊界、12 小時制 `clock_read` 跨整點經過時間算術、中文「X分之Y」與英文「Y/X」分數四向驗證、河內塔 6 組排列與規則網格唯一解／無猜排除、`chapters[]` 涵蓋率、S1–S50 凍結檢查、`rule_feedback_catalog.json` 規則語料檢查、單複數文法、職能代號檢查（Role-Callsign Linter）、世界資產引用交叉檢查，以及 S5–S50 全 10 位魔王戰收斂性驗證。
 - **伺服器權威狀態、活躍計時與 10 分鐘護眼輪流制**：
   - SQLite WAL 依 `profile_id` 隔離三表（`variant_exposure`、具 `boss_frame`＋`recharge_frame` 雙框架之 `active_encounter_checkpoint`、`daily_usage_ledger`）。
   - 後端確定性 Shuffle-Bag（依雙胞胎帳號 `SHA-256` 種子錯開首題與選項順序）防互抄並確保重試永不重複上一題。
@@ -109,13 +122,14 @@ happy-learning/
 │   ├── schemas.py               # 共用 Pydantic v2 Schema（僅依賴 stdlib + pydantic）
 │   ├── db/                      # 雙 SQLite WAL（learning.db 與 biometrics.db）及種子資料
 │   ├── routes/                  # REST API 路由（auth, profiles, sessions, encounters, vision, telemetry, parent, assets, health）
-│   ├── services/                # 核心領域服務與 VisionPort 協定（M1 使用 NullVisionPort）
+│   ├── services/                # 核心領域服務、puzzle_engine.py 與 VisionPort 協定（M1 使用 NullVisionPort）
 │   └── vision/                  # 僅 M2 載入之隔離監督器、spawn worker、enroll_helper、AttentionEngine
-├── content_src/                 # 題庫源檔、課程圖、BpmfIVS 字典與資產清單
+├── content_src/                 # 題庫源檔、課程圖、規則回饋目錄、BpmfIVS 字典與資產清單
 │   ├── assets_manifest.json     # 外部字型、字典與視覺模型之宣告式 URL 與校驗碼
-│   ├── curriculum_v1.json       # S1–S50 十章節關卡拓樸、格位、解鎖依賴與獎勵裝備 ID
+│   ├── curriculum_v1.json       # chapters[] SSOT、S1–S50 主線＋10 關邏輯挑戰拓樸、格位與獎勵 ID
+│   ├── rule_feedback_catalog.json # 8 句閉集無座標規則回饋 BpmfIVS＋0.85× 英文語音目錄
 │   ├── dict/                    # base_charset_tw_g2.txt, bpmfvs_map.json, polyphone_watchlist.json
-│   └── templates/               # 參數化數學／時鐘／分數與 10 篇品德微漫畫模板（共 116 份）
+│   └── templates/               # 參數化數學／時鐘／分數、10 篇品德漫畫與 11 份邏輯謎題模板（共 127 份）
 ├── world_registry/              # 原創喵喵樹屋角色、派任務過場、裝備與佔位 SVG/WAV 資產
 │   └── assets/                  # 統一規格 SVG（512x512 角色/場景/裝備 與 128x128 道具）及佔位 WAV 音效
 ├── tools/                       # 離線內容建置管線
@@ -205,24 +219,25 @@ happy-learning/
    ```
    *（支援 `--dry-run` 預覽下載清單或 `--force` 強制重新下載。）*
 
-3. **建置並切換不可變內容包（`content_packs/v1.2.0/` 與 `content_packs/active_pack.json`，統計：`stages: 50`、`slots: 132`、`pools: 116`、`variants: 650`）：**
+3. **建置並切換不可變內容包（`content_packs/v1.3.0/` 與 `content_packs/active_pack.json`，統計：`chapters: 10`、`stages: 60`〔`50` 主線＋`10` 邏輯挑戰〕、`slots: 143`、`pools: 127`、`variants: 716`）：**
 
    - **離線／無金鑰開發建置（`--mock-silence`）：**
      ```bash
-     python -m tools.build_pack --version v1.2.0 --mock-silence
+     python -m tools.build_pack --version v1.3.0 --mock-silence
      ```
-     確定性展開並驗證 S1–S50 全部題目模板、編譯與校驗 WOFF2 字型（若本機已有 `content_src/fonts/BpmfGenSenRounded-Regular.ttf` 則產出 `font_source: "BpmfGenSenRounded-Regular"` 且 `ivs_verified: true`，否則產生經 `cmap` 驗證的 `fallback_stub` WOFF2）、透過 `ffmpeg` 合成規格一致的靜音 AAC-LC `.m4a` 音檔，並原子切換 `content_packs/active_pack.json`。
+     確定性展開並驗證 S1–S50 主線與邏輯挑戰關卡模板（含 `puzzle_engine.py`、`chapters[]` SSOT 與 `rule_feedback_catalog.json`）、編譯與校驗 WOFF2 字型（若本機已有 `content_src/fonts/BpmfGenSenRounded-Regular.ttf` 則產出 `font_source: "BpmfGenSenRounded-Regular"` 且 `ivs_verified: true`，否則產生經 `cmap` 驗證的 `fallback_stub` WOFF2）、透過 `ffmpeg` 合成規格一致的靜音 AAC-LC `.m4a` 音檔，並原子切換 `content_packs/active_pack.json`。
    - **嚴格直式注音字型驗證（搭配本機 `BpmfGenSenRounded-Regular.ttf`）：**
      ```bash
      python -m tools.compile_bpmf_font --strict
      ```
    - **嚴格正式建置（須已下載真實 `BpmfGenSenRounded-Regular.ttf` 並設定 Gemini TTS 環境變數）：**
      ```bash
-     python -m tools.build_pack --version v1.2.0 --strict
+     python -m tools.build_pack --version v1.3.0 --strict
      ```
-   - **秒級回滾至既有已驗證版本：**
+   - **秒級回滾至既有已驗證版本（例如切回 `v1.2.0` 與切回 `v1.3.0`）：**
      ```bash
      python -m tools.build_pack --rollback v1.2.0
+     python -m tools.build_pack --rollback v1.3.0
      ```
 
 ### 資料庫初始化與管理 CLI（`app.cli`）
@@ -301,9 +316,9 @@ python -m app.cli preflight
 
 ### 家長與開發者管理路由
 
-- **`/parent/status`**（PIN 保護，15 分鐘 `parent_session` Cookie）：雙胞胎獨立診斷分頁（第一鎖首次正確率、第二鎖計算秒數、0–100 EMA 專注分數、盲猜統計、刷臉稽核分數，以及 **S1–S50 分章節學習進度**——以 5×2 章節分頁切換第 1–10 章查看各章通關數、星等與平均獨立解題率）、系統健康燈號（TLS 憑證剩餘天數、字型來源與 IVS 驗證、音檔數量、備份數量）、`VISION_ENABLED` 開關、單輪護眼上限（10 分鐘／30 分鐘）、今日加時解鎖（`unlock_today`）、5 分鐘有效 6 位數裝置配對碼，以及脫敏 JSON／CSV 匯出。
+- **`/parent/status`**（PIN 保護，15 分鐘 `parent_session` Cookie）：雙胞胎獨立診斷分頁（第一鎖首次正確率、第二鎖計算秒數、0–100 EMA 專注分數、盲猜統計、刷臉稽核分數，以及**動態分章節學習進度**——依 `chapters[]` 切換各章查看主線與標註 `邏輯挑戰` 徽章之挑戰關卡狀態、星等與平均獨立解題率）、系統健康燈號（TLS 憑證剩餘天數、字型來源與 IVS 驗證、音檔數量、備份數量）、`VISION_ENABLED` 開關、單輪護眼上限（10 分鐘／30 分鐘）、今日加時解鎖（`unlock_today`）、5 分鐘有效 6 位數裝置配對碼，以及脫敏 JSON／CSV 匯出。
 - **`/parent/enroll`**（PIN 保護）：60 秒相機校準預覽（`calibration_mode`）、SVG 頭盔／護目鏡對位框、每童 5–10 張刷臉特徵註冊至 `data/biometrics.db`、每童至多 1 張靜態紙娃娃頭像上傳（`cartoon`／`original`＋`cx`/`cy`/`scale`/`rot_deg` 微調滑桿）存於 `data/avatars/`，以及獨立 `DELETE` 生物特徵、`DELETE` 紙娃娃頭像與一鍵全部清除按鈕。
-- **`/dev/font-audit`**（PIN 保護）：檢視 S1–S50 全部直式注音（`BpmfIVS`）字串（含 `two_lock_math_v1`、`clock_face_v1`、`fraction_v1` 與 `micro_comic_v1` 面板與標題）、破音字觀察清單與 `world_registry/local/names.json` 本機覆寫字元之實際字型渲染。
+- **`/dev/font-audit`**（PIN 保護）：檢視 S1–S50 主線題目（`two_lock_math_v1`、`clock_face_v1`、`fraction_v1`、`micro_comic_v1`）、邏輯挑戰關卡、`rule_feedback_catalog.json` 規則提示、破音字觀察清單與 `world_registry/local/names.json` 本機覆寫字元之實際字型渲染與逐筆 `ivs_ok` 驗證狀態。
 
 ### 驗證、程式碼檢查、型別檢查與測試
 
@@ -332,6 +347,7 @@ pytest tests/e2e
 ## 專案文件
 
 - [V1 正式設計文件（繁體中文）](docs/designs/meow_quest_v1_design.md)
+- [V1.3 多步驟規則推理與邏輯挑戰設計文件（繁體中文）](docs/designs/rule_based_reasoning_puzzles.md)
 - [版本變更紀錄（CHANGELOG）](CHANGELOG.md)
 - [授權條款（Apache-2.0）](LICENSE)
 

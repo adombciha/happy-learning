@@ -233,7 +233,14 @@ def collect_and_validate_pack_texts(
         base_cps.update(c_cps)
         ivs_pairs.update(c_pairs)
 
-    # 1. Curriculum stage titles
+    # 1. Curriculum chapter & stage titles
+    for chapter in expanded["curriculum_graph"].get("chapters", []):
+        _check(
+            str(chapter["title_ivs"]),
+            f"curriculum.chapter_{chapter['chapter_index']}.title_ivs",
+            enforce_len=False,
+        )
+
     for stage in expanded["curriculum_graph"]["stages"]:
         _check(
             str(stage["title_ivs"]), f"curriculum.{stage['stage_id']}.title_ivs", enforce_len=True
@@ -281,6 +288,47 @@ def collect_and_validate_pack_texts(
                         f"{pool_id}.{vid}.options[{o_idx}]",
                         enforce_len=True,
                     )
+            elif pool["interaction_type"] in {"tower_hanoi_v1", "rule_grid_v1"}:
+                payload = variant["payload"]
+                for ob_idx, ob_cue in enumerate(payload.get("onboarding_cues", [])):
+                    _check(
+                        str(ob_cue["transcript"]["zh_tw"]["ivs"]),
+                        f"{pool_id}.{vid}.onboarding_cues[{ob_idx}]",
+                        enforce_len=True,
+                        mode=str(ob_cue.get("zh_display_mode", "ivs_required")),
+                    )
+                for rc_idx, rc in enumerate(payload.get("rule_check_templates", [])):
+                    p_cue = rc["prompt_cue"]
+                    _check(
+                        str(p_cue["transcript"]["zh_tw"]["ivs"]),
+                        f"{pool_id}.{vid}.rule_check_templates[{rc_idx}].prompt_cue",
+                        enforce_len=True,
+                        mode=str(p_cue.get("zh_display_mode", "ivs_required")),
+                    )
+                    for o_idx, opt in enumerate(rc.get("options", [])):
+                        opt_ivs = opt.get("label_ivs") or opt.get("zh_ivs")
+                        if opt_ivs:
+                            _check(
+                                str(opt_ivs),
+                                f"{pool_id}.{vid}.rule_check_templates[{rc_idx}].options[{o_idx}]",
+                                enforce_len=True,
+                            )
+
+    # 2b. Rule feedback catalog
+    rule_catalog = expanded.get("rule_feedback_catalog", {})
+    if not rule_catalog:
+        cat_path = content_src_dir / "rule_feedback_catalog.json"
+        if cat_path.is_file():
+            rule_catalog = json.loads(cat_path.read_text(encoding="utf-8"))
+    for rule_id, entry in rule_catalog.items():
+        if isinstance(entry, dict) and "cue" in entry:
+            cue = entry["cue"]
+            _check(
+                str(cue["transcript"]["zh_tw"]["ivs"]),
+                f"rule_feedback_catalog.{rule_id}",
+                enforce_len=True,
+                mode=str(cue.get("zh_display_mode", "ivs_required")),
+            )
 
     # 3. world_registry/mission_dispatch.json
     dispatch_data = json.loads((world_dir / "mission_dispatch.json").read_text(encoding="utf-8"))

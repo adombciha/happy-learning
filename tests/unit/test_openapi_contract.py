@@ -8,7 +8,15 @@ from typing import Any
 import jsonschema
 from fastapi.testclient import TestClient
 
-from app.schemas import ClockVariant, FractionVariant
+from app.schemas import (
+    ChapterSpec,
+    ClockVariant,
+    CurriculumGraph,
+    FractionVariant,
+    RuleGridPayload,
+    StageSpec,
+    TowerHanoiPayload,
+)
 from tests.conftest import login_parent, make_jpeg_bytes, pair_device
 
 
@@ -256,3 +264,86 @@ def test_openapi_contract_exports_and_validates_m1_responses(client: TestClient)
         }
     )
     assert frac_cmp.payload.lock2_answer == "2/3"
+
+    # Verify V1.3 schema extensions in OpenAPI components & Pydantic models
+    assert "resume" in schemas["EncounterStartRequest"]["properties"]
+    assert "expected_step_seq" in schemas["EncounterAttemptRequest"]["properties"]
+
+    attempt_resp_props = schemas["EncounterAttemptResponse"]["properties"]
+    for field_name in (
+        "step_status",
+        "board_state",
+        "board_step_seq",
+        "client_sync_needed",
+        "violated_rule_id",
+        "conflict_targets",
+        "rule_explanation_cue",
+        "rule_check_prompt",
+        "hint_spec",
+        "board_solvable",
+    ):
+        assert field_name in attempt_resp_props, f"Missing EncounterAttemptResponse.{field_name}"
+
+    ch_idx_schema = schemas["ChapterDiagnostics"]["properties"]["chapter_index"]
+    assert ch_idx_schema.get("minimum") == 1
+    assert "maximum" not in ch_idx_schema
+    assert "logic_challenge" in json.dumps(
+        schemas["StageProgressSummary"]["properties"]["stage_track"]
+    )
+
+    cg_schema = CurriculumGraph.model_json_schema()
+    assert "chapters" in cg_schema["properties"]
+    assert "ChapterSpec" in cg_schema.get("$defs", {})
+    assert ChapterSpec.model_validate(
+        {
+            "chapter_index": 1,
+            "title_zh": "第 1 章・20以內加減",
+            "title_ivs": "20以內加減",
+            "biome_id": "biome_hq",
+        }
+    ).chapter_index == 1
+
+    stg_schema_json = json.dumps(StageSpec.model_json_schema())
+    assert "tower_hanoi_v1" in stg_schema_json
+    assert "rule_grid_v1" in stg_schema_json
+    assert "logic_challenge" in stg_schema_json
+
+    # Validate TowerHanoiPayload & RuleGridPayload schemas
+    hanoi_p = TowerHanoiPayload.model_validate(
+        {
+            "disk_count": 2,
+            "start_peg": 0,
+            "goal_peg": 2,
+            "initial_pegs": [[2, 1], [], []],
+            "optimal_steps": 3,
+            "milestone_thresholds": [],
+            "rule_badge_ids": ["badge_big_on_small", "badge_top_only"],
+            "rule_check_templates": [],
+            "onboarding_cues": [],
+        }
+    )
+    assert hanoi_p.optimal_steps == 3
+
+    grid_p = RuleGridPayload.model_validate(
+        {
+            "grid_size": 3,
+            "subgrid_shape": None,
+            "symbol_set": ["fish", "apple", "star"],
+            "given_cells": [{"row": 0, "col": 0, "symbol": "fish"}],
+            "blocked_cells": [],
+            "solution_grid": [
+                ["fish", "apple", "star"],
+                ["apple", "star", "fish"],
+                ["star", "fish", "apple"],
+            ],
+            "optimal_steps": 5,
+            "rule_badge_ids": ["badge_row_dup"],
+            "rule_check_templates": [],
+            "onboarding_cues": [],
+        }
+    )
+    assert grid_p.grid_size == 3
+
+    # Verify solution_grid never appears in serialized session/encounter payloads
+    for resp_obj in (sess, enc, att):
+        assert "solution_grid" not in json.dumps(resp_obj)

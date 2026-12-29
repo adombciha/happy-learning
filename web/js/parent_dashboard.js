@@ -380,7 +380,7 @@ class ParentDashboard {
     bodyEl.querySelectorAll("[data-parent-chapter-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const chIdx = Number(btn.dataset.parentChapterTab);
-        if (activeTwin && chIdx >= 1 && chIdx <= 10) {
+        if (activeTwin && chIdx >= 1) {
           this.selectedChapterByTwin[activeTwin.profile_id] = chIdx;
           this.render();
         }
@@ -462,24 +462,25 @@ class ParentDashboard {
       "第 10 章・分數與總挑戰",
     ];
     const rawChapters = Array.isArray(twin.chapter_progress) ? twin.chapter_progress : [];
-    const chapterMap = new Map(rawChapters.map((c) => [Number(c.chapter_index), c]));
-    const chapters = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((idx) => {
-      const found = chapterMap.get(idx);
-      if (found) return found;
-      return {
-        chapter_index: idx,
-        title_zh: DEFAULT_CHAPTER_TITLES[idx - 1],
-        stages_total: 0,
-        stages_cleared: 0,
-        stars_earned: 0,
-        stars_max: 0,
-        mean_independent_rate: 0.0,
-        stages: [],
-      };
-    });
+    const chapters =
+      rawChapters.length > 0
+        ? [...rawChapters].sort((a, b) => Number(a.chapter_index) - Number(b.chapter_index))
+        : DEFAULT_CHAPTER_TITLES.map((title, idx) => ({
+            chapter_index: idx + 1,
+            title_zh: title,
+            stages_total: 0,
+            stages_cleared: 0,
+            stars_earned: 0,
+            stars_max: 0,
+            mean_independent_rate: 0.0,
+            stages: [],
+          }));
 
-    const activeChapterIdx = Number(this.selectedChapterByTwin[twin.profile_id] || 1);
-    const activeChapter = chapters.find((c) => Number(c.chapter_index) === activeChapterIdx) || chapters[0];
+    const activeChapterIdx = Number(
+      this.selectedChapterByTwin[twin.profile_id] || chapters[0]?.chapter_index || 1
+    );
+    const activeChapter =
+      chapters.find((c) => Number(c.chapter_index) === activeChapterIdx) || chapters[0];
     const statusLabels = {
       cleared: "已通關",
       in_progress: "進行中",
@@ -490,7 +491,7 @@ class ParentDashboard {
     const chapterProgressHtml = `
       <div class="mq-chapter-progress-card" data-testid="parent-chapter-progress">
         <div class="mq-row" style="justify-content:space-between;">
-          <h4 style="margin:0;font-size:1.08rem;">分章節學習進度（S1–S50）</h4>
+          <h4 style="margin:0;font-size:1.08rem;">分章節學習進度（主線與邏輯挑戰）</h4>
           <span class="mq-metric-label">點擊章節分頁查看各關卡狀態與獨立解題率</span>
         </div>
 
@@ -547,9 +548,17 @@ class ParentDashboard {
                     const starStr = "★".repeat(stars) + "☆".repeat(Math.max(0, 3 - stars));
                     const ratePct = Math.round(Number(stg.independent_rate || 0) * 100);
                     const st = stg.status || "locked";
+                    const isLogic = stg.stage_track === "logic_challenge";
                     return `
-                      <tr data-testid="parent-stage-row-${esc(stg.stage_id)}" data-stage-status="${esc(st)}">
-                        <td><strong>${esc(stg.title_zh)}</strong></td>
+                      <tr data-testid="parent-stage-row-${esc(stg.stage_id)}" data-stage-status="${esc(st)}" data-stage-track="${esc(stg.stage_track || "core")}">
+                        <td>
+                          <strong>${esc(stg.title_zh)}</strong>
+                          ${
+                            isLogic
+                              ? `<span class="mq-logic-badge" data-testid="logic-badge-${esc(stg.stage_id)}">邏輯挑戰</span>`
+                              : ""
+                          }
+                        </td>
                         <td>
                           <span class="mq-status-badge" data-status="${esc(st)}">
                             ${esc(statusLabels[st] || st)}

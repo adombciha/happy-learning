@@ -714,6 +714,104 @@ def _part_svg(part_id: str) -> str:
             '<circle cx="390" cy="436" r="15" fill="#FDE047" stroke="#334155" stroke-width="4"/>'
             "</g>"
         ),
+        "badge_logic_bronze": (
+            '<g id="chest_badge">'
+            '<circle cx="256" cy="404" r="32" fill="#D97706" stroke="#334155" stroke-width="6"/>'
+            '<polygon points="256,384 274,404 256,424 238,404" fill="#FDE68A" '
+            'stroke="#334155" stroke-width="4"/>'
+            "</g>"
+        ),
+        "goggles_logic_lens": (
+            '<g id="eyewear">'
+            '<circle cx="204" cy="234" r="34" fill="#CCFBF1" fill-opacity="0.72" '
+            'stroke="#0D9488" stroke-width="8"/>'
+            '<circle cx="308" cy="234" r="34" fill="#CCFBF1" fill-opacity="0.72" '
+            'stroke="#0D9488" stroke-width="8"/>'
+            '<line x1="238" y1="234" x2="274" y2="234" stroke="#334155" stroke-width="8"/>'
+            '<circle cx="192" cy="224" r="7" fill="#FFFFFF"/>'
+            '<circle cx="296" cy="224" r="7" fill="#FFFFFF"/>'
+            "</g>"
+        ),
+        "hat_logic_beret": (
+            '<g id="headgear">'
+            '<ellipse cx="256" cy="144" rx="116" ry="44" fill="#8B5CF6" '
+            'stroke="#334155" stroke-width="7"/>'
+            '<path d="M256 96 L264 114" stroke="#334155" stroke-width="7" '
+            'stroke-linecap="round"/>'
+            '<circle cx="294" cy="142" r="14" fill="#FDE047" stroke="#334155" stroke-width="4"/>'
+            "</g>"
+        ),
+        "cape_logic_compass": (
+            '<g id="cape_back">'
+            '<path d="M164 334 Q92 416 78 488 L434 488 Q420 416 348 334 Z" '
+            'fill="#0EA5E9" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
+            '<polygon points="256,396 270,436 256,474 242,436" fill="#FEF08A" '
+            'stroke="#334155" stroke-width="4"/>'
+            "</g>"
+        ),
+        "vest_logic_grid": (
+            '<g id="uniform_body">'
+            '<path d="M150 472 L176 346 Q256 364 336 346 L362 472 Z" '
+            'fill="#14B8A6" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
+            '<rect x="226" y="384" width="60" height="56" rx="8" fill="#CCFBF1" '
+            'stroke="#334155" stroke-width="4"/>'
+            '<line x1="256" y1="384" x2="256" y2="440" stroke="#334155" stroke-width="4"/>'
+            '<line x1="226" y1="412" x2="286" y2="412" stroke="#334155" stroke-width="4"/>'
+            "</g>"
+        ),
+        "frame_logic_rover": (
+            '<g id="vehicle_frame">'
+            '<path d="M48 384 L92 468 Q256 502 420 468 L464 384 Q256 414 48 384 Z" '
+            'fill="#0D9488" fill-opacity="0.9" stroke="#334155" stroke-width="8"/>'
+            '<circle cx="138" cy="442" r="16" fill="#FEF08A" stroke="#334155" stroke-width="4"/>'
+            '<circle cx="256" cy="452" r="16" fill="#38BDF8" stroke="#334155" stroke-width="4"/>'
+            '<circle cx="374" cy="442" r="16" fill="#FEF08A" stroke="#334155" stroke-width="4"/>'
+            "</g>"
+        ),
+        "badge_logic_silver": (
+            '<g id="chest_badge">'
+            '<circle cx="256" cy="404" r="32" fill="#E2E8F0" stroke="#334155" stroke-width="6"/>'
+            '<polygon points="256,380 264,398 282,400 268,412 272,428 '
+            '256,418 240,428 244,412 230,400 248,398" '
+            'fill="#38BDF8" stroke="#334155" stroke-width="3"/>'
+            "</g>"
+        ),
+        "hat_logic_crown": (
+            '<g id="headgear">'
+            '<path d="M150 160 L176 86 L220 124 L256 72 L292 124 L336 86 L362 160 Z" '
+            'fill="#38BDF8" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
+            '<rect x="146" y="156" width="220" height="22" rx="10" fill="#FDE047" '
+            'stroke="#334155" stroke-width="6"/>'
+            '<circle cx="256" cy="122" r="14" fill="#F472B6" stroke="#334155" stroke-width="4"/>'
+            "</g>"
+        ),
+        "cape_logic_aurora": (
+            '<g id="cape_back">'
+            '<path d="M158 334 Q88 416 74 490 L438 490 Q424 416 354 334 Z" '
+            'fill="#7C3AED" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
+            '<path d="M120 458 Q256 418 392 458" fill="none" stroke="#34D399" stroke-width="8"/>'
+            "</g>"
+        ),
+        "badge_logic_grandmaster": (
+            '<g id="chest_badge">'
+            '<polygon points="256,370 288,396 276,434 236,434 224,396" '
+            'fill="#FACC15" stroke="#334155" stroke-width="6"/>'
+            '<polygon points="256,384 264,400 280,402 268,412 271,426 '
+            '256,418 241,426 244,412 232,402 248,400" '
+            'fill="#F43F5E" stroke="#334155" stroke-width="3"/>'
+            "</g>"
+        ),
+        "frame_logic_airship": (
+            '<g id="vehicle_frame">'
+            '<path d="M38 380 L88 470 Q256 508 424 470 L474 380 Q256 418 38 380 Z" '
+            'fill="#F59E0B" fill-opacity="0.92" stroke="#334155" stroke-width="8" '
+            'stroke-linejoin="round"/>'
+            '<ellipse cx="256" cy="444" rx="58" ry="18" fill="#BAE6FD" '
+            'stroke="#334155" stroke-width="4"/>'
+            '<circle cx="128" cy="436" r="14" fill="#FEF08A" stroke="#334155" stroke-width="4"/>'
+            '<circle cx="384" cy="436" r="14" fill="#FEF08A" stroke="#334155" stroke-width="4"/>'
+            "</g>"
+        ),
     }
     body = layers.get(part_id, '<circle cx="256" cy="256" r="48" fill="#FDE047"/>')
     return (

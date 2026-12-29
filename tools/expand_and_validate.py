@@ -12,6 +12,25 @@ from typing import Any
 DEFAULT_CONTENT_SRC = Path("content_src")
 DEFAULT_WORLD_DIR = Path("world_registry")
 
+REQUIRED_RULE_FEEDBACK_IDS: frozenset[str] = frozenset(
+    {
+        "RULE_BIG_ON_SMALL",
+        "RULE_TOP_ONLY",
+        "RULE_ROW_DUP",
+        "RULE_COL_DUP",
+        "RULE_BOX_DUP",
+        "RULE_CELL_BLOCKED",
+        "RULE_GIVEN_LOCKED",
+        "RULE_DEAD_END",
+    }
+)
+
+EXPECTED_FOUR_DISK_MILESTONES: list[dict[str, Any]] = [
+    {"id": 1, "kind": "goal_prefix", "disks": [4]},
+    {"id": 2, "kind": "goal_prefix", "disks": [4, 3]},
+    {"id": 3, "kind": "goal_prefix", "disks": [4, 3, 2]},
+]
+
 # Forbidden proper names in English cues/transcripts (Role-Callsign Linter)
 FORBIDDEN_PROPER_NAMES: tuple[str, ...] = (
     "milo",
@@ -1429,6 +1448,13 @@ def validate_world_asset_references(
                     f"Stage {sid} references unknown reward_part_id {part_id!r}"
                 )
 
+    for ch in curriculum.get("chapters", []):
+        c_biome = str(ch.get("biome_id", ""))
+        if c_biome not in biomes:
+            raise ContentValidationError(
+                f"Chapter {ch.get('chapter_index')} references unknown biome_id {c_biome!r}"
+            )
+
     items_dir = world_dir / "assets" / "items"
     for pool_id, pool in pools.items():
         for variant in pool["variants"]:
@@ -1453,12 +1479,218 @@ def validate_world_asset_references(
                         raise ContentValidationError(
                             f"{pool_id}.{vid} comic option references missing item SVG {icon_id!r}"
                         )
+            elif pool["interaction_type"] == "rule_grid_v1":
+                for sym in variant.get("payload", {}).get("symbol_set", []):
+                    sym_str = str(sym)
+                    if not sym_str or not (items_dir / f"{sym_str}.svg").is_file():
+                        raise ContentValidationError(
+                            f"{pool_id}.{vid} rule_grid symbol_set missing SVG {sym_str!r}"
+                        )
+
+
+def _lint_logic_cues(payload: dict[str, Any], ctx: str) -> None:
+    """Validate onboarding_cues and rule_check_templates inside logic puzzle payloads."""
+    for ob_idx, cue in enumerate(payload.get("onboarding_cues", [])):
+        en_str = str(cue["transcript"]["en"])
+        lint_role_callsign(en_str, context=f"{ctx}.onboarding_cues[{ob_idx}]")
+    for rc_idx, rc in enumerate(payload.get("rule_check_templates", [])):
+        prompt_cue = rc.get("prompt_cue", {})
+        lint_role_callsign(
+            str(prompt_cue["transcript"]["en"]),
+            context=f"{ctx}.rule_check_templates[{rc_idx}].prompt_cue",
+        )
+        options = rc.get("options", [])
+        if len(options) != 2:
+            raise ContentValidationError(
+                f"{ctx}.rule_check_templates[{rc_idx}] must have exactly 2 options"
+            )
+        correct_count = sum(1 for opt in options if bool(opt.get("is_correct", False)))
+        if correct_count != 1:
+            raise ContentValidationError(
+                f"{ctx}.rule_check_templates[{rc_idx}] must have exactly 1 correct option"
+            )
+        for o_idx, opt in enumerate(options):
+            if opt.get("label_en"):
+                lint_role_callsign(
+                    str(opt["label_en"]),
+                    context=f"{ctx}.rule_check_templates[{rc_idx}].options[{o_idx}]",
+                )
+
+
+def validate_tower_hanoi_pool(
+    pool_id: str,
+    variants: list[dict[str, Any]],
+    *,
+    min_k: int,
+) -> None:
+    """Validate tower_hanoi_v1 pool: 6 (start, goal) permutations, shortest path, milestones."""
+    from app.services.puzzle_engine import _hanoi_shortest_path
+
+    if len(variants) < min_k:
+        raise ContentValidationError(
+            f"Pool {pool_id} has {len(variants)} variants, requires >= {min_k}"
+        )
+
+    seen_perms: set[tuple[int, int]] = set()
+    for v_idx, var in enumerate(variants):
+        vid = str(var["variant_id"])
+        payload = var["payload"]
+        disk_count = int(payload["disk_count"])
+        sp = int(payload["start_peg"])
+        gp = int(payload["goal_peg"])
+        if disk_count not in {2, 3, 4}:
+            raise ContentValidationError(f"{pool_id}.{vid}: invalid disk_count={disk_count}")
+        if sp == gp or not (0 <= sp < 3 and 0 <= gp < 3):
+            raise ContentValidationError(
+                f"{pool_id}.{vid}: invalid (start_peg, goal_peg)=({sp}, {gp})"
+            )
+        seen_perms.add((sp, gp))
+
+        pegs = payload["initial_pegs"]
+        if len(pegs) != 3:
+            raise ContentValidationError(f"{pool_id}.{vid}: initial_pegs must have 3 pegs")
+        all_disks: list[int] = []
+        for p_idx, peg in enumerate(pegs):
+            for idx_in_peg in range(len(peg) - 1):
+                if int(peg[idx_in_peg]) <= int(peg[idx_in_peg + 1]):
+                    raise ContentValidationError(
+                        f"{pool_id}.{vid}: peg[{p_idx}] invalid disk stack {peg}"
+                    )
+            all_disks.extend(int(d) for d in peg)
+        if sorted(all_disks) != list(range(1, disk_count + 1)):
+            raise ContentValidationError(
+                f"{pool_id}.{vid}: initial_pegs disks {sorted(all_disks)} != 1..{disk_count}"
+            )
+
+        dist, _ = _hanoi_shortest_path(pegs, disk_count, gp)
+        if dist < 1 or int(payload["optimal_steps"]) != dist:
+            raise ContentValidationError(
+                f"{pool_id}.{vid}: optimal_steps {payload['optimal_steps']} != BFS {dist}"
+            )
+
+        is_full_four = disk_count == 4 and len(pegs[sp]) == 4
+        milestones = payload.get("milestone_thresholds", [])
+        if is_full_four:
+            if milestones != EXPECTED_FOUR_DISK_MILESTONES:
+                raise ContentValidationError(
+                    f"{pool_id}.{vid}: 4-disk full requires exact 3 goal_prefix milestones"
+                )
+        elif milestones:
+            raise ContentValidationError(
+                f"{pool_id}.{vid}: non-full Hanoi must have empty milestone_thresholds"
+            )
+
+        _lint_logic_cues(payload, f"{pool_id}[{v_idx}]")
+
+    expected_perms = {(s, g) for s in range(3) for g in range(3) if s != g}
+    if seen_perms != expected_perms:
+        raise ContentValidationError(
+            f"Pool {pool_id} must cover all 6 (start_peg, goal_peg) permutations; "
+            f"missing={sorted(expected_perms - seen_perms)}"
+        )
+
+
+def validate_rule_grid_pool(
+    pool_id: str,
+    variants: list[dict[str, Any]],
+    *,
+    min_k: int,
+) -> None:
+    """Validate rule_grid_v1 pool via unique naked-single solver and cue linting."""
+    from app.services.puzzle_engine import solve_rule_grid_unique_naked_single
+
+    if len(variants) < min_k:
+        raise ContentValidationError(
+            f"Pool {pool_id} has {len(variants)} variants, requires >= {min_k}"
+        )
+
+    for v_idx, var in enumerate(variants):
+        vid = str(var["variant_id"])
+        payload = var["payload"]
+        res = solve_rule_grid_unique_naked_single(payload)
+        if not res["valid_setup"]:
+            raise ContentValidationError(f"{pool_id}.{vid}: invalid grid setup {res['errors']}")
+        if res["solution_count"] != 1:
+            raise ContentValidationError(
+                f"{pool_id}.{vid}: expected unique solution, got {res['solution_count']}"
+            )
+        if not res["naked_single_solvable"]:
+            raise ContentValidationError(
+                f"{pool_id}.{vid}: grid is not naked-single solvable without guessing"
+            )
+        grid_size = int(payload["grid_size"])
+        expected_empty = (
+            grid_size * grid_size
+            - len(payload.get("given_cells", []))
+            - len(payload.get("blocked_cells", []))
+        )
+        if int(payload["optimal_steps"]) != expected_empty:
+            raise ContentValidationError(
+                f"{pool_id}.{vid}: optimal_steps {payload['optimal_steps']} != {expected_empty}"
+            )
+        _lint_logic_cues(payload, f"{pool_id}[{v_idx}]")
+
+
+def validate_rule_feedback_catalog(catalog: dict[str, Any]) -> None:
+    """Validate closed-set 8-rule feedback catalog and English callsign rules."""
+    if set(catalog.keys()) != REQUIRED_RULE_FEEDBACK_IDS:
+        raise ContentValidationError(
+            f"rule_feedback_catalog.json keys {sorted(catalog.keys())} != "
+            f"{sorted(REQUIRED_RULE_FEEDBACK_IDS)}"
+        )
+    for rule_id, entry in catalog.items():
+        cue = entry.get("cue", {})
+        lint_role_callsign(
+            str(cue["transcript"]["en"]),
+            context=f"rule_feedback_catalog.{rule_id}",
+        )
+
+
+def validate_chapters_and_frozen_s1_s50(curriculum: dict[str, Any]) -> None:
+    """Validate chapters[] coverage and S1-S50 structural freeze + logic challenge rules."""
+    chapters = curriculum.get("chapters", [])
+    stages = curriculum["stages"]
+
+    if chapters:
+        chapter_indices = [int(c["chapter_index"]) for c in chapters]
+        if len(set(chapter_indices)) != len(chapter_indices):
+            raise ContentValidationError("Duplicate chapter_index in curriculum chapters[]")
+        valid_chapters = set(chapter_indices)
+        for stg in stages:
+            ch_val = stg.get("chapter")
+            if ch_val is None or int(ch_val) not in valid_chapters:
+                raise ContentValidationError(
+                    f"Stage {stg['stage_id']} has chapter={ch_val!r} not in chapters[]"
+                )
+
+    core_stages = [s for s in stages if s.get("stage_track", "core") == "core"]
+    if len(core_stages) != 50 or [int(s["order"]) for s in core_stages] != list(range(1, 51)):
+        raise ContentValidationError(
+            "Core stages S1-S50 must remain intact with orders 1..50"
+        )
+
+    logic_stages = [s for s in stages if s.get("stage_track") == "logic_challenge"]
+    for stg in logic_stages:
+        if stg.get("boss_id") is not None:
+            raise ContentValidationError(
+                f"Logic stage {stg['stage_id']} must have boss_id=null"
+            )
+        if not (101 <= int(stg["order"]) <= 110):
+            raise ContentValidationError(
+                f"Logic stage {stg['stage_id']} order {stg['order']} outside 101..110"
+            )
+        for sl in stg["slots"]:
+            if int(sl.get("boss_damage_weight", 0)) != 0:
+                raise ContentValidationError(
+                    f"Logic slot {sl['slot_id']} must have boss_damage_weight=0"
+                )
 
 
 def _validate_with_pydantic(
     curriculum: dict[str, Any],
     pools: dict[str, dict[str, Any]],
     dispatch_data: dict[str, Any],
+    rule_catalog: dict[str, Any] | None = None,
 ) -> None:
     """Run app.schemas Pydantic v2 validation when pydantic is installed in the environment."""
     try:
@@ -1469,13 +1701,20 @@ def _validate_with_pydantic(
             FractionVariant,
             MathVariant,
             MissionDispatchBeat,
+            RuleFeedbackCue,
+            RuleGridPayload,
+            TowerHanoiPayload,
             VariantPool,
         )
     except ImportError:
         return
 
     CurriculumGraph.model_validate(
-        {"schema_version": curriculum["schema_version"], "stages": curriculum["stages"]}
+        {
+            "schema_version": curriculum["schema_version"],
+            "chapters": curriculum.get("chapters", []),
+            "stages": curriculum["stages"],
+        }
     )
     for pool in pools.values():
         VariantPool.model_validate(pool)
@@ -1488,8 +1727,16 @@ def _validate_with_pydantic(
                 ClockVariant.model_validate(variant)
             elif pool["interaction_type"] == "fraction_v1":
                 FractionVariant.model_validate(variant)
+            elif pool["interaction_type"] == "tower_hanoi_v1":
+                TowerHanoiPayload.model_validate(variant["payload"])
+            elif pool["interaction_type"] == "rule_grid_v1":
+                RuleGridPayload.model_validate(variant["payload"])
     for beat in dispatch_data.values():
         MissionDispatchBeat.model_validate(beat)
+    if rule_catalog:
+        for rule_id, entry in rule_catalog.items():
+            normalized = {"rule_id": rule_id, **entry} if "rule_id" not in entry else entry
+            RuleFeedbackCue.model_validate(normalized)
 
 
 def expand_and_validate_all(
@@ -1651,6 +1898,36 @@ def expand_and_validate_all(
                 "concept_id": concept_id,
                 "variants": variants,
             }
+        elif interaction_type == "tower_hanoi_v1":
+            variants = tpl["variants"]
+            min_k = (
+                int(concept_contract["min_pool_k"])
+                if concept_contract
+                else int(tpl.get("min_pool_k", 6))
+            )
+            min_k = max(6, min_k)
+            validate_tower_hanoi_pool(pool_id, variants, min_k=min_k)
+            pools[pool_id] = {
+                "pool_id": pool_id,
+                "interaction_type": interaction_type,
+                "concept_id": concept_id,
+                "variants": variants,
+            }
+        elif interaction_type == "rule_grid_v1":
+            variants = tpl["variants"]
+            min_k = (
+                int(concept_contract["min_pool_k"])
+                if concept_contract
+                else int(tpl.get("min_pool_k", 6))
+            )
+            min_k = max(6, min_k)
+            validate_rule_grid_pool(pool_id, variants, min_k=min_k)
+            pools[pool_id] = {
+                "pool_id": pool_id,
+                "interaction_type": interaction_type,
+                "concept_id": concept_id,
+                "variants": variants,
+            }
         else:
             raise ContentValidationError(f"Unsupported interaction_type: {interaction_type!r}")
 
@@ -1688,23 +1965,38 @@ def expand_and_validate_all(
     if "pool_ethics_eco_01" not in s4_pools:
         raise ContentValidationError("S4 must include pool_ethics_eco_01")
 
+    validate_chapters_and_frozen_s1_s50(curriculum)
     validate_boss_convergence(curriculum, pools)
     validate_world_asset_references(curriculum, pools, world_dir)
+
+    catalog_path = content_src_dir / "rule_feedback_catalog.json"
+    rule_catalog: dict[str, Any] = {}
+    has_logic_pools = any(
+        p["interaction_type"] in {"tower_hanoi_v1", "rule_grid_v1"}
+        for p in pools.values()
+    )
+    if catalog_path.is_file():
+        rule_catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+        validate_rule_feedback_catalog(rule_catalog)
+    elif has_logic_pools:
+        raise ContentValidationError(f"Missing required {catalog_path}")
 
     dispatch_path = world_dir / "mission_dispatch.json"
     dispatch_data = json.loads(dispatch_path.read_text(encoding="utf-8"))
     validate_mission_dispatch_cues(dispatch_data)
 
-    _validate_with_pydantic(curriculum, pools, dispatch_data)
+    _validate_with_pydantic(curriculum, pools, dispatch_data, rule_catalog)
 
     return {
         "curriculum_graph": {
             "schema_version": curriculum["schema_version"],
+            "chapters": curriculum.get("chapters", []),
             "stages": curriculum["stages"],
         },
         "slots": slots_by_id,
         "pools": pools,
         "mission_dispatch": dispatch_data,
+        "rule_feedback_catalog": rule_catalog,
     }
 
 

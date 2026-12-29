@@ -28,11 +28,27 @@ import { renderStoryPanels, formatVerticalZhHtml } from "./components/story_pane
 import { renderTwoLockMath, normalizeLock2Value } from "./components/two_lock_math.js";
 import { renderBossArena } from "./components/boss_arena.js";
 import { renderEcoComic } from "./components/eco_comic.js";
+import { RulePuzzleController } from "./components/rule_puzzle.js";
 import {
   renderLockedOverlay,
   renderNudgeBubble,
   renderQuotaBanner,
 } from "./components/twilight_overlay.js";
+
+const STATEFUL_PUZZLE_TYPES = new Set(["tower_hanoi_v1", "rule_grid_v1"]);
+
+const DEFAULT_CHAPTER_TITLES = [
+  "第 1 章・20以內加減",
+  "第 2 章・100以內加減",
+  "第 3 章・九九乘法",
+  "第 4 章・時鐘與平分",
+  "第 5 章・千以內加減",
+  "第 6 章・錢幣與找零",
+  "第 7 章・長度與公分",
+  "第 8 章・乘法兩步驟",
+  "第 9 章・跨整點餘數",
+  "第 10 章・分數與總挑戰",
+];
 
 function esc(str) {
   return String(str ?? "")
@@ -89,6 +105,42 @@ class WorkspaceApp {
     this.flipAnimate = false;
     this.nudgeVisible = false;
     this.questionReadyTs = performance.now();
+    this.pendingResumeStageId = null;
+    this.pendingOverwriteStage = null;
+
+    this.puzzleController = new RulePuzzleController({
+      api: this.api,
+      sm: this.sm,
+      media: this.media,
+      getContext: () => ({
+        profileId: this.activeProfile?.profile_id || null,
+        nextTurnSeq: () => {
+          this.turnSeq += 1;
+          return this.turnSeq;
+        },
+        getLatencyMs: () => Math.max(0, Math.round(performance.now() - this.questionReadyTs)),
+      }),
+      onRenderNeeded: () => {
+        if (this.checkpoint?.boss_frame?.puzzle_state && this.puzzleController) {
+          this.checkpoint.boss_frame.puzzle_state.board_step_seq =
+            this.puzzleController.boardStepSeq;
+          this.checkpoint.boss_frame.puzzle_state.board_state =
+            this.puzzleController.boardState;
+        }
+        this.render();
+      },
+      onQuotaLocked: (res) => this._handleLockedFromResponse(res),
+      onStageCleared: (res) => this._handleStageClearedVictory(res),
+      onAdvanceVariant: (nextVariant) => this._handlePuzzleSlotAdvance(nextVariant),
+      onHealthIssue: (kind, details) => {
+        this.api.reportClientHealth(kind, details, {
+          profile_id: this.activeProfile?.profile_id || null,
+          stage_id: this.currentStage?.stage_id || null,
+          slot_id: this.currentVariant?.slot_id || null,
+          variant_id: this.currentVariant?.variant_id || null,
+        });
+      },
+    });
 
     this.lastDiscreteTouchTs = Date.now();
     this._heartbeatTimer = null;
@@ -310,6 +362,8 @@ class WorkspaceApp {
       this.quota = resp.quota || {};
       this.checkpoint = resp.checkpoint || null;
       this.activeChapter = null;
+      this.pendingResumeStageId = null;
+      this.pendingOverwriteStage = null;
       this.nudgeVisible = false;
       this.sm.setQuotaBanner(this.quota.ledger_status);
 
@@ -416,6 +470,7 @@ class WorkspaceApp {
       clearTimeout(this._handDemoTimer);
       this._handDemoTimer = null;
     }
+    this.puzzleController?.disposeTimers();
   }
 
   _transitionToLocked(ledgerStatus, restRemainingSec = 0) {
@@ -523,14 +578,34 @@ class WorkspaceApp {
       }
       if (v.payload?.question_cue?.audio?.asset_id) ids.push(v.payload.question_cue.audio.asset_id);
       if (v.payload?.closure_cue?.audio?.asset_id) ids.push(v.payload.closure_cue.audio.asset_id);
+      for (const ob of v.payload?.onboarding_cues || []) {
+        if (ob?.audio?.asset_id) ids.push(ob.audio.asset_id);
+      }
+      for (const rc of v.payload?.rule_check_templates || []) {
+        if (rc?.prompt_cue?.audio?.asset_id) ids.push(rc.prompt_cue.audio.asset_id);
+      }
     };
     pushVariantCues(variant);
+
+    const isStatefulPuzzle =
+      STATEFUL_PUZZLE_TYPES.has(variant?.interaction_type) ||
+      stage?.stage_track === "logic_challenge";
+    if (isStatefulPuzzle && this.stageManifest?.rule_feedback_catalog) {
+      for (const entry of Object.values(this.stageManifest.rule_feedback_catalog)) {
+        if (entry?.cue?.audio?.asset_id) {
+          ids.push(entry.cue.audio.asset_id);
+        }
+      }
+    }
     return ids;
   }
 
-  async _startStageEncounter(stage) {
+  async _startStageEncounter(stage, { resume = true } = {}) {
     try {
-      const resp = await this.api.startEncounter(stage.stage_id);
+      const wasParkedResume = Boolean(
+        resume && this.checkpoint && this.checkpoint.stage_id === stage.stage_id
+      );
+      const resp = await this.api.startEncounter(stage.stage_id, { resume });
       this.currentStage = stage;
       this.checkpoint = resp.checkpoint;
       this.currentVariant = resp.variant;
@@ -540,14 +615,32 @@ class WorkspaceApp {
       this.guidedAnswer = null;
       this.bossPayoffMsg = null;
       this.bossPayoffIsVictory = false;
+      this.pendingResumeStageId = null;
+      this.pendingOverwriteStage = null;
 
       await this._preloadVariantAudio(stage, this.currentVariant);
-      this._beginDispatchPhase();
+      if (
+        wasParkedResume &&
+        STATEFUL_PUZZLE_TYPES.has(this.currentVariant?.interaction_type)
+      ) {
+        // Skip the 3.5s dispatch intro when resuming a parked puzzle checkpoint.
+        this._enterPuzzleBoardDirect();
+      } else {
+        this._beginDispatchPhase();
+      }
     } catch (err) {
       if (err instanceof ApiError && err.status === 409) {
         this._refreshSessionStatusOnConflict();
       }
     }
+  }
+
+  _enterPuzzleBoardDirect() {
+    this._clearEncounterTimers();
+    this.sm.setPhase(TOP_PHASES.ENCOUNTER, SUB_PHASES.LOGIC_BOARD);
+    this.puzzleController.mount(this.currentStage, this.checkpoint, this.currentVariant);
+    this.questionReadyTs = performance.now();
+    this.render();
   }
 
   async _resumeFromCheckpoint(checkpoint) {
@@ -563,11 +656,15 @@ class WorkspaceApp {
     this.currentVariant = checkpoint.active_variant || null;
     this.turnSeq = Number(checkpoint.last_turn_seq || 0);
     if (!this.currentVariant) {
-      await this._startStageEncounter(stage);
+      await this._startStageEncounter(stage, { resume: true });
       return;
     }
     await this._preloadVariantAudio(stage, this.currentVariant);
-    this._enterQuestionPhase({ flip: false });
+    if (STATEFUL_PUZZLE_TYPES.has(this.currentVariant?.interaction_type)) {
+      this._enterPuzzleBoardDirect();
+    } else {
+      this._enterQuestionPhase({ flip: false });
+    }
   }
 
   async _preloadVariantAudio(stage, variant) {
@@ -613,6 +710,12 @@ class WorkspaceApp {
 
   async _enterQuestionPhase({ flip = false } = {}) {
     this._clearEncounterTimers();
+    if (STATEFUL_PUZZLE_TYPES.has(this.currentVariant?.interaction_type)) {
+      await this._preloadVariantAudio(this.currentStage, this.currentVariant);
+      this._enterPuzzleBoardDirect();
+      return;
+    }
+
     this.flipAnimate = flip;
     this.closureSpec = null;
     this.closureMessage = null;
@@ -648,6 +751,10 @@ class WorkspaceApp {
   _activateCurrentLockStep() {
     const v = this.currentVariant;
     if (!v) return;
+    if (STATEFUL_PUZZLE_TYPES.has(v.interaction_type)) {
+      this._enterPuzzleBoardDirect();
+      return;
+    }
     if (v.interaction_type === "micro_comic_v1") {
       this.sm.setSubPhase(SUB_PHASES.ECO_COMIC);
     } else if (v.lock1_passed || Number(v.current_lock_step) === 2) {
@@ -662,6 +769,16 @@ class WorkspaceApp {
 
   _replayActiveCue(explicitCue = null) {
     if (!this.sm.canReplayAudio() && this.sm.subPhase !== SUB_PHASES.DISPATCH) {
+      return;
+    }
+    if (
+      [
+        SUB_PHASES.LOGIC_ONBOARDING,
+        SUB_PHASES.LOGIC_BOARD,
+        SUB_PHASES.LOGIC_RULE_CHECK,
+      ].includes(this.sm.subPhase)
+    ) {
+      this.puzzleController?.replayActiveAudio();
       return;
     }
     const cue =
@@ -742,69 +859,12 @@ class WorkspaceApp {
       }
 
       if (res.ui_phase === TOP_PHASES.LOCKED) {
-        let lockedStatus = res.ledger_status || this.quota?.ledger_status;
-        let lockedRestSec = res.rest_remaining_sec ?? this.quota?.rest_remaining_sec ?? 0;
-        if (
-          this.sessionId &&
-          (!lockedStatus || lockedStatus === "active" || lockedStatus === "twilight" || lockedStatus === "grace")
-        ) {
-          try {
-            const hb = await this.api.heartbeat(
-              this.sessionId,
-              this._getLastTouchAgeSec(),
-              "locked_sync"
-            );
-            lockedStatus = hb.ledger_status;
-            lockedRestSec = hb.rest_remaining_sec ?? lockedRestSec;
-          } catch (_) {}
-        }
-        this._transitionToLocked(lockedStatus || "daily_locked", lockedRestSec);
+        await this._handleLockedFromResponse(res);
         return;
       }
 
       if (res.stage_cleared) {
-        this.lastStars = res.stars || 1;
-        this.newlyUnlockedParts = res.newly_unlocked_parts || [];
-        const existingUnlocked = new Set(this.activeProfile?.unlocked_parts || []);
-        for (const p of this.newlyUnlockedParts) existingUnlocked.add(p);
-        if (this.activeProfile) {
-          this.activeProfile.unlocked_parts = [...existingUnlocked];
-        }
-        // Update stage progress locally in stageManifest
-        const stgEntry = (this.stageManifest?.stages || []).find(
-          (s) => s.stage_id === this.currentStage.stage_id
-        );
-        if (stgEntry) {
-          stgEntry.progress = {
-            status: "cleared",
-            stars: Math.max(stgEntry.progress?.stars || 0, this.lastStars),
-            independent_rate: stgEntry.progress?.independent_rate || 1.0,
-          };
-        }
-        // Also unlock dependent stages in local UI manifest
-        for (const s of this.stageManifest?.stages || []) {
-          if (s.unlock_after_stage_id === this.currentStage.stage_id && s.progress?.status === "locked") {
-            s.progress.status = "available";
-          }
-        }
-
-        this.bossPayoffMsg = "太棒了！所有救援任務都完成囉！";
-        this.bossPayoffIsVictory = true;
-        this.sm.setPhase(TOP_PHASES.ENCOUNTER, SUB_PHASES.BOSS_PAYOFF);
-        this.render();
-
-        const beat = this.worldManifest?.mission_dispatch?.[this.currentStage?.dispatch_beat_id];
-        if (beat?.victory_cue?.audio?.asset_id) {
-          this.media.playCue(beat.victory_cue.audio.asset_id, beat.victory_cue.audio.duration_ms || 1200);
-        }
-
-        this._dispatchTimer = setTimeout(() => {
-          this.media.releaseStageAudio();
-          this.bossPayoffMsg = null;
-          this.bossPayoffIsVictory = false;
-          this.sm.setPhase(TOP_PHASES.REWARD_EQUIP, null);
-          this.render();
-        }, 1600);
+        this._handleStageClearedVictory(res);
         return;
       }
 
@@ -893,6 +953,100 @@ class WorkspaceApp {
         this._refreshSessionStatusOnConflict();
       }
     }
+  }
+
+  async _handleLockedFromResponse(res = null) {
+    let lockedStatus = res?.ledger_status || this.quota?.ledger_status;
+    let lockedRestSec = res?.rest_remaining_sec ?? this.quota?.rest_remaining_sec ?? 0;
+    if (
+      this.sessionId &&
+      (!lockedStatus ||
+        lockedStatus === "active" ||
+        lockedStatus === "twilight" ||
+        lockedStatus === "grace")
+    ) {
+      try {
+        const hb = await this.api.heartbeat(
+          this.sessionId,
+          this._getLastTouchAgeSec(),
+          "locked_sync"
+        );
+        lockedStatus = hb.ledger_status;
+        lockedRestSec = hb.rest_remaining_sec ?? lockedRestSec;
+      } catch (_) {}
+    }
+    this._transitionToLocked(lockedStatus || "daily_locked", lockedRestSec);
+  }
+
+  _handleStageClearedVictory(res) {
+    // Clear active checkpoint once stage completes.
+    this.checkpoint = null;
+    this.pendingResumeStageId = null;
+    this.pendingOverwriteStage = null;
+
+    this.lastStars = res.stars || 1;
+    this.newlyUnlockedParts = res.newly_unlocked_parts || [];
+    const existingUnlocked = new Set(this.activeProfile?.unlocked_parts || []);
+    for (const p of this.newlyUnlockedParts) existingUnlocked.add(p);
+    if (this.activeProfile) {
+      this.activeProfile.unlocked_parts = [...existingUnlocked];
+    }
+    // Update stage progress locally in stageManifest
+    const stgEntry = (this.stageManifest?.stages || []).find(
+      (s) => s.stage_id === this.currentStage.stage_id
+    );
+    if (stgEntry) {
+      stgEntry.progress = {
+        status: "cleared",
+        stars: Math.max(stgEntry.progress?.stars || 0, this.lastStars),
+        independent_rate: stgEntry.progress?.independent_rate || 1.0,
+      };
+    }
+    // Also unlock dependent stages in local UI manifest
+    for (const s of this.stageManifest?.stages || []) {
+      if (s.unlock_after_stage_id === this.currentStage.stage_id && s.progress?.status === "locked") {
+        s.progress.status = "available";
+      }
+    }
+
+    this.bossPayoffMsg = "太棒了！所有救援任務都完成囉！";
+    this.bossPayoffIsVictory = true;
+    this.sm.setPhase(TOP_PHASES.ENCOUNTER, SUB_PHASES.BOSS_PAYOFF);
+    this.render();
+
+    const beat = this.worldManifest?.mission_dispatch?.[this.currentStage?.dispatch_beat_id];
+    if (beat?.victory_cue?.audio?.asset_id) {
+      this.media.playCue(beat.victory_cue.audio.asset_id, beat.victory_cue.audio.duration_ms || 1200);
+    }
+
+    this._dispatchTimer = setTimeout(() => {
+      this.media.releaseStageAudio();
+      this.bossPayoffMsg = null;
+      this.bossPayoffIsVictory = false;
+      this.sm.setPhase(TOP_PHASES.REWARD_EQUIP, null);
+      this.render();
+    }, 1600);
+  }
+
+  async _handlePuzzleSlotAdvance(nextVariant) {
+    this.currentVariant = nextVariant;
+    await this._preloadVariantAudio(this.currentStage, nextVariant);
+    if (this.checkpoint) {
+      this.checkpoint.boss_frame = {
+        ...(this.checkpoint.boss_frame || {}),
+        slot_id: nextVariant.slot_id,
+        active_variant_id: nextVariant.variant_id,
+        puzzle_state: { board_step_seq: 0 },
+      };
+    }
+    this.puzzleController.mount(
+      this.currentStage,
+      { boss_frame: { puzzle_state: { board_step_seq: 0 } } },
+      nextVariant
+    );
+    this.puzzleController.statusBannerMsg = "第一階段試煉通過！繼續完成下一道謎題！";
+    this.questionReadyTs = performance.now();
+    this.render();
   }
 
   async _refreshSessionStatusOnConflict() {
@@ -1055,6 +1209,8 @@ class WorkspaceApp {
     this.rootEl.querySelector("#btn-back-map")?.addEventListener("pointerup", () => {
       this._clearEncounterTimers();
       this.media.releaseStageAudio();
+      this.pendingResumeStageId = null;
+      this.pendingOverwriteStage = null;
       this.sm.setPhase(TOP_PHASES.STAGE_MAP, null);
       this.render();
     });
@@ -1100,54 +1256,89 @@ class WorkspaceApp {
   }
 
   _renderStageMap(mainEl) {
-    const CHAPTER_TITLES = [
-      "第 1 章・20以內加減",
-      "第 2 章・100以內加減",
-      "第 3 章・九九乘法",
-      "第 4 章・時鐘與平分",
-      "第 5 章・千以內加減",
-      "第 6 章・錢幣與找零",
-      "第 7 章・長度與公分",
-      "第 8 章・乘法兩步驟",
-      "第 9 章・跨整點餘數",
-      "第 10 章・分數與總挑戰",
-    ];
     const stages = [...(this.stageManifest?.stages || [])].sort((a, b) => a.order - b.order);
+    const manifestChapters = Array.isArray(this.stageManifest?.chapters)
+      ? [...this.stageManifest.chapters].sort((a, b) => a.chapter_index - b.chapter_index)
+      : [];
+
     const chapterOf = (stg) => {
       const explicit = Number(stg?.chapter);
-      if (explicit >= 1 && explicit <= 10) return explicit;
-      return Math.max(1, Math.min(10, Math.ceil((Number(stg?.order) || 1) / 5)));
+      if (Number.isInteger(explicit) && explicit >= 1) return explicit;
+      return Math.max(1, Math.ceil((Number(stg?.order) || 1) / 5));
     };
-    const chapters = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [], 8: [], 9: [], 10: [] };
-    for (const stg of stages) {
-      chapters[chapterOf(stg)].push(stg);
-    }
 
-    if (this.activeChapter === null) {
-      const frontierStage = stages.find((s) => {
-        const st = s.progress?.status || "available";
-        return st === "available" || st === "in_progress";
-      });
-      if (frontierStage) {
-        this.activeChapter = chapterOf(frontierStage);
-      } else if (stages.length > 0 && stages.every((s) => s.progress?.status === "cleared")) {
-        this.activeChapter = chapterOf(stages[stages.length - 1]);
-      } else {
-        this.activeChapter = 1;
+    const chaptersByIdx = new Map();
+    const chapterMetaByIdx = new Map();
+
+    if (manifestChapters.length > 0) {
+      for (const ch of manifestChapters) {
+        const idx = Number(ch.chapter_index);
+        if (idx >= 1) {
+          chaptersByIdx.set(idx, []);
+          chapterMetaByIdx.set(idx, ch);
+        }
+      }
+    } else {
+      for (let i = 1; i <= DEFAULT_CHAPTER_TITLES.length; i += 1) {
+        chaptersByIdx.set(i, []);
+        chapterMetaByIdx.set(i, {
+          chapter_index: i,
+          title_zh: DEFAULT_CHAPTER_TITLES[i - 1],
+          title_ivs: DEFAULT_CHAPTER_TITLES[i - 1],
+        });
       }
     }
 
-    const visibleStages = chapters[this.activeChapter] || [];
+    for (const stg of stages) {
+      const chIdx = chapterOf(stg);
+      if (!chaptersByIdx.has(chIdx)) {
+        chaptersByIdx.set(chIdx, []);
+        chapterMetaByIdx.set(chIdx, {
+          chapter_index: chIdx,
+          title_zh: `第 ${chIdx} 章`,
+          title_ivs: `第 ${chIdx} 章`,
+        });
+      }
+      chaptersByIdx.get(chIdx).push(stg);
+    }
+
+    const sortedChapterIndices = [...chaptersByIdx.keys()].sort((a, b) => a - b);
+
+    if (this.activeChapter === null) {
+      const cpStage = this.checkpoint
+        ? stages.find((s) => s.stage_id === this.checkpoint.stage_id)
+        : null;
+      const coreStagesAll = stages.filter((s) => s.stage_track !== "logic_challenge");
+      const frontierCore = coreStagesAll.find((s) => {
+        const st = s.progress?.status || "available";
+        return st === "available" || st === "in_progress";
+      });
+      if (cpStage) {
+        this.activeChapter = chapterOf(cpStage);
+      } else if (frontierCore) {
+        this.activeChapter = chapterOf(frontierCore);
+      } else if (coreStagesAll.length > 0 && coreStagesAll.every((s) => s.progress?.status === "cleared")) {
+        this.activeChapter = chapterOf(coreStagesAll[coreStagesAll.length - 1]);
+      } else {
+        this.activeChapter = sortedChapterIndices[0] || 1;
+      }
+    }
+
+    const visibleStages = chaptersByIdx.get(this.activeChapter) || [];
+    const coreStages = visibleStages.filter((s) => s.stage_track !== "logic_challenge");
+    const logicStages = visibleStages.filter((s) => s.stage_track === "logic_challenge");
+
     const lockerUsed = Number(this.quota?.locker_visits_this_turn || 0) >= 1;
     const isTwilightOrGrace =
       this.quota?.ledger_status === "twilight" || this.quota?.ledger_status === "grace";
+    const parkedStageId = this.checkpoint?.stage_id || null;
 
     mainEl.innerHTML = `
-      <section class="mq-card" data-testid="stage-map">
-        <div class="mq-row" style="justify-content:space-between;margin-bottom:16px;">
-          <div>
-            <div class="mq-pill">${esc(this.worldManifest?.hq_name || "喵喵樹屋基地")}</div>
-            <h1 style="margin:6px 0 0;">選擇救援關卡</h1>
+      <section class="mq-card mq-stage-map-card" data-testid="stage-map">
+        <div class="mq-row" style="justify-content:space-between;margin-bottom:8px;">
+          <div class="mq-row" style="gap:10px;">
+            <span class="mq-pill">${esc(this.worldManifest?.hq_name || "喵喵樹屋基地")}</span>
+            <h1 style="margin:0;font-size:1.3rem;">選擇救援關卡</h1>
           </div>
           <button
             type="button"
@@ -1161,13 +1352,15 @@ class WorkspaceApp {
         </div>
 
         <div class="mq-chapter-tabs" role="tablist" aria-label="救援章節分頁">
-          ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+          ${sortedChapterIndices
             .map((ch) => {
-              const chStages = chapters[ch] || [];
-              const clearedCount = chStages.filter(
+              const chStages = chaptersByIdx.get(ch) || [];
+              const chCoreStages = chStages.filter((s) => s.stage_track !== "logic_challenge");
+              const clearedCount = chCoreStages.filter(
                 (s) => s.progress?.status === "cleared"
               ).length;
               const selected = this.activeChapter === ch;
+              const chMeta = chapterMetaByIdx.get(ch) || {};
               return `
                 <button
                   type="button"
@@ -1177,8 +1370,8 @@ class WorkspaceApp {
                   data-chapter-tab="${ch}"
                   data-testid="chapter-tab-${ch}"
                 >
-                  <span>${esc(CHAPTER_TITLES[ch - 1])}</span>
-                  <span style="font-size:0.82rem;opacity:0.9;">${clearedCount}/${chStages.length} 關</span>
+                  <span>${esc(chMeta.title_zh || `第 ${ch} 章`)}</span>
+                  <span style="font-size:0.82rem;opacity:0.9;">${clearedCount}/${chCoreStages.length} 關</span>
                 </button>
               `;
             })
@@ -1186,17 +1379,19 @@ class WorkspaceApp {
         </div>
 
         <div class="mq-stage-grid">
-          ${visibleStages
+          ${coreStages
             .map((stg) => {
               const status = stg.progress?.status || "available";
               const stars = Number(stg.progress?.stars || 0);
               const locked = status === "locked";
-              const disabled = locked || isTwilightOrGrace;
+              const isParked = parkedStageId === stg.stage_id;
+              const disabled = locked || (isTwilightOrGrace && !isParked);
               const starText = "★".repeat(stars) + "☆".repeat(Math.max(0, 3 - stars));
               return `
                 <article
-                  class="mq-stage-card"
+                  class="mq-stage-card ${isParked ? "is-parked" : ""}"
                   data-status="${esc(status)}"
+                  data-has-checkpoint="${isParked ? "true" : "false"}"
                   data-stage-id="${esc(stg.stage_id)}"
                   data-testid="stage-card-${esc(stg.stage_id)}"
                 >
@@ -1206,7 +1401,7 @@ class WorkspaceApp {
                       <span class="mq-stars">${esc(starText)}</span>
                     </div>
                     <div class="mq-stage-title-row">
-                      <h2 style="margin:0;font-size:1.05rem;line-height:1.35;min-width:0;overflow-wrap:anywhere;">${esc(stg.title_zh)}</h2>
+                      <h2 style="margin:0;font-size:1.02rem;line-height:1.3;min-width:0;overflow-wrap:anywhere;">${esc(stg.title_zh)}</h2>
                       <div class="mq-stage-zh zh-vertical" data-testid="stage-zh-${esc(stg.stage_id)}">${formatVerticalZhHtml(stg.title_ivs || stg.title_zh)}</div>
                     </div>
                   </div>
@@ -1220,8 +1415,10 @@ class WorkspaceApp {
                     ${
                       locked
                         ? "尚未解鎖"
-                        : isTwilightOrGrace
+                        : isTwilightOrGrace && !isParked
                         ? "黃昏時間禁止開新關"
+                        : isParked
+                        ? "繼續上次進度"
                         : status === "cleared"
                         ? "再挑戰一次"
                         : "出發救援！"
@@ -1232,7 +1429,133 @@ class WorkspaceApp {
             })
             .join("")}
         </div>
+
+        ${
+          logicStages.length > 0
+            ? `
+          <div class="mq-logic-stage-band" data-testid="logic-stage-band">
+            ${logicStages
+              .map((stg) => {
+                const status = stg.progress?.status || "available";
+                const stars = Number(stg.progress?.stars || 0);
+                const locked = status === "locked";
+                const isParked = parkedStageId === stg.stage_id;
+                const disabled = locked || (isTwilightOrGrace && !isParked);
+                const starText = "★".repeat(stars) + "☆".repeat(Math.max(0, 3 - stars));
+                const showResumeBar = isParked && this.pendingResumeStageId === stg.stage_id;
+                const prereqStage = stg.unlock_after_stage_id
+                  ? stages.find((s) => s.stage_id === stg.unlock_after_stage_id)
+                  : null;
+                const lockedLabel = prereqStage
+                  ? `先完成第 ${prereqStage.order} 關解鎖`
+                  : "尚未解鎖";
+
+                return `
+                  <article
+                    class="mq-logic-card ${isParked ? "is-parked" : ""}"
+                    data-status="${esc(status)}"
+                    data-has-checkpoint="${isParked ? "true" : "false"}"
+                    data-stage-id="${esc(stg.stage_id)}"
+                    data-testid="stage-card-${esc(stg.stage_id)}"
+                  >
+                    <div class="mq-logic-card-info">
+                      <span class="mq-pill" style="background:#E6DDF7;border-color:#B195E2;color:#4B2E83;">
+                        邏輯挑戰
+                      </span>
+                      ${
+                        isParked
+                          ? `<span class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;" data-testid="parked-checkpoint-badge">進行中盤面</span>`
+                          : ""
+                      }
+                      <div style="min-width:0;">
+                        <div style="font-weight:900;font-size:1.05rem;">${esc(stg.title_zh)}</div>
+                        <div style="font-size:0.85rem;color:var(--ink-muted);font-weight:700;">
+                          平行推理挑戰 · ${esc(starText)}
+                        </div>
+                      </div>
+                      <div class="mq-logic-zh zh-vertical" data-testid="stage-zh-${esc(stg.stage_id)}">
+                        ${formatVerticalZhHtml(stg.title_ivs || stg.title_zh)}
+                      </div>
+                    </div>
+
+                    ${
+                      showResumeBar
+                        ? `
+                      <div class="mq-logic-resume-bar" data-testid="logic-resume-bar">
+                        <button
+                          type="button"
+                          class="mq-btn mq-btn-green"
+                          data-resume-continue="${esc(stg.stage_id)}"
+                          data-testid="btn-resume-continue"
+                        >
+                          繼續上次盤面
+                        </button>
+                        <button
+                          type="button"
+                          class="mq-btn mq-btn-secondary"
+                          data-resume-restart="${esc(stg.stage_id)}"
+                          data-testid="btn-resume-restart"
+                          ${isTwilightOrGrace ? "disabled" : ""}
+                        >
+                          重新開始這盤
+                        </button>
+                      </div>
+                    `
+                        : `
+                      <button
+                        type="button"
+                        class="mq-btn ${locked ? "mq-btn-secondary" : "mq-btn-blue"}"
+                        data-start-stage="${esc(stg.stage_id)}"
+                        data-testid="btn-start-${esc(stg.stage_id)}"
+                        ${disabled ? "disabled" : ""}
+                      >
+                        ${
+                          locked
+                            ? esc(lockedLabel)
+                            : isTwilightOrGrace && !isParked
+                            ? "黃昏時間禁止開新關"
+                            : isParked
+                            ? "繼續上次挑戰"
+                            : status === "cleared"
+                            ? "再挑戰一次"
+                            : "開始邏輯挑戰"
+                        }
+                      </button>
+                    `
+                    }
+                  </article>
+                `;
+              })
+              .join("")}
+          </div>
+        `
+            : ""
+        }
       </section>
+
+      ${
+        this.pendingOverwriteStage
+          ? `
+        <div class="mq-modal-backdrop" data-testid="checkpoint-overwrite-modal" role="dialog" aria-modal="true">
+          <div class="mq-card mq-overwrite-modal">
+            <div class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;">進度提醒</div>
+            <h2 style="margin:0;">目前還有未完的挑戰盤面，開新關卡會蓋掉舊進度喔！</h2>
+            <p style="margin:0;color:var(--ink-muted);font-weight:700;">
+              確定要改玩「${esc(this.pendingOverwriteStage.title_zh)}」嗎？
+            </p>
+            <div class="mq-row" style="justify-content:flex-end;">
+              <button type="button" id="btn-cancel-overwrite" class="mq-btn mq-btn-secondary" data-testid="btn-cancel-overwrite">
+                先不換關
+              </button>
+              <button type="button" id="btn-confirm-overwrite" class="mq-btn mq-btn-primary" data-testid="btn-confirm-overwrite">
+                確定開新關卡
+              </button>
+            </div>
+          </div>
+        </div>
+      `
+          : ""
+      }
     `;
 
     mainEl.querySelector("#btn-open-locker")?.addEventListener("pointerup", () => {
@@ -1242,8 +1565,9 @@ class WorkspaceApp {
     mainEl.querySelectorAll("[data-chapter-tab]").forEach((tabBtn) => {
       tabBtn.addEventListener("pointerup", () => {
         const nextCh = Number(tabBtn.dataset.chapterTab);
-        if (nextCh >= 1 && nextCh <= 10 && nextCh !== this.activeChapter) {
+        if (chaptersByIdx.has(nextCh) && nextCh !== this.activeChapter) {
           this.activeChapter = nextCh;
+          this.pendingResumeStageId = null;
           this.render();
         }
       });
@@ -1253,10 +1577,65 @@ class WorkspaceApp {
       btn.addEventListener("pointerup", () => {
         const stgId = btn.dataset.startStage;
         const stage = visibleStages.find((s) => s.stage_id === stgId);
-        if (stage && stage.progress?.status !== "locked" && !isTwilightOrGrace) {
-          this._startStageEncounter(stage);
+        if (!stage || stage.progress?.status === "locked") return;
+
+        const isParked = parkedStageId === stage.stage_id;
+        if (isTwilightOrGrace && !isParked) return;
+
+        if (isParked) {
+          if (stage.stage_track === "logic_challenge") {
+            this.pendingResumeStageId = stage.stage_id;
+            this.pendingOverwriteStage = null;
+            this.render();
+          } else {
+            this._startStageEncounter(stage, { resume: true });
+          }
+          return;
+        }
+
+        if (this.checkpoint && this.checkpoint.stage_id !== stage.stage_id) {
+          this.pendingOverwriteStage = stage;
+          this.pendingResumeStageId = null;
+          this.render();
+          return;
+        }
+
+        this._startStageEncounter(stage, { resume: false });
+      });
+    });
+
+    mainEl.querySelectorAll("[data-resume-continue]").forEach((btn) => {
+      btn.addEventListener("pointerup", () => {
+        const stgId = btn.dataset.resumeContinue;
+        const stage = visibleStages.find((s) => s.stage_id === stgId);
+        if (stage) {
+          this._startStageEncounter(stage, { resume: true });
         }
       });
+    });
+
+    mainEl.querySelectorAll("[data-resume-restart]").forEach((btn) => {
+      btn.addEventListener("pointerup", () => {
+        if (isTwilightOrGrace) return;
+        const stgId = btn.dataset.resumeRestart;
+        const stage = visibleStages.find((s) => s.stage_id === stgId);
+        if (stage) {
+          this._startStageEncounter(stage, { resume: false });
+        }
+      });
+    });
+
+    mainEl.querySelector("#btn-cancel-overwrite")?.addEventListener("pointerup", () => {
+      this.pendingOverwriteStage = null;
+      this.render();
+    });
+
+    mainEl.querySelector("#btn-confirm-overwrite")?.addEventListener("pointerup", () => {
+      const targetStage = this.pendingOverwriteStage;
+      this.pendingOverwriteStage = null;
+      if (targetStage) {
+        this._startStageEncounter(targetStage, { resume: false });
+      }
     });
   }
 
@@ -1313,6 +1692,14 @@ class WorkspaceApp {
         });
         return;
       }
+    }
+
+    if (STATEFUL_PUZZLE_TYPES.has(this.currentVariant?.interaction_type)) {
+      mainEl.innerHTML = `<div id="rule-puzzle-slot"></div>`;
+      this.puzzleController.render(mainEl.querySelector("#rule-puzzle-slot"), {
+        worldManifest: this.worldManifest || {},
+      });
+      return;
     }
 
     mainEl.innerHTML = `

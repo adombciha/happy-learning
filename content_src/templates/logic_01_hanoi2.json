@@ -1,0 +1,890 @@
+{
+  "template_id": "logic_01_hanoi2",
+  "pool_id": "pool_logic_01_01",
+  "concept_id": "logic_hanoi_2disk",
+  "interaction_type": "tower_hanoi_v1",
+  "variants": [
+    {
+      "variant_id": "v_logic_01_hanoi2_001",
+      "pool_id": "pool_logic_01_01",
+      "active": true,
+      "story_panels": [],
+      "payload": {
+        "disk_count": 2,
+        "start_peg": 0,
+        "goal_peg": 2,
+        "initial_pegs": [
+          [
+            2,
+            1
+          ],
+          [],
+          []
+        ],
+        "optimal_steps": 3,
+        "milestone_thresholds": [],
+        "rule_badge_ids": [
+          "badge_big_on_small",
+          "badge_top_only"
+        ],
+        "rule_check_templates": [
+          {
+            "check_id": "chk_big_on_small",
+            "rule_id": "RULE_BIG_ON_SMALL",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_big_on_small",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which stack follows the size rule?",
+                "zh_tw": {
+                  "plain": "哪個疊法才對呢？",
+                  "ivs": "哪個疊法才對呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_valid",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "bottom": 2,
+                  "top": 1
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_invalid",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "bottom": 1,
+                  "top": 2
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_top_only",
+            "rule_id": "RULE_TOP_ONLY",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_top_only",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which ring can we take first?",
+                "zh_tw": {
+                  "plain": "我們能拿哪個圓盤呢？",
+                  "ivs": "我們能拿哪個圓盤呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_top",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "stack": [
+                    2,
+                    1
+                  ],
+                  "pick": "top"
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_bottom",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "stack": [
+                    2,
+                    1
+                  ],
+                  "pick": "bottom"
+                },
+                "is_correct": false
+              }
+            ]
+          }
+        ],
+        "onboarding_cues": [
+          {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_onboard_hanoi_01",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Smaller rings always go on top.",
+              "zh_tw": {
+                "plain": "小的永遠疊在大的上",
+                "ivs": "小的永遠疊在大的上"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          },
+          {
+            "cue_role": "prompt",
+            "audio": {
+              "asset_id": "aud_onboard_hanoi_02",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Tap a pole to move the top ring.",
+              "zh_tw": {
+                "plain": "點柱子搬最上面圓盤",
+                "ivs": "點柱子搬最上面圓盤"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        ]
+      }
+    },
+    {
+      "variant_id": "v_logic_01_hanoi2_002",
+      "pool_id": "pool_logic_01_01",
+      "active": true,
+      "story_panels": [],
+      "payload": {
+        "disk_count": 2,
+        "start_peg": 0,
+        "goal_peg": 1,
+        "initial_pegs": [
+          [
+            2,
+            1
+          ],
+          [],
+          []
+        ],
+        "optimal_steps": 3,
+        "milestone_thresholds": [],
+        "rule_badge_ids": [
+          "badge_big_on_small",
+          "badge_top_only"
+        ],
+        "rule_check_templates": [
+          {
+            "check_id": "chk_big_on_small",
+            "rule_id": "RULE_BIG_ON_SMALL",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_big_on_small",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which stack follows the size rule?",
+                "zh_tw": {
+                  "plain": "哪個疊法才對呢？",
+                  "ivs": "哪個疊法才對呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_valid",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "bottom": 2,
+                  "top": 1
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_invalid",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "bottom": 1,
+                  "top": 2
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_top_only",
+            "rule_id": "RULE_TOP_ONLY",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_top_only",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which ring can we take first?",
+                "zh_tw": {
+                  "plain": "我們能拿哪個圓盤呢？",
+                  "ivs": "我們能拿哪個圓盤呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_top",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "stack": [
+                    2,
+                    1
+                  ],
+                  "pick": "top"
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_bottom",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "stack": [
+                    2,
+                    1
+                  ],
+                  "pick": "bottom"
+                },
+                "is_correct": false
+              }
+            ]
+          }
+        ],
+        "onboarding_cues": [
+          {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_onboard_hanoi_01",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Smaller rings always go on top.",
+              "zh_tw": {
+                "plain": "小的永遠疊在大的上",
+                "ivs": "小的永遠疊在大的上"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          },
+          {
+            "cue_role": "prompt",
+            "audio": {
+              "asset_id": "aud_onboard_hanoi_02",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Tap a pole to move the top ring.",
+              "zh_tw": {
+                "plain": "點柱子搬最上面圓盤",
+                "ivs": "點柱子搬最上面圓盤"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        ]
+      }
+    },
+    {
+      "variant_id": "v_logic_01_hanoi2_003",
+      "pool_id": "pool_logic_01_01",
+      "active": true,
+      "story_panels": [],
+      "payload": {
+        "disk_count": 2,
+        "start_peg": 1,
+        "goal_peg": 2,
+        "initial_pegs": [
+          [],
+          [
+            2,
+            1
+          ],
+          []
+        ],
+        "optimal_steps": 3,
+        "milestone_thresholds": [],
+        "rule_badge_ids": [
+          "badge_big_on_small",
+          "badge_top_only"
+        ],
+        "rule_check_templates": [
+          {
+            "check_id": "chk_big_on_small",
+            "rule_id": "RULE_BIG_ON_SMALL",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_big_on_small",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which stack follows the size rule?",
+                "zh_tw": {
+                  "plain": "哪個疊法才對呢？",
+                  "ivs": "哪個疊法才對呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_valid",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "bottom": 2,
+                  "top": 1
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_invalid",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "bottom": 1,
+                  "top": 2
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_top_only",
+            "rule_id": "RULE_TOP_ONLY",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_top_only",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which ring can we take first?",
+                "zh_tw": {
+                  "plain": "我們能拿哪個圓盤呢？",
+                  "ivs": "我們能拿哪個圓盤呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_top",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "stack": [
+                    2,
+                    1
+                  ],
+                  "pick": "top"
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_bottom",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "stack": [
+                    2,
+                    1
+                  ],
+                  "pick": "bottom"
+                },
+                "is_correct": false
+              }
+            ]
+          }
+        ],
+        "onboarding_cues": [
+          {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_onboard_hanoi_01",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Smaller rings always go on top.",
+              "zh_tw": {
+                "plain": "小的永遠疊在大的上",
+                "ivs": "小的永遠疊在大的上"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          },
+          {
+            "cue_role": "prompt",
+            "audio": {
+              "asset_id": "aud_onboard_hanoi_02",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Tap a pole to move the top ring.",
+              "zh_tw": {
+                "plain": "點柱子搬最上面圓盤",
+                "ivs": "點柱子搬最上面圓盤"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        ]
+      }
+    },
+    {
+      "variant_id": "v_logic_01_hanoi2_004",
+      "pool_id": "pool_logic_01_01",
+      "active": true,
+      "story_panels": [],
+      "payload": {
+        "disk_count": 2,
+        "start_peg": 1,
+        "goal_peg": 0,
+        "initial_pegs": [
+          [],
+          [
+            2,
+            1
+          ],
+          []
+        ],
+        "optimal_steps": 3,
+        "milestone_thresholds": [],
+        "rule_badge_ids": [
+          "badge_big_on_small",
+          "badge_top_only"
+        ],
+        "rule_check_templates": [
+          {
+            "check_id": "chk_big_on_small",
+            "rule_id": "RULE_BIG_ON_SMALL",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_big_on_small",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which stack follows the size rule?",
+                "zh_tw": {
+                  "plain": "哪個疊法才對呢？",
+                  "ivs": "哪個疊法才對呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_valid",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "bottom": 2,
+                  "top": 1
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_invalid",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "bottom": 1,
+                  "top": 2
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_top_only",
+            "rule_id": "RULE_TOP_ONLY",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_top_only",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which ring can we take first?",
+                "zh_tw": {
+                  "plain": "我們能拿哪個圓盤呢？",
+                  "ivs": "我們能拿哪個圓盤呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_top",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "stack": [
+                    2,
+                    1
+                  ],
+                  "pick": "top"
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_bottom",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "stack": [
+                    2,
+                    1
+                  ],
+                  "pick": "bottom"
+                },
+                "is_correct": false
+              }
+            ]
+          }
+        ],
+        "onboarding_cues": [
+          {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_onboard_hanoi_01",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Smaller rings always go on top.",
+              "zh_tw": {
+                "plain": "小的永遠疊在大的上",
+                "ivs": "小的永遠疊在大的上"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          },
+          {
+            "cue_role": "prompt",
+            "audio": {
+              "asset_id": "aud_onboard_hanoi_02",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Tap a pole to move the top ring.",
+              "zh_tw": {
+                "plain": "點柱子搬最上面圓盤",
+                "ivs": "點柱子搬最上面圓盤"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        ]
+      }
+    },
+    {
+      "variant_id": "v_logic_01_hanoi2_005",
+      "pool_id": "pool_logic_01_01",
+      "active": true,
+      "story_panels": [],
+      "payload": {
+        "disk_count": 2,
+        "start_peg": 2,
+        "goal_peg": 0,
+        "initial_pegs": [
+          [],
+          [],
+          [
+            2,
+            1
+          ]
+        ],
+        "optimal_steps": 3,
+        "milestone_thresholds": [],
+        "rule_badge_ids": [
+          "badge_big_on_small",
+          "badge_top_only"
+        ],
+        "rule_check_templates": [
+          {
+            "check_id": "chk_big_on_small",
+            "rule_id": "RULE_BIG_ON_SMALL",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_big_on_small",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which stack follows the size rule?",
+                "zh_tw": {
+                  "plain": "哪個疊法才對呢？",
+                  "ivs": "哪個疊法才對呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_valid",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "bottom": 2,
+                  "top": 1
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_invalid",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "bottom": 1,
+                  "top": 2
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_top_only",
+            "rule_id": "RULE_TOP_ONLY",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_top_only",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which ring can we take first?",
+                "zh_tw": {
+                  "plain": "我們能拿哪個圓盤呢？",
+                  "ivs": "我們能拿哪個圓盤呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_top",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "stack": [
+                    2,
+                    1
+                  ],
+                  "pick": "top"
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_bottom",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "stack": [
+                    2,
+                    1
+                  ],
+                  "pick": "bottom"
+                },
+                "is_correct": false
+              }
+            ]
+          }
+        ],
+        "onboarding_cues": [
+          {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_onboard_hanoi_01",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Smaller rings always go on top.",
+              "zh_tw": {
+                "plain": "小的永遠疊在大的上",
+                "ivs": "小的永遠疊在大的上"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          },
+          {
+            "cue_role": "prompt",
+            "audio": {
+              "asset_id": "aud_onboard_hanoi_02",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Tap a pole to move the top ring.",
+              "zh_tw": {
+                "plain": "點柱子搬最上面圓盤",
+                "ivs": "點柱子搬最上面圓盤"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        ]
+      }
+    },
+    {
+      "variant_id": "v_logic_01_hanoi2_006",
+      "pool_id": "pool_logic_01_01",
+      "active": true,
+      "story_panels": [],
+      "payload": {
+        "disk_count": 2,
+        "start_peg": 2,
+        "goal_peg": 1,
+        "initial_pegs": [
+          [],
+          [],
+          [
+            2,
+            1
+          ]
+        ],
+        "optimal_steps": 3,
+        "milestone_thresholds": [],
+        "rule_badge_ids": [
+          "badge_big_on_small",
+          "badge_top_only"
+        ],
+        "rule_check_templates": [
+          {
+            "check_id": "chk_big_on_small",
+            "rule_id": "RULE_BIG_ON_SMALL",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_big_on_small",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which stack follows the size rule?",
+                "zh_tw": {
+                  "plain": "哪個疊法才對呢？",
+                  "ivs": "哪個疊法才對呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_valid",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "bottom": 2,
+                  "top": 1
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_invalid",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "bottom": 1,
+                  "top": 2
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_top_only",
+            "rule_id": "RULE_TOP_ONLY",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_top_only",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which ring can we take first?",
+                "zh_tw": {
+                  "plain": "我們能拿哪個圓盤呢？",
+                  "ivs": "我們能拿哪個圓盤呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_top",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "stack": [
+                    2,
+                    1
+                  ],
+                  "pick": "top"
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_bottom",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "stack": [
+                    2,
+                    1
+                  ],
+                  "pick": "bottom"
+                },
+                "is_correct": false
+              }
+            ]
+          }
+        ],
+        "onboarding_cues": [
+          {
+            "cue_role": "narration",
+            "audio": {
+              "asset_id": "aud_onboard_hanoi_01",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Smaller rings always go on top.",
+              "zh_tw": {
+                "plain": "小的永遠疊在大的上",
+                "ivs": "小的永遠疊在大的上"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          },
+          {
+            "cue_role": "prompt",
+            "audio": {
+              "asset_id": "aud_onboard_hanoi_02",
+              "locale": "en-US",
+              "duration_ms": 0
+            },
+            "transcript": {
+              "en": "Tap a pole to move the top ring.",
+              "zh_tw": {
+                "plain": "點柱子搬最上面圓盤",
+                "ivs": "點柱子搬最上面圓盤"
+              }
+            },
+            "zh_display_mode": "ivs_required"
+          }
+        ]
+      }
+    }
+  ]
+}

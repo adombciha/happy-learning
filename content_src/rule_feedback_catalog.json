@@ -1,0 +1,162 @@
+{
+  "RULE_BIG_ON_SMALL": {
+    "rule_id": "RULE_BIG_ON_SMALL",
+    "rule_badge_id": "badge_big_on_small",
+    "cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_rule_big_on_small",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Smaller goes on top.",
+        "zh_tw": {
+          "plain": "大的不能壓小的",
+          "ivs": "大的不能壓小的"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "RULE_TOP_ONLY": {
+    "rule_id": "RULE_TOP_ONLY",
+    "rule_badge_id": "badge_top_only",
+    "cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_rule_top_only",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Take the top ring.",
+        "zh_tw": {
+          "plain": "只能拿最上面的",
+          "ivs": "只能拿最上面的"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "RULE_ROW_DUP": {
+    "rule_id": "RULE_ROW_DUP",
+    "rule_badge_id": "badge_row_dup",
+    "cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_rule_row_dup",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Same item in this row.",
+        "zh_tw": {
+          "plain": "這橫行有重複了",
+          "ivs": "這橫行\udb40\udde1有重\udb40\udde1複了"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "RULE_COL_DUP": {
+    "rule_id": "RULE_COL_DUP",
+    "rule_badge_id": "badge_col_dup",
+    "cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_rule_col_dup",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Same item in column.",
+        "zh_tw": {
+          "plain": "這直行有重複了",
+          "ivs": "這直行\udb40\udde1有重\udb40\udde1複了"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "RULE_BOX_DUP": {
+    "rule_id": "RULE_BOX_DUP",
+    "rule_badge_id": "badge_box_dup",
+    "cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_rule_box_dup",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Same item in box.",
+        "zh_tw": {
+          "plain": "小宮格有重複了",
+          "ivs": "小宮格有重\udb40\udde1複了"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "RULE_CELL_BLOCKED": {
+    "rule_id": "RULE_CELL_BLOCKED",
+    "rule_badge_id": "badge_cell_blocked",
+    "cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_rule_cell_blocked",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Blocked rock cell.",
+        "zh_tw": {
+          "plain": "石頭格不能放喔",
+          "ivs": "石頭格不能放喔"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "RULE_GIVEN_LOCKED": {
+    "rule_id": "RULE_GIVEN_LOCKED",
+    "rule_badge_id": "badge_given_locked",
+    "cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_rule_given_locked",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Locked clue cell.",
+        "zh_tw": {
+          "plain": "這格鎖住不能改",
+          "ivs": "這格鎖住不能改"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "RULE_DEAD_END": {
+    "rule_id": "RULE_DEAD_END",
+    "rule_badge_id": "badge_dead_end",
+    "cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_rule_dead_end",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Stuck, step back once.",
+        "zh_tw": {
+          "plain": "卡住了退一步試",
+          "ivs": "卡住了退一步試"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  }
+}

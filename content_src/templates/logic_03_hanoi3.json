@@ -1,0 +1,698 @@
+{
+  "template_id": "logic_03_hanoi3",
+  "pool_id": "pool_logic_03_01",
+  "concept_id": "logic_hanoi_3disk",
+  "interaction_type": "tower_hanoi_v1",
+  "variants": [
+    {
+      "variant_id": "v_logic_03_hanoi3_001",
+      "pool_id": "pool_logic_03_01",
+      "active": true,
+      "story_panels": [],
+      "payload": {
+        "disk_count": 3,
+        "start_peg": 0,
+        "goal_peg": 2,
+        "initial_pegs": [
+          [
+            3,
+            2,
+            1
+          ],
+          [],
+          []
+        ],
+        "optimal_steps": 7,
+        "milestone_thresholds": [],
+        "rule_badge_ids": [
+          "badge_big_on_small",
+          "badge_top_only"
+        ],
+        "rule_check_templates": [
+          {
+            "check_id": "chk_big_on_small",
+            "rule_id": "RULE_BIG_ON_SMALL",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_big_on_small",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which stack follows the size rule?",
+                "zh_tw": {
+                  "plain": "哪個疊法才對呢？",
+                  "ivs": "哪個疊法才對呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_valid",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "bottom": 3,
+                  "top": 1
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_invalid",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "bottom": 1,
+                  "top": 3
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_top_only",
+            "rule_id": "RULE_TOP_ONLY",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_top_only",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which ring can we take first?",
+                "zh_tw": {
+                  "plain": "我們能拿哪個圓盤呢？",
+                  "ivs": "我們能拿哪個圓盤呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_top",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "stack": [
+                    3,
+                    1
+                  ],
+                  "pick": "top"
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_bottom",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "stack": [
+                    3,
+                    1
+                  ],
+                  "pick": "bottom"
+                },
+                "is_correct": false
+              }
+            ]
+          }
+        ],
+        "onboarding_cues": []
+      }
+    },
+    {
+      "variant_id": "v_logic_03_hanoi3_002",
+      "pool_id": "pool_logic_03_01",
+      "active": true,
+      "story_panels": [],
+      "payload": {
+        "disk_count": 3,
+        "start_peg": 0,
+        "goal_peg": 1,
+        "initial_pegs": [
+          [
+            3,
+            2,
+            1
+          ],
+          [],
+          []
+        ],
+        "optimal_steps": 7,
+        "milestone_thresholds": [],
+        "rule_badge_ids": [
+          "badge_big_on_small",
+          "badge_top_only"
+        ],
+        "rule_check_templates": [
+          {
+            "check_id": "chk_big_on_small",
+            "rule_id": "RULE_BIG_ON_SMALL",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_big_on_small",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which stack follows the size rule?",
+                "zh_tw": {
+                  "plain": "哪個疊法才對呢？",
+                  "ivs": "哪個疊法才對呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_valid",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "bottom": 3,
+                  "top": 1
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_invalid",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "bottom": 1,
+                  "top": 3
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_top_only",
+            "rule_id": "RULE_TOP_ONLY",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_top_only",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which ring can we take first?",
+                "zh_tw": {
+                  "plain": "我們能拿哪個圓盤呢？",
+                  "ivs": "我們能拿哪個圓盤呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_top",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "stack": [
+                    3,
+                    1
+                  ],
+                  "pick": "top"
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_bottom",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "stack": [
+                    3,
+                    1
+                  ],
+                  "pick": "bottom"
+                },
+                "is_correct": false
+              }
+            ]
+          }
+        ],
+        "onboarding_cues": []
+      }
+    },
+    {
+      "variant_id": "v_logic_03_hanoi3_003",
+      "pool_id": "pool_logic_03_01",
+      "active": true,
+      "story_panels": [],
+      "payload": {
+        "disk_count": 3,
+        "start_peg": 1,
+        "goal_peg": 2,
+        "initial_pegs": [
+          [],
+          [
+            3,
+            2,
+            1
+          ],
+          []
+        ],
+        "optimal_steps": 7,
+        "milestone_thresholds": [],
+        "rule_badge_ids": [
+          "badge_big_on_small",
+          "badge_top_only"
+        ],
+        "rule_check_templates": [
+          {
+            "check_id": "chk_big_on_small",
+            "rule_id": "RULE_BIG_ON_SMALL",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_big_on_small",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which stack follows the size rule?",
+                "zh_tw": {
+                  "plain": "哪個疊法才對呢？",
+                  "ivs": "哪個疊法才對呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_valid",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "bottom": 3,
+                  "top": 1
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_invalid",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "bottom": 1,
+                  "top": 3
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_top_only",
+            "rule_id": "RULE_TOP_ONLY",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_top_only",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which ring can we take first?",
+                "zh_tw": {
+                  "plain": "我們能拿哪個圓盤呢？",
+                  "ivs": "我們能拿哪個圓盤呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_top",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "stack": [
+                    3,
+                    1
+                  ],
+                  "pick": "top"
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_bottom",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "stack": [
+                    3,
+                    1
+                  ],
+                  "pick": "bottom"
+                },
+                "is_correct": false
+              }
+            ]
+          }
+        ],
+        "onboarding_cues": []
+      }
+    },
+    {
+      "variant_id": "v_logic_03_hanoi3_004",
+      "pool_id": "pool_logic_03_01",
+      "active": true,
+      "story_panels": [],
+      "payload": {
+        "disk_count": 3,
+        "start_peg": 1,
+        "goal_peg": 0,
+        "initial_pegs": [
+          [],
+          [
+            3,
+            2,
+            1
+          ],
+          []
+        ],
+        "optimal_steps": 7,
+        "milestone_thresholds": [],
+        "rule_badge_ids": [
+          "badge_big_on_small",
+          "badge_top_only"
+        ],
+        "rule_check_templates": [
+          {
+            "check_id": "chk_big_on_small",
+            "rule_id": "RULE_BIG_ON_SMALL",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_big_on_small",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which stack follows the size rule?",
+                "zh_tw": {
+                  "plain": "哪個疊法才對呢？",
+                  "ivs": "哪個疊法才對呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_valid",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "bottom": 3,
+                  "top": 1
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_invalid",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "bottom": 1,
+                  "top": 3
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_top_only",
+            "rule_id": "RULE_TOP_ONLY",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_top_only",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which ring can we take first?",
+                "zh_tw": {
+                  "plain": "我們能拿哪個圓盤呢？",
+                  "ivs": "我們能拿哪個圓盤呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_top",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "stack": [
+                    3,
+                    1
+                  ],
+                  "pick": "top"
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_bottom",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "stack": [
+                    3,
+                    1
+                  ],
+                  "pick": "bottom"
+                },
+                "is_correct": false
+              }
+            ]
+          }
+        ],
+        "onboarding_cues": []
+      }
+    },
+    {
+      "variant_id": "v_logic_03_hanoi3_005",
+      "pool_id": "pool_logic_03_01",
+      "active": true,
+      "story_panels": [],
+      "payload": {
+        "disk_count": 3,
+        "start_peg": 2,
+        "goal_peg": 0,
+        "initial_pegs": [
+          [],
+          [],
+          [
+            3,
+            2,
+            1
+          ]
+        ],
+        "optimal_steps": 7,
+        "milestone_thresholds": [],
+        "rule_badge_ids": [
+          "badge_big_on_small",
+          "badge_top_only"
+        ],
+        "rule_check_templates": [
+          {
+            "check_id": "chk_big_on_small",
+            "rule_id": "RULE_BIG_ON_SMALL",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_big_on_small",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which stack follows the size rule?",
+                "zh_tw": {
+                  "plain": "哪個疊法才對呢？",
+                  "ivs": "哪個疊法才對呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_valid",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "bottom": 3,
+                  "top": 1
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_invalid",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "bottom": 1,
+                  "top": 3
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_top_only",
+            "rule_id": "RULE_TOP_ONLY",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_top_only",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which ring can we take first?",
+                "zh_tw": {
+                  "plain": "我們能拿哪個圓盤呢？",
+                  "ivs": "我們能拿哪個圓盤呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_top",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "stack": [
+                    3,
+                    1
+                  ],
+                  "pick": "top"
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_bottom",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "stack": [
+                    3,
+                    1
+                  ],
+                  "pick": "bottom"
+                },
+                "is_correct": false
+              }
+            ]
+          }
+        ],
+        "onboarding_cues": []
+      }
+    },
+    {
+      "variant_id": "v_logic_03_hanoi3_006",
+      "pool_id": "pool_logic_03_01",
+      "active": true,
+      "story_panels": [],
+      "payload": {
+        "disk_count": 3,
+        "start_peg": 2,
+        "goal_peg": 1,
+        "initial_pegs": [
+          [],
+          [],
+          [
+            3,
+            2,
+            1
+          ]
+        ],
+        "optimal_steps": 7,
+        "milestone_thresholds": [],
+        "rule_badge_ids": [
+          "badge_big_on_small",
+          "badge_top_only"
+        ],
+        "rule_check_templates": [
+          {
+            "check_id": "chk_big_on_small",
+            "rule_id": "RULE_BIG_ON_SMALL",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_big_on_small",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which stack follows the size rule?",
+                "zh_tw": {
+                  "plain": "哪個疊法才對呢？",
+                  "ivs": "哪個疊法才對呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_valid",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "bottom": 3,
+                  "top": 1
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_invalid",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "bottom": 1,
+                  "top": 3
+                },
+                "is_correct": false
+              }
+            ]
+          },
+          {
+            "check_id": "chk_top_only",
+            "rule_id": "RULE_TOP_ONLY",
+            "prompt_cue": {
+              "cue_role": "prompt",
+              "audio": {
+                "asset_id": "aud_chk_top_only",
+                "locale": "en-US",
+                "duration_ms": 0
+              },
+              "transcript": {
+                "en": "Which ring can we take first?",
+                "zh_tw": {
+                  "plain": "我們能拿哪個圓盤呢？",
+                  "ivs": "我們能拿哪個圓盤呢？"
+                }
+              },
+              "zh_display_mode": "ivs_required"
+            },
+            "options": [
+              {
+                "option_id": "opt_top",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "stack": [
+                    3,
+                    1
+                  ],
+                  "pick": "top"
+                },
+                "is_correct": true
+              },
+              {
+                "option_id": "opt_bottom",
+                "visual_kind": "hanoi_pair",
+                "visual_payload": {
+                  "stack": [
+                    3,
+                    1
+                  ],
+                  "pick": "bottom"
+                },
+                "is_correct": false
+              }
+            ]
+          }
+        ],
+        "onboarding_cues": []
+      }
+    }
+  ]
+}

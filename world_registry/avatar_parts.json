@@ -502,5 +502,93 @@
     "name_ivs": "傳奇稜鏡艦",
     "asset_path": "parts/frame_legend_prism.svg",
     "unlock_stage_id": "stg_math_boss_halfway_050"
+  },
+  "badge_logic_bronze": {
+    "part_id": "badge_logic_bronze",
+    "layer": "chest_badge",
+    "name_zh": "銅牌邏輯徽章",
+    "name_ivs": "銅牌邏輯徽章",
+    "asset_path": "parts/logic_badge_bronze.svg",
+    "unlock_stage_id": "stg_logic_hanoi2_01"
+  },
+  "goggles_logic_lens": {
+    "part_id": "goggles_logic_lens",
+    "layer": "eyewear",
+    "name_zh": "邏輯推理眼鏡",
+    "name_ivs": "邏輯推理眼鏡",
+    "asset_path": "parts/logic_goggles_lens.svg",
+    "unlock_stage_id": "stg_logic_grid3_easy_02"
+  },
+  "hat_logic_beret": {
+    "part_id": "hat_logic_beret",
+    "layer": "headgear",
+    "name_zh": "思考貝雷小帽",
+    "name_ivs": "思考貝雷小帽",
+    "asset_path": "parts/logic_hat_beret.svg",
+    "unlock_stage_id": "stg_logic_hanoi3_03"
+  },
+  "cape_logic_compass": {
+    "part_id": "cape_logic_compass",
+    "layer": "cape_back",
+    "name_zh": "羅盤指引披風",
+    "name_ivs": "羅盤指引披風",
+    "asset_path": "parts/logic_cape_compass.svg",
+    "unlock_stage_id": "stg_logic_grid3_block_04"
+  },
+  "vest_logic_grid": {
+    "part_id": "vest_logic_grid",
+    "layer": "uniform_body",
+    "name_zh": "方陣智多星服",
+    "name_ivs": "方陣智多星服",
+    "asset_path": "parts/logic_vest_grid.svg",
+    "unlock_stage_id": "stg_logic_grid4_easy_05"
+  },
+  "frame_logic_rover": {
+    "part_id": "frame_logic_rover",
+    "layer": "vehicle_frame",
+    "name_zh": "智慧探索號",
+    "name_ivs": "智慧探索號",
+    "asset_path": "parts/logic_frame_rover.svg",
+    "unlock_stage_id": "stg_logic_hanoi4_mid_06"
+  },
+  "badge_logic_silver": {
+    "part_id": "badge_logic_silver",
+    "layer": "chest_badge",
+    "name_zh": "銀牌邏輯徽章",
+    "name_ivs": "銀牌邏輯徽章",
+    "asset_path": "parts/logic_badge_silver.svg",
+    "unlock_stage_id": "stg_logic_grid4_block_07"
+  },
+  "hat_logic_crown": {
+    "part_id": "hat_logic_crown",
+    "layer": "headgear",
+    "name_zh": "推理小皇冠",
+    "name_ivs": "推理小皇冠\udb40\udde1",
+    "asset_path": "parts/logic_hat_crown.svg",
+    "unlock_stage_id": "stg_logic_hanoi4_full_08"
+  },
+  "cape_logic_aurora": {
+    "part_id": "cape_logic_aurora",
+    "layer": "cape_back",
+    "name_zh": "極光思考披風",
+    "name_ivs": "極光思考披風",
+    "asset_path": "parts/logic_cape_aurora.svg",
+    "unlock_stage_id": "stg_logic_grid4_hard_09"
+  },
+  "badge_logic_grandmaster": {
+    "part_id": "badge_logic_grandmaster",
+    "layer": "chest_badge",
+    "name_zh": "大師金星徽章",
+    "name_ivs": "大師金星徽章",
+    "asset_path": "parts/logic_badge_grandmaster.svg",
+    "unlock_stage_id": "stg_logic_master_10"
+  },
+  "frame_logic_airship": {
+    "part_id": "frame_logic_airship",
+    "layer": "vehicle_frame",
+    "name_zh": "思考領航飛船",
+    "name_ivs": "思考領航飛船",
+    "asset_path": "parts/logic_frame_airship.svg",
+    "unlock_stage_id": "stg_logic_master_10"
   }
 }

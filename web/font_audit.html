@@ -80,7 +80,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
         <div>
           <h1 style="margin:0 0 6px;">Meow Quest BpmfIVS 直式注音字型稽核</h1>
-          <p style="margin:0;color:var(--ink-muted);">驗證 S1–S50 直式注音、破音字 IVS 變體選擇子與本地角色覆寫字元</p>
+          <p style="margin:0;color:var(--ink-muted);">驗證主線關卡、邏輯挑戰與規則回饋之直式注音、破音字 IVS 變體選擇子與本地角色覆寫字元</p>
         </div>
         <a class="mq-btn mq-btn-secondary" href="/parent/status">返回家長控制台</a>
       </div>
@@ -98,7 +98,7 @@
     </section>
 
     <section class="audit-section">
-      <h2>2. S1–S50 關卡與題庫直式注音字串</h2>
+      <h2>2. 主線關卡、邏輯挑戰與規則回饋直式注音字串</h2>
       <div id="curriculum-grid" class="audit-grid"></div>
     </section>
 
@@ -128,15 +128,20 @@
       return div.innerHTML;
     }
 
-    function renderItemCard(container, label, plain, ivs, extra = "") {
+    function renderItemCard(container, label, plain, ivs, extra = "", ivsOk = null) {
       const card = document.createElement("article");
       card.className = "audit-item";
       const hexCodes = [...String(ivs || plain || "")]
         .map((ch) => `U+${ch.codePointAt(0).toString(16).toUpperCase().padStart(4, "0")}`)
         .join(" ");
+      const statusHtml =
+        typeof ivsOk === "boolean"
+          ? `<div><span class="audit-badge" style="padding:2px 8px;font-size:0.75rem;background:${ivsOk ? "#E8F9ED" : "#FFE4E1"};border-color:${ivsOk ? "#58B970" : "#F26C6C"};" data-ivs-ok="${ivsOk}">${ivsOk ? "通過" : "缺字"}</span></div>`
+          : "";
       card.innerHTML = `
         <div class="audit-meta-col">
           <strong>${esc(label)}</strong>
+          ${statusHtml}
           <div>純文字：${esc(plain)}</div>
           ${extra ? `<div>${esc(extra)}</div>` : ""}
           <div style="font-size:0.75rem;word-break:break-all;margin-top:4px;">${esc(hexCodes)}</div>
@@ -233,7 +238,14 @@
 
       if (auditPayload && Array.isArray(auditPayload.strings)) {
         for (const item of auditPayload.strings) {
-          renderItemCard(currGrid, `${item.source || ""} ${item.label || ""}`.trim() || "詞條", item.plain || "", item.ivs || item.plain || "");
+          renderItemCard(
+            currGrid,
+            `${item.source || ""} ${item.label || ""}`.trim() || "詞條",
+            item.plain || "",
+            item.ivs || item.plain || "",
+            "",
+            typeof item.ivs_ok === "boolean" ? item.ivs_ok : null
+          );
         }
       } else {
         const verText = document.getElementById("badge-pack-version").textContent.replace("pack: ", "").trim();

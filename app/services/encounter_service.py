@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import logging
 import random
 import sqlite3
 import time
@@ -14,6 +15,8 @@ from typing import Any
 from app.config import CLOSURE_DEMO_DURATION_MS
 from app.db.connection import transaction
 from app.schemas import (
+    STATEFUL_PUZZLE_INTERACTION_TYPES,
+    AvatarPartSpec,
     ClosureSpec,
     EncounterAttemptRequest,
     EncounterAttemptResponse,
@@ -25,6 +28,7 @@ from app.schemas import (
     StageSpec,
     UIStatus,
 )
+from app.services import puzzle_engine
 from app.services.content_loader import ContentLoader, LoadedPack
 from app.services.quota_service import (
     _maybe_backup_when_all_locked,
@@ -33,6 +37,8 @@ from app.services.quota_service import (
     ensure_today_ledger,
     settle_grace_or_cap,
 )
+
+logger = logging.getLogger(__name__)
 
 TWO_LOCK_INTERACTION_TYPES = ("two_lock_math_v1", "clock_face_v1", "fraction_v1")
 
@@ -94,8 +100,24 @@ def build_stage_manifest(
 
     return {
         "pack_version": pack.pack_version,
+        "chapters": [c.model_dump() for c in pack.curriculum.chapters],
         "stages": stages_out,
         "audio_manifest": pack.audio_manifest,
+        "rule_feedback_catalog": pack.rule_feedback_catalog,
+    }
+
+
+def visible_avatar_parts(content_loader: ContentLoader) -> dict[str, AvatarPartSpec]:
+    """Return avatar parts whose unlock_stage_id exists in the active content pack."""
+    all_parts = content_loader.world.avatar_parts_by_id
+    active_pack = content_loader.active_pack
+    if active_pack is None:
+        return dict(all_parts)
+    valid_stage_ids = {s.stage_id for s in active_pack.curriculum.stages}
+    return {
+        part_id: spec
+        for part_id, spec in all_parts.items()
+        if spec.unlock_stage_id in valid_stage_ids
     }
 
 
@@ -253,18 +275,19 @@ def _format_variant_response(
     lock1_passed: bool,
     is_first_stage_entry_today: bool = False,
 ) -> dict[str, Any]:
+    cleaned = puzzle_engine.sanitize_variant_for_client(raw_variant)
     return {
-        "variant_id": raw_variant["variant_id"],
-        "pool_id": raw_variant["pool_id"],
+        "variant_id": cleaned["variant_id"],
+        "pool_id": cleaned["pool_id"],
         "slot_id": slot_id,
         "slot_kind": slot_kind,
         "interaction_type": interaction_type,
-        "layout_frame": raw_variant.get("layout_frame"),
+        "layout_frame": cleaned.get("layout_frame"),
         "scaffold_level": scaffold_level,
         "current_lock_step": current_lock_step,
         "lock1_passed": lock1_passed,
-        "story_panels": raw_variant.get("story_panels", []),
-        "payload": raw_variant.get("payload", {}),
+        "story_panels": cleaned.get("story_panels", []),
+        "payload": cleaned.get("payload", {}),
         "is_first_stage_entry_today": is_first_stage_entry_today,
     }
 
@@ -274,6 +297,27 @@ def _find_slot(stage: StageSpec, slot_id: str) -> dict[str, Any]:
         if slot.slot_id == slot_id:
             return slot.model_dump()
     raise EncounterError(404, f"Slot '{slot_id}' not found in stage '{stage.stage_id}'.")
+
+
+def _delete_orphan_checkpoint(
+    conn: sqlite3.Connection,
+    profile_id: str,
+    stage_id: str,
+    cp_pack_version: str,
+    active_pack_version: str | None,
+) -> None:
+    with transaction(conn):
+        conn.execute(
+            "DELETE FROM active_encounter_checkpoint WHERE profile_id = ?;",
+            (profile_id,),
+        )
+    logger.warning(
+        "orphan_checkpoint_deleted profile_id=%s stage_id=%s cp_pack=%s active_pack=%s",
+        profile_id,
+        stage_id,
+        cp_pack_version,
+        active_pack_version,
+    )
 
 
 def load_checkpoint_with_fallback(
@@ -292,18 +336,35 @@ def load_checkpoint_with_fallback(
         return None
 
     cp = dict(row)
+    cp_stage_id = str(cp["stage_id"])
     pack_version = str(cp["content_pack_version"])
+    active_pack = content_loader.active_pack
+    if active_pack is None or active_pack.get_stage(cp_stage_id) is None:
+        _delete_orphan_checkpoint(
+            conn,
+            profile_id,
+            cp_stage_id,
+            pack_version,
+            active_pack.pack_version if active_pack else None,
+        )
+        return None
+
     try:
         pack = content_loader.get_pack(pack_version)
     except Exception:
-        if content_loader.active_pack is None:
-            return None
-        pack = content_loader.active_pack
+        pack = active_pack
         pack_version = pack.pack_version
         cp["content_pack_version"] = pack_version
 
-    stage = pack.get_stage(str(cp["stage_id"]))
+    stage = pack.get_stage(cp_stage_id)
     if stage is None:
+        _delete_orphan_checkpoint(
+            conn,
+            profile_id,
+            cp_stage_id,
+            pack_version,
+            active_pack.pack_version,
+        )
         return None
 
     boss_frame: dict[str, Any] = json.loads(cp["boss_frame_json"])
@@ -325,7 +386,7 @@ def load_checkpoint_with_fallback(
     found_variant = _find_variant_in_pool(pack, pool_id, active_vid)
 
     if found_variant is None:
-        # Missing-ID Fallback: preserve HP/stage, redraw valid variant, reset Lock 1
+        # Missing-ID Fallback: preserve HP/stage, redraw valid variant, reset Lock 1 / puzzle_state
         with transaction(conn):
             found_variant = _draw_variant_from_pool(
                 conn,
@@ -344,6 +405,12 @@ def load_checkpoint_with_fallback(
                 if slot["interaction_type"] in TWO_LOCK_INTERACTION_TYPES or is_recharge
                 else None
             )
+            is_puzzle_slot = str(slot["interaction_type"]) in STATEFUL_PUZZLE_INTERACTION_TYPES
+            if not is_recharge and is_puzzle_slot:
+                boss_frame["scaffold_level"] = "L0"
+                boss_frame["puzzle_state"] = puzzle_engine.initial_puzzle_state(
+                    {**found_variant, "interaction_type": str(slot["interaction_type"])}
+                )
             conn.execute(
                 """
                 UPDATE active_encounter_checkpoint
@@ -398,18 +465,29 @@ def start_stage(
     profile_id: str,
     stage_id: str,
     pack_version: str,
+    resume: bool = True,
     now_ts: int | None = None,
 ) -> EncounterStartResponse:
-    """Validate quota & unlock rules, initialize checkpoint, and serve first Shuffle-Bag variant."""
+    """Validate quota & unlock rules, initialize or resume checkpoint, and serve variant."""
     now = int(now_ts if now_ts is not None else time.time())
     ledger, _ = ensure_today_ledger(conn, profile_id, now)
-    if ledger["status"] in {
-        "twilight",
-        "grace",
-        "turn_cooldown",
-        "single_rest",
-        "daily_locked",
-    }:
+    if ledger["status"] in {"turn_cooldown", "single_rest", "daily_locked"}:
+        raise EncounterError(
+            409,
+            f"Cannot start new stage while quota status is '{ledger['status']}'.",
+        )
+
+    existing_cp: dict[str, Any] | None = None
+    if ledger["status"] in {"twilight", "grace"}:
+        existing_cp = load_checkpoint_with_fallback(conn, content_loader, profile_id, now_ts=now)
+        if resume and existing_cp is not None and str(existing_cp["stage_id"]) == stage_id:
+            variant_out = dict(existing_cp["active_variant"])
+            checkpoint_out = {k: v for k, v in existing_cp.items() if k != "active_variant"}
+            return EncounterStartResponse(
+                checkpoint=checkpoint_out,
+                variant=variant_out,
+                ui_phase="ENCOUNTER",
+            )
         raise EncounterError(
             409,
             f"Cannot start new stage while quota status is '{ledger['status']}'.",
@@ -421,6 +499,20 @@ def start_stage(
         raise EncounterError(404, f"Stage '{stage_id}' not found in pack '{pack_version}'.")
     if not stage.slots:
         raise EncounterError(500, f"Stage '{stage_id}' has no slots.")
+
+    is_stateful_stage = any(
+        s.interaction_type in STATEFUL_PUZZLE_INTERACTION_TYPES for s in stage.slots
+    )
+    if resume and is_stateful_stage:
+        existing_cp = load_checkpoint_with_fallback(conn, content_loader, profile_id, now_ts=now)
+        if existing_cp is not None and str(existing_cp["stage_id"]) == stage_id:
+            variant_out = dict(existing_cp["active_variant"])
+            checkpoint_out = {k: v for k, v in existing_cp.items() if k != "active_variant"}
+            return EncounterStartResponse(
+                checkpoint=checkpoint_out,
+                variant=variant_out,
+                ui_phase="ENCOUNTER",
+            )
 
     progress_map = _get_stages_progress_map(conn, profile_id)
     existing_prog = progress_map.get(stage_id)
@@ -435,6 +527,8 @@ def start_stage(
         raise EncounterError(409, f"Stage '{stage_id}' is currently locked.")
 
     first_slot = stage.slots[0]
+    is_stateful_first = first_slot.interaction_type in STATEFUL_PUZZLE_INTERACTION_TYPES
+    schema_version = 2 if is_stateful_first else 1
     boss_hp_max = sum(s.boss_damage_weight for s in stage.slots if s.slot_kind == "boss_armor")
     boss_hp_current = boss_hp_max
     first_entry_today = _is_first_stage_entry_today(conn, profile_id, stage_id, now)
@@ -463,6 +557,11 @@ def start_stage(
             "consecutive_misses": 0,
             "scaffold_level": "L0",
         }
+        if is_stateful_first:
+            boss_frame["slot_scores"] = {}
+            boss_frame["puzzle_state"] = puzzle_engine.initial_puzzle_state(
+                {**drawn, "interaction_type": first_slot.interaction_type}
+            )
 
         conn.execute(
             """
@@ -470,9 +569,9 @@ def start_stage(
                 profile_id, checkpoint_schema_version, content_pack_version,
                 stage_id, phase, boss_hp_current, boss_hp_max, recharge_charges,
                 boss_frame_json, recharge_frame_json, last_turn_seq, updated_at
-            ) VALUES (?, 1, ?, ?, 'boss_frame', ?, ?, 0, ?, NULL, 0, ?)
+            ) VALUES (?, ?, ?, ?, 'boss_frame', ?, ?, 0, ?, NULL, 0, ?)
             ON CONFLICT(profile_id) DO UPDATE SET
-                checkpoint_schema_version = 1,
+                checkpoint_schema_version = excluded.checkpoint_schema_version,
                 content_pack_version = excluded.content_pack_version,
                 stage_id = excluded.stage_id,
                 phase = 'boss_frame',
@@ -486,6 +585,7 @@ def start_stage(
             """,
             (
                 profile_id,
+                schema_version,
                 pack_version,
                 stage_id,
                 boss_hp_current,
@@ -527,7 +627,7 @@ def start_stage(
     )
     checkpoint_out = {
         "profile_id": profile_id,
-        "checkpoint_schema_version": 1,
+        "checkpoint_schema_version": schema_version,
         "content_pack_version": pack_version,
         "stage_id": stage_id,
         "phase": "boss_frame",
@@ -705,51 +805,6 @@ def submit_attempt(
         if current_variant is None:
             raise EncounterError(409, f"Variant '{req.variant_id}' missing from active pack.")
 
-        # 3. Validate lock_step & evaluate answer
-        if interaction_type in TWO_LOCK_INTERACTION_TYPES:
-            if req.lock_step not in (1, 2):
-                raise EncounterError(
-                    400, f"{interaction_type} requires lock_step=1 or lock_step=2."
-                )
-            if req.lock_step == 2 and not bool(active_frame.get("lock1_passed", False)):
-                raise EncounterError(409, "Lock 1 must be passed before submitting Lock 2.")
-            if req.lock_step == 1 and bool(active_frame.get("lock1_passed", False)):
-                raise EncounterError(409, "Lock 1 is already passed for this variant.")
-            val = _extract_answer_value(req.answer_payload, interaction_type, req.lock_step)
-            payload = current_variant["payload"]
-            if req.lock_step == 1:
-                expected_l1 = payload["lock1_answer"]
-                if isinstance(expected_l1, int) and not isinstance(expected_l1, bool):
-                    if val is None or isinstance(val, bool):
-                        is_correct = False
-                    else:
-                        try:
-                            is_correct = int(val) == int(expected_l1)
-                        except (ValueError, TypeError):
-                            is_correct = False
-                else:
-                    is_correct = val is not None and str(val) == str(expected_l1)
-            else:
-                expected_l2 = payload["lock2_answer"]
-                if isinstance(expected_l2, int) and not isinstance(expected_l2, bool):
-                    if val is None or isinstance(val, bool):
-                        is_correct = False
-                    else:
-                        try:
-                            is_correct = int(val) == int(expected_l2)
-                        except (ValueError, TypeError):
-                            is_correct = False
-                else:
-                    is_correct = (
-                        val is not None and str(val).strip() == str(expected_l2).strip()
-                    )
-        else:
-            if req.lock_step is not None:
-                raise EncounterError(400, f"{interaction_type} requires lock_step=null.")
-            val = _extract_answer_value(req.answer_payload, interaction_type, None)
-            payload = current_variant["payload"]
-            is_correct = str(val) == str(payload["correct_option_id"])
-
         boss_hp_current = int(cp["boss_hp_current"])
         boss_hp_max = int(cp["boss_hp_max"])
         recharge_charges = int(cp["recharge_charges"])
@@ -762,21 +817,15 @@ def submit_attempt(
         ui_phase: UIStatus = "ENCOUNTER"
         response_scaffold = str(active_frame.get("scaffold_level", "L0"))
 
-        # Update variant_exposure outcome
-        is_two_lock_l1 = (
-            is_correct and interaction_type in TWO_LOCK_INTERACTION_TYPES and req.lock_step == 1
-        )
-        outcome_label = (
-            "lock1_ok" if is_two_lock_l1 else ("correct" if is_correct else "wrong")
-        )
-        conn.execute(
-            """
-            UPDATE variant_exposure
-            SET last_outcome = ?
-            WHERE profile_id = ? AND pool_id = ? AND variant_id = ?;
-            """,
-            (outcome_label, profile_id, pool_id, req.variant_id),
-        )
+        step_status_out: str | None = None
+        board_state_out: dict[str, Any] | None = None
+        board_step_seq_out: int | None = None
+        violated_rule_id_out: str | None = None
+        conflict_targets_out: list[dict[str, Any]] = []
+        rule_explanation_cue_out: dict[str, Any] | None = None
+        rule_check_prompt_out: dict[str, Any] | None = None
+        hint_spec_out: dict[str, Any] | None = None
+        board_solvable_out: bool | None = None
 
         def _advance_or_clear_boss_slot(*, independent: bool) -> bool:
             """Mark current boss slot complete, advance to next slot, or clear stage."""
@@ -826,6 +875,10 @@ def submit_attempt(
             boss_frame["current_lock_step"] = (
                 1 if target_slot.interaction_type in TWO_LOCK_INTERACTION_TYPES else None
             )
+            if target_slot.interaction_type in STATEFUL_PUZZLE_INTERACTION_TYPES:
+                boss_frame["puzzle_state"] = puzzle_engine.initial_puzzle_state(
+                    {**drawn, "interaction_type": target_slot.interaction_type}
+                )
             nonlocal next_variant_out
             next_variant_out = _format_variant_response(
                 drawn,
@@ -838,37 +891,315 @@ def submit_attempt(
             )
             return False
 
-        if is_correct:
-            if interaction_type in TWO_LOCK_INTERACTION_TYPES and req.lock_step == 1:
-                active_frame["lock1_passed"] = True
-                active_frame["current_lock_step"] = 2
-                l2_variant = copy.deepcopy(current_variant)
-                l2_payload = l2_variant.get("payload")
-                if isinstance(l2_payload, dict) and isinstance(
-                    l2_payload.get("lock2_options"), list
-                ):
-                    opt_rng = _seeded_rng(
-                        f"{profile_id}|{req.variant_id}|{req.turn_seq}|{req.attempt_id}"
+        # 3. Validate lock_step & evaluate answer / stateful puzzle step
+        if interaction_type in STATEFUL_PUZZLE_INTERACTION_TYPES:
+            if req.lock_step is not None:
+                raise EncounterError(400, f"{interaction_type} requires lock_step=null.")
+            if req.expected_step_seq is None:
+                raise EncounterError(
+                    400, "expected_step_seq is required for stateful puzzle attempts."
+                )
+
+            variant_for_engine = {**current_variant, "interaction_type": interaction_type}
+            puzzle_state = boss_frame.get("puzzle_state")
+            if not isinstance(puzzle_state, dict):
+                puzzle_state = puzzle_engine.initial_puzzle_state(variant_for_engine)
+                boss_frame["puzzle_state"] = puzzle_state
+
+            server_step_seq = int(puzzle_state.get("board_step_seq", 0))
+            if req.expected_step_seq != server_step_seq:
+                logger.warning(
+                    "stale_seq_sync profile_id=%s stage_id=%s expected=%s actual=%s",
+                    profile_id,
+                    req.stage_id,
+                    req.expected_step_seq,
+                    server_step_seq,
+                )
+                ledger, _ = ensure_today_ledger(conn, profile_id, now)
+                return EncounterAttemptResponse(
+                    is_correct=False,
+                    boss_hp_current=boss_hp_current,
+                    boss_hp_max=boss_hp_max,
+                    recharge_charges=recharge_charges,
+                    scaffold_level=str(puzzle_state.get("max_scaffold_used", "L0")),  # type: ignore[arg-type]
+                    ui_phase="ENCOUNTER",
+                    ledger_status=ledger["status"],
+                    rest_remaining_sec=compute_rest_remaining_sec(ledger, now),
+                    step_status="stale_seq_sync",
+                    board_state=copy.deepcopy(puzzle_state.get("board_state")),
+                    board_step_seq=server_step_seq,
+                    client_sync_needed=True,
+                )
+
+            if not isinstance(req.answer_payload, dict):
+                raise EncounterError(
+                    400, "Stateful puzzle attempts require a JSON object answer_payload."
+                )
+            try:
+                step_res = puzzle_engine.apply_action(
+                    variant_for_engine,
+                    puzzle_state,
+                    req.answer_payload,
+                    pack.rule_feedback_catalog,
+                )
+            except ValueError as exc:
+                raise EncounterError(400, str(exc)) from exc
+
+            is_correct = step_res.is_correct
+            boss_frame["puzzle_state"] = step_res.puzzle_state
+            boss_frame["scaffold_level"] = step_res.scaffold_level
+            response_scaffold = step_res.scaffold_level
+            step_status_out = step_res.step_status
+            board_state_out = step_res.board_state
+            board_step_seq_out = step_res.board_step_seq
+            violated_rule_id_out = step_res.violated_rule_id
+            conflict_targets_out = step_res.conflict_targets
+            rule_explanation_cue_out = step_res.rule_explanation_cue
+            rule_check_prompt_out = step_res.rule_check_prompt
+            hint_spec_out = step_res.hint_spec
+            board_solvable_out = step_res.board_solvable
+
+            if step_res.step_status in {"solved", "illegal_reverted"}:
+                outcome_label = "correct" if step_res.step_status == "solved" else "wrong"
+                conn.execute(
+                    """
+                    UPDATE variant_exposure
+                    SET last_outcome = ?
+                    WHERE profile_id = ? AND pool_id = ? AND variant_id = ?;
+                    """,
+                    (outcome_label, profile_id, pool_id, req.variant_id),
+                )
+
+            if step_res.step_status == "solved":
+                slot_scores = boss_frame.setdefault("slot_scores", {})
+                slot_scores[str(slot["slot_id"])] = float(
+                    step_res.slot_score
+                    if step_res.slot_score is not None
+                    else puzzle_engine.compute_logic_slot_score(step_res.puzzle_state)
+                )
+                is_indep = str(step_res.puzzle_state.get("max_scaffold_used", "L0")) == "L0"
+                stage_cleared = _advance_or_clear_boss_slot(independent=is_indep)
+        else:
+            if interaction_type in TWO_LOCK_INTERACTION_TYPES:
+                if req.lock_step not in (1, 2):
+                    raise EncounterError(
+                        400, f"{interaction_type} requires lock_step=1 or lock_step=2."
                     )
-                    opts = list(l2_payload["lock2_options"])
-                    opt_rng.shuffle(opts)
-                    l2_payload["lock2_options"] = opts
-                next_variant_out = _format_variant_response(
-                    l2_variant,
-                    slot_id=str(slot["slot_id"]),
-                    slot_kind=("diagnostic_recharge" if is_recharge else str(slot["slot_kind"])),
-                    interaction_type=interaction_type,
-                    scaffold_level=str(active_frame.get("scaffold_level", "L0")),
-                    current_lock_step=2,
-                    lock1_passed=True,
+                if req.lock_step == 2 and not bool(active_frame.get("lock1_passed", False)):
+                    raise EncounterError(409, "Lock 1 must be passed before submitting Lock 2.")
+                if req.lock_step == 1 and bool(active_frame.get("lock1_passed", False)):
+                    raise EncounterError(409, "Lock 1 is already passed for this variant.")
+                val = _extract_answer_value(req.answer_payload, interaction_type, req.lock_step)
+                payload = current_variant["payload"]
+                if req.lock_step == 1:
+                    expected_l1 = payload["lock1_answer"]
+                    if isinstance(expected_l1, int) and not isinstance(expected_l1, bool):
+                        if val is None or isinstance(val, bool):
+                            is_correct = False
+                        else:
+                            try:
+                                is_correct = int(val) == int(expected_l1)
+                            except (ValueError, TypeError):
+                                is_correct = False
+                    else:
+                        is_correct = val is not None and str(val) == str(expected_l1)
+                else:
+                    expected_l2 = payload["lock2_answer"]
+                    if isinstance(expected_l2, int) and not isinstance(expected_l2, bool):
+                        if val is None or isinstance(val, bool):
+                            is_correct = False
+                        else:
+                            try:
+                                is_correct = int(val) == int(expected_l2)
+                            except (ValueError, TypeError):
+                                is_correct = False
+                    else:
+                        is_correct = (
+                            val is not None and str(val).strip() == str(expected_l2).strip()
+                        )
+            else:
+                if req.lock_step is not None:
+                    raise EncounterError(400, f"{interaction_type} requires lock_step=null.")
+                val = _extract_answer_value(req.answer_payload, interaction_type, None)
+                payload = current_variant["payload"]
+                is_correct = str(val) == str(payload["correct_option_id"])
+
+            # Update variant_exposure outcome
+            is_two_lock_l1 = (
+                is_correct
+                and interaction_type in TWO_LOCK_INTERACTION_TYPES
+                and req.lock_step == 1
+            )
+            outcome_label = (
+                "lock1_ok" if is_two_lock_l1 else ("correct" if is_correct else "wrong")
+            )
+            conn.execute(
+                """
+                UPDATE variant_exposure
+                SET last_outcome = ?
+                WHERE profile_id = ? AND pool_id = ? AND variant_id = ?;
+                """,
+                (outcome_label, profile_id, pool_id, req.variant_id),
+            )
+
+            if is_correct:
+                if interaction_type in TWO_LOCK_INTERACTION_TYPES and req.lock_step == 1:
+                    active_frame["lock1_passed"] = True
+                    active_frame["current_lock_step"] = 2
+                    l2_variant = copy.deepcopy(current_variant)
+                    l2_payload = l2_variant.get("payload")
+                    if isinstance(l2_payload, dict) and isinstance(
+                        l2_payload.get("lock2_options"), list
+                    ):
+                        opt_rng = _seeded_rng(
+                            f"{profile_id}|{req.variant_id}|{req.turn_seq}|{req.attempt_id}"
+                        )
+                        opts = list(l2_payload["lock2_options"])
+                        opt_rng.shuffle(opts)
+                        l2_payload["lock2_options"] = opts
+                    next_variant_out = _format_variant_response(
+                        l2_variant,
+                        slot_id=str(slot["slot_id"]),
+                        slot_kind=(
+                            "diagnostic_recharge" if is_recharge else str(slot["slot_kind"])
+                        ),
+                        interaction_type=interaction_type,
+                        scaffold_level=str(active_frame.get("scaffold_level", "L0")),
+                        current_lock_step=2,
+                        lock1_passed=True,
+                    )
+                elif is_recharge and recharge_frame is not None:
+                    recharge_frame["questions_completed"] = (
+                        int(recharge_frame.get("questions_completed", 0)) + 1
+                    )
+                    if recharge_frame["questions_completed"] < int(
+                        recharge_frame.get("questions_target", 1)
+                    ):
+                        drawn = _draw_variant_from_pool(
+                            conn,
+                            pack,
+                            profile_id=profile_id,
+                            stage_id=stage.stage_id,
+                            slot_id=str(slot["slot_id"]),
+                            pool_id=str(recharge_frame["pool_id"]),
+                            exclude_variant_id=recharge_frame.get("last_served_variant_id"),
+                            shuffle_seed_extra=req.attempt_id,
+                        )
+                        recharge_frame["active_variant_id"] = drawn["variant_id"]
+                        recharge_frame["last_served_variant_id"] = drawn["variant_id"]
+                        recharge_frame["lock1_passed"] = False
+                        recharge_frame["current_lock_step"] = 1
+                        recharge_frame["consecutive_misses"] = 0
+                        recharge_frame["scaffold_level"] = "L0"
+                        next_variant_out = _format_variant_response(
+                            drawn,
+                            slot_id=str(slot["slot_id"]),
+                            slot_kind="diagnostic_recharge",
+                            interaction_type="two_lock_math_v1",
+                            scaffold_level="L0",
+                            current_lock_step=1,
+                            lock1_passed=False,
+                        )
+                    else:
+                        # Recharge subround complete: +1 recharge_charges, return to boss_frame
+                        recharge_charges += 1
+                        phase = "boss_frame"
+                        recharge_frame = None
+                        if recharge_charges >= 2:
+                            boss_hp_current = max(
+                                0, boss_hp_current - int(slot["boss_damage_weight"])
+                            )
+                            recharge_charges = 0
+                            boss_frame["consecutive_misses"] = 0
+                            boss_frame["scaffold_level"] = "L0"
+                            stage_cleared = _advance_or_clear_boss_slot(independent=False)
+                        else:
+                            # Resume outer boss_frame (already queued with L2 scaffold)
+                            resumed = _find_variant_in_pool(
+                                pack, str(slot["pool_ref"]), str(boss_frame["active_variant_id"])
+                            )
+                            if resumed is None:
+                                resumed = _draw_variant_from_pool(
+                                    conn,
+                                    pack,
+                                    profile_id=profile_id,
+                                    stage_id=stage.stage_id,
+                                    slot_id=str(slot["slot_id"]),
+                                    pool_id=str(slot["pool_ref"]),
+                                    shuffle_seed_extra=req.attempt_id,
+                                )
+                                boss_frame["active_variant_id"] = resumed["variant_id"]
+                                boss_frame["last_served_variant_id"] = resumed["variant_id"]
+                            next_variant_out = _format_variant_response(
+                                resumed,
+                                slot_id=str(slot["slot_id"]),
+                                slot_kind=str(slot["slot_kind"]),
+                                interaction_type=str(slot["interaction_type"]),
+                                scaffold_level=str(boss_frame["scaffold_level"]),
+                                current_lock_step=boss_frame.get("current_lock_step"),
+                                lock1_passed=bool(boss_frame.get("lock1_passed", False)),
+                            )
+                else:
+                    # Outer boss_frame / drill / story_beat solved!
+                    scaffold_used = str(boss_frame.get("scaffold_level", "L0"))
+                    if slot["slot_kind"] == "boss_armor":
+                        if scaffold_used == "L0":
+                            boss_hp_current = max(
+                                0, boss_hp_current - int(slot["boss_damage_weight"])
+                            )
+                            stage_cleared = _advance_or_clear_boss_slot(independent=True)
+                        else:
+                            # L2 / guided_completion on boss_frame awards +1 recharge_charges
+                            recharge_charges += 1
+                            if recharge_charges >= 2:
+                                boss_hp_current = max(
+                                    0, boss_hp_current - int(slot["boss_damage_weight"])
+                                )
+                                recharge_charges = 0
+                                stage_cleared = _advance_or_clear_boss_slot(independent=False)
+                            else:
+                                # Draw another L2 question on current armor slot to earn 2nd charge
+                                drawn = _draw_variant_from_pool(
+                                    conn,
+                                    pack,
+                                    profile_id=profile_id,
+                                    stage_id=stage.stage_id,
+                                    slot_id=str(slot["slot_id"]),
+                                    pool_id=str(slot["pool_ref"]),
+                                    exclude_variant_id=req.variant_id,
+                                    shuffle_seed_extra=req.attempt_id,
+                                )
+                                boss_frame["active_variant_id"] = drawn["variant_id"]
+                                boss_frame["last_served_variant_id"] = drawn["variant_id"]
+                                boss_frame["lock1_passed"] = False
+                                boss_frame["current_lock_step"] = 1
+                                boss_frame["consecutive_misses"] = 0
+                                next_variant_out = _format_variant_response(
+                                    drawn,
+                                    slot_id=str(slot["slot_id"]),
+                                    slot_kind=str(slot["slot_kind"]),
+                                    interaction_type=str(slot["interaction_type"]),
+                                    scaffold_level=scaffold_used,
+                                    current_lock_step=1,
+                                    lock1_passed=False,
+                                )
+                    else:
+                        # S1-S4 drill / story_beat
+                        is_indep = scaffold_used == "L0"
+                        stage_cleared = _advance_or_clear_boss_slot(independent=is_indep)
+            else:
+                # Incorrect answer -> closure_spec + consecutive_misses + swap variant / recharge
+                closure_spec = _build_closure_spec(current_variant, interaction_type)
+                active_frame["consecutive_misses"] = (
+                    int(active_frame.get("consecutive_misses", 0)) + 1
                 )
-            elif is_recharge and recharge_frame is not None:
-                recharge_frame["questions_completed"] = (
-                    int(recharge_frame.get("questions_completed", 0)) + 1
-                )
-                if recharge_frame["questions_completed"] < int(
-                    recharge_frame.get("questions_target", 1)
-                ):
+                active_frame["last_failed_variant_id"] = req.variant_id
+                misses = int(active_frame["consecutive_misses"])
+
+                if is_recharge and recharge_frame is not None:
+                    if misses >= 2:
+                        recharge_frame["scaffold_level"] = "L2"
+                    response_scaffold = str(recharge_frame["scaffold_level"])
                     drawn = _draw_variant_from_pool(
                         conn,
                         pack,
@@ -876,17 +1207,70 @@ def submit_attempt(
                         stage_id=stage.stage_id,
                         slot_id=str(slot["slot_id"]),
                         pool_id=str(recharge_frame["pool_id"]),
-                        exclude_variant_id=recharge_frame.get("last_served_variant_id"),
+                        exclude_variant_id=req.variant_id,
                         shuffle_seed_extra=req.attempt_id,
                     )
                     recharge_frame["active_variant_id"] = drawn["variant_id"]
                     recharge_frame["last_served_variant_id"] = drawn["variant_id"]
                     recharge_frame["lock1_passed"] = False
                     recharge_frame["current_lock_step"] = 1
-                    recharge_frame["consecutive_misses"] = 0
-                    recharge_frame["scaffold_level"] = "L0"
                     next_variant_out = _format_variant_response(
                         drawn,
+                        slot_id=str(slot["slot_id"]),
+                        slot_kind="diagnostic_recharge",
+                        interaction_type="two_lock_math_v1",
+                        scaffold_level=response_scaffold,
+                        current_lock_step=1,
+                        lock1_passed=False,
+                    )
+                elif (
+                    slot["slot_kind"] == "boss_armor"
+                    and misses == 2
+                    and slot.get("recharge_pool_ref")
+                ):
+                    # Enter RECHARGE_SUBROUND; preserve outer boss_frame with L2 queued
+                    boss_frame["scaffold_level"] = "L2"
+                    boss_frame["lock1_passed"] = False
+                    boss_frame["current_lock_step"] = 1
+                    outer_next = _draw_variant_from_pool(
+                        conn,
+                        pack,
+                        profile_id=profile_id,
+                        stage_id=stage.stage_id,
+                        slot_id=str(slot["slot_id"]),
+                        pool_id=str(slot["pool_ref"]),
+                        exclude_variant_id=req.variant_id,
+                        shuffle_seed_extra=f"{req.attempt_id}_outer",
+                    )
+                    boss_frame["active_variant_id"] = outer_next["variant_id"]
+                    boss_frame["last_served_variant_id"] = outer_next["variant_id"]
+
+                    recharge_pool_id = str(slot["recharge_pool_ref"])
+                    r_drawn = _draw_variant_from_pool(
+                        conn,
+                        pack,
+                        profile_id=profile_id,
+                        stage_id=stage.stage_id,
+                        slot_id=str(slot["slot_id"]),
+                        pool_id=recharge_pool_id,
+                        shuffle_seed_extra=req.attempt_id,
+                    )
+                    phase = "recharge_subround"
+                    recharge_frame = {
+                        "pool_id": recharge_pool_id,
+                        "active_variant_id": r_drawn["variant_id"],
+                        "current_lock_step": 1,
+                        "lock1_passed": False,
+                        "last_served_variant_id": r_drawn["variant_id"],
+                        "last_failed_variant_id": None,
+                        "consecutive_misses": 0,
+                        "scaffold_level": "L0",
+                        "questions_completed": 0,
+                        "questions_target": 1,
+                    }
+                    response_scaffold = "L0"
+                    next_variant_out = _format_variant_response(
+                        r_drawn,
                         slot_id=str(slot["slot_id"]),
                         slot_kind="diagnostic_recharge",
                         interaction_type="two_lock_math_v1",
@@ -895,213 +1279,51 @@ def submit_attempt(
                         lock1_passed=False,
                     )
                 else:
-                    # Recharge subround complete: +1 recharge_charges, return to boss_frame
-                    recharge_charges += 1
-                    phase = "boss_frame"
-                    recharge_frame = None
-                    if recharge_charges >= 2:
-                        boss_hp_current = max(0, boss_hp_current - int(slot["boss_damage_weight"]))
-                        recharge_charges = 0
-                        boss_frame["consecutive_misses"] = 0
-                        boss_frame["scaffold_level"] = "L0"
-                        stage_cleared = _advance_or_clear_boss_slot(independent=False)
-                    else:
-                        # Resume outer boss_frame (already queued with L2 scaffold)
-                        resumed = _find_variant_in_pool(
-                            pack, str(slot["pool_ref"]), str(boss_frame["active_variant_id"])
-                        )
-                        if resumed is None:
-                            resumed = _draw_variant_from_pool(
-                                conn,
-                                pack,
-                                profile_id=profile_id,
-                                stage_id=stage.stage_id,
-                                slot_id=str(slot["slot_id"]),
-                                pool_id=str(slot["pool_ref"]),
-                                shuffle_seed_extra=req.attempt_id,
-                            )
-                            boss_frame["active_variant_id"] = resumed["variant_id"]
-                            boss_frame["last_served_variant_id"] = resumed["variant_id"]
-                        next_variant_out = _format_variant_response(
-                            resumed,
-                            slot_id=str(slot["slot_id"]),
-                            slot_kind=str(slot["slot_kind"]),
-                            interaction_type=str(slot["interaction_type"]),
-                            scaffold_level=str(boss_frame["scaffold_level"]),
-                            current_lock_step=boss_frame.get("current_lock_step"),
-                            lock1_passed=bool(boss_frame.get("lock1_passed", False)),
-                        )
-            else:
-                # Outer boss_frame / drill / story_beat solved!
-                scaffold_used = str(boss_frame.get("scaffold_level", "L0"))
-                if slot["slot_kind"] == "boss_armor":
-                    if scaffold_used == "L0":
-                        boss_hp_current = max(0, boss_hp_current - int(slot["boss_damage_weight"]))
-                        stage_cleared = _advance_or_clear_boss_slot(independent=True)
-                    else:
-                        # L2 / guided_completion on boss_frame awards +1 recharge_charges
-                        recharge_charges += 1
-                        if recharge_charges >= 2:
-                            boss_hp_current = max(
-                                0, boss_hp_current - int(slot["boss_damage_weight"])
-                            )
-                            recharge_charges = 0
-                            stage_cleared = _advance_or_clear_boss_slot(independent=False)
-                        else:
-                            # Draw another L2 question on current armor slot to earn 2nd charge
-                            drawn = _draw_variant_from_pool(
-                                conn,
-                                pack,
-                                profile_id=profile_id,
-                                stage_id=stage.stage_id,
-                                slot_id=str(slot["slot_id"]),
-                                pool_id=str(slot["pool_ref"]),
-                                exclude_variant_id=req.variant_id,
-                                shuffle_seed_extra=req.attempt_id,
-                            )
-                            boss_frame["active_variant_id"] = drawn["variant_id"]
-                            boss_frame["last_served_variant_id"] = drawn["variant_id"]
-                            boss_frame["lock1_passed"] = False
-                            boss_frame["current_lock_step"] = 1
-                            boss_frame["consecutive_misses"] = 0
-                            next_variant_out = _format_variant_response(
-                                drawn,
-                                slot_id=str(slot["slot_id"]),
-                                slot_kind=str(slot["slot_kind"]),
-                                interaction_type=str(slot["interaction_type"]),
-                                scaffold_level=scaffold_used,
-                                current_lock_step=1,
-                                lock1_passed=False,
-                            )
-                else:
-                    # S1-S4 drill / story_beat
-                    is_indep = scaffold_used == "L0"
-                    stage_cleared = _advance_or_clear_boss_slot(independent=is_indep)
-        else:
-            # Incorrect answer -> closure_spec + consecutive_misses + swap variant / enter recharge
-            closure_spec = _build_closure_spec(current_variant, interaction_type)
-            active_frame["consecutive_misses"] = int(active_frame.get("consecutive_misses", 0)) + 1
-            active_frame["last_failed_variant_id"] = req.variant_id
-            misses = int(active_frame["consecutive_misses"])
+                    if misses >= 5:
+                        boss_frame["scaffold_level"] = "guided_completion"
+                    elif misses >= 2:
+                        boss_frame["scaffold_level"] = "L2"
+                    response_scaffold = str(boss_frame["scaffold_level"])
 
-            if is_recharge and recharge_frame is not None:
-                if misses >= 2:
-                    recharge_frame["scaffold_level"] = "L2"
-                response_scaffold = str(recharge_frame["scaffold_level"])
-                drawn = _draw_variant_from_pool(
-                    conn,
-                    pack,
-                    profile_id=profile_id,
-                    stage_id=stage.stage_id,
-                    slot_id=str(slot["slot_id"]),
-                    pool_id=str(recharge_frame["pool_id"]),
-                    exclude_variant_id=req.variant_id,
-                    shuffle_seed_extra=req.attempt_id,
-                )
-                recharge_frame["active_variant_id"] = drawn["variant_id"]
-                recharge_frame["last_served_variant_id"] = drawn["variant_id"]
-                recharge_frame["lock1_passed"] = False
-                recharge_frame["current_lock_step"] = 1
-                next_variant_out = _format_variant_response(
-                    drawn,
-                    slot_id=str(slot["slot_id"]),
-                    slot_kind="diagnostic_recharge",
-                    interaction_type="two_lock_math_v1",
-                    scaffold_level=response_scaffold,
-                    current_lock_step=1,
-                    lock1_passed=False,
-                )
-            elif (
-                slot["slot_kind"] == "boss_armor" and misses == 2 and slot.get("recharge_pool_ref")
-            ):
-                # Enter RECHARGE_SUBROUND; preserve outer boss_frame with L2 queued
-                boss_frame["scaffold_level"] = "L2"
-                boss_frame["lock1_passed"] = False
-                boss_frame["current_lock_step"] = 1
-                outer_next = _draw_variant_from_pool(
-                    conn,
-                    pack,
-                    profile_id=profile_id,
-                    stage_id=stage.stage_id,
-                    slot_id=str(slot["slot_id"]),
-                    pool_id=str(slot["pool_ref"]),
-                    exclude_variant_id=req.variant_id,
-                    shuffle_seed_extra=f"{req.attempt_id}_outer",
-                )
-                boss_frame["active_variant_id"] = outer_next["variant_id"]
-                boss_frame["last_served_variant_id"] = outer_next["variant_id"]
-
-                recharge_pool_id = str(slot["recharge_pool_ref"])
-                r_drawn = _draw_variant_from_pool(
-                    conn,
-                    pack,
-                    profile_id=profile_id,
-                    stage_id=stage.stage_id,
-                    slot_id=str(slot["slot_id"]),
-                    pool_id=recharge_pool_id,
-                    shuffle_seed_extra=req.attempt_id,
-                )
-                phase = "recharge_subround"
-                recharge_frame = {
-                    "pool_id": recharge_pool_id,
-                    "active_variant_id": r_drawn["variant_id"],
-                    "current_lock_step": 1,
-                    "lock1_passed": False,
-                    "last_served_variant_id": r_drawn["variant_id"],
-                    "last_failed_variant_id": None,
-                    "consecutive_misses": 0,
-                    "scaffold_level": "L0",
-                    "questions_completed": 0,
-                    "questions_target": 1,
-                }
-                response_scaffold = "L0"
-                next_variant_out = _format_variant_response(
-                    r_drawn,
-                    slot_id=str(slot["slot_id"]),
-                    slot_kind="diagnostic_recharge",
-                    interaction_type="two_lock_math_v1",
-                    scaffold_level="L0",
-                    current_lock_step=1,
-                    lock1_passed=False,
-                )
-            else:
-                if misses >= 5:
-                    boss_frame["scaffold_level"] = "guided_completion"
-                elif misses >= 2:
-                    boss_frame["scaffold_level"] = "L2"
-                response_scaffold = str(boss_frame["scaffold_level"])
-
-                drawn = _draw_variant_from_pool(
-                    conn,
-                    pack,
-                    profile_id=profile_id,
-                    stage_id=stage.stage_id,
-                    slot_id=str(slot["slot_id"]),
-                    pool_id=str(slot["pool_ref"]),
-                    exclude_variant_id=req.variant_id,
-                    shuffle_seed_extra=req.attempt_id,
-                )
-                boss_frame["active_variant_id"] = drawn["variant_id"]
-                boss_frame["last_served_variant_id"] = drawn["variant_id"]
-                boss_frame["lock1_passed"] = False
-                boss_frame["current_lock_step"] = (
-                    1 if slot["interaction_type"] in TWO_LOCK_INTERACTION_TYPES else None
-                )
-                next_variant_out = _format_variant_response(
-                    drawn,
-                    slot_id=str(slot["slot_id"]),
-                    slot_kind=str(slot["slot_kind"]),
-                    interaction_type=str(slot["interaction_type"]),
-                    scaffold_level=response_scaffold,
-                    current_lock_step=boss_frame["current_lock_step"],
-                    lock1_passed=False,
-                )
+                    drawn = _draw_variant_from_pool(
+                        conn,
+                        pack,
+                        profile_id=profile_id,
+                        stage_id=stage.stage_id,
+                        slot_id=str(slot["slot_id"]),
+                        pool_id=str(slot["pool_ref"]),
+                        exclude_variant_id=req.variant_id,
+                        shuffle_seed_extra=req.attempt_id,
+                    )
+                    boss_frame["active_variant_id"] = drawn["variant_id"]
+                    boss_frame["last_served_variant_id"] = drawn["variant_id"]
+                    boss_frame["lock1_passed"] = False
+                    boss_frame["current_lock_step"] = (
+                        1 if slot["interaction_type"] in TWO_LOCK_INTERACTION_TYPES else None
+                    )
+                    next_variant_out = _format_variant_response(
+                        drawn,
+                        slot_id=str(slot["slot_id"]),
+                        slot_kind=str(slot["slot_kind"]),
+                        interaction_type=str(slot["interaction_type"]),
+                        scaffold_level=response_scaffold,
+                        current_lock_step=boss_frame["current_lock_step"],
+                        lock1_passed=False,
+                    )
 
         if stage_cleared:
             total_slots = max(1, len(stage.slots))
-            indep_count = len(boss_frame["independent_slot_ids"])
-            indep_rate = max(0.0, min(1.0, indep_count / total_slots))
-            stars = 3 if indep_rate >= 0.90 else (2 if indep_rate >= 0.75 else 1)
+            if stage.stage_track == "logic_challenge":
+                slot_scores_map = boss_frame.get("slot_scores", {})
+                indep_rate = max(
+                    0.0,
+                    min(1.0, sum(float(v) for v in slot_scores_map.values()) / total_slots),
+                )
+                stars = 3 if indep_rate >= 0.85 else (2 if indep_rate >= 0.50 else 1)
+            else:
+                indep_count = len(boss_frame["independent_slot_ids"])
+                indep_rate = max(0.0, min(1.0, indep_count / total_slots))
+                stars = 3 if indep_rate >= 0.90 else (2 if indep_rate >= 0.75 else 1)
 
             prev = conn.execute(
                 "SELECT stars, independent_rate FROM stage_progress "
@@ -1181,10 +1403,15 @@ def submit_attempt(
             ui_phase = "REWARD_EQUIP"
             next_variant_out = None
         else:
+            next_slot_type = stage.slots[int(boss_frame["slot_index"])].interaction_type
+            next_schema_ver = (
+                2 if next_slot_type in STATEFUL_PUZZLE_INTERACTION_TYPES else 1
+            )
             conn.execute(
                 """
                 UPDATE active_encounter_checkpoint
-                SET phase = ?,
+                SET checkpoint_schema_version = ?,
+                    phase = ?,
                     boss_hp_current = ?,
                     recharge_charges = ?,
                     boss_frame_json = ?,
@@ -1194,6 +1421,7 @@ def submit_attempt(
                 WHERE profile_id = ?;
                 """,
                 (
+                    next_schema_ver,
                     phase,
                     boss_hp_current,
                     recharge_charges,
@@ -1205,10 +1433,14 @@ def submit_attempt(
                 ),
             )
 
-        # Settle grace ONLY when current question/item completes (Lock 2, micro_comic, or clear)
-        question_finished = is_correct and (
-            interaction_type not in TWO_LOCK_INTERACTION_TYPES or req.lock_step == 2
-        )
+        # Settle grace ONLY when current question/item completes (Lock 2, micro_comic, clear,
+        # or stateful puzzle solved / milestone_reached).
+        if interaction_type in STATEFUL_PUZZLE_INTERACTION_TYPES:
+            question_finished = step_status_out in {"solved", "milestone_reached"}
+        else:
+            question_finished = is_correct and (
+                interaction_type not in TWO_LOCK_INTERACTION_TYPES or req.lock_step == 2
+            )
         ledger, _ = ensure_today_ledger(conn, profile_id, now)
         ledger_status_out: LedgerStatus | None = ledger["status"]
         rest_remaining_out = compute_rest_remaining_sec(ledger, now)
@@ -1238,6 +1470,16 @@ def submit_attempt(
             stars=stars,
             ledger_status=ledger_status_out,
             rest_remaining_sec=rest_remaining_out,
+            step_status=step_status_out,  # type: ignore[arg-type]
+            board_state=board_state_out,
+            board_step_seq=board_step_seq_out,
+            client_sync_needed=False,
+            violated_rule_id=violated_rule_id_out,
+            conflict_targets=conflict_targets_out,
+            rule_explanation_cue=rule_explanation_cue_out,
+            rule_check_prompt=rule_check_prompt_out,
+            hint_spec=hint_spec_out,
+            board_solvable=board_solvable_out,
         )
 
         conn.execute(
@@ -1279,14 +1521,15 @@ def update_equipment(
         assert_gear_locker_window_active(conn, target_profile_id, now_ts)
 
     row = conn.execute(
-        "SELECT unlocked_parts_json FROM profiles WHERE profile_id = ?;",
+        "SELECT unlocked_parts_json, equipped_parts_json FROM profiles WHERE profile_id = ?;",
         (target_profile_id,),
     ).fetchone()
     if row is None:
         raise EncounterError(404, f"Profile '{target_profile_id}' not found.")
 
     unlocked = set(json.loads(row["unlocked_parts_json"]))
-    parts_by_id = content_loader.world.avatar_parts_by_id
+    existing_equipped: dict[str, str] = json.loads(row["equipped_parts_json"] or "{}")
+    visible_parts = visible_avatar_parts(content_loader)
 
     validated: dict[LayerName, str] = {}
     for layer, part_id in req.equipped_parts.items():
@@ -1294,8 +1537,12 @@ def update_equipment(
             raise EncounterError(
                 403, f"Part '{part_id}' is not unlocked for '{target_profile_id}'."
             )
-        part_spec = parts_by_id.get(part_id)
+        part_spec = visible_parts.get(part_id)
         if part_spec is None:
+            if part_id in content_loader.world.avatar_parts_by_id:
+                raise EncounterError(
+                    400, f"Avatar part '{part_id}' is not available in active content pack."
+                )
             raise EncounterError(400, f"Unknown avatar part '{part_id}'.")
         if part_spec.layer != layer:
             raise EncounterError(
@@ -1304,10 +1551,15 @@ def update_equipment(
             )
         validated[layer] = part_id
 
+    persisted: dict[str, str] = dict(validated)
+    for layer_key, existing_part_id in existing_equipped.items():
+        if layer_key not in persisted and existing_part_id not in visible_parts:
+            persisted[layer_key] = existing_part_id
+
     with transaction(conn):
         conn.execute(
             "UPDATE profiles SET equipped_parts_json = ? WHERE profile_id = ?;",
-            (json.dumps(validated), target_profile_id),
+            (json.dumps(persisted), target_profile_id),
         )
 
     return EquipmentUpdateResponse(

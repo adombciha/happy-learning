@@ -25,7 +25,11 @@ from app.schemas import (
     ProfileStatus,
     ProfileSummary,
 )
-from app.services.encounter_service import EncounterError, update_equipment
+from app.services.encounter_service import (
+    EncounterError,
+    update_equipment,
+    visible_avatar_parts,
+)
 from app.services.quota_service import QuotaError, compute_rest_remaining_sec, ensure_today_ledger
 
 router = APIRouter(prefix="/api/v1/profiles", tags=["profiles"])
@@ -35,6 +39,7 @@ router = APIRouter(prefix="/api/v1/profiles", tags=["profiles"])
 def list_profiles(
     device: DeviceDep,
     learning_conn: LearningConnDep,
+    content_loader: ContentLoaderDep,
     auth_service: AuthServiceDep,
     settings: SettingsDep,
 ) -> ProfilesResponse:
@@ -44,6 +49,7 @@ def list_profiles(
 
     rows = learning_conn.execute("SELECT * FROM profiles ORDER BY profile_id ASC;").fetchall()
     current_device_id = str(device["device_id"])
+    visible_parts = visible_avatar_parts(content_loader)
 
     summaries: list[ProfileSummary] = []
     for row in rows:
@@ -86,6 +92,15 @@ def list_profiles(
             except Exception:
                 avatar_anchor = None
 
+        raw_unlocked = json.loads(row["unlocked_parts_json"])
+        raw_equipped = json.loads(row["equipped_parts_json"])
+        filtered_unlocked = [p for p in raw_unlocked if p in visible_parts]
+        filtered_equipped = {
+            layer: part_id
+            for layer, part_id in raw_equipped.items()
+            if part_id in visible_parts
+        }
+
         summaries.append(
             ProfileSummary(
                 profile_id=pid,
@@ -97,8 +112,8 @@ def list_profiles(
                 avatar_anchor=avatar_anchor,
                 status=prof_status,
                 rest_remaining_sec=rest_sec,
-                unlocked_parts=json.loads(row["unlocked_parts_json"]),
-                equipped_parts=json.loads(row["equipped_parts_json"]),
+                unlocked_parts=filtered_unlocked,
+                equipped_parts=filtered_equipped,
             )
         )
 

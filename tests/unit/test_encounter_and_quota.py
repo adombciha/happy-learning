@@ -2804,3 +2804,725 @@ def test_v12_operators_fraction_closure_modes_and_s20_s21_compat(
                 curr = l2_res["next_variant"]
             else:
                 assert l2_res["stage_cleared"] is True
+
+
+def _build_v13_logic_pack(root: Path, version: str = "v1.3.0") -> Path:
+    """Create a SHA-256 verified v1.3.0 pack alongside v1.2.0 in root."""
+    if not (root / "content_packs" / "v1.2.0").is_dir():
+        build_test_pack_and_world(root, version="v1.2.0")
+
+    pack_dir = build_test_pack_and_world(root, version=version)
+    manifest_path = pack_dir / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    files_sha: dict[str, str] = dict(manifest["files_sha256"])
+
+    curriculum = json.loads((pack_dir / "curriculum_graph.json").read_text(encoding="utf-8"))
+    curriculum["chapters"] = [
+        {
+            "chapter_index": 1,
+            "title_zh": "第 1 章・20以內加減",
+            "title_ivs": "20以內加減",
+            "biome_id": "biome_hq",
+        },
+        {
+            "chapter_index": 10,
+            "title_zh": "第 10 章・分數與總挑戰",
+            "title_ivs": "分數與總挑戰",
+            "biome_id": "biome_hq",
+        },
+    ]
+    for stg in curriculum["stages"]:
+        stg["chapter"] = 1
+        stg["stage_track"] = "core"
+
+    hanoi_var = {
+        "variant_id": "v_hanoi_2d_01",
+        "pool_id": "pool_logic_hanoi2",
+        "active": True,
+        "story_panels": [],
+        "payload": {
+            "disk_count": 2,
+            "start_peg": 0,
+            "goal_peg": 2,
+            "initial_pegs": [[2, 1], [], []],
+            "optimal_steps": 3,
+            "milestone_thresholds": [],
+            "rule_badge_ids": ["badge_big_on_small", "badge_top_only"],
+            "rule_check_templates": [
+                {
+                    "check_id": "chk_hanoi_big",
+                    "rule_id": "RULE_BIG_ON_SMALL",
+                    "prompt_cue": _make_cue("Smaller goes on top.", "小的在上面", "小的在上面"),
+                    "options": [
+                        {"option_id": "opt_ok", "is_correct": True},
+                        {"option_id": "opt_bad", "is_correct": False},
+                    ],
+                }
+            ],
+            "onboarding_cues": [],
+        },
+    }
+    grid_var = {
+        "variant_id": "v_grid_3x3_01",
+        "pool_id": "pool_logic_grid3",
+        "active": True,
+        "story_panels": [],
+        "payload": {
+            "grid_size": 3,
+            "subgrid_shape": None,
+            "symbol_set": ["fish", "apple", "star"],
+            "given_cells": [
+                {"row": 0, "col": 0, "symbol": "fish"},
+                {"row": 0, "col": 1, "symbol": "apple"},
+                {"row": 1, "col": 0, "symbol": "apple"},
+                {"row": 2, "col": 1, "symbol": "fish"},
+            ],
+            "blocked_cells": [],
+            "solution_grid": [
+                ["fish", "apple", "star"],
+                ["apple", "star", "fish"],
+                ["star", "fish", "apple"],
+            ],
+            "optimal_steps": 5,
+            "rule_badge_ids": ["badge_row_dup", "badge_col_dup"],
+            "rule_check_templates": [],
+            "onboarding_cues": [],
+        },
+    }
+
+    curriculum["stages"].extend(
+        [
+            {
+                "stage_id": "stg_logic_hanoi2_01",
+                "order": 101,
+                "title_zh": "疊塔初體驗",
+                "title_ivs": "疊塔初體驗",
+                "biome_id": "biome_hq",
+                "dispatch_beat_id": "beat_s1",
+                "unlock_after_stage_id": None,
+                "boss_id": None,
+                "chapter": 1,
+                "stage_track": "logic_challenge",
+                "onboarding_demo_id": "demo_hanoi_v1",
+                "reward_part_ids": ["badge_logic_bronze"],
+                "slots": [
+                    {
+                        "slot_id": "slot_logic_01_01",
+                        "stage_id": "stg_logic_hanoi2_01",
+                        "slot_kind": "logic_challenge",
+                        "subject_id": "logic",
+                        "concept_id": "logic_hanoi2",
+                        "interaction_type": "tower_hanoi_v1",
+                        "pool_ref": "pool_logic_hanoi2",
+                        "recharge_pool_ref": None,
+                        "boss_damage_weight": 0,
+                    }
+                ],
+            },
+            {
+                "stage_id": "stg_logic_grid3_easy_02",
+                "order": 102,
+                "title_zh": "圖示小方陣",
+                "title_ivs": "圖示小方陣",
+                "biome_id": "biome_hq",
+                "dispatch_beat_id": "beat_s1",
+                "unlock_after_stage_id": None,
+                "boss_id": None,
+                "chapter": 1,
+                "stage_track": "logic_challenge",
+                "onboarding_demo_id": "demo_grid_v1",
+                "reward_part_ids": [],
+                "slots": [
+                    {
+                        "slot_id": "slot_logic_02_01",
+                        "stage_id": "stg_logic_grid3_easy_02",
+                        "slot_kind": "logic_challenge",
+                        "subject_id": "logic",
+                        "concept_id": "logic_grid3",
+                        "interaction_type": "rule_grid_v1",
+                        "pool_ref": "pool_logic_grid3",
+                        "recharge_pool_ref": None,
+                        "boss_damage_weight": 0,
+                    }
+                ],
+            },
+            {
+                "stage_id": "stg_logic_master_10",
+                "order": 110,
+                "title_zh": "雙重總試煉",
+                "title_ivs": "雙重總試煉",
+                "biome_id": "biome_hq",
+                "dispatch_beat_id": "beat_s1",
+                "unlock_after_stage_id": None,
+                "boss_id": None,
+                "chapter": 10,
+                "stage_track": "logic_challenge",
+                "reward_part_ids": ["frame_logic_airship"],
+                "slots": [
+                    {
+                        "slot_id": "slot_logic_10_01",
+                        "stage_id": "stg_logic_master_10",
+                        "slot_kind": "logic_challenge",
+                        "subject_id": "logic",
+                        "concept_id": "logic_grid3",
+                        "interaction_type": "rule_grid_v1",
+                        "pool_ref": "pool_logic_grid3",
+                        "recharge_pool_ref": None,
+                        "boss_damage_weight": 0,
+                    },
+                    {
+                        "slot_id": "slot_logic_10_02",
+                        "stage_id": "stg_logic_master_10",
+                        "slot_kind": "logic_challenge",
+                        "subject_id": "logic",
+                        "concept_id": "logic_hanoi2",
+                        "interaction_type": "tower_hanoi_v1",
+                        "pool_ref": "pool_logic_hanoi2",
+                        "recharge_pool_ref": None,
+                        "boss_damage_weight": 0,
+                    },
+                ],
+            },
+        ]
+    )
+
+    from app.services.puzzle_engine import DEFAULT_RULE_FEEDBACK_CATALOG
+
+    new_pools = {
+        "pool_logic_hanoi2": {
+            "pool_id": "pool_logic_hanoi2",
+            "interaction_type": "tower_hanoi_v1",
+            "concept_id": "logic_hanoi2",
+            "variants": [hanoi_var],
+        },
+        "pool_logic_grid3": {
+            "pool_id": "pool_logic_grid3",
+            "interaction_type": "rule_grid_v1",
+            "concept_id": "logic_grid3",
+            "variants": [grid_var],
+        },
+    }
+
+    def _write_tracked(rel: str, obj: Any) -> None:
+        raw = json.dumps(obj, ensure_ascii=False, indent=2).encode("utf-8")
+        (pack_dir / rel).write_bytes(raw)
+        files_sha[rel] = _sha256_bytes(raw)
+
+    _write_tracked("curriculum_graph.json", curriculum)
+    _write_tracked("rule_feedback_catalog.json", DEFAULT_RULE_FEEDBACK_CATALOG)
+    for pid, pobj in new_pools.items():
+        _write_tracked(f"pools/{pid}.json", pobj)
+    for stg in curriculum["stages"]:
+        for slot in stg["slots"]:
+            _write_tracked(f"slots/{slot['slot_id']}.json", slot)
+
+    manifest["files_sha256"] = files_sha
+    manifest_bytes = json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8")
+    manifest_path.write_bytes(manifest_bytes)
+    (root / "content_packs" / "active_pack.json").write_text(
+        json.dumps(
+            {
+                "active_version": version,
+                "manifest_sha256": _sha256_bytes(manifest_bytes),
+                "updated_at": "2026-12-28T00:00:00Z",
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+
+    # Register logic avatar parts in world_registry
+    parts_path = root / "world_registry" / "avatar_parts.json"
+    parts = json.loads(parts_path.read_text(encoding="utf-8"))
+    parts["badge_logic_bronze"] = {
+        "part_id": "badge_logic_bronze",
+        "layer": "chest_badge",
+        "name_zh": "銅級邏輯徽章",
+        "name_ivs": "銅級邏輯徽章",
+        "asset_path": "cat_patrol.svg",
+        "unlock_stage_id": "stg_logic_hanoi2_01",
+    }
+    parts["frame_logic_airship"] = {
+        "part_id": "frame_logic_airship",
+        "layer": "vehicle_frame",
+        "name_zh": "邏輯飛艇框",
+        "name_ivs": "邏輯飛艇框",
+        "asset_path": "cat_patrol.svg",
+        "unlock_stage_id": "stg_logic_master_10",
+    }
+    parts_path.write_text(json.dumps(parts, ensure_ascii=False), encoding="utf-8")
+    return pack_dir
+
+
+def test_v13_puzzle_session_checkpoint_grace_dual_slot_and_rollback(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _build_v13_logic_pack(tmp_path, version="v1.3.0")
+    settings = Settings(
+        app_host="127.0.0.1",
+        app_port=8000,
+        vision_enabled=False,
+        learning_db_path=tmp_path / "data" / "learning.db",
+        biometrics_db_path=tmp_path / "data" / "biometrics.db",
+        backup_dir=tmp_path / "backups",
+        avatar_dir=tmp_path / "data" / "avatars",
+        models_dir=tmp_path / "models",
+        active_pack_path=tmp_path / "content_packs" / "active_pack.json",
+        world_registry_dir=tmp_path / "world_registry",
+        world_registry_local_dir=tmp_path / "world_registry" / "local",
+        assets_manifest_path=tmp_path / "assets_manifest.json",
+        parent_pin_initial="2468",
+    )
+    now_box = {
+        "ts": int(datetime(2026, 12, 28, 12, 0, tzinfo=ZoneInfo("Asia/Taipei")).timestamp())
+    }
+    monkeypatch.setattr("time.time", lambda: float(now_box["ts"]))
+
+    app = create_app(settings)
+    with TestClient(app) as client:
+        conn: sqlite3.Connection = app.state.learning_conn
+        loader: ContentLoader = app.state.content_loader
+        pair_device(client)
+
+        # 1. Start session -> stage_manifest includes chapters & rule_feedback_catalog
+        sess0 = _start_twin_session(client, "twin_a")
+        assert sess0["ui_phase"] == "STAGE_MAP"
+        assert len(sess0["stage_manifest"]["chapters"]) == 2
+        assert "RULE_BIG_ON_SMALL" in sess0["stage_manifest"]["rule_feedback_catalog"]
+        assert "solution_grid" not in json.dumps(sess0)
+
+        # 2. Start Hanoi challenge -> checkpoint_schema_version = 2 in SQLite
+        h_start = client.post(
+            "/api/v1/encounters/start",
+            json={"stage_id": "stg_logic_hanoi2_01", "resume": False},
+        )
+        assert h_start.status_code == 200
+        h_data = h_start.json()
+        assert h_data["checkpoint"]["checkpoint_schema_version"] == 2
+        assert h_data["variant"]["interaction_type"] == "tower_hanoi_v1"
+        cp_row = conn.execute(
+            "SELECT checkpoint_schema_version FROM active_encounter_checkpoint "
+            "WHERE profile_id = 'twin_a';"
+        ).fetchone()
+        assert cp_row is not None and int(cp_row["checkpoint_schema_version"]) == 2
+
+        # Missing expected_step_seq -> 400; non-null lock_step -> 400
+        v_h = h_data["variant"]
+        bad_missing_seq = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "v13_missing_seq",
+                "turn_seq": 1,
+                "stage_id": "stg_logic_hanoi2_01",
+                "slot_id": v_h["slot_id"],
+                "variant_id": v_h["variant_id"],
+                "lock_step": None,
+                "answer_payload": {"action": "move", "from_peg": 0, "to_peg": 1},
+                "latency_ms": 150,
+            },
+        )
+        assert bad_missing_seq.status_code == 400
+
+        bad_lock = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "v13_bad_lock",
+                "turn_seq": 1,
+                "stage_id": "stg_logic_hanoi2_01",
+                "slot_id": v_h["slot_id"],
+                "variant_id": v_h["variant_id"],
+                "lock_step": 1,
+                "expected_step_seq": 0,
+                "answer_payload": {"action": "move", "from_peg": 0, "to_peg": 1},
+                "latency_ms": 150,
+            },
+        )
+        assert bad_lock.status_code == 400
+
+        # Apply 1 legal move (seq 0 -> 1)
+        m1 = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "v13_m1",
+                "turn_seq": 1,
+                "stage_id": "stg_logic_hanoi2_01",
+                "slot_id": v_h["slot_id"],
+                "variant_id": v_h["variant_id"],
+                "lock_step": None,
+                "expected_step_seq": 0,
+                "answer_payload": {"action": "move", "from_peg": 0, "to_peg": 1},
+                "latency_ms": 200,
+            },
+        )
+        assert m1.status_code == 200
+        assert m1.json()["step_status"] == "applied"
+        assert m1.json()["board_step_seq"] == 1
+
+        # Stale expected_step_seq (0 != 1) -> stale_seq_sync, skips receipts & last_turn_seq
+        stale = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "v13_stale",
+                "turn_seq": 99,
+                "stage_id": "stg_logic_hanoi2_01",
+                "slot_id": v_h["slot_id"],
+                "variant_id": v_h["variant_id"],
+                "lock_step": None,
+                "expected_step_seq": 0,
+                "answer_payload": {"action": "move", "from_peg": 0, "to_peg": 2},
+                "latency_ms": 100,
+            },
+        )
+        assert stale.status_code == 200
+        stale_json = stale.json()
+        assert stale_json["step_status"] == "stale_seq_sync"
+        assert stale_json["is_correct"] is False
+        assert stale_json["client_sync_needed"] is True
+        assert stale_json["board_step_seq"] == 1
+        assert stale_json["board_state"] == {"pegs": [[2], [1], []]}
+        assert (
+            conn.execute(
+                "SELECT 1 FROM attempt_receipts WHERE attempt_id = 'v13_stale';"
+            ).fetchone()
+            is None
+        )
+
+        # 3. Re-login with parked stateful checkpoint -> ui_phase == "STAGE_MAP"
+        re_sess = _start_twin_session(client, "twin_a")
+        assert re_sess["ui_phase"] == "STAGE_MAP"
+        assert re_sess["checkpoint"] is not None
+        assert re_sess["checkpoint"]["stage_id"] == "stg_logic_hanoi2_01"
+
+        # 4. Quota guards on start_stage(resume=True/False)
+        for blocked_status in ("turn_cooldown", "single_rest", "daily_locked"):
+            conn.execute(
+                "UPDATE daily_usage_ledger SET status = ?, "
+                "turn_cooldown_until_ts = ?, daily_locked_until_ts = ? "
+                "WHERE profile_id = 'twin_a';",
+                (blocked_status, now_box["ts"] + 180, now_box["ts"] + 3600),
+            )
+            conn.commit()
+            for r_flag in (True, False):
+                resp_blk = client.post(
+                    "/api/v1/encounters/start",
+                    json={"stage_id": "stg_logic_hanoi2_01", "resume": r_flag},
+                )
+                assert resp_blk.status_code == 409, (blocked_status, r_flag)
+
+        # Twilight & grace allow resume=True on SAME parked stage; deny False or other stage
+        for tg_status in ("twilight", "grace"):
+            conn.execute(
+                "UPDATE daily_usage_ledger SET status = ?, "
+                "turn_cooldown_until_ts = NULL, daily_locked_until_ts = NULL "
+                "WHERE profile_id = 'twin_a';",
+                (tg_status,),
+            )
+            conn.commit()
+            ok_same = client.post(
+                "/api/v1/encounters/start",
+                json={"stage_id": "stg_logic_hanoi2_01", "resume": True},
+            )
+            assert ok_same.status_code == 200
+            assert ok_same.json()["checkpoint"]["boss_frame"]["puzzle_state"]["board_step_seq"] == 1
+
+            deny_restart = client.post(
+                "/api/v1/encounters/start",
+                json={"stage_id": "stg_logic_hanoi2_01", "resume": False},
+            )
+            assert deny_restart.status_code == 409
+
+            deny_other = client.post(
+                "/api/v1/encounters/start",
+                json={"stage_id": "stg_logic_grid3_easy_02", "resume": True},
+            )
+            assert deny_other.status_code == 409
+
+        # In grace mode, intermediate applied move does NOT settle grace (question_finished=False)
+        conn.execute(
+            "UPDATE daily_usage_ledger SET status = 'grace', "
+            "turn_active_seconds = 700, grace_started_at_ts = ? WHERE profile_id = 'twin_a';",
+            (now_box["ts"] - 10,),
+        )
+        conn.commit()
+        m2_grace = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "v13_m2_grace",
+                "turn_seq": 2,
+                "stage_id": "stg_logic_hanoi2_01",
+                "slot_id": v_h["slot_id"],
+                "variant_id": v_h["variant_id"],
+                "lock_step": None,
+                "expected_step_seq": 1,
+                "answer_payload": {"action": "move", "from_peg": 0, "to_peg": 2},
+                "latency_ms": 200,
+            },
+        )
+        assert m2_grace.status_code == 200
+        assert m2_grace.json()["step_status"] == "applied"
+        assert m2_grace.json()["ui_phase"] == "ENCOUNTER"
+        assert m2_grace.json()["ledger_status"] == "grace"
+
+        # Solving in grace triggers settle_grace_or_cap -> ui_phase == "LOCKED"
+        m3_grace_solve = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "v13_m3_grace_solve",
+                "turn_seq": 3,
+                "stage_id": "stg_logic_hanoi2_01",
+                "slot_id": v_h["slot_id"],
+                "variant_id": v_h["variant_id"],
+                "lock_step": None,
+                "expected_step_seq": 2,
+                "answer_payload": {"action": "move", "from_peg": 1, "to_peg": 2},
+                "latency_ms": 200,
+            },
+        )
+        assert m3_grace_solve.status_code == 200
+        assert m3_grace_solve.json()["stage_cleared"] is True
+        assert m3_grace_solve.json()["stars"] == 3
+        assert m3_grace_solve.json()["ui_phase"] == "LOCKED"
+        assert "badge_logic_bronze" in m3_grace_solve.json()["newly_unlocked_parts"]
+
+        # Restore active quota & start Ch10 dual-slot stage (rule_grid_v1 -> tower_hanoi_v1)
+        conn.execute(
+            "UPDATE daily_usage_ledger SET status = 'active', "
+            "turn_active_seconds = 0, grace_started_at_ts = NULL, "
+            "turn_cooldown_until_ts = NULL, daily_locked_until_ts = NULL "
+            "WHERE profile_id = 'twin_a';",
+        )
+        conn.commit()
+        _start_twin_session(client, "twin_a")
+        ch10 = client.post(
+            "/api/v1/encounters/start",
+            json={"stage_id": "stg_logic_master_10", "resume": False},
+        )
+        assert ch10.status_code == 200
+        ch10_json = ch10.json()
+        assert "solution_grid" not in json.dumps(ch10_json)
+        v10_grid = ch10_json["variant"]
+        assert v10_grid["interaction_type"] == "rule_grid_v1"
+
+        # Use explicit hint once on slot 1 (L2 -> slot_score = 0.5) then solve grid
+        turn = 10
+        turn += 1
+        h_resp = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": f"v13_ch10_{turn}",
+                "turn_seq": turn,
+                "stage_id": "stg_logic_master_10",
+                "slot_id": v10_grid["slot_id"],
+                "variant_id": v10_grid["variant_id"],
+                "lock_step": None,
+                "expected_step_seq": 0,
+                "answer_payload": {"action": "hint"},
+                "latency_ms": 100,
+            },
+        ).json()
+        assert h_resp["scaffold_level"] == "L2"
+        assert "solution_grid" not in json.dumps(h_resp)
+
+        grid_steps = [
+            (0, 2, "star"),
+            (1, 1, "star"),
+            (1, 2, "fish"),
+            (2, 0, "star"),
+            (2, 2, "apple"),
+        ]
+        slot1_done = None
+        for seq, (r, c, sym) in enumerate(grid_steps):
+            turn += 1
+            slot1_done = client.post(
+                "/api/v1/encounters/attempt",
+                json={
+                    "attempt_id": f"v13_ch10_{turn}",
+                    "turn_seq": turn,
+                    "stage_id": "stg_logic_master_10",
+                    "slot_id": v10_grid["slot_id"],
+                    "variant_id": v10_grid["variant_id"],
+                    "lock_step": None,
+                    "expected_step_seq": seq,
+                    "answer_payload": {"action": "place", "row": r, "col": c, "symbol": sym},
+                    "latency_ms": 150,
+                },
+            ).json()
+            assert "solution_grid" not in json.dumps(slot1_done)
+
+        assert slot1_done is not None
+        assert slot1_done["step_status"] == "solved"
+        assert slot1_done["stage_cleared"] is False
+        v10_hanoi = slot1_done["next_variant"]
+        assert v10_hanoi["interaction_type"] == "tower_hanoi_v1"
+
+        # Solve slot 2 with L0 (slot_score = 1.0): mean = 0.75 -> 2 stars (< 0.85, >= 0.50)
+        slot2_done = None
+        for h_seq, (fp, tp) in enumerate(((0, 1), (0, 2), (1, 2))):
+            turn += 1
+            slot2_done = client.post(
+                "/api/v1/encounters/attempt",
+                json={
+                    "attempt_id": f"v13_ch10_{turn}",
+                    "turn_seq": turn,
+                    "stage_id": "stg_logic_master_10",
+                    "slot_id": v10_hanoi["slot_id"],
+                    "variant_id": v10_hanoi["variant_id"],
+                    "lock_step": None,
+                    "expected_step_seq": h_seq,
+                    "answer_payload": {"action": "move", "from_peg": fp, "to_peg": tp},
+                    "latency_ms": 150,
+                },
+            ).json()
+
+        assert slot2_done is not None
+        assert slot2_done["stage_cleared"] is True
+        assert slot2_done["stars"] == 2
+        assert "frame_logic_airship" in slot2_done["newly_unlocked_parts"]
+
+        # Equip v1.3.0-only parts + also grant badge_rookie & hat_patrol_blue for rollback test
+        eq_resp = client.put(
+            "/api/v1/profiles/twin_a/equipment",
+            json={
+                "equipped_parts": {
+                    "chest_badge": "badge_logic_bronze",
+                    "vehicle_frame": "frame_logic_airship",
+                },
+                "source": "reward_equip",
+            },
+        )
+        assert eq_resp.status_code == 200
+        conn.execute(
+            "UPDATE profiles SET unlocked_parts_json = ? WHERE profile_id = 'twin_a';",
+            (
+                json.dumps(
+                    [
+                        "badge_rookie",
+                        "hat_patrol_blue",
+                        "badge_logic_bronze",
+                        "frame_logic_airship",
+                    ]
+                ),
+            ),
+        )
+        conn.commit()
+
+        # Park a v1.3.0 logic checkpoint AND verify core checkpoint keeps ui_phase="ENCOUNTER"
+        client.post("/api/v1/encounters/start", json={"stage_id": "stg_s1"})
+        core_sess = _start_twin_session(client, "twin_a")
+        assert core_sess["ui_phase"] == "ENCOUNTER"
+
+        client.post(
+            "/api/v1/encounters/start",
+            json={"stage_id": "stg_logic_grid3_easy_02", "resume": False},
+        )
+
+        # 5. Simulate rollback to v1.2.0: orphan checkpoint deleted, profiles filtered,
+        # and update_equipment preserves hidden v1.3.0 layers in SQLite.
+        v12_manifest = (tmp_path / "content_packs" / "v1.2.0" / "manifest.json").read_bytes()
+        (tmp_path / "content_packs" / "active_pack.json").write_text(
+            json.dumps(
+                {
+                    "active_version": "v1.2.0",
+                    "manifest_sha256": _sha256_bytes(v12_manifest),
+                    "updated_at": "2026-12-28T01:00:00Z",
+                }
+            ),
+            encoding="utf-8",
+        )
+        loader.reload()
+
+        assert load_checkpoint_with_fallback(conn, loader, "twin_a") is None
+        assert (
+            conn.execute(
+                "SELECT 1 FROM active_encounter_checkpoint WHERE profile_id = 'twin_a';"
+            ).fetchone()
+            is None
+        )
+
+        profs_v12 = client.get("/api/v1/profiles").json()
+        twin_a_v12 = next(p for p in profs_v12["profiles"] if p["profile_id"] == "twin_a")
+        assert "badge_logic_bronze" not in twin_a_v12["unlocked_parts"]
+        assert "frame_logic_airship" not in twin_a_v12["unlocked_parts"]
+        assert twin_a_v12["equipped_parts"] == {}
+
+        # Update visible headgear under v1.2.0; hidden vehicle_frame & chest_badge remain in DB
+        rb_sess = _start_twin_session(client, "twin_a")
+        client.post(f"/api/v1/sessions/{rb_sess['session_id']}/locker/enter")
+        upd_v12 = client.put(
+            "/api/v1/profiles/twin_a/equipment",
+            json={"equipped_parts": {"headgear": "hat_patrol_blue"}, "source": "gear_locker"},
+        )
+        assert upd_v12.status_code == 200
+        assert upd_v12.json()["equipped_parts"] == {"headgear": "hat_patrol_blue"}
+
+        persisted_eq = json.loads(
+            conn.execute(
+                "SELECT equipped_parts_json FROM profiles WHERE profile_id = 'twin_a';"
+            ).fetchone()["equipped_parts_json"]
+        )
+        assert persisted_eq == {
+            "headgear": "hat_patrol_blue",
+            "chest_badge": "badge_logic_bronze",
+            "vehicle_frame": "frame_logic_airship",
+        }
+
+        # Restore v1.3.0 -> hidden layers become visible again
+        v13_manifest = (tmp_path / "content_packs" / "v1.3.0" / "manifest.json").read_bytes()
+        (tmp_path / "content_packs" / "active_pack.json").write_text(
+            json.dumps(
+                {
+                    "active_version": "v1.3.0",
+                    "manifest_sha256": _sha256_bytes(v13_manifest),
+                    "updated_at": "2026-12-28T02:00:00Z",
+                }
+            ),
+            encoding="utf-8",
+        )
+        loader.reload()
+        profs_v13 = client.get("/api/v1/profiles").json()
+        twin_a_v13 = next(p for p in profs_v13["profiles"] if p["profile_id"] == "twin_a")
+        assert twin_a_v13["equipped_parts"] == persisted_eq
+
+
+def test_parent_font_audit_v13_pack_entries_ivs_ok(tmp_path: Path) -> None:
+    repo_root = Path(__file__).resolve().parents[2]
+    active_pack_path = repo_root / "content_packs" / "active_pack.json"
+    if not active_pack_path.is_file():
+        pytest.skip("active_pack.json missing")
+    active_meta = json.loads(active_pack_path.read_text(encoding="utf-8"))
+    if active_meta.get("active_version") != "v1.3.0":
+        pytest.skip("v1.3.0 pack not currently active")
+
+    settings = Settings(
+        app_host="127.0.0.1",
+        app_port=8000,
+        vision_enabled=False,
+        learning_db_path=tmp_path / "learning.db",
+        biometrics_db_path=tmp_path / "biometrics.db",
+        backup_dir=tmp_path / "backups",
+        avatar_dir=tmp_path / "avatars",
+        models_dir=tmp_path / "models",
+        active_pack_path=active_pack_path,
+        world_registry_dir=repo_root / "world_registry",
+        world_registry_local_dir=tmp_path / "local_world",
+        assets_manifest_path=repo_root / "content_src" / "assets_manifest.json",
+        parent_pin_initial="2468",
+    )
+    app = create_app(settings)
+    with TestClient(app) as client:
+        login_parent(client)
+        resp = client.get("/api/v1/parent/font-audit")
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["pack_version"] == "v1.3.0"
+        assert "solution_grid" not in json.dumps(data)
+
+        strings = data["strings"]
+        sources = {s["source"] for s in strings}
+        assert any(src.startswith("chapter:") for src in sources)
+        assert any(src.startswith("rule_catalog:") for src in sources)
+        assert any(src.startswith("stage:stg_logic_") for src in sources)
+
+        failed = [s for s in strings if s.get("ivs_ok") is not True]
+        assert failed == [], f"Unexpected ivs_ok failures: {failed[:5]}"
+

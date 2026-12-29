@@ -82,6 +82,20 @@ def collect_audio_cues(
                     _register(panel["cue"], f"{pool_id}.{vid}.payload.panels[{p_idx}]")
                 _register(payload["question_cue"], f"{pool_id}.{vid}.question_cue")
                 _register(payload["closure_cue"], f"{pool_id}.{vid}.closure_cue")
+            elif pool["interaction_type"] in {"tower_hanoi_v1", "rule_grid_v1"}:
+                payload = variant["payload"]
+                for ob_idx, ob_cue in enumerate(payload.get("onboarding_cues", [])):
+                    _register(ob_cue, f"{pool_id}.{vid}.onboarding_cues[{ob_idx}]")
+                for rc_idx, rc in enumerate(payload.get("rule_check_templates", [])):
+                    if isinstance(rc, dict) and isinstance(rc.get("prompt_cue"), dict):
+                        _register(
+                            rc["prompt_cue"],
+                            f"{pool_id}.{vid}.rule_check_templates[{rc_idx}].prompt_cue",
+                        )
+
+    for rule_id, entry in expanded.get("rule_feedback_catalog", {}).items():
+        if isinstance(entry, dict) and isinstance(entry.get("cue"), dict):
+            _register(entry["cue"], f"rule_feedback_catalog.{rule_id}")
 
     for beat_id, beat in expanded["mission_dispatch"].items():
         _register(beat["dispatch_cue"], f"mission_dispatch.{beat_id}.dispatch_cue")
@@ -333,6 +347,17 @@ def _update_cue_durations(
                     _apply(panel["cue"])
                 _apply(payload["question_cue"])
                 _apply(payload["closure_cue"])
+            elif pool["interaction_type"] in {"tower_hanoi_v1", "rule_grid_v1"}:
+                payload = variant["payload"]
+                for ob_cue in payload.get("onboarding_cues", []):
+                    _apply(ob_cue)
+                for rc in payload.get("rule_check_templates", []):
+                    if isinstance(rc, dict) and isinstance(rc.get("prompt_cue"), dict):
+                        _apply(rc["prompt_cue"])
+
+    for entry in expanded.get("rule_feedback_catalog", {}).values():
+        if isinstance(entry, dict) and isinstance(entry.get("cue"), dict):
+            _apply(entry["cue"])
 
     for beat in expanded["mission_dispatch"].values():
         _apply(beat["dispatch_cue"])

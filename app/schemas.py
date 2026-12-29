@@ -45,8 +45,25 @@ LayoutFrame = Literal[
     "fraction_pie_v1",
     "fraction_bar_v1",
 ]
-InteractionType = Literal["two_lock_math_v1", "micro_comic_v1", "clock_face_v1", "fraction_v1"]
-SlotKind = Literal["drill", "boss_armor", "story_beat", "diagnostic_recharge"]
+InteractionType = Literal[
+    "two_lock_math_v1",
+    "micro_comic_v1",
+    "clock_face_v1",
+    "fraction_v1",
+    "tower_hanoi_v1",
+    "rule_grid_v1",
+]
+STATEFUL_PUZZLE_INTERACTION_TYPES = frozenset({"tower_hanoi_v1", "rule_grid_v1"})
+SlotKind = Literal["drill", "boss_armor", "story_beat", "diagnostic_recharge", "logic_challenge"]
+StageTrack = Literal["core", "logic_challenge"]
+PuzzleStepStatus = Literal[
+    "applied",
+    "illegal_reverted",
+    "rule_check_required",
+    "milestone_reached",
+    "solved",
+    "stale_seq_sync",
+]
 FontSource = Literal["BpmfGenSenRounded-Regular", "fallback_stub"]
 LayerName = Literal[
     "vehicle_frame",
@@ -240,6 +257,44 @@ class EcoVariant(BaseModel):
     payload: EcoComicPayload
 
 
+class RuleFeedbackCue(BaseModel):
+    rule_id: str
+    rule_badge_id: str
+    cue: LocalizedRichCue
+
+
+class TowerHanoiPayload(BaseModel):
+    disk_count: Literal[2, 3, 4]
+    start_peg: Literal[0, 1, 2]
+    goal_peg: Literal[0, 1, 2]
+    initial_pegs: list[list[int]]
+    optimal_steps: int = Field(..., ge=1)
+    milestone_thresholds: list[dict[str, Any]] = Field(default_factory=list)
+    rule_badge_ids: list[str] = Field(default_factory=list)
+    rule_check_templates: list[dict[str, Any]] = Field(default_factory=list)
+    onboarding_cues: list[LocalizedRichCue] = Field(default_factory=list)
+
+
+class RuleGridPayload(BaseModel):
+    grid_size: Literal[3, 4]
+    subgrid_shape: tuple[int, int] | None = None
+    symbol_set: list[str]
+    given_cells: list[dict[str, Any]] = Field(default_factory=list)
+    blocked_cells: list[dict[str, int]] = Field(default_factory=list)
+    solution_grid: list[list[str | None]]
+    optimal_steps: int = Field(..., ge=1)
+    rule_badge_ids: list[str] = Field(default_factory=list)
+    rule_check_templates: list[dict[str, Any]] = Field(default_factory=list)
+    onboarding_cues: list[LocalizedRichCue] = Field(default_factory=list)
+
+
+class ChapterSpec(BaseModel):
+    chapter_index: int = Field(..., ge=1)
+    title_zh: str
+    title_ivs: str
+    biome_id: str
+
+
 class VariantPool(BaseModel):
     pool_id: str
     interaction_type: InteractionType
@@ -277,12 +332,15 @@ class StageSpec(BaseModel):
     unlock_after_stage_id: str | None = None
     boss_id: str | None = None
     chapter: int | None = None
+    stage_track: StageTrack = "core"
+    onboarding_demo_id: str | None = None
     reward_part_ids: list[str]
     slots: list[ChallengeSlot]
 
 
 class CurriculumGraph(BaseModel):
     schema_version: str
+    chapters: list[ChapterSpec] = Field(default_factory=list)
     stages: list[StageSpec]
 
 
@@ -448,6 +506,7 @@ class LockerStatusResponse(BaseModel):
 
 class EncounterStartRequest(BaseModel):
     stage_id: str
+    resume: bool = True
 
 
 class EncounterStartResponse(BaseModel):
@@ -479,6 +538,7 @@ class EncounterAttemptRequest(BaseModel):
     slot_id: str
     variant_id: str
     lock_step: Literal[1, 2] | None = None
+    expected_step_seq: int | None = Field(None, ge=0)
     answer_payload: dict[str, Any] | str | int
     latency_ms: int = Field(..., ge=0)
 
@@ -488,7 +548,7 @@ class EncounterAttemptResponse(BaseModel):
     boss_hp_current: int = Field(0, ge=0)
     boss_hp_max: int = Field(0, ge=0)
     recharge_charges: int = Field(0, ge=0)
-    scaffold_level: Literal["L0", "L2", "guided_completion"] = "L0"
+    scaffold_level: Literal["L0", "L2", "guided_completion", "guided_step"] = "L0"
     closure_spec: ClosureSpec | None = None
     next_variant: dict[str, Any] | None = None
     stage_cleared: bool = False
@@ -497,6 +557,16 @@ class EncounterAttemptResponse(BaseModel):
     stars: int = Field(0, ge=0, le=3)
     ledger_status: LedgerStatus | None = None
     rest_remaining_sec: int = Field(0, ge=0)
+    step_status: PuzzleStepStatus | None = None
+    board_state: dict[str, Any] | None = None
+    board_step_seq: int | None = None
+    client_sync_needed: bool = False
+    violated_rule_id: str | None = None
+    conflict_targets: list[dict[str, Any]] = Field(default_factory=list)
+    rule_explanation_cue: dict[str, Any] | None = None
+    rule_check_prompt: dict[str, Any] | None = None
+    hint_spec: dict[str, Any] | None = None
+    board_solvable: bool | None = None
 
 
 class EquipmentUpdateRequest(BaseModel):
@@ -580,10 +650,11 @@ class StageProgressSummary(BaseModel):
     status: Literal["locked", "available", "in_progress", "cleared"]
     stars: int = Field(0, ge=0, le=3)
     independent_rate: float = Field(0.0, ge=0.0, le=1.0)
+    stage_track: StageTrack = "core"
 
 
 class ChapterDiagnostics(BaseModel):
-    chapter_index: int = Field(..., ge=1, le=10)
+    chapter_index: int = Field(..., ge=1)
     title_zh: str
     stages_total: int = Field(0, ge=0)
     stages_cleared: int = Field(0, ge=0)

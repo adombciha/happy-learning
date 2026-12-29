@@ -227,3 +227,16 @@
   background: #F4EFE6;
   color: var(--ink-muted);
 }
+
+.mq-logic-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  font-weight: 800;
+  font-size: 0.78rem;
+  background: #EFE7FF;
+  border: 2px solid #B195E2;
+  color: #4B2E83;
+}

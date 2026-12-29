@@ -18,6 +18,7 @@ from app.routes.deps import (
     is_secure_cookie,
 )
 from app.schemas import (
+    STATEFUL_PUZZLE_INTERACTION_TYPES,
     AttentionState,
     HeartbeatRequest,
     HeartbeatResponse,
@@ -108,7 +109,26 @@ def start_session(
         path="/",
     )
 
-    ui_phase: UIStatus = "ENCOUNTER" if checkpoint is not None else "STAGE_MAP"
+    is_stateful_checkpoint = False
+    if checkpoint is not None:
+        cp_stage = pinned_pack.get_stage(str(checkpoint["stage_id"]))
+        active_itype = str(checkpoint.get("active_variant", {}).get("interaction_type", ""))
+        is_stateful_checkpoint = (
+            active_itype in STATEFUL_PUZZLE_INTERACTION_TYPES
+            or (
+                cp_stage is not None
+                and any(
+                    s.interaction_type in STATEFUL_PUZZLE_INTERACTION_TYPES
+                    for s in cp_stage.slots
+                )
+            )
+        )
+
+    ui_phase: UIStatus = (
+        "STAGE_MAP"
+        if checkpoint is None or is_stateful_checkpoint
+        else "ENCOUNTER"
+    )
     stage_manifest = build_stage_manifest(learning_conn, pinned_pack, body.profile_id)
     world_manifest = content_loader.world.to_manifest_dict()
     quota = build_quota_snapshot(ledger, cfg, now_ts=now)

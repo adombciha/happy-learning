@@ -17,6 +17,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from app.services.puzzle_engine import solve_rule_grid_unique_naked_single
 from scripts.fetch_assets import compute_sha256, download_with_verify, fetch_from_manifest
 from tools import build_audio_gemini, build_pack
 from tools.build_audio_gemini import (
@@ -71,9 +72,32 @@ WORLD_DIR = REPO_ROOT / "world_registry"
 def test_expand_and_validate_all_s1_s50_and_boss_convergence() -> None:
     expanded = expand_and_validate_all(CONTENT_SRC, WORLD_DIR)
     stages = expanded["curriculum_graph"]["stages"]
-    assert len(stages) == 50
-    assert len(expanded["pools"]) == 116
-    assert len(expanded["slots"]) == 132
+    chapters = expanded["curriculum_graph"].get("chapters", [])
+    assert len(chapters) == 10
+    assert [c["chapter_index"] for c in chapters] == list(range(1, 11))
+
+    core_stages = [s for s in stages if s.get("stage_track", "core") == "core"]
+    logic_stages = [s for s in stages if s.get("stage_track") == "logic_challenge"]
+    assert len(stages) == 60
+    assert len(core_stages) == 50
+    assert len(logic_stages) == 10
+    assert len(expanded["pools"]) == 127
+    assert len(expanded["slots"]) == 143
+
+    # S1-S5 must have explicit chapter == 1 while preserving core invariants
+    for order_idx in range(1, 6):
+        stg = next(s for s in core_stages if int(s["order"]) == order_idx)
+        assert stg["chapter"] == 1
+
+    # All 10 logic_challenge stages span order 101..110, chapters 1..10, non-boss
+    assert [int(s["order"]) for s in logic_stages] == list(range(101, 111))
+    assert [int(s["chapter"]) for s in logic_stages] == list(range(1, 11))
+    for idx, lstg in enumerate(logic_stages, start=1):
+        assert lstg["boss_id"] is None
+        assert f"beat_logic_{idx:02d}" in expanded["mission_dispatch"]
+        for slot in lstg["slots"]:
+            assert slot["slot_kind"] == "logic_challenge"
+            assert slot["boss_damage_weight"] == 0
 
     # S6 must unlock directly after S5 and S21 directly after S20 for learning.db compatibility
     s6 = next(s for s in stages if s["stage_id"] == "stg_math_add2d_nocarry_006")
@@ -140,15 +164,48 @@ def test_expand_and_validate_all_s1_s50_and_boss_convergence() -> None:
         "frame_legend_prism",
     }.issubset(set(s50["reward_part_ids"]))
 
-    # Every math, clock, and fraction pool has >= 6 variants with unique canonical_signatures
+    # Every math, clock, fraction, hanoi, and rule_grid pool has >= 6 valid variants
     for pool_id, pool in expanded["pools"].items():
-        if pool["interaction_type"] in ("two_lock_math_v1", "clock_face_v1", "fraction_v1"):
+        itype = pool["interaction_type"]
+        if itype in ("two_lock_math_v1", "clock_face_v1", "fraction_v1"):
             assert len(pool["variants"]) >= 6, pool_id
             sigs = [
                 (v["canonical_signature"][0], tuple(v["canonical_signature"][1]))
                 for v in pool["variants"]
             ]
             assert len(set(sigs)) == len(sigs), f"Duplicate signature in {pool_id}"
+        elif itype == "tower_hanoi_v1":
+            assert len(pool["variants"]) >= 6, pool_id
+            peg_pairs = {
+                (v["payload"]["start_peg"], v["payload"]["goal_peg"])
+                for v in pool["variants"]
+            }
+            assert len(peg_pairs) == 6, pool_id
+        elif itype == "rule_grid_v1":
+            assert len(pool["variants"]) >= 6, pool_id
+            for v in pool["variants"]:
+                sol = solve_rule_grid_unique_naked_single(v["payload"])
+                assert sol["valid_setup"] is True, f"{pool_id}/{v['variant_id']}: {sol['errors']}"
+                assert sol["solution_count"] == 1, v["variant_id"]
+                assert sol["naked_single_solvable"] is True, v["variant_id"]
+
+    # Validate closed-set 8-rule feedback catalog (6 <= visible_chars <= 10)
+    catalog_path = CONTENT_SRC / "rule_feedback_catalog.json"
+    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    expected_rules = {
+        "RULE_BIG_ON_SMALL",
+        "RULE_TOP_ONLY",
+        "RULE_ROW_DUP",
+        "RULE_COL_DUP",
+        "RULE_BOX_DUP",
+        "RULE_CELL_BLOCKED",
+        "RULE_GIVEN_LOCKED",
+        "RULE_DEAD_END",
+    }
+    assert set(catalog.keys()) == expected_rules
+    for rid, entry in catalog.items():
+        ivs = entry["cue"]["transcript"]["zh_tw"]["ivs"]
+        assert 6 <= count_visible_chars(ivs) <= 10, rid
 
     # All 50 mission dispatch beats present and all world asset references valid
     for idx in range(1, 51):
@@ -453,6 +510,11 @@ def test_mock_silence_full_pack_build_and_rollback(tmp_path: Path) -> None:
     manifest = verify_pack_integrity(packs_dir / "v1.0.0")
     assert manifest["pack_version"] == "v1.0.0"
     assert (packs_dir / "v1.0.0" / "audio_manifest.json").is_file()
+    assert "rule_feedback_catalog.json" in manifest["files_sha256"]
+    built_cg = json.loads(
+        (packs_dir / "v1.0.0" / "curriculum_graph.json").read_text(encoding="utf-8")
+    )
+    assert len(built_cg.get("chapters", [])) == 10
 
     # Build v1.0.1 and then rollback to v1.0.0
     build_content_pack(

@@ -45,6 +45,7 @@ from app.services.avatar_service import (
     delete_avatar,
     process_and_save_avatar,
 )
+from app.services.content_loader import validate_ivs_text_against_manifest
 from app.services.preflight import check_vision_availability, evaluate_preflight
 from app.services.quota_service import (
     QuotaError,
@@ -354,26 +355,51 @@ def get_font_audit_data(
     _: ParentAuthDep,
     content_loader: ContentLoaderDep,
 ) -> dict[str, Any]:
-    """Return S1-S50 BpmfIVS strings, watchlist, and local names.json overrides for audit."""
+    """Return active-pack BpmfIVS strings, watchlist, and local overrides for audit."""
     pack = content_loader.active_pack
-    strings: list[dict[str, str]] = []
+    strings: list[dict[str, Any]] = []
     stages_summary: list[dict[str, Any]] = []
+
+    base_cp = set(pack.manifest.base_codepoints) if pack is not None else set()
+    ivs_pairs = set(pack.manifest.ivs_pairs) if pack is not None else set()
+
+    def _add_string(source: str, label: str, plain: str, ivs: str) -> None:
+        ivs_ok = (
+            len(validate_ivs_text_against_manifest(ivs, base_cp, ivs_pairs)) == 0
+            if pack is not None
+            else False
+        )
+        strings.append(
+            {
+                "source": source,
+                "label": label,
+                "plain": plain,
+                "ivs": ivs,
+                "ivs_ok": ivs_ok,
+            }
+        )
 
     def _append_cue_zh(source: str, label: str, cue: Any) -> None:
         if not isinstance(cue, dict):
             return
         zh = cue.get("transcript", {}).get("zh_tw", {})
         if isinstance(zh, dict) and zh.get("ivs"):
-            strings.append(
-                {
-                    "source": source,
-                    "label": label,
-                    "plain": str(zh.get("plain", "")),
-                    "ivs": str(zh.get("ivs", "")),
-                }
+            _add_string(
+                source,
+                label,
+                str(zh.get("plain", "")),
+                str(zh.get("ivs", "")),
             )
 
     if pack is not None:
+        for ch in sorted(pack.curriculum.chapters, key=lambda c: c.chapter_index):
+            _add_string(
+                f"chapter:{ch.chapter_index}",
+                f"Ch{ch.chapter_index} Title",
+                ch.title_zh,
+                ch.title_ivs,
+            )
+
         for stage in sorted(pack.curriculum.stages, key=lambda s: s.order):
             stages_summary.append(
                 {
@@ -381,15 +407,14 @@ def get_font_audit_data(
                     "order": stage.order,
                     "title_zh": stage.title_zh,
                     "title_ivs": stage.title_ivs,
+                    "stage_track": stage.stage_track,
                 }
             )
-            strings.append(
-                {
-                    "source": f"stage:{stage.stage_id}",
-                    "label": f"S{stage.order} Title",
-                    "plain": stage.title_zh,
-                    "ivs": stage.title_ivs,
-                }
+            _add_string(
+                f"stage:{stage.stage_id}",
+                f"S{stage.order} Title",
+                stage.title_zh,
+                stage.title_ivs,
             )
             for slot in stage.slots:
                 pool = pack.pools_by_id.get(slot.pool_ref)
@@ -416,24 +441,56 @@ def get_font_audit_data(
                             f"{slot.slot_id} closure",
                             payload.get("closure_cue"),
                         )
-                        for opt_idx, opt in enumerate(payload.get("options", [])):
-                            if isinstance(opt, dict) and (
-                                opt.get("label_ivs") or opt.get("zh_ivs")
-                            ):
-                                strings.append(
-                                    {
-                                        "source": f"{vid}:opt_{opt_idx}",
-                                        "label": f"{slot.slot_id} option",
-                                        "plain": str(
+                        for ob_idx, ob_cue in enumerate(payload.get("onboarding_cues", [])):
+                            _append_cue_zh(
+                                f"{vid}:onboarding_{ob_idx}",
+                                f"{slot.slot_id} onboarding",
+                                ob_cue,
+                            )
+                        for rc_idx, rc in enumerate(payload.get("rule_check_templates", [])):
+                            if not isinstance(rc, dict):
+                                continue
+                            _append_cue_zh(
+                                f"{vid}:rule_check_{rc_idx}",
+                                f"{slot.slot_id} rule_check",
+                                rc.get("prompt_cue"),
+                            )
+                            for opt_idx, opt in enumerate(rc.get("options", [])):
+                                if isinstance(opt, dict) and (
+                                    opt.get("label_ivs") or opt.get("zh_ivs")
+                                ):
+                                    _add_string(
+                                        f"{vid}:rule_check_{rc_idx}_opt_{opt_idx}",
+                                        f"{slot.slot_id} rule_check_opt",
+                                        str(
                                             opt.get("label_zh")
                                             or opt.get("zh_tw")
                                             or opt.get("label", "")
                                         ),
-                                        "ivs": str(
-                                            opt.get("label_ivs") or opt.get("zh_ivs", "")
-                                        ),
-                                    }
+                                        str(opt.get("label_ivs") or opt.get("zh_ivs", "")),
+                                    )
+                        for opt_idx, opt in enumerate(payload.get("options", [])):
+                            if isinstance(opt, dict) and (
+                                opt.get("label_ivs") or opt.get("zh_ivs")
+                            ):
+                                _add_string(
+                                    f"{vid}:opt_{opt_idx}",
+                                    f"{slot.slot_id} option",
+                                    str(
+                                        opt.get("label_zh")
+                                        or opt.get("zh_tw")
+                                        or opt.get("label", "")
+                                    ),
+                                    str(opt.get("label_ivs") or opt.get("zh_ivs", "")),
                                 )
+
+        for rule_id, entry in sorted(pack.rule_feedback_catalog.items()):
+            if isinstance(entry, dict):
+                _append_cue_zh(
+                    f"rule_catalog:{rule_id}",
+                    f"Rule {rule_id}",
+                    entry.get("cue"),
+                )
 
     world = content_loader.world
     watchlist_path = Path("content_src/dict/polyphone_watchlist.json")

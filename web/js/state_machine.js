@@ -8,6 +8,7 @@
  *   LOGIN:     SCAN | CONFIRM | FALLBACK_TAP
  *   ENCOUNTER: DISPATCH | HAND_DEMO | EN_AUDIO_WIN | SUBTITLE_REVEAL |
  *              LOCK1_RELATION | LOCK2_TENFRAME | ECO_COMIC |
+ *              LOGIC_ONBOARDING | LOGIC_BOARD | LOGIC_RULE_CHECK |
  *              CLOSURE_DEMO | CARD_FLIP_SWAP | BOSS_PAYOFF
  *   LOCKED:    TWILIGHT_BANNER | GRACE_FINAL_ITEM | TURN_COOLDOWN | SINGLE_REST | DAILY_LOCKED
  */
@@ -35,6 +36,9 @@ export const SUB_PHASES = Object.freeze({
   LOCK1_RELATION: "LOCK1_RELATION",
   LOCK2_TENFRAME: "LOCK2_TENFRAME",
   ECO_COMIC: "ECO_COMIC",
+  LOGIC_ONBOARDING: "LOGIC_ONBOARDING",
+  LOGIC_BOARD: "LOGIC_BOARD",
+  LOGIC_RULE_CHECK: "LOGIC_RULE_CHECK",
   CLOSURE_DEMO: "CLOSURE_DEMO",
   CARD_FLIP_SWAP: "CARD_FLIP_SWAP",
   BOSS_PAYOFF: "BOSS_PAYOFF",
@@ -48,6 +52,7 @@ export const SUB_PHASES = Object.freeze({
 });
 
 export const POST_SWAP_GUARD_MS = 400;
+export const PUZZLE_STEP_DEBOUNCE_MS = 220;
 export const TAP_COOLDOWN_MS = 1200;
 export const CLOSURE_DEMO_MS = 2000;
 
@@ -62,6 +67,7 @@ export class TwoLayerStateMachine {
 
     // Anti-guess telemetry trackers
     this._tapTimestamps = [];
+    this._illegalPuzzleTapTimestamps = [];
     this._firstChoiceHistory = [];
     this._currentQuestionFirstTapRecorded = false;
   }
@@ -116,7 +122,14 @@ export class TwoLayerStateMachine {
   }
 
   /**
-   * Arm 1200ms tap cooldown after submitting an answer.
+   * Arm 220ms debounce after a legal puzzle step so multi-step actions stay fluid.
+   */
+  armPuzzleStepDebounce(nowMs = performance.now()) {
+    this.cooldownUntilMs = Math.max(this.cooldownUntilMs, nowMs + PUZZLE_STEP_DEBOUNCE_MS);
+  }
+
+  /**
+   * Arm 1200ms tap cooldown after submitting an answer or an illegal puzzle revert.
    */
   armTapCooldown(nowMs = performance.now()) {
     this.cooldownUntilMs = Math.max(this.cooldownUntilMs, nowMs + TAP_COOLDOWN_MS);
@@ -131,6 +144,8 @@ export class TwoLayerStateMachine {
       SUB_PHASES.LOCK1_RELATION,
       SUB_PHASES.LOCK2_TENFRAME,
       SUB_PHASES.ECO_COMIC,
+      SUB_PHASES.LOGIC_BOARD,
+      SUB_PHASES.LOGIC_RULE_CHECK,
     ]);
     if (!answerPhases.has(this.subPhase)) {
       return false;
@@ -148,8 +163,38 @@ export class TwoLayerStateMachine {
       SUB_PHASES.LOCK1_RELATION,
       SUB_PHASES.LOCK2_TENFRAME,
       SUB_PHASES.ECO_COMIC,
+      SUB_PHASES.LOGIC_ONBOARDING,
+      SUB_PHASES.LOGIC_BOARD,
+      SUB_PHASES.LOGIC_RULE_CHECK,
     ]);
     return replayPhases.has(this.subPhase);
+  }
+
+  /**
+   * Track illegal puzzle taps for rapid_tap_burst (>= 4 illegal taps in 3000ms).
+   * Never records attempt_lock1, attempt_lock2, or position_bias.
+   */
+  recordIllegalPuzzleTap(nowMs = Date.now(), interactionType = null) {
+    const events = [];
+    this._illegalPuzzleTapTimestamps = this._illegalPuzzleTapTimestamps.filter(
+      (ts) => nowMs - ts <= 3000
+    );
+    this._illegalPuzzleTapTimestamps.push(nowMs);
+    if (this._illegalPuzzleTapTimestamps.length >= 4) {
+      const payload = {
+        taps_in_3s: this._illegalPuzzleTapTimestamps.length,
+        source: "illegal_puzzle_tap",
+      };
+      if (interactionType) {
+        payload.interaction_type = interactionType;
+      }
+      events.push({
+        event_type: "rapid_tap_burst",
+        payload,
+      });
+      this._illegalPuzzleTapTimestamps = [];
+    }
+    return events;
   }
 
   /**

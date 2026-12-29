@@ -157,8 +157,13 @@ def build_content_pack(
         )
         _atomic_write_json(staging_dir / "audio_manifest.json", audio_manifest)
 
-        # 4. Write curriculum_graph.json, slots/, and pools/
+        # 4. Write curriculum_graph.json, rule_feedback_catalog.json, slots/, and pools/
         _atomic_write_json(staging_dir / "curriculum_graph.json", expanded["curriculum_graph"])
+        if expanded.get("rule_feedback_catalog"):
+            _atomic_write_json(
+                staging_dir / "rule_feedback_catalog.json",
+                expanded["rule_feedback_catalog"],
+            )
 
         slots_dir = staging_dir / "slots"
         slots_dir.mkdir(parents=True, exist_ok=True)

@@ -18,9 +18,11 @@ Covers both Chromium and WebKit with isolated Uvicorn + temp SQLite DBs:
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
+import shutil
 import socket
 import sqlite3
 import subprocess
@@ -77,23 +79,56 @@ def _find_free_port() -> int:
         return int(sock.getsockname()[1])
 
 
-def _ensure_v120_pack() -> None:
-    """Verify v1.2.0 pack is active without overwriting active_pack.json back to v1.1.0."""
+def _ensure_v120_pack() -> Path:
+    """Return existing v1.2.0 pack path without modifying active_pack.json or v1.2.0/."""
+    v120_dir = REPO_ROOT / "content_packs" / "v1.2.0"
+    if (v120_dir / "manifest.json").is_file():
+        return v120_dir
+
     active_pack = REPO_ROOT / "content_packs" / "active_pack.json"
-    if active_pack.is_file():
-        meta = json.loads(active_pack.read_text(encoding="utf-8"))
-        if meta.get("active_version") == "v1.2.0":
-            return
-    subprocess.run(
-        [sys.executable, "-m", "tools.generate_placeholder_assets"],
-        cwd=str(REPO_ROOT),
-        check=True,
+    prev_active = active_pack.read_text(encoding="utf-8") if active_pack.is_file() else None
+    try:
+        subprocess.run(
+            [sys.executable, "-m", "tools.generate_placeholder_assets"],
+            cwd=str(REPO_ROOT),
+            check=True,
+        )
+        subprocess.run(
+            [sys.executable, "-m", "tools.build_pack", "--version", "v1.2.0", "--mock-silence"],
+            cwd=str(REPO_ROOT),
+            check=True,
+        )
+    finally:
+        if prev_active is not None:
+            active_pack.write_text(prev_active, encoding="utf-8")
+        elif active_pack.is_file():
+            active_pack.unlink()
+    return v120_dir
+
+
+def _stage_isolated_v120_pack(tmp_dir: Path) -> Path:
+    """Copy read-only v1.2.0 pack into tmp_dir and return isolated active_pack.json path."""
+    v120_src = _ensure_v120_pack()
+    packs_dir = tmp_dir / "content_packs"
+    packs_dir.mkdir(parents=True, exist_ok=True)
+    v120_dst = packs_dir / "v1.2.0"
+    shutil.copytree(v120_src, v120_dst)
+    manifest_sha256 = hashlib.sha256(
+        (v120_dst / "manifest.json").read_bytes()
+    ).hexdigest()
+    active_pack_path = packs_dir / "active_pack.json"
+    active_pack_path.write_text(
+        json.dumps(
+            {
+                "active_version": "v1.2.0",
+                "manifest_sha256": manifest_sha256,
+                "updated_at": "2026-12-28T00:00:00+00:00",
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
     )
-    subprocess.run(
-        [sys.executable, "-m", "tools.build_pack", "--version", "v1.2.0", "--mock-silence"],
-        cwd=str(REPO_ROOT),
-        check=True,
-    )
+    return active_pack_path
 
 
 def _resolve_openapi_schema(
@@ -132,8 +167,8 @@ def _validate_against_openapi(
 @pytest.fixture(scope="function")
 def isolated_s6_s20_server(tmp_path_factory: pytest.TempPathFactory) -> Iterator[str]:
     """Spawn an isolated Uvicorn server with S1-S5 pre-cleared for twin_a (backward-compat DB)."""
-    _ensure_v120_pack()
     tmp_dir = tmp_path_factory.mktemp("s6_s20_e2e_server")
+    isolated_active_pack = _stage_isolated_v120_pack(tmp_dir)
     port = _find_free_port()
     learning_db = tmp_dir / "learning.db"
 
@@ -143,6 +178,7 @@ def isolated_s6_s20_server(tmp_path_factory: pytest.TempPathFactory) -> Iterator
             "APP_HOST": "127.0.0.1",
             "APP_PORT": str(port),
             "VISION_ENABLED": "false",
+            "ACTIVE_PACK_PATH": str(isolated_active_pack),
             "LEARNING_DB_PATH": str(learning_db),
             "BIOMETRICS_DB_PATH": str(tmp_dir / "biometrics.db"),
             "BACKUP_DIR": str(tmp_dir / "backups"),

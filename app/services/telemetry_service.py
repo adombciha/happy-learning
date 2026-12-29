@@ -155,9 +155,17 @@ def compute_chapter_progress(
     pack: LoadedPack | None,
     profile_id: str,
 ) -> list[ChapterDiagnostics]:
-    """Compute Ch1-Ch10 stage progress summaries using build_stage_manifest unlock rules."""
+    """Compute chapter stage progress summaries dynamically from pack.curriculum.chapters."""
+    if pack is not None and pack.curriculum.chapters:
+        chapter_defs = sorted(pack.curriculum.chapters, key=lambda c: c.chapter_index)
+        chapter_indices = [c.chapter_index for c in chapter_defs]
+        chapter_titles = {c.chapter_index: c.title_zh for c in chapter_defs}
+    else:
+        chapter_indices = list(range(1, 11))
+        chapter_titles = dict(CHAPTER_TITLES)
+
     stages_by_chapter: dict[int, list[StageProgressSummary]] = {
-        ch: [] for ch in range(1, 11)
+        ch: [] for ch in chapter_indices
     }
 
     if pack is not None:
@@ -167,6 +175,8 @@ def compute_chapter_progress(
         ).fetchall()
         progress_map: dict[str, dict[str, Any]] = {str(r["stage_id"]): dict(r) for r in rows}
 
+        min_ch = chapter_indices[0]
+        max_ch = chapter_indices[-1]
         for stage in sorted(pack.curriculum.stages, key=lambda s: s.order):
             row = progress_map.get(stage.stage_id)
             if row is not None:
@@ -184,11 +194,13 @@ def compute_chapter_progress(
                 stars = 0
                 independent_rate = 0.0
 
-            ch_idx = (
-                stage.chapter
-                if stage.chapter is not None and 1 <= stage.chapter <= 10
-                else min(10, max(1, (stage.order - 1) // 5 + 1))
-            )
+            if stage.chapter is not None and stage.chapter in stages_by_chapter:
+                ch_idx = stage.chapter
+            else:
+                ch_idx = min(max_ch, max(min_ch, (stage.order - 1) // 5 + 1))
+                if ch_idx not in stages_by_chapter:
+                    ch_idx = max_ch
+
             stages_by_chapter[ch_idx].append(
                 StageProgressSummary(
                     stage_id=stage.stage_id,
@@ -197,11 +209,12 @@ def compute_chapter_progress(
                     status=status,  # type: ignore[arg-type]
                     stars=max(0, min(3, stars)),
                     independent_rate=max(0.0, min(1.0, round(independent_rate, 4))),
+                    stage_track=stage.stage_track,
                 )
             )
 
     chapters: list[ChapterDiagnostics] = []
-    for ch_idx in range(1, 11):
+    for ch_idx in chapter_indices:
         ch_stages = stages_by_chapter[ch_idx]
         total = len(ch_stages)
         cleared = sum(1 for s in ch_stages if s.status == "cleared")
@@ -213,7 +226,7 @@ def compute_chapter_progress(
         chapters.append(
             ChapterDiagnostics(
                 chapter_index=ch_idx,
-                title_zh=CHAPTER_TITLES[ch_idx],
+                title_zh=chapter_titles[ch_idx],
                 stages_total=total,
                 stages_cleared=cleared,
                 stars_earned=stars_earned,
