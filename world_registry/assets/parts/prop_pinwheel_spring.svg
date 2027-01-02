@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="prop_pinwheel_spring">
+  <defs>
+    <linearGradient id="sg_9ca984cb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D1FAE5"/>
+      <stop offset="100%" stop-color="#6EE7B7"/>
+    </linearGradient>
+  </defs>
+  <g id="hand_prop"><line x1="340" y1="364" x2="394" y2="268" stroke="#4A3528" stroke-width="9" stroke-linecap="round"/><path d="M394 268 L366 232 Q398 220 404 256 Z" fill="#FF9EBB" stroke="#4A3528" stroke-width="5" stroke-linejoin="round"/><path d="M394 268 L430 238 Q442 270 406 276 Z" fill="#FDE047" stroke="#4A3528" stroke-width="5" stroke-linejoin="round"/><path d="M394 268 L424 304 Q392 316 386 280 Z" fill="#7DD3FC" stroke="#4A3528" stroke-width="5" stroke-linejoin="round"/><path d="M394 268 L358 296 Q346 264 382 258 Z" fill="#86EFAC" stroke="#4A3528" stroke-width="5" stroke-linejoin="round"/><circle cx="394" cy="268" r="10" fill="#FFFDF7" stroke="#4A3528" stroke-width="4"/></g>
+</svg>

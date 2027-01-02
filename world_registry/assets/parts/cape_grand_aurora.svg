@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="cape_grand_aurora">
-  <g id="cape_back"><path d="M160 334 Q92 416 76 490 L436 490 Q420 416 352 334 Z" fill="#EC4899" stroke="#334155" stroke-width="7" stroke-linejoin="round"/><path d="M126 456 Q256 420 386 456" fill="none" stroke="#FEF08A" stroke-width="8" stroke-linecap="round"/></g>
+  <defs>
+    <linearGradient id="sg_89ba1c8d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FEE2E2"/>
+      <stop offset="100%" stop-color="#FCA5A5"/>
+    </linearGradient>
+  </defs>
+  <g id="cape_back"><path d="M162 334 Q92 414 96 486 Q176 456 256 488 Q336 456 416 486 Q420 414 350 334 Z" fill="#FCA5A5" stroke="#4A3528" stroke-width="7" stroke-linejoin="round"/><path d="M150 414 Q190 442 224 416" fill="none" stroke="#FEE2E2" stroke-width="7" stroke-linecap="round"/><path d="M362 414 Q322 442 288 416" fill="none" stroke="#FEE2E2" stroke-width="7" stroke-linecap="round"/></g>
 </svg>

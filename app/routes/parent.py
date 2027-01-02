@@ -71,6 +71,7 @@ from app.services.quota_service import (
     build_quota_snapshot,
     ensure_today_ledger,
 )
+from app.services.reward_service import build_parent_mission_summary
 from app.services.telemetry_service import (
     compute_chapter_progress,
     compute_twin_diagnostics,
@@ -101,6 +102,7 @@ def _read_all_safe_settings(conn: sqlite3.Connection) -> dict[str, Any]:
     cal_until = int(out.get("calibration_mode_until_ts", 0) or 0)
     out["calibration_mode_active"] = cal_until > now
     out["pin_configured"] = pin_configured
+    out["sfx_enabled"] = bool(out.get("sfx_enabled", True))
     return out
 
 
@@ -254,6 +256,7 @@ def update_parent_settings(
         "telemetry_ttl_days",
         "show_zhuyin",
         "zh_speech_mode",
+        "sfx_enabled",
     ):
         val = getattr(body, field_name)
         if val is not None:
@@ -360,6 +363,9 @@ def get_parent_overview(
                 avatar_anchor = None
 
         zhuyin_ovr, speech_ovr = decode_override_columns(prof)
+        daily_missions_summary = build_parent_mission_summary(
+            learning_conn, content_loader, pid, now_ts=now
+        )
         twins.append(
             compute_twin_diagnostics(
                 learning_conn,
@@ -381,6 +387,7 @@ def get_parent_overview(
                 zh_speech_mode_override=speech_ovr,
                 expression_calibrated_counts=expr_counts_by_profile.get(pid, {}),
                 stage_titles_by_id=stage_titles_map,
+                daily_missions_summary=daily_missions_summary,
             )
         )
 

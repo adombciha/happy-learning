@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="frame_chrono_hover">
-  <g id="vehicle_frame"><path d="M46 384 L92 468 Q256 504 420 468 L466 384 Q256 416 46 384 Z" fill="#3B82F6" fill-opacity="0.9" stroke="#334155" stroke-width="8"/><ellipse cx="144" cy="462" rx="34" ry="12" fill="#93C5FD"/><ellipse cx="368" cy="462" rx="34" ry="12" fill="#93C5FD"/></g>
+  <defs>
+    <linearGradient id="sg_337231ab" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#7DD3FC"/>
+    </linearGradient>
+  </defs>
+  <g id="vehicle_frame"><circle cx="110" cy="442" r="36" fill="#FFFDF7" stroke="#4A3528" stroke-width="6"/><circle cx="176" cy="454" r="38" fill="#FFFDF7" stroke="#4A3528" stroke-width="6"/><circle cx="256" cy="458" r="42" fill="#FFFDF7" stroke="#4A3528" stroke-width="6"/><circle cx="336" cy="454" r="38" fill="#FFFDF7" stroke="#4A3528" stroke-width="6"/><circle cx="402" cy="442" r="36" fill="#FFFDF7" stroke="#4A3528" stroke-width="6"/><path d="M126 422 Q256 450 386 422" fill="none" stroke="#7DD3FC" stroke-width="12" stroke-linecap="round"/></g>
 </svg>

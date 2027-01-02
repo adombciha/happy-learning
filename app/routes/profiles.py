@@ -21,11 +21,15 @@ from app.schemas import (
     AvatarAnchor,
     EquipmentUpdateRequest,
     EquipmentUpdateResponse,
+    OutfitSaveRequest,
+    OutfitSlot,
     PartnerUpdateRequest,
     PartnerUpdateResponse,
     ProfilesResponse,
     ProfileStatus,
     ProfileSummary,
+    SecretBaseState,
+    SecretBaseUpdateRequest,
 )
 from app.services.avatar_service import (
     AvatarError,
@@ -39,6 +43,11 @@ from app.services.encounter_service import (
 )
 from app.services.profile_service import resolve_effective_display_prefs
 from app.services.quota_service import QuotaError, compute_rest_remaining_sec, ensure_today_ledger
+from app.services.reward_service import (
+    RewardError,
+    save_profile_outfit,
+    save_secret_base,
+)
 
 router = APIRouter(prefix="/api/v1/profiles", tags=["profiles"])
 
@@ -204,4 +213,48 @@ def put_profile_partner(
             valid_partner_ids=valid_ids,
         )
     except AvatarError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+
+
+@router.put("/{profile_id}/outfits/{slot_index}", response_model=OutfitSlot)
+def put_profile_outfit(
+    profile_id: str,
+    slot_index: int,
+    body: OutfitSaveRequest,
+    session: SessionDep,
+    learning_conn: LearningConnDep,
+    content_loader: ContentLoaderDep,
+) -> OutfitSlot:
+    """Save a 1-tap favorite outfit preset (slots 1..3) with IDOR and locker checks."""
+    try:
+        return save_profile_outfit(
+            learning_conn,
+            content_loader,
+            session=session,
+            target_profile_id=profile_id,
+            slot_index=slot_index,
+            req=body,
+        )
+    except (RewardError, QuotaError) as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+
+
+@router.put("/{profile_id}/secret-base", response_model=SecretBaseState)
+def put_profile_secret_base(
+    profile_id: str,
+    body: SecretBaseUpdateRequest,
+    session: SessionDep,
+    learning_conn: LearningConnDep,
+    content_loader: ContentLoaderDep,
+) -> SecretBaseState:
+    """Persist the 5-slot Secret Base scene with IDOR, locker, and layer allowlist checks."""
+    try:
+        return save_secret_base(
+            learning_conn,
+            content_loader,
+            session=session,
+            target_profile_id=profile_id,
+            req=body,
+        )
+    except (RewardError, QuotaError) as exc:
         raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc

@@ -2,7 +2,7 @@
 
 **Language:** English | [繁體中文](README.zh-TW.md)
 
-> **Project Status:** **V1.9.0 Implemented (Local 52-d Blendshapes Expression Tracking + Zhuyin Toggle + AOT `cmn-TW` Audio + Dynamic Profiles + 20 Chapters / 160 Stages)** — Adds parent-only question-reaction analytics (`FOCUSED` / `HAPPY` / `PUZZLED` / `DISCOURAGED`) piggybacked on existing `FaceLandmarker` 0.5 FPS frames plus optional per-child calibration (`expression_prototypes`: pure 208-byte vectors in `biometrics.db`, 0 photos stored; zero expression UI shown to children). Previous V1.8.0 (`27009ba`) adds global/per-child Zhuyin display toggles and AOT `cmn-TW` Mandarin audio. Current active pack remains `v1.5.0` until rebuilt with live TTS. See [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md), [docs/designs/rule_based_reasoning_puzzles.md](docs/designs/rule_based_reasoning_puzzles.md), and [CHANGELOG.md](CHANGELOG.md).
+> **Project Status:** **V0.21.0 Implemented (Cute 10-Layer Paper Doll, Daily 3 Missions, Surprise Gift Box, 3 Favorite Outfits & My Secret Base + V1.9.0 Blendshapes Expression + Zhuyin Toggle + AOT `cmn-TW` Audio + Dynamic Profiles + 20 Chapters / 160 Stages)** — Unified pre-1.0 release delivering Milestone 1 (10-layer Q-version chibi paper-doll rig, `red_panda.svg` & 7 wish-list animal companions + matching hoods + 38 new cute reward items, Daily 3 Missions with silent 4-tier weak-spot helper requests, non-duplicate surprise gift box, cumulative star milestones, Gear Locker V2 layer filter tabs & pastel locked silhouettes, independent non-interrupting Web Audio SFX, and parent `sfx_enabled` + `reason_code` diagnostics) and Milestone 2 (3-slot Favorite Outfits bar, My Secret Base 5-slot pure-tap photo scene sharing the single 60s locker limit, monotonic `reward_days_completed` decorations, Stage Map mini preview, and offline Canvas PNG photo card export). Build and activate the `v0.21.0` pack via `.venv/bin/python -m tools.build_pack --version v0.21.0 ...` (see below). Previous V1.9.0 adds parent-only 52-d Blendshapes expression tracking, V1.8.0 adds Zhuyin toggles & AOT `cmn-TW` audio, and V1.6.0–V1.7.0 add `chinese_quest_v1` (20 stages) and dynamic multi-child profiles. See [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md), [docs/designs/rule_based_reasoning_puzzles.md](docs/designs/rule_based_reasoning_puzzles.md), and [CHANGELOG.md](CHANGELOG.md).
 
 A self-hosted, local-network learning RPG built by a parent for fraternal twin brothers in Taiwan Grade 2 who have developmental delay and ADHD—and shared openly for other parents facing similar daily study challenges.
 
@@ -88,6 +88,15 @@ Standard workbooks and mainstream kids' learning apps rarely fit children who ha
 
 - **Three-Layer Normalized Schema & Local World Overrides**: `curriculum_graph` (`chapters[]` SSOT + `stages[]`) → `challenge_slot` → `variant_pool` with immutable semantic IDs (`S1–S50` preserved verbatim so existing `learning.db` unlocks seamlessly, with `S1–S5` explicitly tagged `"chapter": 1`, and `S51–S100` reserved before `order: 101..110` logic challenges) and `active: false` soft retirement, plus a declarative external `world_registry` (original Cat Tree HQ roster: Captain + 5 rescue cats Patrol Cat, Fire Cat, Builder Cat, Sky Cat, and Eco Cat; mission dispatch beats `beat_s1_01`–`beat_s50_01` and `beat_logic_01`–`beat_logic_10`; 10 chapter bosses; 10 biomes; and layered SVG gear including 11 logic challenge parts; `world_registry/local/` lets parents override artwork and `names.json` display names locally without touching code or re-recording role-callsign audio) and a locale-agnostic `LocalizedRichCue` object.
 - **Face-Portrait Paper-Doll Reward System (Option A1 Feathered Fusion + Red Panda)**: Parents optionally confirm 1 static frontal portrait per twin in `/parent/enroll` (SVG helmet/goggles alignment guide overlay, **local YuNet automatic facial anchor alignment** via `POST /api/v1/parent/avatar/auto-anchor`, gentle local OpenCV two-pass smoothing + SVG `<radialGradient>`/`<mask>` feathered face blend inside the species-aware animal head suit or crisp circular portrait frame, EXIF-transposed and stripped into `data/avatars/` at `chmod 600`, excluded from DB backups, served with `Cache-Control: private, no-store`, and independently deletable alongside a 1-click full wipe). Both children and parents can dynamically switch among all 7 squad animal head suits — including **Red Panda (`red_panda` / 小貓熊)** — via `PUT /api/v1/profiles/{profile_id}/partner` (IDOR-protected) and `PUT /api/v1/parent/profiles/{profile_id}/partner` in Gear Locker / Reward Equip and `/parent/enroll`. Clearing S1–S100, the 20 logic challenges, and 20 English quests unlocks pure-click layered SVG gear (`vehicle_frame`, `cape_back`, `uniform_body`, `eyewear`, `headgear`, `chest_badge`), including S20 ultimate rescue gear (`hat_ultimate_hero`, `frame_ultimate_skyship`), the **S50 legendary 6-piece paper-doll equipment set**, **S100 Grand Aurora 6-piece set**, **logic challenge parts**, and **21 English explorer parts**. Instant 1-tap equipping triggers on stage clear; the map Gear Locker is capped at 1 visit per turn and ≤ 60 seconds (zero dressing during puzzle/math solving).
+- **10-Layer Q-Version Paper-Doll, Daily Missions, Gift Box, Outfits & Secret Base (`v0.21.0`)**:
+  - **SQLite Schema & Copy Registry**: Migration `app/db/migrations/005_learning_cute_rewards.sql` (`PRAGMA user_version = 5`) adds `daily_missions`, `profile_reward_meta`, `profile_outfits`, and `profile_secret_base` for dynamic multi-child profiles. `world_registry/rewards_copy.json` provides a pure-Hanzi IVS copy registry validated alongside `world_registry/avatar_parts.json` by `tools/compile_bpmf_font.py` (`validate_pure_hanzi_ivs()`) and `tools/expand_and_validate.py` (`validate_world_asset_references()`).
+  - **10-Layer Chibi Rig & 38 New Cute Items**: `web/js/components/paper_doll_svg.js` upgrades the avatar to a 10-layer Q-version chibi rig (`scene_bg` → `vehicle_frame` → `cape_back` → `uniform_body` → `face_portrait` → `eyewear` → `headgear` → `chest_badge` → `hand_prop` → `pet_companion`), pairing `world_registry/assets/characters/red_panda.svg` and 7 cutout wish-list animal companions (`pet_*.svg`) + matching animal hoods (`hood_*`) with 38 new cute items (220 total parts: 182 stage rewards, 23 `daily_gift`, 15 `star_milestone`) and 8–10 warm storybook SVG archetypes per layer (`tools/generate_placeholder_assets.py`).
+  - **Daily 3 Missions, Surprise Gift Box & Cumulative Star Milestones (`app/services/reward_service.py`)**:
+    - Daily 3 missions (`explore_new`, `animal_helper_review`, `earn_stars` counting both new stars and replays) use a silent 4-tier weak-spot waterfall (`expression_puzzled` over 14 days → `low_mastery` → `spaced_review` ≥ 5 days → `track_variety`) wrapped strictly as positive animal helper requests in child UI (zero clinical/negative labels).
+    - Completing all 3 missions earns a non-duplicate surprise gift box (`POST /api/v1/sessions/{session_id}/daily-gift/claim`) whose unclaimed dates persist in `unclaimed_gift_dates_json` across `grace`/lockout days, prioritizes unowned wish-list animal companions on odd claims (`1, 3, 5, ...`), falls back across remaining `daily_gift` and `star_milestone` pools, and handles exhausted pools cleanly (`already_collected_all=True`).
+    - Cumulative star milestones (`5..60` stars) never deduct stars and sync retroactively at `POST /api/v1/sessions/start` as well as on stage clear.
+  - **Gear Locker V2, 3 Favorite Outfits & My Secret Base (`web/js/components/gear_locker.js`, `secret_base.js`)**: Adds layer filter tabs, pastel locked silhouettes with unlock hints, a 3-slot Favorite Outfits preset bar (`PUT /api/v1/profiles/{profile_id}/outfits/{slot_index}`), and the 5-slot pure-tap My Secret Base photo scene (`PUT /api/v1/profiles/{profile_id}/secret-base`, restricted to `pet_companion`/`hand_prop`/`chest_badge` + `scene_bg`) with monotonic `reward_days_completed` treehouse decorations, a Stage Map mini preview, and offline 1280×800 `<canvas>` PNG photo card export. Both `換裝穿搭` and `我的秘密基地` share the single 1-visit-per-turn, 60s ADHD locker limit, while `daily_gift` 1-tap equip (`source="daily_gift"`) bypasses the locker timer.
+  - **Independent Non-Interrupting SFX (`web/js/media_controller.js`)**: Adds `sfx_equip_pop.wav` and `sfx_gift_open.wav` alongside the 6 existing cues (`world_registry/sfx.json`) via an independent `AudioBufferSourceNode -> GainNode -> audioCtx.destination` channel that never interrupts English/Mandarin TTS playback, controlled by a parent `sfx_enabled` toggle.
 - **Mandatory Isomorphic Retry Without Authoring Bloat**: Parents author parametric templates (`290` templates in `content_src/templates/` covering S1–S100, 20 ethics comics, 22 logic puzzle pools, and 40 English quest pools, expanding into `324` slots and `1,648` unique variants) instead of hand-writing every variant. A deterministic build script (`tools/expand_and_validate.py`) expands verified isomorphic variants per slot without `eval()` (checking 2/3-digit carry/borrow bounds, `mul`/`div`/`div_rem`/`missing_mul`/`mul_add`/`mul_sub`/`m_to_cm` bounds, 12-hour `clock_read` elapsed arithmetic & **anti-spoiler prompt checks**, `fraction_v1` equal-partition, anti-spoiler & Mandarin `"X分之Y"` consistency, `english_quest_v1` phonics anti-spoiler & unique icons, `tower_hanoi_v1` 6-permutation pools, `rule_grid_v1` unique naked-single solvability, `math_path_v1` reachability, `chapters[]` coverage, frozen `S1–S50` invariants, `rule_feedback_catalog.json` bounds, grammar, Role-Callsign Linter, world asset cross-checks, Boss convergence across S5–S100, and 4-way consistency across payload, audio script, subtitle, and visuals).
 - **Server-Authoritative State, Active-Time Billing & 10-Minute Turn Cap**:
   - Per-profile isolated SQLite WAL tables (`variant_exposure`, two-frame `active_encounter_checkpoint` isolating `boss_frame` and `recharge_frame`, and `daily_usage_ledger`).
@@ -122,9 +131,9 @@ happy-learning/
 │   ├── config.py                # Pydantic Settings (.env) & locked domain constants
 │   ├── main.py                  # App factory, RLIMIT_CORE=0, HTML shells, /api 404 guard
 │   ├── schemas.py               # Shared Pydantic v2 schemas (stdlib + pydantic only)
-│   ├── db/                      # Dual SQLite WAL (learning.db & biometrics.db) + seeds
+│   ├── db/                      # Dual SQLite WAL (learning.db 001..005 migrations & biometrics.db) + seeds
 │   ├── routes/                  # REST API routes (auth, profiles, sessions, encounters, vision, telemetry, parent, assets, health)
-│   ├── services/                # Core domain logic, puzzle_engine.py & VisionPort protocol (NullVisionPort for M1)
+│   ├── services/                # Core domain logic, puzzle_engine.py, reward_service.py & VisionPort protocol
 │   └── vision/                  # M2-only isolated supervisor, spawn worker, enroll_helper, AttentionEngine
 ├── content_src/                 # Authoring sources, curriculum graph, rule catalog, BpmfIVS dicts, asset manifest
 │   ├── assets_manifest.json     # Declarative URLs & checksums for external font/dicts/models
@@ -132,8 +141,8 @@ happy-learning/
 │   ├── rule_feedback_catalog.json # 8 closed-set coordinate-free BpmfIVS + 0.85x audio cues for puzzle rules
 │   ├── dict/                    # base_charset_tw_g2.txt, bpmfvs_map.json, polyphone_watchlist.json
 │   └── templates/               # Parametric math/clock/fraction, 20 ethics comics, 22 logic & 40 English templates (290 files)
-├── world_registry/              # Original Cat Tree HQ roster, mission dispatch, gear & placeholder assets
-│   └── assets/                  # Uniform SVGs (512x512 / 128x128 items) & placeholder WAV SFX
+├── world_registry/              # Original Cat Tree HQ roster, mission dispatch, gear, rewards_copy.json & SVG/WAV assets
+│   └── assets/                  # Uniform SVGs (512x512 / 128x128 items, WebP-in-SVG pets/red_panda) & WAV SFX
 ├── tools/                       # Offline content build pipeline
 │   ├── generate_placeholder_assets.py
 │   ├── expand_and_validate.py
@@ -145,7 +154,7 @@ happy-learning/
 │   ├── setup_local_https.sh
 │   ├── run_server.sh
 │   └── launch_kiosk_client.sh
-├── web/                         # Zero-build frontend (index.html, parent.html, font_audit.html, js/, styles/)
+├── web/                         # Zero-build frontend (index.html, parent.html, font_audit.html, js/components/secret_base.js, etc.)
 ├── tests/                       # Unit & Playwright E2E tests (M1 vs `vision` marker)
 │   ├── conftest.py
 │   ├── unit/
@@ -221,25 +230,25 @@ happy-learning/
    ```
    *(Use `--dry-run` to preview planned downloads or `--force` to re-download.)*
 
-3. **Build & activate the immutable content pack (`content_packs/v1.5.0/` + `content_packs/active_pack.json`, pack stats: `chapters: 20`, `stages: 140` [`100` core + `20` logic + `20` English], `slots: 324`, `pools: 290`, `variants: 1,648`):**
+3. **Build & activate the immutable content pack (`content_packs/v0.21.0/` + `content_packs/active_pack.json`, covering 20 chapters / 160 stages with `chinese_quest_v1` + `v0.21.0` 220-part cute rewards & `rewards_copy.json`):**
 
    - **Offline / Zero-Key Development Build (`--mock-silence`):**
      ```bash
-     python -m tools.build_pack --version v1.5.0 --mock-silence
+     .venv/bin/python -m tools.build_pack --version v0.21.0 --mock-silence
      ```
-     Expands and validates all S1–S100 core, logic challenge, and English quest templates (`puzzle_engine.py`, `chapters[]` SSOT, `rule_feedback_catalog.json`, and clock/fraction/phonics anti-spoiler rules), compiles & verifies the WOFF2 font (using local `content_src/fonts/BpmfGenSenRounded-Regular.ttf` for `font_source: "BpmfGenSenRounded-Regular"` and `ivs_verified: true`, or falling back to a verified `fallback_stub` WOFF2 if the TTF is not downloaded), synthesizes valid silent AAC-LC `.m4a` clips via `ffmpeg`, and atomically updates `content_packs/active_pack.json`.
+     Expands and validates all S1–S100 core, logic challenge, English quest, and Chinese comprehension templates (`puzzle_engine.py`, `chapters[]` SSOT, `rule_feedback_catalog.json`, `world_registry/rewards_copy.json` pure-Hanzi IVS, and clock/fraction/phonics anti-spoiler rules), compiles & verifies the WOFF2 font (using local `content_src/fonts/BpmfGenSenRounded-Regular.ttf` for `font_source: "BpmfGenSenRounded-Regular"` and `ivs_verified: true`, or falling back to a verified `fallback_stub` WOFF2 if the TTF is not downloaded), synthesizes valid silent AAC-LC `.m4a` clips via `ffmpeg`, and atomically updates `content_packs/active_pack.json`.
    - **Strict Font Validation Only (with local `BpmfGenSenRounded-Regular.ttf`):**
      ```bash
-     python -m tools.compile_bpmf_font --strict
+     .venv/bin/python -m tools.compile_bpmf_font --strict
      ```
-   - **Strict Production Build (requires real `BpmfGenSenRounded-Regular.ttf` and live TTS env vars):**
+   - **Strict Production Build (requires real `BpmfGenSenRounded-Regular.ttf` and live TTS env vars; add `--with-zh-audio` for AOT Mandarin clips):**
      ```bash
-     python -m tools.build_pack --version v1.5.0 --strict
+     .venv/bin/python -m tools.build_pack --version v0.21.0 --strict --with-zh-audio --tts-engine gcp-tts --tts-voice-map-file world_registry/local/voice_map.json
      ```
-   - **Instant Rollback to an Earlier Verified Pack (e.g. `v1.4.2` and back to `v1.5.0`):**
+   - **Instant Rollback to an Earlier Verified Pack (e.g. `v1.5.0` and back to `v0.21.0`):**
      ```bash
-     python -m tools.build_pack --rollback v1.4.2
-     python -m tools.build_pack --rollback v1.5.0
+     .venv/bin/python -m tools.build_pack --rollback v1.5.0
+     .venv/bin/python -m tools.build_pack --rollback v0.21.0
      ```
 
 ### Database Initialization & Admin CLI (`app.cli`)
@@ -318,7 +327,7 @@ Open `http://127.0.0.1:8000/` in a browser, or launch the isolated kiosk client:
 
 ### Parent & Developer Web Routes
 
-- **`/parent/status`** (PIN-protected, 15-min `parent_session` cookie): Per-twin isolated diagnostic tabs (Lock 1 comprehension rate, Lock 2 speed, 0–100 EMA attention score, blind-tap counters, face-scan audit metrics, and **dynamic chapter diagnostics** showing per-chapter cleared stage counts, earned stars, mean independent solve rates, and `邏輯挑戰` badges for logic challenge rows across all `chapters[]`), system health indicators (TLS cert days remaining, font source/IVS verification, audio pack count, backup count), `VISION_ENABLED` toggle, `turn_soft_cap_seconds` (10 min / 30 min), `unlock_today`, 6-digit 5-minute device pairing code generator, and redacted JSON/CSV export.
+- **`/parent/status`** (PIN-protected, 15-min `parent_session` cookie): Per-child isolated diagnostic tabs (Lock 1 comprehension rate, Lock 2 speed, 0–100 EMA attention score, parent-only Blendshapes expression summary, parent-only **daily mission `reason_code` diagnostics**, blind-tap counters, face-scan audit metrics, and **dynamic chapter diagnostics** showing per-chapter cleared stage counts, earned stars, mean independent solve rates, and `邏輯挑戰` / `英文冒險` / `國語理解` badges across all `chapters[]`), system health indicators (TLS cert days remaining, font source/IVS verification, English & `cmn-TW` audio pack counts, backup count), `VISION_ENABLED`, `sfx_enabled`, global/per-child Zhuyin & Mandarin speech toggles, dynamic child profile CRUD, `turn_soft_cap_seconds` (10 min / 30 min), `unlock_today`, 6-digit 5-minute device pairing code generator, and redacted JSON/CSV export.
 - **`/parent/enroll`** (PIN-protected): 60-second camera calibration preview (`calibration_mode`), SVG helmet/goggles alignment overlay, 5–10 enrollment photos per twin into `data/biometrics.db`, 1-photo static paper-doll portrait upload (`cartoon` or `original` + `cx`/`cy`/`scale`/`rot_deg` sliders) into `data/avatars/`, and separate `DELETE` biometrics, `DELETE` avatar, and 1-click full wipe controls.
 - **`/dev/font-audit`** (PIN-protected): Audits all vertical Zhuyin (`BpmfIVS`) strings across S1–S50 core stages (`two_lock_math_v1`, `clock_face_v1`, `fraction_v1`, `micro_comic_v1`), `logic_challenge` stages, `rule_feedback_catalog.json` cues, polyphone watchlist entries, and `world_registry/local/names.json` overrides against the active WOFF2 subset with per-entry `ivs_ok` status.
 
@@ -337,8 +346,9 @@ pytest tests/unit -m "not vision" --cov=app --cov=tools --cov-fail-under=80
 # Full unit tests (M1 + M2 vision/attention)
 pytest tests/unit --cov=app --cov=tools --cov-fail-under=80
 
-# M1 Playwright E2E suite (Chromium & WebKit, VISION_ENABLED=false)
+# M1 Playwright E2E suite (Chromium & WebKit, VISION_ENABLED=false; includes cute rewards & secret base suites)
 pytest tests/e2e -m "not vision"
+pytest tests/e2e/test_cute_rewards_playwright.py tests/e2e/test_secret_base_playwright.py -v
 
 # Full Playwright E2E suite (M1 + M2 simulated camera & attention flows)
 pytest tests/e2e

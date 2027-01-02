@@ -28,5 +28,15 @@
     "sfx_id": "sfx_nudge",
     "asset_path": "sfx/sfx_nudge.wav",
     "volume": 0.7
+  },
+  "sfx_equip_pop": {
+    "sfx_id": "sfx_equip_pop",
+    "asset_path": "sfx/sfx_equip_pop.wav",
+    "volume": 0.75
+  },
+  "sfx_gift_open": {
+    "sfx_id": "sfx_gift_open",
+    "asset_path": "sfx/sfx_gift_open.wav",
+    "volume": 0.85
   }
 }

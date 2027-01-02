@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="bg_snowfield_sparkle">
+  <defs>
+    <linearGradient id="sg_e1fc72cd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFEDD5"/>
+      <stop offset="100%" stop-color="#FDBA74"/>
+    </linearGradient>
+  </defs>
+  <g id="scene_bg"><rect width="512" height="512" rx="40" fill="#E0F2FE"/><path d="M0 370 Q160 320 320 365 Q420 392 512 355 L512 512 L0 512 Z" fill="#FFFFFF"/><circle cx="98" cy="116" r="8" fill="#FFFFFF"/><circle cx="412" cy="96" r="10" fill="#FFFFFF"/><circle cx="378" cy="184" r="6" fill="#BAE6FD"/><circle cx="136" cy="210" r="7" fill="#FFFFFF"/></g>
+</svg>

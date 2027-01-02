@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="badge_animal_friend">
+  <defs>
+    <linearGradient id="sg_78f9b458" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE4EE"/>
+      <stop offset="100%" stop-color="#FF9EBB"/>
+    </linearGradient>
+  </defs>
+  <g id="chest_badge"><circle cx="256" cy="402" r="36" fill="#FDE68A" stroke="#4A3528" stroke-width="6"/><ellipse cx="256" cy="410" rx="14" ry="11" fill="#FF8FAB" stroke="#4A3528" stroke-width="3.5"/><circle cx="238" cy="390" r="6" fill="#FF8FAB" stroke="#4A3528" stroke-width="3"/><circle cx="256" cy="384" r="6" fill="#FF8FAB" stroke="#4A3528" stroke-width="3"/><circle cx="274" cy="390" r="6" fill="#FF8FAB" stroke="#4A3528" stroke-width="3"/></g>
+</svg>

@@ -1,0 +1,46 @@
+{
+  "missions": {
+    "explore_new": {
+      "title_zh": "今天完成一關冒險",
+      "title_ivs": "今天完成一關冒險"
+    },
+    "animal_helper_review": {
+      "title_zh": "小動物需要你幫忙再巡邏一次",
+      "title_ivs": "小動物需要你幫忙再巡邏一次"
+    },
+    "earn_stars": {
+      "title_zh": "收集閃亮星星或完成兩關",
+      "title_ivs": "收集閃亮星星或完成兩關"
+    }
+  },
+  "unlock_hints": {
+    "daily_gift": {
+      "text_zh": "完成今日禮盒解鎖",
+      "text_ivs": "完成今日禮盒解鎖"
+    },
+    "star_milestone": {
+      "text_zh": "累積星星解鎖",
+      "text_ivs": "累\udb40\udde1積星星解鎖"
+    },
+    "stage": {
+      "text_zh": "過關解鎖",
+      "text_ivs": "過關解鎖"
+    }
+  },
+  "gift_unbox": {
+    "heading_zh": "打開今日可愛禮盒",
+    "heading_ivs": "打開今日可愛禮盒",
+    "title_zh": "今日驚喜禮盒",
+    "title_ivs": "今日驚喜禮盒",
+    "subtitle_zh": "可愛的新夥伴來找你玩囉",
+    "subtitle_ivs": "可愛的新夥伴來找你玩囉",
+    "collected_all_zh": "全部可愛夥伴都收集齊全了",
+    "collected_all_ivs": "全部可愛夥伴都收集齊全了",
+    "equip_btn_zh": "馬上帶在身邊",
+    "equip_btn_ivs": "馬上帶在身邊",
+    "stash_btn_zh": "收進裝備櫃",
+    "stash_btn_ivs": "收進裝備櫃",
+    "done_btn_zh": "完成",
+    "done_btn_ivs": "完成"
+  }
+}

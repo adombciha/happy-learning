@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="hat_g3_c18_5">
-  <g id="headgear"><path d="M150 158 L178 88 L226 124 L256 72 L286 124 L334 88 L362 158 Z" fill="#F59E0B" stroke="#334155" stroke-width="7" stroke-linejoin="round"/><rect x="148" y="154" width="216" height="22" rx="10" fill="#BAE6FD" stroke="#334155" stroke-width="6"/><circle cx="256" cy="126" r="14" fill="#FDE68A" stroke="#334155" stroke-width="4"/></g>
+  <defs>
+    <linearGradient id="sg_0459a1b6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EDE9FE"/>
+      <stop offset="100%" stop-color="#C4B5FD"/>
+    </linearGradient>
+  </defs>
+  <g id="headgear"><path d="M152 162 Q166 96 190 96 Q210 124 226 124 Q242 74 256 74 Q270 74 286 124 Q302 124 322 96 Q346 96 360 162 Z" fill="#C4B5FD" stroke="#4A3528" stroke-width="7" stroke-linejoin="round"/><rect x="148" y="156" width="216" height="24" rx="12" fill="#38BDF8" stroke="#4A3528" stroke-width="6"/><circle cx="256" cy="128" r="14" fill="#EDE9FE" stroke="#4A3528" stroke-width="4"/><circle cx="192" cy="138" r="9" fill="#FFF9EE" stroke="#4A3528" stroke-width="3"/><circle cx="320" cy="138" r="9" fill="#FFF9EE" stroke="#4A3528" stroke-width="3"/></g>
 </svg>

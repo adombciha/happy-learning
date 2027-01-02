@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import time
 from typing import Any
 
@@ -20,6 +21,7 @@ from app.routes.deps import (
 from app.schemas import (
     STATEFUL_PUZZLE_INTERACTION_TYPES,
     AttentionState,
+    DailyGiftClaimResponse,
     HeartbeatRequest,
     HeartbeatResponse,
     LockerStatusResponse,
@@ -29,7 +31,11 @@ from app.schemas import (
     UIStatus,
 )
 from app.services.auth_service import AuthError
-from app.services.encounter_service import build_stage_manifest, load_checkpoint_with_fallback
+from app.services.encounter_service import (
+    build_stage_manifest,
+    load_checkpoint_with_fallback,
+    visible_avatar_parts,
+)
 from app.services.profile_service import resolve_effective_display_prefs
 from app.services.quota_service import (
     QuotaError,
@@ -38,6 +44,14 @@ from app.services.quota_service import (
     exit_gear_locker,
     prepare_ledger_for_session_start,
     process_heartbeat,
+)
+from app.services.reward_service import (
+    claim_daily_gift,
+    ensure_daily_missions,
+    get_profile_outfits,
+    get_reward_meta_summary,
+    get_secret_base,
+    sync_star_milestones,
 )
 
 router = APIRouter(prefix="/api/v1/sessions", tags=["sessions"])
@@ -144,8 +158,41 @@ def start_session(
     )
     stage_manifest = build_stage_manifest(learning_conn, pinned_pack, body.profile_id)
     world_manifest = content_loader.world.to_manifest_dict()
+    visible_parts = visible_avatar_parts(content_loader)
+    raw_parts = world_manifest.get("avatar_parts")
+    if isinstance(raw_parts, dict):
+        world_manifest["avatar_parts"] = {
+            k: v for k, v in raw_parts.items() if k in visible_parts
+        }
+    elif isinstance(raw_parts, list):
+        world_manifest["avatar_parts"] = [
+            item
+            for item in raw_parts
+            if isinstance(item, dict) and item.get("part_id") in visible_parts
+        ]
+
+    total_stars, retroactive_star_unlocks = sync_star_milestones(
+        learning_conn, content_loader, body.profile_id
+    )
+    daily_missions = ensure_daily_missions(
+        learning_conn, content_loader, body.profile_id, now_ts=now
+    )
+    reward_meta = get_reward_meta_summary(learning_conn, body.profile_id)
+
+    sfx_enabled = True
+    sfx_row = learning_conn.execute(
+        "SELECT value_json FROM parent_settings WHERE key = 'sfx_enabled';"
+    ).fetchone()
+    if sfx_row is not None:
+        try:
+            sfx_enabled = bool(json.loads(sfx_row["value_json"]))
+        except (ValueError, TypeError):
+            sfx_enabled = True
+
     quota = build_quota_snapshot(ledger, cfg, now_ts=now)
     display_prefs = resolve_effective_display_prefs(learning_conn, profile_row)
+    outfits = get_profile_outfits(learning_conn, content_loader, body.profile_id)
+    secret_base = get_secret_base(learning_conn, content_loader, body.profile_id)
 
     return SessionStartResponse(
         session_id=session_id,
@@ -155,6 +202,14 @@ def start_session(
         world_manifest=world_manifest,
         quota=quota,
         display_prefs=display_prefs,
+        daily_missions=daily_missions,
+        unclaimed_gift_count=int(reward_meta["unclaimed_gift_count"]),
+        total_stars=total_stars,
+        retroactive_star_unlocks=retroactive_star_unlocks,
+        reward_days_completed=int(reward_meta["reward_days_completed"]),
+        sfx_enabled=sfx_enabled,
+        outfits=outfits,
+        secret_base=secret_base,
     )
 
 
@@ -233,3 +288,19 @@ def locker_exit(
     """Exit the gear locker and clear active timer."""
     _verify_session_path(session, session_id)
     return exit_gear_locker(learning_conn, str(session["profile_id"]))
+
+
+@router.post("/{session_id}/daily-gift/claim", response_model=DailyGiftClaimResponse)
+def daily_gift_claim(
+    session_id: str,
+    session: SessionDep,
+    learning_conn: LearningConnDep,
+    content_loader: ContentLoaderDep,
+) -> DailyGiftClaimResponse:
+    """Claim the oldest unclaimed daily gift box for the active session's profile."""
+    _verify_session_path(session, session_id)
+    return claim_daily_gift(
+        learning_conn,
+        content_loader,
+        str(session["profile_id"]),
+    )

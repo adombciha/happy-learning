@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="vest_rescue_hero">
-  <g id="uniform_body"><path d="M150 472 L176 346 Q256 364 336 346 L362 472 Z" fill="#2563EB" stroke="#334155" stroke-width="7" stroke-linejoin="round"/><polygon points="256,374 266,396 290,398 272,414 278,436 256,424 234,436 240,414 222,398 246,396" fill="#FDE047" stroke="#334155" stroke-width="4"/></g>
+  <defs>
+    <linearGradient id="sg_64309cdd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE4EE"/>
+      <stop offset="100%" stop-color="#FF9EBB"/>
+    </linearGradient>
+  </defs>
+  <g id="uniform_body"><path d="M156 468 Q166 346 256 346 Q346 346 356 468 Q256 482 156 468 Z" fill="#FFE4EE" stroke="#4A3528" stroke-width="7" stroke-linejoin="round"/><path d="M174 396 L186 348 L216 348 L212 396 L300 396 L296 348 L326 348 L338 396 L350 468 Q256 480 162 468 Z" fill="#FF9EBB" stroke="#4A3528" stroke-width="6" stroke-linejoin="round"/><circle cx="198" cy="404" r="8" fill="#FDE047" stroke="#4A3528" stroke-width="3"/><circle cx="314" cy="404" r="8" fill="#FDE047" stroke="#4A3528" stroke-width="3"/><rect x="226" y="422" width="60" height="34" rx="12" fill="#FFF9EE" stroke="#4A3528" stroke-width="4"/></g>
 </svg>

@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="hat_aqua_captain">
-  <g id="headgear"><path d="M156 158 Q256 80 356 158 L368 184 Q256 164 144 184 Z" fill="#0891B2" stroke="#334155" stroke-width="7" stroke-linejoin="round"/><circle cx="256" cy="136" r="15" fill="#A5F3FC" stroke="#334155" stroke-width="4"/></g>
+  <defs>
+    <linearGradient id="sg_b79f900c" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FCD34D"/>
+    </linearGradient>
+  </defs>
+  <g id="headgear"><path d="M148 174 Q202 152 256 76 Q310 152 364 174 Q256 190 148 174 Z" fill="#FCD34D" stroke="#4A3528" stroke-width="7" stroke-linejoin="round"/><polygon points="256,118 263,133 280,135 267,146 271,162 256,154 241,162 245,146 232,135 249,133" fill="#FB7185" stroke="#4A3528" stroke-width="4"/><circle cx="256" cy="72" r="14" fill="#FEF3C7" stroke="#4A3528" stroke-width="4"/></g>
 </svg>

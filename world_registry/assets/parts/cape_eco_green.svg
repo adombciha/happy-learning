@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="cape_eco_green">
-  <g id="cape_back"><path d="M164 334 Q100 416 86 488 L426 488 Q412 416 348 334 Z" fill="#16A34A" stroke="#334155" stroke-width="7" stroke-linejoin="round"/></g>
+  <defs>
+    <linearGradient id="sg_47f09c8d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#7DD3FC"/>
+    </linearGradient>
+  </defs>
+  <g id="cape_back"><path d="M164 334 Q98 416 84 486 Q140 468 172 488 Q214 466 256 488 Q298 466 340 488 Q372 468 428 486 Q414 416 348 334 Z" fill="#7DD3FC" stroke="#4A3528" stroke-width="7" stroke-linejoin="round"/><path d="M126 444 Q256 418 386 444" fill="none" stroke="#E0F2FE" stroke-width="8" stroke-linecap="round"/></g>
 </svg>

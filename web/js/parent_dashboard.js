@@ -312,6 +312,7 @@ class ParentDashboard {
     const turnSoftCap = Number(this.settings?.turn_soft_cap_seconds || 600);
     const visionEnabled = Boolean(this.settings?.vision_enabled);
     const showZhuyin = this.settings?.show_zhuyin !== false;
+    const sfxEnabled = this.settings?.sfx_enabled !== false;
     const zhSpeechMode = String(this.settings?.zh_speech_mode || "off");
     const zhAudioCount = Number(health.zh_audio_assets_count ?? 0);
 
@@ -422,6 +423,14 @@ class ParentDashboard {
           </div>
 
           <div class="mq-metric-card">
+            <span class="mq-metric-label">兒童端可愛音效（SFX 總開關）</span>
+            <div style="font-weight:800;" data-testid="sfx-global-status">目前：${sfxEnabled ? "開啟音效" : "靜音模式"}</div>
+            <button type="button" id="btn-toggle-sfx" class="mq-btn ${sfxEnabled ? "mq-btn-blue" : "mq-btn-secondary"}" data-testid="toggle-sfx-enabled">
+              切換為 ${sfxEnabled ? "靜音" : "開啟音效"}
+            </button>
+          </div>
+
+          <div class="mq-metric-card">
             <span class="mq-metric-label">中文語音朗讀（全域預設・AOT 台灣國語音檔）</span>
             <div style="font-weight:800;" data-testid="zh-speech-global-status">
               目前：${zhSpeechMode === "auto" ? "自動朗讀" : zhSpeechMode === "on_tap" ? "點喇叭才唸" : "關閉"}
@@ -525,6 +534,17 @@ class ParentDashboard {
         await this._loadDashboardData();
       } catch (err) {
         this.statusNotice = err?.detail || "切換注音設定失敗";
+        this.render();
+      }
+    });
+
+    bodyEl.querySelector("#btn-toggle-sfx")?.addEventListener("click", async () => {
+      try {
+        await this.api.updateParentSettings({ sfx_enabled: !sfxEnabled });
+        this.statusNotice = !sfxEnabled ? "已開啟兒童端可愛音效。" : "已關閉兒童端可愛音效（靜音）。";
+        await this._loadDashboardData();
+      } catch (err) {
+        this.statusNotice = err?.detail || "切換音效設定失敗";
         this.render();
       }
     });
@@ -1095,9 +1115,70 @@ class ParentDashboard {
 
         ${chapterProgressHtml}
 
+        ${this._renderDailyMissionsSummaryHtml(twin)}
+
         ${this._renderReasoningDiagnosticsHtml(twin)}
 
         ${this._renderExpressionDiagnosticsHtml(twin)}
+      </div>
+    `;
+  }
+
+  _renderDailyMissionsSummaryHtml(twin) {
+    const summary = twin.daily_missions_summary || null;
+    if (!summary || !Array.isArray(summary.missions)) {
+      return "";
+    }
+    const REASON_EXPLANATIONS = {
+      expression_puzzled: "近期偵測困惑／失落反應，優先安排溫柔複習（孩子端不顯示負面標籤）",
+      low_mastery: "近期獨立解題率偏低或星等 ≤ 1，安排小動物陪伴再練習一次",
+      spaced_review: "距離上次通關已超過 5 天，安排間隔複習鞏固記憶",
+      track_variety: "鼓勵跨軌道探索（數學／邏輯／英文／國語），維持新鮮感",
+    };
+
+    return `
+      <div class="mq-reasoning-diag-card" data-testid="parent-daily-missions-card">
+        <div class="mq-row" style="justify-content:space-between;">
+          <h4 style="margin:0;font-size:1.08rem;">今日 3 任務進度與弱項選題說明（僅家長可見）</h4>
+          <div class="mq-row" style="gap:8px;">
+            <span class="mq-pill" style="font-size:0.8rem;">完成 ${summary.completed_count ?? 0} / 3</span>
+            <span class="mq-pill" style="font-size:0.8rem;">累積達成天數：${summary.reward_days_completed ?? 0} 天</span>
+            <span class="mq-pill" style="font-size:0.8rem;">待領禮盒：${summary.unclaimed_gift_count ?? 0}</span>
+          </div>
+        </div>
+        <div class="mq-metrics-grid" style="margin-top:10px;">
+          ${summary.missions
+            .map((m) => {
+              const done = Boolean(m.completed);
+              const rc = m.reason_code || "";
+              const rcText = REASON_EXPLANATIONS[rc] || "";
+              return `
+                <div class="mq-metric-card" data-testid="parent-mission-${esc(m.kind)}">
+                  <div class="mq-row" style="justify-content:space-between;">
+                    <span class="mq-metric-label">${esc(m.title_zh)}</span>
+                    <span class="mq-status-badge" data-status="${done ? "cleared" : "available"}">
+                      ${done ? "已完成" : `${Number(m.current_count || 0)} / ${Number(m.target_count || 1)}`}
+                    </span>
+                  </div>
+                  ${
+                    m.target_stage_id
+                      ? `<div style="font-size:0.85rem;font-weight:800;">目標關卡：${esc(m.target_stage_id)}</div>`
+                      : ""
+                  }
+                  ${
+                    rc
+                      ? `
+                        <div style="margin-top:4px;font-size:0.82rem;color:var(--ink-muted);" data-testid="parent-mission-reason-code" data-reason-code="${esc(rc)}">
+                          <strong>選題原因（${esc(rc)}）：</strong>${esc(rcText)}
+                        </div>
+                      `
+                      : ""
+                  }
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
       </div>
     `;
   }

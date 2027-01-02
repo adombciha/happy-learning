@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="prop_flower_bouquet">
+  <defs>
+    <linearGradient id="sg_b0874fe2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D1FAE5"/>
+      <stop offset="100%" stop-color="#6EE7B7"/>
+    </linearGradient>
+  </defs>
+  <g id="hand_prop"><polygon points="342,374 374,314 414,334 366,386" fill="#FBCFE8" stroke="#4A3528" stroke-width="6" stroke-linejoin="round"/><circle cx="378" cy="292" r="22" fill="#FDE047" stroke="#4A3528" stroke-width="5"/><circle cx="378" cy="292" r="10" fill="#92400E"/><circle cx="412" cy="304" r="20" fill="#FCD34D" stroke="#4A3528" stroke-width="5"/><circle cx="412" cy="304" r="9" fill="#92400E"/><circle cx="398" cy="272" r="18" fill="#FF9EBB" stroke="#4A3528" stroke-width="5"/><circle cx="398" cy="272" r="7" fill="#FEF08A"/></g>
+</svg>

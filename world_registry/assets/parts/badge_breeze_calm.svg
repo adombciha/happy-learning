@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="badge_breeze_calm">
-  <g id="chest_badge"><circle cx="256" cy="404" r="30" fill="#7DD3FC" stroke="#334155" stroke-width="6"/><path d="M236 400 Q256 386 276 400 M238 412 Q256 402 274 412" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/></g>
+  <defs>
+    <linearGradient id="sg_aceb679c" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DCFCE7"/>
+      <stop offset="100%" stop-color="#86EFAC"/>
+    </linearGradient>
+  </defs>
+  <g id="chest_badge"><path d="M226 374 L286 374 L282 412 L256 434 L230 412 Z" fill="#86EFAC" stroke="#4A3528" stroke-width="6" stroke-linejoin="round"/><circle cx="256" cy="402" r="12" fill="#FB923C" stroke="#4A3528" stroke-width="3"/></g>
 </svg>

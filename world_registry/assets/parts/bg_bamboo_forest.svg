@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="bg_bamboo_forest">
+  <defs>
+    <linearGradient id="sg_455a8d93" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCE7F3"/>
+      <stop offset="100%" stop-color="#F9A8D4"/>
+    </linearGradient>
+  </defs>
+  <g id="scene_bg"><rect width="512" height="512" rx="40" fill="#ECFDF5"/><circle cx="256" cy="220" r="170" fill="#D1FAE5" opacity="0.7"/><rect x="46" y="34" width="24" height="444" rx="12" fill="#86EFAC" stroke="#5C4033" stroke-width="4"/><rect x="442" y="34" width="24" height="444" rx="12" fill="#86EFAC" stroke="#5C4033" stroke-width="4"/><path d="M0 400 Q160 350 320 390 Q420 415 512 380 L512 512 L0 512 Z" fill="#A7F3D0" opacity="0.8"/><path d="M70 112 Q118 90 124 118 Q94 134 70 112 Z" fill="#4ADE80"/><path d="M442 132 Q394 110 388 138 Q418 154 442 132 Z" fill="#4ADE80"/></g>
+</svg>

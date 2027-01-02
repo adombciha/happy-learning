@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="hat_ultimate_hero">
-  <g id="headgear"><path d="M148 160 L174 78 L222 118 L256 64 L290 118 L338 78 L364 160 Z" fill="#F59E0B" stroke="#334155" stroke-width="7" stroke-linejoin="round"/><rect x="144" y="156" width="224" height="24" rx="10" fill="#FDE047" stroke="#334155" stroke-width="6"/><circle cx="256" cy="116" r="16" fill="#38BDF8" stroke="#334155" stroke-width="4"/></g>
+  <defs>
+    <linearGradient id="sg_878c64b6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFEDD5"/>
+      <stop offset="100%" stop-color="#FDBA74"/>
+    </linearGradient>
+  </defs>
+  <g id="headgear"><path d="M156 176 Q256 106 356 176" fill="none" stroke="#4A3528" stroke-width="12" stroke-linecap="round"/><path d="M156 176 Q256 106 356 176" fill="none" stroke="#FDBA74" stroke-width="7" stroke-linecap="round"/><path d="M256 132 L208 102 Q194 128 210 150 Z" fill="#F472B6" stroke="#4A3528" stroke-width="5" stroke-linejoin="round"/><path d="M256 132 L304 102 Q318 128 302 150 Z" fill="#F472B6" stroke="#4A3528" stroke-width="5" stroke-linejoin="round"/><circle cx="256" cy="132" r="14" fill="#FFEDD5" stroke="#4A3528" stroke-width="5"/></g>
 </svg>

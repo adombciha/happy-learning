@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="cape_butterfly_pastel">
+  <defs>
+    <linearGradient id="sg_242ba566" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D1FAE5"/>
+      <stop offset="100%" stop-color="#6EE7B7"/>
+    </linearGradient>
+  </defs>
+  <g id="cape_back"><path d="M242 362 Q132 254 88 334 Q70 398 168 424 Q112 466 154 494 Q216 494 246 426 Z" fill="#F9A8D4" stroke="#4A3528" stroke-width="7" stroke-linejoin="round"/><path d="M270 362 Q380 254 424 334 Q442 398 344 424 Q400 466 358 494 Q296 494 266 426 Z" fill="#F9A8D4" stroke="#4A3528" stroke-width="7" stroke-linejoin="round"/><circle cx="144" cy="356" r="24" fill="#FEF08A" stroke="#4A3528" stroke-width="4"/><circle cx="368" cy="356" r="24" fill="#FEF08A" stroke="#4A3528" stroke-width="4"/><circle cx="174" cy="458" r="14" fill="#BAE6FD" stroke="#4A3528" stroke-width="4"/><circle cx="338" cy="458" r="14" fill="#BAE6FD" stroke="#4A3528" stroke-width="4"/></g>
+</svg>

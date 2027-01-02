@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="goggles_legend_prism">
-  <g id="eyewear"><polygon points="162,234 184,206 230,206 246,234 230,260 184,260" fill="#E0F2FE" fill-opacity="0.75" stroke="#EC4899" stroke-width="8"/><polygon points="266,234 282,206 328,206 350,234 328,260 282,260" fill="#E0F2FE" fill-opacity="0.75" stroke="#8B5CF6" stroke-width="8"/><line x1="246" y1="234" x2="266" y2="234" stroke="#FDE047" stroke-width="8"/></g>
+  <defs>
+    <linearGradient id="sg_f098b18b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE4EE"/>
+      <stop offset="100%" stop-color="#FF9EBB"/>
+    </linearGradient>
+  </defs>
+  <g id="eyewear"><circle cx="204" cy="234" r="36" fill="#FFE4EE" fill-opacity="0.62" stroke="#FF9EBB" stroke-width="8"/><circle cx="308" cy="234" r="36" fill="#FFE4EE" fill-opacity="0.62" stroke="#FF9EBB" stroke-width="8"/><path d="M240 232 Q256 224 272 232" fill="none" stroke="#4A3528" stroke-width="7" stroke-linecap="round"/><circle cx="192" cy="222" r="7" fill="#FFFFFF" opacity="0.85"/><circle cx="296" cy="222" r="7" fill="#FFFFFF" opacity="0.85"/></g>
 </svg>

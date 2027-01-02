@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="cape_legend_prism">
-  <g id="cape_back"><path d="M156 332 Q84 416 68 492 L444 492 Q428 416 356 332 Z" fill="#EC4899" stroke="#334155" stroke-width="7" stroke-linejoin="round"/><path d="M112 464 Q256 410 400 464" fill="none" stroke="#FDE047" stroke-width="8"/></g>
+  <defs>
+    <linearGradient id="sg_b4898f64" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE4EE"/>
+      <stop offset="100%" stop-color="#FF9EBB"/>
+    </linearGradient>
+  </defs>
+  <g id="cape_back"><path d="M160 334 Q94 416 80 488 L432 488 Q418 416 352 334 Z" fill="#FF9EBB" stroke="#4A3528" stroke-width="7" stroke-linejoin="round"/><circle cx="142" cy="436" r="12" fill="#FDE047"/><circle cx="370" cy="436" r="12" fill="#FDE047"/><circle cx="176" cy="396" r="8" fill="#FFF9EE"/><circle cx="336" cy="396" r="8" fill="#FFF9EE"/></g>
 </svg>

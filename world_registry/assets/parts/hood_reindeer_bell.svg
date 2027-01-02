@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="hood_reindeer_bell">
+  <defs>
+    <linearGradient id="sg_981f1890" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DCFCE7"/>
+      <stop offset="100%" stop-color="#86EFAC"/>
+    </linearGradient>
+  </defs>
+  <g id="headgear"><path d="M190 112 L168 58 M180 86 L154 78 M184 94 L198 70" stroke="#8B5A2B" stroke-width="10" stroke-linecap="round"/><path d="M322 112 L344 58 M332 86 L358 78 M328 94 L314 70" stroke="#8B5A2B" stroke-width="10" stroke-linecap="round"/><path d="M148 184 Q164 98 256 98 Q348 98 364 184 Q256 158 148 184 Z" fill="#D99B66" stroke="#4A3528" stroke-width="7" stroke-linejoin="round"/><circle cx="256" cy="154" r="16" fill="#FDE047" stroke="#4A3528" stroke-width="5"/><circle cx="256" cy="134" r="10" fill="#FB7185" stroke="#4A3528" stroke-width="4"/></g>
+</svg>

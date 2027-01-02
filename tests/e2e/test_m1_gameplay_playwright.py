@@ -104,6 +104,8 @@ def isolated_m1_server(tmp_path_factory: pytest.TempPathFactory) -> str:
             "APP_HOST": "127.0.0.1",
             "APP_PORT": str(port),
             "VISION_ENABLED": "false",
+            "TLS_CERT_FILE": "",
+            "TLS_KEY_FILE": "",
             "LEARNING_DB_PATH": str(tmp_dir / "learning.db"),
             "BIOMETRICS_DB_PATH": str(tmp_dir / "biometrics.db"),
             "BACKUP_DIR": str(tmp_dir / "backups"),
@@ -436,7 +438,7 @@ def test_m1_full_gameplay_and_parent_e2e(isolated_m1_server: str, engine_name: s
 
         page.locator('[data-testid="fallback-twin-grid"]').wait_for(state="visible", timeout=8000)
 
-        # Verify 7-layer paper-doll Z-order on fallback card
+        # Verify 10-layer paper-doll Z-order on fallback card
         layers = page.evaluate(
             """() => {
                 const sel = '[data-testid="twin-login-twin_a"] svg.mq-paper-doll-svg';
@@ -446,6 +448,7 @@ def test_m1_full_gameplay_and_parent_e2e(isolated_m1_server: str, engine_name: s
             }"""
         )
         assert layers == [
+            "scene_bg",
             "vehicle_frame",
             "cape_back",
             "uniform_body",
@@ -453,6 +456,8 @@ def test_m1_full_gameplay_and_parent_e2e(isolated_m1_server: str, engine_name: s
             "eyewear",
             "headgear",
             "chest_badge",
+            "hand_prop",
+            "pet_companion",
         ], f"Unexpected paper-doll layer Z-order: {layers}"
 
         # Verify 404 avatar fallback behavior via renderPaperDollSvg

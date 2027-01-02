@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="hood_panda_bamboo">
+  <defs>
+    <linearGradient id="sg_d68f69aa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EDE9FE"/>
+      <stop offset="100%" stop-color="#C4B5FD"/>
+    </linearGradient>
+  </defs>
+  <g id="headgear"><circle cx="164" cy="112" r="34" fill="#4A3528" stroke="#4A3528" stroke-width="7"/><circle cx="348" cy="112" r="34" fill="#4A3528" stroke="#4A3528" stroke-width="7"/><path d="M146 184 Q162 96 256 96 Q350 96 366 184 Q256 158 146 184 Z" fill="#FFFDF7" stroke="#4A3528" stroke-width="7" stroke-linejoin="round"/><ellipse cx="214" cy="138" rx="18" ry="13" transform="rotate(-14 214 138)" fill="#4A3528"/><ellipse cx="298" cy="138" rx="18" ry="13" transform="rotate(14 298 138)" fill="#4A3528"/><path d="M312 110 Q346 84 358 106 Q336 126 312 110 Z" fill="#4ADE80" stroke="#4A3528" stroke-width="4" stroke-linejoin="round"/></g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="hood_black_bear_v">
+  <defs>
+    <linearGradient id="sg_e9e08a37" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FCD34D"/>
+    </linearGradient>
+  </defs>
+  <g id="headgear"><circle cx="164" cy="112" r="30" fill="#57534E" stroke="#4A3528" stroke-width="7"/><circle cx="164" cy="112" r="14" fill="#FDBA74"/><circle cx="348" cy="112" r="30" fill="#57534E" stroke="#4A3528" stroke-width="7"/><circle cx="348" cy="112" r="14" fill="#FDBA74"/><path d="M148 184 Q164 96 256 96 Q348 96 364 184 Q256 156 148 184 Z" fill="#57534E" stroke="#4A3528" stroke-width="7" stroke-linejoin="round"/><path d="M226 138 L256 164 L286 138" fill="none" stroke="#FFFBEB" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

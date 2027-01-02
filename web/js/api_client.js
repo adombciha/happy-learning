@@ -174,6 +174,12 @@ export class ApiClient {
     });
   }
 
+  claimDailyGift(sessionId) {
+    return this._fetchJson(`/api/v1/sessions/${encodeURIComponent(sessionId)}/daily-gift/claim`, {
+      method: "POST",
+    });
+  }
+
   // ---- Encounters & Equipment ----
   startEncounter(stageId, { resume = true } = {}) {
     return this._fetchJson("/api/v1/encounters/start", {
@@ -196,6 +202,12 @@ export class ApiClient {
     );
   }
 
+  /**
+   * Persist equipped paper-doll parts.
+   * @param {string} profileId
+   * @param {Record<string, string>} equippedParts
+   * @param {"reward_equip" | "gear_locker" | "daily_gift"} source
+   */
   updateEquipment(profileId, equippedParts, source) {
     return this._fetchJson(`/api/v1/profiles/${encodeURIComponent(profileId)}/equipment`, {
       method: "PUT",
@@ -213,6 +225,26 @@ export class ApiClient {
         partner_id: String(partnerId),
       }),
     });
+  }
+
+  saveOutfit(profileId, slotIndex, payload) {
+    return this._fetchJson(
+      `/api/v1/profiles/${encodeURIComponent(profileId)}/outfits/${encodeURIComponent(slotIndex)}`,
+      {
+        method: "PUT",
+        body: JSON.stringify(payload),
+      }
+    );
+  }
+
+  saveSecretBase(profileId, payload) {
+    return this._fetchJson(
+      `/api/v1/profiles/${encodeURIComponent(profileId)}/secret-base`,
+      {
+        method: "PUT",
+        body: JSON.stringify(payload),
+      }
+    );
   }
 
   // ---- Vision & Telemetry ----

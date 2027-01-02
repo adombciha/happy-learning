@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="frame_eng_master_20">
-  <g id="vehicle_frame"><path d="M44 382 L90 470 Q256 506 422 470 L468 382 Q256 416 44 382 Z" fill="#0D9488" fill-opacity="0.9" stroke="#334155" stroke-width="8" stroke-linejoin="round"/><circle cx="136" cy="436" r="15" fill="#FDE047" stroke="#334155" stroke-width="4"/><circle cx="376" cy="436" r="15" fill="#FDE047" stroke="#334155" stroke-width="4"/><ellipse cx="256" cy="444" rx="46" ry="14" fill="#99F6E4" stroke="#334155" stroke-width="4"/></g>
+  <defs>
+    <linearGradient id="sg_4827f14d" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#7DD3FC"/>
+    </linearGradient>
+  </defs>
+  <g id="vehicle_frame"><rect x="64" y="388" width="384" height="82" rx="26" fill="#7DD3FC" stroke="#4A3528" stroke-width="7"/><rect x="116" y="408" width="280" height="22" rx="10" fill="#FFFDF7" stroke="#4A3528" stroke-width="4"/><circle cx="144" cy="468" r="22" fill="#4A3528"/><circle cx="368" cy="468" r="22" fill="#4A3528"/></g>
 </svg>

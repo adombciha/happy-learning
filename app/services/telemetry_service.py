@@ -18,6 +18,7 @@ from app.schemas import (
     AvatarStyle,
     ChapterDiagnostics,
     ExpressionDiagnostics,
+    ParentDailyMissionSummary,
     ReasoningDiagnostics,
     StageExpressionHotspot,
     StageProgressSummary,
@@ -267,6 +268,7 @@ def compute_twin_diagnostics(
     zh_speech_mode_override: ZhSpeechOverride = "inherit",
     expression_calibrated_counts: dict[str, int] | None = None,
     stage_titles_by_id: dict[str, str] | None = None,
+    daily_missions_summary: ParentDailyMissionSummary | None = None,
 ) -> TwinDiagnostics:
     """Compute per-twin diagnostic metrics cleanly isolated from sibling data."""
     rows = conn.execute(
@@ -506,6 +508,7 @@ def compute_twin_diagnostics(
         avatar_style=avatar_style,
         avatar_url=avatar_url,
         avatar_anchor=avatar_anchor,
+        daily_missions_summary=daily_missions_summary,
     )
 
 

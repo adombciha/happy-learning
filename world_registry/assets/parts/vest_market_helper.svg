@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="vest_market_helper">
-  <g id="uniform_body"><path d="M150 472 L176 346 Q256 364 336 346 L362 472 Z" fill="#EAB308" stroke="#334155" stroke-width="7" stroke-linejoin="round"/><rect x="216" y="408" width="80" height="34" rx="8" fill="#FEF9C3" stroke="#334155" stroke-width="4"/></g>
+  <defs>
+    <linearGradient id="sg_830bf2d2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#7DD3FC"/>
+    </linearGradient>
+  </defs>
+  <g id="uniform_body"><path d="M156 468 Q166 346 256 346 Q346 346 356 468 Q256 482 156 468 Z" fill="#7DD3FC" stroke="#4A3528" stroke-width="7" stroke-linejoin="round"/><path d="M204 348 L256 396 L308 348 Q256 364 204 348 Z" fill="#FACC15" stroke="#4A3528" stroke-width="5" stroke-linejoin="round"/><rect x="184" y="416" width="44" height="32" rx="10" fill="#FFFDF7" stroke="#4A3528" stroke-width="4"/><rect x="284" y="416" width="44" height="32" rx="10" fill="#FFFDF7" stroke="#4A3528" stroke-width="4"/></g>
 </svg>

@@ -1471,6 +1471,7 @@ def validate_world_asset_references(
     dispatch = json.loads((world_dir / "mission_dispatch.json").read_text(encoding="utf-8"))
     parts = json.loads((world_dir / "avatar_parts.json").read_text(encoding="utf-8"))
 
+    stage_ids = {str(s["stage_id"]) for s in curriculum["stages"]}
     for stage in curriculum["stages"]:
         sid = str(stage["stage_id"])
         biome_id = str(stage["biome_id"])
@@ -1489,6 +1490,36 @@ def validate_world_asset_references(
                 raise ContentValidationError(
                     f"Stage {sid} references unknown reward_part_id {part_id!r}"
                 )
+
+    assets_dir = world_dir / "assets"
+    for part_id, part in parts.items():
+        unlock_source = str(part.get("unlock_source") or "stage")
+        if unlock_source == "stage":
+            unlock_stage_id = part.get("unlock_stage_id")
+            if not unlock_stage_id or str(unlock_stage_id) not in stage_ids:
+                raise ContentValidationError(
+                    f"Avatar part {part_id} references unknown unlock_stage_id "
+                    f"{unlock_stage_id!r}"
+                )
+        elif unlock_source == "star_milestone":
+            star_cost = part.get("star_cost")
+            if isinstance(star_cost, bool) or not isinstance(star_cost, int) or star_cost < 1:
+                raise ContentValidationError(
+                    f"Avatar part {part_id} with unlock_source='star_milestone' "
+                    f"requires integer star_cost >= 1, got {star_cost!r}"
+                )
+        elif unlock_source == "daily_gift":
+            pass
+        else:
+            raise ContentValidationError(
+                f"Avatar part {part_id} has invalid unlock_source {unlock_source!r}"
+            )
+
+        asset_rel = str(part.get("asset_path") or "")
+        if not asset_rel or not (assets_dir / asset_rel).is_file():
+            raise ContentValidationError(
+                f"Avatar part {part_id} missing SVG asset {asset_rel!r}"
+            )
 
     for ch in curriculum.get("chapters", []):
         c_biome = str(ch.get("biome_id", ""))

@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="badge_ruler_pro">
-  <g id="chest_badge"><rect x="220" y="388" width="72" height="32" rx="8" fill="#10B981" stroke="#334155" stroke-width="6"/><line x1="238" y1="388" x2="238" y2="402" stroke="#FFFFFF" stroke-width="4"/><line x1="256" y1="388" x2="256" y2="406" stroke="#FFFFFF" stroke-width="4"/><line x1="274" y1="388" x2="274" y2="402" stroke="#FFFFFF" stroke-width="4"/></g>
+  <defs>
+    <linearGradient id="sg_d2cd70a1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE4EE"/>
+      <stop offset="100%" stop-color="#FF9EBB"/>
+    </linearGradient>
+  </defs>
+  <g id="chest_badge"><circle cx="256" cy="404" r="32" fill="#FF9EBB" stroke="#4A3528" stroke-width="6"/><path d="M264 382 A20 20 0 1 0 274 420 A14 14 0 1 1 264 382 Z" fill="#FDE047" stroke="#4A3528" stroke-width="3"/></g>
 </svg>

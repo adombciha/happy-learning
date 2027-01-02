@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="frame_legend_prism">
-  <g id="vehicle_frame"><path d="M36 378 L86 472 Q256 508 426 472 L476 378 Q256 416 36 378 Z" fill="#A855F7" fill-opacity="0.92" stroke="#334155" stroke-width="8" stroke-linejoin="round"/><polygon points="256,418 274,448 256,472 238,448" fill="#38BDF8" stroke="#334155" stroke-width="4"/><circle cx="122" cy="436" r="15" fill="#FDE047" stroke="#334155" stroke-width="4"/><circle cx="390" cy="436" r="15" fill="#FDE047" stroke="#334155" stroke-width="4"/></g>
+  <defs>
+    <linearGradient id="sg_445a754a" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DBEAFE"/>
+      <stop offset="100%" stop-color="#93C5FD"/>
+    </linearGradient>
+  </defs>
+  <g id="vehicle_frame"><circle cx="110" cy="442" r="36" fill="#FFFDF7" stroke="#4A3528" stroke-width="6"/><circle cx="176" cy="454" r="38" fill="#FFFDF7" stroke="#4A3528" stroke-width="6"/><circle cx="256" cy="458" r="42" fill="#FFFDF7" stroke="#4A3528" stroke-width="6"/><circle cx="336" cy="454" r="38" fill="#FFFDF7" stroke="#4A3528" stroke-width="6"/><circle cx="402" cy="442" r="36" fill="#FFFDF7" stroke="#4A3528" stroke-width="6"/><path d="M126 422 Q256 450 386 422" fill="none" stroke="#93C5FD" stroke-width="12" stroke-linecap="round"/></g>
 </svg>

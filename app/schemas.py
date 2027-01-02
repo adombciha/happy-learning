@@ -95,14 +95,25 @@ PuzzleStepStatus = Literal[
 ]
 FontSource = Literal["BpmfGenSenRounded-Regular", "fallback_stub"]
 LayerName = Literal[
+    "scene_bg",
     "vehicle_frame",
     "cape_back",
     "uniform_body",
     "eyewear",
     "headgear",
     "chest_badge",
+    "hand_prop",
+    "pet_companion",
 ]
 EquippedPartsMap = dict[LayerName, str]
+UnlockSource = Literal["stage", "daily_gift", "star_milestone"]
+PartRarity = Literal["common", "cute", "special"]
+MissionReasonCode = Literal[
+    "expression_puzzled",
+    "low_mastery",
+    "spaced_review",
+    "track_variety",
+]
 
 UIStatus = Literal[
     "LOGIN",
@@ -518,7 +529,91 @@ class AvatarPartSpec(BaseModel):
     name_zh: str
     name_ivs: str
     asset_path: str
-    unlock_stage_id: str
+    unlock_stage_id: str | None = None
+    unlock_source: UnlockSource = "stage"
+    star_cost: int | None = None
+    rarity: PartRarity = "common"
+
+
+class DailyMissionItem(BaseModel):
+    mission_id: str
+    kind: Literal["explore_new", "animal_helper_review", "earn_stars"]
+    title_zh: str
+    title_ivs: str
+    target_count: int = Field(..., ge=1)
+    current_count: int = Field(0, ge=0)
+    completed: bool = False
+    target_stage_id: str | None = None
+
+
+class DailyMissionsSnapshot(BaseModel):
+    local_date: str
+    missions: list[DailyMissionItem]
+    completed_count: int = Field(0, ge=0, le=3)
+    gift_earned: bool = False
+    gift_claimed: bool = False
+
+
+class DailyGiftClaimResponse(BaseModel):
+    claimed_part_id: str | None = None
+    claimed_date: str | None = None
+    already_claimed: bool = False
+    already_collected_all: bool = False
+    remaining_unclaimed_gifts: int = Field(0, ge=0)
+    unlocked_parts: list[str] = Field(default_factory=list)
+    reward_days_completed: int = Field(0, ge=0)
+
+
+class ParentDailyMissionItem(BaseModel):
+    mission_id: str
+    kind: Literal["explore_new", "animal_helper_review", "earn_stars"]
+    title_zh: str
+    target_count: int = Field(..., ge=1)
+    current_count: int = Field(0, ge=0)
+    completed: bool = False
+    target_stage_id: str | None = None
+    reason_code: MissionReasonCode | None = None
+
+
+class ParentDailyMissionSummary(BaseModel):
+    local_date: str
+    missions: list[ParentDailyMissionItem]
+    completed_count: int = Field(0, ge=0, le=3)
+    gift_earned: bool = False
+    gift_claimed: bool = False
+    reward_days_completed: int = Field(0, ge=0)
+    unclaimed_gift_count: int = Field(0, ge=0)
+
+
+class OutfitSlot(BaseModel):
+    slot_index: int = Field(..., ge=1, le=3)
+    label: str
+    partner_id: str
+    equipped_parts: dict[str, str] = Field(default_factory=dict)
+    updated_at: int = 0
+
+
+class OutfitSaveRequest(BaseModel):
+    label: str = Field(..., min_length=1, max_length=40)
+    partner_id: str = Field(..., min_length=1, max_length=64)
+    equipped_parts: dict[str, str] = Field(default_factory=dict)
+    source: Literal["gear_locker", "reward_equip"] = "gear_locker"
+
+
+class SecretBasePlacedItem(BaseModel):
+    part_id: str = Field(..., min_length=1, max_length=64)
+    slot_index: int = Field(..., ge=0, le=4)
+
+
+class SecretBaseUpdateRequest(BaseModel):
+    scene_bg_part_id: str | None = None
+    placed_items: list[SecretBasePlacedItem] = Field(default_factory=list, max_length=5)
+
+
+class SecretBaseState(BaseModel):
+    scene_bg_part_id: str | None = None
+    placed_items: list[SecretBasePlacedItem] = Field(default_factory=list)
+    updated_at: int = 0
 
 
 class MissionDispatchBeat(BaseModel):
@@ -627,6 +722,14 @@ class SessionStartResponse(BaseModel):
     world_manifest: dict[str, Any]
     quota: QuotaSnapshot
     display_prefs: dict[str, Any] = Field(default_factory=dict)
+    daily_missions: DailyMissionsSnapshot | None = None
+    unclaimed_gift_count: int = 0
+    total_stars: int = 0
+    retroactive_star_unlocks: list[str] = Field(default_factory=list)
+    reward_days_completed: int = 0
+    sfx_enabled: bool = True
+    outfits: list[OutfitSlot] = Field(default_factory=list)
+    secret_base: SecretBaseState | None = None
 
 
 class SessionEndResponse(BaseModel):
@@ -720,11 +823,16 @@ class EncounterAttemptResponse(BaseModel):
     rule_check_prompt: dict[str, Any] | None = None
     hint_spec: dict[str, Any] | None = None
     board_solvable: bool | None = None
+    daily_missions: DailyMissionsSnapshot | None = None
+    newly_unlocked_star_parts: list[str] = Field(default_factory=list)
+    daily_gift_ready: bool = False
+    unclaimed_gift_count: int = 0
+    reward_days_completed: int = 0
 
 
 class EquipmentUpdateRequest(BaseModel):
     equipped_parts: EquippedPartsMap
-    source: Literal["reward_equip", "gear_locker"]
+    source: Literal["reward_equip", "gear_locker", "daily_gift"]
 
 
 class EquipmentUpdateResponse(BaseModel):
@@ -796,6 +904,7 @@ class ParentSettingsUpdate(BaseModel):
     telemetry_ttl_days: int | None = Field(None, ge=7, le=365)
     show_zhuyin: bool | None = None
     zh_speech_mode: Literal["off", "on_tap", "auto"] | None = None
+    sfx_enabled: bool | None = None
 
 
 class StageProgressSummary(BaseModel):
@@ -915,6 +1024,7 @@ class TwinDiagnostics(BaseModel):
     avatar_style: AvatarStyle = "default_partner"
     avatar_url: str | None = None
     avatar_anchor: AvatarAnchor | None = None
+    daily_missions_summary: ParentDailyMissionSummary | None = None
 
 
 class ParentOverviewResponse(BaseModel):

@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="goggles_star_chrono">
-  <g id="eyewear"><circle cx="204" cy="234" r="32" fill="#E0F2FE" fill-opacity="0.72" stroke="#0284C7" stroke-width="8"/><circle cx="308" cy="234" r="32" fill="#E0F2FE" fill-opacity="0.72" stroke="#0284C7" stroke-width="8"/><line x1="236" y1="234" x2="276" y2="234" stroke="#334155" stroke-width="8"/></g>
+  <defs>
+    <linearGradient id="sg_4102eb53" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFEDD5"/>
+      <stop offset="100%" stop-color="#FDBA74"/>
+    </linearGradient>
+  </defs>
+  <g id="eyewear"><polygon points="204,196 215,218 240,221 222,238 227,262 204,250 181,262 186,238 168,221 193,218" fill="#FFEDD5" fill-opacity="0.72" stroke="#F472B6" stroke-width="7" stroke-linejoin="round"/><polygon points="308,196 319,218 344,221 326,238 331,262 308,250 285,262 290,238 272,221 297,218" fill="#FFEDD5" fill-opacity="0.72" stroke="#F472B6" stroke-width="7" stroke-linejoin="round"/><line x1="238" y1="232" x2="274" y2="232" stroke="#4A3528" stroke-width="7"/></g>
 </svg>

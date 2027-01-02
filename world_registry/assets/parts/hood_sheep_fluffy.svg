@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="hood_sheep_fluffy">
+  <defs>
+    <linearGradient id="sg_ebdb3e03" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFEDD5"/>
+      <stop offset="100%" stop-color="#FDBA74"/>
+    </linearGradient>
+  </defs>
+  <g id="headgear"><ellipse cx="144" cy="160" rx="28" ry="14" transform="rotate(-24 144 160)" fill="#FDBA74" stroke="#4A3528" stroke-width="6"/><ellipse cx="368" cy="160" rx="28" ry="14" transform="rotate(24 368 160)" fill="#FDBA74" stroke="#4A3528" stroke-width="6"/><circle cx="182" cy="144" r="36" fill="#FFFDF7" stroke="#4A3528" stroke-width="6"/><circle cx="222" cy="116" r="40" fill="#FFFDF7" stroke="#4A3528" stroke-width="6"/><circle cx="290" cy="116" r="40" fill="#FFFDF7" stroke="#4A3528" stroke-width="6"/><circle cx="330" cy="144" r="36" fill="#FFFDF7" stroke="#4A3528" stroke-width="6"/><circle cx="256" cy="110" r="42" fill="#FFFDF7" stroke="#4A3528" stroke-width="6"/><circle cx="256" cy="140" r="34" fill="#FFFDF7"/><ellipse cx="256" cy="150" rx="18" ry="8" fill="#FBCFE8" opacity="0.8"/></g>
+</svg>

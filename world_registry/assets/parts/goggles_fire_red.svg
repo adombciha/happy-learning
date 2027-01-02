@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="goggles_fire_red">
-  <g id="eyewear"><rect x="166" y="210" width="76" height="48" rx="20" fill="#BAE6FD" fill-opacity="0.72" stroke="#EF4444" stroke-width="8"/><rect x="270" y="210" width="76" height="48" rx="20" fill="#BAE6FD" fill-opacity="0.72" stroke="#EF4444" stroke-width="8"/><line x1="242" y1="234" x2="270" y2="234" stroke="#334155" stroke-width="8" stroke-linecap="round"/></g>
+  <defs>
+    <linearGradient id="sg_bf6a261a" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#7DD3FC"/>
+    </linearGradient>
+  </defs>
+  <g id="eyewear"><polygon points="204,196 215,218 240,221 222,238 227,262 204,250 181,262 186,238 168,221 193,218" fill="#E0F2FE" fill-opacity="0.72" stroke="#FACC15" stroke-width="7" stroke-linejoin="round"/><polygon points="308,196 319,218 344,221 326,238 331,262 308,250 285,262 290,238 272,221 297,218" fill="#E0F2FE" fill-opacity="0.72" stroke="#FACC15" stroke-width="7" stroke-linejoin="round"/><line x1="238" y1="232" x2="274" y2="232" stroke="#4A3528" stroke-width="7"/></g>
 </svg>

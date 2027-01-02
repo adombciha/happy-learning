@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="goggles_measure_zoom">
-  <g id="eyewear"><rect x="164" y="208" width="80" height="50" rx="14" fill="#D1FAE5" fill-opacity="0.72" stroke="#059669" stroke-width="8"/><rect x="268" y="208" width="80" height="50" rx="14" fill="#D1FAE5" fill-opacity="0.72" stroke="#059669" stroke-width="8"/><line x1="244" y1="234" x2="268" y2="234" stroke="#334155" stroke-width="8"/></g>
+  <defs>
+    <linearGradient id="sg_7feb4792" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FEE2E2"/>
+      <stop offset="100%" stop-color="#FCA5A5"/>
+    </linearGradient>
+  </defs>
+  <g id="eyewear"><rect x="162" y="206" width="84" height="54" rx="24" fill="#FEE2E2" fill-opacity="0.72" stroke="#4A3528" stroke-width="7"/><rect x="266" y="206" width="84" height="54" rx="24" fill="#FEE2E2" fill-opacity="0.72" stroke="#4A3528" stroke-width="7"/><rect x="168" y="212" width="72" height="42" rx="18" fill="none" stroke="#FCA5A5" stroke-width="5"/><rect x="272" y="212" width="72" height="42" rx="18" fill="none" stroke="#FCA5A5" stroke-width="5"/><line x1="246" y1="233" x2="266" y2="233" stroke="#4A3528" stroke-width="8"/></g>
 </svg>

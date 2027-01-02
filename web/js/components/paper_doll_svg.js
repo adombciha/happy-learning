@@ -1,17 +1,21 @@
 /**
- * Meow Quest V1 — 7-Layer Paper-Doll SVG Component
+ * Meow Quest V2 — 10-Layer Q-Version Storybook Paper-Doll SVG Component
  *
  * Strict bottom-to-top Z-order:
- *   1. vehicle_frame
- *   2. cape_back
- *   3. uniform_body
- *   4. face_portrait (<image clip-path> with avatar_anchor_json + 404 fallback to default rescue cat SVG)
- *   5. eyewear
- *   6. headgear
- *   7. chest_badge
+ *   1. scene_bg (rounded picture-book card backdrop)
+ *   2. vehicle_frame
+ *   3. cape_back
+ *   4. uniform_body (plush Q-version body, cream tummy, waving paws, shoes & species tail + uniform SVG)
+ *   5. face_portrait (<image clip-path> with avatar_anchor_json + 404 fallback to default partner SVG)
+ *   6. eyewear
+ *   7. headgear
+ *   8. chest_badge
+ *   9. hand_prop (aligned to right waving paw)
+ *  10. pet_companion (bounded foreground box beside the doll's feet: x=306, y=312, w=188, h=188)
  */
 
 export const PAPER_DOLL_LAYERS = Object.freeze([
+  "scene_bg",
   "vehicle_frame",
   "cape_back",
   "uniform_body",
@@ -19,6 +23,8 @@ export const PAPER_DOLL_LAYERS = Object.freeze([
   "eyewear",
   "headgear",
   "chest_badge",
+  "hand_prop",
+  "pet_companion",
 ]);
 
 function esc(str) {
@@ -45,14 +51,53 @@ const PARTNER_FUR_PALETTES = Object.freeze({
     earInner: "#FFF5E6",
     faceBed: "#FDE8D2",
     accent: "#D95D39",
+    shoeFill: "#F6DFB8",
   },
-  patrol_blue: { fur: "#DBEAFE", earInner: "#FBCFE8", faceBed: "#FFF2DF", accent: "#3B82F6" },
-  fire_red: { fur: "#FEE2E2", earInner: "#FBCFE8", faceBed: "#FFF2DF", accent: "#EF4444" },
-  builder_yellow: { fur: "#FFEDD5", earInner: "#FBCFE8", faceBed: "#FFF2DF", accent: "#F97316" },
-  sky_pink: { fur: "#FCE7F3", earInner: "#FBCFE8", faceBed: "#FFF2DF", accent: "#EC4899" },
-  eco_green: { fur: "#DCFCE7", earInner: "#FBCFE8", faceBed: "#FFF2DF", accent: "#22C55E" },
-  captain_milo: { fur: "#FDE68A", earInner: "#FBCFE8", faceBed: "#FFF2DF", accent: "#F59E0B" },
+  patrol_blue: {
+    fur: "#DBEAFE",
+    earInner: "#FBCFE8",
+    faceBed: "#FFF2DF",
+    accent: "#4A90E2",
+    shoeFill: "#93C5FD",
+  },
+  fire_red: {
+    fur: "#FEE2E2",
+    earInner: "#FBCFE8",
+    faceBed: "#FFF2DF",
+    accent: "#EF4444",
+    shoeFill: "#FCA5A5",
+  },
+  builder_yellow: {
+    fur: "#FFEDD5",
+    earInner: "#FBCFE8",
+    faceBed: "#FFF2DF",
+    accent: "#F97316",
+    shoeFill: "#FDBA74",
+  },
+  sky_pink: {
+    fur: "#FCE7F3",
+    earInner: "#FBCFE8",
+    faceBed: "#FFF2DF",
+    accent: "#EC4899",
+    shoeFill: "#F9A8D4",
+  },
+  eco_green: {
+    fur: "#DCFCE7",
+    earInner: "#FBCFE8",
+    faceBed: "#FFF2DF",
+    accent: "#22C55E",
+    shoeFill: "#86EFAC",
+  },
+  captain_milo: {
+    fur: "#FDE68A",
+    earInner: "#FBCFE8",
+    faceBed: "#FFF2DF",
+    accent: "#F59E0B",
+    shoeFill: "#FCD34D",
+  },
 });
+
+const LINE_INK = "#4A3528";
 
 function resolveSpeciesPalette(partnerId, themeColor) {
   return (
@@ -61,6 +106,7 @@ function resolveSpeciesPalette(partnerId, themeColor) {
       earInner: "#FBCFE8",
       faceBed: "#FFF2DF",
       accent: themeColor || "#4A90E2",
+      shoeFill: "#F6DFB8",
     }
   );
 }
@@ -71,10 +117,44 @@ function buildRedPandaTailSvg(palette) {
   const darkChoc = esc(palette.furDark || "#5C2818");
   return `
     <g data-role="red-panda-tail">
-      <path d="M318 408 Q418 390 434 298 Q442 246 404 242 Q370 240 368 288 Q364 338 310 358 Z" fill="${fur}" stroke="#334155" stroke-width="6" stroke-linejoin="round" />
-      <path d="M366 334 Q394 326 416 338 Q410 358 388 368 Q366 358 358 350 Z" fill="${cream}" opacity="0.92" />
-      <path d="M372 290 Q398 280 430 292 Q428 312 404 322 Q380 312 370 304 Z" fill="${cream}" opacity="0.92" />
-      <path d="M380 252 Q404 240 426 256 Q418 274 398 278 Q380 270 374 264 Z" fill="${darkChoc}" opacity="0.88" />
+      <path d="M190 416 Q102 396 90 308 Q84 256 122 250 Q154 246 156 294 Q160 344 202 366 Z" fill="${fur}" stroke="${LINE_INK}" stroke-width="6" stroke-linejoin="round" />
+      <path d="M148 340 Q120 332 98 344 Q106 364 128 374 Q148 364 156 356 Z" fill="${cream}" opacity="0.92" />
+      <path d="M142 296 Q116 286 88 298 Q92 318 116 328 Q138 318 146 310 Z" fill="${cream}" opacity="0.92" />
+      <path d="M138 258 Q114 248 94 264 Q102 282 122 284 Q138 276 144 270 Z" fill="${darkChoc}" opacity="0.88" />
+    </g>
+  `;
+}
+
+function buildCatTailSvg(palette) {
+  const fur = esc(palette.fur);
+  return `
+    <g data-role="cat-tail">
+      <path d="M188 424 Q112 414 114 348 Q116 312 142 316 Q158 320 150 352 Q144 388 194 398 Z" fill="${fur}" stroke="${LINE_INK}" stroke-width="6" stroke-linejoin="round" />
+      <circle cx="133" cy="332" r="11" fill="#FFF7EA" opacity="0.9" />
+    </g>
+  `;
+}
+
+function buildPlushQBodySvg(partnerId, palette) {
+  const fur = esc(palette.fur);
+  const shoeFill = esc(palette.shoeFill || "#F6DFB8");
+  const tailSvg = partnerId === "red_panda" ? buildRedPandaTailSvg(palette) : buildCatTailSvg(palette);
+  return `
+    <g data-role="plush-q-body">
+      ${tailSvg}
+      <!-- Rounded storybook shoes -->
+      <ellipse cx="212" cy="466" rx="34" ry="18" fill="${shoeFill}" stroke="${LINE_INK}" stroke-width="6" />
+      <ellipse cx="300" cy="466" rx="34" ry="18" fill="${shoeFill}" stroke="${LINE_INK}" stroke-width="6" />
+      <ellipse cx="208" cy="462" rx="14" ry="6" fill="#FFFDF7" opacity="0.65" />
+      <ellipse cx="296" cy="462" rx="14" ry="6" fill="#FFFDF7" opacity="0.65" />
+      <!-- Left & right waving plush paws (right paw aligned near 340, 360 for hand_prop) -->
+      <ellipse cx="164" cy="346" rx="26" ry="19" transform="rotate(-24 164 346)" fill="${fur}" stroke="${LINE_INK}" stroke-width="6" />
+      <ellipse cx="158" cy="344" rx="8" ry="6" transform="rotate(-24 158 344)" fill="#F9A8D4" opacity="0.7" />
+      <ellipse cx="340" cy="358" rx="25" ry="19" transform="rotate(20 340 358)" fill="${fur}" stroke="${LINE_INK}" stroke-width="6" />
+      <ellipse cx="346" cy="356" rx="8" ry="6" transform="rotate(20 346 356)" fill="#F9A8D4" opacity="0.7" />
+      <!-- Chubby warm-outlined Q-version torso & cream tummy oval (tucked seamlessly behind head) -->
+      <path d="M192 316 Q168 380 176 440 Q182 466 256 466 Q330 466 336 440 Q344 380 320 316 Q292 292 256 292 Q220 292 192 316 Z" fill="${fur}" stroke="${LINE_INK}" stroke-width="6" stroke-linejoin="round" />
+      <ellipse cx="256" cy="396" rx="50" ry="48" fill="#FFF7EA" stroke="#E8D4B8" stroke-width="3" />
     </g>
   `;
 }
@@ -88,13 +168,13 @@ function buildInlineFallbackAnimalSvg(partnerId, themeColor = "#4A90E2", { hidde
     const cream = esc(palette.cheekCream || "#FFF5E6");
     return `
       <g data-role="inline-cat-fallback"${hidden ? ' style="display:none;"' : ""}>
-        <circle cx="172" cy="144" r="34" fill="${darkChoc}" stroke="#334155" stroke-width="6" />
+        <circle cx="172" cy="144" r="34" fill="${darkChoc}" stroke="${LINE_INK}" stroke-width="6" />
         <circle cx="174" cy="146" r="24" fill="${fur}" />
         <circle cx="176" cy="150" r="16" fill="${cream}" />
-        <circle cx="340" cy="144" r="34" fill="${darkChoc}" stroke="#334155" stroke-width="6" />
+        <circle cx="340" cy="144" r="34" fill="${darkChoc}" stroke="${LINE_INK}" stroke-width="6" />
         <circle cx="338" cy="146" r="24" fill="${fur}" />
         <circle cx="336" cy="150" r="16" fill="${cream}" />
-        <ellipse cx="256" cy="228" rx="98" ry="86" fill="${fur}" stroke="#334155" stroke-width="7" />
+        <ellipse cx="256" cy="228" rx="98" ry="86" fill="${fur}" stroke="${LINE_INK}" stroke-width="7" />
         <ellipse cx="198" cy="256" rx="34" ry="26" fill="${cream}" />
         <ellipse cx="314" cy="256" rx="34" ry="26" fill="${cream}" />
         <ellipse cx="256" cy="264" rx="44" ry="30" fill="${cream}" />
@@ -103,15 +183,15 @@ function buildInlineFallbackAnimalSvg(partnerId, themeColor = "#4A90E2", { hidde
         <circle cx="222" cy="220" r="10" fill="#1E293B" />
         <circle cx="290" cy="220" r="10" fill="#1E293B" />
         <ellipse cx="256" cy="242" rx="10" ry="7" fill="${darkChoc}" />
-        <path d="M238,260 Q256,274 274,260" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round" />
+        <path d="M238,260 Q256,274 274,260" fill="none" stroke="${LINE_INK}" stroke-width="5" stroke-linecap="round" />
       </g>
     `;
   }
   return `
     <g data-role="inline-cat-fallback"${hidden ? ' style="display:none;"' : ""}>
-      <circle cx="256" cy="230" r="90" fill="${esc(palette.fur)}" stroke="${esc(themeColor)}" stroke-width="8" />
-      <polygon points="182,175 196,116 232,158" fill="${esc(palette.fur)}" stroke="${esc(themeColor)}" stroke-width="7" stroke-linejoin="round" />
-      <polygon points="330,175 316,116 280,158" fill="${esc(palette.fur)}" stroke="${esc(themeColor)}" stroke-width="7" stroke-linejoin="round" />
+      <circle cx="256" cy="230" r="90" fill="${esc(palette.fur)}" stroke="${LINE_INK}" stroke-width="7" />
+      <polygon points="182,175 196,116 232,158" fill="${esc(palette.fur)}" stroke="${LINE_INK}" stroke-width="6" stroke-linejoin="round" />
+      <polygon points="330,175 316,116 280,158" fill="${esc(palette.fur)}" stroke="${LINE_INK}" stroke-width="6" stroke-linejoin="round" />
       <circle cx="224" cy="222" r="10" fill="#3A2C22" />
       <circle cx="288" cy="222" r="10" fill="#3A2C22" />
       <polygon points="248,242 264,242 256,252" fill="#F47C98" />
@@ -125,25 +205,21 @@ function buildAnimalHeadShellBack(partnerId, themeColor) {
   const fur = esc(palette.fur);
   const earInner = esc(palette.earInner || "#FBCFE8");
   const faceBed = esc(palette.faceBed || "#FFF2DF");
-  const stroke = "#334155";
 
   if (partnerId === "red_panda") {
     const darkChoc = esc(palette.furDark || "#5C2818");
     const cream = esc(palette.cheekCream || "#FFF5E6");
     return `
       <g data-role="animal-head-shell-back">
-        <!-- Round russet ears with dark chocolate rim & cream inner fur -->
-        <circle cx="164" cy="140" r="40" fill="${darkChoc}" stroke="${stroke}" stroke-width="6" />
+        <circle cx="164" cy="140" r="40" fill="${darkChoc}" stroke="${LINE_INK}" stroke-width="6" />
         <circle cx="166" cy="142" r="29" fill="#C85A32" />
         <circle cx="168" cy="146" r="20" fill="${cream}" />
-        <circle cx="348" cy="140" r="40" fill="${darkChoc}" stroke="${stroke}" stroke-width="6" />
+        <circle cx="348" cy="140" r="40" fill="${darkChoc}" stroke="${LINE_INK}" stroke-width="6" />
         <circle cx="346" cy="142" r="29" fill="#C85A32" />
         <circle cx="344" cy="146" r="20" fill="${cream}" />
-        <!-- Fluffy side cheek tufts -->
-        <path d="M148 218 L122 238 L148 252 L130 274 L166 280 Z" fill="${cream}" stroke="${stroke}" stroke-width="5" stroke-linejoin="round" />
-        <path d="M364 218 L390 238 L364 252 L382 274 L346 280 Z" fill="${cream}" stroke="${stroke}" stroke-width="5" stroke-linejoin="round" />
-        <!-- Soft cinnamon head contour & warm face bed for feathered blend -->
-        <ellipse cx="256" cy="226" rx="110" ry="96" fill="${fur}" stroke="${stroke}" stroke-width="6" />
+        <path d="M148 218 L122 238 L148 252 L130 274 L166 280 Z" fill="${cream}" stroke="${LINE_INK}" stroke-width="5" stroke-linejoin="round" />
+        <path d="M364 218 L390 238 L364 252 L382 274 L346 280 Z" fill="${cream}" stroke="${LINE_INK}" stroke-width="5" stroke-linejoin="round" />
+        <ellipse cx="256" cy="226" rx="110" ry="96" fill="${fur}" stroke="${LINE_INK}" stroke-width="6" />
         <ellipse cx="256" cy="228" rx="90" ry="84" fill="${faceBed}" />
       </g>
     `;
@@ -151,13 +227,11 @@ function buildAnimalHeadShellBack(partnerId, themeColor) {
 
   return `
     <g data-role="animal-head-shell-back">
-      <!-- Pointed storybook cat ears -->
-      <path d="M154 196 L142 104 L224 156 Z" fill="${fur}" stroke="${stroke}" stroke-width="6" stroke-linejoin="round" />
+      <path d="M154 196 L142 104 L224 156 Z" fill="${fur}" stroke="${LINE_INK}" stroke-width="6" stroke-linejoin="round" />
       <path d="M162 182 L154 122 L208 158 Z" fill="${earInner}" />
-      <path d="M358 196 L370 104 L288 156 Z" fill="${fur}" stroke="${stroke}" stroke-width="6" stroke-linejoin="round" />
+      <path d="M358 196 L370 104 L288 156 Z" fill="${fur}" stroke="${LINE_INK}" stroke-width="6" stroke-linejoin="round" />
       <path d="M350 182 L358 122 L304 158 Z" fill="${earInner}" />
-      <!-- Rounded fur head contour & warm cream face bed -->
-      <ellipse cx="256" cy="226" rx="108" ry="94" fill="${fur}" stroke="${stroke}" stroke-width="6" />
+      <ellipse cx="256" cy="226" rx="108" ry="94" fill="${fur}" stroke="${LINE_INK}" stroke-width="6" />
       <ellipse cx="256" cy="228" rx="89" ry="83" fill="${faceBed}" />
     </g>
   `;
@@ -168,15 +242,12 @@ function buildAnimalHeadShellFront(partnerId, isFeathered) {
     const blushOpacity = isFeathered ? "0.42" : "0.28";
     return `
       <g data-role="animal-head-shell-front" pointer-events="none">
-        <!-- Signature creamy-white eyebrow dots on upper forehead rim -->
         <ellipse cx="212" cy="152" rx="13" ry="7" transform="rotate(-14 212 152)" fill="#FFFDF9" opacity="0.92" />
         <ellipse cx="300" cy="152" rx="13" ry="7" transform="rotate(14 300 152)" fill="#FFFDF9" opacity="0.92" />
-        <!-- Subtle outer cheek wisps & rosy blush -->
         <path d="M154 246 Q168 262 182 272" fill="none" stroke="#8F3219" stroke-width="4" stroke-linecap="round" opacity="0.45" />
         <path d="M358 246 Q344 262 330 272" fill="none" stroke="#8F3219" stroke-width="4" stroke-linecap="round" opacity="0.45" />
         <ellipse cx="174" cy="252" rx="15" ry="9" fill="#FDA4AF" opacity="${blushOpacity}" />
         <ellipse cx="338" cy="252" rx="15" ry="9" fill="#FDA4AF" opacity="${blushOpacity}" />
-        <!-- Soft chin cream curve at bottom rim -->
         <path d="M214 304 Q256 320 298 304" fill="none" stroke="#FFF5E6" stroke-width="7" stroke-linecap="round" opacity="0.85" />
       </g>
     `;
@@ -184,10 +255,20 @@ function buildAnimalHeadShellFront(partnerId, isFeathered) {
 
   return `
     <g data-role="animal-head-shell-front" pointer-events="none">
-      <!-- Cute side whiskers kept well outside eyes/nose/mouth -->
-      <path d="M136 226 L174 232 M134 248 L174 246 M376 226 L338 232 M378 248 L338 246" stroke="#334155" stroke-width="4.5" stroke-linecap="round" opacity="0.88" />
+      <path d="M136 226 L174 232 M134 248 L174 246 M376 226 L338 232 M378 248 L338 246" stroke="${LINE_INK}" stroke-width="4.5" stroke-linecap="round" opacity="0.88" />
       <ellipse cx="178" cy="254" rx="14" ry="8" fill="#FDA4AF" opacity="0.34" />
       <ellipse cx="334" cy="254" rx="14" ry="8" fill="#FDA4AF" opacity="0.34" />
+    </g>
+  `;
+}
+
+function buildEquipSparkleOverlay() {
+  return `
+    <g class="mq-equip-sparkle" data-role="equip-sparkle" pointer-events="none">
+      <path d="M98 118 L104 134 L120 140 L104 146 L98 162 L92 146 L76 140 L92 134 Z" fill="#F7C948" stroke="#C9981B" stroke-width="2" />
+      <path d="M412 104 L417 118 L431 123 L417 128 L412 142 L407 128 L393 123 L407 118 Z" fill="#F47C98" stroke="#C7526E" stroke-width="2" />
+      <circle cx="114" cy="284" r="7" fill="#FDE047" />
+      <circle cx="404" cy="278" r="6" fill="#93C5FD" />
     </g>
   `;
 }
@@ -195,7 +276,7 @@ function buildAnimalHeadShellFront(partnerId, isFeathered) {
 let clipCounter = 0;
 
 /**
- * Render a 7-layer paper-doll SVG into `containerEl`.
+ * Render a 10-layer Q-version paper-doll SVG into `containerEl`.
  */
 export function renderPaperDollSvg(
   containerEl,
@@ -209,16 +290,18 @@ export function renderPaperDollSvg(
     anchorOverride = null,
     styleOverride = null,
     forcePhotoUrl = null,
+    animateEquipLayer = null,
+    showIdle = true,
   } = {}
 ) {
   if (!containerEl) return null;
   clipCounter += 1;
   const clipId = `mq-face-clip-${clipCounter}`;
+  const sceneClipId = `mq-scene-clip-${clipCounter}`;
   const featherGradId = `mq-feather-grad-${clipCounter}`;
   const featherMaskId = `mq-face-feather-${clipCounter}`;
 
   const partnerId = profile.partner_id || "patrol_blue";
-  const isRedPanda = partnerId === "red_panda";
   const charMeta = charactersCatalog?.[partnerId] || {};
   const partnerAsset = charMeta.asset_path || `characters/${partnerId}.svg`;
   const partnerImgUrl = worldAssetUrl(partnerAsset, worldSha8);
@@ -273,6 +356,19 @@ export function renderPaperDollSvg(
     return `<g data-layer="${esc(layerName)}" data-part-id="${esc(partId)}">${inner}</g>`;
   };
 
+  const sceneBgUrl = partUrlForLayer("scene_bg");
+  const sceneBgPartId = equippedParts?.scene_bg || "";
+  const petUrl = partUrlForLayer("pet_companion");
+  const petPartId = equippedParts?.pet_companion || "";
+
+  const rigClasses = [
+    showIdle ? "mq-doll-idle" : "",
+    animateEquipLayer ? "mq-doll-bounce" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const petClass = showIdle && petUrl ? "mq-pet-bob" : "";
+
   const cartoonFilterAttr = isFeathered ? ' style="filter: saturate(1.08) contrast(1.02);"' : "";
 
   const svgHtml = `
@@ -285,8 +381,12 @@ export function renderPaperDollSvg(
       aria-label="${esc(profile.display_name || "救援隊員")} 紙娃娃"
       data-avatar-fallback="${useCustomPhoto ? "false" : "true"}"
       data-partner-id="${esc(partnerId)}"
+      ${animateEquipLayer ? `data-equip-anim="${esc(animateEquipLayer)}"` : ""}
     >
       <defs>
+        <clipPath id="${esc(sceneClipId)}">
+          <rect x="8" y="8" width="496" height="496" rx="38" />
+        </clipPath>
         <clipPath id="${esc(clipId)}">
           <circle cx="${faceCenterX}" cy="${faceCenterY}" r="${faceRadius}" />
         </clipPath>
@@ -302,78 +402,103 @@ export function renderPaperDollSvg(
         </mask>
       </defs>
 
-      <!-- 1. vehicle_frame -->
-      ${renderPartLayer("vehicle_frame")}
-
-      <!-- 2. cape_back -->
-      ${renderPartLayer("cape_back")}
-
-      <!-- 3. uniform_body (plus base character body silhouette & species tail) -->
-      <g data-layer="uniform_body" data-part-id="${esc(equippedParts?.uniform_body || "")}">
-        ${isRedPanda ? buildRedPandaTailSvg(speciesPalette) : ""}
-        <ellipse cx="256" cy="368" rx="92" ry="74" fill="${esc(themeColor)}" opacity="0.20" />
+      <!-- 1. scene_bg (rounded picture-book card backdrop) -->
+      <g data-layer="scene_bg" data-part-id="${esc(sceneBgPartId)}" clip-path="url(#${esc(sceneClipId)})">
+        <rect x="8" y="8" width="496" height="496" rx="38" fill="#FFFDF7" />
         ${
-          partUrlForLayer("uniform_body")
-            ? `<image href="${esc(partUrlForLayer("uniform_body"))}" x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid meet" />`
+          sceneBgUrl
+            ? `<image href="${esc(sceneBgUrl)}" x="8" y="8" width="496" height="496" preserveAspectRatio="xMidYMid slice" />`
             : ""
         }
       </g>
 
-      <!-- 4. face_portrait -->
-      <g data-layer="face_portrait" data-face-mode="${esc(faceMode)}" data-partner-id="${esc(partnerId)}">
-        <g data-role="default-cat-fallback" ${useCustomPhoto ? 'style="display:none;"' : ""}>
-          ${buildInlineFallbackAnimalSvg(partnerId, themeColor, { hidden: Boolean(partnerImgUrl) })}
-          <image
-            data-role="partner-cat-svg"
-            href="${esc(partnerImgUrl)}"
-            x="146"
-            y="114"
-            width="220"
-            height="220"
-            preserveAspectRatio="xMidYMid meet"
-          />
+      <g class="${esc(rigClasses)}">
+        <!-- 2. vehicle_frame -->
+        ${renderPartLayer("vehicle_frame")}
+
+        <!-- 3. cape_back -->
+        ${renderPartLayer("cape_back")}
+
+        <!-- 4. uniform_body (plush Q-version body, paws, shoes, species tail + uniform SVG) -->
+        <g data-layer="uniform_body" data-part-id="${esc(equippedParts?.uniform_body || "")}">
+          ${buildPlushQBodySvg(partnerId, speciesPalette)}
+          ${
+            partUrlForLayer("uniform_body")
+              ? `<image href="${esc(partUrlForLayer("uniform_body"))}" x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid meet" />`
+              : ""
+          }
         </g>
-        ${
-          useCustomPhoto
-            ? `
-          <g data-role="custom-photo-shell">
-            ${buildAnimalHeadShellBack(partnerId, themeColor)}
-            <g ${
-              isFeathered
-                ? `mask="url(#${esc(featherMaskId)})"`
-                : `clip-path="url(#${esc(clipId)})"`
-            } transform="rotate(${rotDeg} ${faceCenterX} ${faceCenterY})">
-              <image
-                data-role="avatar-photo"
-                href="${esc(rawAvatarUrl)}"
-                x="${imgX.toFixed(1)}"
-                y="${imgY.toFixed(1)}"
-                width="${imgSize.toFixed(1)}"
-                height="${imgSize.toFixed(1)}"
-                preserveAspectRatio="xMidYMid slice"
-                ${cartoonFilterAttr}
-              />
-            </g>
-            ${
-              isFeathered
-                ? ""
-                : `<circle cx="${faceCenterX}" cy="${faceCenterY}" r="${faceRadius}" fill="none" stroke="${esc(themeColor)}" stroke-width="5" />`
-            }
-            ${buildAnimalHeadShellFront(partnerId, isFeathered)}
+
+        <!-- 5. face_portrait -->
+        <g data-layer="face_portrait" data-face-mode="${esc(faceMode)}" data-partner-id="${esc(partnerId)}">
+          <g data-role="default-cat-fallback" ${useCustomPhoto ? 'style="display:none;"' : ""}>
+            ${buildInlineFallbackAnimalSvg(partnerId, themeColor, { hidden: Boolean(partnerImgUrl) })}
+            <image
+              data-role="partner-cat-svg"
+              href="${esc(partnerImgUrl)}"
+              x="146"
+              y="114"
+              width="220"
+              height="220"
+              preserveAspectRatio="xMidYMid meet"
+            />
           </g>
-        `
+          ${
+            useCustomPhoto
+              ? `
+            <g data-role="custom-photo-shell">
+              ${buildAnimalHeadShellBack(partnerId, themeColor)}
+              <g ${
+                isFeathered
+                  ? `mask="url(#${esc(featherMaskId)})"`
+                  : `clip-path="url(#${esc(clipId)})"`
+              } transform="rotate(${rotDeg} ${faceCenterX} ${faceCenterY})">
+                <image
+                  data-role="avatar-photo"
+                  href="${esc(rawAvatarUrl)}"
+                  x="${imgX.toFixed(1)}"
+                  y="${imgY.toFixed(1)}"
+                  width="${imgSize.toFixed(1)}"
+                  height="${imgSize.toFixed(1)}"
+                  preserveAspectRatio="xMidYMid slice"
+                  ${cartoonFilterAttr}
+                />
+              </g>
+              ${
+                isFeathered
+                  ? ""
+                  : `<circle cx="${faceCenterX}" cy="${faceCenterY}" r="${faceRadius}" fill="none" stroke="${esc(themeColor)}" stroke-width="5" />`
+              }
+              ${buildAnimalHeadShellFront(partnerId, isFeathered)}
+            </g>
+          `
+              : ""
+          }
+        </g>
+
+        <!-- 6. eyewear -->
+        ${renderPartLayer("eyewear")}
+
+        <!-- 7. headgear -->
+        ${renderPartLayer("headgear")}
+
+        <!-- 8. chest_badge -->
+        ${renderPartLayer("chest_badge")}
+
+        <!-- 9. hand_prop -->
+        ${renderPartLayer("hand_prop")}
+      </g>
+
+      <!-- 10. pet_companion (bounded foreground placement beside the doll's feet) -->
+      <g data-layer="pet_companion" data-part-id="${esc(petPartId)}"${petClass ? ` class="${esc(petClass)}"` : ""}>
+        ${
+          petUrl
+            ? `<image href="${esc(petUrl)}" x="306" y="312" width="188" height="188" preserveAspectRatio="xMidYMid meet" />`
             : ""
         }
       </g>
 
-      <!-- 5. eyewear -->
-      ${renderPartLayer("eyewear")}
-
-      <!-- 6. headgear -->
-      ${renderPartLayer("headgear")}
-
-      <!-- 7. chest_badge -->
-      ${renderPartLayer("chest_badge")}
+      ${animateEquipLayer ? buildEquipSparkleOverlay() : ""}
     </svg>
   `;
 

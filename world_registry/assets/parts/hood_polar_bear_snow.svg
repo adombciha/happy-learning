@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="hood_polar_bear_snow">
+  <defs>
+    <linearGradient id="sg_d70d7a6a" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFEDD5"/>
+      <stop offset="100%" stop-color="#FDBA74"/>
+    </linearGradient>
+  </defs>
+  <g id="headgear"><circle cx="166" cy="114" r="30" fill="#F8FAFC" stroke="#4A3528" stroke-width="7"/><circle cx="166" cy="114" r="14" fill="#BAE6FD"/><circle cx="346" cy="114" r="30" fill="#F8FAFC" stroke="#4A3528" stroke-width="7"/><circle cx="346" cy="114" r="14" fill="#BAE6FD"/><path d="M148 184 Q162 98 256 98 Q350 98 364 184 Q256 158 148 184 Z" fill="#FFFFFF" stroke="#4A3528" stroke-width="7" stroke-linejoin="round"/><path d="M150 174 Q256 150 362 174" fill="none" stroke="#7DD3FC" stroke-width="14" stroke-linecap="round"/><circle cx="256" cy="134" r="12" fill="#BAE6FD" stroke="#4A3528" stroke-width="4"/></g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="hood_penguin_ice">
+  <defs>
+    <linearGradient id="sg_af4597e4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFEDD5"/>
+      <stop offset="100%" stop-color="#FDBA74"/>
+    </linearGradient>
+  </defs>
+  <g id="headgear"><path d="M148 184 Q160 88 256 88 Q352 88 364 184 Q256 156 148 184 Z" fill="#64748B" stroke="#4A3528" stroke-width="7" stroke-linejoin="round"/><path d="M178 168 Q214 114 256 142 Q298 114 334 168 Q256 148 178 168 Z" fill="#FFFDF7"/><polygon points="242,146 270,146 256,164" fill="#FB923C" stroke="#4A3528" stroke-width="4" stroke-linejoin="round"/><circle cx="218" cy="136" r="8" fill="#4A3528"/><circle cx="294" cy="136" r="8" fill="#4A3528"/></g>
+</svg>

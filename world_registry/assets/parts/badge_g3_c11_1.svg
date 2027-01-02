@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="badge_g3_c11_1">
-  <g id="chest_badge"><polygon points="256,372 286,396 274,432 238,432 226,396" fill="#8B5CF6" stroke="#334155" stroke-width="6" stroke-linejoin="round"/><polygon points="256,386 263,401 279,403 267,413 271,426 256,419 241,426 245,413 233,403 249,401" fill="#FBCFE8" stroke="#334155" stroke-width="3"/></g>
+  <defs>
+    <linearGradient id="sg_db41555f" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCE7F3"/>
+      <stop offset="100%" stop-color="#F9A8D4"/>
+    </linearGradient>
+  </defs>
+  <g id="chest_badge"><path d="M256 432 C214 406 212 374 234 366 C246 360 256 374 256 378 C256 374 266 360 278 366 C300 374 298 406 256 432 Z" fill="#F9A8D4" stroke="#4A3528" stroke-width="6"/><circle cx="240" cy="382" r="5" fill="#FFFFFF" opacity="0.8"/></g>
 </svg>

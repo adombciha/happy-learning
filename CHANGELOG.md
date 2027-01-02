@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.21.0] - 2027-01-02
+
+### Added
+
+- **Milestone 1 — Cute 10-Layer Q-Version Paper Doll, Daily 3 Missions, Surprise Gift Box, Star Milestones & Non-Interrupting SFX**:
+  - Added database migration `app/db/migrations/005_learning_cute_rewards.sql` (`learning.db` -> `PRAGMA user_version = 5`) creating `daily_missions`, `profile_reward_meta`, `profile_outfits`, and `profile_secret_base` tables compatible with dynamic multi-child profiles.
+  - Extended `app/schemas.py` with 10-layer `LayerName` (`scene_bg`, `vehicle_frame`, `cape_back`, `uniform_body`, `face_portrait`, `eyewear`, `headgear`, `chest_badge`, `hand_prop`, `pet_companion`), `UnlockSource` (`stage`, `daily_gift`, `star_milestone`), `PartRarity` (`common`, `cute`, `special`), `MissionReasonCode`, daily mission/gift schemas, `ParentSettingsUpdate.sfx_enabled`, and `TwinDiagnostics.daily_missions_summary`.
+  - Added `app/services/reward_service.py` implementing:
+    - **Daily 3 Missions** (`explore_new`, `animal_helper_review`, `earn_stars` supporting both new stars and stage replays) with a silent 4-tier weak-spot waterfall (`expression_puzzled` over 14 days -> `low_mastery` -> `spaced_review` >= 5 days -> `track_variety`) wrapped strictly as positive animal helper requests in child UI.
+    - **Non-Duplicate Surprise Gift Box** (`POST /api/v1/sessions/{session_id}/daily-gift/claim`): persists earned gift dates across `grace`/lockout days in `unclaimed_gift_dates_json`, prioritizes unowned `WISHLIST_PET_PART_IDS` on odd claims (`1, 3, 5, ...`), falls back to remaining `daily_gift` and `star_milestone` pools, and handles exhausted pools cleanly (`already_collected_all=True`).
+    - **Cumulative Star Milestones**: `sync_star_milestones()` sums `stage_progress.stars` without ever deducting stars and unlocks `star_milestone` items (`5..60` stars) both on stage clear and retroactively at `POST /api/v1/sessions/start`.
+  - Updated `app/services/encounter_service.py`, `app/services/telemetry_service.py`, `app/routes/sessions.py`, and `app/routes/parent.py` for `visible_avatar_parts()`, `daily_gift` 1-tap equip bypassing the 60s locker timer while keeping IDOR/ownership/layer checks, `sfx_enabled` setting, and parent-only daily mission `reason_code` diagnostics.
+  - Upgraded `world_registry/avatar_parts.json` with **38 new cute reward items** (220 total parts: 9 `pet_companion` including 7 wish-list animals, 7 matching `headgear` animal hoods, 10 `hand_prop`, 8 `scene_bg`, 2 `chest_badge`, 2 `cape_back`), curated WebP-in-SVG `world_registry/assets/characters/red_panda.svg` and 7 cutout `world_registry/assets/parts/pet_*.svg` companions, 8–10 warm storybook SVG archetypes per layer in `tools/generate_placeholder_assets.py`, and 2 new stdlib WAV chimes (`sfx_equip_pop.wav`, `sfx_gift_open.wav`) in `world_registry/sfx.json`.
+  - Added pure-Hanzi IVS copy registry `world_registry/rewards_copy.json`, expanded `content_src/dict/bpmfvs_map.json` and `base_charset_tw_g2.txt`, and updated `tools/expand_and_validate.py` (`validate_world_asset_references()`) and `tools/compile_bpmf_font.py` (`validate_pure_hanzi_ivs()`).
+  - Upgraded `web/js/components/paper_doll_svg.js` to the 10-layer plush Q-version chibi SVG rig (with bounded `pet_companion` placement beside the doll's feet, equip bounce, and idle animation), `web/js/media_controller.js` (`preloadSfx()` + independent non-interrupting `playSfx()` `GainNode` channel), `web/js/components/gear_locker.js` (layer filter tabs + pastel locked silhouettes with unlock hints), `web/js/ui_workspace.js` (Stage Map daily 3-mission bar, `DAILY_GIFT_UNBOX` celebration modal, retroactive star toast), `web/js/parent_dashboard.js` (`sfx_enabled` toggle + parent-only mission `reason_code` card), and `web/styles/workspace.css`.
+  - Added M1 unit and Playwright E2E suites (`tests/unit/test_cute_rewards_schema.py`, `test_reward_service.py`, `test_rewards_api.py`, `test_cute_assets_and_validation.py`, `test_media_sfx.py`, `tests/e2e/test_cute_rewards_playwright.py`) and updated `tests/unit/test_db_and_config.py` (`user_version = 5`) and `tests/e2e/test_m1_gameplay_playwright.py` (10-layer Z-order).
+
+- **Milestone 2 — 3 Favorite Outfits & My Secret Base 5-Slot Photo Scene**:
+  - Extended `app/schemas.py`, `app/services/reward_service.py`, `app/routes/profiles.py`, and `app/routes/sessions.py` with `PUT /api/v1/profiles/{profile_id}/outfits/{slot_index}` (`1..3`) and `PUT /api/v1/profiles/{profile_id}/secret-base` (`0..4` unique slots, max 5 items, `ALLOWED_SECRET_BASE_LAYERS = {"pet_companion", "hand_prop", "chest_badge"}`, `scene_bg` validation, IDOR & active locker window checks), hydrating `outfits` and `secret_base` in `SessionStartResponse`.
+  - Added `web/js/components/secret_base.js` (`renderSecretBase`, `renderSecretBaseMiniPreview`, `exportSecretBasePhotoCard` offline 1280×800 `<canvas>` PNG export with same-origin avatar inlining and safe fallback), integrated dual `換裝穿搭` / `我的秘密基地` tabs and the 3-slot Favorite Outfits preset bar into `web/js/components/gear_locker.js` and `web/js/ui_workspace.js` (preserving the single 60s ADHD locker timer across tab switches and rendering monotonic `reward_days_completed` treehouse decorations + Stage Map mini preview).
+  - Added M2 tests (`tests/unit/test_secret_base_outfits.py`, `tests/e2e/test_secret_base_playwright.py`) and updated `tests/unit/test_openapi_contract.py`.
+
 ## [1.9.0] - 2027-01-02
 
 ### Added

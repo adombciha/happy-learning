@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="prop_ice_cream">
+  <defs>
+    <linearGradient id="sg_86b1c065" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EDE9FE"/>
+      <stop offset="100%" stop-color="#C4B5FD"/>
+    </linearGradient>
+  </defs>
+  <g id="hand_prop"><polygon points="338,348 394,300 416,326 352,374" fill="#FCD34D" stroke="#4A3528" stroke-width="6" stroke-linejoin="round"/><circle cx="394" cy="290" r="28" fill="#FFFDF7" stroke="#4A3528" stroke-width="6"/><circle cx="412" cy="264" r="28" fill="#FF9EBB" stroke="#4A3528" stroke-width="6"/><circle cx="418" cy="234" r="9" fill="#FB7185" stroke="#4A3528" stroke-width="4"/></g>
+</svg>

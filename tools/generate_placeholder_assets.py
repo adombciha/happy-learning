@@ -337,708 +337,1234 @@ def _vehicle_svg(name: str, body_color: str) -> str:
     )
 
 
-def _part_svg(part_id: str, layer: str | None = None) -> str:
-    """Return a 512x512 transparent paper-doll layer SVG aligned to portrait coordinates."""
-    layers: dict[str, str] = {
-        "badge_rookie": (
-            '<g id="chest_badge">'
-            '<circle cx="256" cy="404" r="32" fill="#FBBF24" '
-            'stroke="#334155" stroke-width="6"/>'
-            '<polygon points="256,382 263,397 280,399 267,410 271,426 '
-            '256,418 241,426 245,410 232,399 249,397" '
-            'fill="#FFFBEB" stroke="#334155" stroke-width="3"/>'
-            "</g>"
-        ),
-        "hat_patrol_blue": (
-            '<g id="headgear">'
-            '<path d="M160 156 Q256 82 352 156 L364 182 Q256 164 148 182 Z" '
-            'fill="#3B82F6" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            '<path d="M138 180 Q256 156 374 180 Q256 198 138 180 Z" '
-            'fill="#1D4ED8" stroke="#334155" stroke-width="6"/>'
-            '<circle cx="256" cy="140" r="16" fill="#FDE047" '
-            'stroke="#334155" stroke-width="4"/>'
-            "</g>"
-        ),
-        "goggles_fire_red": (
-            '<g id="eyewear">'
-            '<rect x="166" y="210" width="76" height="48" rx="20" '
-            'fill="#BAE6FD" fill-opacity="0.72" stroke="#EF4444" stroke-width="8"/>'
-            '<rect x="270" y="210" width="76" height="48" rx="20" '
-            'fill="#BAE6FD" fill-opacity="0.72" stroke="#EF4444" stroke-width="8"/>'
-            '<line x1="242" y1="234" x2="270" y2="234" '
-            'stroke="#334155" stroke-width="8" stroke-linecap="round"/>'
-            "</g>"
-        ),
-        "vest_eco_green": (
-            '<g id="uniform_body">'
-            '<path d="M150 472 L176 346 Q256 364 336 346 L362 472 Z" '
-            'fill="#22C55E" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            '<path d="M232 354 L256 410 L280 354" '
-            'fill="#FEF08A" stroke="#334155" stroke-width="5"/>'
-            "</g>"
-        ),
-        "cape_eco_green": (
-            '<g id="cape_back">'
-            '<path d="M164 334 Q100 416 86 488 L426 488 Q412 416 348 334 Z" '
-            'fill="#16A34A" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            "</g>"
-        ),
-        "hat_gold_captain": (
-            '<g id="headgear">'
-            '<path d="M152 158 L178 88 L226 122 L256 76 L286 122 L334 88 L360 158 Z" '
-            'fill="#F59E0B" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            '<rect x="148" y="154" width="216" height="24" rx="10" '
-            'fill="#FDE047" stroke="#334155" stroke-width="6"/>'
-            '<circle cx="256" cy="126" r="14" fill="#FEF9C3" '
-            'stroke="#334155" stroke-width="4"/>'
-            "</g>"
-        ),
-        "frame_rescue_cruiser": (
-            '<g id="vehicle_frame">'
-            '<path d="M56 382 L94 468 Q256 502 418 468 L456 382 Q256 414 56 382 Z" '
-            'fill="#38BDF8" fill-opacity="0.88" stroke="#334155" '
-            'stroke-width="8" stroke-linejoin="round"/>'
-            '<circle cx="136" cy="434" r="14" fill="#FDE047" '
-            'stroke="#334155" stroke-width="4"/>'
-            '<circle cx="376" cy="434" r="14" fill="#FDE047" '
-            'stroke="#334155" stroke-width="4"/>'
-            "</g>"
-        ),
-        "badge_builder": (
-            '<g id="chest_badge">'
-            '<polygon points="256,374 284,394 274,428 238,428 228,394" '
-            'fill="#F97316" stroke="#334155" stroke-width="6"/>'
-            '<rect x="246" y="394" width="20" height="20" rx="4" fill="#FEF08A"/>'
-            "</g>"
-        ),
-        "hat_builder_yellow": (
-            '<g id="headgear">'
-            '<path d="M152 162 Q256 78 360 162 L374 182 Q256 168 138 182 Z" '
-            'fill="#FACC15" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            '<rect x="242" y="102" width="28" height="44" rx="8" fill="#FEF08A" '
-            'stroke="#334155" stroke-width="5"/>'
-            "</g>"
-        ),
-        "goggles_builder_amber": (
-            '<g id="eyewear">'
-            '<rect x="166" y="210" width="76" height="48" rx="18" '
-            'fill="#FEF08A" fill-opacity="0.65" stroke="#D97706" stroke-width="8"/>'
-            '<rect x="270" y="210" width="76" height="48" rx="18" '
-            'fill="#FEF08A" fill-opacity="0.65" stroke="#D97706" stroke-width="8"/>'
-            '<line x1="242" y1="234" x2="270" y2="234" stroke="#334155" stroke-width="8"/>'
-            "</g>"
-        ),
-        "vest_builder_orange": (
-            '<g id="uniform_body">'
-            '<path d="M150 472 L176 346 Q256 364 336 346 L362 472 Z" '
-            'fill="#FB923C" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            '<rect x="174" y="408" width="164" height="18" rx="6" fill="#FEF08A"/>'
-            "</g>"
-        ),
-        "frame_builder_loader": (
-            '<g id="vehicle_frame">'
-            '<path d="M56 382 L94 468 Q256 502 418 468 L456 382 Q256 414 56 382 Z" '
-            'fill="#F59E0B" fill-opacity="0.9" stroke="#334155" stroke-width="8"/>'
-            '<rect x="116" y="420" width="60" height="24" rx="8" fill="#334155"/>'
-            '<rect x="336" y="420" width="60" height="24" rx="8" fill="#334155"/>'
-            "</g>"
-        ),
-        "badge_sky_wing": (
-            '<g id="chest_badge">'
-            '<path d="M204 402 Q230 378 256 402 Q282 378 308 402 L256 430 Z" '
-            'fill="#EC4899" stroke="#334155" stroke-width="6" stroke-linejoin="round"/>'
-            "</g>"
-        ),
-        "goggles_sky_pink": (
-            '<g id="eyewear">'
-            '<ellipse cx="204" cy="234" rx="40" ry="24" '
-            'fill="#FCE7F3" fill-opacity="0.7" stroke="#EC4899" stroke-width="8"/>'
-            '<ellipse cx="308" cy="234" rx="40" ry="24" '
-            'fill="#FCE7F3" fill-opacity="0.7" stroke="#EC4899" stroke-width="8"/>'
-            '<line x1="244" y1="234" x2="268" y2="234" stroke="#334155" stroke-width="8"/>'
-            "</g>"
-        ),
-        "cape_sky_pink": (
-            '<g id="cape_back">'
-            '<path d="M164 334 Q96 416 82 488 L430 488 Q416 416 348 334 Z" '
-            'fill="#F472B6" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            "</g>"
-        ),
-        "hat_sky_pilot": (
-            '<g id="headgear">'
-            '<path d="M156 164 Q256 76 356 164 L366 190 Q256 172 146 190 Z" '
-            'fill="#EC4899" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            '<circle cx="256" cy="134" r="18" fill="#FFFFFF" stroke="#334155" stroke-width="5"/>'
-            "</g>"
-        ),
-        "frame_sky_jet": (
-            '<g id="vehicle_frame">'
-            '<path d="M44 388 L94 466 Q256 502 418 466 L468 388 Q256 416 44 388 Z" '
-            'fill="#F472B6" fill-opacity="0.88" stroke="#334155" stroke-width="8"/>'
-            '<polygon points="48,392 84,368 92,410" fill="#FDE047" '
-            'stroke="#334155" stroke-width="4"/>'
-            '<polygon points="464,392 428,368 420,410" fill="#FDE047" '
-            'stroke="#334155" stroke-width="4"/>'
-            "</g>"
-        ),
-        "badge_time_star": (
-            '<g id="chest_badge">'
-            '<circle cx="256" cy="404" r="32" fill="#38BDF8" '
-            'stroke="#334155" stroke-width="6"/>'
-            '<path d="M256 382 L256 404 L274 412" fill="none" stroke="#FFFFFF" '
-            'stroke-width="6" stroke-linecap="round"/>'
-            "</g>"
-        ),
-        "goggles_star_chrono": (
-            '<g id="eyewear">'
-            '<circle cx="204" cy="234" r="32" fill="#E0F2FE" fill-opacity="0.72" '
-            'stroke="#0284C7" stroke-width="8"/>'
-            '<circle cx="308" cy="234" r="32" fill="#E0F2FE" fill-opacity="0.72" '
-            'stroke="#0284C7" stroke-width="8"/>'
-            '<line x1="236" y1="234" x2="276" y2="234" stroke="#334155" stroke-width="8"/>'
-            "</g>"
-        ),
-        "vest_rescue_hero": (
-            '<g id="uniform_body">'
-            '<path d="M150 472 L176 346 Q256 364 336 346 L362 472 Z" '
-            'fill="#2563EB" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            '<polygon points="256,374 266,396 290,398 272,414 278,436 256,424 '
-            '234,436 240,414 222,398 246,396" '
-            'fill="#FDE047" stroke="#334155" stroke-width="4"/>'
-            "</g>"
-        ),
-        "cape_ultimate_star": (
-            '<g id="cape_back">'
-            '<path d="M160 334 Q90 416 74 490 L438 490 Q422 416 352 334 Z" '
-            'fill="#6366F1" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            '<circle cx="132" cy="436" r="10" fill="#FDE047"/>'
-            '<circle cx="380" cy="436" r="10" fill="#FDE047"/>'
-            "</g>"
-        ),
-        "hat_ultimate_hero": (
-            '<g id="headgear">'
-            '<path d="M148 160 L174 78 L222 118 L256 64 L290 118 L338 78 L364 160 Z" '
-            'fill="#F59E0B" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            '<rect x="144" y="156" width="224" height="24" rx="10" fill="#FDE047" '
-            'stroke="#334155" stroke-width="6"/>'
-            '<circle cx="256" cy="116" r="16" fill="#38BDF8" stroke="#334155" stroke-width="4"/>'
-            "</g>"
-        ),
-        "frame_ultimate_skyship": (
-            '<g id="vehicle_frame">'
-            '<path d="M40 380 L88 470 Q256 506 424 470 L472 380 Q256 416 40 380 Z" '
-            'fill="#8B5CF6" fill-opacity="0.9" stroke="#334155" stroke-width="8" '
-            'stroke-linejoin="round"/>'
-            '<circle cx="128" cy="436" r="16" fill="#FDE047" stroke="#334155" stroke-width="4"/>'
-            '<circle cx="256" cy="452" r="18" fill="#38BDF8" stroke="#334155" stroke-width="4"/>'
-            '<circle cx="384" cy="436" r="16" fill="#FDE047" stroke="#334155" stroke-width="4"/>'
-            "</g>"
-        ),
-        "badge_aqua_drop": (
-            '<g id="chest_badge">'
-            '<path d="M256 370 Q288 408 276 428 Q256 444 236 428 Q224 408 256 370 Z" '
-            'fill="#06B6D4" stroke="#334155" stroke-width="6"/>'
-            "</g>"
-        ),
-        "goggles_aqua_clear": (
-            '<g id="eyewear">'
-            '<rect x="166" y="210" width="76" height="48" rx="22" '
-            'fill="#CFFAFE" fill-opacity="0.72" stroke="#0891B2" stroke-width="8"/>'
-            '<rect x="270" y="210" width="76" height="48" rx="22" '
-            'fill="#CFFAFE" fill-opacity="0.72" stroke="#0891B2" stroke-width="8"/>'
-            '<line x1="242" y1="234" x2="270" y2="234" stroke="#334155" stroke-width="8"/>'
-            "</g>"
-        ),
-        "vest_aqua_saver": (
-            '<g id="uniform_body">'
-            '<path d="M150 472 L176 346 Q256 364 336 346 L362 472 Z" '
-            'fill="#06B6D4" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            '<path d="M180 426 Q256 406 332 426" fill="none" stroke="#ECFEFF" stroke-width="6"/>'
-            "</g>"
-        ),
-        "cape_aqua_wave": (
-            '<g id="cape_back">'
-            '<path d="M164 334 Q98 416 84 488 L428 488 Q414 416 348 334 Z" '
-            'fill="#0284C7" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            "</g>"
-        ),
-        "hat_aqua_captain": (
-            '<g id="headgear">'
-            '<path d="M156 158 Q256 80 356 158 L368 184 Q256 164 144 184 Z" '
-            'fill="#0891B2" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            '<circle cx="256" cy="136" r="15" fill="#A5F3FC" stroke="#334155" stroke-width="4"/>'
-            "</g>"
-        ),
-        "frame_aqua_hydro": (
-            '<g id="vehicle_frame">'
-            '<path d="M50 382 L94 468 Q256 504 418 468 L462 382 Q256 414 50 382 Z" '
-            'fill="#06B6D4" fill-opacity="0.9" stroke="#334155" stroke-width="8"/>'
-            '<circle cx="148" cy="436" r="14" fill="#ECFEFF" stroke="#334155" stroke-width="4"/>'
-            '<circle cx="364" cy="436" r="14" fill="#ECFEFF" stroke="#334155" stroke-width="4"/>'
-            "</g>"
-        ),
-        "badge_coin_star": (
-            '<g id="chest_badge">'
-            '<circle cx="256" cy="404" r="32" fill="#FACC15" stroke="#854D0E" stroke-width="6"/>'
-            '<rect x="246" y="392" width="20" height="24" rx="4" fill="#FEF9C3" '
-            'stroke="#854D0E" stroke-width="3"/>'
-            "</g>"
-        ),
-        "goggles_gold_scanner": (
-            '<g id="eyewear">'
-            '<circle cx="204" cy="234" r="32" fill="#FEF9C3" fill-opacity="0.72" '
-            'stroke="#CA8A04" stroke-width="8"/>'
-            '<circle cx="308" cy="234" r="32" fill="#FEF9C3" fill-opacity="0.72" '
-            'stroke="#CA8A04" stroke-width="8"/>'
-            '<line x1="236" y1="234" x2="276" y2="234" stroke="#334155" stroke-width="8"/>'
-            "</g>"
-        ),
-        "vest_market_helper": (
-            '<g id="uniform_body">'
-            '<path d="M150 472 L176 346 Q256 364 336 346 L362 472 Z" '
-            'fill="#EAB308" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            '<rect x="216" y="408" width="80" height="34" rx="8" fill="#FEF9C3" '
-            'stroke="#334155" stroke-width="4"/>'
-            "</g>"
-        ),
-        "cape_honest_gold": (
-            '<g id="cape_back">'
-            '<path d="M164 334 Q96 416 82 488 L430 488 Q416 416 348 334 Z" '
-            'fill="#D97706" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            "</g>"
-        ),
-        "hat_coin_knight": (
-            '<g id="headgear">'
-            '<path d="M154 160 L182 88 L256 110 L330 88 L358 160 Z" '
-            'fill="#EAB308" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            '<circle cx="256" cy="126" r="16" fill="#FEF08A" stroke="#854D0E" stroke-width="4"/>'
-            "</g>"
-        ),
-        "frame_coin_wagon": (
-            '<g id="vehicle_frame">'
-            '<path d="M52 384 L96 468 Q256 500 416 468 L460 384 Q256 414 52 384 Z" '
-            'fill="#FBBF24" fill-opacity="0.9" stroke="#334155" stroke-width="8"/>'
-            '<circle cx="144" cy="440" r="16" fill="#92400E"/>'
-            '<circle cx="368" cy="440" r="16" fill="#92400E"/>'
-            "</g>"
-        ),
-        "badge_ruler_pro": (
-            '<g id="chest_badge">'
-            '<rect x="220" y="388" width="72" height="32" rx="8" fill="#10B981" '
-            'stroke="#334155" stroke-width="6"/>'
-            '<line x1="238" y1="388" x2="238" y2="402" stroke="#FFFFFF" stroke-width="4"/>'
-            '<line x1="256" y1="388" x2="256" y2="406" stroke="#FFFFFF" stroke-width="4"/>'
-            '<line x1="274" y1="388" x2="274" y2="402" stroke="#FFFFFF" stroke-width="4"/>'
-            "</g>"
-        ),
-        "goggles_measure_zoom": (
-            '<g id="eyewear">'
-            '<rect x="164" y="208" width="80" height="50" rx="14" '
-            'fill="#D1FAE5" fill-opacity="0.72" stroke="#059669" stroke-width="8"/>'
-            '<rect x="268" y="208" width="80" height="50" rx="14" '
-            'fill="#D1FAE5" fill-opacity="0.72" stroke="#059669" stroke-width="8"/>'
-            '<line x1="244" y1="234" x2="268" y2="234" stroke="#334155" stroke-width="8"/>'
-            "</g>"
-        ),
-        "vest_team_orange": (
-            '<g id="uniform_body">'
-            '<path d="M150 472 L176 346 Q256 364 336 346 L362 472 Z" '
-            'fill="#F97316" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            '<circle cx="256" cy="404" r="18" fill="#FEF08A" stroke="#334155" stroke-width="4"/>'
-            "</g>"
-        ),
-        "cape_team_banner": (
-            '<g id="cape_back">'
-            '<path d="M164 334 Q96 416 82 488 L430 488 Q416 416 348 334 Z" '
-            'fill="#10B981" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            "</g>"
-        ),
-        "hat_measure_master": (
-            '<g id="headgear">'
-            '<path d="M156 160 Q256 84 356 160 L368 184 Q256 166 144 184 Z" '
-            'fill="#10B981" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            '<rect x="218" y="120" width="76" height="22" rx="6" fill="#FDE047" '
-            'stroke="#334155" stroke-width="4"/>'
-            "</g>"
-        ),
-        "frame_ruler_rover": (
-            '<g id="vehicle_frame">'
-            '<path d="M52 384 L92 468 Q256 502 420 468 L460 384 Q256 414 52 384 Z" '
-            'fill="#10B981" fill-opacity="0.9" stroke="#334155" stroke-width="8"/>'
-            '<rect x="190" y="426" width="132" height="20" rx="6" fill="#FDE047" '
-            'stroke="#334155" stroke-width="4"/>'
-            "</g>"
-        ),
-        "badge_breeze_calm": (
-            '<g id="chest_badge">'
-            '<circle cx="256" cy="404" r="30" fill="#7DD3FC" stroke="#334155" stroke-width="6"/>'
-            '<path d="M236 400 Q256 386 276 400 M238 412 Q256 402 274 412" fill="none" '
-            'stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>'
-            "</g>"
-        ),
-        "goggles_cloud_zen": (
-            '<g id="eyewear">'
-            '<ellipse cx="204" cy="234" rx="40" ry="26" fill="#E0F2FE" fill-opacity="0.72" '
-            'stroke="#38BDF8" stroke-width="8"/>'
-            '<ellipse cx="308" cy="234" rx="40" ry="26" fill="#E0F2FE" fill-opacity="0.72" '
-            'stroke="#38BDF8" stroke-width="8"/>'
-            '<line x1="244" y1="234" x2="268" y2="234" stroke="#334155" stroke-width="8"/>'
-            "</g>"
-        ),
-        "vest_sky_calm": (
-            '<g id="uniform_body">'
-            '<path d="M150 472 L176 346 Q256 364 336 346 L362 472 Z" '
-            'fill="#38BDF8" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            '<circle cx="256" cy="404" r="20" fill="#FCE7F3" stroke="#334155" stroke-width="4"/>'
-            "</g>"
-        ),
-        "cape_rainbow_breath": (
-            '<g id="cape_back">'
-            '<path d="M164 334 Q92 416 78 488 L434 488 Q420 416 348 334 Z" '
-            'fill="#F472B6" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            '<path d="M130 462 Q256 420 382 462" fill="none" stroke="#FDE047" stroke-width="8"/>'
-            "</g>"
-        ),
-        "hat_calm_navigator": (
-            '<g id="headgear">'
-            '<path d="M154 162 Q256 76 358 162 L368 188 Q256 170 144 188 Z" '
-            'fill="#0284C7" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            '<circle cx="256" cy="134" r="16" fill="#FCE7F3" stroke="#334155" stroke-width="4"/>'
-            "</g>"
-        ),
-        "frame_cloud_glider": (
-            '<g id="vehicle_frame">'
-            '<path d="M40 386 L92 466 Q256 502 420 466 L472 386 Q256 416 40 386 Z" '
-            'fill="#7DD3FC" fill-opacity="0.9" stroke="#334155" stroke-width="8"/>'
-            "</g>"
-        ),
-        "badge_cyber_shield": (
-            '<g id="chest_badge">'
-            '<path d="M226 376 L286 376 L282 412 L256 432 L230 412 Z" '
-            'fill="#3B82F6" stroke="#334155" stroke-width="6" stroke-linejoin="round"/>'
-            "</g>"
-        ),
-        "goggles_chrono_amber": (
-            '<g id="eyewear">'
-            '<rect x="166" y="210" width="76" height="48" rx="18" fill="#FEF3C7" '
-            'fill-opacity="0.72" stroke="#F59E0B" stroke-width="8"/>'
-            '<rect x="270" y="210" width="76" height="48" rx="18" fill="#FEF3C7" '
-            'fill-opacity="0.72" stroke="#F59E0B" stroke-width="8"/>'
-            '<line x1="242" y1="234" x2="270" y2="234" stroke="#334155" stroke-width="8"/>'
-            "</g>"
-        ),
-        "vest_cyber_guard": (
-            '<g id="uniform_body">'
-            '<path d="M150 472 L176 346 Q256 364 336 346 L362 472 Z" '
-            'fill="#1D4ED8" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            '<rect x="236" y="388" width="40" height="40" rx="10" fill="#93C5FD" '
-            'stroke="#334155" stroke-width="4"/>'
-            "</g>"
-        ),
-        "cape_chrono_blue": (
-            '<g id="cape_back">'
-            '<path d="M164 334 Q96 416 82 488 L430 488 Q416 416 348 334 Z" '
-            'fill="#2563EB" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            "</g>"
-        ),
-        "hat_cyber_guardian": (
-            '<g id="headgear">'
-            '<path d="M154 162 Q256 74 358 162 L368 188 Q256 168 144 188 Z" '
-            'fill="#1E40AF" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            '<circle cx="256" cy="132" r="16" fill="#60A5FA" stroke="#334155" stroke-width="4"/>'
-            "</g>"
-        ),
-        "frame_chrono_hover": (
-            '<g id="vehicle_frame">'
-            '<path d="M46 384 L92 468 Q256 504 420 468 L466 384 Q256 416 46 384 Z" '
-            'fill="#3B82F6" fill-opacity="0.9" stroke="#334155" stroke-width="8"/>'
-            '<ellipse cx="144" cy="462" rx="34" ry="12" fill="#93C5FD"/>'
-            '<ellipse cx="368" cy="462" rx="34" ry="12" fill="#93C5FD"/>'
-            "</g>"
-        ),
-        "badge_prism_half": (
-            '<g id="chest_badge">'
-            '<circle cx="256" cy="404" r="30" fill="#E879F9" stroke="#334155" stroke-width="6"/>'
-            '<path d="M256 374 A30 30 0 0 1 256 434 Z" fill="#FDE047"/>'
-            "</g>"
-        ),
-        "goggles_prism_focus": (
-            '<g id="eyewear">'
-            '<polygon points="164,234 186,208 228,208 244,234 228,258 186,258" '
-            'fill="#FAE8FF" fill-opacity="0.72" stroke="#A855F7" stroke-width="7"/>'
-            '<polygon points="268,234 284,208 326,208 348,234 326,258 284,258" '
-            'fill="#FAE8FF" fill-opacity="0.72" stroke="#A855F7" stroke-width="7"/>'
-            '<line x1="244" y1="234" x2="268" y2="234" stroke="#334155" stroke-width="7"/>'
-            "</g>"
-        ),
-        "vest_inclusion_mint": (
-            '<g id="uniform_body">'
-            '<path d="M150 472 L176 346 Q256 364 336 346 L362 472 Z" '
-            'fill="#34D399" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            '<circle cx="256" cy="404" r="20" fill="#FAE8FF" stroke="#334155" stroke-width="4"/>'
-            "</g>"
-        ),
-        "cape_harmony_prism": (
-            '<g id="cape_back">'
-            '<path d="M164 334 Q94 416 80 488 L432 488 Q418 416 348 334 Z" '
-            'fill="#A855F7" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            "</g>"
-        ),
-        "hat_legend_prism": (
-            '<g id="headgear">'
-            '<path d="M144 162 L170 72 L218 116 L256 58 L294 116 L342 72 L368 162 Z" '
-            'fill="#A855F7" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            '<rect x="140" y="156" width="232" height="24" rx="10" fill="#FDE047" '
-            'stroke="#334155" stroke-width="6"/>'
-            '<polygon points="256,92 272,118 256,140 240,118" fill="#38BDF8" '
-            'stroke="#334155" stroke-width="4"/>'
-            "</g>"
-        ),
-        "goggles_legend_prism": (
-            '<g id="eyewear">'
-            '<polygon points="162,234 184,206 230,206 246,234 230,260 184,260" '
-            'fill="#E0F2FE" fill-opacity="0.75" stroke="#EC4899" stroke-width="8"/>'
-            '<polygon points="266,234 282,206 328,206 350,234 328,260 282,260" '
-            'fill="#E0F2FE" fill-opacity="0.75" stroke="#8B5CF6" stroke-width="8"/>'
-            '<line x1="246" y1="234" x2="266" y2="234" stroke="#FDE047" stroke-width="8"/>'
-            "</g>"
-        ),
-        "vest_legend_prism": (
-            '<g id="uniform_body">'
-            '<path d="M146 474 L174 344 Q256 364 338 344 L366 474 Z" '
-            'fill="#7C3AED" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            '<polygon points="256,368 274,398 256,432 238,398" fill="#FDE047" '
-            'stroke="#334155" stroke-width="4"/>'
-            "</g>"
-        ),
-        "cape_legend_prism": (
-            '<g id="cape_back">'
-            '<path d="M156 332 Q84 416 68 492 L444 492 Q428 416 356 332 Z" '
-            'fill="#EC4899" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            '<path d="M112 464 Q256 410 400 464" fill="none" stroke="#FDE047" stroke-width="8"/>'
-            "</g>"
-        ),
-        "badge_legend_prism": (
-            '<g id="chest_badge">'
-            '<polygon points="256,370 286,396 274,432 238,432 226,396" '
-            'fill="#38BDF8" stroke="#334155" stroke-width="6"/>'
-            '<circle cx="256" cy="404" r="14" fill="#FDE047" stroke="#334155" stroke-width="4"/>'
-            "</g>"
-        ),
-        "frame_legend_prism": (
-            '<g id="vehicle_frame">'
-            '<path d="M36 378 L86 472 Q256 508 426 472 L476 378 Q256 416 36 378 Z" '
-            'fill="#A855F7" fill-opacity="0.92" stroke="#334155" stroke-width="8" '
-            'stroke-linejoin="round"/>'
-            '<polygon points="256,418 274,448 256,472 238,448" fill="#38BDF8" '
-            'stroke="#334155" stroke-width="4"/>'
-            '<circle cx="122" cy="436" r="15" fill="#FDE047" stroke="#334155" stroke-width="4"/>'
-            '<circle cx="390" cy="436" r="15" fill="#FDE047" stroke="#334155" stroke-width="4"/>'
-            "</g>"
-        ),
-        "badge_logic_bronze": (
-            '<g id="chest_badge">'
-            '<circle cx="256" cy="404" r="32" fill="#D97706" stroke="#334155" stroke-width="6"/>'
-            '<polygon points="256,384 274,404 256,424 238,404" fill="#FDE68A" '
-            'stroke="#334155" stroke-width="4"/>'
-            "</g>"
-        ),
-        "goggles_logic_lens": (
-            '<g id="eyewear">'
-            '<circle cx="204" cy="234" r="34" fill="#CCFBF1" fill-opacity="0.72" '
-            'stroke="#0D9488" stroke-width="8"/>'
-            '<circle cx="308" cy="234" r="34" fill="#CCFBF1" fill-opacity="0.72" '
-            'stroke="#0D9488" stroke-width="8"/>'
-            '<line x1="238" y1="234" x2="274" y2="234" stroke="#334155" stroke-width="8"/>'
-            '<circle cx="192" cy="224" r="7" fill="#FFFFFF"/>'
-            '<circle cx="296" cy="224" r="7" fill="#FFFFFF"/>'
-            "</g>"
-        ),
-        "hat_logic_beret": (
-            '<g id="headgear">'
-            '<ellipse cx="256" cy="144" rx="116" ry="44" fill="#8B5CF6" '
-            'stroke="#334155" stroke-width="7"/>'
-            '<path d="M256 96 L264 114" stroke="#334155" stroke-width="7" '
-            'stroke-linecap="round"/>'
-            '<circle cx="294" cy="142" r="14" fill="#FDE047" stroke="#334155" stroke-width="4"/>'
-            "</g>"
-        ),
-        "cape_logic_compass": (
-            '<g id="cape_back">'
-            '<path d="M164 334 Q92 416 78 488 L434 488 Q420 416 348 334 Z" '
-            'fill="#0EA5E9" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            '<polygon points="256,396 270,436 256,474 242,436" fill="#FEF08A" '
-            'stroke="#334155" stroke-width="4"/>'
-            "</g>"
-        ),
-        "vest_logic_grid": (
-            '<g id="uniform_body">'
-            '<path d="M150 472 L176 346 Q256 364 336 346 L362 472 Z" '
-            'fill="#14B8A6" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            '<rect x="226" y="384" width="60" height="56" rx="8" fill="#CCFBF1" '
-            'stroke="#334155" stroke-width="4"/>'
-            '<line x1="256" y1="384" x2="256" y2="440" stroke="#334155" stroke-width="4"/>'
-            '<line x1="226" y1="412" x2="286" y2="412" stroke="#334155" stroke-width="4"/>'
-            "</g>"
-        ),
-        "frame_logic_rover": (
-            '<g id="vehicle_frame">'
-            '<path d="M48 384 L92 468 Q256 502 420 468 L464 384 Q256 414 48 384 Z" '
-            'fill="#0D9488" fill-opacity="0.9" stroke="#334155" stroke-width="8"/>'
-            '<circle cx="138" cy="442" r="16" fill="#FEF08A" stroke="#334155" stroke-width="4"/>'
-            '<circle cx="256" cy="452" r="16" fill="#38BDF8" stroke="#334155" stroke-width="4"/>'
-            '<circle cx="374" cy="442" r="16" fill="#FEF08A" stroke="#334155" stroke-width="4"/>'
-            "</g>"
-        ),
-        "badge_logic_silver": (
-            '<g id="chest_badge">'
-            '<circle cx="256" cy="404" r="32" fill="#E2E8F0" stroke="#334155" stroke-width="6"/>'
-            '<polygon points="256,380 264,398 282,400 268,412 272,428 '
-            '256,418 240,428 244,412 230,400 248,398" '
-            'fill="#38BDF8" stroke="#334155" stroke-width="3"/>'
-            "</g>"
-        ),
-        "hat_logic_crown": (
-            '<g id="headgear">'
-            '<path d="M150 160 L176 86 L220 124 L256 72 L292 124 L336 86 L362 160 Z" '
-            'fill="#38BDF8" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            '<rect x="146" y="156" width="220" height="22" rx="10" fill="#FDE047" '
-            'stroke="#334155" stroke-width="6"/>'
-            '<circle cx="256" cy="122" r="14" fill="#F472B6" stroke="#334155" stroke-width="4"/>'
-            "</g>"
-        ),
-        "cape_logic_aurora": (
-            '<g id="cape_back">'
-            '<path d="M158 334 Q88 416 74 490 L438 490 Q424 416 354 334 Z" '
-            'fill="#7C3AED" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-            '<path d="M120 458 Q256 418 392 458" fill="none" stroke="#34D399" stroke-width="8"/>'
-            "</g>"
-        ),
-        "badge_logic_grandmaster": (
-            '<g id="chest_badge">'
-            '<polygon points="256,370 288,396 276,434 236,434 224,396" '
-            'fill="#FACC15" stroke="#334155" stroke-width="6"/>'
-            '<polygon points="256,384 264,400 280,402 268,412 271,426 '
-            '256,418 241,426 244,412 232,402 248,400" '
-            'fill="#F43F5E" stroke="#334155" stroke-width="3"/>'
-            "</g>"
-        ),
-        "frame_logic_airship": (
-            '<g id="vehicle_frame">'
-            '<path d="M38 380 L88 470 Q256 508 424 470 L474 380 Q256 418 38 380 Z" '
-            'fill="#F59E0B" fill-opacity="0.92" stroke="#334155" stroke-width="8" '
-            'stroke-linejoin="round"/>'
-            '<ellipse cx="256" cy="444" rx="58" ry="18" fill="#BAE6FD" '
-            'stroke="#334155" stroke-width="4"/>'
-            '<circle cx="128" cy="436" r="14" fill="#FEF08A" stroke="#334155" stroke-width="4"/>'
-            '<circle cx="384" cy="436" r="14" fill="#FEF08A" stroke="#334155" stroke-width="4"/>'
+_OUTLINE_DARK = "#4A3528"
+_OUTLINE_SOFT = "#5C4033"
+
+_STORYBOOK_PALETTES: tuple[tuple[str, str, str, str], ...] = (
+    ("#FF9EBB", "#FFE4EE", "#FFF9EE", "#FDE047"),  # Blossom Pink & Cream
+    ("#7DD3FC", "#E0F2FE", "#FFFDF7", "#FACC15"),  # Sky Blue & Sunbeam
+    ("#86EFAC", "#DCFCE7", "#FFFBEB", "#FB923C"),  # Mint Leaf & Apricot
+    ("#FCD34D", "#FEF3C7", "#FFFDF7", "#FB7185"),  # Honey Gold & Berry
+    ("#C4B5FD", "#EDE9FE", "#FFF9EE", "#38BDF8"),  # Lavender & Mist
+    ("#FDBA74", "#FFEDD5", "#FFFDF7", "#F472B6"),  # Peach & Rose
+    ("#6EE7B7", "#D1FAE5", "#FFFBEB", "#F59E0B"),  # Seafoam & Buttercup
+    ("#FCA5A5", "#FEE2E2", "#FFF9EE", "#FDE047"),  # Strawberry & Cream
+    ("#93C5FD", "#DBEAFE", "#FFFDF7", "#F472B6"),  # Periwinkle & Petal
+    ("#F9A8D4", "#FCE7F3", "#FFFBEB", "#34D399"),  # Cotton Candy & Mint
+)
+
+
+def _storybook_palette(part_id: str) -> tuple[str, str, str, str, int]:
+    """Return deterministic warm pastel palette and archetype index for part_id."""
+    digest = hashlib.sha256(part_id.encode("utf-8")).digest()
+    idx = digest[0] % len(_STORYBOOK_PALETTES)
+    if "_eng_" in part_id:
+        idx = (digest[0] % 4) + 1
+    elif "_zh_" in part_id:
+        idx = (digest[0] % 4) * 2
+    primary, light, cream, accent = _STORYBOOK_PALETTES[idx]
+    arch = digest[1] % 8
+    return primary, light, cream, accent, arch
+
+
+def _storybook_headgear(
+    part_id: str, primary: str, light: str, cream: str, accent: str, arch: int
+) -> str:
+    """Build 8 warm-outlined storybook headgear archetypes + 7 bespoke animal hoods."""
+    o = _OUTLINE_DARK
+    bespoke: dict[str, str] = {
+        "hood_eagle_feather": (
+            f'<g id="headgear">'
+            f'<path d="M142 184 Q152 90 256 84 Q360 90 370 184 Q256 154 142 184 Z" '
+            f'fill="#B47B48" stroke="{o}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<path d="M172 166 Q256 106 340 166 Q256 146 172 166 Z" fill="#FFF7EB"/>'
+            f'<path d="M322 98 Q364 60 384 96 Q356 122 326 114 Z" '
+            f'fill="#7DD3FC" stroke="{o}" stroke-width="5" stroke-linejoin="round"/>'
+            f'<polygon points="242,150 270,150 256,172" '
+            f'fill="#FBBF24" stroke="{o}" stroke-width="5" stroke-linejoin="round"/>'
+            f'<circle cx="212" cy="136" r="10" fill="{o}"/>'
+            f'<circle cx="209" cy="133" r="3.5" fill="#FFFFFF"/>'
+            f'<circle cx="300" cy="136" r="10" fill="{o}"/>'
+            f'<circle cx="297" cy="133" r="3.5" fill="#FFFFFF"/>'
+            f"</g>"
+        ),
+        "hood_panda_bamboo": (
+            f'<g id="headgear">'
+            f'<circle cx="164" cy="112" r="34" fill="#4A3528" stroke="{o}" stroke-width="7"/>'
+            f'<circle cx="348" cy="112" r="34" fill="#4A3528" stroke="{o}" stroke-width="7"/>'
+            f'<path d="M146 184 Q162 96 256 96 Q350 96 366 184 Q256 158 146 184 Z" '
+            f'fill="#FFFDF7" stroke="{o}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<ellipse cx="214" cy="138" rx="18" ry="13" transform="rotate(-14 214 138)" '
+            f'fill="#4A3528"/>'
+            f'<ellipse cx="298" cy="138" rx="18" ry="13" transform="rotate(14 298 138)" '
+            f'fill="#4A3528"/>'
+            f'<path d="M312 110 Q346 84 358 106 Q336 126 312 110 Z" '
+            f'fill="#4ADE80" stroke="{o}" stroke-width="4" stroke-linejoin="round"/>'
+            f"</g>"
+        ),
+        "hood_sheep_fluffy": (
+            f'<g id="headgear">'
+            f'<ellipse cx="144" cy="160" rx="28" ry="14" transform="rotate(-24 144 160)" '
+            f'fill="#FDBA74" stroke="{o}" stroke-width="6"/>'
+            f'<ellipse cx="368" cy="160" rx="28" ry="14" transform="rotate(24 368 160)" '
+            f'fill="#FDBA74" stroke="{o}" stroke-width="6"/>'
+            f'<circle cx="182" cy="144" r="36" fill="#FFFDF7" stroke="{o}" stroke-width="6"/>'
+            f'<circle cx="222" cy="116" r="40" fill="#FFFDF7" stroke="{o}" stroke-width="6"/>'
+            f'<circle cx="290" cy="116" r="40" fill="#FFFDF7" stroke="{o}" stroke-width="6"/>'
+            f'<circle cx="330" cy="144" r="36" fill="#FFFDF7" stroke="{o}" stroke-width="6"/>'
+            f'<circle cx="256" cy="110" r="42" fill="#FFFDF7" stroke="{o}" stroke-width="6"/>'
+            f'<circle cx="256" cy="140" r="34" fill="#FFFDF7"/>'
+            f'<ellipse cx="256" cy="150" rx="18" ry="8" fill="#FBCFE8" opacity="0.8"/>'
+            f"</g>"
+        ),
+        "hood_polar_bear_snow": (
+            f'<g id="headgear">'
+            f'<circle cx="166" cy="114" r="30" fill="#F8FAFC" stroke="{o}" stroke-width="7"/>'
+            f'<circle cx="166" cy="114" r="14" fill="#BAE6FD"/>'
+            f'<circle cx="346" cy="114" r="30" fill="#F8FAFC" stroke="{o}" stroke-width="7"/>'
+            f'<circle cx="346" cy="114" r="14" fill="#BAE6FD"/>'
+            f'<path d="M148 184 Q162 98 256 98 Q350 98 364 184 Q256 158 148 184 Z" '
+            f'fill="#FFFFFF" stroke="{o}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<path d="M150 174 Q256 150 362 174" fill="none" stroke="#7DD3FC" '
+            f'stroke-width="14" stroke-linecap="round"/>'
+            f'<circle cx="256" cy="134" r="12" fill="#BAE6FD" stroke="{o}" stroke-width="4"/>'
+            f"</g>"
+        ),
+        "hood_penguin_ice": (
+            f'<g id="headgear">'
+            f'<path d="M148 184 Q160 88 256 88 Q352 88 364 184 Q256 156 148 184 Z" '
+            f'fill="#64748B" stroke="{o}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<path d="M178 168 Q214 114 256 142 Q298 114 334 168 Q256 148 178 168 Z" '
+            f'fill="#FFFDF7"/>'
+            f'<polygon points="242,146 270,146 256,164" fill="#FB923C" '
+            f'stroke="{o}" stroke-width="4" stroke-linejoin="round"/>'
+            f'<circle cx="218" cy="136" r="8" fill="{o}"/>'
+            f'<circle cx="294" cy="136" r="8" fill="{o}"/>'
+            f"</g>"
+        ),
+        "hood_black_bear_v": (
+            f'<g id="headgear">'
+            f'<circle cx="164" cy="112" r="30" fill="#57534E" stroke="{o}" stroke-width="7"/>'
+            f'<circle cx="164" cy="112" r="14" fill="#FDBA74"/>'
+            f'<circle cx="348" cy="112" r="30" fill="#57534E" stroke="{o}" stroke-width="7"/>'
+            f'<circle cx="348" cy="112" r="14" fill="#FDBA74"/>'
+            f'<path d="M148 184 Q164 96 256 96 Q348 96 364 184 Q256 156 148 184 Z" '
+            f'fill="#57534E" stroke="{o}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<path d="M226 138 L256 164 L286 138" fill="none" stroke="#FFFBEB" '
+            f'stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>'
+            f"</g>"
+        ),
+        "hood_reindeer_bell": (
+            f'<g id="headgear">'
+            f'<path d="M190 112 L168 58 M180 86 L154 78 M184 94 L198 70" '
+            f'stroke="#8B5A2B" stroke-width="10" stroke-linecap="round"/>'
+            f'<path d="M322 112 L344 58 M332 86 L358 78 M328 94 L314 70" '
+            f'stroke="#8B5A2B" stroke-width="10" stroke-linecap="round"/>'
+            f'<path d="M148 184 Q164 98 256 98 Q348 98 364 184 Q256 158 148 184 Z" '
+            f'fill="#D99B66" stroke="{o}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<circle cx="256" cy="154" r="16" fill="#FDE047" stroke="{o}" stroke-width="5"/>'
+            f'<circle cx="256" cy="134" r="10" fill="#FB7185" stroke="{o}" stroke-width="4"/>'
+            f"</g>"
+        ),
+    }
+    if part_id in bespoke:
+        return bespoke[part_id]
+
+    if arch == 0:  # Cozy puffy beret with pom-pom
+        return (
+            f'<g id="headgear">'
+            f'<ellipse cx="256" cy="146" rx="118" ry="46" fill="{primary}" '
+            f'stroke="{o}" stroke-width="7"/>'
+            f'<ellipse cx="236" cy="130" rx="64" ry="18" fill="{light}" opacity="0.55"/>'
+            f'<circle cx="256" cy="96" r="18" fill="{accent}" stroke="{o}" stroke-width="5"/>'
+            f'<path d="M150 164 Q256 146 362 164" fill="none" stroke="{o}" stroke-width="6"/>'
+            f"</g>"
+        )
+    if arch == 1:  # Rounded storybook crown with pastel gems
+        return (
+            f'<g id="headgear">'
+            f'<path d="M152 162 Q166 96 190 96 Q210 124 226 124 Q242 74 256 74 '
+            f'Q270 74 286 124 Q302 124 322 96 Q346 96 360 162 Z" '
+            f'fill="{primary}" stroke="{o}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<rect x="148" y="156" width="216" height="24" rx="12" '
+            f'fill="{accent}" stroke="{o}" stroke-width="6"/>'
+            f'<circle cx="256" cy="128" r="14" fill="{light}" stroke="{o}" stroke-width="4"/>'
+            f'<circle cx="192" cy="138" r="9" fill="{cream}" stroke="{o}" stroke-width="3"/>'
+            f'<circle cx="320" cy="138" r="9" fill="{cream}" stroke="{o}" stroke-width="3"/>'
+            f"</g>"
+        )
+    if arch == 2:  # Explorer scout cap with rounded visor
+        return (
+            f'<g id="headgear">'
+            f'<path d="M156 160 Q256 76 356 160 L366 184 Q256 164 146 184 Z" '
+            f'fill="{primary}" stroke="{o}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<path d="M138 182 Q256 154 374 182 Q256 202 138 182 Z" '
+            f'fill="{accent}" stroke="{o}" stroke-width="6" stroke-linejoin="round"/>'
+            f'<circle cx="256" cy="136" r="18" fill="{cream}" stroke="{o}" stroke-width="5"/>'
+            f'<polygon points="256,124 260,132 269,133 262,139 264,148 256,143 '
+            f'248,148 250,139 243,133 252,132" fill="{primary}"/>'
+            f"</g>"
+        )
+    if arch == 3:  # Flower & leaf wreath crown
+        return (
+            f'<g id="headgear">'
+            f'<path d="M154 166 Q256 126 358 166" fill="none" stroke="#4ADE80" '
+            f'stroke-width="14" stroke-linecap="round"/>'
+            f'<circle cx="188" cy="152" r="22" fill="{primary}" stroke="{o}" stroke-width="5"/>'
+            f'<circle cx="188" cy="152" r="8" fill="{accent}"/>'
+            f'<circle cx="256" cy="138" r="26" fill="{light}" stroke="{o}" stroke-width="5"/>'
+            f'<circle cx="256" cy="138" r="10" fill="{accent}"/>'
+            f'<circle cx="324" cy="152" r="22" fill="{primary}" stroke="{o}" stroke-width="5"/>'
+            f'<circle cx="324" cy="152" r="8" fill="{accent}"/>'
+            f"</g>"
+        )
+    if arch == 4:  # Fluffy bow headband
+        return (
+            f'<g id="headgear">'
+            f'<path d="M156 176 Q256 106 356 176" fill="none" stroke="{o}" stroke-width="12" '
+            f'stroke-linecap="round"/>'
+            f'<path d="M156 176 Q256 106 356 176" fill="none" stroke="{primary}" '
+            f'stroke-width="7" stroke-linecap="round"/>'
+            f'<path d="M256 132 L208 102 Q194 128 210 150 Z" '
+            f'fill="{accent}" stroke="{o}" stroke-width="5" stroke-linejoin="round"/>'
+            f'<path d="M256 132 L304 102 Q318 128 302 150 Z" '
+            f'fill="{accent}" stroke="{o}" stroke-width="5" stroke-linejoin="round"/>'
+            f'<circle cx="256" cy="132" r="14" fill="{light}" stroke="{o}" stroke-width="5"/>'
+            f"</g>"
+        )
+    if arch == 5:  # Aviator pilot cap with cozy earflaps
+        return (
+            f'<g id="headgear">'
+            f'<path d="M148 186 Q158 92 256 92 Q354 92 364 186 Q256 164 148 186 Z" '
+            f'fill="{primary}" stroke="{o}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<rect x="176" y="128" width="160" height="28" rx="14" '
+            f'fill="{light}" stroke="{o}" stroke-width="5"/>'
+            f'<circle cx="256" cy="112" r="12" fill="{accent}" stroke="{o}" stroke-width="4"/>'
+            f"</g>"
+        )
+    if arch == 6:  # Knitted cozy striped beanie
+        return (
+            f'<g id="headgear">'
+            f'<path d="M158 170 Q168 88 256 88 Q344 88 354 170 Z" '
+            f'fill="{primary}" stroke="{o}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<path d="M174 138 Q256 122 338 138" fill="none" stroke="{light}" stroke-width="10"/>'
+            f'<rect x="150" y="156" width="212" height="28" rx="14" '
+            f'fill="{cream}" stroke="{o}" stroke-width="6"/>'
+            f'<circle cx="256" cy="78" r="22" fill="{accent}" stroke="{o}" stroke-width="5"/>'
+            f"</g>"
+        )
+    # arch == 7: Starry dreamer cap
+    return (
+        f'<g id="headgear">'
+        f'<path d="M148 174 Q202 152 256 76 Q310 152 364 174 Q256 190 148 174 Z" '
+        f'fill="{primary}" stroke="{o}" stroke-width="7" stroke-linejoin="round"/>'
+        f'<polygon points="256,118 263,133 280,135 267,146 271,162 256,154 '
+        f'241,162 245,146 232,135 249,133" fill="{accent}" stroke="{o}" stroke-width="4"/>'
+        f'<circle cx="256" cy="72" r="14" fill="{light}" stroke="{o}" stroke-width="4"/>'
+        f"</g>"
+    )
+
+
+def _storybook_eyewear(
+    primary: str, light: str, cream: str, accent: str, arch: int
+) -> str:
+    """Build 8 warm-outlined storybook eyewear archetypes."""
+    o = _OUTLINE_DARK
+    if arch == 0:  # Round cozy storybook glasses
+        return (
+            f'<g id="eyewear">'
+            f'<circle cx="204" cy="234" r="36" fill="{light}" fill-opacity="0.62" '
+            f'stroke="{primary}" stroke-width="8"/>'
+            f'<circle cx="308" cy="234" r="36" fill="{light}" fill-opacity="0.62" '
+            f'stroke="{primary}" stroke-width="8"/>'
+            f'<path d="M240 232 Q256 224 272 232" fill="none" stroke="{o}" stroke-width="7" '
+            f'stroke-linecap="round"/>'
+            f'<circle cx="192" cy="222" r="7" fill="#FFFFFF" opacity="0.85"/>'
+            f'<circle cx="296" cy="222" r="7" fill="#FFFFFF" opacity="0.85"/>'
+            f"</g>"
+        )
+    if arch == 1:  # Cute heart pastel sunglasses
+        return (
+            f'<g id="eyewear">'
+            f'<path d="M204 260 C172 242 164 214 184 206 C194 202 204 212 204 216 '
+            f'C204 212 214 202 224 206 C244 214 236 242 204 260 Z" '
+            f'fill="{light}" fill-opacity="0.72" stroke="{primary}" stroke-width="7"/>'
+            f'<path d="M308 260 C276 242 268 214 288 206 C298 202 308 212 308 216 '
+            f'C308 212 318 202 328 206 C348 214 340 242 308 260 Z" '
+            f'fill="{light}" fill-opacity="0.72" stroke="{primary}" stroke-width="7"/>'
+            f'<line x1="238" y1="226" x2="274" y2="226" stroke="{o}" stroke-width="7"/>'
+            f"</g>"
+        )
+    if arch == 2:  # Star-rimmed playful glasses
+        return (
+            f'<g id="eyewear">'
+            f'<polygon points="204,196 215,218 240,221 222,238 227,262 204,250 '
+            f'181,262 186,238 168,221 193,218" fill="{light}" fill-opacity="0.72" '
+            f'stroke="{accent}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<polygon points="308,196 319,218 344,221 326,238 331,262 308,250 '
+            f'285,262 290,238 272,221 297,218" fill="{light}" fill-opacity="0.72" '
+            f'stroke="{accent}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<line x1="238" y1="232" x2="274" y2="232" stroke="{o}" stroke-width="7"/>'
+            f"</g>"
+        )
+    if arch == 3:  # Rounded aviator pilot goggles
+        return (
+            f'<g id="eyewear">'
+            f'<rect x="162" y="206" width="84" height="54" rx="24" '
+            f'fill="{light}" fill-opacity="0.72" stroke="{o}" stroke-width="7"/>'
+            f'<rect x="266" y="206" width="84" height="54" rx="24" '
+            f'fill="{light}" fill-opacity="0.72" stroke="{o}" stroke-width="7"/>'
+            f'<rect x="168" y="212" width="72" height="42" rx="18" fill="none" '
+            f'stroke="{primary}" stroke-width="5"/>'
+            f'<rect x="272" y="212" width="72" height="42" rx="18" fill="none" '
+            f'stroke="{primary}" stroke-width="5"/>'
+            f'<line x1="246" y1="233" x2="266" y2="233" stroke="{o}" stroke-width="8"/>'
+            f"</g>"
+        )
+    if arch == 4:  # Cat-eye pastel frames
+        return (
+            f'<g id="eyewear">'
+            f'<path d="M162 210 Q204 202 242 224 Q240 256 202 256 Q168 254 162 210 Z" '
+            f'fill="{light}" fill-opacity="0.68" stroke="{primary}" stroke-width="8" '
+            f'stroke-linejoin="round"/>'
+            f'<path d="M350 210 Q308 202 270 224 Q272 256 310 256 Q344 254 350 210 Z" '
+            f'fill="{light}" fill-opacity="0.68" stroke="{primary}" stroke-width="8" '
+            f'stroke-linejoin="round"/>'
+            f'<line x1="242" y1="230" x2="270" y2="230" stroke="{o}" stroke-width="7"/>'
+            f"</g>"
+        )
+    if arch == 5:  # Flower-petal sunny glasses
+        return (
+            f'<g id="eyewear">'
+            f'<circle cx="204" cy="234" r="36" fill="{cream}" fill-opacity="0.7" '
+            f'stroke="{primary}" stroke-width="10" stroke-dasharray="16 8"/>'
+            f'<circle cx="308" cy="234" r="36" fill="{cream}" fill-opacity="0.7" '
+            f'stroke="{primary}" stroke-width="10" stroke-dasharray="16 8"/>'
+            f'<circle cx="204" cy="234" r="28" fill="none" stroke="{o}" stroke-width="4"/>'
+            f'<circle cx="308" cy="234" r="28" fill="none" stroke="{o}" stroke-width="4"/>'
+            f'<line x1="240" y1="234" x2="272" y2="234" stroke="{o}" stroke-width="7"/>'
+            f"</g>"
+        )
+    if arch == 6:  # Puffy cloud dreamy goggles
+        return (
+            f'<g id="eyewear">'
+            f'<ellipse cx="204" cy="234" rx="42" ry="28" fill="{light}" fill-opacity="0.72" '
+            f'stroke="{primary}" stroke-width="8"/>'
+            f'<ellipse cx="308" cy="234" rx="42" ry="28" fill="{light}" fill-opacity="0.72" '
+            f'stroke="{primary}" stroke-width="8"/>'
+            f'<path d="M246 234 Q256 226 266 234" fill="none" stroke="{o}" stroke-width="7"/>'
+            f'<path d="M180 222 Q196 214 214 220" fill="none" stroke="#FFFFFF" stroke-width="5" '
+            f'stroke-linecap="round"/>'
+            f'<path d="M284 222 Q300 214 318 220" fill="none" stroke="#FFFFFF" stroke-width="5" '
+            f'stroke-linecap="round"/>'
+            f"</g>"
+        )
+    # arch == 7: Hex prism explorer lenses
+    return (
+        f'<g id="eyewear">'
+        f'<polygon points="166,234 186,208 226,208 244,234 226,260 186,260" '
+        f'fill="{light}" fill-opacity="0.74" stroke="{primary}" stroke-width="7" '
+        f'stroke-linejoin="round"/>'
+        f'<polygon points="268,234 286,208 326,208 346,234 326,260 286,260" '
+        f'fill="{light}" fill-opacity="0.74" stroke="{primary}" stroke-width="7" '
+        f'stroke-linejoin="round"/>'
+        f'<line x1="244" y1="234" x2="268" y2="234" stroke="{accent}" stroke-width="8"/>'
+        f"</g>"
+    )
+
+
+def _storybook_uniform(
+    primary: str, light: str, cream: str, accent: str, arch: int
+) -> str:
+    """Build 8 warm-outlined storybook uniform_body archetypes."""
+    o = _OUTLINE_DARK
+    if arch == 0:  # Cozy overalls with pocket heart
+        return (
+            f'<g id="uniform_body">'
+            f'<path d="M156 468 Q166 346 256 346 Q346 346 356 468 Q256 482 156 468 Z" '
+            f'fill="{light}" stroke="{o}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<path d="M174 396 L186 348 L216 348 L212 396 L300 396 L296 348 L326 348 '
+            f'L338 396 L350 468 Q256 480 162 468 Z" fill="{primary}" stroke="{o}" '
+            f'stroke-width="6" stroke-linejoin="round"/>'
+            f'<circle cx="198" cy="404" r="8" fill="{accent}" stroke="{o}" stroke-width="3"/>'
+            f'<circle cx="314" cy="404" r="8" fill="{accent}" stroke="{o}" stroke-width="3"/>'
+            f'<rect x="226" y="422" width="60" height="34" rx="12" fill="{cream}" '
+            f'stroke="{o}" stroke-width="4"/>'
+            f"</g>"
+        )
+    if arch == 1:  # Sailor collar tunic with ribbon bow
+        return (
+            f'<g id="uniform_body">'
+            f'<path d="M156 468 Q166 346 256 346 Q346 346 356 468 Q256 482 156 468 Z" '
+            f'fill="{primary}" stroke="{o}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<path d="M192 346 L256 408 L320 346 Z" fill="{cream}" stroke="{o}" '
+            f'stroke-width="5" stroke-linejoin="round"/>'
+            f'<path d="M256 396 L232 384 L232 408 Z M256 396 L280 384 L280 408 Z" '
+            f'fill="{accent}" stroke="{o}" stroke-width="4" stroke-linejoin="round"/>'
+            f'<circle cx="256" cy="396" r="9" fill="{light}" stroke="{o}" stroke-width="3"/>'
+            f"</g>"
+        )
+    if arch == 2:  # Starry knitted sweater
+        return (
+            f'<g id="uniform_body">'
+            f'<path d="M156 468 Q166 346 256 346 Q346 346 356 468 Q256 482 156 468 Z" '
+            f'fill="{primary}" stroke="{o}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<path d="M166 444 Q210 432 256 444 Q302 432 346 444" fill="none" '
+            f'stroke="{light}" stroke-width="10" stroke-linecap="round"/>'
+            f'<polygon points="256,374 265,392 284,394 270,407 274,426 256,416 '
+            f'238,426 242,407 228,394 247,392" fill="{accent}" stroke="{o}" stroke-width="4"/>'
+            f"</g>"
+        )
+    if arch == 3:  # Explorer vest with kerchief scarf
+        return (
+            f'<g id="uniform_body">'
+            f'<path d="M156 468 Q166 346 256 346 Q346 346 356 468 Q256 482 156 468 Z" '
+            f'fill="{primary}" stroke="{o}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<path d="M204 348 L256 396 L308 348 Q256 364 204 348 Z" '
+            f'fill="{accent}" stroke="{o}" stroke-width="5" stroke-linejoin="round"/>'
+            f'<rect x="184" y="416" width="44" height="32" rx="10" fill="{cream}" '
+            f'stroke="{o}" stroke-width="4"/>'
+            f'<rect x="284" y="416" width="44" height="32" rx="10" fill="{cream}" '
+            f'stroke="{o}" stroke-width="4"/>'
+            f"</g>"
+        )
+    if arch == 4:  # Pastel hoodie jacket
+        return (
+            f'<g id="uniform_body">'
+            f'<path d="M156 468 Q166 346 256 346 Q346 346 356 468 Q256 482 156 468 Z" '
+            f'fill="{primary}" stroke="{o}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<line x1="256" y1="354" x2="256" y2="472" stroke="{o}" stroke-width="5"/>'
+            f'<ellipse cx="256" cy="436" rx="56" ry="22" fill="{light}" stroke="{o}" '
+            f'stroke-width="4"/>'
+            f"</g>"
+        )
+    if arch == 5:  # Hero tunic with belt & buckle
+        return (
+            f'<g id="uniform_body">'
+            f'<path d="M156 468 Q166 346 256 346 Q346 346 356 468 Q256 482 156 468 Z" '
+            f'fill="{primary}" stroke="{o}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<rect x="168" y="422" width="176" height="20" rx="8" fill="{light}" '
+            f'stroke="{o}" stroke-width="4"/>'
+            f'<circle cx="256" cy="432" r="14" fill="{accent}" stroke="{o}" stroke-width="4"/>'
+            f"</g>"
+        )
+    if arch == 6:  # Flower cardigan with pearl buttons
+        return (
+            f'<g id="uniform_body">'
+            f'<path d="M156 468 Q166 346 256 346 Q346 346 356 468 Q256 482 156 468 Z" '
+            f'fill="{light}" stroke="{o}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<path d="M210 348 L256 468 L302 348 Z" fill="{cream}"/>'
+            f'<circle cx="256" cy="382" r="8" fill="{accent}" stroke="{o}" stroke-width="3"/>'
+            f'<circle cx="256" cy="414" r="8" fill="{accent}" stroke="{o}" stroke-width="3"/>'
+            f'<circle cx="256" cy="446" r="8" fill="{accent}" stroke="{o}" stroke-width="3"/>'
+            f"</g>"
+        )
+    # arch == 7: Ribbon-tie pinafore apron
+    return (
+        f'<g id="uniform_body">'
+        f'<path d="M156 468 Q166 346 256 346 Q346 346 356 468 Q256 482 156 468 Z" '
+        f'fill="{primary}" stroke="{o}" stroke-width="7" stroke-linejoin="round"/>'
+        f'<path d="M196 368 Q256 382 316 368 L330 468 Q256 478 182 468 Z" '
+        f'fill="{cream}" stroke="{o}" stroke-width="5" stroke-linejoin="round"/>'
+        f'<circle cx="256" cy="422" r="18" fill="{accent}" stroke="{o}" stroke-width="4"/>'
+        f"</g>"
+    )
+
+
+def _storybook_cape(
+    part_id: str, primary: str, light: str, cream: str, accent: str, arch: int
+) -> str:
+    """Build 8 warm-outlined storybook cape_back archetypes + 2 bespoke wings."""
+    o = _OUTLINE_DARK
+    if part_id == "cape_butterfly_pastel":
+        return (
+            f'<g id="cape_back">'
+            f'<path d="M242 362 Q132 254 88 334 Q70 398 168 424 Q112 466 154 494 '
+            f'Q216 494 246 426 Z" fill="#F9A8D4" stroke="{o}" stroke-width="7" '
+            f'stroke-linejoin="round"/>'
+            f'<path d="M270 362 Q380 254 424 334 Q442 398 344 424 Q400 466 358 494 '
+            f'Q296 494 266 426 Z" fill="#F9A8D4" stroke="{o}" stroke-width="7" '
+            f'stroke-linejoin="round"/>'
+            f'<circle cx="144" cy="356" r="24" fill="#FEF08A" stroke="{o}" stroke-width="4"/>'
+            f'<circle cx="368" cy="356" r="24" fill="#FEF08A" stroke="{o}" stroke-width="4"/>'
+            f'<circle cx="174" cy="458" r="14" fill="#BAE6FD" stroke="{o}" stroke-width="4"/>'
+            f'<circle cx="338" cy="458" r="14" fill="#BAE6FD" stroke="{o}" stroke-width="4"/>'
+            f"</g>"
+        )
+    if part_id == "cape_angel_cloud":
+        return (
+            f'<g id="cape_back">'
+            f'<path d="M238 358 Q138 274 88 340 Q76 382 126 402 Q88 428 128 452 '
+            f'Q174 470 242 424 Z" fill="#FFFDF7" stroke="{o}" stroke-width="7" '
+            f'stroke-linejoin="round"/>'
+            f'<path d="M274 358 Q374 274 424 340 Q436 382 386 402 Q424 428 384 452 '
+            f'Q338 470 270 424 Z" fill="#FFFDF7" stroke="{o}" stroke-width="7" '
+            f'stroke-linejoin="round"/>'
+            f'<path d="M120 356 Q168 344 218 372" fill="none" stroke="#BAE6FD" stroke-width="7" '
+            f'stroke-linecap="round"/>'
+            f'<path d="M392 356 Q344 344 294 372" fill="none" stroke="#BAE6FD" stroke-width="7" '
+            f'stroke-linecap="round"/>'
+            f"</g>"
+        )
+    if arch == 0:  # Scalloped storybook cloak
+        return (
+            f'<g id="cape_back">'
+            f'<path d="M164 334 Q98 416 84 486 Q140 468 172 488 Q214 466 256 488 '
+            f'Q298 466 340 488 Q372 468 428 486 Q414 416 348 334 Z" '
+            f'fill="{primary}" stroke="{o}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<path d="M126 444 Q256 418 386 444" fill="none" stroke="{light}" stroke-width="8" '
+            f'stroke-linecap="round"/>'
+            f"</g>"
+        )
+    if arch == 1:  # Star-sprinkled night cape
+        return (
+            f'<g id="cape_back">'
+            f'<path d="M160 334 Q94 416 80 488 L432 488 Q418 416 352 334 Z" '
+            f'fill="{primary}" stroke="{o}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<circle cx="142" cy="436" r="12" fill="{accent}"/>'
+            f'<circle cx="370" cy="436" r="12" fill="{accent}"/>'
+            f'<circle cx="176" cy="396" r="8" fill="{cream}"/>'
+            f'<circle cx="336" cy="396" r="8" fill="{cream}"/>'
+            f"</g>"
+        )
+    if arch == 2:  # Leafy forest mantle
+        return (
+            f'<g id="cape_back">'
+            f'<path d="M162 334 Q92 414 96 486 Q176 456 256 488 Q336 456 416 486 '
+            f'Q420 414 350 334 Z" fill="{primary}" stroke="{o}" stroke-width="7" '
+            f'stroke-linejoin="round"/>'
+            f'<path d="M150 414 Q190 442 224 416" fill="none" stroke="{light}" stroke-width="7" '
+            f'stroke-linecap="round"/>'
+            f'<path d="M362 414 Q322 442 288 416" fill="none" stroke="{light}" stroke-width="7" '
+            f'stroke-linecap="round"/>'
+            f"</g>"
+        )
+    if arch == 3:  # Rainbow arc ribbon cape
+        return (
+            f'<g id="cape_back">'
+            f'<path d="M160 334 Q90 416 78 488 L434 488 Q422 416 352 334 Z" '
+            f'fill="{primary}" stroke="{o}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<path d="M108 468 Q256 414 404 468" fill="none" stroke="{accent}" stroke-width="12"/>'
+            f'<path d="M122 478 Q256 432 390 478" fill="none" stroke="{light}" stroke-width="8"/>'
+            f"</g>"
+        )
+    if arch == 4:  # Fluffy cloud-trimmed royal cape
+        return (
+            f'<g id="cape_back">'
+            f'<path d="M162 334 Q92 416 82 486 L430 486 Q420 416 350 334 Z" '
+            f'fill="{primary}" stroke="{o}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<circle cx="116" cy="474" r="18" fill="{cream}" stroke="{o}" stroke-width="5"/>'
+            f'<circle cx="156" cy="476" r="18" fill="{cream}" stroke="{o}" stroke-width="5"/>'
+            f'<circle cx="356" cy="476" r="18" fill="{cream}" stroke="{o}" stroke-width="5"/>'
+            f'<circle cx="396" cy="474" r="18" fill="{cream}" stroke="{o}" stroke-width="5"/>'
+            f"</g>"
+        )
+    if arch == 5:  # Feather-wing hero cape
+        return (
+            f'<g id="cape_back">'
+            f'<path d="M242 350 Q140 310 90 388 Q128 456 242 436 Z" '
+            f'fill="{primary}" stroke="{o}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<path d="M270 350 Q372 310 422 388 Q384 456 270 436 Z" '
+            f'fill="{primary}" stroke="{o}" stroke-width="7" stroke-linejoin="round"/>'
+            f"</g>"
+        )
+    if arch == 6:  # Polka-dot cozy picnic cape
+        return (
+            f'<g id="cape_back">'
+            f'<path d="M162 334 Q94 416 82 488 L430 488 Q418 416 350 334 Z" '
+            f'fill="{primary}" stroke="{o}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<circle cx="136" cy="420" r="12" fill="{cream}"/>'
+            f'<circle cx="122" cy="460" r="10" fill="{accent}"/>'
+            f'<circle cx="376" cy="420" r="12" fill="{cream}"/>'
+            f'<circle cx="390" cy="460" r="10" fill="{accent}"/>'
+            f"</g>"
+        )
+    # arch == 7: Aurora wave cape
+    return (
+        f'<g id="cape_back">'
+        f'<path d="M160 334 Q90 416 78 488 L434 488 Q422 416 352 334 Z" '
+        f'fill="{primary}" stroke="{o}" stroke-width="7" stroke-linejoin="round"/>'
+        f'<path d="M114 446 Q186 420 256 446 Q326 472 398 446" fill="none" '
+        f'stroke="{light}" stroke-width="9" stroke-linecap="round"/>'
+        f"</g>"
+    )
+
+
+def _storybook_vehicle(
+    primary: str, light: str, cream: str, accent: str, arch: int
+) -> str:
+    """Build 8 warm-outlined storybook vehicle_frame archetypes."""
+    o = _OUTLINE_DARK
+    if arch == 0:  # Rounded rescue cruiser
+        return (
+            f'<g id="vehicle_frame">'
+            f'<path d="M56 382 L94 468 Q256 502 418 468 L456 382 Q256 414 56 382 Z" '
+            f'fill="{primary}" fill-opacity="0.92" stroke="{o}" stroke-width="7" '
+            f'stroke-linejoin="round"/>'
+            f'<circle cx="136" cy="436" r="15" fill="{accent}" stroke="{o}" stroke-width="4"/>'
+            f'<circle cx="376" cy="436" r="15" fill="{accent}" stroke="{o}" stroke-width="4"/>'
+            f'<ellipse cx="256" cy="444" rx="46" ry="14" fill="{cream}" '
+            f'stroke="{o}" stroke-width="4"/>'
+            f"</g>"
+        )
+    if arch == 1:  # Wooden treehouse airship gondola
+        return (
+            f'<g id="vehicle_frame">'
+            f'<path d="M52 384 Q256 418 460 384 L416 472 Q256 504 96 472 Z" '
+            f'fill="#D99B66" stroke="{o}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<path d="M84 428 Q256 458 428 428" fill="none" stroke="{primary}" stroke-width="10"/>'
+            f'<circle cx="144" cy="446" r="13" fill="{accent}" stroke="{o}" stroke-width="4"/>'
+            f'<circle cx="368" cy="446" r="13" fill="{accent}" stroke="{o}" stroke-width="4"/>'
+            f"</g>"
+        )
+    if arch == 2:  # Puffy cloud-glider basket
+        return (
+            f'<g id="vehicle_frame">'
+            f'<circle cx="110" cy="442" r="36" fill="{cream}" stroke="{o}" stroke-width="6"/>'
+            f'<circle cx="176" cy="454" r="38" fill="{cream}" stroke="{o}" stroke-width="6"/>'
+            f'<circle cx="256" cy="458" r="42" fill="{cream}" stroke="{o}" stroke-width="6"/>'
+            f'<circle cx="336" cy="454" r="38" fill="{cream}" stroke="{o}" stroke-width="6"/>'
+            f'<circle cx="402" cy="442" r="36" fill="{cream}" stroke="{o}" stroke-width="6"/>'
+            f'<path d="M126 422 Q256 450 386 422" fill="none" stroke="{primary}" '
+            f'stroke-width="12" stroke-linecap="round"/>'
+            f"</g>"
+        )
+    if arch == 3:  # Flower-wagon cart with daisy wheels
+        return (
+            f'<g id="vehicle_frame">'
+            f'<rect x="64" y="392" width="384" height="72" rx="28" fill="{primary}" '
+            f'stroke="{o}" stroke-width="7"/>'
+            f'<circle cx="142" cy="458" r="30" fill="{cream}" stroke="{o}" stroke-width="6"/>'
+            f'<circle cx="142" cy="458" r="12" fill="{accent}"/>'
+            f'<circle cx="370" cy="458" r="30" fill="{cream}" stroke="{o}" stroke-width="6"/>'
+            f'<circle cx="370" cy="458" r="12" fill="{accent}"/>'
+            f"</g>"
+        )
+    if arch == 4:  # Bubble-pod hovercraft
+        return (
+            f'<g id="vehicle_frame">'
+            f'<path d="M54 394 Q256 426 458 394 Q450 478 256 488 Q62 478 54 394 Z" '
+            f'fill="{light}" fill-opacity="0.9" stroke="{o}" stroke-width="7"/>'
+            f'<ellipse cx="148" cy="448" rx="34" ry="14" fill="{primary}" '
+            f'stroke="{o}" stroke-width="4"/>'
+            f'<ellipse cx="364" cy="448" rx="34" ry="14" fill="{primary}" '
+            f'stroke="{o}" stroke-width="4"/>'
+            f"</g>"
+        )
+    if arch == 5:  # Star-sled scooter
+        return (
+            f'<g id="vehicle_frame">'
+            f'<path d="M46 400 L102 466 Q256 492 410 466 L466 400 Q256 422 46 400 Z" '
+            f'fill="{primary}" stroke="{o}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<path d="M74 476 Q256 500 438 476" fill="none" stroke="{accent}" '
+            f'stroke-width="10" stroke-linecap="round"/>'
+            f"</g>"
+        )
+    if arch == 6:  # Crescent moon boat
+        return (
+            f'<g id="vehicle_frame">'
+            f'<path d="M56 380 Q138 492 256 492 Q374 492 456 380 Q356 444 256 444 '
+            f'Q156 444 56 380 Z" fill="{accent}" stroke="{o}" stroke-width="7" '
+            f'stroke-linejoin="round"/>'
+            f'<circle cx="256" cy="466" r="12" fill="{cream}" stroke="{o}" stroke-width="4"/>'
+            f"</g>"
+        )
+    # arch == 7: Cozy storybook train cab
+    return (
+        f'<g id="vehicle_frame">'
+        f'<rect x="64" y="388" width="384" height="82" rx="26" fill="{primary}" '
+        f'stroke="{o}" stroke-width="7"/>'
+        f'<rect x="116" y="408" width="280" height="22" rx="10" fill="{cream}" '
+        f'stroke="{o}" stroke-width="4"/>'
+        f'<circle cx="144" cy="468" r="22" fill="{o}"/>'
+        f'<circle cx="368" cy="468" r="22" fill="{o}"/>'
+        f"</g>"
+    )
+
+
+def _storybook_badge(
+    part_id: str, primary: str, light: str, cream: str, accent: str, arch: int
+) -> str:
+    """Build 8 warm-outlined storybook chest_badge archetypes + 2 bespoke badges."""
+    o = _OUTLINE_DARK
+    if part_id == "badge_plush_heart":
+        return (
+            f'<g id="chest_badge">'
+            f'<path d="M256 438 C206 408 202 368 230 358 C244 352 256 368 256 374 '
+            f'C256 368 268 352 282 358 C310 368 306 408 256 438 Z" '
+            f'fill="#FF8FAB" stroke="{o}" stroke-width="6" stroke-linejoin="round"/>'
+            f'<ellipse cx="236" cy="378" rx="9" ry="5" transform="rotate(-24 236 378)" '
+            f'fill="#FFFFFF" opacity="0.75"/>'
+            f"</g>"
+        )
+    if part_id == "badge_animal_friend":
+        return (
+            f'<g id="chest_badge">'
+            f'<circle cx="256" cy="402" r="36" fill="#FDE68A" stroke="{o}" stroke-width="6"/>'
+            f'<ellipse cx="256" cy="410" rx="14" ry="11" fill="#FF8FAB" stroke="{o}" '
+            f'stroke-width="3.5"/>'
+            f'<circle cx="238" cy="390" r="6" fill="#FF8FAB" stroke="{o}" stroke-width="3"/>'
+            f'<circle cx="256" cy="384" r="6" fill="#FF8FAB" stroke="{o}" stroke-width="3"/>'
+            f'<circle cx="274" cy="390" r="6" fill="#FF8FAB" stroke="{o}" stroke-width="3"/>'
+            f"</g>"
+        )
+    if arch == 0:  # Chubby star medallion
+        return (
+            f'<g id="chest_badge">'
+            f'<circle cx="256" cy="404" r="32" fill="{primary}" stroke="{o}" stroke-width="6"/>'
+            f'<polygon points="256,380 264,397 282,399 268,410 272,428 256,419 '
+            f'240,428 244,410 230,399 248,397" fill="{cream}" stroke="{o}" stroke-width="3.5"/>'
+            f"</g>"
+        )
+    if arch == 1:  # Fluffy heart brooch
+        return (
+            f'<g id="chest_badge">'
+            f'<path d="M256 432 C214 406 212 374 234 366 C246 360 256 374 256 378 '
+            f'C256 374 266 360 278 366 C300 374 298 406 256 432 Z" '
+            f'fill="{primary}" stroke="{o}" stroke-width="6"/>'
+            f'<circle cx="240" cy="382" r="5" fill="#FFFFFF" opacity="0.8"/>'
+            f"</g>"
+        )
+    if arch == 2:  # Cute paw pin
+        return (
+            f'<g id="chest_badge">'
+            f'<circle cx="256" cy="404" r="32" fill="{light}" stroke="{o}" stroke-width="6"/>'
+            f'<ellipse cx="256" cy="412" rx="12" ry="9" fill="{primary}"/>'
+            f'<circle cx="241" cy="395" r="5" fill="{primary}"/>'
+            f'<circle cx="256" cy="390" r="5" fill="{primary}"/>'
+            f'<circle cx="271" cy="395" r="5" fill="{primary}"/>'
+            f"</g>"
+        )
+    if arch == 3:  # Rounded shield crest
+        return (
+            f'<g id="chest_badge">'
+            f'<path d="M226 374 L286 374 L282 412 L256 434 L230 412 Z" '
+            f'fill="{primary}" stroke="{o}" stroke-width="6" stroke-linejoin="round"/>'
+            f'<circle cx="256" cy="402" r="12" fill="{accent}" stroke="{o}" stroke-width="3"/>'
+            f"</g>"
+        )
+    if arch == 4:  # Five-petal daisy pin
+        return (
+            f'<g id="chest_badge">'
+            f'<circle cx="256" cy="380" r="14" fill="{light}" stroke="{o}" stroke-width="4"/>'
+            f'<circle cx="278" cy="398" r="14" fill="{light}" stroke="{o}" stroke-width="4"/>'
+            f'<circle cx="270" cy="422" r="14" fill="{light}" stroke="{o}" stroke-width="4"/>'
+            f'<circle cx="242" cy="422" r="14" fill="{light}" stroke="{o}" stroke-width="4"/>'
+            f'<circle cx="234" cy="398" r="14" fill="{light}" stroke="{o}" stroke-width="4"/>'
+            f'<circle cx="256" cy="402" r="13" fill="{accent}" stroke="{o}" stroke-width="4"/>'
+            f"</g>"
+        )
+    if arch == 5:  # Crescent moon charm
+        return (
+            f'<g id="chest_badge">'
+            f'<circle cx="256" cy="404" r="32" fill="{primary}" stroke="{o}" stroke-width="6"/>'
+            f'<path d="M264 382 A20 20 0 1 0 274 420 A14 14 0 1 1 264 382 Z" '
+            f'fill="{accent}" stroke="{o}" stroke-width="3"/>'
+            f"</g>"
+        )
+    if arch == 6:  # Four-leaf clover lucky pin
+        return (
+            f'<g id="chest_badge">'
+            f'<circle cx="242" cy="390" r="14" fill="{primary}" stroke="{o}" stroke-width="5"/>'
+            f'<circle cx="270" cy="390" r="14" fill="{primary}" stroke="{o}" stroke-width="5"/>'
+            f'<circle cx="242" cy="416" r="14" fill="{primary}" stroke="{o}" stroke-width="5"/>'
+            f'<circle cx="270" cy="416" r="14" fill="{primary}" stroke="{o}" stroke-width="5"/>'
+            f'<circle cx="256" cy="403" r="8" fill="{accent}" stroke="{o}" stroke-width="3"/>'
+            f"</g>"
+        )
+    # arch == 7: Pastel ribbon bow brooch
+    return (
+        f'<g id="chest_badge">'
+        f'<path d="M256 404 L218 384 Q212 404 218 424 Z" fill="{primary}" '
+        f'stroke="{o}" stroke-width="5" stroke-linejoin="round"/>'
+        f'<path d="M256 404 L294 384 Q300 404 294 424 Z" fill="{primary}" '
+        f'stroke="{o}" stroke-width="5" stroke-linejoin="round"/>'
+        f'<circle cx="256" cy="404" r="11" fill="{accent}" stroke="{o}" stroke-width="4"/>'
+        f"</g>"
+    )
+
+
+def _storybook_hand_prop(
+    part_id: str, primary: str, light: str, cream: str, accent: str, arch: int
+) -> str:
+    """Build 10 bespoke cute hand props + 8 fallback archetypes aligned at paw (340, 360)."""
+    o = _OUTLINE_DARK
+    bespoke: dict[str, str] = {
+        "prop_bubble_wand": (
+            f'<g id="hand_prop">'
+            f'<line x1="340" y1="362" x2="394" y2="274" stroke="{o}" stroke-width="10" '
+            f'stroke-linecap="round"/>'
+            f'<line x1="340" y1="362" x2="394" y2="274" stroke="#F472B6" stroke-width="5" '
+            f'stroke-linecap="round"/>'
+            f'<circle cx="404" cy="256" r="24" fill="#E0F2FE" fill-opacity="0.7" '
+            f'stroke="{o}" stroke-width="6"/>'
+            f'<circle cx="404" cy="256" r="14" fill="none" stroke="#38BDF8" stroke-width="4"/>'
+            f'<circle cx="440" cy="212" r="16" fill="#E0F2FE" fill-opacity="0.75" '
+            f'stroke="#7DD3FC" stroke-width="4"/>'
+            f'<circle cx="384" cy="204" r="11" fill="#FCE7F3" fill-opacity="0.8" '
+            f'stroke="#F9A8D4" stroke-width="3.5"/>'
+            f"</g>"
+        ),
+        "prop_star_wand": (
+            f'<g id="hand_prop">'
+            f'<line x1="336" y1="368" x2="404" y2="262" stroke="{o}" stroke-width="11" '
+            f'stroke-linecap="round"/>'
+            f'<line x1="336" y1="368" x2="404" y2="262" stroke="#FBBF24" stroke-width="5" '
+            f'stroke-linecap="round"/>'
+            f'<polygon points="410,218 422,244 450,247 429,266 435,294 410,280 '
+            f'385,294 391,266 370,247 398,244" fill="#FDE047" stroke="{o}" '
+            f'stroke-width="6" stroke-linejoin="round"/>'
+            f'<circle cx="410" cy="260" r="10" fill="#FFFBEB"/>'
+            f"</g>"
+        ),
+        "prop_bamboo_twig": (
+            f'<g id="hand_prop">'
+            f'<path d="M336 374 Q368 312 406 238" fill="none" stroke="{o}" stroke-width="12" '
+            f'stroke-linecap="round"/>'
+            f'<path d="M336 374 Q368 312 406 238" fill="none" stroke="#4ADE80" stroke-width="7" '
+            f'stroke-linecap="round"/>'
+            f'<path d="M388 268 Q436 244 446 266 Q418 286 388 268 Z" fill="#86EFAC" '
+            f'stroke="{o}" stroke-width="5" stroke-linejoin="round"/>'
+            f'<path d="M372 296 Q328 270 338 248 Q370 264 372 296 Z" fill="#86EFAC" '
+            f'stroke="{o}" stroke-width="5" stroke-linejoin="round"/>'
+            f'<path d="M404 238 Q424 196 444 214 Q430 242 404 238 Z" fill="#4ADE80" '
+            f'stroke="{o}" stroke-width="5" stroke-linejoin="round"/>'
+            f"</g>"
+        ),
+        "prop_ice_cream": (
+            f'<g id="hand_prop">'
+            f'<polygon points="338,348 394,300 416,326 352,374" fill="#FCD34D" '
+            f'stroke="{o}" stroke-width="6" stroke-linejoin="round"/>'
+            f'<circle cx="394" cy="290" r="28" fill="#FFFDF7" stroke="{o}" stroke-width="6"/>'
+            f'<circle cx="412" cy="264" r="28" fill="#FF9EBB" stroke="{o}" stroke-width="6"/>'
+            f'<circle cx="418" cy="234" r="9" fill="#FB7185" stroke="{o}" stroke-width="4"/>'
+            f"</g>"
+        ),
+        "prop_honey_jar": (
+            f'<g id="hand_prop">'
+            f'<rect x="332" y="294" width="76" height="78" rx="26" fill="#FDE047" '
+            f'stroke="{o}" stroke-width="6"/>'
+            f'<rect x="342" y="276" width="56" height="20" rx="8" fill="#FB923C" '
+            f'stroke="{o}" stroke-width="5"/>'
+            f'<path d="M344 316 Q370 334 396 316" fill="none" stroke="#FFFBEB" stroke-width="8" '
+            f'stroke-linecap="round"/>'
+            f'<circle cx="370" cy="342" r="10" fill="#FFFDF7" stroke="{o}" stroke-width="3"/>'
+            f"</g>"
+        ),
+        "prop_cloud_balloon": (
+            f'<g id="hand_prop">'
+            f'<path d="M342 364 Q366 320 392 284" fill="none" stroke="{o}" stroke-width="5" '
+            f'stroke-linecap="round"/>'
+            f'<circle cx="384" cy="248" r="28" fill="#BAE6FD" stroke="{o}" stroke-width="6"/>'
+            f'<circle cx="422" cy="248" r="28" fill="#BAE6FD" stroke="{o}" stroke-width="6"/>'
+            f'<circle cx="404" cy="224" r="32" fill="#E0F2FE" stroke="{o}" stroke-width="6"/>'
+            f'<ellipse cx="404" cy="248" rx="34" ry="18" fill="#E0F2FE"/>'
+            f'<ellipse cx="386" cy="252" rx="7" ry="4" fill="#FDA4AF"/>'
+            f'<ellipse cx="422" cy="252" rx="7" ry="4" fill="#FDA4AF"/>'
+            f"</g>"
+        ),
+        "prop_lantern_warm": (
+            f'<g id="hand_prop">'
+            f'<path d="M338 358 L382 286" stroke="{o}" stroke-width="8" stroke-linecap="round"/>'
+            f'<line x1="382" y1="286" x2="382" y2="306" stroke="{o}" stroke-width="5"/>'
+            f'<rect x="356" y="306" width="52" height="58" rx="18" fill="#FEF08A" '
+            f'stroke="{o}" stroke-width="6"/>'
+            f'<rect x="364" y="300" width="36" height="12" rx="5" fill="#FB923C" '
+            f'stroke="{o}" stroke-width="4"/>'
+            f'<circle cx="382" cy="336" r="14" fill="#FFFBEB"/>'
+            f"</g>"
+        ),
+        "prop_pinwheel_spring": (
+            f'<g id="hand_prop">'
+            f'<line x1="340" y1="364" x2="394" y2="268" stroke="{o}" stroke-width="9" '
+            f'stroke-linecap="round"/>'
+            f'<path d="M394 268 L366 232 Q398 220 404 256 Z" fill="#FF9EBB" '
+            f'stroke="{o}" stroke-width="5" stroke-linejoin="round"/>'
+            f'<path d="M394 268 L430 238 Q442 270 406 276 Z" fill="#FDE047" '
+            f'stroke="{o}" stroke-width="5" stroke-linejoin="round"/>'
+            f'<path d="M394 268 L424 304 Q392 316 386 280 Z" fill="#7DD3FC" '
+            f'stroke="{o}" stroke-width="5" stroke-linejoin="round"/>'
+            f'<path d="M394 268 L358 296 Q346 264 382 258 Z" fill="#86EFAC" '
+            f'stroke="{o}" stroke-width="5" stroke-linejoin="round"/>'
+            f'<circle cx="394" cy="268" r="10" fill="#FFFDF7" stroke="{o}" stroke-width="4"/>'
+            f"</g>"
+        ),
+        "prop_flower_bouquet": (
+            f'<g id="hand_prop">'
+            f'<polygon points="342,374 374,314 414,334 366,386" fill="#FBCFE8" '
+            f'stroke="{o}" stroke-width="6" stroke-linejoin="round"/>'
+            f'<circle cx="378" cy="292" r="22" fill="#FDE047" stroke="{o}" stroke-width="5"/>'
+            f'<circle cx="378" cy="292" r="10" fill="#92400E"/>'
+            f'<circle cx="412" cy="304" r="20" fill="#FCD34D" stroke="{o}" stroke-width="5"/>'
+            f'<circle cx="412" cy="304" r="9" fill="#92400E"/>'
+            f'<circle cx="398" cy="272" r="18" fill="#FF9EBB" stroke="{o}" stroke-width="5"/>'
+            f'<circle cx="398" cy="272" r="7" fill="#FEF08A"/>'
+            f"</g>"
+        ),
+        "prop_butterfly_wand": (
+            f'<g id="hand_prop">'
+            f'<line x1="338" y1="366" x2="396" y2="270" stroke="{o}" stroke-width="10" '
+            f'stroke-linecap="round"/>'
+            f'<line x1="338" y1="366" x2="396" y2="270" stroke="#C4B5FD" stroke-width="5" '
+            f'stroke-linecap="round"/>'
+            f'<ellipse cx="376" cy="248" rx="26" ry="20" transform="rotate(-24 376 248)" '
+            f'fill="#F9A8D4" stroke="{o}" stroke-width="5"/>'
+            f'<ellipse cx="422" cy="248" rx="26" ry="20" transform="rotate(24 422 248)" '
+            f'fill="#7DD3FC" stroke="{o}" stroke-width="5"/>'
+            f'<ellipse cx="399" cy="256" rx="8" ry="20" fill="#FDE047" '
+            f'stroke="{o}" stroke-width="4"/>'
+            f"</g>"
+        ),
+    }
+    if part_id in bespoke:
+        return bespoke[part_id]
+
+    if arch == 0:  # Star sparkle wand
+        return (
+            f'<g id="hand_prop">'
+            f'<line x1="338" y1="366" x2="396" y2="266" stroke="{o}" stroke-width="10" '
+            f'stroke-linecap="round"/>'
+            f'<polygon points="402,226 412,248 436,251 418,267 423,290 402,278 '
+            f'381,290 386,267 368,251 392,248" fill="{accent}" stroke="{o}" '
+            f'stroke-width="5" stroke-linejoin="round"/>'
+            f"</g>"
+        )
+    if arch == 1:  # Heart balloon
+        return (
+            f'<g id="hand_prop">'
+            f'<path d="M342 364 Q366 322 390 286" fill="none" stroke="{o}" stroke-width="5"/>'
+            f'<path d="M394 290 C360 268 356 238 374 228 C384 222 394 234 394 238 '
+            f'C394 234 404 222 414 228 C432 238 428 268 394 290 Z" '
+            f'fill="{primary}" stroke="{o}" stroke-width="6"/>'
+            f"</g>"
+        )
+    if arch == 2:  # Swirl lollipop
+        return (
+            f'<g id="hand_prop">'
+            f'<line x1="340" y1="366" x2="392" y2="274" stroke="{o}" stroke-width="9" '
+            f'stroke-linecap="round"/>'
+            f'<circle cx="400" cy="252" r="30" fill="{primary}" stroke="{o}" stroke-width="6"/>'
+            f'<path d="M400 252 m-14 0 a 14 14 0 1 0 28 0 a 10 10 0 1 0 -20 0" '
+            f'fill="none" stroke="{cream}" stroke-width="6" stroke-linecap="round"/>'
+            f"</g>"
+        )
+    if arch == 3:  # Tiny cozy picture book
+        return (
+            f'<g id="hand_prop">'
+            f'<rect x="336" y="294" width="68" height="72" rx="12" fill="{primary}" '
+            f'stroke="{o}" stroke-width="6"/>'
+            f'<rect x="352" y="310" width="38" height="22" rx="5" fill="{cream}" '
+            f'stroke="{o}" stroke-width="3"/>'
+            f"</g>"
+        )
+    if arch == 4:  # Potted sprout
+        return (
+            f'<g id="hand_prop">'
+            f'<polygon points="344,328 402,328 394,372 352,372" fill="#D99B66" '
+            f'stroke="{o}" stroke-width="5" stroke-linejoin="round"/>'
+            f'<line x1="373" y1="328" x2="373" y2="294" stroke="{o}" stroke-width="5"/>'
+            f'<ellipse cx="356" cy="290" rx="16" ry="10" transform="rotate(-24 356 290)" '
+            f'fill="#86EFAC" stroke="{o}" stroke-width="4"/>'
+            f'<ellipse cx="390" cy="290" rx="16" ry="10" transform="rotate(24 390 290)" '
+            f'fill="#86EFAC" stroke="{o}" stroke-width="4"/>'
+            f"</g>"
+        )
+    if arch == 5:  # Musical bell chime
+        return (
+            f'<g id="hand_prop">'
+            f'<line x1="340" y1="366" x2="382" y2="294" stroke="{o}" stroke-width="9" '
+            f'stroke-linecap="round"/>'
+            f'<path d="M360 296 Q364 252 390 252 Q416 252 420 296 Z" fill="{accent}" '
+            f'stroke="{o}" stroke-width="5" stroke-linejoin="round"/>'
+            f'<circle cx="390" cy="304" r="7" fill="{primary}" stroke="{o}" stroke-width="3"/>'
+            f"</g>"
+        )
+    if arch == 6:  # Pastel pennant flag
+        return (
+            f'<g id="hand_prop">'
+            f'<line x1="340" y1="372" x2="380" y2="246" stroke="{o}" stroke-width="8" '
+            f'stroke-linecap="round"/>'
+            f'<polygon points="380,248 446,272 372,298" fill="{primary}" stroke="{o}" '
+            f'stroke-width="5" stroke-linejoin="round"/>'
+            f'<circle cx="398" cy="272" r="8" fill="{accent}"/>'
+            f"</g>"
+        )
+    # arch == 7: Round pastel balloon
+    return (
+        f'<g id="hand_prop">'
+        f'<path d="M342 364 Q366 322 390 286" fill="none" stroke="{o}" stroke-width="5"/>'
+        f'<circle cx="398" cy="252" r="32" fill="{primary}" stroke="{o}" stroke-width="6"/>'
+        f'<ellipse cx="386" cy="238" rx="10" ry="6" transform="rotate(-24 386 238)" '
+        f'fill="{cream}" opacity="0.75"/>'
+        f"</g>"
+    )
+
+
+def _storybook_scene_bg(
+    part_id: str, primary: str, light: str, cream: str, accent: str, arch: int
+) -> str:
+    """Build 8 dreamy pastel rounded scene_bg backdrops."""
+    o = _OUTLINE_SOFT
+    bespoke: dict[str, str] = {
+        "bg_bamboo_forest": (
+            f'<g id="scene_bg">'
+            f'<rect width="512" height="512" rx="40" fill="#ECFDF5"/>'
+            f'<circle cx="256" cy="220" r="170" fill="#D1FAE5" opacity="0.7"/>'
+            f'<rect x="46" y="34" width="24" height="444" rx="12" fill="#86EFAC" '
+            f'stroke="{o}" stroke-width="4"/>'
+            f'<rect x="442" y="34" width="24" height="444" rx="12" fill="#86EFAC" '
+            f'stroke="{o}" stroke-width="4"/>'
+            f'<path d="M0 400 Q160 350 320 390 Q420 415 512 380 L512 512 L0 512 Z" '
+            f'fill="#A7F3D0" opacity="0.8"/>'
+            f'<path d="M70 112 Q118 90 124 118 Q94 134 70 112 Z" fill="#4ADE80"/>'
+            f'<path d="M442 132 Q394 110 388 138 Q418 154 442 132 Z" fill="#4ADE80"/>'
+            f"</g>"
+        ),
+        "bg_snowfield_sparkle": (
+            '<g id="scene_bg">'
+            '<rect width="512" height="512" rx="40" fill="#E0F2FE"/>'
+            '<path d="M0 370 Q160 320 320 365 Q420 392 512 355 L512 512 L0 512 Z" '
+            'fill="#FFFFFF"/>'
+            '<circle cx="98" cy="116" r="8" fill="#FFFFFF"/>'
+            '<circle cx="412" cy="96" r="10" fill="#FFFFFF"/>'
+            '<circle cx="378" cy="184" r="6" fill="#BAE6FD"/>'
+            '<circle cx="136" cy="210" r="7" fill="#FFFFFF"/>'
+            "</g>"
+        ),
+        "bg_aurora_night": (
+            '<g id="scene_bg">'
+            '<rect width="512" height="512" rx="40" fill="#312E81"/>'
+            '<path d="M0 156 Q160 88 300 162 Q410 218 512 130 L512 246 '
+            'Q390 300 256 238 Q130 184 0 246 Z" fill="#5EEAD4" opacity="0.45"/>'
+            '<path d="M0 210 Q180 152 340 220 Q430 252 512 192 L512 288 '
+            'Q370 324 236 270 Q120 228 0 278 Z" fill="#C4B5FD" opacity="0.42"/>'
+            '<circle cx="92" cy="84" r="6" fill="#FEF08A"/>'
+            '<circle cx="420" cy="78" r="8" fill="#FEF08A"/>'
+            '<circle cx="370" cy="144" r="5" fill="#FFFFFF"/>'
+            "</g>"
+        ),
+        "bg_treehouse_picnic": (
+            f'<g id="scene_bg">'
+            f'<rect width="512" height="512" rx="40" fill="#FFF7EB"/>'
+            f'<circle cx="418" cy="92" r="40" fill="#FDE047"/>'
+            f'<path d="M0 364 Q160 322 330 364 Q428 388 512 356 L512 512 L0 512 Z" '
+            f'fill="#BBF7D0"/>'
+            f'<rect x="76" y="408" width="360" height="72" rx="22" fill="#FECDD3" '
+            f'stroke="{o}" stroke-width="4" opacity="0.85"/>'
+            f"</g>"
+        ),
+        "bg_rainbow_clouds": (
+            '<g id="scene_bg">'
+            '<rect width="512" height="512" rx="40" fill="#EBF6FF"/>'
+            '<path d="M40 310 A216 216 0 0 1 472 310" fill="none" stroke="#FCA5A5" '
+            'stroke-width="20" opacity="0.55"/>'
+            '<path d="M62 310 A194 194 0 0 1 450 310" fill="none" stroke="#FDE047" '
+            'stroke-width="20" opacity="0.6"/>'
+            '<path d="M84 310 A172 172 0 0 1 428 310" fill="none" stroke="#86EFAC" '
+            'stroke-width="20" opacity="0.55"/>'
+            '<circle cx="98" cy="396" r="44" fill="#FFFFFF"/>'
+            '<circle cx="144" cy="404" r="36" fill="#FFFFFF"/>'
+            '<circle cx="372" cy="404" r="36" fill="#FFFFFF"/>'
+            '<circle cx="416" cy="396" r="44" fill="#FFFFFF"/>'
+            "</g>"
+        ),
+        "bg_cherry_garden": (
+            '<g id="scene_bg">'
+            '<rect width="512" height="512" rx="40" fill="#FFF1F2"/>'
+            '<circle cx="96" cy="96" r="56" fill="#FBCFE8" opacity="0.75"/>'
+            '<circle cx="416" cy="108" r="52" fill="#FBCFE8" opacity="0.75"/>'
+            '<path d="M0 392 Q170 350 340 392 Q435 414 512 384 L512 512 L0 512 Z" '
+            'fill="#DCFCE7"/>'
+            '<circle cx="128" cy="212" r="7" fill="#F9A8D4"/>'
+            '<circle cx="386" cy="236" r="7" fill="#F9A8D4"/>'
+            "</g>"
+        ),
+        "bg_beach_sunset": (
+            '<g id="scene_bg">'
+            '<rect width="512" height="512" rx="40" fill="#FFEDD5"/>'
+            '<circle cx="256" cy="240" r="108" fill="#FDE047" opacity="0.7"/>'
+            '<rect x="0" y="348" width="512" height="68" fill="#7DD3FC" opacity="0.75"/>'
+            '<path d="M0 404 Q160 382 320 406 Q420 420 512 396 L512 512 L0 512 Z" '
+            'fill="#FDE68A"/>'
+            "</g>"
+        ),
+        "bg_starry_meadow": (
+            '<g id="scene_bg">'
+            '<rect width="512" height="512" rx="40" fill="#EEF2FF"/>'
+            '<circle cx="408" cy="96" r="34" fill="#FEF08A"/>'
+            '<path d="M0 374 Q160 330 330 374 Q430 398 512 366 L512 512 L0 512 Z" '
+            'fill="#A7F3D0"/>'
+            '<circle cx="96" cy="128" r="6" fill="#FDE047"/>'
+            '<circle cx="164" cy="78" r="5" fill="#FDE047"/>'
+            '<circle cx="330" cy="110" r="6" fill="#FDE047"/>'
             "</g>"
         ),
     }
-    if part_id in layers:
-        body = layers[part_id]
+    if part_id in bespoke:
+        return bespoke[part_id]
+    if arch == 0:
+        return bespoke["bg_rainbow_clouds"]
+    if arch == 1:
+        return bespoke["bg_treehouse_picnic"]
+    if arch == 2:
+        return bespoke["bg_cherry_garden"]
+    if arch == 3:
+        return bespoke["bg_starry_meadow"]
+    if arch == 4:
+        return bespoke["bg_snowfield_sparkle"]
+    if arch == 5:
+        return bespoke["bg_bamboo_forest"]
+    if arch == 6:
+        return bespoke["bg_beach_sunset"]
+    return (
+        f'<g id="scene_bg">'
+        f'<rect width="512" height="512" rx="40" fill="{light}"/>'
+        f'<circle cx="256" cy="240" r="168" fill="{cream}" opacity="0.8"/>'
+        f'<path d="M0 390 Q170 340 340 388 Q430 412 512 378 L512 512 L0 512 Z" '
+        f'fill="{primary}" opacity="0.32"/>'
+        f'<circle cx="104" cy="108" r="10" fill="{accent}" opacity="0.65"/>'
+        f'<circle cx="410" cy="124" r="8" fill="{accent}" opacity="0.65"/>'
+        f"</g>"
+    )
+
+
+def _storybook_pet(
+    part_id: str, primary: str, light: str, cream: str, accent: str, arch: int
+) -> str:
+    """Build 2 bespoke cute pets (pet_bunny_cloud, pet_fox_star) + 8 fallback pets."""
+    o = _OUTLINE_DARK
+    if part_id == "pet_bunny_cloud":
+        return (
+            f'<g id="pet_companion">'
+            f'<ellipse cx="196" cy="134" rx="34" ry="84" transform="rotate(-12 196 134)" '
+            f'fill="#FFFDF7" stroke="{o}" stroke-width="8"/>'
+            f'<ellipse cx="198" cy="140" rx="16" ry="52" transform="rotate(-12 198 140)" '
+            f'fill="#FBCFE8"/>'
+            f'<ellipse cx="316" cy="134" rx="34" ry="84" transform="rotate(12 316 134)" '
+            f'fill="#FFFDF7" stroke="{o}" stroke-width="8"/>'
+            f'<ellipse cx="314" cy="140" rx="16" ry="52" transform="rotate(12 314 140)" '
+            f'fill="#FBCFE8"/>'
+            f'<ellipse cx="256" cy="362" rx="108" ry="88" fill="#FFFDF7" '
+            f'stroke="{o}" stroke-width="8"/>'
+            f'<ellipse cx="256" cy="244" rx="116" ry="96" fill="#FFFDF7" '
+            f'stroke="{o}" stroke-width="8"/>'
+            f'<circle cx="212" cy="238" r="15" fill="{o}"/>'
+            f'<circle cx="207" cy="232" r="5" fill="#FFFFFF"/>'
+            f'<circle cx="300" cy="238" r="15" fill="{o}"/>'
+            f'<circle cx="295" cy="232" r="5" fill="#FFFFFF"/>'
+            f'<ellipse cx="176" cy="264" rx="20" ry="11" fill="#FDA4AF" opacity="0.72"/>'
+            f'<ellipse cx="336" cy="264" rx="20" ry="11" fill="#FDA4AF" opacity="0.72"/>'
+            f'<ellipse cx="256" cy="256" rx="10" ry="7" fill="#FB7185"/>'
+            f'<path d="M238 272 Q247 282 256 270 Q265 282 274 272" fill="none" '
+            f'stroke="{o}" stroke-width="5" stroke-linecap="round"/>'
+            f'<circle cx="256" cy="348" r="22" fill="#BAE6FD" stroke="{o}" stroke-width="5"/>'
+            f"</g>"
+        )
+    if part_id == "pet_fox_star":
+        return (
+            f'<g id="pet_companion">'
+            f'<path d="M332 418 Q438 400 444 306 Q436 250 388 264 Q366 328 318 368 Z" '
+            f'fill="#FB923C" stroke="{o}" stroke-width="8" stroke-linejoin="round"/>'
+            f'<path d="M402 268 Q438 266 440 302 Q414 316 392 296 Z" fill="#FFFDF7"/>'
+            f'<path d="M148 214 L132 98 L224 156 Z" fill="#FB923C" stroke="{o}" '
+            f'stroke-width="8" stroke-linejoin="round"/>'
+            f'<path d="M154 192 L146 122 L204 158 Z" fill="#FEF3C7"/>'
+            f'<path d="M364 214 L380 98 L288 156 Z" fill="#FB923C" stroke="{o}" '
+            f'stroke-width="8" stroke-linejoin="round"/>'
+            f'<path d="M358 192 L366 122 L308 158 Z" fill="#FEF3C7"/>'
+            f'<ellipse cx="256" cy="368" rx="96" ry="82" fill="#FB923C" '
+            f'stroke="{o}" stroke-width="8"/>'
+            f'<ellipse cx="256" cy="378" rx="54" ry="56" fill="#FFFDF7"/>'
+            f'<ellipse cx="256" cy="244" rx="116" ry="96" fill="#FB923C" '
+            f'stroke="{o}" stroke-width="8"/>'
+            f'<path d="M146 256 Q196 244 256 294 Q316 244 366 256 Q344 334 256 334 '
+            f'Q168 334 146 256 Z" fill="#FFFDF7"/>'
+            f'<circle cx="212" cy="236" r="14" fill="{o}"/>'
+            f'<circle cx="207" cy="231" r="4.5" fill="#FFFFFF"/>'
+            f'<circle cx="300" cy="236" r="14" fill="{o}"/>'
+            f'<circle cx="295" cy="231" r="4.5" fill="#FFFFFF"/>'
+            f'<ellipse cx="256" cy="264" rx="11" ry="8" fill="{o}"/>'
+            f'<polygon points="256,356 263,371 280,373 267,384 271,400 256,392 '
+            f'241,400 245,384 232,373 249,371" fill="#FDE047" stroke="{o}" stroke-width="4"/>'
+            f"</g>"
+        )
+    ear_styles = (
+        f'<circle cx="170" cy="148" r="36" fill="{primary}" stroke="{o}" stroke-width="8"/>'
+        f'<circle cx="342" cy="148" r="36" fill="{primary}" stroke="{o}" stroke-width="8"/>',
+        f'<path d="M150 202 L140 104 L218 156 Z" fill="{primary}" stroke="{o}" stroke-width="8" '
+        f'stroke-linejoin="round"/>'
+        f'<path d="M362 202 L372 104 L294 156 Z" fill="{primary}" stroke="{o}" stroke-width="8" '
+        f'stroke-linejoin="round"/>',
+        f'<ellipse cx="144" cy="236" rx="28" ry="58" transform="rotate(14 144 236)" '
+        f'fill="{primary}" stroke="{o}" stroke-width="8"/>'
+        f'<ellipse cx="368" cy="236" rx="28" ry="58" transform="rotate(-14 368 236)" '
+        f'fill="{primary}" stroke="{o}" stroke-width="8"/>',
+        f'<circle cx="204" cy="146" r="32" fill="{light}" stroke="{o}" stroke-width="8"/>'
+        f'<circle cx="308" cy="146" r="32" fill="{light}" stroke="{o}" stroke-width="8"/>',
+    )
+    ears = ear_styles[arch % len(ear_styles)]
+    cheek = (
+        '<ellipse cx="174" cy="264" rx="18" ry="10" fill="#FDA4AF" opacity="0.72"/>'
+        '<ellipse cx="338" cy="264" rx="18" ry="10" fill="#FDA4AF" opacity="0.72"/>'
+    )
+    belly = (
+        f'<circle cx="256" cy="364" r="24" fill="{accent}" stroke="{o}" stroke-width="4"/>'
+        if arch >= 4
+        else f'<ellipse cx="256" cy="376" rx="54" ry="52" fill="{cream}"/>'
+    )
+    return (
+        f'<g id="pet_companion">'
+        f"{ears}"
+        f'<ellipse cx="256" cy="364" rx="96" ry="82" fill="{primary}" '
+        f'stroke="{o}" stroke-width="8"/>'
+        f"{belly}"
+        f'<ellipse cx="256" cy="244" rx="112" ry="94" fill="{primary}" '
+        f'stroke="{o}" stroke-width="8"/>'
+        f"{cheek}"
+        f'<circle cx="214" cy="236" r="14" fill="{o}"/>'
+        f'<circle cx="210" cy="231" r="4.5" fill="#FFFFFF"/>'
+        f'<circle cx="298" cy="236" r="14" fill="{o}"/>'
+        f'<circle cx="294" cy="231" r="4.5" fill="#FFFFFF"/>'
+        f'<ellipse cx="256" cy="258" rx="11" ry="8" fill="{o}"/>'
+        f"</g>"
+    )
+
+
+def _part_svg(part_id: str, layer: str | None = None) -> str:
+    """Return a 512x512 transparent storybook paper-doll layer SVG."""
+    primary, light, cream, accent, arch = _storybook_palette(part_id)
+    gid = hashlib.sha256(part_id.encode("utf-8")).hexdigest()[:8]
+    eff_layer = (layer or "").strip()
+
+    if part_id.startswith("hood_") or eff_layer == "headgear":
+        body = _storybook_headgear(part_id, primary, light, cream, accent, arch)
+    elif eff_layer == "eyewear":
+        body = _storybook_eyewear(primary, light, cream, accent, arch)
+    elif eff_layer == "uniform_body":
+        body = _storybook_uniform(primary, light, cream, accent, arch)
+    elif eff_layer == "cape_back":
+        body = _storybook_cape(part_id, primary, light, cream, accent, arch)
+    elif eff_layer == "vehicle_frame":
+        body = _storybook_vehicle(primary, light, cream, accent, arch)
+    elif eff_layer == "hand_prop":
+        body = _storybook_hand_prop(part_id, primary, light, cream, accent, arch)
+    elif eff_layer == "scene_bg":
+        body = _storybook_scene_bg(part_id, primary, light, cream, accent, arch)
+    elif eff_layer == "pet_companion":
+        body = _storybook_pet(part_id, primary, light, cream, accent, arch)
     else:
-        if "_eng_" in part_id:
-            palette = [
-                ("#0D9488", "#99F6E4", "#FDE047"),
-                ("#14B8A6", "#CCFBF1", "#FB7185"),
-                ("#0284C7", "#BAE6FD", "#FACC15"),
-                ("#F97316", "#FED7AA", "#5EEAD4"),
-                ("#0F766E", "#5EEAD4", "#FEF08A"),
-                ("#EC4899", "#FBCFE8", "#5EEAD4"),
-            ]
-        elif "_zh_" in part_id:
-            palette = [
-                ("#E11D48", "#FFE4E6", "#FDE047"),
-                ("#D95D39", "#FFEDD5", "#FEF08A"),
-                ("#BE185D", "#FCE7F3", "#FCD34D"),
-                ("#F43F5E", "#FECDD3", "#FBBF24"),
-                ("#EA580C", "#FED7AA", "#FFF7ED"),
-                ("#9F1239", "#FFE4E6", "#FACC15"),
-            ]
-        else:
-            palette = [
-                ("#3B82F6", "#93C5FD", "#FEF08A"),
-                ("#EC4899", "#F9A8D4", "#FEF08A"),
-                ("#10B981", "#6EE7B7", "#FDE047"),
-                ("#8B5CF6", "#C4B5FD", "#FBCFE8"),
-                ("#F59E0B", "#FDE68A", "#BAE6FD"),
-                ("#06B6D4", "#67E8F9", "#FDE047"),
-                ("#EF4444", "#FCA5A5", "#FEF08A"),
-                ("#0D9488", "#5EEAD4", "#FEF08A"),
-            ]
-        digest = hashlib.sha256(part_id.encode("utf-8")).digest()
-        primary, secondary, accent = palette[digest[0] % len(palette)]
-        eff_layer = (layer or "").strip()
-        if eff_layer == "headgear":
-            body = (
-                f'<g id="headgear">'
-                f'<path d="M150 158 L178 88 L226 124 L256 72 L286 124 L334 88 L362 158 Z" '
-                f'fill="{primary}" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-                f'<rect x="148" y="154" width="216" height="22" rx="10" '
-                f'fill="{accent}" stroke="#334155" stroke-width="6"/>'
-                f'<circle cx="256" cy="126" r="14" fill="{secondary}" '
-                f'stroke="#334155" stroke-width="4"/>'
-                f"</g>"
-            )
-        elif eff_layer == "eyewear":
-            body = (
-                f'<g id="eyewear">'
-                f'<rect x="164" y="208" width="78" height="50" rx="20" '
-                f'fill="{secondary}" fill-opacity="0.72" stroke="{primary}" stroke-width="8"/>'
-                f'<rect x="270" y="208" width="78" height="50" rx="20" '
-                f'fill="{secondary}" fill-opacity="0.72" stroke="{primary}" stroke-width="8"/>'
-                f'<line x1="242" y1="233" x2="270" y2="233" '
-                f'stroke="#334155" stroke-width="8" stroke-linecap="round"/>'
-                f"</g>"
-            )
-        elif eff_layer == "uniform_body":
-            body = (
-                f'<g id="uniform_body">'
-                f'<path d="M150 472 L176 346 Q256 364 336 346 L362 472 Z" '
-                f'fill="{primary}" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-                f'<path d="M232 354 L256 410 L280 354" '
-                f'fill="{accent}" stroke="#334155" stroke-width="5"/>'
-                f'<circle cx="256" cy="426" r="14" fill="{secondary}" '
-                f'stroke="#334155" stroke-width="4"/>'
-                f"</g>"
-            )
-        elif eff_layer == "cape_back":
-            body = (
-                f'<g id="cape_back">'
-                f'<path d="M160 334 Q92 416 76 490 L436 490 Q420 416 352 334 Z" '
-                f'fill="{primary}" stroke="#334155" stroke-width="7" stroke-linejoin="round"/>'
-                f'<path d="M126 456 Q256 420 386 456" fill="none" '
-                f'stroke="{accent}" stroke-width="8" stroke-linecap="round"/>'
-                f"</g>"
-            )
-        elif eff_layer == "vehicle_frame":
-            body = (
-                f'<g id="vehicle_frame">'
-                f'<path d="M44 382 L90 470 Q256 506 422 470 L468 382 Q256 416 44 382 Z" '
-                f'fill="{primary}" fill-opacity="0.9" stroke="#334155" '
-                f'stroke-width="8" stroke-linejoin="round"/>'
-                f'<circle cx="136" cy="436" r="15" fill="{accent}" '
-                f'stroke="#334155" stroke-width="4"/>'
-                f'<circle cx="376" cy="436" r="15" fill="{accent}" '
-                f'stroke="#334155" stroke-width="4"/>'
-                f'<ellipse cx="256" cy="444" rx="46" ry="14" fill="{secondary}" '
-                f'stroke="#334155" stroke-width="4"/>'
-                f"</g>"
-            )
-        else:
-            body = (
-                f'<g id="chest_badge">'
-                f'<polygon points="256,372 286,396 274,432 238,432 226,396" '
-                f'fill="{primary}" stroke="#334155" stroke-width="6" stroke-linejoin="round"/>'
-                f'<polygon points="256,386 263,401 279,403 267,413 271,426 '
-                f'256,419 241,426 245,413 233,403 249,401" '
-                f'fill="{accent}" stroke="#334155" stroke-width="3"/>'
-                f"</g>"
-            )
+        body = _storybook_badge(part_id, primary, light, cream, accent, arch)
+
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" '
-        f'width="512" height="512" role="img" aria-label="{part_id}">\n  {body}\n</svg>\n'
+        f'width="512" height="512" role="img" aria-label="{part_id}">\n'
+        f"  <defs>\n"
+        f'    <linearGradient id="sg_{gid}" x1="0" y1="0" x2="0" y2="1">\n'
+        f'      <stop offset="0%" stop-color="{light}"/>\n'
+        f'      <stop offset="100%" stop-color="{primary}"/>\n'
+        f"    </linearGradient>\n"
+        f"  </defs>\n"
+        f"  {body}\n</svg>\n"
     )
 
 
@@ -1695,6 +2221,16 @@ def _item_svg(item_id: str) -> str:
     )
 
 
+def _is_curated_webp_svg(path: Path) -> bool:
+    """Return True if path already holds a curated WebP-in-SVG illustration."""
+    if not path.is_file():
+        return False
+    try:
+        return "data:image/webp;base64," in path.read_text(encoding="utf-8")
+    except OSError:
+        return False
+
+
 def _write_chime_wav(dest: Path, freq_hz: float, duration_sec: float) -> None:
     """Write a gentle 22.05 kHz mono 16-bit PCM WAV chime using stdlib wave."""
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -1705,6 +2241,66 @@ def _write_chime_wav(dest: Path, freq_hz: float, duration_sec: float) -> None:
         t = i / sample_rate
         envelope = math.sin(math.pi * min(1.0, i / num_samples))
         sample = int(0.25 * envelope * math.sin(2.0 * math.pi * freq_hz * t) * 32767)
+        frames.extend(struct.pack("<h", sample))
+    with wave.open(str(dest), "wb") as wav_file:
+        wav_file.setnchannels(1)
+        wav_file.setsampwidth(2)
+        wav_file.setframerate(sample_rate)
+        wav_file.writeframes(bytes(frames))
+
+
+def _write_equip_pop_wav(dest: Path) -> None:
+    """Synthesize a cheerful upward bubble-pop WAV cue using pure stdlib."""
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    sample_rate = 22050
+    duration_sec = 0.14
+    num_samples = int(sample_rate * duration_sec)
+    frames = bytearray()
+    phase = 0.0
+    for i in range(num_samples):
+        progress = i / max(1, num_samples - 1)
+        # Rising pitch sweep from 520 Hz to 1080 Hz with soft overtone
+        freq = 520.0 + 560.0 * (progress**0.75)
+        phase += 2.0 * math.pi * freq / sample_rate
+        attack = min(1.0, i / (0.012 * sample_rate))
+        decay = (1.0 - progress) ** 1.4
+        env = attack * decay
+        val = 0.28 * env * (0.8 * math.sin(phase) + 0.2 * math.sin(2.0 * phase))
+        frames.extend(struct.pack("<h", max(-32767, min(32767, int(val * 32767)))))
+    with wave.open(str(dest), "wb") as wav_file:
+        wav_file.setnchannels(1)
+        wav_file.setsampwidth(2)
+        wav_file.setframerate(sample_rate)
+        wav_file.writeframes(bytes(frames))
+
+
+def _write_gift_open_wav(dest: Path) -> None:
+    """Synthesize a sparkling ascending arpeggio chime WAV cue using pure stdlib."""
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    sample_rate = 22050
+    duration_sec = 0.68
+    num_samples = int(sample_rate * duration_sec)
+    notes = [
+        (0.00, 523.25),   # C5
+        (0.09, 659.25),   # E5
+        (0.18, 783.99),   # G5
+        (0.27, 1046.50),  # C6
+        (0.36, 1318.51),  # E6
+    ]
+    frames = bytearray()
+    for i in range(num_samples):
+        t = i / sample_rate
+        mix = 0.0
+        for start_t, freq in notes:
+            if t >= start_t:
+                dt = t - start_t
+                attack = min(1.0, dt / 0.015)
+                decay = math.exp(-dt * 5.2)
+                mix += attack * decay * (
+                    0.75 * math.sin(2.0 * math.pi * freq * dt)
+                    + 0.25 * math.sin(4.0 * math.pi * freq * dt)
+                )
+        sample = max(-32767, min(32767, int(0.22 * mix * 32767)))
         frames.extend(struct.pack("<h", sample))
     with wave.open(str(dest), "wb") as wav_file:
         wav_file.setnchannels(1)
@@ -1733,6 +2329,9 @@ def generate_all_placeholders(world_dir: Path = DEFAULT_WORLD_DIR) -> list[Path]
     for char_id, char_obj in chars_data.items():
         out = assets_dir / str(char_obj["asset_path"])
         out.parent.mkdir(parents=True, exist_ok=True)
+        if _is_curated_webp_svg(out):
+            written.append(out)
+            continue
         if char_id == "red_panda":
             svg_text = _red_panda_svg(
                 name=str(char_obj.get("display_name", char_id)),
@@ -1805,6 +2404,9 @@ def generate_all_placeholders(world_dir: Path = DEFAULT_WORLD_DIR) -> list[Path]
     for part_id, part_obj in parts_data.items():
         out = assets_dir / str(part_obj["asset_path"])
         out.parent.mkdir(parents=True, exist_ok=True)
+        if _is_curated_webp_svg(out):
+            written.append(out)
+            continue
         out.write_text(
             _part_svg(part_id, layer=str(part_obj.get("layer", ""))),
             encoding="utf-8",
@@ -1918,8 +2520,13 @@ def generate_all_placeholders(world_dir: Path = DEFAULT_WORLD_DIR) -> list[Path]
     }
     for sfx_id, sfx_obj in sfx_data.items():
         out = assets_dir / str(sfx_obj["asset_path"])
-        freq, dur = sfx_tones.get(sfx_id, (440.0, 0.15))
-        _write_chime_wav(out, freq, dur)
+        if sfx_id == "sfx_equip_pop":
+            _write_equip_pop_wav(out)
+        elif sfx_id == "sfx_gift_open":
+            _write_gift_open_wav(out)
+        else:
+            freq, dur = sfx_tones.get(sfx_id, (440.0, 0.15))
+            _write_chime_wav(out, freq, dur)
         written.append(out)
 
     return written

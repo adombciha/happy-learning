@@ -41,11 +41,14 @@ def test_openapi_contract_exports_and_validates_m1_responses(client: TestClient)
         "/api/v1/profiles/{profile_id}/avatar",
         "/api/v1/profiles/{profile_id}/equipment",
         "/api/v1/profiles/{profile_id}/partner",
+        "/api/v1/profiles/{profile_id}/outfits/{slot_index}",
+        "/api/v1/profiles/{profile_id}/secret-base",
         "/api/v1/sessions/start",
         "/api/v1/sessions/{session_id}/end",
         "/api/v1/sessions/{session_id}/heartbeat",
         "/api/v1/sessions/{session_id}/locker/enter",
         "/api/v1/sessions/{session_id}/locker/exit",
+        "/api/v1/sessions/{session_id}/daily-gift/claim",
         "/api/v1/encounters/start",
         "/api/v1/encounters/attempt",
         "/api/v1/vision/frame",
@@ -142,6 +145,12 @@ def test_openapi_contract_exports_and_validates_m1_responses(client: TestClient)
     schemas = spec["components"]["schemas"]
     assert "ChapterDiagnostics" in schemas
     assert "StageProgressSummary" in schemas
+    assert "DailyMissionsSnapshot" in schemas
+    assert "DailyGiftClaimResponse" in schemas
+    assert "OutfitSlot" in schemas
+    assert "OutfitSaveRequest" in schemas
+    assert "SecretBaseState" in schemas
+    assert "SecretBaseUpdateRequest" in schemas
 
     closure_modes = set(schemas["ClosureSpec"]["properties"]["mode"]["enum"])
     expected_modes = {

@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="goggles_chrono_amber">
-  <g id="eyewear"><rect x="166" y="210" width="76" height="48" rx="18" fill="#FEF3C7" fill-opacity="0.72" stroke="#F59E0B" stroke-width="8"/><rect x="270" y="210" width="76" height="48" rx="18" fill="#FEF3C7" fill-opacity="0.72" stroke="#F59E0B" stroke-width="8"/><line x1="242" y1="234" x2="270" y2="234" stroke="#334155" stroke-width="8"/></g>
+  <defs>
+    <linearGradient id="sg_b914609e" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFEDD5"/>
+      <stop offset="100%" stop-color="#FDBA74"/>
+    </linearGradient>
+  </defs>
+  <g id="eyewear"><path d="M162 210 Q204 202 242 224 Q240 256 202 256 Q168 254 162 210 Z" fill="#FFEDD5" fill-opacity="0.68" stroke="#FDBA74" stroke-width="8" stroke-linejoin="round"/><path d="M350 210 Q308 202 270 224 Q272 256 310 256 Q344 254 350 210 Z" fill="#FFEDD5" fill-opacity="0.68" stroke="#FDBA74" stroke-width="8" stroke-linejoin="round"/><line x1="242" y1="230" x2="270" y2="230" stroke="#4A3528" stroke-width="7"/></g>
 </svg>

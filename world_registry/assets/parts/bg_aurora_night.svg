@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="bg_aurora_night">
+  <defs>
+    <linearGradient id="sg_8047b6e0" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DBEAFE"/>
+      <stop offset="100%" stop-color="#93C5FD"/>
+    </linearGradient>
+  </defs>
+  <g id="scene_bg"><rect width="512" height="512" rx="40" fill="#312E81"/><path d="M0 156 Q160 88 300 162 Q410 218 512 130 L512 246 Q390 300 256 238 Q130 184 0 246 Z" fill="#5EEAD4" opacity="0.45"/><path d="M0 210 Q180 152 340 220 Q430 252 512 192 L512 288 Q370 324 236 270 Q120 228 0 278 Z" fill="#C4B5FD" opacity="0.42"/><circle cx="92" cy="84" r="6" fill="#FEF08A"/><circle cx="420" cy="78" r="8" fill="#FEF08A"/><circle cx="370" cy="144" r="5" fill="#FFFFFF"/></g>
+</svg>

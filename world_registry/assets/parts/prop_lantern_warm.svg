@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="prop_lantern_warm">
+  <defs>
+    <linearGradient id="sg_48b43157" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DCFCE7"/>
+      <stop offset="100%" stop-color="#86EFAC"/>
+    </linearGradient>
+  </defs>
+  <g id="hand_prop"><path d="M338 358 L382 286" stroke="#4A3528" stroke-width="8" stroke-linecap="round"/><line x1="382" y1="286" x2="382" y2="306" stroke="#4A3528" stroke-width="5"/><rect x="356" y="306" width="52" height="58" rx="18" fill="#FEF08A" stroke="#4A3528" stroke-width="6"/><rect x="364" y="300" width="36" height="12" rx="5" fill="#FB923C" stroke="#4A3528" stroke-width="4"/><circle cx="382" cy="336" r="14" fill="#FFFBEB"/></g>
+</svg>

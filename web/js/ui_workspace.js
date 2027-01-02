@@ -24,6 +24,7 @@ import { renderLoginScanner } from "./components/login_scanner.js";
 import { renderMissionDispatch } from "./components/mission_dispatch.js";
 import { renderPaperDollSvg } from "./components/paper_doll_svg.js";
 import { renderGearLocker } from "./components/gear_locker.js";
+import { renderSecretBaseMiniPreview } from "./components/secret_base.js";
 import { renderStoryPanels, formatVerticalZhHtml } from "./components/story_panels.js";
 import { renderTwoLockMath, normalizeLock2Value } from "./components/two_lock_math.js";
 import { renderBossArena } from "./components/boss_arena.js";
@@ -110,6 +111,29 @@ class WorkspaceApp {
     this.questionReadyTs = performance.now();
     this.pendingResumeStageId = null;
     this.pendingOverwriteStage = null;
+
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      const cleanup = () => {
+        this._stopSessionLoops();
+        this.media.releaseAll?.();
+      };
+      window.addEventListener("pagehide", cleanup);
+    }
+
+    this.lockerModeTab = "outfit";
+    this.lockerLayerFilter = "all";
+    this.animateEquipLayer = null;
+    this.selectedOutfitSlot = 1;
+    this.selectedSecretBaseSlot = 0;
+    this.outfits = [];
+    this.secretBase = { scene_bg_part_id: null, placed_items: [], updated_at: 0 };
+    this.dailyMissions = null;
+    this.unclaimedGiftCount = 0;
+    this.totalStars = 0;
+    this.rewardDaysCompleted = 0;
+    this.sfxEnabled = true;
+    this.retroactiveStarParts = [];
+    this.giftUnboxModal = null;
 
     this.puzzleController = new RulePuzzleController({
       api: this.api,
@@ -365,7 +389,9 @@ class WorkspaceApp {
 
   async _startProfileSession(profile, loginMethod = "fallback_tap") {
     const visionActive = Boolean(this.health?.vision_ready);
-    await this.media.initMedia({ useCamera: visionActive });
+    if (visionActive) {
+      await this.media.initMedia({ useCamera: true });
+    }
 
     try {
       const resp = await this.api.startSession(
@@ -375,11 +401,39 @@ class WorkspaceApp {
         profile._baselinePitch ?? null
       );
       this.sessionId = resp.session_id;
-      this.activeProfile = { ...profile };
+      const retro = Array.isArray(resp.retroactive_star_unlocks)
+        ? resp.retroactive_star_unlocks
+        : [];
+      const mergedUnlocked = [
+        ...new Set([...(profile.unlocked_parts || []), ...retro]),
+      ];
+      this.activeProfile = {
+        ...profile,
+        unlocked_parts: mergedUnlocked,
+      };
       this.stageManifest = resp.stage_manifest || {};
       this.worldManifest = resp.world_manifest || {};
       this.quota = resp.quota || {};
       this.checkpoint = resp.checkpoint || null;
+      this.dailyMissions = resp.daily_missions || null;
+      this.unclaimedGiftCount = Number(resp.unclaimed_gift_count || 0);
+      this.totalStars = Number(resp.total_stars || 0);
+      this.rewardDaysCompleted = Number(resp.reward_days_completed || 0);
+      this.sfxEnabled = resp.sfx_enabled !== false;
+      this.retroactiveStarParts = retro;
+      this.outfits = Array.isArray(resp.outfits) ? resp.outfits : [];
+      this.secretBase = resp.secret_base || {
+        scene_bg_part_id: null,
+        placed_items: [],
+        updated_at: 0,
+      };
+      this.giftUnboxModal = null;
+      this.lockerModeTab = "outfit";
+      this.lockerLayerFilter = "all";
+      this.selectedOutfitSlot = 1;
+      this.selectedSecretBaseSlot = 0;
+      this.animateEquipLayer = null;
+
       this._applyDisplayPrefs(
         resp.display_prefs || {
           show_zhuyin: profile.show_zhuyin,
@@ -400,6 +454,21 @@ class WorkspaceApp {
         this.sm.setPhase(TOP_PHASES.STAGE_MAP, null);
         this.render();
       }
+
+      // Initialize audio context & preload world SFX after stage map / encounter renders
+      // so Web Audio setup never delays first paint after profile login.
+      setTimeout(() => {
+        if (!this.sessionId) return;
+        Promise.resolve()
+          .then(() => (!visionActive ? this.media.initMedia({ useCamera: false }) : null))
+          .then(() => this.media.preloadSfx(this.worldManifest))
+          .then(() => {
+            if (retro.length > 0) {
+              this._playSfx("sfx_gift_open");
+            }
+          })
+          .catch(() => {});
+      }, 0);
     } catch (err) {
       if (err instanceof ApiError && err.status === 409) {
         this._loginStatusMsg = err.detail || "目前正在休息或另一台裝置遊玩中";
@@ -625,6 +694,10 @@ class WorkspaceApp {
     await this._loadProfilesOrPair();
   }
 
+  _playSfx(sfxId) {
+    this.media.playSfx(sfxId, { enabled: this.sfxEnabled });
+  }
+
   // ---- Gear Locker ----
   async _openGearLocker() {
     if (!this.sessionId) return;
@@ -632,6 +705,9 @@ class WorkspaceApp {
       const res = await this.api.enterLocker(this.sessionId);
       this.quota.locker_visits_this_turn = res.locker_visits_this_turn;
       this._lockerRemainingSec = res.locker_remaining_sec ?? 60;
+      this.lockerModeTab = "outfit";
+      this.lockerLayerFilter = "all";
+      this.animateEquipLayer = null;
       this.sm.setPhase(TOP_PHASES.GEAR_LOCKER, null);
       this.render();
 
@@ -656,6 +732,7 @@ class WorkspaceApp {
 
   async _exitGearLocker() {
     this._stopLockerTimer();
+    this.animateEquipLayer = null;
     if (this.sessionId) {
       try {
         await this.api.exitLocker(this.sessionId);
@@ -665,7 +742,7 @@ class WorkspaceApp {
     this.render();
   }
 
-  async _handleEquipChange(nextEquipped, source) {
+  async _handleEquipChange(nextEquipped, source, tappedLayer = null) {
     if (!this.activeProfile) return;
     try {
       const res = await this.api.updateEquipment(
@@ -674,7 +751,9 @@ class WorkspaceApp {
         source
       );
       this.activeProfile.equipped_parts = res.equipped_parts || nextEquipped;
+      this.animateEquipLayer = tappedLayer || "uniform_body";
       this.render();
+      this.animateEquipLayer = null;
     } catch (err) {
       if (err instanceof ApiError && err.status === 409 && source === "gear_locker") {
         await this._exitGearLocker();
@@ -690,10 +769,174 @@ class WorkspaceApp {
         nextPartnerId
       );
       this.activeProfile.partner_id = res.partner_id || nextPartnerId;
+      this.animateEquipLayer = "face_portrait";
       this.render();
+      this.animateEquipLayer = null;
     } catch (_) {
       // Non-fatal; keep previous partner visible
     }
+  }
+
+  async _applyFavoriteOutfit(slotIndex) {
+    if (!this.activeProfile) return;
+    const idx = Number(slotIndex);
+    if (![1, 2, 3].includes(idx)) return;
+    this.selectedOutfitSlot = idx;
+
+    const saved = (this.outfits || []).find((o) => Number(o.slot_index) === idx);
+    if (!saved) {
+      this.render();
+      return;
+    }
+
+    const avatarParts = this.worldManifest?.avatar_parts || {};
+    const unlockedSet = new Set(this.activeProfile.unlocked_parts || []);
+    const safeEquipped = {};
+    for (const [layer, partId] of Object.entries(saved.equipped_parts || {})) {
+      const spec = avatarParts[partId];
+      if (partId && unlockedSet.has(partId) && spec && !spec.hidden && spec.layer === layer) {
+        safeEquipped[layer] = partId;
+      }
+    }
+
+    try {
+      // Always apply equipment before partner so an equip error never partially mutates partner_id
+      const eqRes = await this.api.updateEquipment(
+        this.activeProfile.profile_id,
+        safeEquipped,
+        "gear_locker"
+      );
+      this.activeProfile.equipped_parts = eqRes.equipped_parts || safeEquipped;
+
+      const characters = this.worldManifest?.characters || {};
+      if (
+        saved.partner_id &&
+        characters[saved.partner_id] &&
+        saved.partner_id !== this.activeProfile.partner_id
+      ) {
+        try {
+          const pRes = await this.api.updateProfilePartner(
+            this.activeProfile.profile_id,
+            saved.partner_id
+          );
+          this.activeProfile.partner_id = pRes.partner_id || saved.partner_id;
+        } catch (_) {
+          // Non-fatal partner error after valid equip
+        }
+      }
+
+      this.animateEquipLayer = "uniform_body";
+      this.render();
+      this.animateEquipLayer = null;
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 409) {
+        await this._exitGearLocker();
+      }
+    }
+  }
+
+  async _saveFavoriteOutfit(slotIndex) {
+    if (!this.activeProfile) return;
+    const idx = Number(slotIndex);
+    if (![1, 2, 3].includes(idx)) return;
+    try {
+      const saved = await this.api.saveOutfit(this.activeProfile.profile_id, idx, {
+        label: `穿搭 ${idx}`,
+        partner_id: this.activeProfile.partner_id || "captain_milo",
+        equipped_parts: { ...(this.activeProfile.equipped_parts || {}) },
+        source: "gear_locker",
+      });
+      const next = (this.outfits || []).filter((o) => Number(o.slot_index) !== idx);
+      next.push(saved);
+      next.sort((a, b) => Number(a.slot_index) - Number(b.slot_index));
+      this.outfits = next;
+      this.selectedOutfitSlot = idx;
+      this.animateEquipLayer = "chest_badge";
+      this.render();
+      this.animateEquipLayer = null;
+    } catch (_) {
+      // Ignore transient save error cleanly
+    }
+  }
+
+  async _handleSecretBaseChange(nextBase) {
+    if (!this.activeProfile || !nextBase) return;
+    try {
+      const saved = await this.api.saveSecretBase(this.activeProfile.profile_id, nextBase);
+      this.secretBase = saved || nextBase;
+      this.render();
+    } catch (_) {
+      // Keep prior secretBase on error
+    }
+  }
+
+  async _openDailyGiftModal() {
+    if (!this.sessionId || this.giftUnboxModal?.loading) return;
+    this._playSfx("sfx_click");
+    this.giftUnboxModal = {
+      loading: true,
+      claimedPartId: null,
+      alreadyClaimed: false,
+      alreadyCollectedAll: false,
+      equipped: false,
+      error: null,
+    };
+    this.render();
+
+    try {
+      const res = await this.api.claimDailyGift(this.sessionId);
+      this.unclaimedGiftCount = Number(res.remaining_unclaimed_gifts ?? 0);
+      this.rewardDaysCompleted = Number(res.reward_days_completed ?? this.rewardDaysCompleted);
+      if (Array.isArray(res.unlocked_parts) && this.activeProfile) {
+        this.activeProfile.unlocked_parts = [...new Set(res.unlocked_parts)];
+      }
+      if (this.dailyMissions) {
+        this.dailyMissions.gift_claimed = true;
+      }
+      this.giftUnboxModal = {
+        loading: false,
+        claimedPartId: res.claimed_part_id || null,
+        alreadyClaimed: Boolean(res.already_claimed),
+        alreadyCollectedAll: Boolean(res.already_collected_all),
+        equipped: false,
+        error: null,
+      };
+      this._playSfx("sfx_gift_open");
+      this.render();
+    } catch (err) {
+      this.giftUnboxModal = {
+        loading: false,
+        claimedPartId: null,
+        alreadyClaimed: false,
+        alreadyCollectedAll: false,
+        equipped: false,
+        error: err?.detail || "暫時無法打開禮盒，請稍後再試",
+      };
+      this.render();
+    }
+  }
+
+  async _equipDailyGiftPart(partId) {
+    if (!this.activeProfile || !partId) return;
+    const spec = this.worldManifest?.avatar_parts?.[partId];
+    if (!spec || !spec.layer) return;
+    const nextEquipped = {
+      ...(this.activeProfile.equipped_parts || {}),
+      [spec.layer]: partId,
+    };
+    try {
+      const res = await this.api.updateEquipment(
+        this.activeProfile.profile_id,
+        nextEquipped,
+        "daily_gift"
+      );
+      this.activeProfile.equipped_parts = res.equipped_parts || nextEquipped;
+      this._playSfx("sfx_equip_pop");
+      if (this.giftUnboxModal) {
+        this.giftUnboxModal.equipped = true;
+      }
+      this.render();
+    } catch (_) {}
   }
 
   // ---- Encounter Lifecycle ----
@@ -1037,6 +1280,12 @@ class WorkspaceApp {
         this.closureSpec = null;
         this.closureMessage = null;
 
+        if ((res.boss_hp_max || 0) > 0 && res.boss_hp_current < prevBossHp) {
+          this._playSfx("sfx_boss_hit");
+        } else {
+          this._playSfx("sfx_correct");
+        }
+
         if (res.next_variant) {
           const sameVariantLock2 =
             res.next_variant.variant_id === this.currentVariant.variant_id &&
@@ -1082,6 +1331,7 @@ class WorkspaceApp {
       }
 
       // Wrong answer -> 2.0s CLOSURE_DEMO -> CARD_FLIP_SWAP to isomorphic next_variant
+      this._playSfx("sfx_wrong_soft");
       this.closureSpec = res.closure_spec || {
         mode: "merge_demo",
         highlight_groups: this.currentVariant?.payload?.visual_groups || [],
@@ -1176,6 +1426,8 @@ class WorkspaceApp {
     this.checkpoint = null;
     this.pendingResumeStageId = null;
     this.pendingOverwriteStage = null;
+    this.animateEquipLayer = null;
+    this.giftUnboxModal = null;
 
     this.lastStars = res.stars || 1;
     this.newlyUnlockedParts = res.newly_unlocked_parts || [];
@@ -1184,14 +1436,27 @@ class WorkspaceApp {
     if (this.activeProfile) {
       this.activeProfile.unlocked_parts = [...existingUnlocked];
     }
-    // Update stage progress locally in stageManifest
+    if (res.daily_missions) {
+      this.dailyMissions = res.daily_missions;
+    }
+    if (typeof res.unclaimed_gift_count === "number") {
+      this.unclaimedGiftCount = res.unclaimed_gift_count;
+    }
+    if (typeof res.reward_days_completed === "number") {
+      this.rewardDaysCompleted = res.reward_days_completed;
+    }
+
+    // Update stage progress locally in stageManifest and add only best-star delta to totalStars
     const stgEntry = (this.stageManifest?.stages || []).find(
       (s) => s.stage_id === this.currentStage.stage_id
     );
+    const prevStars = Number(stgEntry?.progress?.stars || 0);
+    const nextBest = Math.max(prevStars, Number(this.lastStars || 0));
+    this.totalStars = Number(this.totalStars || 0) + Math.max(0, nextBest - prevStars);
     if (stgEntry) {
       stgEntry.progress = {
         status: "cleared",
-        stars: Math.max(stgEntry.progress?.stars || 0, this.lastStars),
+        stars: nextBest,
         independent_rate: stgEntry.progress?.independent_rate || 1.0,
       };
     }
@@ -1202,6 +1467,7 @@ class WorkspaceApp {
       }
     }
 
+    this._playSfx("sfx_stage_clear");
     this.bossPayoffMsg = "太棒了！所有救援任務都完成囉！";
     this.bossPayoffIsVictory = true;
     this.sm.setPhase(TOP_PHASES.ENCOUNTER, SUB_PHASES.BOSS_PAYOFF);
@@ -1216,12 +1482,15 @@ class WorkspaceApp {
       this.media.releaseStageAudio();
       this.bossPayoffMsg = null;
       this.bossPayoffIsVictory = false;
+      this.lockerLayerFilter = "all";
+      this.animateEquipLayer = null;
       this.sm.setPhase(TOP_PHASES.REWARD_EQUIP, null);
       this.render();
     }, 1600);
   }
 
   async _handlePuzzleSlotAdvance(nextVariant) {
+    this._playSfx("sfx_correct");
     this.currentVariant = nextVariant;
     await this._preloadVariantAudio(this.currentStage, nextVariant);
     if (this.checkpoint) {
@@ -1400,9 +1669,11 @@ class WorkspaceApp {
     this._refreshChromeOnly();
 
     this.rootEl.querySelector("#btn-switch-player")?.addEventListener("pointerup", () => {
+      this._playSfx("sfx_click");
       this._endCurrentSessionAndLogout();
     });
     this.rootEl.querySelector("#btn-back-map")?.addEventListener("pointerup", () => {
+      this._playSfx("sfx_click");
       this._clearEncounterTimers();
       this.media.releaseStageAudio();
       this.pendingResumeStageId = null;
@@ -1421,23 +1692,59 @@ class WorkspaceApp {
         profile: this.activeProfile || {},
         worldManifest: this.worldManifest || {},
         lockerRemainingSec: this._lockerRemainingSec,
-        onEquipChange: (nextEq, src) => this._handleEquipChange(nextEq, src),
+        totalStars: this.totalStars,
+        activeModeTab: this.lockerModeTab,
+        activeLayerFilter: this.lockerLayerFilter,
+        animateEquipLayer: this.animateEquipLayer,
+        outfits: this.outfits,
+        selectedOutfitSlot: this.selectedOutfitSlot,
+        secretBase: this.secretBase,
+        rewardDaysCompleted: this.rewardDaysCompleted,
+        selectedSecretBaseSlot: this.selectedSecretBaseSlot,
+        onModeTabChange: (nextMode) => {
+          this.lockerModeTab = nextMode === "secret_base" ? "secret_base" : "outfit";
+          this.render();
+        },
+        onLayerFilterChange: (nextLayer) => {
+          this.lockerLayerFilter = nextLayer;
+          this.render();
+        },
+        onEquipChange: (nextEq, src, layer) => this._handleEquipChange(nextEq, src, layer),
         onPartnerChange: (nextPartnerId) => this._handlePartnerChange(nextPartnerId),
+        onApplyOutfit: (slotIdx) => this._applyFavoriteOutfit(slotIdx),
+        onSaveOutfit: (slotIdx) => this._saveFavoriteOutfit(slotIdx),
+        onSelectSecretBaseSlot: (slotIdx) => {
+          this.selectedSecretBaseSlot = slotIdx;
+          this.render();
+        },
+        onSecretBaseChange: (nextBase) => this._handleSecretBaseChange(nextBase),
+        onPlaySfx: (sfxId) => this._playSfx(sfxId),
         onDone: () => this._exitGearLocker(),
       });
+      this.animateEquipLayer = null;
     } else if (this.sm.topPhase === TOP_PHASES.REWARD_EQUIP) {
       renderGearLocker(mainEl, {
         mode: "REWARD_EQUIP",
         profile: this.activeProfile || {},
         worldManifest: this.worldManifest || {},
         newlyUnlockedParts: this.newlyUnlockedParts,
-        onEquipChange: (nextEq, src) => this._handleEquipChange(nextEq, src),
+        totalStars: this.totalStars,
+        activeLayerFilter: this.lockerLayerFilter,
+        animateEquipLayer: this.animateEquipLayer,
+        onLayerFilterChange: (nextLayer) => {
+          this.lockerLayerFilter = nextLayer;
+          this.render();
+        },
+        onEquipChange: (nextEq, src, layer) => this._handleEquipChange(nextEq, src, layer),
         onPartnerChange: (nextPartnerId) => this._handlePartnerChange(nextPartnerId),
+        onPlaySfx: (sfxId) => this._playSfx(sfxId),
         onDone: () => {
+          this.animateEquipLayer = null;
           this.sm.setPhase(TOP_PHASES.STAGE_MAP, null);
           this.render();
         },
       });
+      this.animateEquipLayer = null;
     } else if (this.sm.topPhase === TOP_PHASES.ENCOUNTER) {
       this._renderEncounter(mainEl);
     }
@@ -1451,6 +1758,222 @@ class WorkspaceApp {
       Object.values(bosses)[0] ||
       {}
     );
+  }
+
+  _renderRetroactiveStarToastHtml() {
+    if (!Array.isArray(this.retroactiveStarParts) || this.retroactiveStarParts.length === 0) {
+      return "";
+    }
+    const catalog = this.worldManifest?.avatar_parts || {};
+    const names = this.retroactiveStarParts
+      .map((pid) => catalog[pid]?.name_zh || pid)
+      .slice(0, 4)
+      .join("、");
+    const extraCount =
+      this.retroactiveStarParts.length > 4
+        ? ` 等共 ${this.retroactiveStarParts.length} 件`
+        : "";
+    return `
+      <div class="mq-retro-toast" data-testid="retroactive-star-toast" role="status">
+        <div class="mq-row" style="gap:12px;">
+          <span class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;">⭐ 累積星星驚喜解鎖</span>
+          <span style="font-weight:800;">
+            太棒了！你累積了 ${this.totalStars} 顆星星，自動解鎖了：${esc(names)}${esc(extraCount)}！
+          </span>
+        </div>
+        <button type="button" id="btn-dismiss-retro-toast" class="mq-btn mq-btn-secondary" style="padding:10px 18px;">
+          收下驚喜
+        </button>
+      </div>
+    `;
+  }
+
+  _renderDailyMissionsBarHtml(stages, { isTwilightOrGrace = false, parkedStageId = null } = {}) {
+    const snap = this.dailyMissions;
+    if (!snap || !Array.isArray(snap.missions)) {
+      return "";
+    }
+    const giftCount = Number(this.unclaimedGiftCount || 0);
+    const completedCount = Number(snap.completed_count || 0);
+
+    const chipsHtml = snap.missions
+      .map((m) => {
+        const done = Boolean(m.completed);
+        if (m.kind === "animal_helper_review") {
+          const targetSid = m.target_stage_id || "";
+          const targetStg = stages.find((s) => s.stage_id === targetSid);
+          const helperDisabled = isTwilightOrGrace && targetSid !== parkedStageId;
+          const stageLabel = targetStg ? `（${targetStg.title_zh}）` : "";
+          return `
+            <div class="mq-mission-chip" data-kind="animal_helper_review" data-completed="${done ? "true" : "false"}" data-testid="mission-chip-animal_helper_review">
+              <div class="mq-mission-chip-text">
+                <div class="mq-mission-title">🐾 ${esc(m.title_zh)}</div>
+                <div class="mq-mission-sub">${esc(stageLabel || "陪小動物再巡邏一次")}</div>
+              </div>
+              ${
+                done
+                  ? `<span class="mq-mission-done-pill">✓ 完成！</span>`
+                  : `<button
+                      type="button"
+                      id="btn-mission-helper"
+                      class="mq-btn mq-btn-primary mq-mission-helper-btn"
+                      data-target-stage="${esc(targetSid)}"
+                      data-testid="btn-mission-helper"
+                      ${helperDisabled ? "disabled" : ""}
+                    >去幫忙！</button>`
+              }
+            </div>
+          `;
+        }
+
+        const icon = m.kind === "explore_new" ? "🗺️" : "⭐";
+        const progressLabel = done
+          ? "✓ 完成！"
+          : `${Number(m.current_count || 0)} / ${Number(m.target_count || 1)}`;
+        return `
+          <div class="mq-mission-chip" data-kind="${esc(m.kind)}" data-completed="${done ? "true" : "false"}" data-testid="mission-chip-${esc(m.kind)}">
+            <div class="mq-mission-chip-text">
+              <div class="mq-mission-title">${icon} ${esc(m.title_zh)}</div>
+            </div>
+            <span class="${done ? "mq-mission-done-pill" : "mq-mission-progress-pill"}">${esc(progressLabel)}</span>
+          </div>
+        `;
+      })
+      .join("");
+
+    return `
+      <section class="mq-card mq-mission-bar" data-testid="daily-missions-bar">
+        <div class="mq-mission-bar-header">
+          <div class="mq-row" style="gap:10px;">
+            <span class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;">☀️ 今日 3 任務（${completedCount}/3）</span>
+            <span class="mq-pill">🎁 已收集 ${Math.max(0, Number(this.rewardDaysCompleted) || 0)} 天禮盒</span>
+            <span class="mq-pill">⭐ 累積 ${Math.max(0, Number(this.totalStars) || 0)} 顆星</span>
+          </div>
+          ${
+            giftCount > 0
+              ? `
+                <button
+                  type="button"
+                  id="btn-open-daily-gift"
+                  class="mq-btn mq-btn-gold mq-gift-cta"
+                  data-testid="btn-open-daily-gift"
+                >
+                  🎁 打開今日可愛禮盒！${giftCount > 1 ? ` (×${giftCount})` : ""}
+                </button>
+              `
+              : ""
+          }
+        </div>
+        <div class="mq-mission-chips">
+          ${chipsHtml}
+        </div>
+      </section>
+    `;
+  }
+
+  _renderDailyGiftUnboxModalHtml() {
+    const modal = this.giftUnboxModal;
+    if (!modal) return "";
+
+    const confettiColors = ["#FF8C42", "#F7C948", "#F47C98", "#58B970", "#4A90E2"];
+    const confettiHtml =
+      !modal.loading && !modal.error
+        ? `<div class="mq-confetti-layer" aria-hidden="true">${Array.from(
+            { length: 12 },
+            (_, idx) =>
+              `<span class="mq-confetti-piece" style="--c:${confettiColors[idx % confettiColors.length]};--x:${8 + idx * 7.5}%;--d:${(idx % 5) * 90}ms;"></span>`
+          ).join("")}</div>`
+        : "";
+
+    let bodyHtml = "";
+    if (modal.loading) {
+      bodyHtml = `
+        <div class="mq-pill">今日任務達成獎勵</div>
+        <h2 style="margin:8px 0;">正在打開今日可愛禮盒...</h2>
+      `;
+    } else if (modal.error) {
+      bodyHtml = `
+        <div class="mq-pill">提示</div>
+        <h2 style="margin:8px 0;">${esc(modal.error)}</h2>
+        <button type="button" id="btn-close-daily-gift" class="mq-btn mq-btn-secondary" data-testid="btn-close-daily-gift">
+          完成
+        </button>
+      `;
+    } else if (modal.claimedPartId) {
+      const part = this.worldManifest?.avatar_parts?.[modal.claimedPartId] || null;
+      const shaSuffix = this.worldManifest?.world_assets_sha8
+        ? `?v=${encodeURIComponent(this.worldManifest.world_assets_sha8)}`
+        : "";
+      const imgUrl = part?.asset_path
+        ? `/world-assets/${String(part.asset_path).replace(/^\/+/, "")}${shaSuffix}`
+        : "";
+      const partName = part?.name_zh || modal.claimedPartId;
+      bodyHtml = `
+        <div class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;">今日任務達成獎勵</div>
+        <h2 style="margin:6px 0 4px;">驚喜禮盒開箱！</h2>
+        ${
+          imgUrl
+            ? `
+              <div class="mq-gift-artwork-frame">
+                <img src="${esc(imgUrl)}" alt="${esc(partName)}" width="136" height="136" />
+              </div>
+            `
+            : ""
+        }
+        <div class="mq-gift-part-name" data-testid="gift-claimed-part-name">${esc(partName)}</div>
+        <p style="margin:0;color:var(--ink-muted);font-weight:700;">
+          可愛的新禮物已經放進你的裝備櫃囉！
+        </p>
+        <div class="mq-row" style="justify-content:center;margin-top:8px;">
+          <button
+            type="button"
+            id="btn-equip-daily-gift"
+            class="mq-btn mq-btn-green"
+            data-testid="btn-equip-daily-gift"
+            ${modal.equipped ? "disabled" : ""}
+          >
+            ${modal.equipped ? "✓ 已帶在身邊！" : "♡ 馬上帶在身邊！"}
+          </button>
+          <button
+            type="button"
+            id="btn-close-daily-gift"
+            class="mq-btn mq-btn-secondary"
+            data-testid="btn-close-daily-gift"
+          >
+            收進裝備櫃
+          </button>
+        </div>
+      `;
+    } else {
+      const msg = modal.alreadyCollectedAll
+        ? "全部可愛夥伴都收集齊全了！你是最棒的救援小隊長！"
+        : "今日的可愛禮盒已經收進裝備櫃囉！";
+      bodyHtml = `
+        <div class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;">特別慶祝貼紙</div>
+        <h2 style="margin:8px 0 4px;">太厲害了！</h2>
+        <div class="mq-gift-sticker-celebrate" aria-hidden="true">🌟🎖️🌟</div>
+        <p style="margin:0;color:var(--ink-muted);font-weight:700;">${esc(msg)}</p>
+        <div class="mq-row" style="justify-content:center;margin-top:8px;">
+          <button
+            type="button"
+            id="btn-close-daily-gift"
+            class="mq-btn mq-btn-primary"
+            data-testid="btn-close-daily-gift"
+          >
+            收進裝備櫃・完成
+          </button>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="mq-modal-backdrop" data-testid="daily-gift-unbox-modal" role="dialog" aria-modal="true">
+        <div class="mq-card mq-gift-modal">
+          ${confettiHtml}
+          ${bodyHtml}
+        </div>
+      </div>
+    `;
   }
 
   _renderStageMap(mainEl) {
@@ -1582,7 +2105,19 @@ class WorkspaceApp {
       this.quota?.ledger_status === "twilight" || this.quota?.ledger_status === "grace";
     const parkedStageId = this.checkpoint?.stage_id || null;
 
+    const retroToastHtml = this._renderRetroactiveStarToastHtml();
+    const dailyMissionsHtml = this._renderDailyMissionsBarHtml(stages, {
+      isTwilightOrGrace,
+      parkedStageId,
+    });
+    const giftModalHtml = this._renderDailyGiftUnboxModalHtml();
+
     mainEl.innerHTML = `
+      ${retroToastHtml}
+      <div class="mq-stage-map-top-row">
+        ${dailyMissionsHtml}
+        <div id="secret-base-mini-slot" class="mq-stage-map-mini-slot"></div>
+      </div>
       <section class="mq-card mq-stage-map-card" data-testid="stage-map">
         <div class="mq-row" style="justify-content:space-between;margin-bottom:8px;">
           <div class="mq-row" style="gap:10px;">
@@ -1924,10 +2459,65 @@ class WorkspaceApp {
       `
           : ""
       }
+      ${giftModalHtml}
     `;
 
+    const miniSlot = mainEl.querySelector("#secret-base-mini-slot");
+    if (miniSlot) {
+      renderSecretBaseMiniPreview(miniSlot, {
+        profile: this.activeProfile || {},
+        worldManifest: this.worldManifest || {},
+        secretBase: this.secretBase || { scene_bg_part_id: null, placed_items: [] },
+        rewardDaysCompleted: this.rewardDaysCompleted,
+      });
+    }
+
+    mainEl.querySelector("#btn-dismiss-retro-toast")?.addEventListener("pointerup", () => {
+      this._playSfx("sfx_click");
+      this.retroactiveStarParts = [];
+      this.render();
+    });
+
+    mainEl.querySelector("#btn-open-daily-gift")?.addEventListener("pointerup", () => {
+      this._openDailyGiftModal();
+    });
+
+    mainEl.querySelector("#btn-mission-helper")?.addEventListener("pointerup", () => {
+      const targetStageId = mainEl.querySelector("#btn-mission-helper")?.dataset.targetStage;
+      const targetStage =
+        stages.find((s) => s.stage_id === targetStageId) ||
+        stages.find((s) => (s.progress?.status || "available") !== "locked");
+      if (!targetStage) return;
+      const isParkedTarget = parkedStageId === targetStage.stage_id;
+      if (isTwilightOrGrace && !isParkedTarget) return;
+      this._playSfx("sfx_click");
+      if (this.checkpoint && this.checkpoint.stage_id !== targetStage.stage_id) {
+        this.pendingOverwriteStage = targetStage;
+        this.pendingResumeStageId = null;
+        this.render();
+        return;
+      }
+      this._startStageEncounter(targetStage, { resume: isParkedTarget });
+    });
+
+    mainEl.querySelector("#btn-equip-daily-gift")?.addEventListener("pointerup", () => {
+      const partId = this.giftUnboxModal?.claimedPartId;
+      if (partId) {
+        this._equipDailyGiftPart(partId);
+      }
+    });
+
+    mainEl.querySelector("#btn-close-daily-gift")?.addEventListener("pointerup", () => {
+      this._playSfx("sfx_click");
+      this.giftUnboxModal = null;
+      this.render();
+    });
+
     mainEl.querySelector("#btn-open-locker")?.addEventListener("pointerup", () => {
-      if (!lockerUsed) this._openGearLocker();
+      if (!lockerUsed) {
+        this._playSfx("sfx_click");
+        this._openGearLocker();
+      }
     });
 
     mainEl.querySelectorAll("[data-chapter-page]").forEach((pageBtn) => {
@@ -1935,6 +2525,7 @@ class WorkspaceApp {
         const pIdx = Number(pageBtn.dataset.chapterPage);
         const pageFirstChapter = sortedChapterIndices[pIdx * CHAPTERS_PER_PAGE];
         if (pageFirstChapter !== undefined && pageFirstChapter !== this.activeChapter) {
+          this._playSfx("sfx_click");
           this.activeChapter = pageFirstChapter;
           this.pendingResumeStageId = null;
           this.render();
@@ -1946,6 +2537,7 @@ class WorkspaceApp {
       tabBtn.addEventListener("pointerup", () => {
         const nextCh = Number(tabBtn.dataset.chapterTab);
         if (chaptersByIdx.has(nextCh) && nextCh !== this.activeChapter) {
+          this._playSfx("sfx_click");
           this.activeChapter = nextCh;
           this.pendingResumeStageId = null;
           this.render();
@@ -1961,6 +2553,8 @@ class WorkspaceApp {
 
         const isParked = parkedStageId === stage.stage_id;
         if (isTwilightOrGrace && !isParked) return;
+
+        this._playSfx("sfx_click");
 
         if (isParked) {
           if (stage.stage_track === "logic_challenge") {
@@ -2058,6 +2652,8 @@ class WorkspaceApp {
             this.media.releaseStageAudio();
             this.bossPayoffMsg = null;
             this.bossPayoffIsVictory = false;
+            this.lockerLayerFilter = "all";
+            this.animateEquipLayer = null;
             this.sm.setPhase(TOP_PHASES.REWARD_EQUIP, null);
             this.render();
           },

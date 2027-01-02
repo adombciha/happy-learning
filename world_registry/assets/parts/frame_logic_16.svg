@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="frame_logic_16">
-  <g id="vehicle_frame"><path d="M44 382 L90 470 Q256 506 422 470 L468 382 Q256 416 44 382 Z" fill="#10B981" fill-opacity="0.9" stroke="#334155" stroke-width="8" stroke-linejoin="round"/><circle cx="136" cy="436" r="15" fill="#FDE047" stroke="#334155" stroke-width="4"/><circle cx="376" cy="436" r="15" fill="#FDE047" stroke="#334155" stroke-width="4"/><ellipse cx="256" cy="444" rx="46" ry="14" fill="#6EE7B7" stroke="#334155" stroke-width="4"/></g>
+  <defs>
+    <linearGradient id="sg_4a1edc21" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EDE9FE"/>
+      <stop offset="100%" stop-color="#C4B5FD"/>
+    </linearGradient>
+  </defs>
+  <g id="vehicle_frame"><path d="M56 380 Q138 492 256 492 Q374 492 456 380 Q356 444 256 444 Q156 444 56 380 Z" fill="#38BDF8" stroke="#4A3528" stroke-width="7" stroke-linejoin="round"/><circle cx="256" cy="466" r="12" fill="#FFF9EE" stroke="#4A3528" stroke-width="4"/></g>
 </svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="bg_treehouse_picnic">
+  <defs>
+    <linearGradient id="sg_20b2da97" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DCFCE7"/>
+      <stop offset="100%" stop-color="#86EFAC"/>
+    </linearGradient>
+  </defs>
+  <g id="scene_bg"><rect width="512" height="512" rx="40" fill="#FFF7EB"/><circle cx="418" cy="92" r="40" fill="#FDE047"/><path d="M0 364 Q160 322 330 364 Q428 388 512 356 L512 512 L0 512 Z" fill="#BBF7D0"/><rect x="76" y="408" width="360" height="72" rx="22" fill="#FECDD3" stroke="#5C4033" stroke-width="4" opacity="0.85"/></g>
+</svg>

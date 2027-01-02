@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="goggles_cloud_zen">
-  <g id="eyewear"><ellipse cx="204" cy="234" rx="40" ry="26" fill="#E0F2FE" fill-opacity="0.72" stroke="#38BDF8" stroke-width="8"/><ellipse cx="308" cy="234" rx="40" ry="26" fill="#E0F2FE" fill-opacity="0.72" stroke="#38BDF8" stroke-width="8"/><line x1="244" y1="234" x2="268" y2="234" stroke="#334155" stroke-width="8"/></g>
+  <defs>
+    <linearGradient id="sg_c9d4d592" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#7DD3FC"/>
+    </linearGradient>
+  </defs>
+  <g id="eyewear"><path d="M162 210 Q204 202 242 224 Q240 256 202 256 Q168 254 162 210 Z" fill="#E0F2FE" fill-opacity="0.68" stroke="#7DD3FC" stroke-width="8" stroke-linejoin="round"/><path d="M350 210 Q308 202 270 224 Q272 256 310 256 Q344 254 350 210 Z" fill="#E0F2FE" fill-opacity="0.68" stroke="#7DD3FC" stroke-width="8" stroke-linejoin="round"/><line x1="242" y1="230" x2="270" y2="230" stroke="#4A3528" stroke-width="7"/></g>
 </svg>

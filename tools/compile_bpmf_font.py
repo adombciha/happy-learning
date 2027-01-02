@@ -196,6 +196,38 @@ def validate_ivs_text(
     return base_cps, ivs_pairs
 
 
+def validate_pure_hanzi_ivs(
+    text: str,
+    *,
+    context: str,
+    bpmfvs_map: dict[str, dict[str, str | None]],
+    watchlist: dict[str, dict[str, Any]],
+) -> tuple[set[int], set[tuple[int, int]]]:
+    """Validate pure Hanzi (+ optional reading IVS), rejecting ASCII/digits/spaces/Bopomofo."""
+    if not isinstance(text, str) or not text:
+        raise BpmfValidationError(f"Empty or non-string IVS text in {context}: {text!r}")
+
+    units = parse_ivs_units(text)
+    if not units:
+        raise BpmfValidationError(f"No characters found in {context}: {text!r}")
+
+    for ch, _ivs_cp, _idx in units:
+        if not is_hanzi(ch):
+            raise BpmfValidationError(
+                f"Non-Hanzi character {ch!r} (U+{ord(ch):04X}) disallowed in pure-Hanzi IVS "
+                f"field {context}: {text!r}"
+            )
+
+    return validate_ivs_text(
+        text,
+        context=context,
+        bpmfvs_map=bpmfvs_map,
+        watchlist=watchlist,
+        enforce_visible_len=False,
+        zh_display_mode="ivs_required",
+    )
+
+
 def collect_and_validate_pack_texts(
     *,
     content_src_dir: Path = DEFAULT_CONTENT_SRC,
@@ -433,11 +465,40 @@ def collect_and_validate_pack_texts(
     # 5. world_registry/avatar_parts.json
     parts_data = json.loads((world_dir / "avatar_parts.json").read_text(encoding="utf-8"))
     for part_id, part_obj in parts_data.items():
-        _check(
+        c_cps, c_pairs = validate_pure_hanzi_ivs(
             str(part_obj["name_ivs"]),
-            f"avatar_parts.{part_id}.name_ivs",
-            enforce_len=False,
+            context=f"avatar_parts.{part_id}.name_ivs",
+            bpmfvs_map=bpmfvs_map,
+            watchlist=watchlist,
         )
+        base_cps.update(c_cps)
+        ivs_pairs.update(c_pairs)
+
+    # 5b. world_registry/rewards_copy.json (optional on synthetic test worlds)
+    rewards_copy_path = world_dir / "rewards_copy.json"
+    if rewards_copy_path.is_file():
+        rewards_copy_data = json.loads(rewards_copy_path.read_text(encoding="utf-8"))
+
+        def _walk_rewards_copy(node: Any, prefix: str) -> None:
+            if isinstance(node, dict):
+                for key, val in node.items():
+                    sub_ctx = f"{prefix}.{key}"
+                    if str(key).endswith("_ivs"):
+                        c_cps, c_pairs = validate_pure_hanzi_ivs(
+                            val if isinstance(val, str) else "",
+                            context=sub_ctx,
+                            bpmfvs_map=bpmfvs_map,
+                            watchlist=watchlist,
+                        )
+                        base_cps.update(c_cps)
+                        ivs_pairs.update(c_pairs)
+                    else:
+                        _walk_rewards_copy(val, sub_ctx)
+            elif isinstance(node, list):
+                for idx, item in enumerate(node):
+                    _walk_rewards_copy(item, f"{prefix}[{idx}]")
+
+        _walk_rewards_copy(rewards_copy_data, "rewards_copy")
 
     # 6. world_registry/biomes.json
     biomes_path = world_dir / "biomes.json"

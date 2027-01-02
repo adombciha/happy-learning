@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="frame_sky_jet">
-  <g id="vehicle_frame"><path d="M44 388 L94 466 Q256 502 418 466 L468 388 Q256 416 44 388 Z" fill="#F472B6" fill-opacity="0.88" stroke="#334155" stroke-width="8"/><polygon points="48,392 84,368 92,410" fill="#FDE047" stroke="#334155" stroke-width="4"/><polygon points="464,392 428,368 420,410" fill="#FDE047" stroke="#334155" stroke-width="4"/></g>
+  <defs>
+    <linearGradient id="sg_d2bedf52" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE4EE"/>
+      <stop offset="100%" stop-color="#FF9EBB"/>
+    </linearGradient>
+  </defs>
+  <g id="vehicle_frame"><path d="M56 380 Q138 492 256 492 Q374 492 456 380 Q356 444 256 444 Q156 444 56 380 Z" fill="#FDE047" stroke="#4A3528" stroke-width="7" stroke-linejoin="round"/><circle cx="256" cy="466" r="12" fill="#FFF9EE" stroke="#4A3528" stroke-width="4"/></g>
 </svg>

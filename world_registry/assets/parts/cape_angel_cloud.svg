@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="cape_angel_cloud">
+  <defs>
+    <linearGradient id="sg_1559a075" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#7DD3FC"/>
+    </linearGradient>
+  </defs>
+  <g id="cape_back"><path d="M238 358 Q138 274 88 340 Q76 382 126 402 Q88 428 128 452 Q174 470 242 424 Z" fill="#FFFDF7" stroke="#4A3528" stroke-width="7" stroke-linejoin="round"/><path d="M274 358 Q374 274 424 340 Q436 382 386 402 Q424 428 384 452 Q338 470 270 424 Z" fill="#FFFDF7" stroke="#4A3528" stroke-width="7" stroke-linejoin="round"/><path d="M120 356 Q168 344 218 372" fill="none" stroke="#BAE6FD" stroke-width="7" stroke-linecap="round"/><path d="M392 356 Q344 344 294 372" fill="none" stroke="#BAE6FD" stroke-width="7" stroke-linecap="round"/></g>
+</svg>

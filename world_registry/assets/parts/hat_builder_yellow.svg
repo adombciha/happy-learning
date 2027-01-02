@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="hat_builder_yellow">
-  <g id="headgear"><path d="M152 162 Q256 78 360 162 L374 182 Q256 168 138 182 Z" fill="#FACC15" stroke="#334155" stroke-width="7" stroke-linejoin="round"/><rect x="242" y="102" width="28" height="44" rx="8" fill="#FEF08A" stroke="#334155" stroke-width="5"/></g>
+  <defs>
+    <linearGradient id="sg_d03b7f02" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DBEAFE"/>
+      <stop offset="100%" stop-color="#93C5FD"/>
+    </linearGradient>
+  </defs>
+  <g id="headgear"><path d="M154 166 Q256 126 358 166" fill="none" stroke="#4ADE80" stroke-width="14" stroke-linecap="round"/><circle cx="188" cy="152" r="22" fill="#93C5FD" stroke="#4A3528" stroke-width="5"/><circle cx="188" cy="152" r="8" fill="#F472B6"/><circle cx="256" cy="138" r="26" fill="#DBEAFE" stroke="#4A3528" stroke-width="5"/><circle cx="256" cy="138" r="10" fill="#F472B6"/><circle cx="324" cy="152" r="22" fill="#93C5FD" stroke="#4A3528" stroke-width="5"/><circle cx="324" cy="152" r="8" fill="#F472B6"/></g>
 </svg>

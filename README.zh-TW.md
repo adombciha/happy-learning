@@ -2,7 +2,7 @@
 
 **語言：** [English](README.md) | 繁體中文
 
-> **專案狀態：** **V1.9.0 已實作完成（本機 52 維 Blendshapes 見題表情訓練與偵測 ＋ 注音開關 ＋ AOT `cmn-TW` 中文語音 ＋ 動態角色管理 ＋ 20 章 × 160 關）** —— 沿用現有 `FaceLandmarker` 0.5 FPS 影格順帶推論見題當下的「專注／開心／疑惑／失落」反應（**僅顯示於家長主控台**，孩子畫面零表情提示），並支援每童選配個人化校準（僅存 208 bytes 純數值向量於 `biometrics.db`，不存照片）。前一版 V1.8.0（`27009ba`）已完成注音開關與 AOT `cmn-TW` 台灣國語語音。目前啟用內容包維持 `v1.5.0`，待以真實 TTS 建置並切換。完整設計規格請見 [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md) 與 [docs/designs/rule_based_reasoning_puzzles.md](docs/designs/rule_based_reasoning_puzzles.md)，版本異動紀錄請見 [CHANGELOG.md](CHANGELOG.md)。
+> **專案狀態：** **V0.21.0 已實作完成（Q 版 10 層紙娃娃、每日 3 任務、驚喜禮盒、3 組最愛穿搭與我的秘密基地 ＋ V1.9.0 52 維 Blendshapes 見題表情 ＋ 注音開關 ＋ AOT `cmn-TW` 中文語音 ＋ 動態角色管理 ＋ 20 章 × 160 關）** —— 整合發佈的 pre-1.0 版本，包含 Milestone 1（10 層 Q 版紙娃娃、全新 `red_panda.svg` 與 7 隻許願動物夥伴 `pet_*.svg` ＋ 動物連帽帽 ＋ 38 件可愛獎勵配件、附 4 層靜默弱點瀑布之每日 3 任務、不重複驚喜禮盒、只增不減累積星星里程碑、裝備櫃 V2 分層標籤與粉彩未解鎖剪影、獨立不打斷語音之 Web Audio SFX 通道、家長 `sfx_enabled` 開關與僅家長可見之任務 `reason_code` 診斷）及 Milestone 2（3 格最愛穿搭預設列、共用單一 60 秒 ADHD 護欄計時之「我的秘密基地」5 格純點擊拍照場景、單調遞增 `reward_days_completed` 樹屋裝飾、關卡地圖迷你預覽與離線 Canvas PNG 紀念圖卡匯出）。建置與切換 `v0.21.0` 內容包請執行 `.venv/bin/python -m tools.build_pack --version v0.21.0 ...`（詳見下方說明）。先前版本 V1.9.0 加入僅家長可見之 52 維見題表情追蹤、V1.8.0 加入注音開關與 AOT `cmn-TW` 語音、V1.6.0–V1.7.0 加入 `chinese_quest_v1`（20 關）與動態多童角色管理。完整設計規格請見 [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md) 與 [docs/designs/rule_based_reasoning_puzzles.md](docs/designs/rule_based_reasoning_puzzles.md)，版本異動紀錄請見 [CHANGELOG.md](CHANGELOG.md)。
 
 這是一套由家長自建、運行於家庭區域網路的互動學習 RPG 軟體，專為台灣國小二年級、發展遲緩且專注力不足（ADHD）的異卵雙胞胎兄弟設計，並將設計與原始碼公開，希望能幫助其他面臨相似學習與教養情境的家長。
 
@@ -88,6 +88,15 @@
 
 - **三層正規化 Schema 與本機世界覆寫**：拆分 `curriculum_graph`（`chapters[]` SSOT ＋ `stages[]`）→ `challenge_slot` → `variant_pool`（保留 S1–S50 不可變語意 ID 確保既有 `learning.db` 無縫升級，為 `S1–S5` 補齊 `"chapter": 1`，並預留 `51..100` 給未來主線後於 `order: 101..110` 配置平行挑戰關、`active: false` 軟下架），搭配外部宣告式 `world_registry`（原創喵喵樹屋基地 6 位角色：米樂隊長＋波波／赤丸／橘寶／桃桃／芽芽、S1–S50 派任務過場節拍 `beat_s1_01`–`beat_s50_01` 與 `beat_logic_01`–`beat_logic_10`、10 位章節魔王、10 個新場景與含 11 件挑戰限定裝備在內之分層 SVG 裝備；家長可於 `.gitignore` 排除之 `world_registry/local/` 零改碼覆寫圖檔與 `names.json` 顯示名稱，英文音檔採職能代號不需重錄）與語系資料化 `LocalizedRichCue`。
 - **真人頭像紙娃娃穿戴系統（方案 A1 本機羽化五官融合＋小貓熊）**：家長可於 `/parent/enroll` 主動建檔每童至多 1 張靜態正面頭像（附 SVG 頭盔／護目鏡對位框與**本機 YuNet 自動五官對位** `POST /api/v1/parent/avatar/auto-anchor`，可選本機 OpenCV 柔化＋SVG `<radialGradient>`／`<mask>` 羽化五官融合進動物頭套，或保留動物頭耳之圓框原圖，轉正並剝除 EXIF 存於 `data/avatars/`、`chmod 600`、排除於 DB 備份、`Cache-Control: private, no-store`，支援獨立刪除與一鍵全清）。雙寶與家長皆可於裝備櫃／過關試穿或 `/parent/enroll` 動態切換 7 位救援夥伴頭套——包含新加入的**小貓熊（`red_panda` / Red Panda）**（API：`PUT /api/v1/profiles/{profile_id}/partner` 含 IDOR 防護、`PUT /api/v1/parent/profiles/{profile_id}/partner`）。通關 S1–S100、20 關邏輯挑戰與 20 關英文冒險可依序解鎖純點擊分層 SVG 裝備（`vehicle_frame`、`cape_back`、`uniform_body`、`eyewear`、`headgear`、`chest_badge`），包含 S20 終極裝備、S50 傳奇 6 件套、S100 極光 6 件套、邏輯挑戰裝備與 21 件英文探險裝備；過關當下提供單鍵立即穿戴，地圖上的裝備櫃則受「每輪 10 分鐘內限進 1 次、單次 ≤ 60 秒」護欄約束（解題期間零換裝）。
+- **10 層 Q 版紙娃娃、每日 3 任務、驚喜禮盒、最愛穿搭與我的秘密基地（`v0.21.0`）**：
+  - **資料庫遷移與純漢字文案目錄**：透過 `app/db/migrations/005_learning_cute_rewards.sql`（`PRAGMA user_version = 5`）新增 `daily_missions`、`profile_reward_meta`、`profile_outfits` 與 `profile_secret_base` 資料表，支援動態多童角色。`world_registry/rewards_copy.json` 提供純漢字直式注音文案字典，並由 `tools/compile_bpmf_font.py`（`validate_pure_hanzi_ivs()`）與 `tools/expand_and_validate.py`（`validate_world_asset_references()`）強制驗證。
+  - **10 層 Q 版紙娃娃與 38 件可愛新配件**：`web/js/components/paper_doll_svg.js` 升級為 10 層 Q 版骨架（`scene_bg` → `vehicle_frame` → `cape_back` → `uniform_body` → `face_portrait` → `eyewear` → `headgear` → `chest_badge` → `hand_prop` → `pet_companion`），搭配精緻化 `world_registry/assets/characters/red_panda.svg`、7 隻去背許願小動物夥伴（`pet_*.svg`）與對應動物連帽帽（`hood_*`），共新增 38 件可愛獎勵（總計 220 件配件：182 件過關裝備、23 件 `daily_gift`、15 件 `star_milestone`），並於 `tools/generate_placeholder_assets.py` 升級每層 8–10 種暖棕色繪本原型。
+  - **每日 3 任務、不重複驚喜禮盒與累積星星里程碑（`app/services/reward_service.py`）**：
+    - 每日 3 任務（`explore_new`、`animal_helper_review`、`earn_stars` 含重玩加星）採用靜默 4 層弱點瀑布流（14 天內 `expression_puzzled` → `low_mastery` → `spaced_review` ≥ 5 天 → `track_variety`），兒童端僅以正向「小動物需要你幫忙再巡邏一次」呈現，零負面／臨床字眼。
+    - 達成 3 項任務獲得不重複驚喜禮盒（`POST /api/v1/sessions/{session_id}/daily-gift/claim`），未領取日期永久保存於 `unclaimed_gift_dates_json`（跨 `grace`／鎖定日不歸零）；奇數次開啟（1、3、5…）優先抽取尚未擁有之許願小動物夥伴，抽完後依序補齊其餘 `daily_gift` 與 `star_milestone` 獎勵池，全部收齊時回傳 `already_collected_all=True`。
+    - 累積星星里程碑（5–60 星）永不扣星，除了通關即時檢查外，於 `POST /api/v1/sessions/start` 登入時亦會自動回溯補發解鎖。
+  - **裝備櫃 V2、3 組最愛穿搭與我的秘密基地（`web/js/components/gear_locker.js`、`secret_base.js`）**：提供部位篩選分頁、含解鎖提示的粉彩未解鎖剪影、3 格「最愛穿搭」一鍵儲存套用列（`PUT /api/v1/profiles/{profile_id}/outfits/{slot_index}`），以及 5 格純點擊「我的秘密基地」拍照場景（`PUT /api/v1/profiles/{profile_id}/secret-base`，開放 `pet_companion`/`hand_prop`/`chest_badge` 與 `scene_bg`），附單調遞增 `reward_days_completed` 樹屋裝飾、關卡地圖迷你預覽與離線 1280×800 `<canvas>` PNG 紀念圖卡下載。「換裝穿搭」與「我的秘密基地」共用同一組每輪 1 次、單次 60 秒之 ADHD 護欄計時器；「打開今日可愛禮盒」的「馬上帶在身邊」一鍵穿戴（`source="daily_gift"`）則不計入裝備櫃次數限制。
+  - **獨立不中斷音效通道（`web/js/media_controller.js`）**：於 `world_registry/sfx.json` 新增 `sfx_equip_pop.wav` 與 `sfx_gift_open.wav`（連同既有 6 個音效），透過獨立 `AudioBufferSourceNode -> GainNode -> audioCtx.destination` 播放，絕不打斷英文或中文語音，並支援家長端 `sfx_enabled` 開關控制。
 - **參數化模板自動展開**：家長僅需維護 290 份參數化模板（`content_src/templates/` 涵蓋 S1–S100、20 篇品德微漫畫、22 份邏輯謎題池與 40 份英文冒險題庫，展開為 324 個格位與 1,648 個不重複變體），建置腳本（`tools/expand_and_validate.py`）於完全不使用 `eval()` 下確定性展開同構變體池並執行二／三位數進退位邊界、`mul`/`div`/`div_rem`/`missing_mul`/`mul_add`/`mul_sub`/`m_to_cm` 算術邊界、12 小時制 `clock_read` 跨整點經過時間算術與**反劇透檢查**、中文「X分之Y」與英文「Y/X」分數四向與反劇透驗證、`english_quest_v1` 自然發音反劇透與唯一圖示驗證、河內塔 6 組排列與規則網格唯一解／無猜排除、`math_path_v1` 可達性、`chapters[]` 涵蓋率、S1–S50 凍結檢查、`rule_feedback_catalog.json` 規則語料檢查、單複數文法、職能代號檢查（Role-Callsign Linter）、世界資產引用交叉檢查，以及 S5–S100 全 20 位魔王戰收斂性驗證。
 - **伺服器權威狀態、活躍計時與 10 分鐘護眼輪流制**：
   - SQLite WAL 依 `profile_id` 隔離三表（`variant_exposure`、具 `boss_frame`＋`recharge_frame` 雙框架之 `active_encounter_checkpoint`、`daily_usage_ledger`）。
@@ -122,9 +131,9 @@ happy-learning/
 │   ├── config.py                # Pydantic Settings（.env）與鎖定常數
 │   ├── main.py                  # FastAPI 工廠、RLIMIT_CORE=0、HTML 殼層與 /api 404 防護
 │   ├── schemas.py               # 共用 Pydantic v2 Schema（僅依賴 stdlib + pydantic）
-│   ├── db/                      # 雙 SQLite WAL（learning.db 與 biometrics.db）及種子資料
+│   ├── db/                      # 雙 SQLite WAL（learning.db 001..005 遷移與 biometrics.db）及種子資料
 │   ├── routes/                  # REST API 路由（auth, profiles, sessions, encounters, vision, telemetry, parent, assets, health）
-│   ├── services/                # 核心領域服務、puzzle_engine.py 與 VisionPort 協定（M1 使用 NullVisionPort）
+│   ├── services/                # 核心領域服務、puzzle_engine.py、reward_service.py 與 VisionPort 協定
 │   └── vision/                  # 僅 M2 載入之隔離監督器、spawn worker、enroll_helper、AttentionEngine
 ├── content_src/                 # 題庫源檔、課程圖、規則回饋目錄、BpmfIVS 字典與資產清單
 │   ├── assets_manifest.json     # 外部字型、字典與視覺模型之宣告式 URL 與校驗碼
@@ -132,8 +141,8 @@ happy-learning/
 │   ├── rule_feedback_catalog.json # 8 句閉集無座標規則回饋 BpmfIVS＋0.85× 英文語音目錄
 │   ├── dict/                    # base_charset_tw_g2.txt, bpmfvs_map.json, polyphone_watchlist.json
 │   └── templates/               # 參數化數學／時鐘／分數、20 篇品德漫畫、22 份邏輯與 40 份英文模板（共 290 份）
-├── world_registry/              # 原創喵喵樹屋角色、派任務過場、裝備與佔位 SVG/WAV 資產
-│   └── assets/                  # 統一規格 SVG（512x512 角色/場景/裝備 與 128x128 道具）及佔位 WAV 音效
+├── world_registry/              # 原創喵喵樹屋角色、派任務過場、裝備、rewards_copy.json 與 SVG/WAV 資產
+│   └── assets/                  # 統一規格 SVG（512x512/128x128 道具、WebP-in-SVG 寵物與小貓熊）及 WAV 音效
 ├── tools/                       # 離線內容建置管線
 │   ├── generate_placeholder_assets.py
 │   ├── expand_and_validate.py
@@ -145,7 +154,7 @@ happy-learning/
 │   ├── setup_local_https.sh
 │   ├── run_server.sh
 │   └── launch_kiosk_client.sh
-├── web/                         # 零編譯前端（index.html, parent.html, font_audit.html, js/, styles/）
+├── web/                         # 零編譯前端（index.html, parent.html, font_audit.html, js/components/secret_base.js 等）
 ├── tests/                       # 單元測試與 Playwright E2E 測試（M1 與 `vision` 標記）
 │   ├── conftest.py
 │   ├── unit/
@@ -221,25 +230,25 @@ happy-learning/
    ```
    *（支援 `--dry-run` 預覽下載清單或 `--force` 強制重新下載。）*
 
-3. **建置並切換不可變內容包（`content_packs/v1.5.0/` 與 `content_packs/active_pack.json`，統計：`chapters: 20`、`stages: 140`〔`100` 主線＋`20` 邏輯＋`20` 英文〕、`slots: 324`、`pools: 290`、`variants: 1,648`）：**
+3. **建置並切換不可變內容包（`content_packs/v0.21.0/` 與 `content_packs/active_pack.json`，涵蓋 20 章 × 160 關 `chinese_quest_v1` ＋ `v0.21.0` 220 件可愛獎勵與 `rewards_copy.json`）：**
 
    - **離線／無金鑰開發建置（`--mock-silence`）：**
      ```bash
-     python -m tools.build_pack --version v1.5.0 --mock-silence
+     .venv/bin/python -m tools.build_pack --version v0.21.0 --mock-silence
      ```
-     確定性展開並驗證 S1–S100 主線、邏輯挑戰與英文冒險關卡模板（含 `puzzle_engine.py`、`chapters[]` SSOT、`rule_feedback_catalog.json` 與時鐘／分數／自然發音反劇透規則）、編譯與校驗 WOFF2 字型（若本機已有 `content_src/fonts/BpmfGenSenRounded-Regular.ttf` 則產出 `font_source: "BpmfGenSenRounded-Regular"` 且 `ivs_verified: true`，否則產生經 `cmap` 驗證的 `fallback_stub` WOFF2）、透過 `ffmpeg` 合成規格一致的靜音 AAC-LC `.m4a` 音檔，並原子切換 `content_packs/active_pack.json`。
+     確定性展開並驗證 S1–S100 主線、邏輯挑戰、英文冒險與國語理解關卡模板（含 `puzzle_engine.py`、`chapters[]` SSOT、`rule_feedback_catalog.json`、`world_registry/rewards_copy.json` 純漢字 IVS 與時鐘／分數／自然發音反劇透規則）、編譯與校驗 WOFF2 字型（若本機已有 `content_src/fonts/BpmfGenSenRounded-Regular.ttf` 則產出 `font_source: "BpmfGenSenRounded-Regular"` 且 `ivs_verified: true`，否則產生經 `cmap` 驗證的 `fallback_stub` WOFF2）、透過 `ffmpeg` 合成規格一致的靜音 AAC-LC `.m4a` 音檔，並原子切換 `content_packs/active_pack.json`。
    - **嚴格直式注音字型驗證（搭配本機 `BpmfGenSenRounded-Regular.ttf`）：**
      ```bash
-     python -m tools.compile_bpmf_font --strict
+     .venv/bin/python -m tools.compile_bpmf_font --strict
      ```
-   - **嚴格正式建置（須已下載真實 `BpmfGenSenRounded-Regular.ttf` 並設定 TTS 環境變數）：**
+   - **嚴格正式建置（須已下載真實 `BpmfGenSenRounded-Regular.ttf` 並設定 TTS 環境變數；加上 `--with-zh-audio` 可同步產出 AOT 中文語音）：**
      ```bash
-     python -m tools.build_pack --version v1.5.0 --strict
+     .venv/bin/python -m tools.build_pack --version v0.21.0 --strict --with-zh-audio --tts-engine gcp-tts --tts-voice-map-file world_registry/local/voice_map.json
      ```
-   - **秒級回滾至既有已驗證版本（例如切回 `v1.4.2` 與切回 `v1.5.0`）：**
+   - **秒級回滾至既有已驗證版本（例如切回 `v1.5.0` 與切回 `v0.21.0`）：**
      ```bash
-     python -m tools.build_pack --rollback v1.4.2
-     python -m tools.build_pack --rollback v1.5.0
+     .venv/bin/python -m tools.build_pack --rollback v1.5.0
+     .venv/bin/python -m tools.build_pack --rollback v0.21.0
      ```
 
 ### 資料庫初始化與管理 CLI（`app.cli`）
@@ -318,7 +327,7 @@ python -m app.cli preflight
 
 ### 家長與開發者管理路由
 
-- **`/parent/status`**（PIN 保護，15 分鐘 `parent_session` Cookie）：雙胞胎獨立診斷分頁（第一鎖首次正確率、第二鎖計算秒數、0–100 EMA 專注分數、盲猜統計、刷臉稽核分數，以及**動態分章節學習進度**——依 `chapters[]` 切換各章查看主線與標註 `邏輯挑戰` 徽章之挑戰關卡狀態、星等與平均獨立解題率）、系統健康燈號（TLS 憑證剩餘天數、字型來源與 IVS 驗證、音檔數量、備份數量）、`VISION_ENABLED` 開關、單輪護眼上限（10 分鐘／30 分鐘）、今日加時解鎖（`unlock_today`）、5 分鐘有效 6 位數裝置配對碼，以及脫敏 JSON／CSV 匯出。
+- **`/parent/status`**（PIN 保護，15 分鐘 `parent_session` Cookie）：各孩子獨立診斷分頁（第一鎖首次正確率、第二鎖計算秒數、0–100 EMA 專注分數、僅家長可見之見題表情反應摘要、僅家長可見之**每日任務 `reason_code` 診斷**、盲猜統計、刷臉稽核分數，以及**動態分章節學習進度**——依 `chapters[]` 切換各章查看主線與標註 `邏輯挑戰`／`英文冒險`／`國語理解` 徽章之關卡狀態、星等與平均獨立解題率）、系統健康燈號（TLS 憑證剩餘天數、字型來源與 IVS 驗證、英／中文音檔數量、備份數量）、`VISION_ENABLED` 與 `sfx_enabled` 開關、全域與個別孩子注音／中文語音切換、動態角色新增編輯停用、單輪護眼上限（10 分鐘／30 分鐘）、今日加時解鎖（`unlock_today`）、5 分鐘有效 6 位數裝置配對碼，以及脫敏 JSON／CSV 匯出。
 - **`/parent/enroll`**（PIN 保護）：60 秒相機校準預覽（`calibration_mode`）、SVG 頭盔／護目鏡對位框、每童 5–10 張刷臉特徵註冊至 `data/biometrics.db`、每童至多 1 張靜態紙娃娃頭像上傳（`cartoon`／`original`＋`cx`/`cy`/`scale`/`rot_deg` 微調滑桿）存於 `data/avatars/`，以及獨立 `DELETE` 生物特徵、`DELETE` 紙娃娃頭像與一鍵全部清除按鈕。
 - **`/dev/font-audit`**（PIN 保護）：檢視 S1–S50 主線題目（`two_lock_math_v1`、`clock_face_v1`、`fraction_v1`、`micro_comic_v1`）、邏輯挑戰關卡、`rule_feedback_catalog.json` 規則提示、破音字觀察清單與 `world_registry/local/names.json` 本機覆寫字元之實際字型渲染與逐筆 `ivs_ok` 驗證狀態。
 
@@ -337,8 +346,9 @@ pytest tests/unit -m "not vision" --cov=app --cov=tools --cov-fail-under=80
 # 完整單元測試（M1 + M2 視覺與專注力引擎）
 pytest tests/unit --cov=app --cov=tools --cov-fail-under=80
 
-# M1 Playwright E2E 測試（Chromium 與 WebKit，VISION_ENABLED=false）
+# M1 Playwright E2E 測試（Chromium 與 WebKit，VISION_ENABLED=false；含可愛獎勵與秘密基地測試）
 pytest tests/e2e -m "not vision"
+pytest tests/e2e/test_cute_rewards_playwright.py tests/e2e/test_secret_base_playwright.py -v
 
 # 完整 Playwright E2E 測試（M1 + M2 模擬相機與專注力流程）
 pytest tests/e2e

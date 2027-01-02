@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="hat_legend_prism">
-  <g id="headgear"><path d="M144 162 L170 72 L218 116 L256 58 L294 116 L342 72 L368 162 Z" fill="#A855F7" stroke="#334155" stroke-width="7" stroke-linejoin="round"/><rect x="140" y="156" width="232" height="24" rx="10" fill="#FDE047" stroke="#334155" stroke-width="6"/><polygon points="256,92 272,118 256,140 240,118" fill="#38BDF8" stroke="#334155" stroke-width="4"/></g>
+  <defs>
+    <linearGradient id="sg_78663275" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE4EE"/>
+      <stop offset="100%" stop-color="#FF9EBB"/>
+    </linearGradient>
+  </defs>
+  <g id="headgear"><path d="M158 170 Q168 88 256 88 Q344 88 354 170 Z" fill="#FF9EBB" stroke="#4A3528" stroke-width="7" stroke-linejoin="round"/><path d="M174 138 Q256 122 338 138" fill="none" stroke="#FFE4EE" stroke-width="10"/><rect x="150" y="156" width="212" height="28" rx="14" fill="#FFF9EE" stroke="#4A3528" stroke-width="6"/><circle cx="256" cy="78" r="22" fill="#FDE047" stroke="#4A3528" stroke-width="5"/></g>
 </svg>

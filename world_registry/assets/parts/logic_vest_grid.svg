@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="vest_logic_grid">
-  <g id="uniform_body"><path d="M150 472 L176 346 Q256 364 336 346 L362 472 Z" fill="#14B8A6" stroke="#334155" stroke-width="7" stroke-linejoin="round"/><rect x="226" y="384" width="60" height="56" rx="8" fill="#CCFBF1" stroke="#334155" stroke-width="4"/><line x1="256" y1="384" x2="256" y2="440" stroke="#334155" stroke-width="4"/><line x1="226" y1="412" x2="286" y2="412" stroke="#334155" stroke-width="4"/></g>
+  <defs>
+    <linearGradient id="sg_ee16e40b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DBEAFE"/>
+      <stop offset="100%" stop-color="#93C5FD"/>
+    </linearGradient>
+  </defs>
+  <g id="uniform_body"><path d="M156 468 Q166 346 256 346 Q346 346 356 468 Q256 482 156 468 Z" fill="#DBEAFE" stroke="#4A3528" stroke-width="7" stroke-linejoin="round"/><path d="M210 348 L256 468 L302 348 Z" fill="#FFFDF7"/><circle cx="256" cy="382" r="8" fill="#F472B6" stroke="#4A3528" stroke-width="3"/><circle cx="256" cy="414" r="8" fill="#F472B6" stroke="#4A3528" stroke-width="3"/><circle cx="256" cy="446" r="8" fill="#F472B6" stroke="#4A3528" stroke-width="3"/></g>
 </svg>

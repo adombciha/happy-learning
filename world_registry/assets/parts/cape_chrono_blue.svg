@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="cape_chrono_blue">
-  <g id="cape_back"><path d="M164 334 Q96 416 82 488 L430 488 Q416 416 348 334 Z" fill="#2563EB" stroke="#334155" stroke-width="7" stroke-linejoin="round"/></g>
+  <defs>
+    <linearGradient id="sg_130f3f64" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCE7F3"/>
+      <stop offset="100%" stop-color="#F9A8D4"/>
+    </linearGradient>
+  </defs>
+  <g id="cape_back"><path d="M160 334 Q90 416 78 488 L434 488 Q422 416 352 334 Z" fill="#F9A8D4" stroke="#4A3528" stroke-width="7" stroke-linejoin="round"/><path d="M114 446 Q186 420 256 446 Q326 472 398 446" fill="none" stroke="#FCE7F3" stroke-width="9" stroke-linecap="round"/></g>
 </svg>

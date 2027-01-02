@@ -16,6 +16,8 @@ export class MediaController {
     this.audioCtx = null;
     this._stageBuffers = new Map(); // asset_id -> AudioBuffer
     this._zhBuffers = new Map(); // zh_key -> AudioBuffer
+    this._sfxBuffers = new Map(); // sfx_id -> AudioBuffer
+    this._sfxVolumes = new Map(); // sfx_id -> number (0..1)
     this._activeSource = null;
     this._activeSubtitleTimer = null;
 
@@ -24,6 +26,8 @@ export class MediaController {
     this._canvasEl = null;
     this._captureInFlight = false;
     this._silentAudioFallbackPlayed = false;
+    this._stagePreloadAbort = null;
+    this._sfxPreloadAbort = null;
   }
 
   attachElements(videoEl, canvasEl) {
@@ -31,16 +35,33 @@ export class MediaController {
     this._canvasEl = canvasEl;
   }
 
-  async _ensureAudioContext() {
+  _isIosTouchDevice() {
+    const ua = String(globalThis.navigator?.userAgent || "");
+    return (
+      /iPad|iPhone|iPod/.test(ua) ||
+      (/Macintosh/.test(ua) && Number(globalThis.navigator?.maxTouchPoints || 0) > 1)
+    );
+  }
+
+  async _ensureAudioContext({ unlockAudio = false } = {}) {
     if (!this.audioCtx) {
       const Ctx = globalThis.AudioContext || globalThis.webkitAudioContext;
       if (Ctx) {
         this.audioCtx = new Ctx();
       }
     }
-    if (this.audioCtx && this.audioCtx.state === "suspended") {
+    if (
+      unlockAudio &&
+      this._isIosTouchDevice() &&
+      this.audioCtx &&
+      this.audioCtx.state === "suspended" &&
+      typeof this.audioCtx.resume === "function"
+    ) {
       try {
-        await this.audioCtx.resume();
+        const p = this.audioCtx.resume();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {});
+        }
       } catch (err) {
         this._reportIssue("audio_resume_failed", { message: err?.message || String(err) });
       }
@@ -55,8 +76,8 @@ export class MediaController {
       }
     } catch (_) {}
 
-    // iOS Safari fallback when navigator.audioSession is unavailable
-    if (!this._silentAudioFallbackPlayed) {
+    // iOS/iPadOS Safari fallback when navigator.audioSession is unavailable
+    if (!this._silentAudioFallbackPlayed && this._isIosTouchDevice()) {
       this._silentAudioFallbackPlayed = true;
       try {
         const el = document.createElement("audio");
@@ -102,7 +123,7 @@ export class MediaController {
       }
     }
 
-    await this._ensureAudioContext();
+    await this._ensureAudioContext({ unlockAudio: true });
     this._configureAudioSession();
   }
 
@@ -182,6 +203,12 @@ export class MediaController {
     const uniqueIds = [...new Set(enList.filter(Boolean))];
     const uniqueZhKeys = [...new Set(zhList.filter((k) => k && zhFilesMap[k]))];
 
+    try {
+      this._stagePreloadAbort?.abort();
+    } catch (_) {}
+    const controller = new AbortController();
+    this._stagePreloadAbort = controller;
+
     const decodeInto = async (targetMap, key, entry) => {
       const relPath =
         typeof entry === "string"
@@ -192,14 +219,31 @@ export class MediaController {
         ? `/${cleanRel}`
         : `/assets/${encodeURIComponent(packVersion)}/${cleanRel}`;
       try {
-        const resp = await fetch(url, { credentials: "same-origin" });
+        const resp = await fetch(url, {
+          credentials: "same-origin",
+          signal: controller.signal,
+        });
         if (!resp.ok) {
           throw new Error(`Audio fetch HTTP ${resp.status}`);
         }
         const arrBuf = await resp.arrayBuffer();
-        const decoded = await this.audioCtx.decodeAudioData(arrBuf);
+        if (controller.signal.aborted || !this.audioCtx) return;
+        let timer = null;
+        let decoded;
+        try {
+          decoded = await Promise.race([
+            this.audioCtx.decodeAudioData(arrBuf),
+            new Promise((_, reject) => {
+              timer = setTimeout(() => reject(new Error("Audio decode timeout")), 1500);
+            }),
+          ]);
+        } finally {
+          if (timer !== null) clearTimeout(timer);
+        }
+        if (controller.signal.aborted || !this.audioCtx) return;
         targetMap.set(key, decoded);
       } catch (err) {
+        if (err?.name === "AbortError" || controller.signal.aborted) return;
         this._reportIssue("audio_decode_fallback", {
           asset_id: key,
           url,
@@ -219,9 +263,29 @@ export class MediaController {
   }
 
   releaseStageAudio() {
+    try {
+      this._stagePreloadAbort?.abort();
+    } catch (_) {}
+    this._stagePreloadAbort = null;
     this.stopCurrentCue();
     this._stageBuffers.clear();
     this._zhBuffers.clear();
+  }
+
+  releaseAll() {
+    try {
+      this._sfxPreloadAbort?.abort();
+    } catch (_) {}
+    this._sfxPreloadAbort = null;
+    this.releaseStageAudio();
+    this._sfxBuffers.clear();
+    if (this.audioCtx && typeof this.audioCtx.close === "function") {
+      try {
+        const p = this.audioCtx.close();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      } catch (_) {}
+      this.audioCtx = null;
+    }
   }
 
   stopCurrentCue() {
@@ -271,8 +335,12 @@ export class MediaController {
 
     if (buffer && this.audioCtx) {
       try {
-        if (this.audioCtx.state === "suspended") {
-          await this.audioCtx.resume();
+        if (
+          this.audioCtx.state === "suspended" &&
+          typeof this.audioCtx.resume === "function"
+        ) {
+          const res = this.audioCtx.resume();
+          if (res && typeof res.catch === "function") res.catch(() => {});
         }
         const source = this.audioCtx.createBufferSource();
         source.buffer = buffer;
@@ -308,8 +376,12 @@ export class MediaController {
       onAudioStart();
     }
     try {
-      if (this.audioCtx.state === "suspended") {
-        await this.audioCtx.resume();
+      if (
+        this.audioCtx.state === "suspended" &&
+        typeof this.audioCtx.resume === "function"
+      ) {
+        const res = this.audioCtx.resume();
+        if (res && typeof res.catch === "function") res.catch(() => {});
       }
       const source = this.audioCtx.createBufferSource();
       source.buffer = buffer;
@@ -353,6 +425,124 @@ export class MediaController {
         }
       },
     });
+  }
+
+  /**
+   * Preload and decode world SFX .wav buffers into an independent SFX map.
+   * Safe to call on session start; never clears or interrupts stage voice cues.
+   */
+  async preloadSfx(worldManifest) {
+    const rawSfx = worldManifest?.sfx;
+    if (!rawSfx) return;
+    const entries = Array.isArray(rawSfx) ? rawSfx : Object.values(rawSfx);
+    if (entries.length === 0) return;
+
+    await this._ensureAudioContext();
+    if (!this.audioCtx) return;
+
+    const sha8 = worldManifest?.world_assets_sha8;
+    const suffix = sha8 ? `?v=${encodeURIComponent(sha8)}` : "";
+    try {
+      this._sfxPreloadAbort?.abort();
+    } catch (_) {}
+    const controller = new AbortController();
+    this._sfxPreloadAbort = controller;
+
+    await Promise.all(
+      entries.map(async (entry) => {
+        if (!entry || typeof entry !== "object") return;
+        const sfxId = entry.sfx_id;
+        const assetPath = entry.asset_path;
+        if (!sfxId || !assetPath) return;
+
+        const vol = Number.isFinite(Number(entry.volume))
+          ? Math.max(0, Math.min(1, Number(entry.volume)))
+          : 0.75;
+        this._sfxVolumes.set(sfxId, vol);
+
+        if (this._sfxBuffers.has(sfxId)) return;
+
+        const cleanRel = String(assetPath).replace(/^\/+/, "");
+        const url = cleanRel.startsWith("world-assets/")
+          ? `/${cleanRel}${suffix}`
+          : `/world-assets/${cleanRel}${suffix}`;
+        try {
+          const resp = await fetch(url, {
+            credentials: "same-origin",
+            signal: controller.signal,
+          });
+          if (!resp.ok) {
+            throw new Error(`SFX fetch HTTP ${resp.status}`);
+          }
+          const arrBuf = await resp.arrayBuffer();
+          if (controller.signal.aborted || !this.audioCtx) return;
+          let timer = null;
+          let decoded;
+          try {
+            decoded = await Promise.race([
+              this.audioCtx.decodeAudioData(arrBuf),
+              new Promise((_, reject) => {
+                timer = setTimeout(() => reject(new Error("SFX decode timeout")), 1500);
+              }),
+            ]);
+          } finally {
+            if (timer !== null) clearTimeout(timer);
+          }
+          if (controller.signal.aborted || !this.audioCtx) return;
+          this._sfxBuffers.set(sfxId, decoded);
+        } catch (err) {
+          if (err?.name === "AbortError" || controller.signal.aborted) return;
+          this._reportIssue("sfx_decode_fallback", {
+            sfx_id: sfxId,
+            url,
+            message: err?.message || String(err),
+          });
+        }
+      })
+    );
+  }
+
+  /**
+   * Play a short UI/reward sound effect on an independent GainNode channel.
+   * NEVER calls stopCurrentCue() or touches _activeSource (voice cues keep playing).
+   */
+  playSfx(sfxId, { enabled = true } = {}) {
+    if (!enabled || !sfxId || !this.audioCtx) {
+      return false;
+    }
+    const buffer = this._sfxBuffers.get(sfxId);
+    if (!buffer) {
+      return false;
+    }
+    try {
+      if (this.audioCtx.state === "suspended" && typeof this.audioCtx.resume === "function") {
+        const res = this.audioCtx.resume();
+        if (res && typeof res.catch === "function") {
+          res.catch(() => {});
+        }
+      }
+      const source = this.audioCtx.createBufferSource();
+      source.buffer = buffer;
+      const gain = this.audioCtx.createGain();
+      const volume = this._sfxVolumes.get(sfxId);
+      gain.gain.value = Number.isFinite(volume) ? volume : 0.75;
+      source.connect(gain);
+      gain.connect(this.audioCtx.destination);
+      source.onended = () => {
+        try {
+          source.disconnect();
+          gain.disconnect();
+        } catch (_) {}
+      };
+      source.start(0);
+      return true;
+    } catch (err) {
+      this._reportIssue("sfx_playback_fallback", {
+        sfx_id: sfxId,
+        message: err?.message || String(err),
+      });
+      return false;
+    }
   }
 
   _reportIssue(kind, details) {

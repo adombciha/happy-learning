@@ -18,7 +18,7 @@
   padding: 6px 14px;
   background: var(--bg-card);
   border: 3px solid var(--border-warm);
-  border-bottom: 5px solid var(--border-shadow);
+  box-shadow: 0 5px 0 var(--border-shadow);
   border-radius: var(--radius-lg);
 }
 
@@ -132,7 +132,7 @@
 .mq-stage-card {
   background: var(--bg-card);
   border: 3px solid var(--border-warm);
-  border-bottom: 5px solid var(--border-shadow);
+  box-shadow: 0 5px 0 var(--border-shadow);
   border-radius: var(--radius-lg);
   padding: 10px;
   display: flex;
@@ -235,7 +235,7 @@
   border-radius: var(--radius-lg);
   background: var(--bg-card);
   border: 3px solid var(--border-warm);
-  border-bottom: 6px solid var(--border-shadow);
+  box-shadow: 0 6px 0 var(--border-shadow);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -604,7 +604,7 @@
 .mq-logic-card {
   background: #F7F3FF;
   border: 3px solid #C5B3E6;
-  border-bottom: 5px solid #9F86CF;
+  box-shadow: 0 5px 0 #9F86CF;
   border-radius: var(--radius-lg);
   padding: 6px 14px;
   display: flex;
@@ -1742,3 +1742,709 @@
   transition: width 180ms ease;
 }
 
+
+/* ---- V2 Cute Paper Doll Animations, Tabbed Gear Locker, Daily Missions & Gift Modal ---- */
+
+svg.mq-paper-doll-svg {
+  overflow: hidden;
+  display: block;
+}
+
+.mq-doll-idle {
+  transform-box: fill-box;
+  transform-origin: 50% 82%;
+  animation: mqDollIdle 3.2s ease-in-out infinite;
+}
+
+.mq-doll-bounce {
+  transform-box: fill-box;
+  transform-origin: 50% 82%;
+  animation: mqDollPop 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mq-pet-bob {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+  animation: mqPetBob 2.6s ease-in-out infinite;
+}
+
+.mq-equip-sparkle {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: mqSparklePop 620ms ease-out forwards;
+}
+
+@keyframes mqDollIdle {
+  0%, 100% { transform: translateY(0px) scale(1, 1); }
+  50% { transform: translateY(-4px) scale(1.01, 0.99); }
+}
+
+@keyframes mqDollPop {
+  0% { transform: scale(0.95, 1.04) translateY(4px); }
+  45% { transform: scale(1.03, 0.97) translateY(-7px); }
+  100% { transform: scale(1, 1) translateY(0px); }
+}
+
+@keyframes mqPetBob {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(-1.5deg); }
+}
+
+@keyframes mqSparklePop {
+  0% { opacity: 0; transform: scale(0.75); }
+  35% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 0; transform: scale(1.16); }
+}
+
+/* Gear Locker V2 Layout, Layer Tabs & Silhouette Sticker Grid */
+.mq-locker-card {
+  padding: 18px;
+}
+
+.mq-timer-pill {
+  background: var(--bg-wood);
+  border-color: var(--accent-gold-dark);
+  color: var(--ink-primary);
+  font-weight: 800;
+}
+
+.mq-doll-showcase-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-wood);
+  border: 2px solid var(--border-warm);
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--ink-primary);
+}
+
+.mq-locker-catalog-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mq-layer-tabs {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 4px 2px 8px;
+  scrollbar-width: thin;
+}
+
+.mq-layer-tab {
+  flex: 0 0 auto;
+  min-height: var(--touch-min);
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.mq-layer-tab-active {
+  box-shadow: 0 4px 0 var(--accent-blue-dark);
+}
+
+.mq-sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 680px) {
+  .mq-sticker-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.mq-part-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 28px 12px 14px;
+  min-height: 152px;
+  text-align: center;
+}
+
+.mq-part-btn[data-equipped="true"] {
+  border-color: var(--accent-gold-dark);
+  border-bottom-color: var(--accent-gold-dark);
+  background: var(--bg-card);
+  box-shadow: 0 0 0 4px rgba(247, 201, 72, 0.42);
+}
+
+.mq-part-locked {
+  background: var(--bg-card);
+  border-style: dashed;
+  border-color: var(--border-shadow);
+  opacity: 0.9;
+}
+
+.mq-part-locked:disabled {
+  opacity: 0.88;
+}
+
+.mq-part-silhouette {
+  filter: sepia(0.35) saturate(0.3) brightness(0.95) opacity(0.56);
+}
+
+.mq-part-thumb {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mq-part-thumb img {
+  width: 72px;
+  height: 72px;
+  display: block;
+}
+
+.mq-thumb-chest_badge img {
+  transform: scale(2.8);
+  transform-origin: 50% 80%;
+}
+
+.mq-thumb-hand_prop img {
+  transform: scale(2.15);
+  transform-origin: 78% 58%;
+}
+
+.mq-thumb-eyewear img {
+  transform: scale(2.0);
+  transform-origin: 50% 44%;
+}
+
+.mq-thumb-headgear img {
+  transform: scale(1.75);
+  transform-origin: 50% 24%;
+}
+
+.mq-thumb-uniform_body img {
+  transform: scale(1.85);
+  transform-origin: 50% 80%;
+}
+
+.mq-thumb-cape_back img {
+  transform: scale(1.35);
+  transform-origin: 50% 72%;
+}
+
+.mq-thumb-vehicle_frame img {
+  transform: scale(1.15);
+  transform-origin: 50% 55%;
+}
+
+.mq-part-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  font-weight: 800;
+  border: 2px solid transparent;
+}
+
+.mq-part-badge-equipped {
+  background: var(--accent-gold);
+  border-color: var(--accent-gold-dark);
+  color: var(--ink-primary);
+}
+
+.mq-part-badge-new {
+  background: var(--accent-pink);
+  border-color: var(--accent-pink-dark);
+  color: var(--ink-light);
+}
+
+.mq-part-badge-locked {
+  background: var(--bg-wood);
+  border-color: var(--border-shadow);
+  color: var(--ink-muted);
+}
+
+.mq-part-name {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  line-height: 1.25;
+}
+
+.mq-part-layer-sub {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.mq-part-hint {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  background: var(--bg-card-soft);
+  border: 1.5px solid var(--border-warm);
+  border-radius: var(--radius-pill);
+  padding: 2px 10px;
+}
+
+/* Stage Map: Daily 3-Mission Bar & Retroactive Star Toast */
+.mq-retro-toast {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 18px;
+  background: linear-gradient(90deg, var(--bg-wood), var(--bg-card-soft));
+  border: 3px solid var(--accent-gold-dark);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.mq-mission-bar {
+  padding: 10px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--bg-card);
+}
+
+.mq-mission-bar-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.mq-mission-chips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 860px) {
+  .mq-mission-chips {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mq-mission-chip {
+  background: var(--bg-card-soft);
+  border: 2.5px solid var(--border-warm);
+  box-shadow: 0 4px 0 var(--border-shadow);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--touch-min);
+}
+
+.mq-mission-chip[data-completed="true"] {
+  background: var(--bg-card-soft);
+  border-color: var(--accent-green);
+  box-shadow: 0 4px 0 var(--accent-green-dark);
+}
+
+.mq-mission-chip-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mq-mission-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  line-height: 1.3;
+}
+
+.mq-mission-sub {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.mq-mission-helper-btn {
+  flex-shrink: 0;
+  min-height: var(--touch-min);
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.mq-mission-done-pill {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-green);
+  border: 2px solid var(--accent-green-dark);
+  color: var(--ink-light);
+  font-weight: 800;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.mq-mission-progress-pill {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-wood);
+  border: 2px solid var(--border-warm);
+  color: var(--ink-primary);
+  font-weight: 800;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.mq-gift-cta {
+  animation: mqGiftPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes mqGiftPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(247, 201, 72, 0.55); }
+  50% { box-shadow: 0 0 0 10px rgba(247, 201, 72, 0); }
+}
+
+/* Daily Gift Unbox Modal & Confetti */
+.mq-gift-modal {
+  position: relative;
+  overflow: hidden;
+  max-width: 480px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 28px 24px;
+  background: var(--bg-card);
+  border: 4px solid var(--accent-gold-dark);
+}
+
+.mq-gift-artwork-frame {
+  width: 168px;
+  height: 168px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card-soft);
+  border: 3px solid var(--border-warm);
+  box-shadow: 0 5px 0 var(--border-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.mq-gift-part-name {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--ink-primary);
+}
+
+.mq-gift-sticker-celebrate {
+  font-size: 2rem;
+  line-height: 1.2;
+  padding: 14px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-wood);
+  border: 3px solid var(--accent-gold-dark);
+}
+
+.mq-confetti-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.mq-confetti-piece {
+  position: absolute;
+  top: -12px;
+  left: var(--x, 50%);
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--c, var(--accent-gold));
+  animation: mqConfettiFall 1.8s ease-out var(--d, 0ms) forwards;
+}
+
+@keyframes mqConfettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(360px) rotate(240deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mq-doll-idle,
+  .mq-doll-bounce,
+  .mq-pet-bob,
+  .mq-equip-sparkle,
+  .mq-gift-cta,
+  .mq-confetti-piece {
+    animation: none !important;
+  }
+}
+
+/* M2: Dual Locker Mode Tabs, Favorite Outfits, Secret Base Stage & Stage Map Mini Preview */
+.mq-mode-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+.mq-mode-tab {
+  min-height: var(--touch-min);
+  padding: 10px 20px;
+  font-size: 1.15rem;
+}
+
+.mq-favorites-bar {
+  width: 100%;
+  background: var(--bg-card-soft);
+  border: 3px solid var(--border-warm);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 0 var(--border-shadow);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mq-favorites-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.mq-favorites-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+.mq-fav-slot-btn,
+.mq-fav-save-btn {
+  min-height: var(--touch-min);
+  padding: 8px 16px;
+  font-size: 0.95rem;
+}
+
+.mq-secret-base-view {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mq-secret-base-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-lg);
+  border: 3px solid var(--border-warm);
+  box-shadow: 0 5px 0 var(--border-shadow);
+  background: var(--bg-card-soft);
+  overflow: hidden;
+}
+
+.mq-secret-base-svg-host {
+  width: 100%;
+  height: 100%;
+}
+
+.mq-secret-base-svg-host svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mq-sb-slot-anchor {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 4;
+}
+
+.mq-sb-slot-btn {
+  min-width: 108px;
+  min-height: var(--touch-min);
+  padding: 8px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 253, 247, 0.92);
+  border: 3px dashed var(--border-shadow);
+  box-shadow: 0 4px 0 var(--border-shadow);
+  color: var(--ink-primary);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.mq-sb-slot-btn.is-selected {
+  border-style: solid;
+  border-color: var(--accent-blue);
+  background: var(--bg-card);
+  box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.25), 0 4px 0 var(--border-shadow);
+}
+
+.mq-sb-slot-btn.is-filled {
+  border-style: solid;
+  border-color: var(--accent-green-dark);
+  background: var(--bg-wood);
+}
+
+.mq-sb-slot-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-gold);
+  color: var(--ink-primary);
+  font-size: 0.95rem;
+  font-weight: 900;
+}
+
+.mq-sb-slot-name,
+.mq-sb-slot-empty {
+  font-size: 0.95rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.mq-sb-clear-btn {
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  padding: 0;
+  border-radius: var(--radius-pill);
+  font-size: 1.15rem;
+}
+
+.mq-secret-base-dock {
+  background: var(--bg-card-soft);
+  border: 3px solid var(--border-warm);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 0 var(--border-shadow);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mq-sb-bg-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+.mq-sb-bg-btn {
+  min-height: var(--touch-min);
+  padding: 8px 16px;
+  font-size: 0.95rem;
+}
+
+.mq-sb-item-dock {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 16px;
+}
+
+.mq-sb-dock-item {
+  min-height: 120px;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: var(--radius-md);
+}
+
+.mq-sb-dock-item.is-placed {
+  background: var(--bg-wood);
+  border-color: var(--accent-green-dark);
+}
+
+.mq-stage-map-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 14px;
+}
+
+.mq-stage-map-top-row .mq-mission-bar {
+  flex: 1 1 560px;
+  margin-bottom: 0;
+}
+
+.mq-stage-map-mini-slot {
+  flex: 0 1 280px;
+  display: flex;
+}
+
+.mq-sb-mini-card {
+  width: 100%;
+  background: var(--bg-card);
+  border: 3px solid var(--border-warm);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 0 var(--border-shadow);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mq-sb-mini-svg-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px solid var(--border-warm);
+  background: var(--bg-card-soft);
+}
+
+.mq-sb-mini-svg-wrap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mq-sb-mini-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 960px) {
+  .mq-stage-map-mini-slot {
+    flex: 1 1 100%;
+  }
+
+  .mq-sb-slot-btn {
+    min-width: 84px;
+    padding: 6px 8px;
+  }
+}

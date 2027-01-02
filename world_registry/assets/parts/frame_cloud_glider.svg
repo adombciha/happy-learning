@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="frame_cloud_glider">
-  <g id="vehicle_frame"><path d="M40 386 L92 466 Q256 502 420 466 L472 386 Q256 416 40 386 Z" fill="#7DD3FC" fill-opacity="0.9" stroke="#334155" stroke-width="8"/></g>
+  <defs>
+    <linearGradient id="sg_a70f8c18" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FEE2E2"/>
+      <stop offset="100%" stop-color="#FCA5A5"/>
+    </linearGradient>
+  </defs>
+  <g id="vehicle_frame"><rect x="64" y="388" width="384" height="82" rx="26" fill="#FCA5A5" stroke="#4A3528" stroke-width="7"/><rect x="116" y="408" width="280" height="22" rx="10" fill="#FFF9EE" stroke="#4A3528" stroke-width="4"/><circle cx="144" cy="468" r="22" fill="#4A3528"/><circle cx="368" cy="468" r="22" fill="#4A3528"/></g>
 </svg>

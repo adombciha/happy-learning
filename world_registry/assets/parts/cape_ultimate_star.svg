@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="cape_ultimate_star">
-  <g id="cape_back"><path d="M160 334 Q90 416 74 490 L438 490 Q422 416 352 334 Z" fill="#6366F1" stroke="#334155" stroke-width="7" stroke-linejoin="round"/><circle cx="132" cy="436" r="10" fill="#FDE047"/><circle cx="380" cy="436" r="10" fill="#FDE047"/></g>
+  <defs>
+    <linearGradient id="sg_9006ce9c" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EDE9FE"/>
+      <stop offset="100%" stop-color="#C4B5FD"/>
+    </linearGradient>
+  </defs>
+  <g id="cape_back"><path d="M162 334 Q94 416 82 488 L430 488 Q418 416 350 334 Z" fill="#C4B5FD" stroke="#4A3528" stroke-width="7" stroke-linejoin="round"/><circle cx="136" cy="420" r="12" fill="#FFF9EE"/><circle cx="122" cy="460" r="10" fill="#38BDF8"/><circle cx="376" cy="420" r="12" fill="#FFF9EE"/><circle cx="390" cy="460" r="10" fill="#38BDF8"/></g>
 </svg>

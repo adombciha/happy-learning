@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="hood_eagle_feather">
+  <defs>
+    <linearGradient id="sg_319bab82" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCE7F3"/>
+      <stop offset="100%" stop-color="#F9A8D4"/>
+    </linearGradient>
+  </defs>
+  <g id="headgear"><path d="M142 184 Q152 90 256 84 Q360 90 370 184 Q256 154 142 184 Z" fill="#B47B48" stroke="#4A3528" stroke-width="7" stroke-linejoin="round"/><path d="M172 166 Q256 106 340 166 Q256 146 172 166 Z" fill="#FFF7EB"/><path d="M322 98 Q364 60 384 96 Q356 122 326 114 Z" fill="#7DD3FC" stroke="#4A3528" stroke-width="5" stroke-linejoin="round"/><polygon points="242,150 270,150 256,172" fill="#FBBF24" stroke="#4A3528" stroke-width="5" stroke-linejoin="round"/><circle cx="212" cy="136" r="10" fill="#4A3528"/><circle cx="209" cy="133" r="3.5" fill="#FFFFFF"/><circle cx="300" cy="136" r="10" fill="#4A3528"/><circle cx="297" cy="133" r="3.5" fill="#FFFFFF"/></g>
+</svg>

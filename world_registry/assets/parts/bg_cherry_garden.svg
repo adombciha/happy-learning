@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="bg_cherry_garden">
+  <defs>
+    <linearGradient id="sg_5f1805e6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFEDD5"/>
+      <stop offset="100%" stop-color="#FDBA74"/>
+    </linearGradient>
+  </defs>
+  <g id="scene_bg"><rect width="512" height="512" rx="40" fill="#FFF1F2"/><circle cx="96" cy="96" r="56" fill="#FBCFE8" opacity="0.75"/><circle cx="416" cy="108" r="52" fill="#FBCFE8" opacity="0.75"/><path d="M0 392 Q170 350 340 392 Q435 414 512 384 L512 512 L0 512 Z" fill="#DCFCE7"/><circle cx="128" cy="212" r="7" fill="#F9A8D4"/><circle cx="386" cy="236" r="7" fill="#F9A8D4"/></g>
+</svg>

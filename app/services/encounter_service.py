@@ -19,6 +19,7 @@ from app.schemas import (
     STATEFUL_PUZZLE_INTERACTION_TYPES,
     AvatarPartSpec,
     ClosureSpec,
+    DailyMissionsSnapshot,
     EncounterAttemptRequest,
     EncounterAttemptResponse,
     EncounterStartResponse,
@@ -29,7 +30,7 @@ from app.schemas import (
     StageSpec,
     UIStatus,
 )
-from app.services import puzzle_engine
+from app.services import puzzle_engine, reward_service
 from app.services.content_loader import ContentLoader, LoadedPack
 from app.services.quota_service import (
     _maybe_backup_when_all_locked,
@@ -109,7 +110,7 @@ def build_stage_manifest(
 
 
 def visible_avatar_parts(content_loader: ContentLoader) -> dict[str, AvatarPartSpec]:
-    """Return avatar parts whose unlock_stage_id exists in the active content pack."""
+    """Return avatar parts visible in the active content pack or always-visible rewards."""
     all_parts = content_loader.world.avatar_parts_by_id
     active_pack = content_loader.active_pack
     if active_pack is None:
@@ -118,7 +119,8 @@ def visible_avatar_parts(content_loader: ContentLoader) -> dict[str, AvatarPartS
     return {
         part_id: spec
         for part_id, spec in all_parts.items()
-        if spec.unlock_stage_id in valid_stage_ids
+        if spec.unlock_source in {"daily_gift", "star_milestone"}
+        or (spec.unlock_stage_id is not None and spec.unlock_stage_id in valid_stage_ids)
     }
 
 
@@ -903,6 +905,11 @@ def submit_attempt(
         stars = 0
         ui_phase: UIStatus = "ENCOUNTER"
         response_scaffold = str(active_frame.get("scaffold_level", "L0"))
+        daily_missions_out: DailyMissionsSnapshot | None = None
+        newly_unlocked_star_parts_out: list[str] = []
+        daily_gift_ready_out = False
+        unclaimed_gift_count_out = 0
+        reward_days_completed_out = 0
 
         step_status_out: str | None = None
         board_state_out: dict[str, Any] | None = None
@@ -1567,6 +1574,26 @@ def submit_attempt(
                 "DELETE FROM active_encounter_checkpoint WHERE profile_id = ?;",
                 (profile_id,),
             )
+
+            # Record daily mission progress, gift availability, and cumulative star milestones
+            (
+                daily_missions_out,
+                newly_unlocked_star_parts_out,
+                daily_gift_ready_out,
+                unclaimed_gift_count_out,
+                reward_days_completed_out,
+            ) = reward_service.record_stage_clear_progress(
+                conn,
+                content_loader,
+                profile_id,
+                stage.stage_id,
+                stars,
+                now_ts=now,
+            )
+            for star_part_id in newly_unlocked_star_parts_out:
+                if star_part_id not in newly_unlocked_parts:
+                    newly_unlocked_parts.append(star_part_id)
+
             ui_phase = "REWARD_EQUIP"
             next_variant_out = None
         else:
@@ -1647,6 +1674,11 @@ def submit_attempt(
             rule_check_prompt=rule_check_prompt_out,
             hint_spec=hint_spec_out,
             board_solvable=board_solvable_out,
+            daily_missions=daily_missions_out,
+            newly_unlocked_star_parts=newly_unlocked_star_parts_out,
+            daily_gift_ready=daily_gift_ready_out,
+            unclaimed_gift_count=unclaimed_gift_count_out,
+            reward_days_completed=reward_days_completed_out,
         )
 
         conn.execute(
