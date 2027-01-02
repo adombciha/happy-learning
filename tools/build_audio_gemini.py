@@ -708,6 +708,10 @@ def _update_cue_durations(
                     _apply(panel["cue"])
                 _apply(payload["question_cue"])
                 _apply(payload["closure_cue"])
+            elif pool["interaction_type"] == "english_quest_v1":
+                payload = variant["payload"]
+                _apply(payload["prompt_cue"])
+                _apply(payload["closure_cue"])
             elif pool["interaction_type"] in {"tower_hanoi_v1", "rule_grid_v1", "math_path_v1"}:
                 payload = variant["payload"]
                 for ob_cue in payload.get("onboarding_cues", []):
