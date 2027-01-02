@@ -8,6 +8,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 MEDIA_JS_URL = (REPO_ROOT / "web" / "js" / "media_controller.js").as_uri()
+CAPTURE_JS_URL = (REPO_ROOT / "web" / "js" / "capture_jpeg.js").as_uri()
 
 
 def test_release_all_aborts_both_sfx_and_stage_preloads_without_null_audioctx_error() -> None:
@@ -71,9 +72,9 @@ const pSfx = mc.preloadSfx({{
 await new Promise((r) => setTimeout(r, 0));
 
 const pStage = mc.preloadStageAudio(
-  "v1",
+  {{ stage_id: "stg_test" }},
   {{ files: {{ cue1: "audio/cue1.m4a" }} }},
-  ["cue1"]
+  {{ packVersion: "v1", assetIds: ["cue1"] }}
 );
 await new Promise((r) => setTimeout(r, 0));
 
@@ -143,9 +144,9 @@ const {{ MediaController }} = await import({json.dumps(MEDIA_JS_URL)});
 const mc = new MediaController();
 
 const pStage = mc.preloadStageAudio(
-  "v1",
+  {{ stage_id: "stg_test" }},
   {{ files: {{ cue_old: "audio/cue_old.m4a" }} }},
-  ["cue_old"]
+  {{ packVersion: "v1", assetIds: ["cue_old"] }}
 );
 await new Promise((r) => setTimeout(r, 0));
 
@@ -175,3 +176,106 @@ console.log(JSON.stringify({{
     data = json.loads(proc.stdout.strip())
     assert data["abortedUrls"] == ["/assets/v1/audio/cue_old.m4a"]
     assert data["stageSize"] == 0
+
+
+def test_capture_jpeg_purity_backoff_mutex_and_media_controller_surface() -> None:
+    """Verify capture_jpeg.js purity/backoff/mutex and MediaController surface."""
+    harness = f"""
+import assert from "node:assert/strict";
+
+const captureMod = await import({json.dumps(CAPTURE_JS_URL)});
+const mediaMod = await import({json.dumps(MEDIA_JS_URL)});
+
+const {{ captureElementToJpegBlob, createFrameCapturer, readFileAsImage }} = captureMod;
+const {{ MediaController }} = mediaMod;
+
+assert.equal(typeof captureElementToJpegBlob, "function");
+assert.equal(typeof createFrameCapturer, "function");
+assert.equal(typeof readFileAsImage, "function");
+
+// Legacy audio/capture methods must be removed; getVideoElement must exist
+assert.equal(MediaController.prototype.playCue, undefined);
+assert.equal(MediaController.prototype.playCueWithOptionalZh, undefined);
+assert.equal(MediaController.prototype.captureJpegFrame, undefined);
+assert.equal(typeof MediaController.prototype.getVideoElement, "function");
+
+const mc = new MediaController();
+const fakeVideoRef = {{ readyState: 2, videoWidth: 960, videoHeight: 720, srcObject: {{}} }};
+mc.attachElements(fakeVideoRef, {{ ignored: true }});
+assert.equal(mc.getVideoElement(), fakeVideoRef);
+
+// Video with readyState < 2 returns null
+assert.equal(
+  await captureElementToJpegBlob({{ readyState: 1, videoWidth: 640, videoHeight: 480 }}),
+  null
+);
+
+// Quality backoff + 480px maxDim bounding
+const drawCalls = [];
+const qualityAttempts = [];
+let resolvePendingBlob = null;
+const fakeCanvas = {{
+  width: 0,
+  height: 0,
+  getContext(kind) {{
+    assert.equal(kind, "2d");
+    return {{
+      drawImage(src, x, y, w, h) {{
+        drawCalls.push({{ src, x, y, w, h }});
+      }},
+    }};
+  }},
+  toBlob(cb, mime, quality) {{
+    assert.equal(mime, "image/jpeg");
+    qualityAttempts.push(quality);
+    if (resolvePendingBlob) {{
+      const fn = resolvePendingBlob;
+      resolvePendingBlob = null;
+      fn(cb, quality);
+      return;
+    }}
+    // First quality (0.78) exceeds 102400 bytes; second (0.6) fits
+    const size = quality > 0.7 ? 150000 : 42000;
+    cb({{ size, type: mime, quality }});
+  }},
+}};
+
+const blob = await captureElementToJpegBlob(fakeVideoRef, {{ canvasEl: fakeCanvas }});
+assert.equal(fakeCanvas.width, 480);
+assert.equal(fakeCanvas.height, 360);
+assert.deepEqual(qualityAttempts, [0.78, 0.6]);
+assert.equal(blob.size, 42000);
+assert.equal(drawCalls.length, 1);
+
+// Image element scaling (tall image 600x1200 -> 240x480)
+const imgBlob = await captureElementToJpegBlob(
+  {{ naturalWidth: 600, naturalHeight: 1200 }},
+  {{ canvasEl: fakeCanvas }}
+);
+assert.equal(fakeCanvas.width, 240);
+assert.equal(fakeCanvas.height, 480);
+assert.equal(imgBlob.size, 42000);
+
+// createFrameCapturer inFlight mutex prevents overlapping captures
+const capturer = createFrameCapturer({{ canvasEl: fakeCanvas }});
+let heldCb = null;
+resolvePendingBlob = (cb) => {{
+  heldCb = cb;
+}};
+const p1 = capturer.capture(fakeVideoRef);
+const p2 = capturer.capture(fakeVideoRef);
+assert.equal(await p2, null);
+heldCb({{ size: 1234, type: "image/jpeg" }});
+const r1 = await p1;
+assert.equal(r1.size, 1234);
+
+console.log(JSON.stringify({{ ok: true }}));
+"""
+    proc = subprocess.run(
+        ["node", "--input-type=module", "-e", harness],
+        cwd=str(REPO_ROOT),
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert json.loads(proc.stdout.strip())["ok"] is True

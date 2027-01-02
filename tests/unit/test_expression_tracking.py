@@ -26,7 +26,7 @@ class _StubExpressionVisionPort:
 
     def __init__(self, blendshapes: dict[str, float]) -> None:
         self._delegate = NullVisionPort()
-        self.engine = AttentionEngine()
+        self._engine = AttentionEngine()
         self._blendshapes = blendshapes
 
     def __getattr__(self, name: str) -> object:
@@ -49,7 +49,7 @@ class _StubExpressionVisionPort:
     ) -> VisionFrameResponse:
         _ = (device_id, raw_bytes, calibration_active, last_touch_age_sec)
         if game_phase.upper() == "ENCOUNTER":
-            self.engine.update_expression(  # type: ignore[attr-defined]
+            self._engine.update_expression(
                 session_id,
                 self._blendshapes,
                 prototypes_by_label=expression_prototypes,
@@ -63,6 +63,17 @@ class _StubExpressionVisionPort:
     def extract_expression_vector(self, raw_bytes: bytes) -> bytes:
         _ = raw_bytes
         return pack_blendshapes_208b(self._blendshapes)
+
+    def get_session_summary(self, session_id: str) -> dict[str, object]:
+        return self._engine.get_session_summary(session_id)
+
+    def clear_session(self, session_id: str) -> None:
+        self._engine.clear_session(session_id)
+
+    def pop_expression_to_persist(
+        self, session_id: str
+    ) -> tuple[str, float, str | None] | None:
+        return self._engine.pop_expression_to_persist(session_id)
 
 
 def test_pack_unpack_blendshapes_208b_and_heuristics() -> None:
@@ -223,4 +234,19 @@ def test_expression_enroll_frame_telemetry_overview_and_wipe(client: TestClient)
     assert r_del_expr.status_code == 200
     assert r_del_expr.json()["deleted"] is True
     assert r_del_expr.json()["remaining_counts"] == {}
-    assert client.get("/api/v1/parent/export?format=json").status_code == 200
+
+    # Canonical PIN/lockout redaction across settings and export endpoints
+    settings_payload = client.get("/api/v1/parent/settings").json()["settings"]
+    for redacted_key in ("pin_hash_scrypt", "pin_failed_attempts", "pin_locked_until_ts"):
+        assert redacted_key not in settings_payload
+
+    export_resp = client.get("/api/v1/parent/export?format=json")
+    assert export_resp.status_code == 200
+    exported_settings = export_resp.json()["parent_settings"]
+    for redacted_key in ("pin_hash_scrypt", "pin_failed_attempts", "pin_locked_until_ts"):
+        assert redacted_key not in exported_settings
+
+    # Ending session clears VisionPort session state cleanly without .engine bypass
+    r_end = client.post(f"/api/v1/sessions/{sess['session_id']}/end")
+    assert r_end.status_code == 200
+    assert stub_vp.pop_expression_to_persist(sess["session_id"]) is None

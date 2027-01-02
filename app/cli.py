@@ -20,6 +20,7 @@ from app.db.connection import (
     run_migrations,
 )
 from app.db.seed import seed_database, set_parent_pin
+from app.services.settings_service import is_pin_configured
 
 
 def _is_loopback_host(host: str) -> bool:
@@ -52,12 +53,7 @@ def run_preflight(settings: Settings) -> dict[str, Any]:
     if settings.learning_db_path.is_file():
         conn = open_learning_db(settings.learning_db_path)
         try:
-            row = conn.execute(
-                "SELECT value_json FROM parent_settings WHERE key = 'pin_hash_scrypt';"
-            ).fetchone()
-            if row is not None:
-                parsed = json.loads(row["value_json"])
-                checks["pin_configured"] = bool(isinstance(parsed, dict) and parsed.get("hash"))
+            checks["pin_configured"] = is_pin_configured(conn)
         except Exception as exc:
             checks["errors"].append(f"Failed to read learning DB: {exc}")
             checks["core_ready"] = False

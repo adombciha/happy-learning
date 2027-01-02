@@ -9,6 +9,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+from app.services.pack_walker import iter_variant_cues
+
 DEFAULT_CONTENT_SRC = Path("content_src")
 DEFAULT_WORLD_DIR = Path("world_registry")
 
@@ -1985,15 +1987,10 @@ def validate_locales_manifest(
 
 def _lint_logic_cues(payload: dict[str, Any], ctx: str) -> None:
     """Validate onboarding_cues and rule_check_templates inside logic puzzle payloads."""
-    for ob_idx, cue in enumerate(payload.get("onboarding_cues", [])):
-        en_str = str(cue["transcript"]["en"])
-        lint_role_callsign(en_str, context=f"{ctx}.onboarding_cues[{ob_idx}]")
+    for cref in iter_variant_cues({"payload": payload}, interaction_type="tower_hanoi_v1"):
+        rel_path = cref.field_path.removeprefix("payload.")
+        lint_role_callsign(str(cref.cue["transcript"]["en"]), context=f"{ctx}.{rel_path}")
     for rc_idx, rc in enumerate(payload.get("rule_check_templates", [])):
-        prompt_cue = rc.get("prompt_cue", {})
-        lint_role_callsign(
-            str(prompt_cue["transcript"]["en"]),
-            context=f"{ctx}.rule_check_templates[{rc_idx}].prompt_cue",
-        )
         options = rc.get("options", [])
         if len(options) != 2:
             raise ContentValidationError(
@@ -2775,20 +2772,14 @@ def expand_and_validate_all(
             if not variants:
                 raise ContentValidationError(f"Pool {pool_id} must contain >= 1 comic variant")
             for v_idx, var in enumerate(variants):
-                for p_idx, panel in enumerate(var.get("story_panels", [])):
-                    lint_role_callsign(
-                        str(panel["cue"]["transcript"]["en"]),
-                        context=f"{pool_id}[{v_idx}].story_panels[{p_idx}]",
-                    )
+                for cref in iter_variant_cues(
+                    var,
+                    pool_id=pool_id,
+                    interaction_type="micro_comic_v1",
+                    v_idx=v_idx,
+                ):
+                    lint_role_callsign(str(cref.cue["transcript"]["en"]), context=cref.context)
                 payload = var["payload"]
-                lint_role_callsign(
-                    str(payload["question_cue"]["transcript"]["en"]),
-                    context=f"{pool_id}[{v_idx}].question_cue",
-                )
-                lint_role_callsign(
-                    str(payload["closure_cue"]["transcript"]["en"]),
-                    context=f"{pool_id}[{v_idx}].closure_cue",
-                )
                 for o_idx, opt in enumerate(payload.get("options", [])):
                     lint_role_callsign(
                         str(opt.get("label_en", "")),

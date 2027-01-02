@@ -2,15 +2,12 @@
 
 from __future__ import annotations
 
-import json
-import secrets
 import sqlite3
 import time
 from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Query
 
-from app.db.connection import transaction
 from app.routes.deps import (
     BinaryBodyDep,
     BiometricsConnDep,
@@ -20,21 +17,14 @@ from app.routes.deps import (
 )
 from app.schemas import BodyActionCode, VisionActionResponse, VisionFrameResponse
 from app.services.avatar_service import AvatarError, decode_and_validate_image
+from app.services.settings_service import is_calibration_active
+from app.services.telemetry_service import record_expression_reaction
 
 router = APIRouter(prefix="/api/v1/vision", tags=["vision"])
 
 
 def _is_calibration_active(conn: sqlite3.Connection, now: int) -> bool:
-    row = conn.execute(
-        "SELECT value_json FROM parent_settings WHERE key = 'calibration_mode_until_ts';"
-    ).fetchone()
-    if row is None:
-        return False
-    try:
-        until = int(json.loads(row["value_json"]) or 0)
-        return until > now
-    except (ValueError, TypeError):
-        return False
+    return is_calibration_active(conn, now)
 
 
 def _load_expression_prototypes(
@@ -99,44 +89,23 @@ def post_vision_frame(
         variant_id=variant_id,
     )
 
-    engine = getattr(vision_port, "engine", None)
-    if (
-        game_phase.upper() == "ENCOUNTER"
-        and engine is not None
-        and hasattr(engine, "pop_expression_to_persist")
-    ):
-        expr_event = engine.pop_expression_to_persist(session_id)
+    if game_phase.upper() == "ENCOUNTER":
+        expr_event = vision_port.pop_expression_to_persist(session_id)
         if expr_event is not None:
             label, confidence, ev_variant_id = expr_event
-            payload = {
-                "label": label,
-                "confidence": round(float(confidence), 4),
-                "question_age_sec": (
-                    round(float(question_age_sec), 2) if question_age_sec is not None else None
-                ),
-            }
-            with transaction(learning_conn):
-                learning_conn.execute(
-                    """
-                    INSERT OR IGNORE INTO telemetry_events (
-                        event_uuid, ts_ms, profile_id, device_id, session_id,
-                        content_version, stage_id, slot_id, variant_id,
-                        event_type, payload_json
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'expression_reaction', ?);
-                    """,
-                    (
-                        f"expr_{secrets.token_hex(12)}",
-                        int(time.time() * 1000),
-                        profile_id,
-                        str(session["device_id"]),
-                        session_id,
-                        str(session.get("content_pack_version") or ""),
-                        stage_id,
-                        slot_id,
-                        ev_variant_id or variant_id,
-                        json.dumps(payload),
-                    ),
-                )
+            record_expression_reaction(
+                learning_conn,
+                profile_id=profile_id,
+                device_id=str(session["device_id"]),
+                session_id=session_id,
+                content_version=str(session.get("content_pack_version") or ""),
+                stage_id=stage_id,
+                slot_id=slot_id,
+                variant_id=ev_variant_id or variant_id,
+                label=label,
+                confidence=confidence,
+                question_age_sec=question_age_sec,
+            )
     return resp
 
 

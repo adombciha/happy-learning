@@ -10,7 +10,6 @@ from typing import TYPE_CHECKING, Any
 
 from app.db.connection import transaction
 from app.schemas import (
-    AvatarPartSpec,
     DailyGiftClaimResponse,
     DailyMissionItem,
     DailyMissionsSnapshot,
@@ -59,22 +58,10 @@ WISHLIST_PET_PART_IDS: tuple[str, ...] = (
 )
 
 def load_rewards_copy(content_loader: ContentLoader) -> dict[str, Any]:
-    """Load world_registry/rewards_copy.json if present, falling back to built-in defaults."""
+    """Load world_registry/rewards_copy.json via ContentLoader's stat-keyed cache."""
+    if hasattr(content_loader, "get_rewards_copy"):
+        return content_loader.get_rewards_copy()
     return load_rewards_copy_from_dir(content_loader.settings.world_registry_dir)
-
-
-def _visible_avatar_parts_map(content_loader: ContentLoader) -> dict[str, AvatarPartSpec]:
-    all_parts = content_loader.world.avatar_parts_by_id
-    active_pack = content_loader.active_pack
-    if active_pack is None:
-        return dict(all_parts)
-    valid_stage_ids = {s.stage_id for s in active_pack.curriculum.stages}
-    return {
-        part_id: spec
-        for part_id, spec in all_parts.items()
-        if spec.unlock_source in {"daily_gift", "star_milestone"}
-        or (spec.unlock_stage_id is not None and spec.unlock_stage_id in valid_stage_ids)
-    }
 
 
 def _ensure_reward_meta(conn: sqlite3.Connection, profile_id: str) -> dict[str, Any]:
@@ -448,7 +435,7 @@ def sync_star_milestones(
 
         unlocked_list = _parse_json_list(prof_row["unlocked_parts_json"])
         unlocked_set = set(unlocked_list)
-        visible_parts = _visible_avatar_parts_map(content_loader)
+        visible_parts = content_loader.get_visible_avatar_parts()
 
         eligible = sorted(
             (
@@ -626,7 +613,7 @@ def claim_daily_gift(
         ).fetchone()
         claim_number = 1 + (int(claimed_row["cnt"]) if claimed_row else 0)
 
-        visible_parts = _visible_avatar_parts_map(content_loader)
+        visible_parts = content_loader.get_visible_avatar_parts()
         unowned_daily = sorted(
             (
                 spec
@@ -811,7 +798,7 @@ def save_profile_outfit(
         raise RewardError(400, f"Unknown partner_id '{req.partner_id}'.")
 
     unlocked = set(_parse_json_list(prof_row["unlocked_parts_json"]))
-    visible_parts = _visible_avatar_parts_map(content_loader)
+    visible_parts = content_loader.get_visible_avatar_parts()
 
     validated_equipped: dict[str, str] = {}
     for layer, part_id in req.equipped_parts.items():
@@ -927,7 +914,7 @@ def save_secret_base(
         raise RewardError(404, f"Profile '{target_profile_id}' not found.")
 
     unlocked = set(_parse_json_list(prof_row["unlocked_parts_json"]))
-    visible_parts = _visible_avatar_parts_map(content_loader)
+    visible_parts = content_loader.get_visible_avatar_parts()
 
     scene_bg_id = req.scene_bg_part_id
     if scene_bg_id is not None:

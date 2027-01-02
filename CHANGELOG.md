@@ -7,6 +7,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Dual-Axis Locale Unification (`app/services/locale_service.py`, `web/js/locale_prefs.js`)**:
+  - Consolidated `ui_language` × `voice_locale` manifest loading (`load_locales_manifest(strict=...)`), registry lookups, preference precedence (`resolve_global_locale_prefs()`, `resolve_effective_display_prefs()`), legacy projections (`language_from_legacy_zhuyin()`, `voice_from_legacy_speech()`, `legacy_zhuyin_from_language()`, `legacy_speech_from_voice()`), and bidirectional 4-way write mirroring (`mirror_global_locale_updates()`, `mirror_profile_locale_overrides()`) into `app/services/locale_service.py`, delegated from `app/services/profile_service.py`, `app/routes/health.py`, and `app/routes/parent.py`.
+  - Added Node-safe pure ESM `web/js/locale_prefs.js` owning the single JS `BUILTIN_FALLBACK_MANIFEST`, precedence/mirroring helpers (`resolveGlobalDisplayPrefs()`, `resolveWorkspaceDisplayPrefs()`, `mirrorGlobalLocaleSettings()`, `mirrorProfileLocaleOverrides()`), and `localStorage` wrappers (`DEMO_LANGUAGE_STORAGE_KEY`, `DEMO_VOICE_STORAGE_KEY`, `PARENT_LANGUAGE_STORAGE_KEY`); removed hardcoded locale codes in `web/js/ui_workspace.js` and redundant `zhSpeechMode` prop threading across `ui_workspace.js`, `mission_dispatch.js`, `story_panels.js`, `eco_comic.js`, `english_quest.js`, and `chinese_quest.js`.
+- **Backend Settings/Parent Deepening, `VisionPort` Seam Closure & `ContentLoader` Caching (`app/services/settings_service.py`, `parent_service.py`, `vision_port.py`, `content_loader.py`)**:
+  - Created `app/services/settings_service.py` to own all `parent_settings` SQL reads/writes (consolidating all 12 raw SQL sites across `app/routes/`, `app/services/`, `app/cli.py`, and `app/db/`) and canonical redaction (`REDACTED_SETTING_KEYS`, `read_all_safe_settings()`, `export_redacted_settings()`).
+  - Extracted parent dashboard business logic into `app/services/parent_service.py`, keeping `app/routes/parent.py` as thin HTTP adapters.
+  - Promoted `get_session_summary()`, `clear_session()`, and `pop_expression_to_persist()` onto `VisionPort` (`NullVisionPort` and `VisionManager`), eliminating `.engine` bypasses in `parent.py`, `sessions.py`, and `vision.py`, and routed `vision.py` expression telemetry persistence through `telemetry_service.record_expression_reaction()`.
+  - Moved cached `get_rewards_copy()` and `get_visible_avatar_parts()` onto `ContentLoader`, removing duplicate disk reads and part filtering in `reward_service.py` and `encounter_service.py`.
+- **Centralized Content-Pack Traversal & World-Registry Deduplication (`app/services/pack_walker.py`, `content_loader.py`, `web/js/chapter_defaults.js`)**:
+  - Added pure-stdlib `app/services/pack_walker.py` (`CueRef`, `IvsTextRef`, `iter_variant_cues()`, `iter_pack_cues()`, `iter_variant_ivs_texts()`, `iter_pack_ivs_texts()`, `collect_cue_asset_and_variant_ids()`, `unwrap_rule_feedback_catalog()`), replacing 7 parallel payload walkers across `tools/build_audio_gemini.py`, `tools/compile_bpmf_font.py`, `tools/expand_and_validate.py`, `tools/build_offline.py`, and `parent_service.get_font_audit_data()`.
+  - Deduplicated `DEFAULT_REWARDS_COPY`, `DEFAULT_CHAPTER_TITLES`, `DEFAULT_CHAPTER_TITLES_EN`, `load_rewards_copy_from_dir()`, `compute_world_assets_sha8()`, and `build_public_world_manifest()` in `app/services/content_loader.py` (reused by `tools/build_offline.py` and `telemetry_service.py`), added `web/js/chapter_defaults.js` shared across JS views/dashboards/offline telemetry, and kept stage cue extraction solely in `web/js/media_controller.js` (`extractCuesFromStageData()`).
+- **Headless Child-Workspace Coordinator & Stateless Views (`web/js/workspace_coordinator.js`, `web/js/views/*.js`)**:
+  - Extracted `WorkspaceCoordinator` in `web/js/workspace_coordinator.js` (folding `TwoLayerStateMachine` internally behind injected `api`, `media`, `captureFrame`, `timers`, `localePrefs`, `onSnapshot`, and `onBeforeUnloadGuard` adapters, emitting plain snapshots with `changeKind: "chrome" | "full"` and zero DOM/auto-boot side effects on import).
+  - Extracted stateless DOM view modules `web/js/views/stage_map_view.js`, `daily_missions_view.js`, and `gift_modal_view.js`, keeping `web/js/ui_workspace.js` as a thin browser DOM shell; replaced the source-rewriting temp `.mjs` hack in `tests/unit/test_ui_stage_clear_state_persistence.py` with direct Node ESM seam tests importing `WorkspaceCoordinator` and `views/*.js`.
+- **Capability-Driven Transport Seam & Modular Offline Parity (`web/js/api_client.js`, `telemetry_queue.js`, `web/js/offline/offline_{auth,profiles,telemetry}.js`)**:
+  - Added uniform `getCapabilities()`, `getTransportCapabilities()`, `downloadReport()`, `isPinConfigured()`, and `getPrecacheGroups()` parity across `ApiClient` and `OfflineApiClient`, removing direct `this.offline` / `isOfflineMode()` / `getOfflineConfig()` branching from `parent_dashboard.js`, `ui_workspace.js`, `workspace_coordinator.js`, and `chinese_quest.js`.
+  - Extracted shared `TelemetryQueue` (`web/js/telemetry_queue.js`) and split `web/js/offline/offline_api_client.js` into `offline_auth.js` (`OfflineParentAuthManager`), `offline_profiles.js`, and `offline_telemetry.js`.
+- **Media Playback Collapse & Shared Bounded-JPEG Capture (`web/js/media_controller.js`, `web/js/capture_jpeg.js`)**:
+  - Merged duplicate playback paths into `_playBuffer()` and removed dead `playCueWithOptionalZh()` and the legacy positional `preloadStageAudio()` overload in `web/js/media_controller.js` (updating `web/js/components/rule_puzzle.js` and `tests/unit/test_media_preload_abort_regression.py`).
+  - Extracted shared 480px bounded-JPEG capture module `web/js/capture_jpeg.js` (`captureElementToJpegBlob()`, `createFrameCapturer()`, `readFileAsImage()`) consumed by both `web/js/ui_workspace.js` and `web/js/parent_dashboard.js`.
+
+### Fixed
+
+- Fixed `web/js/parent_dashboard.js` invalid legacy fallback voice code (`"zh-TW+en-US"`) by routing through `locale_prefs.voiceFromLegacySpeech()`.
+- Fixed `app/routes/health.py` vs. `app/services/profile_service.py` legacy `zh_speech_mode == "off"` mapping drift by unifying legacy voice projection in `app/services/locale_service.py`.
+- Fixed `app/services/telemetry_service.py` redacted report export (`export_redacted_report()`) so `pin_failed_attempts` and `pin_locked_until_ts` are redacted alongside `pin_hash_scrypt` via `settings_service.REDACTED_SETTING_KEYS`.
+- Fixed `get_font_audit_data()` (in `app/services/parent_service.py` via `pack_walker.iter_pack_ivs_texts()`) to include `micro_comic_v1` `payload.panels[].cue` and avoid double-iterating `payload.options`.
+
 ## [0.23.0] - 2027-01-02
 
 ### Added

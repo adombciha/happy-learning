@@ -120,7 +120,7 @@
 
 ### 零伺服器純前端離線 Standalone PWA 與展示模式（V0.22.0）
 
-- **相容子路徑之純靜態架構（`web/js/asset_urls.js`、`web/js/offline/`、`web/sw.js`）**：所有前端資源路徑（`worldAssetUrl()`、`packAssetUrl()`、`poolJsonUrl()`、`resolveAvatarUrl()`、`parentPageUrl()`、`childPageUrl()`）皆改依 `#mq-offline-config` 相對解析（預設 `./`，亦可自訂 `--base-path`），同一份靜態產物可無縫部署於根目錄 `/` 或子路徑（如 GitHub Pages `/happy-learning/`）。偵測到離線模式（`#mq-offline-config` 或 `?mode=offline`）時，`createApiClient()` 自動載入 `OfflineApiClient`，全程發出 **0** 個 `/api/v1/*` 網路請求，同時完整保留 FastAPI 伺服器模式。
+- **相容子路徑之純靜態架構與前後端深層模組切分（`web/js/asset_urls.js`、`web/js/offline/`、`web/js/workspace_coordinator.js`、`web/sw.js`）**：所有前端資源路徑（`worldAssetUrl()`、`packAssetUrl()`、`poolJsonUrl()`、`resolveAvatarUrl()`、`parentPageUrl()`、`childPageUrl()`）皆改依 `#mq-offline-config` 相對解析（預設 `./`，亦可自訂 `--base-path`），同一份靜態產物可無縫部署於根目錄 `/` 或子路徑（如 GitHub Pages `/happy-learning/`）。`ApiClient`（`web/js/api_client.js`）與 `OfflineApiClient`（`web/js/offline/offline_api_client.js`，內部委派 `offline_auth.js`、`offline_profiles.js`、`offline_telemetry.js` 與共用 `telemetry_queue.js`）提供一致的 `getCapabilities()` 與 `downloadReport()` 介面，使 `ui_workspace.js`、無頭狀態協調器 `WorkspaceCoordinator`（`web/js/workspace_coordinator.js` ＋ 無狀態視圖 `web/js/views/*.js`）及 `parent_dashboard.js` 零線上／離線分支，並共用 `locale_prefs.js`、`chapter_defaults.js` 與 `capture_jpeg.js`。後端亦由 `locale_service.py`、`settings_service.py`、`parent_service.py`、`pack_walker.py`、`content_loader.py` 與 `VisionPort` 統一收斂雙軸語系優先序／鏡射、`parent_settings` SQL／脫敏、內容包走訪及視覺工作階段介面。
 - **IndexedDB 持久化與純 JS 同構引擎**：本機資料持久化於瀏覽器 IndexedDB（`meow_quest_offline_v1`，共 11 個 Object Stores，`web/js/offline/storage_idb.js`），搭配純 JS 確定性引擎（`puzzle_engine.js`、`encounter_engine.js`、`reward_engine.js`、`quota_engine.js`、`pack_store.js`），完整支援全部 9 種題型、鷹架提示、每日 3 任務、驚喜禮盒、穿搭與我的秘密基地。
 - **離線無相機能力與家長工具**：
   - `chinese_quest_v1` 的 `body_action` 題型於離線模式直接顯示純點擊動作選項卡，無需攝影機或 8 秒等待。
@@ -142,9 +142,9 @@ happy-learning/
 │   ├── config.py                # Pydantic Settings（.env）與鎖定常數
 │   ├── main.py                  # FastAPI 工廠、RLIMIT_CORE=0、HTML 殼層與 /api 404 防護
 │   ├── schemas.py               # 共用 Pydantic v2 Schema（僅依賴 stdlib + pydantic）
-│   ├── db/                      # 雙 SQLite WAL（learning.db 001..005 遷移與 biometrics.db）及種子資料
-│   ├── routes/                  # REST API 路由（auth, profiles, sessions, encounters, vision, telemetry, parent, assets, health）
-│   ├── services/                # 核心領域服務、puzzle_engine.py、reward_service.py 與 VisionPort 協定
+│   ├── db/                      # 雙 SQLite WAL（learning.db 001..006 遷移與 biometrics.db）及種子資料
+│   ├── routes/                  # 精簡 REST API 路由（auth, profiles, sessions, encounters, vision, telemetry, parent, assets, health）
+│   ├── services/                # 核心領域服務（locale_service, settings_service, parent_service, pack_walker, content_loader, puzzle_engine, reward_service, VisionPort）
 │   └── vision/                  # 僅 M2 載入之隔離監督器、spawn worker、enroll_helper、AttentionEngine
 ├── content_src/                 # 題庫源檔、課程圖、規則回饋目錄、BpmfIVS 字典與資產清單
 │   ├── assets_manifest.json     # 外部字型、字典與視覺模型之宣告式 URL 與校驗碼
@@ -166,7 +166,7 @@ happy-learning/
 │   ├── setup_local_https.sh
 │   ├── run_server.sh
 │   └── launch_kiosk_client.sh
-├── web/                         # 零編譯前端（index.html, parent.html, manifest.webmanifest, sw.js, js/asset_urls.js, js/offline/ 等）
+├── web/                         # 零編譯前端（index.html, parent.html, sw.js, js/workspace_coordinator.js, js/views/, js/locale_prefs.js, js/chapter_defaults.js, js/capture_jpeg.js, js/telemetry_queue.js, js/asset_urls.js, js/offline/offline_{auth,profiles,telemetry}.js）
 ├── tests/                       # 單元測試與 Playwright E2E 測試（M1 與 `vision` 標記）
 │   ├── conftest.py
 │   ├── unit/
@@ -379,8 +379,8 @@ pytest tests/unit --cov=app --cov=tools --cov-fail-under=80
 pytest tests/e2e -m "not vision"
 pytest tests/e2e/test_cute_rewards_playwright.py tests/e2e/test_secret_base_playwright.py -v
 
-# 零伺服器離線版單元測試與子路徑 Playwright E2E 測試（無 FastAPI 伺服器）
-.venv/bin/pytest tests/unit/test_offline_asset_urls.py tests/unit/test_offline_storage_and_quota.py tests/unit/test_offline_parity.py tests/unit/test_offline_api_client.py tests/unit/test_build_offline.py -v
+# 零伺服器離線版、無頭 Node ESM 協調器單元測試與子路徑 Playwright E2E 測試（無 FastAPI 伺服器）
+.venv/bin/pytest tests/unit/test_offline_asset_urls.py tests/unit/test_offline_storage_and_quota.py tests/unit/test_offline_parity.py tests/unit/test_offline_api_client.py tests/unit/test_build_offline.py tests/unit/test_ui_stage_clear_state_persistence.py -v
 .venv/bin/pytest tests/e2e/test_offline_standalone_playwright.py -v
 
 # 完整 Playwright E2E 測試（M1 + M2 模擬相機與專注力流程）

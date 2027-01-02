@@ -18,6 +18,8 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+from app.services.pack_walker import iter_pack_cues
+
 DEFAULT_CACHE_DIR = Path("build_cache/tts")
 DEFAULT_TTS_API_VERSION = "v1beta"
 DEFAULT_TTS_ENGINE = "gemini"
@@ -103,71 +105,8 @@ def collect_audio_cues(
             "_speakers": {clean_speaker},
         }
 
-    # Map pool_id -> stage dispatch partner_id so english_quest_v1 cues use consistent speakers
-    pool_partner_map: dict[str, str] = {}
-    dispatch_map = expanded.get("mission_dispatch", {})
-    for stage in expanded.get("curriculum_graph", {}).get("stages", []):
-        beat = dispatch_map.get(stage.get("dispatch_beat_id"), {})
-        partner_id = str(beat.get("partner_id") or "narrator")
-        for slot in stage.get("slots", []):
-            if slot.get("pool_ref"):
-                pool_partner_map[str(slot["pool_ref"])] = partner_id
-
-    for pool_id, pool in expanded["pools"].items():
-        for variant in pool["variants"]:
-            vid = str(variant["variant_id"])
-            for p_idx, panel in enumerate(variant.get("story_panels", [])):
-                _register(
-                    panel["cue"],
-                    f"{pool_id}.{vid}.story_panels[{p_idx}]",
-                    speaker_id=str(panel.get("partner_id") or "narrator"),
-                )
-            if pool["interaction_type"] == "micro_comic_v1":
-                payload = variant["payload"]
-                for p_idx, panel in enumerate(payload.get("panels", [])):
-                    _register(
-                        panel["cue"],
-                        f"{pool_id}.{vid}.payload.panels[{p_idx}]",
-                        speaker_id=str(panel.get("partner_id") or "narrator"),
-                    )
-                _register(payload["question_cue"], f"{pool_id}.{vid}.question_cue", "narrator")
-                _register(payload["closure_cue"], f"{pool_id}.{vid}.closure_cue", "narrator")
-            elif pool["interaction_type"] in {"english_quest_v1", "chinese_quest_v1"}:
-                payload = variant["payload"]
-                eng_speaker = pool_partner_map.get(pool_id, "narrator")
-                _register(payload["prompt_cue"], f"{pool_id}.{vid}.prompt_cue", eng_speaker)
-                _register(payload["closure_cue"], f"{pool_id}.{vid}.closure_cue", "narrator")
-            elif pool["interaction_type"] in {"tower_hanoi_v1", "rule_grid_v1", "math_path_v1"}:
-                payload = variant["payload"]
-                for ob_idx, ob_cue in enumerate(payload.get("onboarding_cues", [])):
-                    _register(
-                        ob_cue,
-                        f"{pool_id}.{vid}.onboarding_cues[{ob_idx}]",
-                        speaker_id="captain_milo",
-                    )
-                for rc_idx, rc in enumerate(payload.get("rule_check_templates", [])):
-                    if isinstance(rc, dict) and isinstance(rc.get("prompt_cue"), dict):
-                        _register(
-                            rc["prompt_cue"],
-                            f"{pool_id}.{vid}.rule_check_templates[{rc_idx}].prompt_cue",
-                            speaker_id="captain_milo",
-                        )
-
-    for rule_id, entry in expanded.get("rule_feedback_catalog", {}).items():
-        if isinstance(entry, dict) and isinstance(entry.get("cue"), dict):
-            _register(entry["cue"], f"rule_feedback_catalog.{rule_id}", speaker_id="narrator")
-
-    for beat_id, beat in expanded["mission_dispatch"].items():
-        _register(
-            beat["dispatch_cue"],
-            f"mission_dispatch.{beat_id}.dispatch_cue",
-            speaker_id="captain_milo",
-        )
-        _register(
-            beat["victory_cue"],
-            f"mission_dispatch.{beat_id}.victory_cue",
-            speaker_id=str(beat.get("partner_id") or "captain_milo"),
-        )
+    for cue_ref in iter_pack_cues(expanded):
+        _register(cue_ref.cue, cue_ref.source, speaker_id=cue_ref.speaker_id)
 
     for cue_obj in cues.values():
         speakers = sorted(cue_obj.pop("_speakers"))
@@ -215,6 +154,10 @@ def collect_zh_audio_cues(
             return
         _register_text(en_asset_id, plain, source, speaker_id=speaker_id)
 
+    for cue_ref in iter_pack_cues(expanded):
+        _register_cue(cue_ref.cue, cue_ref.source, speaker_id=cue_ref.speaker_id)
+
+    # Derive zh_story_* and zh_evidence_* audio keys for chinese_quest_v1 variants
     pool_partner_map: dict[str, str] = {}
     dispatch_map = expanded.get("mission_dispatch", {})
     for stage in expanded.get("curriculum_graph", {}).get("stages", []):
@@ -224,85 +167,34 @@ def collect_zh_audio_cues(
             if slot.get("pool_ref"):
                 pool_partner_map[str(slot["pool_ref"])] = partner_id
 
-    for pool_id, pool in expanded["pools"].items():
-        for variant in pool["variants"]:
+    for pool_id, pool in expanded.get("pools", {}).items():
+        if pool.get("interaction_type") != "chinese_quest_v1":
+            continue
+        zh_speaker = pool_partner_map.get(pool_id, "narrator")
+        for variant in pool.get("variants", []):
             vid = str(variant["variant_id"])
-            for p_idx, panel in enumerate(variant.get("story_panels", [])):
-                _register_cue(
-                    panel["cue"],
-                    f"{pool_id}.{vid}.story_panels[{p_idx}]",
-                    speaker_id=str(panel.get("partner_id") or "narrator"),
-                )
-            itype = pool["interaction_type"]
-            payload = variant["payload"]
-            if itype == "micro_comic_v1":
-                for p_idx, panel in enumerate(payload.get("panels", [])):
-                    _register_cue(
-                        panel["cue"],
-                        f"{pool_id}.{vid}.payload.panels[{p_idx}]",
-                        speaker_id=str(panel.get("partner_id") or "narrator"),
-                    )
-                _register_cue(payload["question_cue"], f"{pool_id}.{vid}.question_cue", "narrator")
-                _register_cue(payload["closure_cue"], f"{pool_id}.{vid}.closure_cue", "narrator")
-            elif itype == "english_quest_v1":
-                eng_speaker = pool_partner_map.get(pool_id, "narrator")
-                _register_cue(payload["prompt_cue"], f"{pool_id}.{vid}.prompt_cue", eng_speaker)
-                _register_cue(payload["closure_cue"], f"{pool_id}.{vid}.closure_cue", "narrator")
-            elif itype == "chinese_quest_v1":
-                zh_speaker = pool_partner_map.get(pool_id, "narrator")
-                _register_cue(payload["prompt_cue"], f"{pool_id}.{vid}.prompt_cue", zh_speaker)
-                _register_cue(payload["closure_cue"], f"{pool_id}.{vid}.closure_cue", "narrator")
-                story_lines = [
-                    strip_ivs_selectors(str(line))
-                    for line in (payload.get("story_lines_zh") or [])
-                    if str(line).strip()
-                ]
-                q_zh = strip_ivs_selectors(str(payload.get("question_zh") or ""))
-                full_story = "，".join(story_lines)
-                combined = f"{full_story}。{q_zh}" if full_story and q_zh else (full_story or q_zh)
-                _register_text(
-                    f"zh_story_{vid}",
-                    combined,
-                    f"{pool_id}.{vid}.story_question",
-                    speaker_id=zh_speaker,
-                )
-                ev_zh = str(payload.get("evidence_zh") or "")
-                _register_text(
-                    f"zh_evidence_{vid}",
-                    ev_zh,
-                    f"{pool_id}.{vid}.evidence_zh",
-                    speaker_id="narrator",
-                )
-            elif itype in {"tower_hanoi_v1", "rule_grid_v1", "math_path_v1"}:
-                for ob_idx, ob_cue in enumerate(payload.get("onboarding_cues", [])):
-                    _register_cue(
-                        ob_cue,
-                        f"{pool_id}.{vid}.onboarding_cues[{ob_idx}]",
-                        speaker_id="captain_milo",
-                    )
-                for rc_idx, rc in enumerate(payload.get("rule_check_templates", [])):
-                    if isinstance(rc, dict) and isinstance(rc.get("prompt_cue"), dict):
-                        _register_cue(
-                            rc["prompt_cue"],
-                            f"{pool_id}.{vid}.rule_check_templates[{rc_idx}].prompt_cue",
-                            speaker_id="captain_milo",
-                        )
-
-    for rule_id, entry in expanded.get("rule_feedback_catalog", {}).items():
-        if isinstance(entry, dict) and isinstance(entry.get("cue"), dict):
-            _register_cue(entry["cue"], f"rule_feedback_catalog.{rule_id}", speaker_id="narrator")
-
-    for beat_id, beat in expanded["mission_dispatch"].items():
-        _register_cue(
-            beat["dispatch_cue"],
-            f"mission_dispatch.{beat_id}.dispatch_cue",
-            speaker_id="captain_milo",
-        )
-        _register_cue(
-            beat["victory_cue"],
-            f"mission_dispatch.{beat_id}.victory_cue",
-            speaker_id=str(beat.get("partner_id") or "captain_milo"),
-        )
+            payload = variant.get("payload", {})
+            story_lines = [
+                strip_ivs_selectors(str(line))
+                for line in (payload.get("story_lines_zh") or [])
+                if str(line).strip()
+            ]
+            q_zh = strip_ivs_selectors(str(payload.get("question_zh") or ""))
+            full_story = "，".join(story_lines)
+            combined = f"{full_story}。{q_zh}" if full_story and q_zh else (full_story or q_zh)
+            _register_text(
+                f"zh_story_{vid}",
+                combined,
+                f"{pool_id}.{vid}.story_question",
+                speaker_id=zh_speaker,
+            )
+            ev_zh = str(payload.get("evidence_zh") or "")
+            _register_text(
+                f"zh_evidence_{vid}",
+                ev_zh,
+                f"{pool_id}.{vid}.evidence_zh",
+                speaker_id="narrator",
+            )
 
     for cue_obj in cues.values():
         speakers = sorted(cue_obj.pop("_speakers"))
@@ -904,41 +796,10 @@ def _update_cue_durations(
     expanded: dict[str, Any], manifest_files: dict[str, dict[str, Any]]
 ) -> None:
     """Populate duration_ms on all AudioCueRef entries in expanded structures."""
-
-    def _apply(cue: dict[str, Any]) -> None:
-        asset_id = str(cue["audio"]["asset_id"])
+    for cue_ref in iter_pack_cues(expanded):
+        asset_id = str(cue_ref.cue["audio"]["asset_id"])
         if asset_id in manifest_files:
-            cue["audio"]["duration_ms"] = int(manifest_files[asset_id]["duration_ms"])
-
-    for pool in expanded["pools"].values():
-        for variant in pool["variants"]:
-            for panel in variant.get("story_panels", []):
-                _apply(panel["cue"])
-            if pool["interaction_type"] == "micro_comic_v1":
-                payload = variant["payload"]
-                for panel in payload.get("panels", []):
-                    _apply(panel["cue"])
-                _apply(payload["question_cue"])
-                _apply(payload["closure_cue"])
-            elif pool["interaction_type"] in {"english_quest_v1", "chinese_quest_v1"}:
-                payload = variant["payload"]
-                _apply(payload["prompt_cue"])
-                _apply(payload["closure_cue"])
-            elif pool["interaction_type"] in {"tower_hanoi_v1", "rule_grid_v1", "math_path_v1"}:
-                payload = variant["payload"]
-                for ob_cue in payload.get("onboarding_cues", []):
-                    _apply(ob_cue)
-                for rc in payload.get("rule_check_templates", []):
-                    if isinstance(rc, dict) and isinstance(rc.get("prompt_cue"), dict):
-                        _apply(rc["prompt_cue"])
-
-    for entry in expanded.get("rule_feedback_catalog", {}).values():
-        if isinstance(entry, dict) and isinstance(entry.get("cue"), dict):
-            _apply(entry["cue"])
-
-    for beat in expanded["mission_dispatch"].values():
-        _apply(beat["dispatch_cue"])
-        _apply(beat["victory_cue"])
+            cue_ref.cue["audio"]["duration_ms"] = int(manifest_files[asset_id]["duration_ms"])
 
 
 def build_audio_assets(

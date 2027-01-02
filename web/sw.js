@@ -26,11 +26,22 @@ const FALLBACK_APP_SHELL = [
   "./styles/parent.css",
   "./js/api_client.js",
   "./js/asset_urls.js",
+  "./js/capture_jpeg.js",
+  "./js/chapter_defaults.js",
   "./js/i18n.js",
+  "./js/locale_prefs.js",
   "./js/media_controller.js",
   "./js/state_machine.js",
+  "./js/telemetry_queue.js",
+  "./js/workspace_coordinator.js",
+  "./js/views/daily_missions_view.js",
+  "./js/views/gift_modal_view.js",
+  "./js/views/stage_map_view.js",
   "./js/ui_workspace.js",
   "./js/parent_dashboard.js",
+  "./js/offline/offline_auth.js",
+  "./js/offline/offline_profiles.js",
+  "./js/offline/offline_telemetry.js",
 ];
 
 async function precacheAppShell() {

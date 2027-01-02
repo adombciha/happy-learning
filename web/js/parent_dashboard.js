@@ -12,11 +12,16 @@
  *   - Redacted CSV / JSON export
  */
 
-import { ApiClient, ApiError, createApiClient, MAX_BINARY_BYTES } from "./api_client.js";
 import {
-  childPageUrl,
-  getOfflineConfig,
-  isOfflineMode,
+  ApiClient,
+  ApiError,
+  createApiClient,
+  getTransportCapabilities,
+  triggerBlobDownload,
+} from "./api_client.js";
+import { captureElementToJpegBlob, readFileAsImage } from "./capture_jpeg.js";
+import { DEFAULT_CHAPTER_TITLES } from "./chapter_defaults.js";
+import {
   resolveAvatarUrl,
   worldAssetUrl,
 } from "./asset_urls.js";
@@ -26,34 +31,22 @@ import {
   getAvailableLanguages,
   getAvailableVoices,
   getLanguageMeta,
+  getManifest,
   getVoiceMeta,
   loadLocales,
   pickLocalized,
   setLanguage,
   t,
 } from "./i18n.js";
-
-const PARENT_LANGUAGE_STORAGE_KEY = "mq_parent_ui_language";
-const DEMO_LANGUAGE_STORAGE_KEY = "mq_ui_language_override";
-const DEMO_VOICE_STORAGE_KEY = "mq_voice_locale_override";
-
-function safeLocalGet(key) {
-  try {
-    return globalThis.localStorage?.getItem(key) || null;
-  } catch (_) {
-    return null;
-  }
-}
-
-function safeLocalSet(key, value) {
-  try {
-    if (value === null || value === undefined) {
-      globalThis.localStorage?.removeItem(key);
-    } else {
-      globalThis.localStorage?.setItem(key, String(value));
-    }
-  } catch (_) {}
-}
+import {
+  BUILTIN_FALLBACK_MANIFEST,
+  clearDemoLocaleOverrides,
+  clearParentLanguageOverride,
+  readParentLanguageOverride,
+  resolveGlobalDisplayPrefs,
+  writeDemoVoiceOverride,
+  writeParentLanguageOverride,
+} from "./locale_prefs.js";
 
 function esc(str) {
   return String(str ?? "")
@@ -68,62 +61,13 @@ function healthDotClass(ok, warn = false) {
   return warn ? "mq-health-warn" : "mq-health-ok";
 }
 
-async function fileOrCanvasToJpegBlob(sourceEl, maxDim = 480) {
-  const canvas = document.createElement("canvas");
-  let w = 0;
-  let h = 0;
-
-  if (sourceEl instanceof HTMLVideoElement) {
-    w = sourceEl.videoWidth || 480;
-    h = sourceEl.videoHeight || 360;
-  } else if (sourceEl instanceof HTMLImageElement) {
-    w = sourceEl.naturalWidth || 480;
-    h = sourceEl.naturalHeight || 480;
-  } else {
-    return null;
-  }
-
-  const scale = Math.min(1, maxDim / Math.max(w, h));
-  canvas.width = Math.max(1, Math.round(w * scale));
-  canvas.height = Math.max(1, Math.round(h * scale));
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return null;
-  ctx.drawImage(sourceEl, 0, 0, canvas.width, canvas.height);
-
-  for (const q of [0.8, 0.65, 0.5, 0.35]) {
-    const blob = await new Promise((resolve) =>
-      canvas.toBlob((b) => resolve(b), "image/jpeg", q)
-    );
-    if (blob && blob.size <= MAX_BINARY_BYTES) {
-      return blob;
-    }
-  }
-  return null;
-}
-
-function readFileAsImage(file) {
-  return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file);
-    const img = new Image();
-    img.onload = () => {
-      URL.revokeObjectURL(url);
-      resolve(img);
-    };
-    img.onerror = (err) => {
-      URL.revokeObjectURL(url);
-      reject(err);
-    };
-    img.src = url;
-  });
-}
-
 export class ParentDashboard {
-  constructor(rootEl) {
+  constructor(rootEl, { api = null } = {}) {
     this.rootEl = rootEl;
-    this.api = new ApiClient();
-    this.offline = isOfflineMode();
-    this.offlineConfig = getOfflineConfig();
-    this.pinConfigured = !this.offline;
+    this._apiInjected = Boolean(api);
+    this.api = api || new ApiClient();
+    this.capabilities = api ? api.getCapabilities() : getTransportCapabilities();
+    this.pinConfigured = !this.capabilities.supportsPinSetup;
     this.pendingRecoveryCode = null;
     this.showForgotPin = false;
     this.precacheGroups = [];
@@ -154,7 +98,7 @@ export class ParentDashboard {
     this._calibrationTimer = null;
     this._calibrationDeviceId = "";
 
-    if (this.offline) {
+    if (this.capabilities.routeMode === "hash") {
       window.addEventListener("hashchange", () => {
         if (!this.authenticated) return;
         const nextRoute = this._resolveRoute(window.location.pathname, window.location.hash);
@@ -171,7 +115,7 @@ export class ParentDashboard {
   }
 
   _resolveRoute(pathname = window.location.pathname, hash = window.location.hash) {
-    if (this.offline) {
+    if (this.capabilities.routeMode === "hash") {
       return String(hash || "").includes("enroll") ? "enroll" : "status";
     }
     if (String(pathname || "").startsWith("/parent/enroll")) return "enroll";
@@ -180,7 +124,7 @@ export class ParentDashboard {
 
   _navigate(subRoute) {
     const nextRoute = subRoute === "enroll" ? "enroll" : "status";
-    if (this.offline) {
+    if (this.capabilities.routeMode === "hash") {
       const targetHash = nextRoute === "enroll" ? "#/enroll" : "#/status";
       this.route = nextRoute;
       this.statusNotice = "";
@@ -200,7 +144,7 @@ export class ParentDashboard {
   }
 
   _bindServiceWorkerMessages() {
-    if (!this.offline || this._swMessageBound || !("serviceWorker" in navigator)) {
+    if (!this.capabilities.supportsPrecache || this._swMessageBound || !("serviceWorker" in navigator)) {
       return;
     }
     this._swMessageBound = true;
@@ -236,23 +180,22 @@ export class ParentDashboard {
   }
 
   async init() {
-    this.api = await createApiClient();
+    if (!this._apiInjected) {
+      this.api = await createApiClient();
+    }
+    this.capabilities = this.api.getCapabilities();
     await loadLocales(this.api);
-    const storedLang = safeLocalGet(PARENT_LANGUAGE_STORAGE_KEY);
+    const storedLang = readParentLanguageOverride();
     if (storedLang && getAvailableLanguages().some((l) => l.code === storedLang)) {
       await setLanguage(storedLang, { applyDom: true });
     }
-    this.pinConfigured = this.offline ? await this.api.isPinConfigured() : true;
+    this.pinConfigured = await this.api.isPinConfigured();
     this._bindServiceWorkerMessages();
     await this._loadDashboardData();
   }
 
   async _loadDashboardData() {
-    if (this.offline) {
-      this.pinConfigured = await this.api.isPinConfigured();
-    } else {
-      this.pinConfigured = true;
-    }
+    this.pinConfigured = await this.api.isPinConfigured();
     try {
       const [overview, settingsResp] = await Promise.all([
         this.api.getParentOverview(),
@@ -261,7 +204,7 @@ export class ParentDashboard {
       this.authenticated = true;
       this.overview = overview;
       this.settings = settingsResp?.settings || {};
-      const storedParentLang = safeLocalGet(PARENT_LANGUAGE_STORAGE_KEY);
+      const storedParentLang = readParentLanguageOverride();
       const langs = getAvailableLanguages();
       if (
         (!storedParentLang || !langs.some((l) => l.code === storedParentLang)) &&
@@ -270,9 +213,9 @@ export class ParentDashboard {
       ) {
         await setLanguage(this.settings.ui_language, { applyDom: true });
       }
-      if (this.offline && typeof this.api.getPrecacheGroups === "function") {
-        this.precacheGroups = await this.api.getPrecacheGroups().catch(() => []);
-      }
+      this.precacheGroups = this.capabilities.supportsPrecache
+        ? await this.api.getPrecacheGroups().catch(() => [])
+        : [];
       const partnerIds = Object.keys(this.overview?.available_partners || {});
       const fallbackPartnerId = partnerIds[0] || "patrol_blue";
       if (!this.overview?.twins?.some((t) => t.profile_id === this.selectedTwinId)) {
@@ -333,7 +276,7 @@ export class ParentDashboard {
       .querySelector("#parent-quick-select-language")
       ?.addEventListener("change", async (e) => {
         const nextLang = e.target.value;
-        safeLocalSet(PARENT_LANGUAGE_STORAGE_KEY, nextLang);
+        writeParentLanguageOverride(nextLang);
         await setLanguage(nextLang, { applyDom: true });
         this.render();
       });
@@ -368,16 +311,21 @@ export class ParentDashboard {
       return;
     }
 
+    const caps = this.capabilities;
     const health = this.overview?.system_health || {};
     const twins = this.overview?.twins || [];
 
-    const enrollLabel = this.offline ? t("parent.nav.enroll_btn_offline") : t("parent.nav.enroll_btn");
-    const statusLabel = this.offline ? t("parent.nav.status_btn_offline") : t("parent.nav.status_btn");
+    const enrollLabel = caps.supportsBiometricEnroll
+      ? t("parent.nav.enroll_btn")
+      : t("parent.nav.enroll_btn_offline");
+    const statusLabel = caps.isOffline
+      ? t("parent.nav.status_btn_offline")
+      : t("parent.nav.status_btn");
     const pageHeading =
       this.route === "enroll"
-        ? this.offline
-          ? t("parent.nav.offline_enroll_title")
-          : t("parent.nav.enroll_title")
+        ? caps.supportsBiometricEnroll
+          ? t("parent.nav.enroll_title")
+          : t("parent.nav.offline_enroll_title")
         : t("parent.nav.status_title");
 
     this.rootEl.innerHTML = `
@@ -389,8 +337,8 @@ export class ParentDashboard {
         <div class="mq-row">
           ${this._renderParentQuickLanguageSwitcherHtml()}
           ${
-            this.offline
-              ? `<a href="${esc(childPageUrl())}" class="mq-btn mq-btn-secondary" data-testid="link-back-child">${esc(t("parent.nav.back_child"))}</a>`
+            caps.isOffline
+              ? `<a href="${esc(caps.childHref)}" class="mq-btn mq-btn-secondary" data-testid="link-back-child">${esc(t("parent.nav.back_child"))}</a>`
               : ""
           }
           <button
@@ -410,9 +358,9 @@ export class ParentDashboard {
             ${esc(enrollLabel)}
           </button>
           ${
-            this.offline
-              ? ""
-              : `<a href="/dev/font-audit" class="mq-btn mq-btn-secondary" data-testid="link-font-audit">${esc(t("parent.nav.font_audit_link"))}</a>`
+            caps.supportsFontAudit
+              ? `<a href="/dev/font-audit" class="mq-btn mq-btn-secondary" data-testid="link-font-audit">${esc(t("parent.nav.font_audit_link"))}</a>`
+              : ""
           }
           <button type="button" id="btn-parent-logout" class="mq-btn mq-btn-secondary" data-testid="btn-parent-logout">
             ${esc(t("parent.nav.logout"))}
@@ -435,9 +383,7 @@ export class ParentDashboard {
     this.rootEl.querySelector("#btn-parent-logout")?.addEventListener("click", async () => {
       await this.api.parentLogout().catch(() => {});
       this._stopEnrollCamera();
-      if (this.offline) {
-        this.pinConfigured = await this.api.isPinConfigured();
-      }
+      this.pinConfigured = await this.api.isPinConfigured();
       this.pendingRecoveryCode = null;
       this.showForgotPin = false;
       this.authenticated = false;
@@ -453,18 +399,19 @@ export class ParentDashboard {
   }
 
   _renderPinLogin() {
+    const caps = this.capabilities;
     const backLinkHtml = `
       <div class="mq-row" style="justify-content:space-between;margin-bottom:12px;">
         ${
-          this.offline
-            ? `<a href="${esc(childPageUrl())}" class="mq-btn mq-btn-secondary" data-testid="link-back-child">${esc(t("parent.nav.back_child"))}</a>`
+          caps.isOffline
+            ? `<a href="${esc(caps.childHref)}" class="mq-btn mq-btn-secondary" data-testid="link-back-child">${esc(t("parent.nav.back_child"))}</a>`
             : `<span></span>`
         }
         ${this._renderParentQuickLanguageSwitcherHtml()}
       </div>
     `;
 
-    if (this.offline && this.pendingRecoveryCode) {
+    if (caps.supportsPinSetup && this.pendingRecoveryCode) {
       this.rootEl.innerHTML = `
         <section class="mq-card" style="max-width:480px;margin:48px auto;">
           ${backLinkHtml}
@@ -499,7 +446,7 @@ export class ParentDashboard {
       return;
     }
 
-    if (this.offline && this.offlineConfig?.mode === "full" && !this.pinConfigured) {
+    if (caps.supportsPinSetup && !this.pinConfigured) {
       this.rootEl.innerHTML = `
         <section class="mq-card" style="max-width:460px;margin:48px auto;">
           ${backLinkHtml}
@@ -549,8 +496,8 @@ export class ParentDashboard {
       return;
     }
 
-    const isDemoOffline = this.offline && this.offlineConfig?.mode === "demo";
-    const isFullOffline = this.offline && this.offlineConfig?.mode === "full";
+    const showDemoHint = caps.showDemoPinHint;
+    const canRecoverPin = caps.supportsPinRecovery;
 
     this.rootEl.innerHTML = `
       <section class="mq-card" style="max-width:440px;margin:48px auto;">
@@ -558,10 +505,10 @@ export class ParentDashboard {
         <div class="mq-pill">${esc(t("parent.pin.auth_pill"))}</div>
         <h1 style="margin:8px 0;">${esc(t("parent.pin.auth_title"))}</h1>
         <p style="margin:0 0 14px;color:var(--ink-muted);">
-          ${esc(t("parent.pin.auth_desc"))}${this.offline ? "" : esc(t("parent.pin.auth_desc_enroll_suffix"))}
+          ${esc(t("parent.pin.auth_desc"))}${caps.supportsBiometricEnroll ? esc(t("parent.pin.auth_desc_enroll_suffix")) : ""}
         </p>
         ${
-          isDemoOffline
+          showDemoHint
             ? `<div class="mq-pill" style="background:#FFF3CF;border-color:#C9981B;margin-bottom:12px;" data-testid="demo-pin-hint">${esc(t("parent.pin.demo_hint"))}</div>`
             : ""
         }
@@ -586,7 +533,7 @@ export class ParentDashboard {
           </button>
         </form>
         ${
-          isFullOffline
+          canRecoverPin
             ? `
           <div style="margin-top:14px;">
             <button type="button" id="btn-forgot-pin" class="mq-btn mq-btn-secondary" data-testid="btn-forgot-pin">
@@ -664,6 +611,7 @@ export class ParentDashboard {
   }
 
   _renderStatusView(bodyEl, twins, health) {
+    const caps = this.capabilities;
     const activeTwin = twins.find((t) => t.profile_id === this.selectedTwinId) || twins[0] || null;
     const certDays = health.tls_cert_days_remaining;
     const certWarn = typeof certDays === "number" && certDays < 30;
@@ -674,11 +622,10 @@ export class ParentDashboard {
     const zhAudioCount = Number(health.zh_audio_assets_count ?? 0);
     const langs = getAvailableLanguages();
     const voices = getAvailableVoices();
-    const currentUiLanguage =
-      this.settings?.ui_language || (showZhuyin ? "zh-TW-bpmf" : "zh-TW");
-    const currentVoiceLocale =
-      this.settings?.voice_locale ||
-      (String(this.settings?.zh_speech_mode || "off") === "off" ? "en-US" : "zh-TW+en-US");
+    const manifest = getManifest() || BUILTIN_FALLBACK_MANIFEST;
+    const resolvedGlobal = resolveGlobalDisplayPrefs(this.settings, manifest);
+    const currentUiLanguage = resolvedGlobal.ui_language;
+    const currentVoiceLocale = resolvedGlobal.voice_locale;
     const turnCapMins = Math.round(turnSoftCap / 60);
 
     bodyEl.innerHTML = `
@@ -704,8 +651,8 @@ export class ParentDashboard {
               .join("")}
           </div>
           <div class="mq-row">
-            <a href="${esc(this.api.getExportUrl("json"))}" class="mq-btn mq-btn-secondary" data-testid="btn-export-json">${esc(t("parent.tabs.export_json"))}</a>
-            <a href="${esc(this.api.getExportUrl("csv"))}" class="mq-btn mq-btn-secondary" data-testid="btn-export-csv">${esc(t("parent.tabs.export_csv"))}</a>
+            <a href="${esc(this.api.getExportUrl("json"))}" class="mq-btn mq-btn-secondary" data-export-format="json" data-testid="btn-export-json">${esc(t("parent.tabs.export_json"))}</a>
+            <a href="${esc(this.api.getExportUrl("csv"))}" class="mq-btn mq-btn-secondary" data-export-format="csv" data-testid="btn-export-csv">${esc(t("parent.tabs.export_csv"))}</a>
           </div>
         </div>
 
@@ -749,9 +696,8 @@ export class ParentDashboard {
 
         <div class="mq-metrics-grid">
           ${
-            this.offline
-              ? ""
-              : `
+            caps.supportsVision
+              ? `
           <div class="mq-metric-card">
             <span class="mq-metric-label">${esc(t("parent.controls.vision_label"))}</span>
             <div style="font-weight:800;">${esc(visionEnabled ? t("parent.controls.vision_on") : t("parent.controls.vision_off"))}</div>
@@ -760,6 +706,7 @@ export class ParentDashboard {
             </button>
           </div>
           `
+              : ""
           }
 
           <div class="mq-metric-card">
@@ -776,9 +723,8 @@ export class ParentDashboard {
           </div>
 
           ${
-            this.offline
-              ? ""
-              : `
+            caps.supportsPairCode
+              ? `
           <div class="mq-metric-card">
             <span class="mq-metric-label">${esc(t("parent.controls.pair_code_label"))}</span>
             <div style="font-size:1.5rem;font-weight:900;letter-spacing:3px;" data-testid="pair-code-display">
@@ -789,6 +735,7 @@ export class ParentDashboard {
             </button>
           </div>
           `
+              : ""
           }
 
           <div class="mq-metric-card">
@@ -845,48 +792,29 @@ export class ParentDashboard {
 
       ${this._renderProfileManagementSectionHtml(twins)}
 
-      ${this.offline ? this._renderOfflineBackupAndPrecacheHtml() : ""}
+      ${caps.supportsBackupRestore || caps.supportsPrecache ? this._renderOfflineBackupAndPrecacheHtml() : ""}
     `;
 
-    const downloadBlobText = (filename, mimeType, content) => {
-      const blob = new Blob([content], { type: mimeType });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    };
-
-    if (this.offline) {
-      bodyEl.querySelector('[data-testid="btn-export-json"]')?.addEventListener("click", async (e) => {
+    bodyEl.querySelectorAll("[data-export-format]").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
         e.preventDefault();
+        const fmt = btn.dataset.exportFormat === "csv" ? "csv" : "json";
         try {
-          const res = await this.api.exportReportData("json");
-          downloadBlobText(res.filename, res.mimeType, res.content);
+          await this.api.downloadReport(fmt);
         } catch (err) {
-          this.statusNotice = err?.detail || t("parent.tabs.export_json_failed");
+          this.statusNotice =
+            err?.detail ||
+            t(fmt === "csv" ? "parent.tabs.export_csv_failed" : "parent.tabs.export_json_failed");
           this.render();
         }
       });
+    });
 
-      bodyEl.querySelector('[data-testid="btn-export-csv"]')?.addEventListener("click", async (e) => {
-        e.preventDefault();
-        try {
-          const res = await this.api.exportReportData("csv");
-          downloadBlobText(res.filename, res.mimeType, res.content);
-        } catch (err) {
-          this.statusNotice = err?.detail || t("parent.tabs.export_csv_failed");
-          this.render();
-        }
-      });
-
+    if (caps.supportsBackupRestore) {
       bodyEl.querySelector("#btn-export-backup")?.addEventListener("click", async () => {
         try {
           const backupObj = await this.api.exportBackup();
-          downloadBlobText(
+          triggerBlobDownload(
             "meow_quest_offline_backup.json",
             "application/json;charset=utf-8",
             JSON.stringify(backupObj, null, 2)
@@ -913,7 +841,9 @@ export class ParentDashboard {
           this.render();
         }
       });
+    }
 
+    if (caps.supportsPrecache) {
       bodyEl.querySelectorAll("[data-precache-group]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const groupId = btn.dataset.precacheGroup;
@@ -1028,8 +958,8 @@ export class ParentDashboard {
       if (!nextLang) return;
       try {
         await this.api.updateParentSettings({ ui_language: nextLang });
-        safeLocalSet(DEMO_LANGUAGE_STORAGE_KEY, null);
-        safeLocalSet(PARENT_LANGUAGE_STORAGE_KEY, null);
+        clearDemoLocaleOverrides();
+        clearParentLanguageOverride();
         await setLanguage(nextLang, { applyDom: true });
         const meta = langs.find((l) => l.code === nextLang);
         this.statusNotice = t("parent.controls.ui_language_notice", {
@@ -1060,7 +990,7 @@ export class ParentDashboard {
       if (!nextVoice) return;
       try {
         await this.api.updateParentSettings({ voice_locale: nextVoice });
-        safeLocalSet(DEMO_VOICE_STORAGE_KEY, null);
+        writeDemoVoiceOverride(null);
         const meta = voices.find((v) => v.code === nextVoice);
         this.statusNotice = t("parent.controls.voice_locale_notice", {
           label: (meta && pickLocalized(meta, "label")) || meta?.label || nextVoice,
@@ -1413,7 +1343,7 @@ export class ParentDashboard {
       btn.addEventListener("click", async () => {
         const videoEl = bodyEl.querySelector("#enroll-video");
         if (!videoEl || !this.enrollStream) return;
-        const blob = await fileOrCanvasToJpegBlob(videoEl, 480);
+        const blob = await captureElementToJpegBlob(videoEl, { maxDim: 480 });
         await submitSample(btn.dataset.exprCapture, blob);
       });
     });
@@ -1423,7 +1353,7 @@ export class ParentDashboard {
         const file = e.target.files?.[0];
         if (!file) return;
         const img = await readFileAsImage(file);
-        const blob = await fileOrCanvasToJpegBlob(img, 480);
+        const blob = await captureElementToJpegBlob(img, { maxDim: 480 });
         await submitSample(input.dataset.exprUpload, blob);
       });
     });
@@ -1491,8 +1421,7 @@ export class ParentDashboard {
         };
         try {
           const updated = await this.api.updateParentProfile(pid, patch);
-          safeLocalSet(DEMO_LANGUAGE_STORAGE_KEY, null);
-          safeLocalSet(DEMO_VOICE_STORAGE_KEY, null);
+          clearDemoLocaleOverrides();
           this.statusNotice = t("parent.profiles.save_notice", { name: updated.display_name });
           await this._loadDashboardData();
         } catch (err) {
@@ -1542,33 +1471,24 @@ export class ParentDashboard {
     const attnScore = Math.round(Number(twin.attention_score ?? 100));
     const breakdown = twin.attention_breakdown || {};
 
-    const DEFAULT_CHAPTER_TITLES = [
-      "第 1 章・20以內加減",
-      "第 2 章・100以內加減",
-      "第 3 章・九九乘法",
-      "第 4 章・時鐘與平分",
-      "第 5 章・千以內加減",
-      "第 6 章・錢幣與找零",
-      "第 7 章・長度與公分",
-      "第 8 章・乘法兩步驟",
-      "第 9 章・跨整點餘數",
-      "第 10 章・分數與總挑戰",
-    ];
     const rawChapters = Array.isArray(twin.chapter_progress) ? twin.chapter_progress : [];
     const chapters =
       rawChapters.length > 0
         ? [...rawChapters].sort((a, b) => Number(a.chapter_index) - Number(b.chapter_index))
-        : DEFAULT_CHAPTER_TITLES.map((title, idx) => ({
-            chapter_index: idx + 1,
-            title_zh: title,
-            title_en: t("parent.chapter_progress.chapter_pill", { num: formatNumber(idx + 1) }),
-            stages_total: 0,
-            stages_cleared: 0,
-            stars_earned: 0,
-            stars_max: 0,
-            mean_independent_rate: 0.0,
-            stages: [],
-          }));
+        : Object.entries(DEFAULT_CHAPTER_TITLES).map(([idxStr, title]) => {
+            const chNum = Number(idxStr);
+            return {
+              chapter_index: chNum,
+              title_zh: title,
+              title_en: t("parent.chapter_progress.chapter_pill", { num: formatNumber(chNum) }),
+              stages_total: 0,
+              stages_cleared: 0,
+              stars_earned: 0,
+              stars_max: 0,
+              mean_independent_rate: 0.0,
+              stages: [],
+            };
+          });
 
     const activeChapterIdx = Number(
       this.selectedChapterByTwin[twin.profile_id] || chapters[0]?.chapter_index || 1
@@ -1924,7 +1844,8 @@ export class ParentDashboard {
 
   // ---- /parent/enroll View ----
   _renderEnrollView(bodyEl, twins, health) {
-    if (this.offline && (!this.enrollTwinId || twins.length === 0)) {
+    const canEnrollBiometrics = this.capabilities.supportsBiometricEnroll;
+    if (!canEnrollBiometrics && (!this.enrollTwinId || twins.length === 0)) {
       bodyEl.innerHTML = `
         <section class="mq-card" data-testid="enroll-empty-prompt">
           <h2 style="margin-top:0;">${esc(t("parent.nav.offline_enroll_title"))}</h2>
@@ -1953,9 +1874,9 @@ export class ParentDashboard {
                 data-enroll-twin="${esc(tItem.profile_id)}"
               >
                 ${esc(
-                  this.offline
-                    ? t("parent.enroll.target_offline", { name: tItem.display_name })
-                    : t("parent.enroll.target_server", { name: tItem.display_name })
+                  canEnrollBiometrics
+                    ? t("parent.enroll.target_server", { name: tItem.display_name })
+                    : t("parent.enroll.target_offline", { name: tItem.display_name })
                 )}
               </button>
             `
@@ -1963,9 +1884,8 @@ export class ParentDashboard {
               .join("")}
           </div>
           ${
-            this.offline
-              ? ""
-              : `
+            canEnrollBiometrics
+              ? `
           <div class="mq-row">
             <button type="button" id="btn-toggle-cam" class="mq-btn mq-btn-secondary">
               ${esc(this.enrollStream ? t("parent.enroll.cam_off") : t("parent.enroll.cam_on"))}
@@ -1975,14 +1895,14 @@ export class ParentDashboard {
             </button>
           </div>
           `
+              : ""
           }
         </div>
 
-        <div class="${this.offline ? "" : "mq-enroll-grid"}">
+        <div class="${canEnrollBiometrics ? "mq-enroll-grid" : ""}">
           ${
-            this.offline
-              ? ""
-              : `
+            canEnrollBiometrics
+              ? `
           <!-- Left: SVG Helmet/Goggles Alignment Frame & Capture/Upload -->
           <div class="mq-card" style="background:var(--bg-card-soft);">
             <h2 style="margin-top:0;">${esc(t("parent.enroll.face_section_title"))}</h2>
@@ -2032,11 +1952,12 @@ export class ParentDashboard {
             }
           </div>
           `
+              : ""
           }
 
           <!-- Right: 1-Photo Paper Doll Avatar Upload & Anchor Preview -->
           <div class="mq-card" style="background:var(--bg-card-soft);">
-            <h2 style="margin-top:0;">${esc(this.offline ? t("parent.enroll.avatar_section_offline") : t("parent.enroll.avatar_section_server"))}</h2>
+            <h2 style="margin-top:0;">${esc(canEnrollBiometrics ? t("parent.enroll.avatar_section_server") : t("parent.enroll.avatar_section_offline"))}</h2>
             <div id="avatar-doll-preview" style="display:flex;justify-content:center;margin-bottom:12px;"></div>
 
             <div style="margin-bottom:12px;">
@@ -2093,61 +2014,61 @@ export class ParentDashboard {
 
             <div class="mq-row">
               ${
-                this.offline
-                  ? ""
-                  : `
+                canEnrollBiometrics
+                  ? `
               <button type="button" id="btn-capture-avatar" class="mq-btn mq-btn-secondary" ${this.enrollStream ? "" : "disabled"}>
                 ${esc(t("parent.enroll.capture_avatar_btn"))}
               </button>
               `
+                  : ""
               }
               <label class="mq-btn mq-btn-secondary">
                 ${esc(t("parent.enroll.upload_avatar_btn"))}
                 <input id="input-avatar-file" type="file" accept="image/*" style="display:none;" data-testid="input-avatar-file" />
               </label>
               ${
-                this.offline
-                  ? ""
-                  : `
+                canEnrollBiometrics
+                  ? `
               <button type="button" id="btn-auto-anchor" class="mq-btn mq-btn-blue" data-testid="btn-auto-anchor" ${this.avatarPreviewBlob ? "" : "disabled"}>
                 ${esc(t("parent.enroll.auto_anchor_btn"))}
               </button>
               `
+                  : ""
               }
               <button type="button" id="btn-upload-avatar" class="mq-btn mq-btn-primary" data-testid="btn-upload-avatar" ${this.avatarPreviewBlob ? "" : "disabled"}>
-                ${esc(this.offline ? t("parent.enroll.save_avatar_offline") : t("parent.enroll.save_avatar_server"))}
+                ${esc(canEnrollBiometrics ? t("parent.enroll.save_avatar_server") : t("parent.enroll.save_avatar_offline"))}
               </button>
             </div>
           </div>
         </div>
       </section>
 
-      ${this.offline ? "" : this._renderExpressionCalibrationCardHtml(twins)}
+      ${canEnrollBiometrics ? this._renderExpressionCalibrationCardHtml(twins) : ""}
 
       <!-- Separate Biometrics / Avatar / Combined Wipe -->
       <section class="mq-danger-zone" data-testid="privacy-wipe-zone">
-        <h2 style="margin:0;">${esc(this.offline ? t("parent.enroll.wipe_title_offline") : t("parent.enroll.wipe_title_server"))}</h2>
+        <h2 style="margin:0;">${esc(canEnrollBiometrics ? t("parent.enroll.wipe_title_server") : t("parent.enroll.wipe_title_offline"))}</h2>
         <div class="mq-row">
           ${
-            this.offline
-              ? ""
-              : `
+            canEnrollBiometrics
+              ? `
           <button type="button" id="btn-ask-del-bio" class="mq-btn mq-btn-danger" data-testid="btn-del-biometrics">
             ${esc(t("parent.enroll.del_bio_btn"))}
           </button>
           `
+              : ""
           }
           <button type="button" id="btn-ask-del-avatar" class="mq-btn mq-btn-danger" data-testid="btn-del-avatar">
             ${esc(t("parent.enroll.del_avatar_btn", { id: this.enrollTwinId }))}
           </button>
           ${
-            this.offline
-              ? ""
-              : `
+            canEnrollBiometrics
+              ? `
           <button type="button" id="btn-ask-del-all" class="mq-btn mq-btn-danger" data-testid="btn-del-all">
             ${esc(t("parent.enroll.del_all_btn"))}
           </button>
           `
+              : ""
           }
         </div>
 
@@ -2286,7 +2207,7 @@ export class ParentDashboard {
 
     bodyEl.querySelector("#btn-capture-enroll")?.addEventListener("click", async () => {
       if (!videoEl || !this.enrollStream) return;
-      const blob = await fileOrCanvasToJpegBlob(videoEl, 480);
+      const blob = await captureElementToJpegBlob(videoEl, { maxDim: 480 });
       if (!blob) return;
       const tag = bodyEl.querySelector("#enroll-lighting-tag")?.value || "normal";
       try {
@@ -2308,7 +2229,7 @@ export class ParentDashboard {
       for (let i = 0; i < files.length; i += 1) {
         try {
           const img = await readFileAsImage(files[i]);
-          const blob = await fileOrCanvasToJpegBlob(img, 480);
+          const blob = await captureElementToJpegBlob(img, { maxDim: 480 });
           if (!blob) continue;
           await this.api.enrollFacePhoto(this.enrollTwinId, blob, tag, i === 0);
           okCount += 1;
@@ -2369,7 +2290,7 @@ export class ParentDashboard {
       if (this.avatarPreviewDataUrl) URL.revokeObjectURL(this.avatarPreviewDataUrl);
       this.avatarPreviewDataUrl = URL.createObjectURL(blob);
       this.render();
-      if (!this.offline) {
+      if (canEnrollBiometrics) {
         await runAutoAnchor(blob);
       }
     };
@@ -2381,7 +2302,7 @@ export class ParentDashboard {
 
     bodyEl.querySelector("#btn-capture-avatar")?.addEventListener("click", async () => {
       if (!videoEl || !this.enrollStream) return;
-      const blob = await fileOrCanvasToJpegBlob(videoEl, 480);
+      const blob = await captureElementToJpegBlob(videoEl, { maxDim: 480 });
       if (blob) setPreviewBlob(blob);
     });
 
@@ -2389,7 +2310,7 @@ export class ParentDashboard {
       const file = e.target.files?.[0];
       if (!file) return;
       const img = await readFileAsImage(file);
-      const blob = await fileOrCanvasToJpegBlob(img, 480);
+      const blob = await captureElementToJpegBlob(img, { maxDim: 480 });
       if (blob) setPreviewBlob(blob);
     });
 

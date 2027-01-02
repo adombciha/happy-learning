@@ -17,11 +17,18 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from app.services.content_loader import (
+    DEFAULT_HQ_NAME,
+    DEFAULT_HQ_NAME_EN,
+    DEFAULT_REWARDS_COPY,
+    build_public_world_manifest,
+    normalize_public_characters,
+)
+from app.services.pack_walker import collect_cue_asset_and_variant_ids
+
 DEFAULT_PACKS_DIR = Path("content_packs")
 DEFAULT_WORLD_DIR = Path("world_registry")
 DEFAULT_WEB_DIR = Path("web")
-DEFAULT_HQ_NAME = "喵喵樹屋基地"
-DEFAULT_HQ_NAME_EN = "Cat Tree HQ"
 
 # Verified 15-stage demo selection covering all 4 tracks, all 9 interaction types,
 # all 3 English modes, and all 4 Chinese modes while staying well under 30 MB.
@@ -52,66 +59,6 @@ DEMO_SCENE_BGS: tuple[str, ...] = ("bg_treehouse_picnic", "bg_rainbow_clouds")
 DEMO_PROPS: tuple[str, ...] = ("prop_star_wand",)
 DEMO_SEED_DATE = "2027-01-01"
 DEMO_SEED_TS = 1798761600
-
-DEFAULT_REWARDS_COPY: dict[str, Any] = {
-    "missions": {
-        "explore_new": {
-            "title_zh": "今天完成一關冒險",
-            "title_ivs": "今天完成一關冒險",
-            "title_en": "Complete 1 adventure stage today",
-        },
-        "animal_helper_review": {
-            "title_zh": "小動物需要你幫忙再巡邏一次",
-            "title_ivs": "小動物需要你幫忙再巡邏一次",
-            "title_en": "An animal friend needs your patrol help again",
-        },
-        "earn_stars": {
-            "title_zh": "收集閃亮星星或完成兩關",
-            "title_ivs": "收集閃亮星星或完成兩關",
-            "title_en": "Collect 3 bright stars or clear 2 stages",
-        },
-    },
-    "unlock_hints": {
-        "daily_gift": {
-            "text_zh": "完成今日禮盒解鎖",
-            "text_ivs": "完成今日禮盒解鎖",
-            "text_en": "Unlock with today's gift box",
-        },
-        "star_milestone": {
-            "text_zh": "累積星星解鎖",
-            "text_ivs": "累積星星解鎖",
-            "text_en": "Unlock by collecting stars",
-        },
-        "stage": {
-            "text_zh": "過關解鎖",
-            "text_ivs": "過關解鎖",
-            "text_en": "Clear stage to unlock",
-        },
-    },
-    "gift_unbox": {
-        "heading_zh": "打開今日可愛禮盒",
-        "heading_ivs": "打開今日可愛禮盒",
-        "heading_en": "Open Today's Cute Gift Box",
-        "title_zh": "今日驚喜禮盒",
-        "title_ivs": "今日驚喜禮盒",
-        "title_en": "Today's Surprise Gift Box",
-        "subtitle_zh": "可愛的新夥伴來找你玩囉",
-        "subtitle_ivs": "可愛的新夥伴來找你玩囉",
-        "subtitle_en": "A cute new friend is here to play!",
-        "collected_all_zh": "全部可愛夥伴都收集齊全了",
-        "collected_all_ivs": "全部可愛夥伴都收集齊全了",
-        "collected_all_en": "You have collected all the cute partners!",
-        "equip_btn_zh": "馬上帶在身邊",
-        "equip_btn_ivs": "馬上帶在身邊",
-        "equip_btn_en": "Equip Right Now",
-        "stash_btn_zh": "收進裝備櫃",
-        "stash_btn_ivs": "收進裝備櫃",
-        "stash_btn_en": "Put in Gear Locker",
-        "done_btn_zh": "完成",
-        "done_btn_ivs": "完成",
-        "done_btn_en": "Done",
-    },
-}
 
 FORBIDDEN_PATH_TOKENS: tuple[str, ...] = (
     "world_registry/local",
@@ -177,140 +124,6 @@ def _join_base_url(base_path: str, rel_path: str) -> str:
     if not base_path:
         return f"/{clean_rel}"
     return f"{base_path}/{clean_rel}"
-
-
-def _extract_audio_and_variant_ids(obj: Any, asset_ids: set[str], variant_ids: set[str]) -> None:
-    """Recursively collect audio asset_id and variant_id references from JSON objects."""
-    if isinstance(obj, dict):
-        aid = obj.get("asset_id")
-        if isinstance(aid, str) and aid:
-            asset_ids.add(aid)
-        vid = obj.get("variant_id")
-        if isinstance(vid, str) and vid:
-            variant_ids.add(vid)
-        for val in obj.values():
-            _extract_audio_and_variant_ids(val, asset_ids, variant_ids)
-    elif isinstance(obj, list):
-        for item in obj:
-            _extract_audio_and_variant_ids(item, asset_ids, variant_ids)
-
-
-def _compute_public_world_sha8(world_dir: Path) -> str:
-    """Compute deterministic 8-char SHA-256 over public world_registry files only."""
-    digest = hashlib.sha256()
-    entries: list[tuple[str, Path]] = []
-    for path in sorted(world_dir.rglob("*")):
-        if not path.is_file() or path.name.startswith("."):
-            continue
-        rel = path.relative_to(world_dir)
-        # Never touch world_registry/local/
-        if rel.parts and rel.parts[0] == "local":
-            continue
-        entries.append((f"base:{rel.as_posix()}", path))
-    for key, file_path in sorted(entries, key=lambda item: item[0]):
-        digest.update(key.encode("utf-8"))
-        digest.update(b"\x00")
-        digest.update(file_path.read_bytes())
-        digest.update(b"\x00")
-    return digest.hexdigest()[:8]
-
-
-def _normalize_avatar_parts(raw: Any) -> Any:
-    """Normalize omitted unlock_source ('stage') and rarity ('common') defaults."""
-    def _normalize_entry(part_id: str | None, item: dict[str, Any]) -> dict[str, Any]:
-        out = dict(item)
-        if part_id is not None and not out.get("part_id"):
-            out["part_id"] = part_id
-        if not out.get("unlock_source"):
-            out["unlock_source"] = "stage"
-        if not out.get("rarity"):
-            out["rarity"] = "common"
-        return out
-
-    if isinstance(raw, list):
-        return [_normalize_entry(None, item) for item in raw if isinstance(item, dict)]
-    if isinstance(raw, dict):
-        if "parts" in raw and isinstance(raw["parts"], list):
-            return [_normalize_entry(None, item) for item in raw["parts"] if isinstance(item, dict)]
-        return {
-            key: _normalize_entry(key, val)
-            for key, val in raw.items()
-            if isinstance(val, dict)
-        }
-    return {}
-
-
-def _load_public_rewards_copy(world_dir: Path) -> dict[str, Any]:
-    copy_path = world_dir / "rewards_copy.json"
-    if not copy_path.is_file():
-        return copy.deepcopy(DEFAULT_REWARDS_COPY)
-    loaded = _read_json(copy_path)
-    if not isinstance(loaded, dict):
-        return copy.deepcopy(DEFAULT_REWARDS_COPY)
-    merged = copy.deepcopy(DEFAULT_REWARDS_COPY)
-    for section in ("missions", "unlock_hints"):
-        raw_sec = loaded.get(section)
-        if not isinstance(raw_sec, dict):
-            continue
-        for k, v in raw_sec.items():
-            if isinstance(v, dict) and isinstance(merged[section].get(k), dict):
-                merged[section][k] = {**merged[section][k], **v}
-            else:
-                merged[section][k] = v
-    if isinstance(loaded.get("gift_unbox"), dict):
-        merged["gift_unbox"] = {**merged["gift_unbox"], **loaded["gift_unbox"]}
-    return merged
-
-
-def _normalize_public_characters(raw_chars: Any) -> Any:
-    """Ensure public character entries include a generic display_name_en fallback."""
-    def _norm_entry(item: dict[str, Any]) -> dict[str, Any]:
-        out = dict(item)
-        if not str(out.get("display_name_en") or "").strip():
-            callsign = str(out.get("role_callsign") or "").strip()
-            if callsign:
-                out["display_name_en"] = callsign
-        return out
-
-    if isinstance(raw_chars, dict):
-        return {
-            key: (_norm_entry(val) if isinstance(val, dict) else val)
-            for key, val in raw_chars.items()
-        }
-    if isinstance(raw_chars, list):
-        return [_norm_entry(item) if isinstance(item, dict) else item for item in raw_chars]
-    return raw_chars
-
-
-def _build_public_world_manifest(world_dir: Path) -> dict[str, Any]:
-    """Synthesize world_manifest.json strictly from public world_registry/*.json."""
-    def _load_public(name: str, default: Any) -> Any:
-        path = world_dir / name
-        return _read_json(path) if path.is_file() else default
-
-    characters = _normalize_public_characters(_load_public("characters.json", {}))
-    vehicles = _load_public("vehicles.json", {})
-    bosses = _load_public("bosses.json", {})
-    biomes = _load_public("biomes.json", {})
-    sfx = _load_public("sfx.json", {})
-    mission_dispatch = _load_public("mission_dispatch.json", {})
-    avatar_parts = _normalize_avatar_parts(_load_public("avatar_parts.json", {}))
-    rewards_copy = _load_public_rewards_copy(world_dir)
-    world_assets_sha8 = _compute_public_world_sha8(world_dir)
-
-    return {
-        "world_assets_sha8": world_assets_sha8,
-        "hq_name": DEFAULT_HQ_NAME,
-        "hq_name_en": DEFAULT_HQ_NAME_EN,
-        "characters": characters,
-        "vehicles": vehicles,
-        "bosses": bosses,
-        "biomes": biomes,
-        "sfx": sfx,
-        "mission_dispatch": mission_dispatch,
-        "avatar_parts": avatar_parts,
-        "rewards_copy": rewards_copy,
-    }
 
 
 def _copy_public_world_assets(world_dir: Path, out_world_dir: Path) -> None:
@@ -792,7 +605,7 @@ def _build_precache_manifest(
     mission_dispatch = world_manifest.get("mission_dispatch", {})
 
     shared_asset_ids: set[str] = set()
-    _extract_audio_and_variant_ids(rule_catalog, shared_asset_ids, set())
+    collect_cue_asset_and_variant_ids(rule_catalog, shared_asset_ids, set())
 
     groups: list[dict[str, Any]] = []
     for ch_idx in sorted(stages_by_ch.keys()):
@@ -811,12 +624,12 @@ def _build_precache_manifest(
                         pools_seen.add(pref)
                         pool_path = out_dir / "pack-assets" / "pools" / f"{pref}.json"
                         if pool_path.is_file():
-                            _extract_audio_and_variant_ids(
+                            collect_cue_asset_and_variant_ids(
                                 _read_json(pool_path), ch_asset_ids, ch_variant_ids
                             )
 
         for entry in _collect_dispatch_entries_for_stages(mission_dispatch, ch_stages):
-            _extract_audio_and_variant_ids(entry, ch_asset_ids, ch_variant_ids)
+            collect_cue_asset_and_variant_ids(entry, ch_asset_ids, ch_variant_ids)
 
         en_urls: list[str] = []
         en_bytes = 0
@@ -1009,7 +822,7 @@ def run_privacy_audit(
         )
     public_chars_path = world_dir / "characters.json"
     if public_chars_path.is_file():
-        expected_chars = _normalize_public_characters(_read_json(public_chars_path))
+        expected_chars = normalize_public_characters(_read_json(public_chars_path))
         if out_manifest.get("characters") != expected_chars:
             raise PrivacyAuditError(
                 "world_manifest.json characters do not match public characters.json."
@@ -1206,7 +1019,7 @@ def build_offline(
         (out_dir / html_name).write_text(rewritten, encoding="utf-8")
 
     # 2. Synthesize public world-assets/world_manifest.json and copy public assets
-    world_manifest = _build_public_world_manifest(world_dir)
+    world_manifest = build_public_world_manifest(world_dir)
     out_world_dir = out_dir / "world-assets"
     _copy_public_world_assets(world_dir, out_world_dir)
     _write_json(out_world_dir / "world_manifest.json", world_manifest)
@@ -1252,7 +1065,7 @@ def build_offline(
 
     collected_asset_ids: set[str] = set()
     collected_variant_ids: set[str] = set()
-    _extract_audio_and_variant_ids(rule_catalog, collected_asset_ids, collected_variant_ids)
+    collect_cue_asset_and_variant_ids(rule_catalog, collected_asset_ids, collected_variant_ids)
 
     if mode == "demo":
         for pid in sorted(referenced_pool_ids):
@@ -1260,13 +1073,13 @@ def build_offline(
             if not src_pool.is_file():
                 raise OfflineBuildError(f"Referenced demo pool missing: {src_pool}")
             pool_obj = _read_json(src_pool)
-            _extract_audio_and_variant_ids(pool_obj, collected_asset_ids, collected_variant_ids)
+            collect_cue_asset_and_variant_ids(pool_obj, collected_asset_ids, collected_variant_ids)
             shutil.copy2(src_pool, out_pools_dir / f"{pid}.json")
 
         for dispatch_entry in _collect_dispatch_entries_for_stages(
             world_manifest.get("mission_dispatch", {}), selected_stages
         ):
-            _extract_audio_and_variant_ids(
+            collect_cue_asset_and_variant_ids(
                 dispatch_entry, collected_asset_ids, collected_variant_ids
             )
     else:

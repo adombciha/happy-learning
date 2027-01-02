@@ -70,6 +70,20 @@ class VisionPort(Protocol):
         """Consume pending nudge_ready flag for authoritative heartbeat delivery."""
         ...
 
+    def get_session_summary(self, session_id: str) -> dict[str, Any]:
+        """Return attention EMA score, state breakdown, and last state for session_id."""
+        ...
+
+    def clear_session(self, session_id: str) -> None:
+        """Remove attention, action, and expression state for an ended session."""
+        ...
+
+    def pop_expression_to_persist(
+        self, session_id: str
+    ) -> tuple[str, float, str | None] | None:
+        """Pop the next queued expression reaction event for telemetry persistence."""
+        ...
+
     def enroll_face(
         self,
         profile_id: str,
@@ -148,7 +162,7 @@ class NullVisionPort:
     """M1 fallback implementation used when VISION_ENABLED=false."""
 
     def __init__(self) -> None:
-        self.engine = _NullAttentionEngine()
+        self._engine = _NullAttentionEngine()
 
     def scan_face(
         self,
@@ -230,6 +244,17 @@ class NullVisionPort:
     def consume_nudge(self, session_id: str) -> bool:
         _ = session_id
         return False
+
+    def get_session_summary(self, session_id: str) -> dict[str, Any]:
+        return self._engine.get_session_summary(session_id)
+
+    def clear_session(self, session_id: str) -> None:
+        self._engine.clear_session(session_id)
+
+    def pop_expression_to_persist(
+        self, session_id: str
+    ) -> tuple[str, float, str | None] | None:
+        return self._engine.pop_expression_to_persist(session_id)
 
     def enroll_face(
         self,

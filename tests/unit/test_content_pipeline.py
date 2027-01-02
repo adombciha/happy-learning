@@ -1700,3 +1700,249 @@ def test_v16_chinese_quest_validation_all_four_modes_and_tiers() -> None:
     with pytest.raises(ContentValidationError, match="expected_action"):
         validate_chinese_quest_pool("pool_zh_04_01", bad_action, min_k=6)
 
+
+def test_font_audit_includes_micro_comic_payload_panels_and_no_option_duplicates(
+    tmp_path: Path,
+) -> None:
+    """get_font_audit_data includes micro_comic payload.panels and visits options once."""
+    from app.config import Settings
+    from app.services.content_loader import ContentLoader
+    from app.services.parent_service import get_font_audit_data
+    from tests.conftest import build_test_pack_and_world
+
+    build_test_pack_and_world(tmp_path, version="v1.0.0")
+    settings = Settings(
+        _env_file=None,
+        app_host="127.0.0.1",
+        app_port=8000,
+        vision_enabled=False,
+        learning_db_path=tmp_path / "data" / "learning.db",
+        biometrics_db_path=tmp_path / "data" / "biometrics.db",
+        backup_dir=tmp_path / "backups",
+        avatar_dir=tmp_path / "data" / "avatars",
+        models_dir=tmp_path / "models",
+        active_pack_path=tmp_path / "content_packs" / "active_pack.json",
+        world_registry_dir=tmp_path / "world_registry",
+        world_registry_local_dir=tmp_path / "world_registry" / "local",
+        assets_manifest_path=tmp_path / "assets_manifest.json",
+        tls_cert_file=None,
+        tls_key_file=None,
+        parent_pin_initial="2468",
+    )
+    loader = ContentLoader(settings)
+    loader.reload()
+
+    # Inject distinct IVS markers in micro_comic_v1 payload.panels and options
+    eco_pool = loader.active_pack.pools_by_id["pool_eco"]
+    eco_var = eco_pool.variants[0]
+    eco_var["payload"]["panels"] = [
+        {
+            "partner_id": "eco_green",
+            "item_id": "leaf",
+            "count": 1,
+            "cue": {
+                "cue_role": "narration",
+                "audio": {
+                    "asset_id": "aud_eco_panel_custom",
+                    "locale": "en-US",
+                    "duration_ms": 500,
+                },
+                "transcript": {
+                    "en": "Eco Cat picks up a bottle.",
+                    "zh_tw": {"plain": "小貓撿起空瓶子", "ivs": "小貓撿起空瓶子"},
+                },
+                "zh_display_mode": "ivs_required",
+            },
+        }
+    ]
+    eco_var["payload"]["options"] = [
+        {
+            "option_id": "opt_recycle",
+            "label_zh": "放進資源回收箱",
+            "label_ivs": "放進資源回收箱",
+        },
+        {
+            "option_id": "opt_trash",
+            "label_zh": "隨手丟在草地上",
+            "label_ivs": "隨手丟在草地上",
+        },
+    ]
+
+    audit = get_font_audit_data(loader)
+    strings = audit["strings"]
+
+    # (a) payload.panels[].cue MUST be included
+    payload_panel_entries = [s for s in strings if s["source"] == "v_eco_01:payload_panel_0"]
+    assert len(payload_panel_entries) == 1
+    assert payload_panel_entries[0]["ivs"] == "小貓撿起空瓶子"
+
+    # (b) payload.options MUST NOT be double-iterated
+    opt_sources = [s["source"] for s in strings if s["source"].startswith("v_eco_01:opt_")]
+    assert opt_sources == ["v_eco_01:opt_0", "v_eco_01:opt_1"]
+
+
+def test_pack_walker_and_public_world_registry_helpers(tmp_path: Path) -> None:
+    """Verify pack_walker wrapper/exemption rules and public world SHA-8 skipping local/."""
+    from app.services.content_loader import (
+        build_public_world_manifest,
+        compute_world_assets_sha8,
+    )
+    from app.services.pack_walker import (
+        collect_cue_asset_and_variant_ids,
+        iter_pack_ivs_texts,
+    )
+
+    # 1. iter_pack_ivs_texts unwraps {"schema_version", "cues"} and keeps exemptions
+    expanded = {
+        "curriculum_graph": {
+            "chapters": [{"chapter_index": 1, "title_zh": "第1章", "title_ivs": "第1章"}],
+            "stages": [
+                {
+                    "stage_id": "stg_1",
+                    "order": 1,
+                    "title_zh": "關卡標題一二",
+                    "title_ivs": "關卡標題一二",
+                    "slots": [],
+                }
+            ],
+        },
+        "pools": {
+            "pool_zh": {
+                "interaction_type": "chinese_quest_v1",
+                "variants": [
+                    {
+                        "variant_id": "v_zh_1",
+                        "story_panels": [],
+                        "payload": {
+                            "story_lines_zh": ["故事第一行六字"],
+                            "story_lines_ivs": ["故事第一行六字"],
+                            "evidence_zh": "證據",
+                            "evidence_ivs": "證據",
+                            "blocks": [{"label_zh": "方塊", "label_ivs": "方塊"}],
+                            "anchor_blocks": [{"label_zh": "錨點", "label_ivs": "錨點"}],
+                            "action_options": [{"label_zh": "點頭", "label_ivs": "點頭"}],
+                        },
+                    }
+                ],
+            }
+        },
+        "rule_feedback_catalog": {
+            "schema_version": "1.0",
+            "cues": {
+                "RULE_BIG_ON_SMALL": {
+                    "rule_id": "RULE_BIG_ON_SMALL",
+                    "cue": {
+                        "transcript": {
+                            "zh_tw": {"plain": "大的不能放上面", "ivs": "大的不能放上面"}
+                        },
+                    },
+                }
+            },
+        },
+    }
+    refs = list(iter_pack_ivs_texts(expanded))
+    by_ctx = {r.context: r for r in refs}
+    assert by_ctx["curriculum.chapter_1.title_ivs"].enforce_len is False
+    assert by_ctx["curriculum.stg_1.title_ivs"].enforce_len is True
+    assert by_ctx["pool_zh.v_zh_1.evidence_ivs"].enforce_len is False
+    assert by_ctx["pool_zh.v_zh_1.blocks[0]"].enforce_len is False
+    assert by_ctx["pool_zh.v_zh_1.anchor_blocks[0]"].enforce_len is False
+    assert by_ctx["pool_zh.v_zh_1.action_options[0]"].enforce_len is False
+    assert "rule_feedback_catalog.RULE_BIG_ON_SMALL" in by_ctx
+
+    # 2. collect_cue_asset_and_variant_ids collects variant_id across ALL interaction types
+    aids: set[str] = set()
+    vids: set[str] = set()
+    collect_cue_asset_and_variant_ids(
+        {
+            "pool_id": "p1",
+            "interaction_type": "two_lock_math_v1",
+            "variants": [{"variant_id": "v_math_1", "story_panels": []}],
+        },
+        aids,
+        vids,
+    )
+    assert vids == {"v_math_1"}
+
+    # 3. compute_world_assets_sha8(..., include_local=False) ignores local/ under world_dir
+    world_dir = tmp_path / "world"
+    (world_dir / "assets").mkdir(parents=True)
+    (world_dir / "local").mkdir(parents=True)
+    (world_dir / "characters.json").write_text(
+        json.dumps({"c1": {"character_id": "c1", "role_callsign": "Hero"}}),
+        encoding="utf-8",
+    )
+    sha_before = compute_world_assets_sha8(world_dir, include_local=False)
+    (world_dir / "local" / "names.json").write_text(
+        json.dumps({"hq_name": "Secret"}),
+        encoding="utf-8",
+    )
+    sha_after = compute_world_assets_sha8(world_dir, include_local=False)
+    assert sha_before == sha_after
+    wm = build_public_world_manifest(world_dir)
+    assert wm["world_assets_sha8"] == sha_before
+    assert wm["characters"]["c1"]["display_name_en"] == "Hero"
+
+
+def test_media_controller_extract_cues_single_owner_and_chapter_defaults_purity() -> None:
+    """Verify JS extractCuesFromStageData and Node-safe chapter_defaults.js."""
+    media_url = (REPO_ROOT / "web" / "js" / "media_controller.js").as_uri()
+    chapters_url = (REPO_ROOT / "web" / "js" / "chapter_defaults.js").as_uri()
+    harness = f"""
+import assert from "node:assert/strict";
+const {{ extractCuesFromStageData }} = await import({json.dumps(media_url)});
+const {{
+  DEFAULT_CHAPTER_TITLES,
+  DEFAULT_CHAPTER_TITLES_EN,
+}} = await import({json.dumps(chapters_url)});
+
+assert.equal(Object.keys(DEFAULT_CHAPTER_TITLES).length, 10);
+assert.equal(Object.keys(DEFAULT_CHAPTER_TITLES_EN).length, 10);
+
+const extracted = extractCuesFromStageData({{
+  stage_id: "stg_logic_01",
+  dispatch_beat: {{
+    dispatch_cue: {{ audio: {{ asset_id: "aud_disp" }} }},
+    victory_cue: {{ audio: {{ asset_id: "aud_vic" }} }},
+  }},
+  variant: {{
+    variant_id: "v_zh_1",
+    interaction_type: "chinese_quest_v1",
+    story_panels: [{{ cue: {{ audio: {{ asset_id: "aud_sp" }} }} }}],
+    payload: {{
+      panels: [{{ cue: {{ audio: {{ asset_id: "aud_pp" }} }} }}],
+      prompt_cue: {{ audio: {{ asset_id: "aud_pr" }} }},
+      closure_cue: {{ audio: {{ asset_id: "aud_cl" }} }},
+      onboarding_cues: [{{ audio: {{ asset_id: "aud_ob" }} }}],
+      rule_check_templates: [{{ prompt_cue: {{ audio: {{ asset_id: "aud_rc" }} }} }}],
+    }},
+  }},
+  rule_feedback_catalog: {{
+    RULE_X: {{ cue: {{ audio: {{ asset_id: "aud_cat" }} }} }},
+  }},
+}});
+
+assert.deepEqual(extracted.assetIds, [
+  "aud_disp",
+  "aud_vic",
+  "aud_sp",
+  "aud_pp",
+  "aud_pr",
+  "aud_cl",
+  "aud_ob",
+  "aud_rc",
+  "aud_cat",
+]);
+assert.ok(extracted.zhKeys.includes("zh_story_v_zh_1"));
+assert.ok(extracted.zhKeys.includes("zh_evidence_v_zh_1"));
+console.log(JSON.stringify({{ ok: true }}));
+"""
+    proc = subprocess.run(
+        ["node", "--input-type=module", "-e", harness],
+        cwd=str(REPO_ROOT),
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert json.loads(proc.stdout.strip())["ok"] is True
+

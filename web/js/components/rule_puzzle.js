@@ -305,16 +305,12 @@ export class RulePuzzleController {
   _playRuleCue(cue) {
     if (!cue?.audio?.asset_id || this._audioMuted) return;
     const ctx = this.getContext?.() || {};
-    if (typeof this.media.playCueForVoice === "function") {
-      this.media.playCueForVoice(cue, getVoiceMeta(), {
-        langMeta: getLanguageMeta(),
-        interactionType: this.variant?.interaction_type,
-        variantId: this.variant?.variant_id,
-        audioManifest: ctx.audioManifest || null,
-      });
-    } else {
-      this.media.playCue(cue.audio.asset_id, cue.audio.duration_ms || 1200);
-    }
+    this.media.playCueForVoice(cue, getVoiceMeta(), {
+      langMeta: getLanguageMeta(),
+      interactionType: this.variant?.interaction_type,
+      variantId: this.variant?.variant_id,
+      audioManifest: ctx.audioManifest || null,
+    });
   }
 
   _startOnboardingSequence() {

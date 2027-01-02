@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import hashlib
-import json
 import secrets
 import sqlite3
 import threading
@@ -19,6 +18,11 @@ from app.config import (
 )
 from app.db.connection import transaction
 from app.db.seed import verify_pin_scrypt
+from app.services.settings_service import (
+    get_pin_auth_state,
+    record_pin_failure,
+    reset_pin_failures,
+)
 
 
 class AuthError(Exception):
@@ -296,20 +300,8 @@ class AuthService:
     ) -> tuple[str, int]:
         """Verify parent PIN with scrypt, enforce 5-fail 60s lockout, issue 15-min token."""
         now = int(now_ts if now_ts is not None else time.time())
+        stored_pin, failed_attempts, locked_until = get_pin_auth_state(conn)
 
-        def _get_setting(key: str, default: Any) -> Any:
-            row = conn.execute(
-                "SELECT value_json FROM parent_settings WHERE key = ?;",
-                (key,),
-            ).fetchone()
-            if row is None:
-                return default
-            try:
-                return json.loads(row["value_json"])
-            except (ValueError, TypeError):
-                return default
-
-        locked_until = int(_get_setting("pin_locked_until_ts", 0) or 0)
         if locked_until > now:
             retry_after = locked_until - now
             raise AuthError(
@@ -318,8 +310,7 @@ class AuthService:
                 headers={"Retry-After": str(retry_after)},
             )
 
-        stored_pin = _get_setting("pin_hash_scrypt", {})
-        if not isinstance(stored_pin, dict) or not stored_pin.get("hash"):
+        if not stored_pin.get("hash"):
             raise AuthError(
                 403,
                 "Parent PIN is not configured; run 'python -m app.cli reset-pin'.",
@@ -327,23 +318,9 @@ class AuthService:
 
         is_valid = verify_pin_scrypt(pin, stored_pin)
         if not is_valid:
-            failed = int(_get_setting("pin_failed_attempts", 0) or 0) + 1
+            failed = failed_attempts + 1
             new_locked_until = now + PIN_LOCKOUT_SEC if failed >= PIN_MAX_FAILED_ATTEMPTS else 0
-            with transaction(conn):
-                conn.execute(
-                    """
-                    INSERT INTO parent_settings (key, value_json) VALUES ('pin_failed_attempts', ?)
-                    ON CONFLICT(key) DO UPDATE SET value_json = excluded.value_json;
-                    """,
-                    (json.dumps(failed),),
-                )
-                conn.execute(
-                    """
-                    INSERT INTO parent_settings (key, value_json) VALUES ('pin_locked_until_ts', ?)
-                    ON CONFLICT(key) DO UPDATE SET value_json = excluded.value_json;
-                    """,
-                    (json.dumps(new_locked_until),),
-                )
+            record_pin_failure(conn, failed, new_locked_until)
 
             if new_locked_until > now:
                 raise AuthError(
@@ -353,15 +330,7 @@ class AuthService:
                 )
             raise AuthError(401, "Invalid parent PIN.")
 
-        with transaction(conn):
-            for key, val in (("pin_failed_attempts", 0), ("pin_locked_until_ts", 0)):
-                conn.execute(
-                    """
-                    INSERT INTO parent_settings (key, value_json) VALUES (?, ?)
-                    ON CONFLICT(key) DO UPDATE SET value_json = excluded.value_json;
-                    """,
-                    (key, json.dumps(val)),
-                )
+        reset_pin_failures(conn)
 
         raw_token = secrets.token_urlsafe(32)
         with self._lock:

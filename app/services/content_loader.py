@@ -9,6 +9,7 @@ import copy
 import hashlib
 import json
 import logging
+import stat
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -29,6 +30,32 @@ logger = logging.getLogger(__name__)
 
 DEFAULT_HQ_NAME = "喵喵樹屋基地"
 DEFAULT_HQ_NAME_EN = "Cat Tree HQ"
+
+DEFAULT_CHAPTER_TITLES: dict[int, str] = {
+    1: "第 1 章・20以內加減",
+    2: "第 2 章・100以內加減",
+    3: "第 3 章・九九乘法",
+    4: "第 4 章・時鐘與平分",
+    5: "第 5 章・千以內加減",
+    6: "第 6 章・錢幣與找零",
+    7: "第 7 章・長度與公分",
+    8: "第 8 章・乘法兩步驟",
+    9: "第 9 章・跨整點餘數",
+    10: "第 10 章・分數與總挑戰",
+}
+
+DEFAULT_CHAPTER_TITLES_EN: dict[int, str] = {
+    1: "Chapter 1: Add & Subtract Within 20",
+    2: "Chapter 2: Add & Subtract Within 100",
+    3: "Chapter 3: Times Tables (1-9)",
+    4: "Chapter 4: Clocks & Equal Sharing",
+    5: "Chapter 5: Add & Subtract Within 1,000",
+    6: "Chapter 6: Coins & Making Change",
+    7: "Chapter 7: Length & Centimeters",
+    8: "Chapter 8: Two-Step Multiplication",
+    9: "Chapter 9: Cross-Hour & Remainders",
+    10: "Chapter 10: Fractions & Grand Quest",
+}
 
 # Built-in pure-Hanzi + English fallback copy when world_registry/rewards_copy.json is absent
 # (e.g., synthetic test workspaces). All *_ivs strings contain strictly pure Hanzi.
@@ -359,22 +386,117 @@ def load_pack_version(pack_dir: Path) -> LoadedPack:
     )
 
 
-def _compute_world_assets_sha8(world_dir: Path, local_dir: Path) -> str:
+def compute_world_assets_sha8(
+    world_dir: Path,
+    local_dir: Path | None = None,
+    *,
+    include_local: bool = True,
+) -> str:
+    """Compute deterministic 8-char SHA-256 over world_registry (skipping local/ when excluded)."""
     digest = hashlib.sha256()
     entries: list[tuple[str, Path]] = []
-    for label, root in (("base", world_dir), ("local", local_dir)):
-        if not root.is_dir():
-            continue
-        for p in sorted(root.rglob("*")):
+    if world_dir.is_dir():
+        for p in sorted(world_dir.rglob("*")):
+            if not p.is_file() or p.name.startswith("."):
+                continue
+            rel = p.relative_to(world_dir)
+            if not include_local and rel.parts and rel.parts[0] == "local":
+                continue
+            entries.append((f"base:{rel.as_posix()}", p))
+    if include_local and local_dir is not None and local_dir.is_dir():
+        for p in sorted(local_dir.rglob("*")):
             if p.is_file() and not p.name.startswith("."):
-                rel = p.relative_to(root).as_posix()
-                entries.append((f"{label}:{rel}", p))
+                rel = p.relative_to(local_dir)
+                entries.append((f"local:{rel.as_posix()}", p))
     for key, file_path in sorted(entries, key=lambda item: item[0]):
         digest.update(key.encode("utf-8"))
         digest.update(b"\x00")
         digest.update(file_path.read_bytes())
         digest.update(b"\x00")
     return digest.hexdigest()[:8]
+
+
+def _compute_world_assets_sha8(world_dir: Path, local_dir: Path) -> str:
+    return compute_world_assets_sha8(world_dir, local_dir, include_local=True)
+
+
+def normalize_public_characters(raw_chars: Any) -> Any:
+    """Ensure public character entries include a generic display_name_en fallback."""
+
+    def _norm_entry(item: dict[str, Any]) -> dict[str, Any]:
+        out = dict(item)
+        if not str(out.get("display_name_en") or "").strip():
+            callsign = str(out.get("role_callsign") or "").strip()
+            if callsign:
+                out["display_name_en"] = callsign
+        return out
+
+    if isinstance(raw_chars, dict):
+        return {
+            key: (_norm_entry(val) if isinstance(val, dict) else val)
+            for key, val in raw_chars.items()
+        }
+    if isinstance(raw_chars, list):
+        return [_norm_entry(item) if isinstance(item, dict) else item for item in raw_chars]
+    return raw_chars
+
+
+def normalize_avatar_parts_raw(raw: Any) -> Any:
+    """Normalize omitted unlock_source ('stage') and rarity ('common') defaults on raw JSON."""
+
+    def _normalize_entry(part_id: str | None, item: dict[str, Any]) -> dict[str, Any]:
+        out = dict(item)
+        if part_id is not None and not out.get("part_id"):
+            out["part_id"] = part_id
+        if not out.get("unlock_source"):
+            out["unlock_source"] = "stage"
+        if not out.get("rarity"):
+            out["rarity"] = "common"
+        return out
+
+    if isinstance(raw, list):
+        return [_normalize_entry(None, item) for item in raw if isinstance(item, dict)]
+    if isinstance(raw, dict):
+        if "parts" in raw and isinstance(raw["parts"], list):
+            return [_normalize_entry(None, item) for item in raw["parts"] if isinstance(item, dict)]
+        return {
+            key: _normalize_entry(key, val)
+            for key, val in raw.items()
+            if isinstance(val, dict)
+        }
+    return {}
+
+
+def build_public_world_manifest(world_dir: Path) -> dict[str, Any]:
+    """Synthesize world_manifest.json strictly from public world_registry/*.json."""
+
+    def _load_public(name: str, default: Any) -> Any:
+        path = world_dir / name
+        return _read_json(path) if path.is_file() else default
+
+    characters = normalize_public_characters(_load_public("characters.json", {}))
+    vehicles = _load_public("vehicles.json", {})
+    bosses = _load_public("bosses.json", {})
+    biomes = _load_public("biomes.json", {})
+    sfx = _load_public("sfx.json", {})
+    mission_dispatch = _load_public("mission_dispatch.json", {})
+    avatar_parts = normalize_avatar_parts_raw(_load_public("avatar_parts.json", {}))
+    rewards_copy = load_rewards_copy_from_dir(world_dir)
+    world_assets_sha8 = compute_world_assets_sha8(world_dir, include_local=False)
+
+    return {
+        "world_assets_sha8": world_assets_sha8,
+        "hq_name": DEFAULT_HQ_NAME,
+        "hq_name_en": DEFAULT_HQ_NAME_EN,
+        "characters": characters,
+        "vehicles": vehicles,
+        "bosses": bosses,
+        "biomes": biomes,
+        "sfx": sfx,
+        "mission_dispatch": mission_dispatch,
+        "avatar_parts": avatar_parts,
+        "rewards_copy": rewards_copy,
+    }
 
 
 def _normalize_avatar_parts(raw: Any) -> tuple[Any, dict[str, AvatarPartSpec]]:
@@ -550,6 +672,16 @@ def load_world_registry(
     )
 
 
+def _rewards_copy_stat_key(path: Path) -> tuple[bool, int, int]:
+    try:
+        st = path.stat()
+        if not stat.S_ISREG(st.st_mode):
+            return (False, 0, 0)
+        return (True, st.st_mtime_ns, st.st_size)
+    except OSError:
+        return (False, 0, 0)
+
+
 class ContentLoader:
     """Manages active content pack caching by version and world registry loading."""
 
@@ -570,6 +702,10 @@ class ContentLoader:
             avatar_parts=[],
             rewards_copy=copy.deepcopy(DEFAULT_REWARDS_COPY),
         )
+        self._rewards_copy_cache_key: tuple[Path, tuple[bool, int, int]] | None = None
+        self._rewards_copy_cache_val: dict[str, Any] | None = None
+        self._visible_avatar_parts_cache_key: tuple[int, int] | None = None
+        self._visible_avatar_parts_cache_val: dict[str, AvatarPartSpec] | None = None
 
     def reload(self) -> None:
         """Load active pack pointer (if present) and world registry."""
@@ -601,8 +737,48 @@ class ContentLoader:
 
         manifest = self.active_pack.manifest if self.active_pack is not None else None
         self.world = load_world_registry(self.settings, manifest=manifest)
+        self._rewards_copy_cache_key = None
+        self._rewards_copy_cache_val = None
+        self._visible_avatar_parts_cache_key = None
+        self._visible_avatar_parts_cache_val = None
         # Keep pack_dir_root referenced only for clarity
         _ = pack_dir_root
+
+    def get_rewards_copy(self) -> dict[str, Any]:
+        """Return merged rewards_copy.json cached by (exists, mtime_ns, size)."""
+        world_dir = self.settings.world_registry_dir
+        copy_path = world_dir / "rewards_copy.json"
+        stat_key = (copy_path, _rewards_copy_stat_key(copy_path))
+        if self._rewards_copy_cache_key != stat_key or self._rewards_copy_cache_val is None:
+            self._rewards_copy_cache_val = load_rewards_copy_from_dir(world_dir)
+            self._rewards_copy_cache_key = stat_key
+        return copy.deepcopy(self._rewards_copy_cache_val)
+
+    def get_visible_avatar_parts(self) -> dict[str, AvatarPartSpec]:
+        """Return avatar parts visible in the active pack or always-visible rewards."""
+        cache_key = (id(self.active_pack), id(self.world))
+        if (
+            self._visible_avatar_parts_cache_key == cache_key
+            and self._visible_avatar_parts_cache_val is not None
+        ):
+            return dict(self._visible_avatar_parts_cache_val)
+        all_parts = self.world.avatar_parts_by_id
+        if self.active_pack is None:
+            visible = dict(all_parts)
+        else:
+            valid_stage_ids = {s.stage_id for s in self.active_pack.curriculum.stages}
+            visible = {
+                part_id: spec
+                for part_id, spec in all_parts.items()
+                if spec.unlock_source in {"daily_gift", "star_milestone"}
+                or (
+                    spec.unlock_stage_id is not None
+                    and spec.unlock_stage_id in valid_stage_ids
+                )
+            }
+        self._visible_avatar_parts_cache_key = cache_key
+        self._visible_avatar_parts_cache_val = visible
+        return dict(visible)
 
     def get_pack(self, pack_version: str) -> LoadedPack:
         """Return a verified LoadedPack for pack_version, loading on demand."""

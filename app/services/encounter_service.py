@@ -111,6 +111,8 @@ def build_stage_manifest(
 
 def visible_avatar_parts(content_loader: ContentLoader) -> dict[str, AvatarPartSpec]:
     """Return avatar parts visible in the active content pack or always-visible rewards."""
+    if hasattr(content_loader, "get_visible_avatar_parts"):
+        return content_loader.get_visible_avatar_parts()
     all_parts = content_loader.world.avatar_parts_by_id
     active_pack = content_loader.active_pack
     if active_pack is None:

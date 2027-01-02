@@ -8,7 +8,6 @@
  *   3. if (navigator.audioSession) navigator.audioSession.type = 'playback'
  */
 
-import { MAX_BINARY_BYTES } from "./api_client.js";
 import { packAssetUrl, worldAssetUrl } from "./asset_urls.js";
 
 /**
@@ -201,6 +200,78 @@ export function resolveCuePlaybackPlan({
   };
 }
 
+/**
+ * Collect audio assetIds and cmn-TW zhKeys from a stage/variant payload object.
+ */
+export function extractCuesFromStageData(stageData) {
+  const assetIds = [];
+  const zhKeys = [];
+  if (!stageData || typeof stageData !== "object") {
+    return { assetIds, zhKeys };
+  }
+
+  const pushCue = (cue) => {
+    if (cue?.audio?.asset_id) {
+      assetIds.push(cue.audio.asset_id);
+      zhKeys.push(cue.audio.asset_id);
+    }
+  };
+
+  const visitVariant = (v, fallbackInteractionType = null) => {
+    if (!v || typeof v !== "object") return;
+    for (const p of v.story_panels || []) {
+      pushCue(p?.cue);
+    }
+    for (const p of v.payload?.panels || []) {
+      pushCue(p?.cue);
+    }
+    pushCue(v.payload?.prompt_cue);
+    pushCue(v.payload?.question_cue);
+    pushCue(v.payload?.closure_cue);
+    for (const ob of v.payload?.onboarding_cues || []) {
+      pushCue(ob);
+    }
+    for (const rc of v.payload?.rule_check_templates || []) {
+      pushCue(rc?.prompt_cue);
+    }
+    const itype = v.interaction_type || fallbackInteractionType || null;
+    if (itype === "chinese_quest_v1" && v.variant_id) {
+      zhKeys.push(`zh_story_${v.variant_id}`);
+      zhKeys.push(`zh_evidence_${v.variant_id}`);
+    }
+  };
+
+  pushCue(stageData.dispatch_beat?.dispatch_cue);
+  pushCue(stageData.dispatch_beat?.victory_cue);
+  pushCue(stageData.dispatch_cue);
+  pushCue(stageData.victory_cue);
+  for (const slot of stageData.slots || []) {
+    if (!slot || typeof slot !== "object") continue;
+    if (slot.variant) {
+      visitVariant(slot.variant, slot.interaction_type);
+    } else {
+      visitVariant(slot);
+    }
+  }
+  if (stageData.variant) {
+    visitVariant(stageData.variant, stageData.interaction_type);
+  }
+  if (stageData.payload || stageData.story_panels) {
+    visitVariant(stageData);
+  }
+  if (stageData.rule_feedback_catalog && typeof stageData.rule_feedback_catalog === "object") {
+    const rawCatalog = stageData.rule_feedback_catalog;
+    const entries =
+      rawCatalog.cues && typeof rawCatalog.cues === "object" ? rawCatalog.cues : rawCatalog;
+    for (const entry of Object.values(entries)) {
+      if (entry && typeof entry === "object") {
+        pushCue(entry.cue);
+      }
+    }
+  }
+  return { assetIds, zhKeys };
+}
+
 export class MediaController {
   constructor({ onHealthIssue = null } = {}) {
     this.onHealthIssue = onHealthIssue;
@@ -215,16 +286,17 @@ export class MediaController {
 
     this.mediaStream = null;
     this._videoEl = null;
-    this._canvasEl = null;
-    this._captureInFlight = false;
     this._silentAudioFallbackPlayed = false;
     this._stagePreloadAbort = null;
     this._sfxPreloadAbort = null;
   }
 
-  attachElements(videoEl, canvasEl) {
+  attachElements(videoEl, _canvasEl = null) {
     this._videoEl = videoEl;
-    this._canvasEl = canvasEl;
+  }
+
+  getVideoElement() {
+    return this._videoEl;
   }
 
   _isIosTouchDevice() {
@@ -334,145 +406,42 @@ export class MediaController {
   }
 
   /**
-   * Capture a single unmirrored JPEG frame <= 100 KB using a reused canvas with in_flight mutex.
-   */
-  async captureJpegFrame({ targetVideoEl = null, maxDim = 480 } = {}) {
-    const video = targetVideoEl || this._videoEl;
-    if (!video || !this._canvasEl || !video.srcObject || video.readyState < 2) {
-      return null;
-    }
-    if (this._captureInFlight) {
-      return null;
-    }
-    this._captureInFlight = true;
-    try {
-      const vw = video.videoWidth || 480;
-      const vh = video.videoHeight || 360;
-      const scale = Math.min(1, maxDim / Math.max(vw, vh));
-      const w = Math.max(1, Math.round(vw * scale));
-      const h = Math.max(1, Math.round(vh * scale));
-
-      this._canvasEl.width = w;
-      this._canvasEl.height = h;
-      const ctx = this._canvasEl.getContext("2d");
-      if (!ctx) return null;
-      // Always unmirrored drawImage for backend ML
-      ctx.drawImage(video, 0, 0, w, h);
-
-      for (const quality of [0.78, 0.6, 0.45, 0.32]) {
-        const blob = await new Promise((resolve) =>
-          this._canvasEl.toBlob((b) => resolve(b), "image/jpeg", quality)
-        );
-        if (blob && blob.size <= MAX_BINARY_BYTES) {
-          return blob;
-        }
-      }
-      return null;
-    } finally {
-      this._captureInFlight = false;
-    }
-  }
-
-  /**
    * Collect audio assetIds and cmn-TW zhKeys from a stage/variant payload object.
    */
   _extractCuesFromStageData(stageData) {
-    const assetIds = [];
-    const zhKeys = [];
-    if (!stageData || typeof stageData !== "object") {
-      return { assetIds, zhKeys };
-    }
-
-    const pushCue = (cue) => {
-      if (cue?.audio?.asset_id) {
-        assetIds.push(cue.audio.asset_id);
-        zhKeys.push(cue.audio.asset_id);
-      }
-    };
-
-    const visitVariant = (v) => {
-      if (!v || typeof v !== "object") return;
-      for (const p of v.story_panels || []) {
-        pushCue(p?.cue);
-      }
-      pushCue(v.payload?.prompt_cue);
-      pushCue(v.payload?.question_cue);
-      pushCue(v.payload?.closure_cue);
-      for (const ob of v.payload?.onboarding_cues || []) {
-        pushCue(ob);
-      }
-      for (const rc of v.payload?.rule_check_templates || []) {
-        pushCue(rc?.prompt_cue);
-      }
-      if (v.interaction_type === "chinese_quest_v1" && v.variant_id) {
-        zhKeys.push(`zh_story_${v.variant_id}`);
-        zhKeys.push(`zh_evidence_${v.variant_id}`);
-      }
-    };
-
-    pushCue(stageData.dispatch_cue);
-    pushCue(stageData.victory_cue);
-    for (const slot of stageData.slots || []) {
-      if (!slot || typeof slot !== "object") continue;
-      if (slot.variant) {
-        visitVariant(slot.variant);
-      } else {
-        visitVariant(slot);
-      }
-    }
-    if (stageData.variant) {
-      visitVariant(stageData.variant);
-    }
-    if (stageData.payload || stageData.story_panels) {
-      visitVariant(stageData);
-    }
-    return { assetIds, zhKeys };
+    return extractCuesFromStageData(stageData);
   }
 
   /**
    * Preload and decode stage .m4a AudioBuffers (and optional cmn-TW / locale buffers);
    * clears previous stage cache first.
-   * Supports both:
-   *   - preloadStageAudio(packVersion, audioManifest, assetIds = [], zhKeys = [], options = {})
-   *   - preloadStageAudio(stageData, audioManifest, { packVersion, voiceMeta, langMeta, assetIds, zhKeys })
    * Respects voiceMeta (skips preload when voice === "off") and langMeta.allow_zh_story_audio.
    */
   async preloadStageAudio(
-    packVersionOrStage,
+    stageData,
     audioManifest,
-    assetIdsOrOptions = [],
-    zhKeysArg = [],
-    optionsArg = {}
+    {
+      packVersion = "",
+      voiceMeta = null,
+      langMeta = null,
+      assetIds = null,
+      zhKeys = null,
+    } = {}
   ) {
     this.releaseStageAudio();
-    if (!packVersionOrStage || !audioManifest) {
+    if (!stageData || typeof stageData !== "object" || !audioManifest) {
       return;
     }
 
-    let packVersion = "";
-    let enList = [];
-    let rawZhList = [];
-    let options = {};
-
-    if (typeof packVersionOrStage === "object") {
-      options =
-        assetIdsOrOptions && !Array.isArray(assetIdsOrOptions) ? assetIdsOrOptions : {};
-      packVersion = options.packVersion || packVersionOrStage.pack_version || "";
-      const extracted = this._extractCuesFromStageData(packVersionOrStage);
-      enList = Array.isArray(options.assetIds) ? options.assetIds : extracted.assetIds;
-      rawZhList = Array.isArray(options.zhKeys) ? options.zhKeys : extracted.zhKeys;
-    } else {
-      packVersion = packVersionOrStage;
-      enList = Array.isArray(assetIdsOrOptions) ? assetIdsOrOptions : [];
-      rawZhList = Array.isArray(zhKeysArg) ? zhKeysArg : [];
-      options = optionsArg && typeof optionsArg === "object" ? optionsArg : {};
-    }
-
-    if (!packVersion) {
+    const resolvedPackVersion = packVersion || stageData.pack_version || "";
+    if (!resolvedPackVersion) {
       return;
     }
 
-    const { voiceMeta = null, langMeta = null } = options;
+    const extracted = this._extractCuesFromStageData(stageData);
+    const enList = Array.isArray(assetIds) ? assetIds : extracted.assetIds;
+    const rawZhList = Array.isArray(zhKeys) ? zhKeys : extracted.zhKeys;
+
     if (voiceMeta && !voiceMeta.primary_audio_locale) {
       return;
     }
@@ -530,7 +499,7 @@ export class MediaController {
         typeof entry === "string"
           ? entry
           : entry?.file || entry?.rel_path || entry?.path || `${key}.m4a`;
-      const url = packAssetUrl(packVersion, relPath);
+      const url = packAssetUrl(resolvedPackVersion, relPath);
       try {
         const resp = await fetch(url, {
           credentials: "same-origin",
@@ -664,65 +633,6 @@ export class MediaController {
   }
 
   /**
-   * Play an audio cue and fire onSubtitleReveal on AudioBufferSourceNode.onended
-   * OR guaranteed fallback max(1200, durationMs + 300) ms.
-   */
-  async playCue(assetId, durationMs = 0, { onAudioStart = null, onSubtitleReveal = null } = {}) {
-    this.stopCurrentCue();
-    if (typeof onAudioStart === "function") {
-      onAudioStart();
-    }
-
-    let revealed = false;
-    const revealOnce = () => {
-      if (revealed) return;
-      revealed = true;
-      if (this._activeSubtitleTimer !== null) {
-        clearTimeout(this._activeSubtitleTimer);
-        this._activeSubtitleTimer = null;
-      }
-      if (typeof onSubtitleReveal === "function") {
-        onSubtitleReveal();
-      }
-    };
-
-    const buffer = assetId ? this._stageBuffers.get(assetId) : null;
-    const bufferDurationMs = buffer ? Math.round(buffer.duration * 1000) : 0;
-    const effectiveDurationMs = Math.max(Number(durationMs) || 0, bufferDurationMs);
-    const fallbackMs = Math.max(1200, effectiveDurationMs + 300);
-
-    this._activeSubtitleTimer = setTimeout(revealOnce, fallbackMs);
-
-    if (buffer && this.audioCtx) {
-      try {
-        if (
-          this.audioCtx.state === "suspended" &&
-          typeof this.audioCtx.resume === "function"
-        ) {
-          const res = this.audioCtx.resume();
-          if (res && typeof res.catch === "function") res.catch(() => {});
-        }
-        const source = this.audioCtx.createBufferSource();
-        source.buffer = buffer;
-        source.connect(this.audioCtx.destination);
-        source.onended = () => {
-          if (this._activeSource === source) {
-            this._activeSource = null;
-          }
-          revealOnce();
-        };
-        this._activeSource = source;
-        source.start(0);
-      } catch (err) {
-        this._reportIssue("audio_playback_fallback", {
-          asset_id: assetId,
-          message: err?.message || String(err),
-        });
-      }
-    }
-  }
-
-  /**
    * Play a preloaded cmn-TW Mandarin audio buffer by zhKey.
    */
   async playZhCue(zhKey, { onAudioStart = null, onEnded = null } = {}) {
@@ -763,28 +673,6 @@ export class MediaController {
       if (typeof onEnded === "function") onEnded();
       return false;
     }
-  }
-
-  /**
-   * Play an English cue and optionally chain the paired cmn-TW Mandarin cue in auto mode.
-   */
-  async playCueWithOptionalZh(
-    assetId,
-    durationMs = 0,
-    { zhKey = null, zhMode = "off", onAudioStart = null, onSubtitleReveal = null } = {}
-  ) {
-    const shouldChainZh = zhMode === "auto" && Boolean(zhKey && this._zhBuffers.has(zhKey));
-    return this.playCue(assetId, durationMs, {
-      onAudioStart,
-      onSubtitleReveal: () => {
-        if (typeof onSubtitleReveal === "function") {
-          onSubtitleReveal();
-        }
-        if (shouldChainZh) {
-          this.playZhCue(zhKey);
-        }
-      },
-    });
   }
 
   /**

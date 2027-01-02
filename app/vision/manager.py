@@ -596,6 +596,20 @@ class VisionManager:
         """Return True once when 12s EMA + 22s away + 105s cooldown nudge triggers."""
         return self._engine.consume_nudge(session_id)
 
+    def get_session_summary(self, session_id: str) -> dict[str, Any]:
+        """Return current EMA score, state breakdown, and last state for session_id."""
+        return self._engine.get_session_summary(session_id)
+
+    def clear_session(self, session_id: str) -> None:
+        """Remove attention, action, and expression state for an ended session."""
+        self._engine.clear_session(session_id)
+
+    def pop_expression_to_persist(
+        self, session_id: str
+    ) -> tuple[str, float, str | None] | None:
+        """Return and clear the next queued expression reaction event for telemetry."""
+        return self._engine.pop_expression_to_persist(session_id)
+
     def enroll_face(
         self,
         profile_id: str,

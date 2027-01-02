@@ -6,6 +6,7 @@ import contextlib
 import csv
 import io
 import json
+import secrets
 import sqlite3
 import statistics
 import time
@@ -27,33 +28,15 @@ from app.schemas import (
     ZhSpeechOverride,
     ZhuyinOverride,
 )
-from app.services.content_loader import LoadedPack
+from app.services.content_loader import (
+    DEFAULT_CHAPTER_TITLES,
+    DEFAULT_CHAPTER_TITLES_EN,
+    LoadedPack,
+)
+from app.services.settings_service import export_redacted_settings
 
-CHAPTER_TITLES: dict[int, str] = {
-    1: "第 1 章・20以內加減",
-    2: "第 2 章・100以內加減",
-    3: "第 3 章・九九乘法",
-    4: "第 4 章・時鐘與平分",
-    5: "第 5 章・千以內加減",
-    6: "第 6 章・錢幣與找零",
-    7: "第 7 章・長度與公分",
-    8: "第 8 章・乘法兩步驟",
-    9: "第 9 章・跨整點餘數",
-    10: "第 10 章・分數與總挑戰",
-}
-
-CHAPTER_TITLES_EN: dict[int, str] = {
-    1: "Chapter 1: Add & Subtract Within 20",
-    2: "Chapter 2: Add & Subtract Within 100",
-    3: "Chapter 3: Times Tables (1-9)",
-    4: "Chapter 4: Clocks & Equal Sharing",
-    5: "Chapter 5: Add & Subtract Within 1,000",
-    6: "Chapter 6: Coins & Making Change",
-    7: "Chapter 7: Length & Centimeters",
-    8: "Chapter 8: Two-Step Multiplication",
-    9: "Chapter 9: Cross-Hour & Remainders",
-    10: "Chapter 10: Fractions & Grand Quest",
-}
+CHAPTER_TITLES: dict[int, str] = DEFAULT_CHAPTER_TITLES
+CHAPTER_TITLES_EN: dict[int, str] = DEFAULT_CHAPTER_TITLES_EN
 
 _FACE_AUDIT_ALLOWED_KEYS = (
     "decision",
@@ -120,6 +103,54 @@ def ingest_telemetry_batch(
             )
             accepted += cur.rowcount
     return accepted
+
+
+def record_expression_reaction(
+    conn: sqlite3.Connection,
+    *,
+    profile_id: str,
+    device_id: str,
+    session_id: str,
+    content_version: str,
+    stage_id: str | None,
+    slot_id: str | None,
+    variant_id: str | None,
+    label: str,
+    confidence: float,
+    question_age_sec: float | None = None,
+    ts_ms: int | None = None,
+) -> None:
+    """Persist a single parent-only expression_reaction telemetry event."""
+    payload = {
+        "label": label,
+        "confidence": round(float(confidence), 4),
+        "question_age_sec": (
+            round(float(question_age_sec), 2) if question_age_sec is not None else None
+        ),
+    }
+    resolved_ts_ms = int(ts_ms if ts_ms is not None else time.time() * 1000)
+    with transaction(conn):
+        conn.execute(
+            """
+            INSERT OR IGNORE INTO telemetry_events (
+                event_uuid, ts_ms, profile_id, device_id, session_id,
+                content_version, stage_id, slot_id, variant_id,
+                event_type, payload_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'expression_reaction', ?);
+            """,
+            (
+                f"expr_{secrets.token_hex(12)}",
+                resolved_ts_ms,
+                profile_id,
+                device_id,
+                session_id,
+                content_version,
+                stage_id,
+                slot_id,
+                variant_id,
+                json.dumps(payload),
+            ),
+        )
 
 
 def purge_old_telemetry(
@@ -641,12 +672,7 @@ def export_redacted_report(
         ).fetchall()
     ]
 
-    settings_rows = {
-        r["key"]: json.loads(r["value_json"])
-        for r in conn.execute(
-            "SELECT key, value_json FROM parent_settings WHERE key != 'pin_hash_scrypt';"
-        ).fetchall()
-    }
+    settings_rows = export_redacted_settings(conn)
 
     report: dict[str, Any] = {
         "exported_at": now,

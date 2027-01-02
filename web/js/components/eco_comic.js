@@ -84,7 +84,6 @@ export function renderEcoComic(
     subtitleLit = false,
     closureMessage = null,
     inputsDisabled = false,
-    zhSpeechMode = "off",
     hasZhAudio = null,
     onSelectOption = null,
     onReplayCue = null,
@@ -97,7 +96,7 @@ export function renderEcoComic(
   const voiceMeta = getVoiceMeta();
   const hideZhHints = Boolean(langMeta.hide_zh_hints);
   const showEnSubtitle = Boolean(langMeta.show_en_subtitle);
-  const allowZhBtn = voiceMeta.secondary_trigger !== "none" || zhSpeechMode !== "off";
+  const allowZhBtn = voiceMeta.secondary_trigger !== "none";
 
   const payload = variant.payload || {};
   const questionCue = payload.question_cue || {};

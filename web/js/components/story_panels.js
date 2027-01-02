@@ -47,7 +47,6 @@ export function renderStoryPanels(
     subtitleLit = false,
     activePanelIndex = -1,
     hideCountPill = false,
-    zhSpeechMode = "off",
     hasZhAudio = null,
     onReplayCue = null,
     onPlayZhAudio = null,
@@ -60,7 +59,7 @@ export function renderStoryPanels(
   const voiceMeta = getVoiceMeta();
   const hideZhHints = Boolean(langMeta.hide_zh_hints);
   const showEnSubtitle = Boolean(langMeta.show_en_subtitle);
-  const allowZhBtn = voiceMeta.secondary_trigger !== "none" || zhSpeechMode !== "off";
+  const allowZhBtn = voiceMeta.secondary_trigger !== "none";
 
   containerEl.innerHTML = `
     <div class="mq-story-panels" data-testid="story-panels">

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import os
 import re
 import sqlite3
@@ -20,7 +19,6 @@ from app.config import (
     ATTEMPT_RECEIPT_TTL_DAYS,
     BACKUP_RETENTION_COUNT,
     DEFAULT_TIMEZONE,
-    TELEMETRY_TTL_DAYS,
     Settings,
 )
 
@@ -203,17 +201,9 @@ def init_databases(settings: Settings) -> tuple[sqlite3.Connection, sqlite3.Conn
 
 def _get_timezone_name(conn: sqlite3.Connection) -> str:
     """Read configured timezone from parent_settings if available."""
-    try:
-        row = conn.execute(
-            "SELECT value_json FROM parent_settings WHERE key = 'timezone';"
-        ).fetchone()
-        if row is not None:
-            tz_value = json.loads(row["value_json"])
-            if isinstance(tz_value, str) and tz_value.strip():
-                return tz_value
-    except (sqlite3.Error, ValueError, TypeError):
-        pass
-    return DEFAULT_TIMEZONE
+    from app.services.settings_service import get_timezone
+
+    return get_timezone(conn)
 
 
 def _rotate_backups(backup_dir: Path, retention_count: int) -> list[Path]:
@@ -304,17 +294,9 @@ def purge_expired_records(
     now = int(now_ts if now_ts is not None else time.time())
 
     if telemetry_ttl_days is None:
-        telemetry_ttl_days = TELEMETRY_TTL_DAYS
-        try:
-            row = learning_conn.execute(
-                "SELECT value_json FROM parent_settings WHERE key = 'telemetry_ttl_days';"
-            ).fetchone()
-            if row is not None:
-                parsed = json.loads(row["value_json"])
-                if isinstance(parsed, int) and parsed > 0:
-                    telemetry_ttl_days = parsed
-        except (sqlite3.Error, ValueError, TypeError):
-            pass
+        from app.services.settings_service import get_telemetry_ttl_days
+
+        telemetry_ttl_days = get_telemetry_ttl_days(learning_conn)
 
     telemetry_cutoff_ms = (now - telemetry_ttl_days * 86400) * 1000
     receipts_cutoff_ts = now - attempt_receipt_ttl_days * 86400

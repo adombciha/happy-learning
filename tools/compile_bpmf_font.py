@@ -10,6 +10,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from app.services.pack_walker import iter_pack_ivs_texts
+
 DEFAULT_CONTENT_SRC = Path("content_src")
 DEFAULT_WORLD_DIR = Path("world_registry")
 DEFAULT_FONT_TTF = DEFAULT_CONTENT_SRC / "fonts" / "BpmfGenSenRounded-Regular.ttf"
@@ -265,193 +267,22 @@ def collect_and_validate_pack_texts(
         base_cps.update(c_cps)
         ivs_pairs.update(c_pairs)
 
-    # 1. Curriculum chapter & stage titles
-    for chapter in expanded["curriculum_graph"].get("chapters", []):
-        _check(
-            str(chapter["title_ivs"]),
-            f"curriculum.chapter_{chapter['chapter_index']}.title_ivs",
-            enforce_len=False,
-        )
-
-    for stage in expanded["curriculum_graph"]["stages"]:
-        _check(
-            str(stage["title_ivs"]), f"curriculum.{stage['stage_id']}.title_ivs", enforce_len=True
-        )
-
-    # 2. Expanded pools
-    for pool_id, pool in expanded["pools"].items():
-        for variant in pool["variants"]:
-            vid = str(variant["variant_id"])
-            for p_idx, panel in enumerate(variant.get("story_panels", [])):
-                cue = panel["cue"]
-                _check(
-                    str(cue["transcript"]["zh_tw"]["ivs"]),
-                    f"{pool_id}.{vid}.story_panels[{p_idx}]",
-                    enforce_len=True,
-                    mode=str(cue.get("zh_display_mode", "ivs_required")),
-                )
-            if pool["interaction_type"] == "micro_comic_v1":
-                payload = variant["payload"]
-                for p_idx, panel in enumerate(payload.get("panels", [])):
-                    p_cue = panel["cue"]
-                    _check(
-                        str(p_cue["transcript"]["zh_tw"]["ivs"]),
-                        f"{pool_id}.{vid}.payload.panels[{p_idx}]",
-                        enforce_len=True,
-                        mode=str(p_cue.get("zh_display_mode", "ivs_required")),
-                    )
-                q_cue = payload["question_cue"]
-                _check(
-                    str(q_cue["transcript"]["zh_tw"]["ivs"]),
-                    f"{pool_id}.{vid}.question_cue",
-                    enforce_len=True,
-                    mode=str(q_cue.get("zh_display_mode", "ivs_required")),
-                )
-                c_cue = payload["closure_cue"]
-                _check(
-                    str(c_cue["transcript"]["zh_tw"]["ivs"]),
-                    f"{pool_id}.{vid}.closure_cue",
-                    enforce_len=True,
-                    mode=str(c_cue.get("zh_display_mode", "ivs_required")),
-                )
-                for o_idx, opt in enumerate(payload.get("options", [])):
-                    _check(
-                        str(opt["label_ivs"]),
-                        f"{pool_id}.{vid}.options[{o_idx}]",
-                        enforce_len=True,
-                    )
-            elif pool["interaction_type"] in {"tower_hanoi_v1", "rule_grid_v1", "math_path_v1"}:
-                payload = variant["payload"]
-                for ob_idx, ob_cue in enumerate(payload.get("onboarding_cues", [])):
-                    _check(
-                        str(ob_cue["transcript"]["zh_tw"]["ivs"]),
-                        f"{pool_id}.{vid}.onboarding_cues[{ob_idx}]",
-                        enforce_len=True,
-                        mode=str(ob_cue.get("zh_display_mode", "ivs_required")),
-                    )
-                for rc_idx, rc in enumerate(payload.get("rule_check_templates", [])):
-                    p_cue = rc["prompt_cue"]
-                    _check(
-                        str(p_cue["transcript"]["zh_tw"]["ivs"]),
-                        f"{pool_id}.{vid}.rule_check_templates[{rc_idx}].prompt_cue",
-                        enforce_len=True,
-                        mode=str(p_cue.get("zh_display_mode", "ivs_required")),
-                    )
-                    for o_idx, opt in enumerate(rc.get("options", [])):
-                        opt_ivs = opt.get("label_ivs") or opt.get("zh_ivs")
-                        if opt_ivs:
-                            _check(
-                                str(opt_ivs),
-                                f"{pool_id}.{vid}.rule_check_templates[{rc_idx}].options[{o_idx}]",
-                                enforce_len=True,
-                            )
-            elif pool["interaction_type"] == "english_quest_v1":
-                payload = variant["payload"]
-                p_cue = payload["prompt_cue"]
-                _check(
-                    str(p_cue["transcript"]["zh_tw"]["ivs"]),
-                    f"{pool_id}.{vid}.prompt_cue",
-                    enforce_len=True,
-                    mode=str(p_cue.get("zh_display_mode", "ivs_required")),
-                )
-                c_cue = payload["closure_cue"]
-                _check(
-                    str(c_cue["transcript"]["zh_tw"]["ivs"]),
-                    f"{pool_id}.{vid}.closure_cue",
-                    enforce_len=True,
-                    mode=str(c_cue.get("zh_display_mode", "ivs_required")),
-                )
-                for o_idx, opt in enumerate(payload.get("options", [])):
-                    opt_ivs = opt.get("label_ivs")
-                    if opt_ivs:
-                        _check(
-                            str(opt_ivs),
-                            f"{pool_id}.{vid}.options[{o_idx}]",
-                            enforce_len=True,
-                        )
-            elif pool["interaction_type"] == "chinese_quest_v1":
-                payload = variant["payload"]
-                for s_idx, s_ivs in enumerate(payload.get("story_lines_ivs", [])):
-                    _check(
-                        str(s_ivs),
-                        f"{pool_id}.{vid}.story_lines[{s_idx}]",
-                        enforce_len=True,
-                    )
-                if payload.get("question_ivs"):
-                    _check(
-                        str(payload["question_ivs"]),
-                        f"{pool_id}.{vid}.question_ivs",
-                        enforce_len=True,
-                    )
-                if payload.get("evidence_ivs"):
-                    _check(
-                        str(payload["evidence_ivs"]),
-                        f"{pool_id}.{vid}.evidence_ivs",
-                        enforce_len=False,
-                    )
-                p_cue = payload["prompt_cue"]
-                _check(
-                    str(p_cue["transcript"]["zh_tw"]["ivs"]),
-                    f"{pool_id}.{vid}.prompt_cue",
-                    enforce_len=True,
-                    mode=str(p_cue.get("zh_display_mode", "ivs_required")),
-                )
-                c_cue = payload["closure_cue"]
-                _check(
-                    str(c_cue["transcript"]["zh_tw"]["ivs"]),
-                    f"{pool_id}.{vid}.closure_cue",
-                    enforce_len=True,
-                    mode=str(c_cue.get("zh_display_mode", "ivs_required")),
-                )
-                for b_idx, blk in enumerate(payload.get("blocks", [])):
-                    if blk.get("label_ivs"):
-                        _check(
-                            str(blk["label_ivs"]),
-                            f"{pool_id}.{vid}.blocks[{b_idx}]",
-                            enforce_len=False,
-                        )
-                for ab_idx, ablk in enumerate(payload.get("anchor_blocks", [])):
-                    if ablk.get("label_ivs"):
-                        _check(
-                            str(ablk["label_ivs"]),
-                            f"{pool_id}.{vid}.anchor_blocks[{ab_idx}]",
-                            enforce_len=False,
-                        )
-                for a_idx, aopt in enumerate(payload.get("action_options", [])):
-                    if aopt.get("label_ivs"):
-                        _check(
-                            str(aopt["label_ivs"]),
-                            f"{pool_id}.{vid}.action_options[{a_idx}]",
-                            enforce_len=False,
-                        )
-
-    # 2b. Rule feedback catalog
+    # 1. Curriculum chapters, stages, expanded pools, rule feedback catalog, and mission_dispatch
     rule_catalog = expanded.get("rule_feedback_catalog", {})
     if not rule_catalog:
         cat_path = content_src_dir / "rule_feedback_catalog.json"
         if cat_path.is_file():
             rule_catalog = json.loads(cat_path.read_text(encoding="utf-8"))
-    for rule_id, entry in rule_catalog.items():
-        if isinstance(entry, dict) and "cue" in entry:
-            cue = entry["cue"]
-            _check(
-                str(cue["transcript"]["zh_tw"]["ivs"]),
-                f"rule_feedback_catalog.{rule_id}",
-                enforce_len=True,
-                mode=str(cue.get("zh_display_mode", "ivs_required")),
-            )
 
-    # 3. world_registry/mission_dispatch.json
     dispatch_data = json.loads((world_dir / "mission_dispatch.json").read_text(encoding="utf-8"))
-    for beat_id, beat in dispatch_data.items():
-        for cue_key in ("dispatch_cue", "victory_cue"):
-            cue = beat[cue_key]
-            _check(
-                str(cue["transcript"]["zh_tw"]["ivs"]),
-                f"mission_dispatch.{beat_id}.{cue_key}",
-                enforce_len=True,
-                mode=str(cue.get("zh_display_mode", "ivs_required")),
-            )
+    for ref in iter_pack_ivs_texts(
+        expanded,
+        include_catalog=True,
+        include_dispatch=True,
+        rule_catalog=rule_catalog,
+        mission_dispatch=dispatch_data,
+    ):
+        _check(ref.ivs, ref.context, enforce_len=ref.enforce_len, mode=ref.mode)
 
     # 4. world_registry/characters.json
     chars_data = json.loads((world_dir / "characters.json").read_text(encoding="utf-8"))

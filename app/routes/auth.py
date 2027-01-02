@@ -2,12 +2,10 @@
 
 from __future__ import annotations
 
-import json
 import sqlite3
 
 from fastapi import APIRouter, HTTPException, Request, Response
 
-from app.config import SFACE_MARGIN, SFACE_TOP1
 from app.routes.deps import (
     AuthServiceDep,
     BinaryBodyDep,
@@ -21,28 +19,13 @@ from app.routes.deps import (
 from app.schemas import FaceScanResponse, PairDeviceRequest, PairDeviceResponse
 from app.services.auth_service import AuthError
 from app.services.avatar_service import AvatarError, decode_and_validate_image
+from app.services.settings_service import get_sface_thresholds
 
 router = APIRouter(prefix="/api/v1/auth", tags=["auth"])
 
 
 def _load_sface_thresholds(conn: sqlite3.Connection) -> tuple[float, float]:
-    top1 = SFACE_TOP1
-    margin = SFACE_MARGIN
-    for key, is_top1 in (("sface_top1_threshold", True), ("sface_margin_threshold", False)):
-        row = conn.execute(
-            "SELECT value_json FROM parent_settings WHERE key = ?;",
-            (key,),
-        ).fetchone()
-        if row is not None:
-            try:
-                val = float(json.loads(row["value_json"]))
-                if is_top1:
-                    top1 = val
-                else:
-                    margin = val
-            except (ValueError, TypeError):
-                pass
-    return top1, margin
+    return get_sface_thresholds(conn)
 
 
 def _load_enrolled_embeddings(

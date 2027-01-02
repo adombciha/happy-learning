@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import sqlite3
 import time
 from datetime import datetime, timedelta
@@ -12,18 +11,13 @@ from zoneinfo import ZoneInfo
 
 from app.config import (
     BACKUP_RETENTION_COUNT,
-    DAILY_ACTIVE_QUOTA_SEC,
-    DAILY_WALL_CAP_SEC,
     DEFAULT_TIMEZONE,
     GEAR_LOCKER_MAX_SEC,
     GEAR_LOCKER_MAX_VISITS_PER_TURN,
     GRACE_CAP_SEC,
     HEARTBEAT_DELTA_MAX_SEC,
     SESSION_LEASE_SEC,
-    SINGLE_REST_SEC,
     TOUCH_OVERRIDE_SEC,
-    TURN_COOLDOWN_SEC,
-    TURN_SOFT_CAP_SEC,
     TWILIGHT_DAILY_REMAINING_SEC,
     TWILIGHT_TURN_REMAINING_SEC,
 )
@@ -37,6 +31,7 @@ from app.schemas import (
     UIStatus,
     UnlockTodayRequest,
 )
+from app.services.settings_service import get_quota_config
 
 
 class QuotaError(Exception):
@@ -49,38 +44,7 @@ class QuotaError(Exception):
 
 
 def _read_quota_config(conn: sqlite3.Connection) -> dict[str, Any]:
-    defaults: dict[str, Any] = {
-        "timezone": DEFAULT_TIMEZONE,
-        "turn_soft_cap_seconds": TURN_SOFT_CAP_SEC,
-        "turn_cooldown_seconds": TURN_COOLDOWN_SEC,
-        "single_child_rest_seconds": SINGLE_REST_SEC,
-        "daily_active_quota_seconds": DAILY_ACTIVE_QUOTA_SEC,
-        "daily_wall_cap_seconds": DAILY_WALL_CAP_SEC,
-    }
-    rows = conn.execute(
-        """
-        SELECT key, value_json FROM parent_settings
-        WHERE key IN (
-            'timezone',
-            'turn_soft_cap_seconds',
-            'turn_cooldown_seconds',
-            'single_child_rest_seconds',
-            'daily_active_quota_seconds',
-            'daily_wall_cap_seconds'
-        );
-        """
-    ).fetchall()
-    for row in rows:
-        try:
-            val = json.loads(row["value_json"])
-            if row["key"] == "timezone":
-                if isinstance(val, str) and val.strip():
-                    defaults["timezone"] = val.strip()
-            elif isinstance(val, (int, float)) and val > 0:
-                defaults[row["key"]] = int(val)
-        except (ValueError, TypeError):
-            continue
-    return defaults
+    return get_quota_config(conn)
 
 
 def _get_zoneinfo(tz_name: str) -> ZoneInfo:

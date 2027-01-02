@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import hashlib
 import hmac
-import json
 import secrets
 import sqlite3
 import time
@@ -26,6 +25,11 @@ from app.config import (
     Settings,
 )
 from app.db.connection import transaction
+from app.services.settings_service import (
+    is_pin_configured,
+    seed_default_settings,
+    store_pin_hash,
+)
 
 DEFAULT_PROFILES: tuple[dict[str, str], ...] = (
     {
@@ -100,20 +104,7 @@ def verify_pin_scrypt(pin: str, stored: dict[str, Any]) -> bool:
 def set_parent_pin(learning_conn: sqlite3.Connection, pin: str) -> dict[str, Any]:
     """Update pin_hash_scrypt and reset lockout counters inside a transaction."""
     hashed = hash_pin_scrypt(pin)
-    with transaction(learning_conn):
-        for key, value in (
-            ("pin_hash_scrypt", hashed),
-            ("pin_failed_attempts", 0),
-            ("pin_locked_until_ts", 0),
-        ):
-            learning_conn.execute(
-                """
-                INSERT INTO parent_settings(key, value_json)
-                VALUES (?, ?)
-                ON CONFLICT(key) DO UPDATE SET value_json = excluded.value_json;
-                """,
-                (key, json.dumps(value)),
-            )
+    store_pin_hash(learning_conn, hashed)
     return hashed
 
 
@@ -188,31 +179,12 @@ def seed_database(
                     ),
                 )
 
-        for key, value in default_settings.items():
-            learning_conn.execute(
-                """
-                INSERT OR IGNORE INTO parent_settings (key, value_json)
-                VALUES (?, ?);
-                """,
-                (key, json.dumps(value)),
-            )
+        initial_pin_hash: dict[str, Any] | None = None
+        if initial_pin and not is_pin_configured(learning_conn):
+            initial_pin_hash = hash_pin_scrypt(initial_pin)
 
-        # Populate scrypt PIN hash if PARENT_PIN_INITIAL is set and no PIN hash exists yet
-        if initial_pin:
-            row = learning_conn.execute(
-                "SELECT value_json FROM parent_settings WHERE key = 'pin_hash_scrypt';"
-            ).fetchone()
-            should_set = True
-            if row is not None:
-                try:
-                    existing = json.loads(row["value_json"])
-                    if isinstance(existing, dict) and existing.get("hash"):
-                        should_set = False
-                except (ValueError, TypeError):
-                    should_set = True
-            if should_set:
-                hashed = hash_pin_scrypt(initial_pin)
-                learning_conn.execute(
-                    "UPDATE parent_settings SET value_json = ? WHERE key = 'pin_hash_scrypt';",
-                    (json.dumps(hashed),),
-                )
+        seed_default_settings(
+            learning_conn,
+            default_settings,
+            initial_pin_hash=initial_pin_hash,
+        )

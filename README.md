@@ -120,7 +120,7 @@ Standard workbooks and mainstream kids' learning apps rarely fit children who ha
 
 ### Zero-Server Offline Standalone PWA & Demo Mode (V0.22.0)
 
-- **Subpath-Safe Static Architecture (`web/js/asset_urls.js`, `web/js/offline/`, `web/sw.js`)**: All client asset paths (`worldAssetUrl()`, `packAssetUrl()`, `poolJsonUrl()`, `resolveAvatarUrl()`, `parentPageUrl()`, `childPageUrl()`) resolve relative to `#mq-offline-config` (`./` by default, or any custom `--base-path`) so the identical static bundle runs cleanly at root `/` or under subpaths such as GitHub Pages `/happy-learning/`. When offline mode is active (`#mq-offline-config` or `?mode=offline`), `createApiClient()` instantiates `OfflineApiClient`, emitting **zero** `/api/v1/*` network requests while preserving FastAPI Server mode unchanged.
+- **Subpath-Safe Static Architecture & Deepened Client/Backend Seams (`web/js/asset_urls.js`, `web/js/offline/`, `web/js/workspace_coordinator.js`, `web/sw.js`)**: All client asset paths (`worldAssetUrl()`, `packAssetUrl()`, `poolJsonUrl()`, `resolveAvatarUrl()`, `parentPageUrl()`, `childPageUrl()`) resolve relative to `#mq-offline-config` (`./` by default, or any custom `--base-path`) so the identical static bundle runs cleanly at root `/` or under subpaths such as GitHub Pages `/happy-learning/`. Both `ApiClient` (`web/js/api_client.js`) and `OfflineApiClient` (`web/js/offline/offline_api_client.js`, backed by `offline_auth.js`, `offline_profiles.js`, `offline_telemetry.js`, and shared `telemetry_queue.js`) expose uniform `getCapabilities()` and `downloadReport()` seams so `ui_workspace.js`, headless `WorkspaceCoordinator` (`web/js/workspace_coordinator.js` + stateless `web/js/views/*.js`), and `parent_dashboard.js` require zero online/offline mode branching while sharing `locale_prefs.js`, `chapter_defaults.js`, and `capture_jpeg.js`. On the backend, `locale_service.py`, `settings_service.py`, `parent_service.py`, `pack_walker.py`, `content_loader.py`, and `VisionPort` centralize dual-axis locale precedence/mirroring, `parent_settings` SQL/redaction, content-pack cue/IVS traversal, and session/expression port contracts.
 - **IndexedDB Persistence & Pure-JS Parity Engines**: Browser state persists locally across 11 object stores in IndexedDB (`meow_quest_offline_v1` via `web/js/offline/storage_idb.js`), paired with deterministic pure-JS engines (`puzzle_engine.js`, `encounter_engine.js`, `reward_engine.js`, `quota_engine.js`, `pack_store.js`) covering all 9 interaction types, scaffold escalation, Daily 3 Missions, surprise gift boxes, outfits, and My Secret Base.
 - **Offline Camera-Free Capabilities & Parent Tools**:
   - `chinese_quest_v1` `body_action` stages render pure-tap action option cards directly without requiring a camera.
@@ -142,9 +142,9 @@ happy-learning/
 │   ├── config.py                # Pydantic Settings (.env) & locked domain constants
 │   ├── main.py                  # App factory, RLIMIT_CORE=0, HTML shells, /api 404 guard
 │   ├── schemas.py               # Shared Pydantic v2 schemas (stdlib + pydantic only)
-│   ├── db/                      # Dual SQLite WAL (learning.db 001..005 migrations & biometrics.db) + seeds
-│   ├── routes/                  # REST API routes (auth, profiles, sessions, encounters, vision, telemetry, parent, assets, health)
-│   ├── services/                # Core domain logic, puzzle_engine.py, reward_service.py & VisionPort protocol
+│   ├── db/                      # Dual SQLite WAL (learning.db 001..006 migrations & biometrics.db) + seeds
+│   ├── routes/                  # Thin REST API routes (auth, profiles, sessions, encounters, vision, telemetry, parent, assets, health)
+│   ├── services/                # Core domain services (locale_service, settings_service, parent_service, pack_walker, content_loader, puzzle_engine, reward_service, VisionPort)
 │   └── vision/                  # M2-only isolated supervisor, spawn worker, enroll_helper, AttentionEngine
 ├── content_src/                 # Authoring sources, curriculum graph, rule catalog, BpmfIVS dicts, asset manifest
 │   ├── assets_manifest.json     # Declarative URLs & checksums for external font/dicts/models
@@ -166,7 +166,7 @@ happy-learning/
 │   ├── setup_local_https.sh
 │   ├── run_server.sh
 │   └── launch_kiosk_client.sh
-├── web/                         # Zero-build frontend (index.html, parent.html, manifest.webmanifest, sw.js, js/asset_urls.js, js/offline/, etc.)
+├── web/                         # Zero-build frontend (index.html, parent.html, sw.js, js/workspace_coordinator.js, js/views/, js/locale_prefs.js, js/chapter_defaults.js, js/capture_jpeg.js, js/telemetry_queue.js, js/asset_urls.js, js/offline/offline_{auth,profiles,telemetry}.js)
 ├── tests/                       # Unit & Playwright E2E tests (M1 vs `vision` marker)
 │   ├── conftest.py
 │   ├── unit/
@@ -379,8 +379,8 @@ pytest tests/unit --cov=app --cov=tools --cov-fail-under=80
 pytest tests/e2e -m "not vision"
 pytest tests/e2e/test_cute_rewards_playwright.py tests/e2e/test_secret_base_playwright.py -v
 
-# Zero-server offline standalone unit & subpath Playwright E2E suites (no FastAPI server)
-.venv/bin/pytest tests/unit/test_offline_asset_urls.py tests/unit/test_offline_storage_and_quota.py tests/unit/test_offline_parity.py tests/unit/test_offline_api_client.py tests/unit/test_build_offline.py -v
+# Zero-server offline & headless Node ESM coordinator unit + subpath Playwright E2E suites (no FastAPI server)
+.venv/bin/pytest tests/unit/test_offline_asset_urls.py tests/unit/test_offline_storage_and_quota.py tests/unit/test_offline_parity.py tests/unit/test_offline_api_client.py tests/unit/test_build_offline.py tests/unit/test_ui_stage_clear_state_persistence.py -v
 .venv/bin/pytest tests/e2e/test_offline_standalone_playwright.py -v
 
 # Full Playwright E2E suite (M1 + M2 simulated camera & attention flows)

@@ -51,7 +51,7 @@ def test_offline_api_client_method_parity_and_demo_flow(tmp_path: Path) -> None:
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import {{ ApiClient, ApiError }} from {json.dumps(api_client_uri)};
+import {{ ApiClient, ApiError, getTransportCapabilities }} from {json.dumps(api_client_uri)};
 import {{ OfflineApiClient }} from {json.dumps(offline_client_uri)};
 import {{ OfflineStorage }} from {json.dumps(storage_uri)};
 
@@ -105,9 +105,43 @@ for (const extra of [
   "resetPinWithRecoveryCode",
   "createStarterProfile",
   "getPrecacheGroups",
+  "getCapabilities",
+  "downloadReport",
 ]) {{
   assert.equal(typeof OfflineApiClient.prototype[extra], "function");
 }}
+
+// 1b. Verify capability descriptors and shared ApiClient defaults
+const onlineClient = new ApiClient();
+const onlineCaps = onlineClient.getCapabilities();
+assert.equal(onlineCaps.mode, "online");
+assert.equal(onlineCaps.isOffline, false);
+assert.equal(onlineCaps.requiresDevicePair, true);
+assert.equal(onlineCaps.supportsVision, true);
+assert.equal(onlineCaps.supportsBiometricEnroll, true);
+assert.equal(onlineCaps.supportsFontAudit, true);
+assert.equal(onlineCaps.supportsPairCode, true);
+assert.equal(onlineCaps.supportsPinSetup, false);
+assert.equal(onlineCaps.supportsPinRecovery, false);
+assert.equal(onlineCaps.supportsBackupRestore, false);
+assert.equal(onlineCaps.supportsPrecache, false);
+assert.equal(onlineCaps.supportsDemoReset, false);
+assert.equal(onlineCaps.supportsStarterProfile, false);
+assert.equal(onlineCaps.showDemoBanner, false);
+assert.equal(onlineCaps.showDemoPinHint, false);
+assert.equal(onlineCaps.routeMode, "history");
+assert.equal(onlineCaps.parentHref, "/parent");
+assert.equal(onlineCaps.childHref, "/");
+assert.deepEqual(getTransportCapabilities(), onlineCaps);
+assert.equal(await onlineClient.isPinConfigured(), true);
+assert.deepEqual(await onlineClient.getPrecacheGroups(), []);
+assert.equal(onlineClient.getExportUrl("json"), "/api/v1/parent/export?format=json");
+assert.equal(
+  onlineClient.getExportUrl("csv", "en-US"),
+  "/api/v1/parent/export?format=csv&lang=en-US"
+);
+const dlOnlineRes = await onlineClient.downloadReport("csv", "en-US");
+assert.equal(dlOnlineRes.url, "/api/v1/parent/export?format=csv&lang=en-US");
 
 // 2. Direct parent.html boot on fresh DB auto-seeds demo_seed.json via ensureReady()
 let nowSec = 1798800000;
@@ -131,6 +165,18 @@ const client = new OfflineApiClient(
 );
 
 await client.parentLogin("1234");
+const demoCaps = client.getCapabilities();
+assert.equal(demoCaps.mode, "offline_demo");
+assert.equal(demoCaps.isOffline, true);
+assert.equal(demoCaps.requiresDevicePair, false);
+assert.equal(demoCaps.supportsVision, false);
+assert.equal(demoCaps.supportsPinSetup, false);
+assert.equal(demoCaps.supportsDemoReset, true);
+assert.equal(demoCaps.showDemoBanner, true);
+assert.equal(demoCaps.showDemoPinHint, true);
+assert.equal(demoCaps.routeMode, "hash");
+assert.equal(demoCaps.parentHref, "./parent.html");
+assert.equal(demoCaps.childHref, "./index.html");
 const initialOverview = await client.getParentOverview();
 assert.equal(initialOverview.twins.length, 2);
 assert.deepEqual(
@@ -422,6 +468,9 @@ assert.equal(parsedJsonReport.locale, "en-US");
 const csvReport = await client.exportReportData("csv");
 assert.equal(csvReport.filename, "meow_quest_report.csv");
 assert.ok(csvReport.content.includes("record_type,profile_id"));
+const dlOfflineReport = await client.downloadReport("json");
+assert.equal(dlOfflineReport.filename, "meow_quest_report.json");
+assert.equal(client.getExportUrl("csv", "en-US"), "#export-csv&lang=en-US");
 
 // Backup -> archive created profile -> restore -> verify restored + avatar preserved
 const backup = await client.exportBackup();
@@ -520,6 +569,13 @@ const client = new OfflineApiClient(
 );
 
 // 1. Fresh full DB: no profiles, PIN not configured, login rejected (403)
+const fullCaps = client.getCapabilities();
+assert.equal(fullCaps.mode, "offline_full");
+assert.equal(fullCaps.supportsPinSetup, true);
+assert.equal(fullCaps.supportsPinRecovery, true);
+assert.equal(fullCaps.supportsDemoReset, false);
+assert.equal(fullCaps.showDemoBanner, false);
+assert.equal(fullCaps.showDemoPinHint, false);
 assert.equal(await client.isPinConfigured(), false);
 assert.equal((await client.getProfiles()).profiles.length, 0);
 await assert.rejects(
@@ -701,6 +757,8 @@ const {{ OfflineStorage }} = await import({json.dumps(storage_uri)});
 
 // 1. Verify ParentDashboard hashchange behavior
 const dash = new ParentDashboard(rootStub);
+assert.equal(dash.capabilities.mode, "offline_full");
+assert.equal(dash.capabilities.routeMode, "hash");
 let renderCount = 0;
 const origRender = dash.render.bind(dash);
 dash.render = () => {{
@@ -788,6 +846,11 @@ await Promise.all([p1, p2, p3]);
 assert.equal(client._telemetryQueue.length, 0);
 const storedEvents = await storage.getAll("telemetry_events");
 assert.equal(storedEvents.length, 3);
+
+// 3. Verify ParentDashboard accepts injected api and resolves capabilities synchronously
+const injectedDash = new ParentDashboard(rootStub, {{ api: client }});
+assert.equal(injectedDash.capabilities.mode, "offline_full");
+assert.equal(injectedDash.pinConfigured, false);
 
 console.log(JSON.stringify({{ ok: true, renderCount, storedEvents: storedEvents.length }}));
 """

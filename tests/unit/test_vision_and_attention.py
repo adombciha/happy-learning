@@ -1018,18 +1018,29 @@ def test_delete_parent_biometrics_wipes_db_ram_and_scrubs_telemetry(
     class _CalibrationStubVisionPort(NullVisionPort):
         def __init__(self) -> None:
             super().__init__()
-            self.engine = AttentionEngine()  # type: ignore[assignment]
+            self._cal_engine = AttentionEngine()
 
         def store_calibration_frame(
             self, device_id: str, jpeg_bytes: bytes, now: float | None = None
         ) -> None:
-            self.engine.store_calibration_frame(device_id, jpeg_bytes, now=now)
+            self._cal_engine.store_calibration_frame(device_id, jpeg_bytes, now=now)
 
         def get_calibration_frame(self, device_id: str, now: float | None = None) -> bytes | None:
-            return self.engine.get_calibration_frame(device_id, now=now)
+            return self._cal_engine.get_calibration_frame(device_id, now=now)
 
         def clear_calibration(self, device_id: str | None = None) -> None:
-            self.engine.clear_calibration(device_id)
+            self._cal_engine.clear_calibration(device_id)
+
+        def get_session_summary(self, session_id: str) -> dict[str, Any]:
+            return self._cal_engine.get_session_summary(session_id)
+
+        def clear_session(self, session_id: str) -> None:
+            self._cal_engine.clear_session(session_id)
+
+        def pop_expression_to_persist(
+            self, session_id: str
+        ) -> tuple[str, float, str | None] | None:
+            return self._cal_engine.pop_expression_to_persist(session_id)
 
     learning_db = tmp_path / "data" / "learning.db"
     biometrics_db = tmp_path / "data" / "biometrics.db"

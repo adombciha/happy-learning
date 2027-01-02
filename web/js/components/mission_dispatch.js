@@ -33,7 +33,6 @@ export function renderMissionDispatch(
     worldManifest = {},
     subtitleLit = false,
     stars = 3,
-    zhSpeechMode = "off",
     hasZhAudio = null,
     onReplayAudio = null,
     onPlayZhAudio = null,
@@ -46,7 +45,7 @@ export function renderMissionDispatch(
   const voiceMeta = getVoiceMeta();
   const hideZhHints = Boolean(langMeta.hide_zh_hints);
   const showEnSubtitle = Boolean(langMeta.show_en_subtitle);
-  const allowZhBtn = voiceMeta.secondary_trigger !== "none" || zhSpeechMode !== "off";
+  const allowZhBtn = voiceMeta.secondary_trigger !== "none";
 
   const hqName = pickLocalized(worldManifest, "hq_name") || t("common.default_hq_name");
   const chars = worldManifest.characters || {};

@@ -8,7 +8,7 @@
  *   - body_action:    Live camera face/head/hand action detection + M1/8s touch fallback
  */
 
-import { isOfflineMode, worldAssetUrl } from "../asset_urls.js";
+import { worldAssetUrl } from "../asset_urls.js";
 import {
   getLanguageMeta,
   getVoiceMeta,
@@ -72,7 +72,6 @@ export function renderChineseQuest(
     visionReady = false,
     actionLiveState = null,
     showTouchFallback = false,
-    zhSpeechMode = "off",
     hasZhAudio = null,
     onSubmitAnswer = null,
     onReplayCue = null,
@@ -87,8 +86,7 @@ export function renderChineseQuest(
   const hideZhHints = Boolean(langMeta.hide_zh_hints);
   const isHorizontal = langMeta.writing_mode === "horizontal";
   const allowZhStoryBtn =
-    langMeta.allow_zh_story_audio !== false &&
-    (voiceMeta.secondary_trigger !== "none" || zhSpeechMode !== "off");
+    langMeta.allow_zh_story_audio !== false && voiceMeta.secondary_trigger !== "none";
 
   const payload = variant.payload || {};
   const mode = VALID_MODES.has(payload.mode) ? payload.mode : "block_build";
@@ -389,7 +387,7 @@ export function renderChineseQuest(
     const opts = Array.isArray(payload.action_options) ? payload.action_options : [];
     const guidedAct =
       scaffoldLevel === "guided_completion" ? String(guidedAnswer?.action || "") : "";
-    const effectiveVisionReady = Boolean(visionReady) && !isOfflineMode();
+    const effectiveVisionReady = Boolean(visionReady);
     const pct = Math.round(Math.max(0, Math.min(1, Number(actionLiveState?.progress || 0))) * 100);
     let liveMsg = t("encounter.chinese_quest.camera_prompt_hint");
     if (actionLiveState?.feedback_code) {
@@ -521,7 +519,6 @@ export function renderChineseQuest(
       visionReady,
       actionLiveState,
       showTouchFallback,
-      zhSpeechMode,
       hasZhAudio,
       onSubmitAnswer,
       onReplayCue,

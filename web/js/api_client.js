@@ -5,8 +5,82 @@
  */
 
 import { getOfflineConfig, isOfflineMode } from "./asset_urls.js";
+import { TelemetryQueue } from "./telemetry_queue.js";
 
 export const MAX_BINARY_BYTES = 100 * 1024; // 102,400 bytes
+
+export function buildCapabilitiesFromOfflineConfig(cfg = null) {
+  if (!cfg || typeof cfg !== "object") {
+    return {
+      mode: "online",
+      isOffline: false,
+      requiresDevicePair: true,
+      supportsVision: true,
+      supportsBiometricEnroll: true,
+      supportsFontAudit: true,
+      supportsPairCode: true,
+      supportsPinSetup: false,
+      supportsPinRecovery: false,
+      supportsBackupRestore: false,
+      supportsPrecache: false,
+      supportsDemoReset: false,
+      supportsStarterProfile: false,
+      showDemoBanner: false,
+      showDemoPinHint: false,
+      routeMode: "history",
+      parentHref: "/parent",
+      childHref: "/",
+    };
+  }
+  const isFull = cfg.mode === "full";
+  return {
+    mode: isFull ? "offline_full" : "offline_demo",
+    isOffline: true,
+    requiresDevicePair: false,
+    supportsVision: false,
+    supportsBiometricEnroll: false,
+    supportsFontAudit: false,
+    supportsPairCode: false,
+    supportsPinSetup: isFull,
+    supportsPinRecovery: isFull,
+    supportsBackupRestore: true,
+    supportsPrecache: true,
+    supportsDemoReset: !isFull,
+    supportsStarterProfile: true,
+    showDemoBanner:
+      cfg.showDemoBanner === undefined ? !isFull : Boolean(cfg.showDemoBanner),
+    showDemoPinHint: !isFull,
+    routeMode: "hash",
+    parentHref: "./parent.html",
+    childHref: "./index.html",
+  };
+}
+
+export function getTransportCapabilities() {
+  return buildCapabilitiesFromOfflineConfig(getOfflineConfig());
+}
+
+export function triggerUrlDownload(url, filename = "") {
+  const doc = globalThis.document;
+  if (!doc || typeof doc.createElement !== "function") return;
+  const a = doc.createElement("a");
+  a.href = url;
+  if (filename) {
+    a.download = filename;
+  }
+  doc.body?.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+export function triggerBlobDownload(filename, mimeType, content) {
+  const doc = globalThis.document;
+  if (!doc || typeof doc.createElement !== "function" || typeof Blob !== "function") return;
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  triggerUrlDownload(url, filename);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 
 export class ApiError extends Error {
   constructor(status, detail, data = null) {
@@ -22,17 +96,17 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-function makeUuid() {
-  if (globalThis.crypto && typeof globalThis.crypto.randomUUID === "function") {
-    return globalThis.crypto.randomUUID();
-  }
-  return `evt-${Date.now()}-${Math.random().toString(16).slice(2, 10)}`;
-}
-
 export class ApiClient {
   constructor() {
-    this._telemetryQueue = [];
-    this._flushingTelemetry = false;
+    this._telemetry = new TelemetryQueue({
+      sendBatchFn: (batch) => this.sendTelemetryBatch(batch),
+      batchSize: 20,
+    });
+    this._telemetryQueue = this._telemetry.queue;
+  }
+
+  getCapabilities() {
+    return buildCapabilitiesFromOfflineConfig(null);
   }
 
   async _fetchJson(path, options = {}, { retries = 0 } = {}) {
@@ -286,50 +360,15 @@ export class ApiClient {
   }
 
   async reportClientHealth(kind, details = {}, context = {}) {
-    const event = {
-      event_uuid: makeUuid(),
-      ts_ms: Date.now(),
-      profile_id: context.profile_id || null,
-      stage_id: context.stage_id || null,
-      slot_id: context.slot_id || null,
-      variant_id: context.variant_id || null,
-      event_type: "client_health",
-      payload: {
-        kind,
-        ...details,
-      },
-    };
-    this._telemetryQueue.push(event);
-    await this.flushTelemetry();
+    return this._telemetry.enqueueHealth(kind, details, context);
   }
 
   async reportBehaviorTelemetry(eventType, payload = {}, context = {}) {
-    this._telemetryQueue.push({
-      event_uuid: makeUuid(),
-      ts_ms: Date.now(),
-      profile_id: context.profile_id || null,
-      stage_id: context.stage_id || null,
-      slot_id: context.slot_id || null,
-      variant_id: context.variant_id || null,
-      event_type: eventType,
-      payload,
-    });
-    await this.flushTelemetry();
+    return this._telemetry.enqueueBehavior(eventType, payload, context);
   }
 
   async flushTelemetry() {
-    if (this._flushingTelemetry || this._telemetryQueue.length === 0) {
-      return;
-    }
-    this._flushingTelemetry = true;
-    const batch = this._telemetryQueue.splice(0, 20);
-    try {
-      await this.sendTelemetryBatch(batch);
-    } catch (_) {
-      // Telemetry failures must never disrupt child gameplay
-    } finally {
-      this._flushingTelemetry = false;
-    }
+    return this._telemetry.flush();
   }
 
   // ---- Parent Dashboard APIs ----
@@ -461,8 +500,28 @@ export class ApiClient {
     );
   }
 
-  getExportUrl(format = "json") {
-    return `/api/v1/parent/export?format=${encodeURIComponent(format)}`;
+  async isPinConfigured() {
+    return true;
+  }
+
+  async getPrecacheGroups() {
+    return [];
+  }
+
+  getExportUrl(format = "json", lang = null) {
+    const fmt = format === "csv" ? "csv" : "json";
+    const params = new URLSearchParams({ format: fmt });
+    if (lang) {
+      params.set("lang", String(lang));
+    }
+    return `/api/v1/parent/export?${params.toString()}`;
+  }
+
+  async downloadReport(format = "json", lang = null) {
+    const fmt = format === "csv" ? "csv" : "json";
+    const url = this.getExportUrl(fmt, lang);
+    triggerUrlDownload(url, fmt === "csv" ? "meow_quest_report.csv" : "meow_quest_report.json");
+    return { url, format: fmt };
   }
 }
 

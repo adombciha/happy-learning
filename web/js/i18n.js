@@ -14,35 +14,7 @@
  */
 
 import { getAssetBase, isOfflineMode } from "./asset_urls.js";
-
-const FALLBACK_LANGUAGE_META = Object.freeze({
-  code: "zh-TW-bpmf",
-  base_locale: "zh-TW",
-  label: "繁體中文（含注音）",
-  short_label: "注",
-  html_lang: "zh-Hant-TW",
-  dir: "ltr",
-  writing_mode: "vertical-zh",
-  show_zhuyin: true,
-  show_en_subtitle: false,
-  hide_zh_hints: false,
-  allow_zh_story_audio: true,
-  fallback_language: null,
-  resource_file: null,
-  content_overlay_file: null,
-  is_default: true,
-});
-
-const FALLBACK_VOICE_META = Object.freeze({
-  code: "en-US",
-  label: "English voice",
-  short_label: "EN",
-  primary_audio_locale: "en-US",
-  secondary_audio_locale: null,
-  secondary_trigger: "none",
-  fallback_audio_locale: "en-US",
-  is_default: true,
-});
+import { FALLBACK_LANGUAGE_META, FALLBACK_VOICE_META } from "./locale_prefs.js";
 
 let _manifest = null;
 let _activeLanguageCode = FALLBACK_LANGUAGE_META.code;

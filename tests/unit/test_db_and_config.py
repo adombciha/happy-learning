@@ -6,6 +6,8 @@ import json
 import os
 import sqlite3
 import stat
+import subprocess
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -807,3 +809,23 @@ def test_learning_v1_to_v2_reasoning_telemetry_migration(tmp_path: Path) -> None
         assert {"idx_telemetry_profile_ts", "idx_telemetry_type_ts"}.issubset(indexes)
     finally:
         conn.close()
+
+
+def test_settings_service_standalone_import_no_circular_error() -> None:
+    """Ensure standalone import of app.services.settings_service has no circular import."""
+    repo_root = Path(__file__).resolve().parents[2]
+    for stmt in (
+        "import app.services.settings_service",
+        "import app.services.locale_service, app.services.settings_service",
+    ):
+        proc = subprocess.run(
+            [sys.executable, "-c", stmt],
+            cwd=str(repo_root),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert proc.returncode == 0, (
+            f"Standalone import {stmt!r} failed (rc={proc.returncode}):\n"
+            f"stdout={proc.stdout}\nstderr={proc.stderr}"
+        )

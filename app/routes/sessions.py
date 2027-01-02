@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import time
 from typing import Any
 
@@ -53,6 +52,7 @@ from app.services.reward_service import (
     get_secret_base,
     sync_star_milestones,
 )
+from app.services.settings_service import get_sfx_enabled
 
 router = APIRouter(prefix="/api/v1/sessions", tags=["sessions"])
 
@@ -180,15 +180,7 @@ def start_session(
     )
     reward_meta = get_reward_meta_summary(learning_conn, body.profile_id)
 
-    sfx_enabled = True
-    sfx_row = learning_conn.execute(
-        "SELECT value_json FROM parent_settings WHERE key = 'sfx_enabled';"
-    ).fetchone()
-    if sfx_row is not None:
-        try:
-            sfx_enabled = bool(json.loads(sfx_row["value_json"]))
-        except (ValueError, TypeError):
-            sfx_enabled = True
+    sfx_enabled = get_sfx_enabled(learning_conn)
 
     quota = build_quota_snapshot(ledger, cfg, now_ts=now)
     display_prefs = resolve_effective_display_prefs(learning_conn, profile_row)
@@ -226,9 +218,7 @@ def end_session(
     """Explicitly end an active session and release its lease."""
     _verify_session_path(session, session_id)
     auth_service.end_session(learning_conn, session_id)
-    engine = getattr(vision_port, "engine", None)
-    if engine is not None and hasattr(engine, "clear_session"):
-        engine.clear_session(session_id)
+    vision_port.clear_session(session_id)
     response.delete_cookie(key="session_token", path="/")
     return SessionEndResponse(session_id=session_id, status="ended")
 
@@ -246,12 +236,10 @@ def heartbeat(
     _verify_session_path(session, session_id)
 
     attention_state: AttentionState = "SIGNAL_LOST"
-    engine = getattr(vision_port, "engine", None)
-    if engine is not None and hasattr(engine, "get_session_summary"):
-        summary = engine.get_session_summary(session_id)
-        last_state = summary.get("last_state")
-        if last_state in {"ENGAGED", "THINKING_DOWN", "OFF_AXIS", "AWAY", "SIGNAL_LOST"}:
-            attention_state = last_state
+    summary = vision_port.get_session_summary(session_id)
+    last_state = summary.get("last_state")
+    if last_state in {"ENGAGED", "THINKING_DOWN", "OFF_AXIS", "AWAY", "SIGNAL_LOST"}:
+        attention_state = last_state
 
     nudge_ready = vision_port.consume_nudge(session_id)
 

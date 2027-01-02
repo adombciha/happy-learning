@@ -42,7 +42,6 @@ export function renderEnglishQuest(
     guidedAnswer = null,
     flipAnimate = false,
     inputsDisabled = false,
-    zhSpeechMode = "off",
     hasZhAudio = null,
     onSelectOption = null,
     onReplayCue = null,
@@ -54,7 +53,7 @@ export function renderEnglishQuest(
   const langMeta = getLanguageMeta();
   const voiceMeta = getVoiceMeta();
   const hideZhHints = Boolean(langMeta.hide_zh_hints);
-  const allowZhBtn = voiceMeta.secondary_trigger !== "none" || zhSpeechMode !== "off";
+  const allowZhBtn = voiceMeta.secondary_trigger !== "none";
 
   const payload = variant.payload || {};
   const mode = VALID_MODES.has(payload.mode) ? payload.mode : "listen_picture";
