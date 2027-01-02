@@ -224,6 +224,7 @@ class NullVisionPort:
             matched=False,
             progress=0.0,
             feedback_zh="目前為純觸控模式，請點下方動作按鈕！",
+            feedback_code="touch_only_mode",
         )
 
     def consume_nudge(self, session_id: str) -> bool:

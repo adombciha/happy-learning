@@ -3,7 +3,8 @@
     "character_id": "captain_milo",
     "role_callsign": "Captain",
     "display_name": "米樂隊長",
-    "zh_ivs": "米樂隊長\udb40\udde1",
+    "zh_ivs": "米樂隊長󠇡",
+    "display_name_en": "Captain Cat",
     "theme_color": "#F59E0B",
     "asset_path": "characters/captain_milo.svg"
   },
@@ -12,6 +13,7 @@
     "role_callsign": "Patrol Cat",
     "display_name": "波波",
     "zh_ivs": "波波",
+    "display_name_en": "Patrol Cat",
     "theme_color": "#3B82F6",
     "asset_path": "characters/patrol_blue.svg"
   },
@@ -20,6 +22,7 @@
     "role_callsign": "Fire Cat",
     "display_name": "赤丸",
     "zh_ivs": "赤丸",
+    "display_name_en": "Fire Cat",
     "theme_color": "#EF4444",
     "asset_path": "characters/fire_red.svg"
   },
@@ -28,6 +31,7 @@
     "role_callsign": "Builder Cat",
     "display_name": "橘寶",
     "zh_ivs": "橘寶",
+    "display_name_en": "Builder Cat",
     "theme_color": "#F97316",
     "asset_path": "characters/builder_yellow.svg"
   },
@@ -36,6 +40,7 @@
     "role_callsign": "Sky Cat",
     "display_name": "桃桃",
     "zh_ivs": "桃桃",
+    "display_name_en": "Sky Cat",
     "theme_color": "#EC4899",
     "asset_path": "characters/sky_pink.svg"
   },
@@ -44,6 +49,7 @@
     "role_callsign": "Eco Cat",
     "display_name": "芽芽",
     "zh_ivs": "芽芽",
+    "display_name_en": "Eco Cat",
     "theme_color": "#22C55E",
     "asset_path": "characters/eco_green.svg"
   },
@@ -52,6 +58,7 @@
     "role_callsign": "Red Panda",
     "display_name": "小貓熊",
     "zh_ivs": "小貓熊",
+    "display_name_en": "Red Panda",
     "theme_color": "#D95D39",
     "asset_path": "characters/red_panda.svg"
   }

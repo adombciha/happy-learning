@@ -83,7 +83,8 @@ def start_session(
 
     profile_row = learning_conn.execute(
         """
-        SELECT profile_id, is_active, show_zhuyin, zh_speech_mode
+        SELECT profile_id, is_active, show_zhuyin, zh_speech_mode,
+               ui_language, voice_locale
         FROM profiles WHERE profile_id = ?;
         """,
         (body.profile_id,),

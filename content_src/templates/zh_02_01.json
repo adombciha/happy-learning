@@ -28,12 +28,19 @@
           "先洗乾淨雙手",
           "再吃香甜蘋果"
         ],
+        "story_lines_en": [
+          "Wash both hands clean first",
+          "Then eat a sweet apple"
+        ],
         "question_zh": "先後順序怎麼排？",
         "question_ivs": "先後順序怎麼排？",
+        "question_en": "Put the steps in order!",
         "scene_item_id": null,
         "clue_label_zh": "注意「先」做什麼、「再」做什麼",
+        "clue_label_en": "Notice what comes \"first\" and \"then\"",
         "evidence_zh": "先洗手，再吃蘋果",
         "evidence_ivs": "先洗手，再吃蘋果",
+        "evidence_en": "Wash hands first, then eat apple",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -74,6 +81,7 @@
             "block_id": "a",
             "label_zh": "洗雙手",
             "label_ivs": "洗雙手",
+            "label_en": "Wash hands",
             "icon_item_id": "waterdrop",
             "color": null
           },
@@ -81,6 +89,7 @@
             "block_id": "b",
             "label_zh": "吃蘋果",
             "label_ivs": "吃蘋果",
+            "label_en": "Eat apple",
             "icon_item_id": "apple",
             "color": null
           }
@@ -118,12 +127,19 @@
           "出門先戴帽子",
           "再走到大公園"
         ],
+        "story_lines_en": [
+          "First wear a hat before going out",
+          "Then walk to the big park"
+        ],
         "question_zh": "照順序排積木！",
         "question_ivs": "照順序排積木！",
+        "question_en": "Put the blocks in order!",
         "scene_item_id": null,
         "clue_label_zh": "找句子裡的「先」與「再」",
+        "clue_label_en": "Spot \"first\" and \"then\" in the lines",
         "evidence_zh": "先戴帽子，再去公園",
         "evidence_ivs": "先戴帽子，再去公園",
+        "evidence_en": "Wear hat first, then go to park",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -164,6 +180,7 @@
             "block_id": "a",
             "label_zh": "戴帽子",
             "label_ivs": "戴帽子",
+            "label_en": "Wear hat",
             "icon_item_id": "hat",
             "color": null
           },
@@ -171,6 +188,7 @@
             "block_id": "b",
             "label_zh": "去公園",
             "label_ivs": "去公園",
+            "label_en": "Go to park",
             "icon_item_id": "park",
             "color": null
           }
@@ -208,12 +226,19 @@
           "睡前先收書本",
           "再安心去上床"
         ],
+        "story_lines_en": [
+          "First pack books before bed",
+          "Then go safely to bed"
+        ],
         "question_zh": "兩步怎麼排列？",
         "question_ivs": "兩步怎麼排列？",
+        "question_en": "Put the two steps in order!",
         "scene_item_id": null,
         "clue_label_zh": "先做準備動作，再去做下一步",
+        "clue_label_en": "Do the prep step first, then the next step",
         "evidence_zh": "先收書本，再去上床",
         "evidence_ivs": "先收書本，再去上床",
+        "evidence_en": "Pack books first, then go to bed",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -254,6 +279,7 @@
             "block_id": "a",
             "label_zh": "收書本",
             "label_ivs": "收書本",
+            "label_en": "Pack books",
             "icon_item_id": "book",
             "color": null
           },
@@ -261,6 +287,7 @@
             "block_id": "b",
             "label_zh": "去上床",
             "label_ivs": "去上床",
+            "label_en": "Go to bed",
             "icon_item_id": "bed",
             "color": null
           }
@@ -298,12 +325,19 @@
           "下雨先穿外套",
           "再拿鑰匙出門"
         ],
+        "story_lines_en": [
+          "Put on a coat first in the rain",
+          "Then grab the key and head out"
+        ],
         "question_zh": "先做哪一件事？",
         "question_ivs": "先做哪一件事？",
+        "question_en": "Which step comes first?",
         "scene_item_id": null,
         "clue_label_zh": "先穿好衣服再出門喔",
+        "clue_label_en": "Put on your coat before stepping out",
         "evidence_zh": "先穿外套，再拿鑰匙",
         "evidence_ivs": "先穿外套，再拿鑰匙",
+        "evidence_en": "Wear coat first, then grab key",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -344,6 +378,7 @@
             "block_id": "a",
             "label_zh": "穿外套",
             "label_ivs": "穿外套",
+            "label_en": "Wear coat",
             "icon_item_id": "coat",
             "color": null
           },
@@ -351,6 +386,7 @@
             "block_id": "b",
             "label_zh": "拿鑰匙",
             "label_ivs": "拿鑰匙",
+            "label_en": "Grab key",
             "icon_item_id": "key",
             "color": null
           }
@@ -388,12 +424,19 @@
           "早餐先吃麵包",
           "再喝一杯牛奶"
         ],
+        "story_lines_en": [
+          "First eat bread for breakfast",
+          "Then drink a cup of milk"
+        ],
         "question_zh": "把早餐排順序！",
         "question_ivs": "把早餐排順序！",
+        "question_en": "Put breakfast in order!",
         "scene_item_id": null,
         "clue_label_zh": "讀清楚誰在「先」誰在「再」",
+        "clue_label_en": "Check who goes \"first\" and who goes \"next\"",
         "evidence_zh": "先吃麵包，再喝牛奶",
         "evidence_ivs": "先吃麵包，再喝牛奶",
+        "evidence_en": "Eat bread first, then drink milk",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -434,6 +477,7 @@
             "block_id": "a",
             "label_zh": "吃麵包",
             "label_ivs": "吃麵包",
+            "label_en": "Eat bread",
             "icon_item_id": "bread",
             "color": null
           },
@@ -441,6 +485,7 @@
             "block_id": "b",
             "label_zh": "喝牛奶",
             "label_ivs": "喝牛奶",
+            "label_en": "Drink milk",
             "icon_item_id": "milk",
             "color": null
           }
@@ -478,12 +523,19 @@
           "下課先收鉛筆",
           "再背起小書包"
         ],
+        "story_lines_en": [
+          "First pack your pencil after class",
+          "Then wear your schoolbag"
+        ],
         "question_zh": "先後順序是什麼？",
         "question_ivs": "先後順序是什麼？",
+        "question_en": "What is the right order?",
         "scene_item_id": null,
         "clue_label_zh": "先把桌上收好再背書包",
+        "clue_label_en": "Pack the desk first before putting on your bag",
         "evidence_zh": "先收鉛筆，再背書包",
         "evidence_ivs": "先收鉛筆，再背書包",
+        "evidence_en": "Pack pencil first, then wear bag",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -524,6 +576,7 @@
             "block_id": "a",
             "label_zh": "收鉛筆",
             "label_ivs": "收鉛筆",
+            "label_en": "Pack pencil",
             "icon_item_id": "pencil",
             "color": null
           },
@@ -531,6 +584,7 @@
             "block_id": "b",
             "label_zh": "背書包",
             "label_ivs": "背書包",
+            "label_en": "Wear bag",
             "icon_item_id": "bag",
             "color": null
           }

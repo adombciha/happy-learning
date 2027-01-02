@@ -11,6 +11,13 @@
  */
 
 import { worldAssetUrl } from "../asset_urls.js";
+import {
+  getLanguageMeta,
+  getVoiceMeta,
+  pickCueText,
+  pickLocalized,
+  t,
+} from "../i18n.js";
 import { SUB_PHASES } from "../state_machine.js";
 import { renderHanoiBoardSvg } from "./hanoi_board_svg.js";
 import { renderGridBoardSvg, SYMBOL_ZH } from "./grid_board_svg.js";
@@ -56,6 +63,12 @@ const RULE_CHECK_DISK_STYLE = {
 function ruleCheckItemUrl(sym, sha8) {
   const clean = encodeURIComponent(String(sym || "star"));
   return worldAssetUrl(`items/${clean}.svg`, sha8);
+}
+
+function gridSymbolLabel(sym) {
+  const key = `encounter.rule_puzzle.grid.symbols.${sym}`;
+  const translated = t(key);
+  return translated !== key ? translated : SYMBOL_ZH[sym] || String(sym || "");
 }
 
 function defaultRuleCheckVisualSvg(opt, sha8 = "") {
@@ -106,7 +119,7 @@ function defaultRuleCheckVisualSvg(opt, sha8 = "") {
       const ck = String(vp.cell_kind);
       if (ck === "blocked") {
         return `
-          <div class="mq-rc-cell is-blocked" data-cell-kind="blocked" aria-label="石頭障礙格">
+          <div class="mq-rc-cell is-blocked" data-cell-kind="blocked" aria-label="${esc(t("encounter.rule_puzzle.grid.blocked_cell_aria"))}">
             <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
               <polygon points="6,26 11,11 21,8 30,15 29,28 13,30" fill="#8D857B" stroke="#5E564E" stroke-width="2.5" />
               <line x1="12" y1="16" x2="22" y2="23" stroke="#5E564E" stroke-width="2" />
@@ -116,16 +129,16 @@ function defaultRuleCheckVisualSvg(opt, sha8 = "") {
       }
       if (ck === "locked") {
         const sym = String(vp.symbol || "fish");
-        const symZh = SYMBOL_ZH[sym] || "圖示";
+        const symLabel = gridSymbolLabel(sym);
         return `
-          <div class="mq-rc-cell is-locked" data-cell-kind="locked" aria-label="固定線索格（${esc(symZh)}）">
-            <img src="${esc(ruleCheckItemUrl(sym, sha8))}" alt="${esc(symZh)}" width="32" height="32" />
-            <span class="mq-grid-lock-pin">鎖</span>
+          <div class="mq-rc-cell is-locked" data-cell-kind="locked" aria-label="${esc(t("encounter.rule_puzzle.grid.locked_cell_aria", { symbol: symLabel }))}">
+            <img src="${esc(ruleCheckItemUrl(sym, sha8))}" alt="${esc(symLabel)}" width="32" height="32" />
+            <span class="mq-grid-lock-pin">${esc(t("encounter.rule_puzzle.grid.locked_pin"))}</span>
           </div>
         `;
       }
       return `
-        <div class="mq-rc-cell is-empty" data-cell-kind="empty" aria-label="可放圖示的空格">
+        <div class="mq-rc-cell is-empty" data-cell-kind="empty" aria-label="${esc(t("encounter.rule_puzzle.grid.empty_cell_aria"))}">
           <span style="font-size:1.35rem;font-weight:900;color:#4A90E2;">＋</span>
         </div>
       `;
@@ -138,10 +151,10 @@ function defaultRuleCheckVisualSvg(opt, sha8 = "") {
         ${items
           .map((item) => {
             const sym = String(item);
-            const labelZh = SYMBOL_ZH[sym] || "圖示";
+            const labelTxt = gridSymbolLabel(sym);
             return `
               <div class="mq-rc-tile" data-symbol="${esc(sym)}">
-                <img src="${esc(ruleCheckItemUrl(sym, sha8))}" alt="${esc(labelZh)}" width="24" height="24" />
+                <img src="${esc(ruleCheckItemUrl(sym, sha8))}" alt="${esc(labelTxt)}" width="24" height="24" />
               </div>
             `;
           })
@@ -289,21 +302,36 @@ export class RulePuzzleController {
     }
   }
 
+  _playRuleCue(cue) {
+    if (!cue?.audio?.asset_id || this._audioMuted) return;
+    const ctx = this.getContext?.() || {};
+    if (typeof this.media.playCueForVoice === "function") {
+      this.media.playCueForVoice(cue, getVoiceMeta(), {
+        langMeta: getLanguageMeta(),
+        interactionType: this.variant?.interaction_type,
+        variantId: this.variant?.variant_id,
+        audioManifest: ctx.audioManifest || null,
+      });
+    } else {
+      this.media.playCue(cue.audio.asset_id, cue.audio.duration_ms || 1200);
+    }
+  }
+
   _startOnboardingSequence() {
     if (this._onboardingTimer) {
       clearTimeout(this._onboardingTimer);
     }
     const cues = this.variant?.payload?.onboarding_cues || [];
     const firstCue = cues[0] || null;
-    if (firstCue?.audio?.asset_id && !this._audioMuted) {
-      this.media.playCue(firstCue.audio.asset_id, firstCue.audio.duration_ms || 1200);
+    if (firstCue) {
+      this._playRuleCue(firstCue);
     }
     this._onboardingTimer = setTimeout(() => {
       if (this.sm.subPhase === SUB_PHASES.LOGIC_ONBOARDING) {
         this._onboardingStep = 1;
         const secondCue = cues[1] || null;
-        if (secondCue?.audio?.asset_id && !this._audioMuted) {
-          this.media.playCue(secondCue.audio.asset_id, secondCue.audio.duration_ms || 1200);
+        if (secondCue) {
+          this._playRuleCue(secondCue);
         }
         this.onRenderNeeded?.();
       }
@@ -329,21 +357,18 @@ export class RulePuzzleController {
     if (this.sm.subPhase === SUB_PHASES.LOGIC_ONBOARDING) {
       const cues = this.variant?.payload?.onboarding_cues || [];
       const cue = cues[this._onboardingStep] || cues[0];
-      if (cue?.audio?.asset_id) {
-        this.media.playCue(cue.audio.asset_id, cue.audio.duration_ms || 1200);
+      if (cue) {
+        this._playRuleCue(cue);
       }
       return;
     }
     if (this.sm.subPhase === SUB_PHASES.LOGIC_RULE_CHECK && this.pendingRuleCheck?.prompt_cue) {
-      const cue = this.pendingRuleCheck.prompt_cue;
-      if (cue?.audio?.asset_id) {
-        this.media.playCue(cue.audio.asset_id, cue.audio.duration_ms || 1200);
-      }
+      this._playRuleCue(this.pendingRuleCheck.prompt_cue);
       return;
     }
     const cue = this.ruleFeedbackCue?.cue;
-    if (cue?.audio?.asset_id) {
-      this.media.playCue(cue.audio.asset_id, cue.audio.duration_ms || 1200);
+    if (cue) {
+      this._playRuleCue(cue);
     }
   }
 
@@ -484,7 +509,7 @@ export class RulePuzzleController {
         if (res.board_state) this.boardState = res.board_state;
         if (Number.isInteger(res.board_step_seq)) this.boardStepSeq = res.board_step_seq;
         this.selectedPeg = null;
-        this.statusBannerMsg = "已同步最新盤面，請繼續操作！";
+        this.statusBannerMsg = t("encounter.rule_puzzle.status.stale_sync");
         this.onHealthIssue?.("stale_seq_sync", {
           server_seq: res.board_step_seq,
         });
@@ -521,14 +546,13 @@ export class RulePuzzleController {
         this.ruleFeedbackCue = res.rule_explanation_cue || null;
         this._ruleCheckRetryHint =
           actionPayload.action === "rule_check_answer"
-            ? "再看看小提示，選另一個更符合規則的圖示喔！"
+            ? t("encounter.rule_puzzle.rule_check.retry_hint")
             : "";
         this._emitIllegalTapTelemetry();
         this.sm.setSubPhase(SUB_PHASES.LOGIC_RULE_CHECK);
         this.sm.armSwapGuard();
-        const cueAudio = this.pendingRuleCheck?.prompt_cue?.audio;
-        if (cueAudio?.asset_id && !this._audioMuted) {
-          this.media.playCue(cueAudio.asset_id, cueAudio.duration_ms || 1200);
+        if (this.pendingRuleCheck?.prompt_cue) {
+          this._playRuleCue(this.pendingRuleCheck.prompt_cue);
         }
         this.onRenderNeeded?.();
         return;
@@ -544,17 +568,17 @@ export class RulePuzzleController {
       this.sm.armPuzzleStepDebounce();
 
       if (actionPayload.action === "reset") {
-        this.statusBannerMsg = "已重排本盤，重新出發！";
+        this.statusBannerMsg = t("encounter.rule_puzzle.status.reset_done");
         this.milestoneMsg = "";
       } else if (res.step_status === "milestone_reached") {
-        this.milestoneMsg = "太棒了！完成一個重要底座階段！";
-        this.statusBannerMsg = "好表現！繼續完成目標柱！";
+        this.milestoneMsg = t("encounter.rule_puzzle.status.milestone_reached");
+        this.statusBannerMsg = t("encounter.rule_puzzle.status.milestone_banner");
       } else if (res.board_solvable === false) {
-        this.statusBannerMsg = "卡住了退一步試！點「退一步」回到剛才那格。";
+        this.statusBannerMsg = t("encounter.rule_puzzle.status.dead_end");
       } else if (res.hint_spec?.kind === "hanoi_move") {
-        this.statusBannerMsg = "小幫手羅盤已亮起！跟著虛線提示移動喔！";
+        this.statusBannerMsg = t("encounter.rule_puzzle.status.hint_hanoi");
       } else if (res.hint_spec?.kind === "grid_cell") {
-        this.statusBannerMsg = "小幫手找到一個確定可以放的格子囉！";
+        this.statusBannerMsg = t("encounter.rule_puzzle.status.hint_grid");
       } else {
         this.statusBannerMsg = "";
       }
@@ -577,7 +601,7 @@ export class RulePuzzleController {
       if (err?.status === 409) {
         this.onQuotaLocked?.(null);
       } else {
-        this.statusBannerMsg = err?.detail || "連線稍微忙碌，請再試一次。";
+        this.statusBannerMsg = err?.detail || t("encounter.rule_puzzle.status.busy_retry");
         this.onRenderNeeded?.();
       }
     } finally {
@@ -598,15 +622,13 @@ export class RulePuzzleController {
     this.ruleFeedbackCue = res.rule_explanation_cue || null;
     this.hintSpec = null;
 
-    const zhText =
-      this.ruleFeedbackCue?.cue?.transcript?.zh_tw?.ivs ||
-      this.ruleFeedbackCue?.cue?.transcript?.zh_tw?.plain ||
-      "這裡不符合規則，我們退回原本的位置喔！";
-    this.statusBannerMsg = zhText;
+    const fbText =
+      pickCueText(this.ruleFeedbackCue?.cue) ||
+      t("encounter.rule_puzzle.status.default_revert");
+    this.statusBannerMsg = fbText;
 
-    const cueAudio = this.ruleFeedbackCue?.cue?.audio;
-    if (cueAudio?.asset_id && !this._audioMuted) {
-      this.media.playCue(cueAudio.asset_id, cueAudio.duration_ms || 1100);
+    if (this.ruleFeedbackCue?.cue) {
+      this._playRuleCue(this.ruleFeedbackCue.cue);
     }
 
     this._revertContext = {
@@ -655,25 +677,33 @@ export class RulePuzzleController {
       return;
     }
 
+    const langMeta = getLanguageMeta();
+    const hideZhHints = Boolean(langMeta.hide_zh_hints);
+    const showEnSubtitle = Boolean(langMeta.show_en_subtitle);
+    const stageTitle = pickLocalized(this.stage, "title") || t("encounter.rule_puzzle.default_title");
+
     const scaffoldPill =
       this.scaffoldLevel === "L2"
-        ? `<span class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;" data-testid="puzzle-l2-badge">小幫手羅盤 L2</span>`
+        ? `<span class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;" data-testid="puzzle-l2-badge">${esc(t("encounter.rule_puzzle.l2_badge"))}</span>`
         : this.scaffoldLevel === "guided_step"
-        ? `<span class="mq-pill" style="background:#FFE49A;border-color:#C9981B;" data-testid="puzzle-guided-badge">金色亮框導引</span>`
+        ? `<span class="mq-pill" style="background:#FFE49A;border-color:#C9981B;" data-testid="puzzle-guided-badge">${esc(t("encounter.rule_puzzle.guided_badge"))}</span>`
         : "";
 
-    const feedbackZhIvs =
-      this.ruleFeedbackCue?.cue?.transcript?.zh_tw?.ivs ||
-      this.ruleFeedbackCue?.cue?.transcript?.zh_tw?.plain ||
-      "";
+    const feedbackPrimary = pickCueText(this.ruleFeedbackCue?.cue);
     const feedbackEn = this.ruleFeedbackCue?.cue?.transcript?.en || "";
 
     const bannerHtml =
-      this._revertContext && feedbackZhIvs
-        ? `
+      this._revertContext && feedbackPrimary
+        ? hideZhHints
+          ? `
         <div class="mq-puzzle-feedback is-revert" data-testid="rule-feedback-banner">
-          <div class="zh-inline-bpmf" style="font-size:1.25rem;font-weight:900;">${esc(feedbackZhIvs)}</div>
-          ${feedbackEn ? `<div style="font-size:0.9rem;color:var(--accent-blue-dark);font-weight:700;">${esc(feedbackEn)}</div>` : ""}
+          <div style="font-size:1.15rem;font-weight:900;">${esc(feedbackPrimary)}</div>
+        </div>
+      `
+          : `
+        <div class="mq-puzzle-feedback is-revert" data-testid="rule-feedback-banner">
+          <div class="zh-inline-bpmf" style="font-size:1.25rem;font-weight:900;">${esc(feedbackPrimary)}</div>
+          ${showEnSubtitle && feedbackEn ? `<div style="font-size:0.9rem;color:var(--accent-blue-dark);font-weight:700;">${esc(feedbackEn)}</div>` : ""}
         </div>
       `
         : this.statusBannerMsg
@@ -684,15 +714,15 @@ export class RulePuzzleController {
       `
         : `
         <div class="mq-puzzle-feedback is-calm" data-testid="puzzle-status-banner">
-          <span>${
+          <span>${esc(
             itype === "tower_hanoi_v1"
               ? this.selectedPeg !== null
-                ? "已拿起最上層圓盤！點另一根柱子放下（再點原柱可取消）"
-                : "點一根柱子拿起最上面的圓盤，全部搬到目標柱！"
+                ? t("encounter.rule_puzzle.status.hanoi_selected")
+                : t("encounter.rule_puzzle.status.hanoi_prompt")
               : itype === "math_path_v1"
-              ? "從第 1 層依序點選卡片，讓最後的數字比魔王大！"
-              : "先選下方圖示，再點格子放上去（每橫行／每直行不可重複）"
-          }</span>
+              ? t("encounter.rule_puzzle.status.math_path_prompt")
+              : t("encounter.rule_puzzle.status.grid_prompt")
+          )}</span>
         </div>
       `;
 
@@ -700,8 +730,8 @@ export class RulePuzzleController {
       <section class="mq-card mq-puzzle-card" data-testid="rule-puzzle-view" data-interaction-type="${esc(itype)}">
         <div class="mq-puzzle-header">
           <div class="mq-row" style="gap:10px;">
-            <span class="mq-pill">${esc(this.stage?.title_zh || "邏輯挑戰")}</span>
-            <span class="mq-pill" data-testid="puzzle-step-seq">步數：${this.boardStepSeq}</span>
+            <span class="mq-pill">${esc(stageTitle)}</span>
+            <span class="mq-pill" data-testid="puzzle-step-seq">${esc(t("encounter.rule_puzzle.step_count", { count: this.boardStepSeq }))}</span>
             ${scaffoldPill}
             ${
               this.milestoneMsg
@@ -718,7 +748,7 @@ export class RulePuzzleController {
               data-testid="btn-puzzle-hint"
               ${isRuleCheck ? "disabled" : ""}
             >
-              小幫手
+              ${esc(t("encounter.rule_puzzle.tools.hint"))}
             </button>
             <button
               type="button"
@@ -727,7 +757,7 @@ export class RulePuzzleController {
               data-testid="btn-puzzle-undo"
               ${isRuleCheck ? "disabled" : ""}
             >
-              退一步
+              ${esc(t("encounter.rule_puzzle.tools.undo"))}
             </button>
             <button
               type="button"
@@ -735,7 +765,7 @@ export class RulePuzzleController {
               class="mq-btn mq-btn-secondary mq-tool-btn"
               data-testid="btn-puzzle-reset"
             >
-              重排本盤
+              ${esc(t("encounter.rule_puzzle.tools.reset"))}
             </button>
             <button
               type="button"
@@ -744,7 +774,7 @@ export class RulePuzzleController {
               data-testid="btn-puzzle-mute"
               aria-pressed="${this._audioMuted ? "true" : "false"}"
             >
-              ${this._audioMuted ? "靜音中" : "聲音開"}
+              ${esc(this._audioMuted ? t("encounter.rule_puzzle.tools.mute_off") : t("encounter.rule_puzzle.tools.mute_on"))}
             </button>
           </div>
         </div>
@@ -857,31 +887,47 @@ export class RulePuzzleController {
   }
 
   _renderRuleCheckCardHtml(prompt, sha8 = "") {
+    const langMeta = getLanguageMeta();
+    const hideZhHints = Boolean(langMeta.hide_zh_hints);
+    const showEnSubtitle = Boolean(langMeta.show_en_subtitle);
     const cue = prompt?.prompt_cue || {};
-    const zhIvs = cue?.transcript?.zh_tw?.ivs || cue?.transcript?.zh_tw?.plain || "哪一個才對呢？";
+    const primaryPrompt =
+      pickCueText(cue) || t("encounter.rule_puzzle.rule_check.default_prompt");
     const enText = cue?.transcript?.en || "";
     const options = Array.isArray(prompt?.options) ? prompt.options : [];
 
     return `
       <div class="mq-rule-check-card" data-testid="rule-check-card">
-        <div class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;">規則小確認（選對就繼續原盤面）</div>
+        <div class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;">${esc(t("encounter.rule_puzzle.rule_check.pill"))}</div>
         <div class="mq-row" style="justify-content:center;gap:18px;">
-          <div class="zh-vertical mq-rule-check-zh">${formatVerticalZhHtml(zhIvs)}</div>
-          <div style="text-align:left;">
-            <div style="font-size:1.25rem;font-weight:900;">${esc(cue?.transcript?.zh_tw?.plain || zhIvs)}</div>
-            ${enText ? `<div style="font-size:0.95rem;color:var(--accent-blue-dark);font-weight:700;">${esc(enText)}</div>` : ""}
-            ${
-              this._ruleCheckRetryHint
-                ? `<div style="color:#C44A4A;font-weight:800;margin-top:6px;">${esc(this._ruleCheckRetryHint)}</div>`
-                : ""
-            }
-          </div>
+          ${
+            hideZhHints
+              ? `<div style="text-align:center;">
+                  <div style="font-size:1.25rem;font-weight:900;">${esc(primaryPrompt)}</div>
+                  ${
+                    this._ruleCheckRetryHint
+                      ? `<div style="color:#C44A4A;font-weight:800;margin-top:6px;">${esc(this._ruleCheckRetryHint)}</div>`
+                      : ""
+                  }
+                </div>`
+              : `<div class="zh-vertical mq-rule-check-zh">${formatVerticalZhHtml(primaryPrompt)}</div>
+                <div style="text-align:start;">
+                  <div style="font-size:1.25rem;font-weight:900;">${esc(cue?.transcript?.zh_tw?.plain || primaryPrompt)}</div>
+                  ${showEnSubtitle && enText ? `<div style="font-size:0.95rem;color:var(--accent-blue-dark);font-weight:700;">${esc(enText)}</div>` : ""}
+                  ${
+                    this._ruleCheckRetryHint
+                      ? `<div style="color:#C44A4A;font-weight:800;margin-top:6px;">${esc(this._ruleCheckRetryHint)}</div>`
+                      : ""
+                  }
+                </div>`
+          }
         </div>
         <div class="mq-row" style="justify-content:center;gap:20px;">
           ${options
             .slice(0, 2)
-            .map(
-              (opt, idx) => `
+            .map((opt, idx) => {
+              const optLabel = pickLocalized(opt, "label");
+              return `
             <button
               type="button"
               class="mq-btn mq-btn-secondary mq-rule-check-opt"
@@ -890,13 +936,13 @@ export class RulePuzzleController {
             >
               ${defaultRuleCheckVisualSvg(opt, sha8)}
               ${
-                opt.label_zh || opt.label_ivs
-                  ? `<span class="zh-inline-bpmf">${esc(opt.label_ivs || opt.label_zh)}</span>`
-                  : `<span>選項 ${idx + 1}</span>`
+                optLabel
+                  ? `<span class="zh-inline-bpmf">${esc(optLabel)}</span>`
+                  : `<span>${esc(t("encounter.rule_puzzle.rule_check.fallback_option", { num: idx + 1 }))}</span>`
               }
             </button>
-          `
-            )
+          `;
+            })
             .join("")}
         </div>
       </div>
@@ -904,16 +950,23 @@ export class RulePuzzleController {
   }
 
   _renderOnboarding(containerEl, itype, payload) {
+    const langMeta = getLanguageMeta();
+    const hideZhHints = Boolean(langMeta.hide_zh_hints);
+    const showEnSubtitle = Boolean(langMeta.show_en_subtitle);
     const isHanoi = itype === "tower_hanoi_v1";
     const cues = Array.isArray(payload.onboarding_cues) ? payload.onboarding_cues : [];
     const stepCue = cues[this._onboardingStep] || cues[0] || null;
-    const zhText =
-      stepCue?.transcript?.zh_tw?.ivs ||
-      stepCue?.transcript?.zh_tw?.plain ||
-      (isHanoi ? "只能拿最上層，小的壓在大的上" : "每橫行與每直行都不能放一樣的圖示");
+    const defaultPrompt = isHanoi
+      ? hideZhHints
+        ? t("encounter.rule_puzzle.onboarding.hanoi_default_en")
+        : t("encounter.rule_puzzle.onboarding.hanoi_default_zh")
+      : hideZhHints
+      ? t("encounter.rule_puzzle.onboarding.grid_default_en")
+      : t("encounter.rule_puzzle.onboarding.grid_default_zh");
+    const primaryText = pickCueText(stepCue) || defaultPrompt;
     const enText =
       stepCue?.transcript?.en ||
-      (isHanoi ? "Move top ring. Smaller goes on top." : "One of each item per row and column.");
+      t(`encounter.rule_puzzle.onboarding.${isHanoi ? "hanoi_default_en" : "grid_default_en"}`);
 
     const demoSvg = isHanoi
       ? `
@@ -922,13 +975,13 @@ export class RulePuzzleController {
           <rect x="80" y="34" width="10" height="98" rx="5" fill="#E3C9A2" />
           <rect x="40" y="106" width="90" height="24" rx="8" fill="#4A90E2" stroke="#265EA3" stroke-width="2" />
           <rect x="55" y="78" width="60" height="24" rx="8" fill="#FF8C42" stroke="#C95B16" stroke-width="2" />
-          <text x="85" y="24" text-anchor="middle" font-size="13" font-weight="900" fill="#2F7D43">✓ 小的在上面</text>
+          <text x="85" y="24" text-anchor="middle" font-size="13" font-weight="900" fill="#2F7D43">${esc(t("encounter.rule_puzzle.onboarding.hanoi_ok"))}</text>
 
           <rect x="210" y="132" width="130" height="10" rx="5" fill="#D4B48C" />
           <rect x="270" y="34" width="10" height="98" rx="5" fill="#E3C9A2" />
           <rect x="245" y="106" width="60" height="24" rx="8" fill="#FF8C42" stroke="#C95B16" stroke-width="2" />
           <rect x="230" y="78" width="90" height="24" rx="8" fill="#4A90E2" stroke="#C44A4A" stroke-width="3" stroke-dasharray="5 3" />
-          <text x="275" y="24" text-anchor="middle" font-size="13" font-weight="900" fill="#C44A4A">✕ 大的壓小的會退回</text>
+          <text x="275" y="24" text-anchor="middle" font-size="13" font-weight="900" fill="#C44A4A">${esc(t("encounter.rule_puzzle.onboarding.hanoi_bad"))}</text>
         </svg>
       `
       : `
@@ -939,13 +992,13 @@ export class RulePuzzleController {
           <text x="85" y="55" text-anchor="middle" font-size="18" font-weight="900">🍎</text>
           <rect x="112" y="28" width="42" height="42" rx="8" fill="#FFFDF7" stroke="#58B970" stroke-width="3" />
           <text x="133" y="55" text-anchor="middle" font-size="18" font-weight="900">⭐</text>
-          <text x="85" y="96" text-anchor="middle" font-size="13" font-weight="900" fill="#2F7D43">✓ 都不重複</text>
+          <text x="85" y="96" text-anchor="middle" font-size="13" font-weight="900" fill="#2F7D43">${esc(t("encounter.rule_puzzle.onboarding.grid_ok"))}</text>
 
           <rect x="176" y="28" width="42" height="42" rx="8" fill="#FFE4E1" stroke="#F26C6C" stroke-width="3" />
           <text x="197" y="55" text-anchor="middle" font-size="18" font-weight="900">🐟</text>
           <rect x="224" y="28" width="42" height="42" rx="8" fill="#FFE4E1" stroke="#F26C6C" stroke-width="3" />
           <text x="245" y="55" text-anchor="middle" font-size="18" font-weight="900">🐟</text>
-          <text x="222" y="96" text-anchor="middle" font-size="13" font-weight="900" fill="#C44A4A">✕ 重複會退回</text>
+          <text x="222" y="96" text-anchor="middle" font-size="13" font-weight="900" fill="#C44A4A">${esc(t("encounter.rule_puzzle.onboarding.grid_bad"))}</text>
         </svg>
       `;
 
@@ -953,22 +1006,28 @@ export class RulePuzzleController {
       <section class="mq-card mq-puzzle-card" data-testid="logic-onboarding">
         <div class="mq-row" style="justify-content:space-between;">
           <span class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;">
-            小示範（Show-One, Try-One）
+            ${esc(t("encounter.rule_puzzle.onboarding.pill"))}
           </span>
           <button type="button" id="btn-onboarding-replay" class="mq-btn mq-btn-secondary">
-            再聽示範 (Space)
+            ${esc(t("encounter.rule_puzzle.onboarding.replay_btn"))}
           </button>
         </div>
 
         <div class="mq-row" style="justify-content:center;gap:24px;padding:8px 0;">
           ${demoSvg}
-          <div style="display:flex;align-items:center;gap:14px;">
-            <div class="zh-vertical mq-rule-check-zh">${formatVerticalZhHtml(zhText)}</div>
-            <div style="max-width:260px;">
-              <div style="font-size:1.15rem;font-weight:900;">${esc(stepCue?.transcript?.zh_tw?.plain || zhText)}</div>
-              <div style="font-size:0.95rem;color:var(--accent-blue-dark);font-weight:700;margin-top:4px;">${esc(enText)}</div>
-            </div>
-          </div>
+          ${
+            hideZhHints
+              ? `<div style="max-width:280px;">
+                  <div style="font-size:1.15rem;font-weight:900;">${esc(primaryText)}</div>
+                </div>`
+              : `<div style="display:flex;align-items:center;gap:14px;">
+                  <div class="zh-vertical mq-rule-check-zh">${formatVerticalZhHtml(primaryText)}</div>
+                  <div style="max-width:260px;">
+                    <div style="font-size:1.15rem;font-weight:900;">${esc(stepCue?.transcript?.zh_tw?.plain || primaryText)}</div>
+                    ${showEnSubtitle && enText ? `<div style="font-size:0.95rem;color:var(--accent-blue-dark);font-weight:700;margin-top:4px;">${esc(enText)}</div>` : ""}
+                  </div>
+                </div>`
+          }
         </div>
 
         <div class="mq-row" style="justify-content:center;">
@@ -978,7 +1037,7 @@ export class RulePuzzleController {
             class="mq-btn mq-btn-primary"
             data-testid="btn-onboarding-start"
           >
-            我懂了，換我試！
+            ${esc(t("encounter.rule_puzzle.onboarding.start_btn"))}
           </button>
         </div>
       </section>

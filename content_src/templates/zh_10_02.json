@@ -27,12 +27,19 @@
           "熊貓最愛吃竹子",
           "對點頭錯搖頭"
         ],
+        "story_lines_en": [
+          "Pandas love eating bamboo",
+          "Nod yes if true, shake no if false"
+        ],
         "question_zh": "這句話是真的嗎？",
         "question_ivs": "這句話是真的嗎？",
+        "question_en": "Is this sentence true?",
         "scene_item_id": "panda",
         "clue_label_zh": "回想熊貓喜歡的食物",
+        "clue_label_en": "Remember what pandas love to eat",
         "evidence_zh": "沒錯，點點頭回答",
         "evidence_ivs": "沒錯，點點頭回答",
+        "evidence_en": "True — nod yes",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -78,24 +85,28 @@
             "action_code": "nod_yes",
             "label_zh": "點點頭",
             "label_ivs": "點點頭",
+            "label_en": "Nod yes",
             "icon_glyph": "🙆"
           },
           {
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "closed_fist",
             "label_zh": "握拳頭",
             "label_ivs": "握拳頭",
+            "label_en": "Make a fist",
             "icon_glyph": "✊"
           }
         ]
@@ -123,12 +134,19 @@
           "北極熊住沙漠嗎",
           "對點頭錯搖頭"
         ],
+        "story_lines_en": [
+          "Do polar bears live in deserts?",
+          "Nod yes if true, shake no if false"
+        ],
         "question_zh": "用動作回答吧！",
         "question_ivs": "用動作回答吧！",
+        "question_en": "Answer with an action!",
         "scene_item_id": "polar_bear",
         "clue_label_zh": "北極熊厚毛是為了保暖",
+        "clue_label_en": "Polar bears have thick fur for the cold",
         "evidence_zh": "錯，牠住雪地要搖頭",
         "evidence_ivs": "錯，牠住雪地要搖頭",
+        "evidence_en": "False, it lives in snow — shake head",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -174,24 +192,28 @@
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "nod_yes",
             "label_zh": "點點頭",
             "label_ivs": "點點頭",
+            "label_en": "Nod yes",
             "icon_glyph": "🙆"
           },
           {
             "action_code": "victory",
             "label_zh": "比勝利",
             "label_ivs": "比勝利",
+            "label_en": "Peace sign",
             "icon_glyph": "✌️"
           },
           {
             "action_code": "thumb_up",
             "label_zh": "比個讚",
             "label_ivs": "比個讚",
+            "label_en": "Thumbs up",
             "icon_glyph": "👍"
           }
         ]
@@ -219,12 +241,19 @@
           "看到朋友跌倒了",
           "扶他起來比個讚"
         ],
+        "story_lines_en": [
+          "You see a friend fall down",
+          "Help them up — give a thumbs up"
+        ],
         "question_zh": "這好行為比什麼？",
         "question_ivs": "這好行為比什麼？",
+        "question_en": "Which sign matches this kind act?",
         "scene_item_id": "heart",
         "clue_label_zh": "誇獎樂於助人的舉動",
+        "clue_label_en": "Praise a kind, helpful action",
         "evidence_zh": "比個讚稱讚好行為",
         "evidence_ivs": "比個讚稱讚好行為",
+        "evidence_en": "Thumbs up for kind help",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -270,24 +299,28 @@
             "action_code": "thumb_up",
             "label_zh": "比個讚",
             "label_ivs": "比個讚",
+            "label_en": "Thumbs up",
             "icon_glyph": "👍"
           },
           {
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "look_left",
             "label_zh": "看左邊",
             "label_ivs": "看左邊",
+            "label_en": "Look left",
             "icon_glyph": "👈"
           },
           {
             "action_code": "open_mouth",
             "label_zh": "張大嘴",
             "label_ivs": "張大嘴",
+            "label_en": "Open mouth",
             "icon_glyph": "😮"
           }
         ]
@@ -315,12 +348,19 @@
           "馬路上有車衝過",
           "舉手掌停下來等"
         ],
+        "story_lines_en": [
+          "Cars zoom down the street",
+          "Hold up your palm and wait"
+        ],
         "question_zh": "請做出安全手勢！",
         "question_ivs": "請做出安全手勢！",
+        "question_en": "Show the safety sign!",
         "scene_item_id": "car",
         "clue_label_zh": "停下來保護自己",
+        "clue_label_en": "Stop to keep yourself safe",
         "evidence_zh": "張開手掌代表停下",
         "evidence_ivs": "張開手掌代表停下",
+        "evidence_en": "Open palm means stop",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -366,24 +406,28 @@
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "victory",
             "label_zh": "比勝利",
             "label_ivs": "比勝利",
+            "label_en": "Peace sign",
             "icon_glyph": "✌️"
           },
           {
             "action_code": "thumb_up",
             "label_zh": "比個讚",
             "label_ivs": "比個讚",
+            "label_en": "Thumbs up",
             "icon_glyph": "👍"
           },
           {
             "action_code": "smile_big",
             "label_zh": "笑一笑",
             "label_ivs": "笑一笑",
+            "label_en": "Big smile",
             "icon_glyph": "😊"
           }
         ]
@@ -411,12 +455,19 @@
           "完成前十章任務",
           "一起比勝利合影"
         ],
+        "story_lines_en": [
+          "Cleared the first ten chapters!",
+          "Make a peace sign for a photo"
+        ],
         "question_zh": "比出慶祝手勢！",
         "question_ivs": "比出慶祝手勢！",
+        "question_en": "Show the celebration sign!",
         "scene_item_id": "star",
         "clue_label_zh": "兩根手指比出勝利符號",
+        "clue_label_en": "Make a V sign with two fingers",
         "evidence_zh": "比勝利慶祝通關",
         "evidence_ivs": "比勝利慶祝通關",
+        "evidence_en": "Peace sign to celebrate clearing",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -462,24 +513,28 @@
             "action_code": "victory",
             "label_zh": "比勝利",
             "label_ivs": "比勝利",
+            "label_en": "Peace sign",
             "icon_glyph": "✌️"
           },
           {
             "action_code": "closed_fist",
             "label_zh": "握拳頭",
             "label_ivs": "握拳頭",
+            "label_en": "Make a fist",
             "icon_glyph": "✊"
           },
           {
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "look_up",
             "label_zh": "看上面",
             "label_ivs": "看上面",
+            "label_en": "Look up",
             "icon_glyph": "👆"
           }
         ]
@@ -507,12 +562,19 @@
           "收到生日大蛋糕",
           "開心對大家笑吧"
         ],
+        "story_lines_en": [
+          "Got a big birthday cake!",
+          "Smile happily at everyone"
+        ],
         "question_zh": "做出開心的表情！",
         "question_ivs": "做出開心的表情！",
+        "question_en": "Make a happy face!",
         "scene_item_id": "cake",
         "clue_label_zh": "嘴角往上彎笑一個",
+        "clue_label_en": "Turn up your smile happily",
         "evidence_zh": "開心笑一笑",
         "evidence_ivs": "開心笑一笑",
+        "evidence_en": "Smile happily",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -558,24 +620,28 @@
             "action_code": "smile_big",
             "label_zh": "笑一笑",
             "label_ivs": "笑一笑",
+            "label_en": "Big smile",
             "icon_glyph": "😊"
           },
           {
             "action_code": "open_mouth",
             "label_zh": "張大嘴",
             "label_ivs": "張大嘴",
+            "label_en": "Open mouth",
             "icon_glyph": "😮"
           },
           {
             "action_code": "look_right",
             "label_zh": "看右邊",
             "label_ivs": "看右邊",
+            "label_en": "Look right",
             "icon_glyph": "👉"
           },
           {
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           }
         ]

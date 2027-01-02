@@ -108,6 +108,7 @@
                 },
                 "label_zh": "先點眼前這一層",
                 "label_ivs": "先點眼前這一層",
+                "label_en": "Pick this front layer first",
                 "is_correct": true
               },
               {
@@ -118,6 +119,7 @@
                 },
                 "label_zh": "跳過前面先亂選",
                 "label_ivs": "跳過前面先亂選",
+                "label_en": "Skip ahead randomly",
                 "is_correct": false
               }
             ]
@@ -230,6 +232,7 @@
                 },
                 "label_zh": "先點眼前這一層",
                 "label_ivs": "先點眼前這一層",
+                "label_en": "Pick this front layer first",
                 "is_correct": true
               },
               {
@@ -240,6 +243,7 @@
                 },
                 "label_zh": "跳過前面先亂選",
                 "label_ivs": "跳過前面先亂選",
+                "label_en": "Skip ahead randomly",
                 "is_correct": false
               }
             ]
@@ -352,6 +356,7 @@
                 },
                 "label_zh": "先點眼前這一層",
                 "label_ivs": "先點眼前這一層",
+                "label_en": "Pick this front layer first",
                 "is_correct": true
               },
               {
@@ -362,6 +367,7 @@
                 },
                 "label_zh": "跳過前面先亂選",
                 "label_ivs": "跳過前面先亂選",
+                "label_en": "Skip ahead randomly",
                 "is_correct": false
               }
             ]
@@ -474,6 +480,7 @@
                 },
                 "label_zh": "先點眼前這一層",
                 "label_ivs": "先點眼前這一層",
+                "label_en": "Pick this front layer first",
                 "is_correct": true
               },
               {
@@ -484,6 +491,7 @@
                 },
                 "label_zh": "跳過前面先亂選",
                 "label_ivs": "跳過前面先亂選",
+                "label_en": "Skip ahead randomly",
                 "is_correct": false
               }
             ]
@@ -596,6 +604,7 @@
                 },
                 "label_zh": "先點眼前這一層",
                 "label_ivs": "先點眼前這一層",
+                "label_en": "Pick this front layer first",
                 "is_correct": true
               },
               {
@@ -606,6 +615,7 @@
                 },
                 "label_zh": "跳過前面先亂選",
                 "label_ivs": "跳過前面先亂選",
+                "label_en": "Skip ahead randomly",
                 "is_correct": false
               }
             ]
@@ -718,6 +728,7 @@
                 },
                 "label_zh": "先點眼前這一層",
                 "label_ivs": "先點眼前這一層",
+                "label_en": "Pick this front layer first",
                 "is_correct": true
               },
               {
@@ -728,6 +739,7 @@
                 },
                 "label_zh": "跳過前面先亂選",
                 "label_ivs": "跳過前面先亂選",
+                "label_en": "Skip ahead randomly",
                 "is_correct": false
               }
             ]

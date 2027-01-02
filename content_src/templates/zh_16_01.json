@@ -27,12 +27,19 @@
           "最後才吃熱餅乾",
           "先洗手再戴手套"
         ],
+        "story_lines_en": [
+          "Last of all, eat warm cookies",
+          "Wash hands first, then grab plate"
+        ],
         "question_zh": "照真正時間排列！",
         "question_ivs": "照真正時間排列！",
+        "question_en": "Put them in true time order!",
         "scene_item_id": null,
         "clue_label_zh": "「最後才」放在第 3 步",
+        "clue_label_en": "Put the \"last\" step in slot 3",
         "evidence_zh": "洗手、戴手套、吃餅乾",
         "evidence_ivs": "洗手、戴手套、吃餅乾",
+        "evidence_en": "Wash hands, grab plate, eat cookie",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -73,6 +80,7 @@
             "block_id": "a",
             "label_zh": "洗雙手",
             "label_ivs": "洗雙手",
+            "label_en": "Wash hands",
             "icon_item_id": "waterdrop",
             "color": null
           },
@@ -80,6 +88,7 @@
             "block_id": "b",
             "label_zh": "拿盤子",
             "label_ivs": "拿盤子",
+            "label_en": "Grab plate",
             "icon_item_id": "cup",
             "color": null
           },
@@ -87,6 +96,7 @@
             "block_id": "c",
             "label_zh": "吃餅乾",
             "label_ivs": "吃餅乾",
+            "label_en": "Eat cookie",
             "icon_item_id": "cookie",
             "color": null
           }
@@ -126,12 +136,20 @@
           "出門先搭小公車",
           "下車再經過大門"
         ],
+        "story_lines_en": [
+          "Last of all, enter the classroom",
+          "First take the bus from home",
+          "Get off and walk through the gate"
+        ],
         "question_zh": "排好上學三步驟！",
         "question_ivs": "排好上學三步驟！",
+        "question_en": "Order the 3 steps to school!",
         "scene_item_id": null,
         "clue_label_zh": "「最後才」放第三格",
+        "clue_label_en": "Put \"last\" in the third slot",
         "evidence_zh": "搭公車、大門、進教室",
         "evidence_ivs": "搭公車、大門、進教室",
+        "evidence_en": "Take bus, reach gate, enter class",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -172,6 +190,7 @@
             "block_id": "a",
             "label_zh": "搭公車",
             "label_ivs": "搭公車",
+            "label_en": "Take bus",
             "icon_item_id": "bus",
             "color": null
           },
@@ -179,6 +198,7 @@
             "block_id": "b",
             "label_zh": "到大門",
             "label_ivs": "到大門",
+            "label_en": "Reach gate",
             "icon_item_id": "school",
             "color": null
           },
@@ -186,6 +206,7 @@
             "block_id": "c",
             "label_zh": "進教室",
             "label_ivs": "進教室",
+            "label_en": "Enter class",
             "icon_item_id": "book",
             "color": null
           }
@@ -225,12 +246,20 @@
           "烏雲飄來先遮日",
           "接著落下傾盆雨"
         ],
+        "story_lines_en": [
+          "Last of all, a rainbow appears",
+          "First, dark clouds cover the sky",
+          "Next, heavy rain pours down"
+        ],
         "question_zh": "天空順序怎麼排？",
         "question_ivs": "天空順序怎麼排？",
+        "question_en": "Put the sky events in order!",
         "scene_item_id": null,
         "clue_label_zh": "先有烏雲、下雨、最後彩虹",
+        "clue_label_en": "Dark clouds, then rain, then rainbow last",
         "evidence_zh": "烏雲、下雨、彩虹",
         "evidence_ivs": "烏雲、下雨、彩虹",
+        "evidence_en": "Dark clouds, rain, rainbow",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -271,6 +300,7 @@
             "block_id": "a",
             "label_zh": "厚烏雲",
             "label_ivs": "厚烏雲",
+            "label_en": "Dark clouds",
             "icon_item_id": "cloud",
             "color": null
           },
@@ -278,6 +308,7 @@
             "block_id": "b",
             "label_zh": "下大雨",
             "label_ivs": "下大雨",
+            "label_en": "Heavy rain",
             "icon_item_id": "rain",
             "color": null
           },
@@ -285,6 +316,7 @@
             "block_id": "c",
             "label_zh": "出彩虹",
             "label_ivs": "出彩虹",
+            "label_en": "Rainbow appears",
             "icon_item_id": "rainbow",
             "color": null
           }
@@ -324,12 +356,20 @@
           "睡前先刷牙洗臉",
           "再跟媽媽說晚安"
         ],
+        "story_lines_en": [
+          "Last of all, tuck in to sleep",
+          "Wash up clean before bedtime",
+          "Then turn off the lamp and say goodnight"
+        ],
         "question_zh": "排好睡前順序！",
         "question_ivs": "排好睡前順序！",
+        "question_en": "Order the bedtime steps!",
         "scene_item_id": null,
         "clue_label_zh": "「最後才」的動作排最後",
+        "clue_label_en": "Put the \"last\" action at the end",
         "evidence_zh": "洗臉、說晚安、蓋被睡",
         "evidence_ivs": "洗臉、說晚安、蓋被睡",
+        "evidence_en": "Wash clean, lamp off, go to sleep",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -370,6 +410,7 @@
             "block_id": "a",
             "label_zh": "洗乾淨",
             "label_ivs": "洗乾淨",
+            "label_en": "Wash clean",
             "icon_item_id": "waterdrop",
             "color": null
           },
@@ -377,6 +418,7 @@
             "block_id": "b",
             "label_zh": "關檯燈",
             "label_ivs": "關檯燈",
+            "label_en": "Turn off lamp",
             "icon_item_id": "lamp",
             "color": null
           },
@@ -384,6 +426,7 @@
             "block_id": "c",
             "label_zh": "去睡覺",
             "label_ivs": "去睡覺",
+            "label_en": "Go to sleep",
             "icon_item_id": "bed",
             "color": null
           }
@@ -423,12 +466,20 @@
           "先拿出彩色鉛筆",
           "畫完可愛小熊貓"
         ],
+        "story_lines_en": [
+          "Last of all, pack into the bag",
+          "Take out your pencils first",
+          "Draw a cute little panda"
+        ],
         "question_zh": "畫畫順序怎麼排？",
         "question_ivs": "畫畫順序怎麼排？",
+        "question_en": "Put the drawing steps in order!",
         "scene_item_id": null,
         "clue_label_zh": "拿筆、畫完、最後才收",
+        "clue_label_en": "Grab pencil, draw panda, then pack last",
         "evidence_zh": "拿鉛筆、畫熊貓、收書包",
         "evidence_ivs": "拿鉛筆、畫熊貓、收書包",
+        "evidence_en": "Grab pencil, draw panda, pack bag",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -469,6 +520,7 @@
             "block_id": "a",
             "label_zh": "拿鉛筆",
             "label_ivs": "拿鉛筆",
+            "label_en": "Grab pencil",
             "icon_item_id": "pencil",
             "color": null
           },
@@ -476,6 +528,7 @@
             "block_id": "b",
             "label_zh": "畫熊貓",
             "label_ivs": "畫熊貓",
+            "label_en": "Draw panda",
             "icon_item_id": "panda",
             "color": null
           },
@@ -483,6 +536,7 @@
             "block_id": "c",
             "label_zh": "收書包",
             "label_ivs": "收書包",
+            "label_en": "Pack bag",
             "icon_item_id": "bag",
             "color": null
           }
@@ -522,12 +576,20 @@
           "先過小橋去買票",
           "再坐小船遊大河"
         ],
+        "story_lines_en": [
+          "Last of all, see the rainbow",
+          "Cross the bridge to buy a ticket first",
+          "Then ride a boat down the river"
+        ],
         "question_zh": "遊河步驟怎麼排？",
         "question_ivs": "遊河步驟怎麼排？",
+        "question_en": "Put the boat trip in order!",
         "scene_item_id": null,
         "clue_label_zh": "「最後才」一定在第三格",
+        "clue_label_en": "\"Last of all\" always goes in step 3",
         "evidence_zh": "買票、搭小船、看彩虹",
         "evidence_ivs": "買票、搭小船、看彩虹",
+        "evidence_en": "Buy ticket, ride boat, see rainbow",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -568,6 +630,7 @@
             "block_id": "a",
             "label_zh": "先買票",
             "label_ivs": "先買票",
+            "label_en": "Buy ticket",
             "icon_item_id": "ticket",
             "color": null
           },
@@ -575,6 +638,7 @@
             "block_id": "b",
             "label_zh": "搭小船",
             "label_ivs": "搭小船",
+            "label_en": "Ride boat",
             "icon_item_id": "boat",
             "color": null
           },
@@ -582,6 +646,7 @@
             "block_id": "c",
             "label_zh": "看彩虹",
             "label_ivs": "看彩虹",
+            "label_en": "See rainbow",
             "icon_item_id": "rainbow",
             "color": null
           }

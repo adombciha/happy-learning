@@ -27,12 +27,19 @@
           "星星放在最左邊",
           "月亮放在星星下"
         ],
+        "story_lines_en": [
+          "Star goes on the far left",
+          "Moon goes below Star"
+        ],
         "question_zh": "擺好兩顆夜空物！",
         "question_ivs": "擺好兩顆夜空物！",
+        "question_en": "Place the two night-sky blocks!",
         "scene_item_id": null,
         "clue_label_zh": "星星放左上角，月亮緊接下面",
+        "clue_label_en": "Star at top-left, Moon right below",
         "evidence_zh": "左上星星左下月亮",
         "evidence_ivs": "左上星星左下月亮",
+        "evidence_en": "Star top-left, Moon bottom-left",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -73,6 +80,7 @@
             "block_id": "st",
             "label_zh": "星星",
             "label_ivs": "星星",
+            "label_en": "Star",
             "icon_item_id": "star",
             "color": null
           },
@@ -80,6 +88,7 @@
             "block_id": "mn",
             "label_zh": "月亮",
             "label_ivs": "月亮",
+            "label_en": "Moon",
             "icon_item_id": "moon",
             "color": null
           }
@@ -122,12 +131,19 @@
           "雲朵放在圖書館上",
           "太陽放雲朵的右"
         ],
+        "story_lines_en": [
+          "Cloud goes above Library",
+          "Put Sun to the right of Cloud"
+        ],
         "question_zh": "把雲和太陽放好！",
         "question_ivs": "把雲和太陽放好！",
+        "question_en": "Place the cloud and sun!",
         "scene_item_id": null,
         "clue_label_zh": "先放雲朵，再從雲朵往右看",
+        "clue_label_en": "Place Cloud first, then look to its right",
         "evidence_zh": "雲在館上方太陽在最右",
         "evidence_ivs": "雲在館上方太陽在最右",
+        "evidence_en": "Cloud above Library, Sun to its right",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -167,6 +183,7 @@
             "block_id": "lb",
             "label_zh": "圖書館",
             "label_ivs": "圖書館",
+            "label_en": "Library",
             "row": 1,
             "col": 1,
             "icon_item_id": "library",
@@ -178,6 +195,7 @@
             "block_id": "cd",
             "label_zh": "雲朵",
             "label_ivs": "雲朵",
+            "label_en": "Cloud",
             "icon_item_id": "cloud",
             "color": null
           },
@@ -185,6 +203,7 @@
             "block_id": "sn",
             "label_zh": "太陽",
             "label_ivs": "太陽",
+            "label_en": "Sun",
             "icon_item_id": "sun",
             "color": null
           }
@@ -227,12 +246,19 @@
           "小狗站小貓右邊",
           "小貓站小樹左邊"
         ],
+        "story_lines_en": [
+          "Puppy stands right of Kitty",
+          "Kitty stands left of Tree"
+        ],
         "question_zh": "注意！放小貓小狗",
         "question_ivs": "注意！放小貓小狗",
+        "question_en": "Look closely! Place Kitty and Puppy",
         "scene_item_id": null,
         "clue_label_zh": "小貓在樹的左邊，狗在貓右邊",
+        "clue_label_en": "Kitty left of Tree, Puppy right of Kitty",
         "evidence_zh": "小貓在左小狗在樹右",
         "evidence_ivs": "小貓在左小狗在樹右",
+        "evidence_en": "Kitty on left, Puppy right of Tree",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -272,6 +298,7 @@
             "block_id": "tr",
             "label_zh": "小樹",
             "label_ivs": "小樹",
+            "label_en": "Tree",
             "row": 0,
             "col": 1,
             "icon_item_id": "park",
@@ -283,6 +310,7 @@
             "block_id": "ct",
             "label_zh": "小貓",
             "label_ivs": "小貓",
+            "label_en": "Kitty",
             "icon_item_id": "cat",
             "color": null
           },
@@ -290,6 +318,7 @@
             "block_id": "dg",
             "label_zh": "小狗",
             "label_ivs": "小狗",
+            "label_en": "Puppy",
             "icon_item_id": "dog",
             "color": null
           }
@@ -332,12 +361,19 @@
           "老鷹飛在公園上",
           "熊貓坐在公園左"
         ],
+        "story_lines_en": [
+          "Eagle flies above Park",
+          "Panda sits to the left of Park"
+        ],
         "question_zh": "擺好老鷹和熊貓！",
         "question_ivs": "擺好老鷹和熊貓！",
+        "question_en": "Place Eagle and Panda!",
         "scene_item_id": null,
         "clue_label_zh": "分別從公園往上看和往左看",
+        "clue_label_en": "Look above Park and left of Park",
         "evidence_zh": "上老鷹左熊貓",
         "evidence_ivs": "上老鷹左熊貓",
+        "evidence_en": "Eagle above, Panda on the left",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -377,6 +413,7 @@
             "block_id": "pk",
             "label_zh": "公園",
             "label_ivs": "公園",
+            "label_en": "Park",
             "row": 1,
             "col": 1,
             "icon_item_id": "park",
@@ -388,6 +425,7 @@
             "block_id": "eg",
             "label_zh": "老鷹",
             "label_ivs": "老鷹",
+            "label_en": "Eagle",
             "icon_item_id": "eagle",
             "color": null
           },
@@ -395,6 +433,7 @@
             "block_id": "pd",
             "label_zh": "熊貓",
             "label_ivs": "熊貓",
+            "label_en": "Panda",
             "icon_item_id": "panda",
             "color": null
           }
@@ -437,12 +476,19 @@
           "書本放檯燈左邊",
           "筆記放書本下面"
         ],
+        "story_lines_en": [
+          "Book goes to the left of Lamp",
+          "Notebook goes below Book"
+        ],
         "question_zh": "整理好兩本書籍！",
         "question_ivs": "整理好兩本書籍！",
+        "question_en": "Arrange the two books!",
         "scene_item_id": null,
         "clue_label_zh": "先找檯燈左邊放書本",
+        "clue_label_en": "Find Lamp's left side for Book first",
         "evidence_zh": "左書本左下筆記本",
         "evidence_ivs": "左書本左下筆記本",
+        "evidence_en": "Book left, Notebook below Book",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -482,6 +528,7 @@
             "block_id": "lp",
             "label_zh": "檯燈",
             "label_ivs": "檯燈",
+            "label_en": "Lamp",
             "row": 0,
             "col": 2,
             "icon_item_id": "lamp",
@@ -493,6 +540,7 @@
             "block_id": "bk",
             "label_zh": "書本",
             "label_ivs": "書本",
+            "label_en": "Book",
             "icon_item_id": "book",
             "color": null
           },
@@ -500,6 +548,7 @@
             "block_id": "nb",
             "label_zh": "筆記本",
             "label_ivs": "筆記本",
+            "label_en": "Notebook",
             "icon_item_id": "notebook",
             "color": null
           }
@@ -542,12 +591,19 @@
           "企鵝站北極熊右",
           "馴鹿站北極熊下"
         ],
+        "story_lines_en": [
+          "Penguin stands right of Polar Bear",
+          "Reindeer stands below Polar Bear"
+        ],
         "question_zh": "排好雪地小動物！",
         "question_ivs": "排好雪地小動物！",
+        "question_en": "Place the snowy animals!",
         "scene_item_id": null,
         "clue_label_zh": "以北極熊為起點找右邊和下方",
+        "clue_label_en": "Start from Polar Bear, look right and below",
         "evidence_zh": "右邊企鵝下面馴鹿",
         "evidence_ivs": "右邊企鵝下面馴鹿",
+        "evidence_en": "Penguin on the right, Reindeer below",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -587,6 +643,7 @@
             "block_id": "pb",
             "label_zh": "北極熊",
             "label_ivs": "北極熊",
+            "label_en": "Polar Bear",
             "row": 0,
             "col": 1,
             "icon_item_id": "polar_bear",
@@ -598,6 +655,7 @@
             "block_id": "pg",
             "label_zh": "企鵝",
             "label_ivs": "企鵝",
+            "label_en": "Penguin",
             "icon_item_id": "penguin",
             "color": null
           },
@@ -605,6 +663,7 @@
             "block_id": "rd",
             "label_zh": "馴鹿",
             "label_ivs": "馴鹿",
+            "label_en": "Reindeer",
             "icon_item_id": "reindeer",
             "color": null
           }

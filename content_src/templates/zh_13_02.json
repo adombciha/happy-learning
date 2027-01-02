@@ -27,12 +27,19 @@
           "九大於五比個讚",
           "九小於五就握拳"
         ],
+        "story_lines_en": [
+          "If 9 > 5, give a thumbs up",
+          "If 9 < 5, make a fist"
+        ],
         "question_zh": "請比較九和五！",
         "question_ivs": "請比較九和五！",
+        "question_en": "Please compare 9 and 5!",
         "scene_item_id": "star",
         "clue_label_zh": "先想想九是不是比五大",
+        "clue_label_en": "Think: is 9 greater than 5?",
         "evidence_zh": "九比五大，比個讚",
         "evidence_ivs": "九比五大，比個讚",
+        "evidence_en": "9 > 5, so give a thumbs up",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -78,24 +85,28 @@
             "action_code": "thumb_up",
             "label_zh": "比個讚",
             "label_ivs": "比個讚",
+            "label_en": "Thumbs up",
             "icon_glyph": "👍"
           },
           {
             "action_code": "closed_fist",
             "label_zh": "握拳頭",
             "label_ivs": "握拳頭",
+            "label_en": "Make a fist",
             "icon_glyph": "✊"
           },
           {
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "victory",
             "label_zh": "比勝利",
             "label_ivs": "比勝利",
+            "label_en": "Peace sign",
             "icon_glyph": "✌️"
           }
         ]
@@ -123,12 +134,19 @@
           "九大於五比個讚",
           "三大於八就握拳"
         ],
+        "story_lines_en": [
+          "If 9 > 5, give a thumbs up",
+          "If 3 > 8, make a fist"
+        ],
         "question_zh": "三有沒有比八大？",
         "question_ivs": "三有沒有比八大？",
+        "question_en": "Is 3 greater than 8?",
         "scene_item_id": "heart",
         "clue_label_zh": "三比八小，所以選另一個",
+        "clue_label_en": "3 is less than 8, so pick the other sign",
         "evidence_zh": "三小於八，握緊拳頭",
         "evidence_ivs": "三小於八，握緊拳頭",
+        "evidence_en": "3 is less than 8 — make a fist",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -174,24 +192,28 @@
             "action_code": "closed_fist",
             "label_zh": "握拳頭",
             "label_ivs": "握拳頭",
+            "label_en": "Make a fist",
             "icon_glyph": "✊"
           },
           {
             "action_code": "thumb_up",
             "label_zh": "比個讚",
             "label_ivs": "比個讚",
+            "label_en": "Thumbs up",
             "icon_glyph": "👍"
           },
           {
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "point_up",
             "label_zh": "指上面",
             "label_ivs": "指上面",
+            "label_en": "Point up",
             "icon_glyph": "☝️"
           }
         ]
@@ -219,12 +241,19 @@
           "紅燈舉掌停下來",
           "綠燈比勝利前進"
         ],
+        "story_lines_en": [
+          "Red light: hold up palm to stop",
+          "Green light: peace sign to go"
+        ],
         "question_zh": "斑馬線亮起紅燈",
         "question_ivs": "斑馬線亮起紅燈",
+        "question_en": "The crosswalk light turns red",
         "scene_item_id": "bus",
         "clue_label_zh": "紅燈代表不能過馬路",
+        "clue_label_en": "Red light means do not cross yet",
         "evidence_zh": "紅燈張開手掌停下",
         "evidence_ivs": "紅燈張開手掌停下",
+        "evidence_en": "Red light — open palm to stop",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -270,24 +299,28 @@
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "victory",
             "label_zh": "比勝利",
             "label_ivs": "比勝利",
+            "label_en": "Peace sign",
             "icon_glyph": "✌️"
           },
           {
             "action_code": "thumb_up",
             "label_zh": "比個讚",
             "label_ivs": "比個讚",
+            "label_en": "Thumbs up",
             "icon_glyph": "👍"
           },
           {
             "action_code": "point_up",
             "label_zh": "指上面",
             "label_ivs": "指上面",
+            "label_en": "Point up",
             "icon_glyph": "☝️"
           }
         ]
@@ -315,12 +348,19 @@
           "紅燈舉掌停下來",
           "綠燈比勝利前進"
         ],
+        "story_lines_en": [
+          "Red light: hold up palm to stop",
+          "Green light: peace sign to go"
+        ],
         "question_zh": "斑馬線亮起綠燈",
         "question_ivs": "斑馬線亮起綠燈",
+        "question_en": "The crosswalk light turns green",
         "scene_item_id": "park",
         "clue_label_zh": "看清題目說的是綠燈",
+        "clue_label_en": "Notice the prompt says green light",
         "evidence_zh": "綠燈比勝利前進",
         "evidence_ivs": "綠燈比勝利前進",
+        "evidence_en": "Green light — peace sign to go",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -366,24 +406,28 @@
             "action_code": "victory",
             "label_zh": "比勝利",
             "label_ivs": "比勝利",
+            "label_en": "Peace sign",
             "icon_glyph": "✌️"
           },
           {
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "closed_fist",
             "label_zh": "握拳頭",
             "label_ivs": "握拳頭",
+            "label_en": "Make a fist",
             "icon_glyph": "✊"
           },
           {
             "action_code": "thumb_up",
             "label_zh": "比個讚",
             "label_ivs": "比個讚",
+            "label_en": "Thumbs up",
             "icon_glyph": "👍"
           }
         ]
@@ -411,12 +455,19 @@
           "天上的指向上面",
           "水裡的張開手掌"
         ],
+        "story_lines_en": [
+          "If it goes in the sky, point up",
+          "If it goes on water, open your palm"
+        ],
         "question_zh": "題目說的是飛機",
         "question_ivs": "題目說的是飛機",
+        "question_en": "The prompt says: Airplane",
         "scene_item_id": "plane",
         "clue_label_zh": "飛機飛在天空還是水裡？",
+        "clue_label_en": "Do airplanes fly in the sky or swim?",
         "evidence_zh": "飛機在天上，指上面",
         "evidence_ivs": "飛機在天上，指上面",
+        "evidence_en": "Airplane flies in the sky — point up",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -462,24 +513,28 @@
             "action_code": "point_up",
             "label_zh": "指上面",
             "label_ivs": "指上面",
+            "label_en": "Point up",
             "icon_glyph": "☝️"
           },
           {
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "closed_fist",
             "label_zh": "握拳頭",
             "label_ivs": "握拳頭",
+            "label_en": "Make a fist",
             "icon_glyph": "✊"
           },
           {
             "action_code": "victory",
             "label_zh": "比勝利",
             "label_ivs": "比勝利",
+            "label_en": "Peace sign",
             "icon_glyph": "✌️"
           }
         ]
@@ -507,12 +562,19 @@
           "天上的指向上面",
           "水裡的張開手掌"
         ],
+        "story_lines_en": [
+          "If it goes in the sky, point up",
+          "If it goes on water, open your palm"
+        ],
         "question_zh": "題目說的是小船",
         "question_ivs": "題目說的是小船",
+        "question_en": "The prompt says: Boat",
         "scene_item_id": "boat",
         "clue_label_zh": "小船在水面上滑行",
+        "clue_label_en": "A boat glides on the water",
         "evidence_zh": "小船在水裡，張開手",
         "evidence_ivs": "小船在水裡，張開手",
+        "evidence_en": "Boat is on water — open palm",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -558,24 +620,28 @@
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "point_up",
             "label_zh": "指上面",
             "label_ivs": "指上面",
+            "label_en": "Point up",
             "icon_glyph": "☝️"
           },
           {
             "action_code": "thumb_up",
             "label_zh": "比個讚",
             "label_ivs": "比個讚",
+            "label_en": "Thumbs up",
             "icon_glyph": "👍"
           },
           {
             "action_code": "closed_fist",
             "label_zh": "握拳頭",
             "label_ivs": "握拳頭",
+            "label_en": "Make a fist",
             "icon_glyph": "✊"
           }
         ]

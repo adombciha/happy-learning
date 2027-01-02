@@ -2012,10 +2012,10 @@ svg.mq-paper-doll-svg {
 }
 
 .mq-mission-bar {
-  padding: 10px 16px;
+  padding: 8px 14px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
   background: var(--bg-card);
 }
 
@@ -2388,9 +2388,9 @@ svg.mq-paper-doll-svg {
 .mq-stage-map-top-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 12px;
   align-items: stretch;
-  margin-bottom: 14px;
+  margin-bottom: 8px;
 }
 
 .mq-stage-map-top-row .mq-mission-bar {
@@ -2399,7 +2399,7 @@ svg.mq-paper-doll-svg {
 }
 
 .mq-stage-map-mini-slot {
-  flex: 0 1 280px;
+  flex: 0 1 220px;
   display: flex;
 }
 
@@ -2409,15 +2409,16 @@ svg.mq-paper-doll-svg {
   border: 3px solid var(--border-warm);
   border-radius: var(--radius-md);
   box-shadow: 0 4px 0 var(--border-shadow);
-  padding: 10px;
+  padding: 6px 8px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
 }
 
 .mq-sb-mini-svg-wrap {
   width: 100%;
   aspect-ratio: 16 / 10;
+  max-height: 106px;
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 2px solid var(--border-warm);
@@ -2446,5 +2447,54 @@ svg.mq-paper-doll-svg {
   .mq-sb-slot-btn {
     min-width: 84px;
     padding: 6px 8px;
+  }
+}
+
+/* Compact vertical layout on short laptop/tablet viewports (1280x800, 1024x768)
+ * preserving >= 64px pure-tap targets while preventing Stage Map vertical scroll. */
+@media (max-height: 820px) {
+  .mq-app-shell {
+    padding: 6px 12px;
+    gap: 6px;
+  }
+
+  .mq-topbar {
+    padding: 4px 12px;
+  }
+
+  .mq-stage-map-top-row {
+    margin-bottom: 4px;
+    gap: 10px;
+  }
+
+  .mq-stage-map-mini-slot {
+    flex: 0 1 190px;
+  }
+
+  .mq-sb-mini-svg-wrap {
+    max-height: 76px;
+  }
+
+  .mq-mission-bar {
+    padding: 6px 12px;
+    gap: 4px;
+  }
+
+  .mq-mission-chip {
+    padding: 4px 10px;
+  }
+
+  .mq-stage-map-card {
+    padding: 6px 12px;
+  }
+
+  .mq-chapter-tabs {
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+
+  .mq-stage-card {
+    padding: 6px 8px;
+    gap: 4px;
   }
 }

@@ -3,6 +3,13 @@
  */
 
 import { worldAssetUrl } from "../asset_urls.js";
+import {
+  getLanguageMeta,
+  getVoiceMeta,
+  pickCueText,
+  pickLocalized,
+  t,
+} from "../i18n.js";
 import { formatVerticalZhHtml } from "./story_panels.js";
 
 function esc(str) {
@@ -19,7 +26,6 @@ function worldImg(path, sha8) {
 
 const PARTNER_THEMES = {
   eco_green: {
-    badge: "環保綠貓 · 小小回收行動",
     pillBg: "#DDF5E4",
     pillBorder: "#3B9150",
     boxBg: "#F2FBF5",
@@ -28,7 +34,6 @@ const PARTNER_THEMES = {
     btnClass: "mq-btn-green",
   },
   builder_yellow: {
-    badge: "建築黃貓 · 輕聲細語守則",
     pillBg: "#FFF3CF",
     pillBorder: "#C9981B",
     boxBg: "#FFF9E6",
@@ -37,7 +42,6 @@ const PARTNER_THEMES = {
     btnClass: "mq-btn-gold",
   },
   sky_pink: {
-    badge: "氣象粉貓 · 自我保護守則",
     pillBg: "#FFE6EE",
     pillBorder: "#C7526E",
     boxBg: "#FFF4F7",
@@ -46,7 +50,6 @@ const PARTNER_THEMES = {
     btnClass: "mq-btn-primary",
   },
   patrol_blue: {
-    badge: "偵探藍貓 · 排隊與過馬路",
     pillBg: "#E3F1FF",
     pillBorder: "#2C6CB5",
     boxBg: "#F2F8FF",
@@ -55,7 +58,6 @@ const PARTNER_THEMES = {
     btnClass: "mq-btn-blue",
   },
   red_panda: {
-    badge: "小貓熊 · 溫暖守護夥伴",
     pillBg: "#FDECE6",
     pillBorder: "#B84727",
     boxBg: "#FFF5F1",
@@ -91,13 +93,16 @@ export function renderEcoComic(
 ) {
   if (!containerEl) return;
 
+  const langMeta = getLanguageMeta();
+  const voiceMeta = getVoiceMeta();
+  const hideZhHints = Boolean(langMeta.hide_zh_hints);
+  const showEnSubtitle = Boolean(langMeta.show_en_subtitle);
+  const allowZhBtn = voiceMeta.secondary_trigger !== "none" || zhSpeechMode !== "off";
+
   const payload = variant.payload || {};
   const questionCue = payload.question_cue || {};
-  const qEn = questionCue.transcript?.en || "What should we do next?";
-  const qZh =
-    questionCue.transcript?.zh_tw?.ivs ||
-    questionCue.transcript?.zh_tw?.plain ||
-    "想一想該怎麼做呢？";
+  const qEn = questionCue.transcript?.en || "";
+  const qPrimary = pickCueText(questionCue) || t("encounter.eco_comic.default_question");
   const options = payload.options || [];
   const sha8 = worldManifest.world_assets_sha8 || "";
   const isDisabled = Boolean(inputsDisabled);
@@ -110,8 +115,34 @@ export function renderEcoComic(
     (payload.accent_style && ACCENT_PRESETS[payload.accent_style]) ||
     PARTNER_THEMES[firstPartnerId] ||
     PARTNER_THEMES.eco_green;
-  const badgeText = payload.theme_badge || baseTheme.badge;
+  const themeKey = Object.prototype.hasOwnProperty.call(PARTNER_THEMES, firstPartnerId)
+    ? firstPartnerId
+    : "eco_green";
+  const badgeText =
+    pickLocalized(payload, "theme_badge") ||
+    t(`encounter.eco_comic.partner_themes.${themeKey}`);
   const defaultOptIcon = `characters/${firstPartnerId}.svg`;
+
+  const questionHtml = hideZhHints
+    ? `
+      <div
+        class="${subtitleLit ? "zh-subtitle-lit" : "zh-subtitle-dim"}"
+        data-testid="eco-question-en"
+        style="font-size:1.3rem;font-weight:800;color:${esc(baseTheme.textColor)};background:${esc(baseTheme.boxBg)};border:2px solid ${esc(baseTheme.boxBorder)};padding:14px 20px;border-radius:14px;text-align:center;"
+      >${esc(qPrimary)}</div>
+    `
+    : `
+      <div
+        class="mq-eco-zh zh-vertical ${subtitleLit ? "zh-subtitle-lit" : "zh-subtitle-dim"}"
+        data-testid="eco-question-zh"
+        style="background:${esc(baseTheme.boxBg)};border:2px solid ${esc(baseTheme.boxBorder)};"
+      >${formatVerticalZhHtml(qPrimary)}</div>
+      ${
+        showEnSubtitle && qEn
+          ? `<div style="font-size:1.25rem;font-weight:800;color:${esc(baseTheme.textColor)};" data-testid="eco-question-en">${esc(qEn)}</div>`
+          : ""
+      }
+    `;
 
   containerEl.innerHTML = `
     <section class="mq-card mq-lock-section" data-testid="eco-comic">
@@ -119,14 +150,14 @@ export function renderEcoComic(
         <span class="mq-pill" style="background:${esc(baseTheme.pillBg)};border-color:${esc(baseTheme.pillBorder)};" data-testid="eco-theme-badge">${esc(badgeText)}</span>
         <div class="mq-row" style="gap:8px;">
           <button type="button" id="btn-eco-replay" class="mq-btn mq-btn-secondary" style="padding:8px 16px;font-size:0.95rem;">
-            再聽題目 (Space)
+            ${esc(t("encounter.eco_comic.replay_question"))}
           </button>
           ${
-            zhSpeechMode !== "off" &&
+            allowZhBtn &&
             questionCue?.audio?.asset_id &&
             typeof hasZhAudio === "function" &&
             hasZhAudio(questionCue.audio.asset_id)
-              ? `<button type="button" id="btn-eco-zh" class="mq-btn mq-btn-secondary" style="padding:8px 12px;font-size:0.9rem;" data-testid="btn-play-zh-audio">🔊 聽中文</button>`
+              ? `<button type="button" id="btn-eco-zh" class="mq-btn mq-btn-secondary" style="padding:8px 12px;font-size:0.9rem;" data-testid="btn-play-zh-audio">${esc(t("common.play_zh_audio"))}</button>`
               : ""
           }
         </div>
@@ -139,20 +170,14 @@ export function renderEcoComic(
       }
 
       <div style="display:flex;align-items:center;justify-content:center;gap:18px;padding:10px;">
-        <div
-          class="mq-eco-zh zh-vertical ${subtitleLit ? "zh-subtitle-lit" : "zh-subtitle-dim"}"
-          data-testid="eco-question-zh"
-          style="background:${esc(baseTheme.boxBg)};border:2px solid ${esc(baseTheme.boxBorder)};"
-        >${formatVerticalZhHtml(qZh)}</div>
-        <div style="font-size:1.25rem;font-weight:800;color:${esc(baseTheme.textColor)};">
-          ${esc(qEn)}
-        </div>
+        ${questionHtml}
       </div>
 
       <div class="mq-lock-options">
         ${options
           .map((opt, idx) => {
             const iconPath = opt.icon_item_id ? `items/${opt.icon_item_id}.svg` : defaultOptIcon;
+            const optLabel = pickLocalized(opt, "label") || opt.option_id;
             return `
             <button
               type="button"
@@ -163,7 +188,7 @@ export function renderEcoComic(
               ${isDisabled ? 'disabled aria-disabled="true"' : ""}
             >
               <img src="${esc(worldImg(iconPath, sha8))}" alt="" width="36" height="36" />
-              <span>${esc(opt.label_zh || opt.label_en || opt.option_id)}</span>
+              <span>${esc(optLabel)}</span>
               <span style="font-size:0.8rem;opacity:0.9;">[${idx + 1}]</span>
             </button>
           `;

@@ -151,6 +151,8 @@ def seed_database(
         "telemetry_ttl_days": TELEMETRY_TTL_DAYS,
         "show_zhuyin": True,
         "zh_speech_mode": "off",
+        "ui_language": "zh-TW-bpmf",
+        "voice_locale": "en-US",
     }
 
     with transaction(learning_conn):

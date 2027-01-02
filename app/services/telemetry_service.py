@@ -42,6 +42,19 @@ CHAPTER_TITLES: dict[int, str] = {
     10: "第 10 章・分數與總挑戰",
 }
 
+CHAPTER_TITLES_EN: dict[int, str] = {
+    1: "Chapter 1: Add & Subtract Within 20",
+    2: "Chapter 2: Add & Subtract Within 100",
+    3: "Chapter 3: Times Tables (1-9)",
+    4: "Chapter 4: Clocks & Equal Sharing",
+    5: "Chapter 5: Add & Subtract Within 1,000",
+    6: "Chapter 6: Coins & Making Change",
+    7: "Chapter 7: Length & Centimeters",
+    8: "Chapter 8: Two-Step Multiplication",
+    9: "Chapter 9: Cross-Hour & Remainders",
+    10: "Chapter 10: Fractions & Grand Quest",
+}
+
 _FACE_AUDIT_ALLOWED_KEYS = (
     "decision",
     "top1_cosine",
@@ -171,9 +184,16 @@ def compute_chapter_progress(
         chapter_defs = sorted(pack.curriculum.chapters, key=lambda c: c.chapter_index)
         chapter_indices = [c.chapter_index for c in chapter_defs]
         chapter_titles = {c.chapter_index: c.title_zh for c in chapter_defs}
+        chapter_titles_en = {
+            c.chapter_index: c.title_en or CHAPTER_TITLES_EN.get(c.chapter_index)
+            for c in chapter_defs
+        }
+        chapter_i18n = {c.chapter_index: c.i18n for c in chapter_defs}
     else:
         chapter_indices = list(range(1, 11))
         chapter_titles = dict(CHAPTER_TITLES)
+        chapter_titles_en = dict(CHAPTER_TITLES_EN)
+        chapter_i18n = {}
 
     stages_by_chapter: dict[int, list[StageProgressSummary]] = {
         ch: [] for ch in chapter_indices
@@ -217,10 +237,12 @@ def compute_chapter_progress(
                     stage_id=stage.stage_id,
                     order=stage.order,
                     title_zh=stage.title_zh,
+                    title_en=stage.title_en,
                     status=status,  # type: ignore[arg-type]
                     stars=max(0, min(3, stars)),
                     independent_rate=max(0.0, min(1.0, round(independent_rate, 4))),
                     stage_track=stage.stage_track,
+                    i18n=stage.i18n,
                 )
             )
 
@@ -238,12 +260,14 @@ def compute_chapter_progress(
             ChapterDiagnostics(
                 chapter_index=ch_idx,
                 title_zh=chapter_titles[ch_idx],
+                title_en=chapter_titles_en.get(ch_idx),
                 stages_total=total,
                 stages_cleared=cleared,
                 stars_earned=stars_earned,
                 stars_max=stars_max,
                 mean_independent_rate=mean_rate,
                 stages=ch_stages,
+                i18n=chapter_i18n.get(ch_idx),
             )
         )
     return chapters
@@ -266,8 +290,12 @@ def compute_twin_diagnostics(
     sort_order: int = 0,
     show_zhuyin_override: ZhuyinOverride = "inherit",
     zh_speech_mode_override: ZhSpeechOverride = "inherit",
+    ui_language_override: str = "inherit",
+    voice_locale_override: str = "inherit",
     expression_calibrated_counts: dict[str, int] | None = None,
     stage_titles_by_id: dict[str, str] | None = None,
+    stage_titles_en_by_id: dict[str, str] | None = None,
+    stage_i18n_by_id: dict[str, dict[str, Any]] | None = None,
     daily_missions_summary: ParentDailyMissionSummary | None = None,
 ) -> TwinDiagnostics:
     """Compute per-twin diagnostic metrics cleanly isolated from sibling data."""
@@ -462,13 +490,17 @@ def compute_twin_diagnostics(
         else {k: 0.0 for k in expr_counts}
     )
     titles_map = stage_titles_by_id or {}
+    titles_en_map = stage_titles_en_by_id or {}
+    i18n_map = stage_i18n_by_id or {}
     hotspots = [
         StageExpressionHotspot(
             stage_id=sid,
             title_zh=titles_map.get(sid, sid),
+            title_en=titles_en_map.get(sid),
             puzzled_count=stats["puzzled"],
             discouraged_count=stats["discouraged"],
             total_samples=stats["total"],
+            i18n=i18n_map.get(sid),
         )
         for sid, stats in expr_by_stage.items()
         if (stats["puzzled"] + stats["discouraged"]) > 0
@@ -492,6 +524,8 @@ def compute_twin_diagnostics(
         sort_order=sort_order,
         show_zhuyin_override=show_zhuyin_override,
         zh_speech_mode_override=zh_speech_mode_override,
+        ui_language_override=ui_language_override,
+        voice_locale_override=voice_locale_override,
         lock1_first_attempt_rate=lock1_rate,
         lock2_mean_sec=lock2_mean,
         lock2_median_sec=lock2_median,
@@ -512,11 +546,34 @@ def compute_twin_diagnostics(
     )
 
 
+def _pick_report_stage_title(
+    stage_id: str,
+    *,
+    stage_titles_by_id: dict[str, str] | None,
+    stage_titles_en_by_id: dict[str, str] | None,
+    locale: str | None,
+    prefer_en: bool = False,
+) -> tuple[str | None, str | None, str]:
+    t_zh = (stage_titles_by_id or {}).get(stage_id)
+    t_en = (stage_titles_en_by_id or {}).get(stage_id)
+    if prefer_en:
+        resolved = t_en or t_zh or stage_id
+    elif locale and t_zh and t_en:
+        resolved = f"{t_zh} ({t_en})"
+    else:
+        resolved = t_zh or t_en or stage_id
+    return t_zh, t_en, resolved
+
+
 def export_redacted_report(
     conn: sqlite3.Connection,
     *,
     export_format: str = "json",
     now_ts: int | None = None,
+    stage_titles_by_id: dict[str, str] | None = None,
+    stage_titles_en_by_id: dict[str, str] | None = None,
+    locale: str | None = None,
+    prefer_en: bool = False,
 ) -> tuple[str, str]:
     """Export redacted learning report (JSON or CSV), excluding secrets and biometric vectors."""
     now = int(now_ts if now_ts is not None else time.time())
@@ -534,13 +591,27 @@ def export_redacted_report(
         for r in conn.execute("SELECT * FROM profiles ORDER BY profile_id ASC;").fetchall()
     ]
 
-    stage_progress = [
-        dict(r)
-        for r in conn.execute(
-            "SELECT profile_id, stage_id, status, stars, independent_rate, cleared_at, updated_at "
-            "FROM stage_progress ORDER BY profile_id ASC, stage_id ASC;"
-        ).fetchall()
-    ]
+    stage_progress: list[dict[str, Any]] = []
+    for r in conn.execute(
+        "SELECT profile_id, stage_id, status, stars, independent_rate, cleared_at, updated_at "
+        "FROM stage_progress ORDER BY profile_id ASC, stage_id ASC;"
+    ).fetchall():
+        entry = dict(r)
+        sid = str(entry["stage_id"])
+        t_zh, t_en, resolved = _pick_report_stage_title(
+            sid,
+            stage_titles_by_id=stage_titles_by_id,
+            stage_titles_en_by_id=stage_titles_en_by_id,
+            locale=locale,
+            prefer_en=prefer_en,
+        )
+        if t_zh is not None:
+            entry["title_zh"] = t_zh
+        if t_en is not None:
+            entry["title_en"] = t_en
+        if t_zh is not None or t_en is not None:
+            entry["stage_title"] = resolved
+        stage_progress.append(entry)
 
     daily_ledger = [
         dict(r)
@@ -577,7 +648,7 @@ def export_redacted_report(
         ).fetchall()
     }
 
-    report = {
+    report: dict[str, Any] = {
         "exported_at": now,
         "redacted": True,
         "profiles": profiles,
@@ -586,6 +657,8 @@ def export_redacted_report(
         "parent_settings": settings_rows,
         "telemetry_events": telemetry_rows,
     }
+    if locale:
+        report["locale"] = locale
 
     if export_format == "csv":
         buf = io.StringIO()
@@ -602,6 +675,9 @@ def export_redacted_report(
             ]
         )
         for sp in stage_progress:
+            detail_title = ""
+            if "stage_title" in sp:
+                detail_title = str(sp["stage_title"])
             writer.writerow(
                 [
                     "stage_progress",
@@ -610,7 +686,7 @@ def export_redacted_report(
                     sp["status"],
                     sp["stars"],
                     sp["independent_rate"],
-                    "",
+                    detail_title,
                 ]
             )
         for dl in daily_ledger:

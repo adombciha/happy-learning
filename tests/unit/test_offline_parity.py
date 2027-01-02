@@ -15,10 +15,18 @@ from app.db.seed import seed_database
 from app.schemas import (
     EncounterAttemptRequest,
     OutfitSaveRequest,
+    ProfileCreateRequest,
+    ProfileUpdateRequest,
     SecretBasePlacedItem,
     SecretBaseUpdateRequest,
 )
-from app.services import encounter_service, puzzle_engine, reward_service
+from app.services import (
+    encounter_service,
+    profile_service,
+    puzzle_engine,
+    reward_service,
+    telemetry_service,
+)
 from app.services.content_loader import ContentLoader
 from app.services.quota_service import enter_gear_locker
 
@@ -2352,6 +2360,282 @@ def test_encounter_escalation_chinese_modes_and_loop_rescue_telemetry_parity(
             ).fetchall()
         ]
         assert js_out["loopTel"] == py_loop_rows and len(py_loop_rows) >= 1
+    finally:
+        conn.close()
+        bio.close()
+
+
+def test_dual_axis_display_prefs_and_rewards_copy_parity(tmp_path: Path) -> None:
+    """Verify Python profile_service/reward_service vs JS OfflineApiClient dual-axis i18n parity."""
+    settings, loader = _build_all9_pack_and_world(tmp_path)
+    pack_dir = tmp_path / "content_packs" / "v1.0.0"
+    cg_path = pack_dir / "curriculum_graph.json"
+    cg = json.loads(cg_path.read_text(encoding="utf-8"))
+    cg["chapters"][0]["title_en"] = "Chapter 1: Parity Test"
+    for stg in cg["stages"]:
+        stg["title_en"] = f"EN:{stg['stage_id']}"
+    cg_path.write_text(json.dumps(cg, ensure_ascii=False), encoding="utf-8")
+    manifest_path = pack_dir / "manifest.json"
+    pack_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    pack_manifest["files_sha256"]["curriculum_graph.json"] = _sha256_bytes(cg_path.read_bytes())
+    manifest_path.write_text(json.dumps(pack_manifest), encoding="utf-8")
+    loader = ContentLoader(settings)
+    loader.reload()
+
+    conn, bio = init_databases(settings)
+    now = 1_800_000_000
+    try:
+        seed_database(conn, settings, now_ts=now)
+
+        # 1. Global settings: en-US + cmn-TW (independent cross-combination)
+        conn.execute(
+            "INSERT OR REPLACE INTO parent_settings (key, value_json) "
+            "VALUES ('ui_language', '\"en-US\"'), ('show_zhuyin', 'false'), "
+            "('voice_locale', '\"cmn-TW\"'), ('zh_speech_mode', '\"off\"');"
+        )
+        conn.commit()
+
+        twin_a_row = conn.execute(
+            "SELECT * FROM profiles WHERE profile_id = 'twin_a';"
+        ).fetchone()
+        py_prefs_inherit = profile_service.resolve_effective_display_prefs(conn, twin_a_row)
+
+        # 2. Explicit new-axis profile creation (must NOT be clobbered by default 'inherit')
+        py_created_en = profile_service.create_profile(
+            conn,
+            ProfileCreateRequest(
+                display_name="Kid En",
+                partner_id="patrol_blue",
+                profile_id="kid_en",
+                ui_language_override="zh-TW",
+                voice_locale_override="en-US+cmn-TW-tap",
+            ),
+            valid_partner_ids={"patrol_blue", "captain_milo"},
+            now_ts=now,
+        ).model_dump()
+        kid_en_row = conn.execute(
+            "SELECT * FROM profiles WHERE profile_id = 'kid_en';"
+        ).fetchone()
+        py_prefs_kid_en = profile_service.resolve_effective_display_prefs(conn, kid_en_row)
+
+        # 3. Legacy-only update mirroring on twin_b
+        py_updated_legacy = profile_service.update_profile(
+            conn,
+            "twin_b",
+            ProfileUpdateRequest(
+                show_zhuyin_override="off",
+                zh_speech_mode_override="auto",
+            ),
+            valid_partner_ids={"patrol_blue", "captain_milo", "fire_red"},
+        ).model_dump()
+        twin_b_row = conn.execute(
+            "SELECT * FROM profiles WHERE profile_id = 'twin_b';"
+        ).fetchone()
+        py_prefs_legacy = profile_service.resolve_effective_display_prefs(conn, twin_b_row)
+
+        # 4. Update kid_en via new-axis only (must mirror legacy fields cleanly)
+        py_updated_new = profile_service.update_profile(
+            conn,
+            "kid_en",
+            ProfileUpdateRequest(
+                ui_language_override="en-US",
+                voice_locale_override="off",
+            ),
+            valid_partner_ids={"patrol_blue", "captain_milo"},
+        ).model_dump()
+        kid_en_after = conn.execute(
+            "SELECT * FROM profiles WHERE profile_id = 'kid_en';"
+        ).fetchone()
+        py_prefs_kid_en_after = profile_service.resolve_effective_display_prefs(
+            conn, kid_en_after
+        )
+
+        py_chapters = [
+            c.model_dump()
+            for c in telemetry_service.compute_chapter_progress(conn, loader.active_pack, "twin_a")
+        ]
+        py_missions = reward_service.build_parent_mission_summary(
+            conn, loader, "twin_a", now_ts=now
+        ).model_dump()
+
+        offline_client_url = (OFFLINE_DIR / "offline_api_client.js").as_uri()
+        storage_url = (OFFLINE_DIR / "storage_idb.js").as_uri()
+        pack_store_url = (OFFLINE_DIR / "pack_store.js").as_uri()
+        locales_index = json.loads(
+            (REPO_ROOT / "web" / "locales" / "index.json").read_text(encoding="utf-8")
+        )
+        world_dir = tmp_path / "world_registry"
+        wm_obj = {
+            "world_assets_sha8": "12345678",
+            "hq_name": "喵喵樹屋基地",
+            "hq_name_en": "Cat Tree HQ",
+            "characters": json.loads((world_dir / "characters.json").read_text(encoding="utf-8")),
+            "avatar_parts": json.loads(
+                (world_dir / "avatar_parts.json").read_text(encoding="utf-8")
+            ),
+            "rewards_copy": reward_service.DEFAULT_REWARDS_COPY,
+        }
+
+        audio_json = json.loads((pack_dir / "audio_manifest.json").read_text(encoding="utf-8"))
+        rule_cat_json = json.loads(
+            (pack_dir / "rule_feedback_catalog.json").read_text(encoding="utf-8")
+        )
+        cg_json = json.loads(cg_path.read_text(encoding="utf-8"))
+
+        js_out = _run_node_json(
+            f"""
+            import assert from "node:assert/strict";
+            import {{ OfflineApiClient }} from {json.dumps(offline_client_url)};
+            import {{ OfflineStorage }} from {json.dumps(storage_url)};
+            import {{ PackStore }} from {json.dumps(pack_store_url)};
+
+            const curriculumObj = {json.dumps(cg_json)};
+            const audioObj = {json.dumps(audio_json)};
+            const ruleCatObj = {json.dumps(rule_cat_json)};
+            const worldObj = {json.dumps(wm_obj)};
+            const localesIndex = {json.dumps(locales_index)};
+
+            const fetchFn = async (rawUrl) => {{
+              const s = String(rawUrl);
+              const ok = (data) => ({{ ok: true, status: 200, async json() {{ return data; }} }});
+              if (s.includes("locales/index.json")) return ok(localesIndex);
+              if (s.includes("curriculum_graph.json")) return ok(curriculumObj);
+              if (s.includes("audio_manifest.json")) return ok(audioObj);
+              if (s.includes("rule_feedback_catalog.json")) return ok(ruleCatObj);
+              if (s.includes("world_manifest.json")) return ok(worldObj);
+              return {{ ok: false, status: 404, async json() {{ return {{}}; }} }};
+            }};
+
+            const storage = new OfflineStorage({{ inMemory: true, mode: "full" }});
+            await storage.open();
+            await storage.put("profiles", {{
+              profile_id: "twin_a", display_name: "哥哥", partner_id: "patrol_blue",
+              theme_color: "#3B82F6", is_active: 1, sort_order: 0,
+              unlocked_parts: [], equipped_parts: {{}},
+            }});
+            await storage.put("profiles", {{
+              profile_id: "twin_b", display_name: "弟弟", partner_id: "fire_red",
+              theme_color: "#EF4444", is_active: 1, sort_order: 1,
+              unlocked_parts: [], equipped_parts: {{}},
+            }});
+
+            const packStore = new PackStore({{ config: {{ assetBase: "." }}, fetchFn }});
+            await packStore.loadBootstrap();
+
+            const client = new OfflineApiClient(
+              {{ mode: "full", assetBase: ".", packVersion: "v1.0.0" }},
+              {{ storage, packStore, fetchFn, sessionStorage: null, nowFn: () => {now} }}
+            );
+            await client.setupInitialPin("2468");
+
+            await client.updateParentSettings({{
+              ui_language: "en-US",
+              voice_locale: "cmn-TW",
+            }});
+
+            const localesPayload = await client.getLocales();
+            assert.equal(localesPayload.active_global_language, "en-US");
+            assert.equal(localesPayload.active_global_voice, "cmn-TW");
+
+            const twinAProf = await storage.get("profiles", "twin_a");
+            const prefsInherit = await client._resolveDisplayPrefs(twinAProf);
+
+            const createdEn = await client.createParentProfile({{
+              display_name: "Kid En",
+              partner_id: "patrol_blue",
+              profile_id: "kid_en",
+              ui_language_override: "zh-TW",
+              voice_locale_override: "en-US+cmn-TW-tap",
+              show_zhuyin_override: "inherit",
+              zh_speech_mode_override: "inherit",
+            }});
+            const kidEnProf = await storage.get("profiles", "kid_en");
+            const prefsKidEn = await client._resolveDisplayPrefs(kidEnProf);
+
+            const updatedLegacy = await client.updateParentProfile("twin_b", {{
+              show_zhuyin_override: "off",
+              zh_speech_mode_override: "auto",
+            }});
+            const twinBProf = await storage.get("profiles", "twin_b");
+            const prefsLegacy = await client._resolveDisplayPrefs(twinBProf);
+
+            const updatedNew = await client.updateParentProfile("kid_en", {{
+              ui_language_override: "en-US",
+              voice_locale_override: "off",
+            }});
+            const kidEnAfter = await storage.get("profiles", "kid_en");
+            const prefsKidEnAfter = await client._resolveDisplayPrefs(kidEnAfter);
+
+            const overview = await client.getParentOverview();
+            const twinADiag = overview.twins.find((t) => t.profile_id === "twin_a");
+            const sessA = await client.startSession("twin_a", "fallback_tap");
+            const reportJson = JSON.parse((await client.exportReportData("json")).content);
+            const reportCsv = (await client.exportReportData("csv")).content;
+
+            console.log(JSON.stringify({{
+              prefsInherit,
+              createdEn,
+              prefsKidEn,
+              updatedLegacy,
+              prefsLegacy,
+              updatedNew,
+              prefsKidEnAfter,
+              chapters: twinADiag.chapter_progress,
+              missions: twinADiag.daily_missions_summary,
+              rewardsCopy: overview.rewards_copy,
+              sessDisplayPrefs: sessA.display_prefs,
+              sessChapterTitleEn: sessA.stage_manifest.chapters[0].title_en,
+              sessStageTitleEn: sessA.stage_manifest.stages[0].title_en,
+              reportLocale: reportJson.locale,
+              reportCsvHasHeader: reportCsv.startsWith("record_type,profile_id"),
+            }}));
+            """
+        )
+
+        assert js_out["prefsInherit"] == py_prefs_inherit
+        assert (
+            js_out["createdEn"]["ui_language_override"]
+            == py_created_en["ui_language_override"]
+        )
+        assert (
+            js_out["createdEn"]["voice_locale_override"]
+            == py_created_en["voice_locale_override"]
+        )
+        assert (
+            js_out["createdEn"]["show_zhuyin_override"]
+            == py_created_en["show_zhuyin_override"]
+        )
+        assert (
+            js_out["createdEn"]["zh_speech_mode_override"]
+            == py_created_en["zh_speech_mode_override"]
+        )
+        assert js_out["prefsKidEn"] == py_prefs_kid_en
+        assert (
+            js_out["updatedLegacy"]["ui_language_override"]
+            == py_updated_legacy["ui_language_override"]
+        )
+        assert (
+            js_out["updatedLegacy"]["voice_locale_override"]
+            == py_updated_legacy["voice_locale_override"]
+        )
+        assert js_out["prefsLegacy"] == py_prefs_legacy
+        assert (
+            js_out["updatedNew"]["ui_language_override"]
+            == py_updated_new["ui_language_override"]
+        )
+        assert (
+            js_out["updatedNew"]["voice_locale_override"]
+            == py_updated_new["voice_locale_override"]
+        )
+        assert js_out["prefsKidEnAfter"] == py_prefs_kid_en_after
+        assert js_out["chapters"] == py_chapters
+        assert js_out["missions"] == py_missions
+        assert js_out["rewardsCopy"] == reward_service.DEFAULT_REWARDS_COPY
+        assert js_out["sessDisplayPrefs"] == py_prefs_inherit
+        assert js_out["sessChapterTitleEn"] == "Chapter 1: Parity Test"
+        assert js_out["sessStageTitleEn"].startswith("EN:")
+        assert js_out["reportLocale"] == "en-US"
+        assert js_out["reportCsvHasHeader"] is True
     finally:
         conn.close()
         bio.close()

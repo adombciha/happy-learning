@@ -109,6 +109,10 @@ export class ApiClient {
   }
 
   // ---- Health & Auth ----
+  getLocales() {
+    return this._fetchJson("/api/v1/locales", { method: "GET" }, { retries: 1 });
+  }
+
   getHealth() {
     return this._fetchJson("/healthz", { method: "GET" }, { retries: 1 });
   }

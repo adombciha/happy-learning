@@ -27,12 +27,19 @@
           "老鷹飛在公園上",
           "台灣黑熊站左邊"
         ],
+        "story_lines_en": [
+          "Eagle flies above Park",
+          "Black Bear stands on the left"
+        ],
         "question_zh": "擺好兩隻山林動物",
         "question_ivs": "擺好兩隻山林動物",
+        "question_en": "Place the two forest animals!",
         "scene_item_id": null,
         "clue_label_zh": "老鷹在天上，黑熊在地上左",
+        "clue_label_en": "Eagle up high, Black Bear on the left",
         "evidence_zh": "上老鷹左台灣黑熊",
         "evidence_ivs": "上老鷹左台灣黑熊",
+        "evidence_en": "Eagle above, Black Bear on the left",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -72,6 +79,7 @@
             "block_id": "pk",
             "label_zh": "森林",
             "label_ivs": "森林",
+            "label_en": "Forest",
             "row": 1,
             "col": 1,
             "icon_item_id": "park",
@@ -83,6 +91,7 @@
             "block_id": "eg",
             "label_zh": "老鷹",
             "label_ivs": "老鷹",
+            "label_en": "Eagle",
             "icon_item_id": "eagle",
             "color": null
           },
@@ -90,6 +99,7 @@
             "block_id": "tb",
             "label_zh": "台灣黑熊",
             "label_ivs": "台灣黑熊",
+            "label_en": "Black Bear",
             "icon_item_id": "taiwan_black_bear",
             "color": null
           }
@@ -132,12 +142,19 @@
           "企鵝別放北極熊左",
           "放右邊，馴鹿放下"
         ],
+        "story_lines_en": [
+          "Do not put Penguin left of Polar Bear",
+          "Put it on the right, Reindeer below"
+        ],
         "question_zh": "排好極地好夥伴！",
         "question_ivs": "排好極地好夥伴！",
+        "question_en": "Place the polar buddies!",
         "scene_item_id": null,
         "clue_label_zh": "企鵝右邊，馴鹿下面",
+        "clue_label_en": "Penguin on the right, Reindeer below",
         "evidence_zh": "右邊企鵝下面馴鹿",
         "evidence_ivs": "右邊企鵝下面馴鹿",
+        "evidence_en": "Penguin on the right, Reindeer below",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -177,6 +194,7 @@
             "block_id": "pb",
             "label_zh": "北極熊",
             "label_ivs": "北極熊",
+            "label_en": "Polar Bear",
             "row": 0,
             "col": 1,
             "icon_item_id": "polar_bear",
@@ -188,6 +206,7 @@
             "block_id": "pg",
             "label_zh": "企鵝",
             "label_ivs": "企鵝",
+            "label_en": "Penguin",
             "icon_item_id": "penguin",
             "color": null
           },
@@ -195,6 +214,7 @@
             "block_id": "rd",
             "label_zh": "馴鹿",
             "label_ivs": "馴鹿",
+            "label_en": "Reindeer",
             "icon_item_id": "reindeer",
             "color": null
           }
@@ -237,12 +257,19 @@
           "熊貓坐在草地左",
           "笑笑羊站草地右"
         ],
+        "story_lines_en": [
+          "Panda sits to the left of Meadow",
+          "Sheep stands to the right of Meadow"
+        ],
         "question_zh": "擺好兩隻草地朋友",
         "question_ivs": "擺好兩隻草地朋友",
+        "question_en": "Place the two meadow friends!",
         "scene_item_id": null,
         "clue_label_zh": "草地夾在熊貓和羊中間",
+        "clue_label_en": "Meadow sits between Panda and Sheep",
         "evidence_zh": "左熊貓中草地右笑笑羊",
         "evidence_ivs": "左熊貓中草地右笑笑羊",
+        "evidence_en": "Panda left, Meadow middle, Sheep right",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -282,6 +309,7 @@
             "block_id": "pk",
             "label_zh": "草地",
             "label_ivs": "草地",
+            "label_en": "Meadow",
             "row": 1,
             "col": 1,
             "icon_item_id": "park",
@@ -293,6 +321,7 @@
             "block_id": "pd",
             "label_zh": "熊貓",
             "label_ivs": "熊貓",
+            "label_en": "Panda",
             "icon_item_id": "panda",
             "color": null
           },
@@ -300,6 +329,7 @@
             "block_id": "sp",
             "label_zh": "笑笑羊",
             "label_ivs": "笑笑羊",
+            "label_en": "Sheep",
             "icon_item_id": "sheep",
             "color": null
           }
@@ -342,12 +372,19 @@
           "老鷹不放小船下",
           "飛船上面，鹿放右"
         ],
+        "story_lines_en": [
+          "Do not put Eagle below Boat",
+          "Flies above Boat, Reindeer right"
+        ],
         "question_zh": "排好老鷹和馴鹿！",
         "question_ivs": "排好老鷹和馴鹿！",
+        "question_en": "Place Eagle and Reindeer!",
         "scene_item_id": null,
         "clue_label_zh": "老鷹上方，馴鹿右邊",
+        "clue_label_en": "Eagle above, Reindeer to the right",
         "evidence_zh": "上方老鷹右邊馴鹿",
         "evidence_ivs": "上方老鷹右邊馴鹿",
+        "evidence_en": "Eagle above, Reindeer on the right",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -387,6 +424,7 @@
             "block_id": "bt",
             "label_zh": "小船",
             "label_ivs": "小船",
+            "label_en": "Boat",
             "row": 1,
             "col": 1,
             "icon_item_id": "boat",
@@ -398,6 +436,7 @@
             "block_id": "eg",
             "label_zh": "老鷹",
             "label_ivs": "老鷹",
+            "label_en": "Eagle",
             "icon_item_id": "eagle",
             "color": null
           },
@@ -405,6 +444,7 @@
             "block_id": "rd",
             "label_zh": "馴鹿",
             "label_ivs": "馴鹿",
+            "label_en": "Reindeer",
             "icon_item_id": "reindeer",
             "color": null
           }
@@ -447,12 +487,19 @@
           "熊貓不放公園上",
           "放左邊，黑熊放右"
         ],
+        "story_lines_en": [
+          "Do not put Panda above Park",
+          "Put Panda left, Black Bear right"
+        ],
         "question_zh": "幫兩隻熊排位子！",
         "question_ivs": "幫兩隻熊排位子！",
+        "question_en": "Place the two bears!",
         "scene_item_id": null,
         "clue_label_zh": "熊貓在左，台灣黑熊在右",
+        "clue_label_en": "Panda on the left, Black Bear on the right",
         "evidence_zh": "左熊貓中公園右黑熊",
         "evidence_ivs": "左熊貓中公園右黑熊",
+        "evidence_en": "Panda left, Park middle, Black Bear right",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -492,6 +539,7 @@
             "block_id": "pk",
             "label_zh": "公園",
             "label_ivs": "公園",
+            "label_en": "Park",
             "row": 0,
             "col": 1,
             "icon_item_id": "park",
@@ -503,6 +551,7 @@
             "block_id": "pd",
             "label_zh": "熊貓",
             "label_ivs": "熊貓",
+            "label_en": "Panda",
             "icon_item_id": "panda",
             "color": null
           },
@@ -510,6 +559,7 @@
             "block_id": "tb",
             "label_zh": "台灣黑熊",
             "label_ivs": "台灣黑熊",
+            "label_en": "Black Bear",
             "icon_item_id": "taiwan_black_bear",
             "color": null
           }
@@ -552,12 +602,19 @@
           "笑笑羊站小橋左",
           "企鵝站小橋下面"
         ],
+        "story_lines_en": [
+          "Sheep stands to the left of Bridge",
+          "Penguin stands below Bridge"
+        ],
         "question_zh": "擺好兩隻小動物！",
         "question_ivs": "擺好兩隻小動物！",
+        "question_en": "Place the two animals!",
         "scene_item_id": null,
         "clue_label_zh": "左邊笑笑羊，下面企鵝",
+        "clue_label_en": "Sheep on the left, Penguin below",
         "evidence_zh": "左笑笑羊下企鵝",
         "evidence_ivs": "左笑笑羊下企鵝",
+        "evidence_en": "Sheep left, Penguin below",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -597,6 +654,7 @@
             "block_id": "br",
             "label_zh": "小橋",
             "label_ivs": "小橋",
+            "label_en": "Bridge",
             "row": 0,
             "col": 1,
             "icon_item_id": "bridge",
@@ -608,6 +666,7 @@
             "block_id": "sp",
             "label_zh": "笑笑羊",
             "label_ivs": "笑笑羊",
+            "label_en": "Sheep",
             "icon_item_id": "sheep",
             "color": null
           },
@@ -615,6 +674,7 @@
             "block_id": "pg",
             "label_zh": "企鵝",
             "label_ivs": "企鵝",
+            "label_en": "Penguin",
             "icon_item_id": "penguin",
             "color": null
           }

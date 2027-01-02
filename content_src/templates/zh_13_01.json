@@ -27,12 +27,19 @@
           "麵包賣十元便宜",
           "蛋糕五十元較貴"
         ],
+        "story_lines_en": [
+          "Bread costs 10 dollars (cheap)",
+          "Cake costs 50 dollars (more)"
+        ],
         "question_zh": "買最便宜的點心！",
         "question_ivs": "買最便宜的點心！",
+        "question_en": "Pick the cheapest snack!",
         "scene_item_id": null,
         "clue_label_zh": "比較十元和五十元哪個更小",
+        "clue_label_en": "Compare 10 and 50 to see which is smaller",
         "evidence_zh": "十元麵包最便宜",
         "evidence_ivs": "十元麵包最便宜",
+        "evidence_en": "10-dollar bread is cheapest",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -73,6 +80,7 @@
             "block_id": "br",
             "label_zh": "麵包",
             "label_ivs": "麵包",
+            "label_en": "Bread",
             "icon_item_id": "bread",
             "color": null
           },
@@ -80,6 +88,7 @@
             "block_id": "ck",
             "label_zh": "蛋糕",
             "label_ivs": "蛋糕",
+            "label_en": "Cake",
             "icon_item_id": "cake",
             "color": null
           },
@@ -87,6 +96,7 @@
             "block_id": "pl",
             "label_zh": "飛機",
             "label_ivs": "飛機",
+            "label_en": "Airplane",
             "icon_item_id": "plane",
             "color": null
           },
@@ -94,6 +104,7 @@
             "block_id": "bt",
             "label_zh": "小船",
             "label_ivs": "小船",
+            "label_en": "Boat",
             "icon_item_id": "boat",
             "color": null
           }
@@ -129,12 +140,19 @@
           "老鷹飛得比貓高",
           "小貓跳得比魚高"
         ],
+        "story_lines_en": [
+          "Eagle flies higher than Kitty",
+          "Kitty jumps higher than Fish"
+        ],
         "question_zh": "誰的位置最高呢？",
         "question_ivs": "誰的位置最高呢？",
+        "question_en": "Who is highest up?",
         "scene_item_id": null,
         "clue_label_zh": "照順序比一比誰排最前面",
+        "clue_label_en": "Compare heights in order from highest",
         "evidence_zh": "最大到小：老鷹、小貓、小魚",
         "evidence_ivs": "最大到小：老鷹、小貓、小魚",
+        "evidence_en": "Highest to lowest: Eagle, Kitty, Fish",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -175,6 +193,7 @@
             "block_id": "eg",
             "label_zh": "老鷹",
             "label_ivs": "老鷹",
+            "label_en": "Eagle",
             "icon_item_id": "eagle",
             "color": null
           },
@@ -182,6 +201,7 @@
             "block_id": "ct",
             "label_zh": "小貓",
             "label_ivs": "小貓",
+            "label_en": "Kitty",
             "icon_item_id": "cat",
             "color": null
           },
@@ -189,6 +209,7 @@
             "block_id": "fs",
             "label_zh": "小魚",
             "label_ivs": "小魚",
+            "label_en": "Fish",
             "icon_item_id": "fish",
             "color": null
           },
@@ -196,6 +217,7 @@
             "block_id": "fr",
             "label_zh": "青蛙",
             "label_ivs": "青蛙",
+            "label_en": "Frog",
             "icon_item_id": "frog",
             "color": null
           }
@@ -231,12 +253,19 @@
           "我有兩塊小餅乾",
           "分給弟弟剩一塊"
         ],
+        "story_lines_en": [
+          "I have two little cookies",
+          "Shared with brother, 1 left"
+        ],
         "question_zh": "我比弟弟多嗎？挑餅乾",
         "question_ivs": "我比弟弟多嗎？挑餅乾",
+        "question_en": "Do I have more than my brother? Pick the snack!",
         "scene_item_id": null,
         "clue_label_zh": "我剩一塊，弟弟拿一塊一樣多",
+        "clue_label_en": "1 left for me, 1 for brother — equal!",
         "evidence_zh": "兩個人只剩餅乾一樣",
         "evidence_ivs": "兩個人只剩餅乾一樣",
+        "evidence_en": "Both have 1 cookie left — equal",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -277,6 +306,7 @@
             "block_id": "co",
             "label_zh": "餅乾",
             "label_ivs": "餅乾",
+            "label_en": "Cookie",
             "icon_item_id": "cookie",
             "color": null
           },
@@ -284,6 +314,7 @@
             "block_id": "ap",
             "label_zh": "蘋果",
             "label_ivs": "蘋果",
+            "label_en": "Apple",
             "icon_item_id": "apple",
             "color": null
           },
@@ -291,6 +322,7 @@
             "block_id": "bn",
             "label_zh": "香蕉",
             "label_ivs": "香蕉",
+            "label_en": "Banana",
             "icon_item_id": "banana",
             "color": null
           },
@@ -298,6 +330,7 @@
             "block_id": "mk",
             "label_zh": "牛奶",
             "label_ivs": "牛奶",
+            "label_en": "Milk",
             "icon_item_id": "milk",
             "color": null
           }
@@ -333,12 +366,19 @@
           "火車比公車更長",
           "公車比單車更大"
         ],
+        "story_lines_en": [
+          "A train is longer than a bus",
+          "A bus is bigger than a bike"
+        ],
         "question_zh": "哪台交通車最長？",
         "question_ivs": "哪台交通車最長？",
+        "question_en": "Which vehicle is the longest?",
         "scene_item_id": null,
         "clue_label_zh": "把三台車從長到短排排看",
+        "clue_label_en": "Line up the three vehicles from longest to shortest",
         "evidence_zh": "火車最長排第一",
         "evidence_ivs": "火車最長排第一",
+        "evidence_en": "Train is the longest",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -379,6 +419,7 @@
             "block_id": "tr",
             "label_zh": "火車",
             "label_ivs": "火車",
+            "label_en": "Train",
             "icon_item_id": "train",
             "color": null
           },
@@ -386,6 +427,7 @@
             "block_id": "bs",
             "label_zh": "公車",
             "label_ivs": "公車",
+            "label_en": "Bus",
             "icon_item_id": "bus",
             "color": null
           },
@@ -393,6 +435,7 @@
             "block_id": "bk",
             "label_zh": "單車",
             "label_ivs": "單車",
+            "label_en": "Bike",
             "icon_item_id": "bike",
             "color": null
           },
@@ -400,6 +443,7 @@
             "block_id": "cr",
             "label_zh": "汽車",
             "label_ivs": "汽車",
+            "label_en": "Car",
             "icon_item_id": "car",
             "color": null
           }
@@ -435,12 +479,19 @@
           "熊貓買了五顆果",
           "笑笑羊只買兩顆"
         ],
+        "story_lines_en": [
+          "Panda bought 5 apples",
+          "Sheep bought only 2 apples"
+        ],
         "question_zh": "只有誰買得較少？",
         "question_ivs": "只有誰買得較少？",
+        "question_en": "Who bought fewer?",
         "scene_item_id": null,
         "clue_label_zh": "數字小的才是比較少",
+        "clue_label_en": "The smaller number means fewer",
         "evidence_zh": "笑笑羊只有兩顆較少",
         "evidence_ivs": "笑笑羊只有兩顆較少",
+        "evidence_en": "Sheep has only 2 — fewer",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -481,6 +532,7 @@
             "block_id": "sp",
             "label_zh": "笑笑羊",
             "label_ivs": "笑笑羊",
+            "label_en": "Sheep",
             "icon_item_id": "sheep",
             "color": null
           },
@@ -488,6 +540,7 @@
             "block_id": "pd",
             "label_zh": "熊貓",
             "label_ivs": "熊貓",
+            "label_en": "Panda",
             "icon_item_id": "panda",
             "color": null
           },
@@ -495,6 +548,7 @@
             "block_id": "eg",
             "label_zh": "老鷹",
             "label_ivs": "老鷹",
+            "label_en": "Eagle",
             "icon_item_id": "eagle",
             "color": null
           },
@@ -502,6 +556,7 @@
             "block_id": "pg",
             "label_zh": "企鵝",
             "label_ivs": "企鵝",
+            "label_en": "Penguin",
             "icon_item_id": "penguin",
             "color": null
           }
@@ -537,12 +592,19 @@
           "月亮比星星更大",
           "太陽比月亮更亮"
         ],
+        "story_lines_en": [
+          "The moon looks bigger than a star",
+          "The sun shines brighter than the moon"
+        ],
         "question_zh": "誰最亮最大呢？",
         "question_ivs": "誰最亮最大呢？",
+        "question_en": "Which one is brightest and biggest?",
         "scene_item_id": null,
         "clue_label_zh": "太陽比月亮還要更亮喔",
+        "clue_label_en": "The sun shines brighter than the moon",
         "evidence_zh": "太陽最亮最大",
         "evidence_ivs": "太陽最亮最大",
+        "evidence_en": "The sun is brightest and biggest",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -583,6 +645,7 @@
             "block_id": "sn",
             "label_zh": "太陽",
             "label_ivs": "太陽",
+            "label_en": "Sun",
             "icon_item_id": "sun",
             "color": null
           },
@@ -590,6 +653,7 @@
             "block_id": "mn",
             "label_zh": "月亮",
             "label_ivs": "月亮",
+            "label_en": "Moon",
             "icon_item_id": "moon",
             "color": null
           },
@@ -597,6 +661,7 @@
             "block_id": "st",
             "label_zh": "星星",
             "label_ivs": "星星",
+            "label_en": "Star",
             "icon_item_id": "star",
             "color": null
           },
@@ -604,6 +669,7 @@
             "block_id": "cd",
             "label_zh": "雲朵",
             "label_ivs": "雲朵",
+            "label_en": "Cloud",
             "icon_item_id": "cloud",
             "color": null
           }

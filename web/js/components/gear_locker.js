@@ -7,6 +7,7 @@
  */
 
 import { worldAssetUrl } from "../asset_urls.js";
+import { pickLocalized, t } from "../i18n.js";
 import { renderPaperDollSvg } from "./paper_doll_svg.js";
 import { renderSecretBase } from "./secret_base.js";
 
@@ -19,43 +20,31 @@ function esc(str) {
 }
 
 const LAYER_TABS = [
-  { id: "all", label: "全部", icon: "✨" },
-  { id: "pet_companion", label: "小動物夥伴", icon: "🐾" },
-  { id: "scene_bg", label: "夢幻背景", icon: "🌈" },
-  { id: "headgear", label: "帽飾", icon: "🎀" },
-  { id: "eyewear", label: "眼鏡", icon: "👓" },
-  { id: "uniform_body", label: "隊服", icon: "👕" },
-  { id: "cape_back", label: "披風翅膀", icon: "🦋" },
-  { id: "hand_prop", label: "手持小物", icon: "🪄" },
-  { id: "chest_badge", label: "徽章", icon: "⭐" },
-  { id: "vehicle_frame", label: "載具", icon: "🚀" },
+  { id: "all", icon: "✨" },
+  { id: "pet_companion", icon: "🐾" },
+  { id: "scene_bg", icon: "🌈" },
+  { id: "headgear", icon: "🎀" },
+  { id: "eyewear", icon: "👓" },
+  { id: "uniform_body", icon: "👕" },
+  { id: "cape_back", icon: "🦋" },
+  { id: "hand_prop", icon: "🪄" },
+  { id: "chest_badge", icon: "⭐" },
+  { id: "vehicle_frame", icon: "🚀" },
 ];
-
-const LAYER_LABELS = {
-  pet_companion: "小動物夥伴",
-  scene_bg: "夢幻背景",
-  headgear: "帽飾",
-  eyewear: "眼鏡",
-  uniform_body: "隊服",
-  cape_back: "披風翅膀",
-  hand_prop: "手持小物",
-  chest_badge: "徽章",
-  vehicle_frame: "載具",
-};
 
 function getUnlockHintText(part, rewardsCopy = {}) {
   const hints = rewardsCopy?.unlock_hints || {};
   if (part.unlock_source === "star_milestone") {
     const cost = Number(part.star_cost || 0);
     if (cost > 0) {
-      return `累積 ${cost} 顆星解鎖`;
+      return t("gear_locker.unlock_star_cost", { cost });
     }
-    return hints.star_milestone?.text_zh || "累積星星解鎖";
+    return pickLocalized(hints.star_milestone, "text") || t("gear_locker.unlock_hints.star_milestone");
   }
   if (part.unlock_source === "daily_gift") {
-    return hints.daily_gift?.text_zh || "完成今日禮盒解鎖";
+    return pickLocalized(hints.daily_gift, "text") || t("gear_locker.unlock_hints.daily_gift");
   }
-  return hints.stage?.text_zh || "過關解鎖";
+  return pickLocalized(hints.stage, "text") || t("gear_locker.unlock_hints.stage");
 }
 
 export function renderGearLocker(
@@ -118,7 +107,7 @@ export function renderGearLocker(
   }
   const equipped = { ...(profile.equipped_parts || {}) };
   const newSet = new Set(newlyUnlockedParts || []);
-  const currentFilter = LAYER_TABS.some((t) => t.id === activeLayerFilter)
+  const currentFilter = LAYER_TABS.some((tTab) => tTab.id === activeLayerFilter)
     ? activeLayerFilter
     : "all";
 
@@ -160,6 +149,7 @@ export function renderGearLocker(
   const activeOutfitSlot = [1, 2, 3].includes(Number(selectedOutfitSlot))
     ? Number(selectedOutfitSlot)
     : 1;
+  const displayName = profile.display_name || t("common.default_captain_label");
 
   containerEl.innerHTML = `
     <section class="mq-card mq-locker-card" data-testid="${isLocker ? "gear-locker-view" : "reward-equip-view"}">
@@ -169,7 +159,7 @@ export function renderGearLocker(
             ${
               isLocker
                 ? `
-              <div class="mq-mode-tabs" role="tablist" aria-label="裝備櫃與秘密基地切換">
+              <div class="mq-mode-tabs" role="tablist" aria-label="${esc(t("gear_locker.tablist_label"))}">
                 <button
                   type="button"
                   role="tab"
@@ -178,7 +168,7 @@ export function renderGearLocker(
                   data-mode-tab="outfit"
                   data-testid="locker-tab-outfit"
                 >
-                  換裝穿搭
+                  ${esc(t("gear_locker.outfit_tab"))}
                 </button>
                 <button
                   type="button"
@@ -188,25 +178,25 @@ export function renderGearLocker(
                   data-mode-tab="secret_base"
                   data-testid="locker-tab-secret-base"
                 >
-                  我的秘密基地
+                  ${esc(t("gear_locker.secret_base_tab"))}
                 </button>
               </div>
             `
-                : `<span class="mq-pill">過關獎勵！立刻試穿新裝備</span>`
+                : `<span class="mq-pill">${esc(t("gear_locker.reward_pill"))}</span>`
             }
-            <span class="mq-pill" style="background:#FFFDF7;">已收集 ${unlockedCount} / ${totalCount}</span>
-            <span class="mq-pill" style="background:#FFFDF7;">累積 ★ ${Math.max(0, Number(totalStars) || 0)}</span>
+            <span class="mq-pill" style="background:#FFFDF7;">${esc(t("gear_locker.collected_count", { unlocked: unlockedCount, total: totalCount }))}</span>
+            <span class="mq-pill" style="background:#FFFDF7;">${esc(t("gear_locker.stars_count", { stars: Math.max(0, Number(totalStars) || 0) }))}</span>
           </div>
-          <h2 style="margin:8px 0 0;">${esc(profile.display_name || "隊長")} 的紙娃娃造型</h2>
+          <h2 style="margin:8px 0 0;">${esc(t("gear_locker.title", { name: displayName }))}</h2>
         </div>
         <div class="mq-row">
           ${
             isLocker
-              ? `<div class="mq-pill mq-timer-pill" data-testid="locker-countdown">裝備時間：${Math.max(0, Math.round(lockerRemainingSec))} 秒</div>`
+              ? `<div class="mq-pill mq-timer-pill" data-testid="locker-countdown">${esc(t("gear_locker.timer", { sec: Math.max(0, Math.round(lockerRemainingSec)) }))}</div>`
               : ""
           }
           <button type="button" id="btn-locker-done" class="mq-btn mq-btn-green" data-testid="btn-locker-done">
-            ${isLocker ? "收好裝備，出發！" : "收好裝備，繼續冒險！"}
+            ${esc(isLocker ? t("gear_locker.done_locker") : t("gear_locker.done_reward"))}
           </button>
         </div>
       </div>
@@ -214,17 +204,17 @@ export function renderGearLocker(
       <div class="mq-locker-layout">
         <div class="mq-doll-stage">
           <div class="mq-doll-showcase-label">
-            <span>✨ ${esc(profile.display_name || "隊長")} 的造型舞台</span>
+            <span>${esc(t("gear_locker.stage_label", { name: displayName }))}</span>
           </div>
           <div id="locker-doll-canvas"></div>
           <div style="font-size:0.95rem;color:var(--ink-muted);font-weight:700;text-align:center;">
-            點選右邊已解鎖的貼紙卡片，即可穿戴或卸下！
+            ${esc(t("gear_locker.stage_hint"))}
           </div>
           ${
             isLocker
               ? `
             <div class="mq-favorites-bar" data-testid="favorites-outfits-bar">
-              <div class="mq-favorites-title">♡ 我的最愛穿搭</div>
+              <div class="mq-favorites-title">${esc(t("gear_locker.favorites_title"))}</div>
               <div class="mq-favorites-row">
                 ${[1, 2, 3]
                   .map((slotIdx) => {
@@ -238,7 +228,7 @@ export function renderGearLocker(
                         data-saved="${saved ? "true" : "false"}"
                         data-testid="outfit-slot-${slotIdx}"
                       >
-                        ${saved ? "★ " : ""}穿搭 ${slotIdx}
+                        ${saved ? "★ " : ""}${esc(t("gear_locker.outfit_slot", { slot: slotIdx }))}
                       </button>
                     `;
                   })
@@ -249,7 +239,7 @@ export function renderGearLocker(
                   class="mq-btn mq-btn-gold mq-fav-save-btn"
                   data-testid="btn-save-outfit"
                 >
-                  存成最愛
+                  ${esc(t("gear_locker.save_outfit_btn"))}
                 </button>
               </div>
             </div>
@@ -263,7 +253,7 @@ export function renderGearLocker(
             characterList.length > 0
               ? `
             <div class="mq-partner-picker" data-testid="partner-picker">
-              <div style="font-weight:800;font-size:0.95rem;margin-bottom:8px;">選擇救援夥伴頭套</div>
+              <div style="font-weight:800;font-size:0.95rem;margin-bottom:8px;">${esc(t("gear_locker.partner_picker_title"))}</div>
               <div class="mq-partner-grid">
                 ${characterList
                   .map((charSpec) => {
@@ -273,6 +263,7 @@ export function renderGearLocker(
                       charSpec.asset_path || `characters/${cid}.svg`,
                       sha8
                     );
+                    const cName = pickLocalized(charSpec, "display_name") || cid;
                     return `
                     <button
                       type="button"
@@ -281,8 +272,8 @@ export function renderGearLocker(
                       data-selected="${isSel ? "true" : "false"}"
                       data-testid="partner-btn-${esc(cid)}"
                     >
-                      <img src="${esc(cUrl)}" alt="${esc(charSpec.display_name || cid)}" width="44" height="44" />
-                      <span style="font-size:0.95rem;font-weight:800;">${esc(charSpec.display_name || cid)}</span>
+                      <img src="${esc(cUrl)}" alt="${esc(cName)}" width="44" height="44" />
+                      <span style="font-size:0.95rem;font-weight:800;">${esc(cName)}</span>
                     </button>
                   `;
                   })
@@ -293,7 +284,7 @@ export function renderGearLocker(
               : ""
           }
 
-          <div class="mq-layer-tabs" role="tablist" aria-label="裝備分類分頁" data-testid="locker-layer-tabs">
+          <div class="mq-layer-tabs" role="tablist" aria-label="${esc(t("gear_locker.layer_tabs_label"))}" data-testid="locker-layer-tabs">
             ${LAYER_TABS.map((tab) => {
               const isSelected = tab.id === currentFilter;
               return `
@@ -306,7 +297,7 @@ export function renderGearLocker(
                   data-testid="layer-tab-${esc(tab.id)}"
                 >
                   <span>${esc(tab.icon)}</span>
-                  <span>${esc(tab.label)}</span>
+                  <span>${esc(t(`gear_locker.layers.${tab.id}`))}</span>
                 </button>
               `;
             }).join("")}
@@ -314,7 +305,7 @@ export function renderGearLocker(
 
           ${
             allParts.length === 0
-              ? `<div class="mq-card" style="text-align:center;">這個分類還沒有裝備喔，看看其他分類吧！</div>`
+              ? `<div class="mq-card" style="text-align:center;">${esc(t("gear_locker.empty_filter"))}</div>`
               : `
             <div class="mq-sticker-grid" data-testid="locker-parts-grid">
               ${allParts
@@ -324,6 +315,7 @@ export function renderGearLocker(
                   const isNew = isUnlocked && newSet.has(part.part_id);
                   const imgUrl = worldAssetUrl(part.asset_path, sha8);
                   const hintText = getUnlockHintText(part, rewardsCopy);
+                  const partName = pickLocalized(part, "name") || part.part_id;
 
                   if (!isUnlocked) {
                     return `
@@ -336,11 +328,11 @@ export function renderGearLocker(
                         data-testid="part-btn-${esc(part.part_id)}"
                         disabled
                       >
-                        <span class="mq-part-badge mq-part-badge-locked">未解鎖</span>
+                        <span class="mq-part-badge mq-part-badge-locked">${esc(t("gear_locker.badge_locked"))}</span>
                         <div class="mq-part-thumb mq-thumb-${esc(part.layer)}">
-                          <img class="mq-part-silhouette" src="${esc(imgUrl)}" alt="${esc(part.name_zh)}" width="72" height="72" loading="lazy" />
+                          <img class="mq-part-silhouette" src="${esc(imgUrl)}" alt="${esc(partName)}" width="72" height="72" loading="lazy" />
                         </div>
-                        <div class="mq-part-name">${esc(part.name_zh)}</div>
+                        <div class="mq-part-name">${esc(partName)}</div>
                         <div class="mq-part-hint">${esc(hintText)}</div>
                       </button>
                     `;
@@ -358,16 +350,16 @@ export function renderGearLocker(
                     >
                       ${
                         isEq
-                          ? `<span class="mq-part-badge mq-part-badge-equipped">穿戴中</span>`
+                          ? `<span class="mq-part-badge mq-part-badge-equipped">${esc(t("gear_locker.badge_equipped"))}</span>`
                           : isNew
-                          ? `<span class="mq-part-badge mq-part-badge-new">新獲得</span>`
+                          ? `<span class="mq-part-badge mq-part-badge-new">${esc(t("gear_locker.badge_new"))}</span>`
                           : ""
                       }
                       <div class="mq-part-thumb mq-thumb-${esc(part.layer)}">
-                        <img src="${esc(imgUrl)}" alt="${esc(part.name_zh)}" width="72" height="72" loading="lazy" />
+                        <img src="${esc(imgUrl)}" alt="${esc(partName)}" width="72" height="72" loading="lazy" />
                       </div>
-                      <div class="mq-part-name">${esc(part.name_zh)}</div>
-                      <div class="mq-part-layer-sub">${esc(LAYER_LABELS[part.layer] || part.layer)}</div>
+                      <div class="mq-part-name">${esc(partName)}</div>
+                      <div class="mq-part-layer-sub">${esc(t(`gear_locker.layers.${part.layer}`))}</div>
                     </button>
                   `;
                 })

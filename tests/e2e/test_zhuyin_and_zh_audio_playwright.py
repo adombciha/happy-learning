@@ -112,23 +112,36 @@ def test_zhuyin_toggle_per_child_override_and_zh_audio_button(
             lambda r: zh_audio_responses.append(r.status) if "/audio/zh/" in r.url else None,
         )
 
-        # Parent configures global Zhuyin OFF + zh_speech_mode on_tap, twin_b override Zhuyin ON
+        # Parent configures global Zhuyin OFF (zh-TW) + voice on_tap, twin_b override Zhuyin ON
         page.goto(f"{base_url}/parent/status", wait_until="networkidle")
         page.locator('[data-testid="input-parent-pin"]').fill("1234")
         page.locator('[data-testid="btn-parent-login"]').click()
-        page.wait_for_selector('[data-testid="btn-toggle-zhuyin"]', timeout=8000)
+        page.wait_for_selector('[data-testid="select-global-ui-language"]', timeout=8000)
 
         expect(page.locator('[data-testid="zh-audio-health-pill"]')).to_contain_text(
             re.compile(r"[1-9]\d*\s*支")
         )
-        page.locator('[data-testid="btn-toggle-zhuyin"]').click()
+        with page.expect_response(lambda r: "/api/v1/parent/overview" in r.url):
+            page.locator('[data-testid="select-global-ui-language"]').select_option("zh-TW")
         expect(page.locator('[data-testid="zhuyin-global-status"]')).to_contain_text("關閉注音")
 
-        page.locator('[data-testid="btn-zh-speech-on_tap"]').click()
-        expect(page.locator('[data-testid="zh-speech-global-status"]')).to_contain_text("點喇叭才唸")
+        with page.expect_response(lambda r: "/api/v1/parent/overview" in r.url):
+            page.locator('[data-testid="select-global-voice-locale"]').select_option(
+                "en-US+cmn-TW-tap"
+            )
+        expect(page.locator('[data-testid="select-global-voice-locale"]')).to_have_value(
+            "en-US+cmn-TW-tap"
+        )
 
-        page.locator('[data-testid="select-zhuyin-twin_b"]').select_option("on")
-        page.locator('[data-testid="btn-save-profile-twin_b"]').click()
+        page.locator('[data-testid="select-ui-language-twin_b"]').select_option("zh-TW-bpmf")
+        with page.expect_response(
+            lambda r: "/api/v1/parent/overview" in r.url
+        ), page.expect_response(
+            lambda r: "/api/v1/parent/profiles/twin_b" in r.url and r.request.method == "PATCH"
+        ) as r_b:
+            page.locator('[data-testid="btn-save-profile-twin_b"]').click()
+        assert r_b.value.status == 200
+        assert r_b.value.json()["ui_language_override"] == "zh-TW-bpmf"
         expect(page.locator('[data-testid="parent-notice"]')).to_contain_text("已儲存")
 
         page.locator('[data-testid="btn-gen-pair-code"]').click()

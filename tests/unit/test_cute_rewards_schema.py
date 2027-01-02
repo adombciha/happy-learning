@@ -44,7 +44,7 @@ def test_migration_005_creates_reward_tables(tmp_path: Path) -> None:
     learning_conn, biometrics_conn = init_databases(settings)
     try:
         seed_database(learning_conn, settings)
-        assert int(learning_conn.execute("PRAGMA user_version;").fetchone()[0]) == 5
+        assert int(learning_conn.execute("PRAGMA user_version;").fetchone()[0]) == 6
 
         tables = {
             row["name"]

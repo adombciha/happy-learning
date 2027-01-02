@@ -29,12 +29,20 @@
           "先洗乾淨雙手",
           "吃完再喝牛奶"
         ],
+        "story_lines_en": [
+          "Before eating bread,",
+          "wash both hands clean first,",
+          "then drink a cup of milk"
+        ],
         "question_zh": "真正順序怎麼排？",
         "question_ivs": "真正順序怎麼排？",
+        "question_en": "What is the true order?",
         "scene_item_id": null,
         "clue_label_zh": "「先做某事之前」代表順序在前面",
+        "clue_label_en": "\"Before doing X\" means that step comes first",
         "evidence_zh": "洗手、吃麵包、喝牛奶",
         "evidence_ivs": "洗手、吃麵包、喝牛奶",
+        "evidence_en": "Wash hands, eat bread, drink milk",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -75,6 +83,7 @@
             "block_id": "a",
             "label_zh": "洗雙手",
             "label_ivs": "洗雙手",
+            "label_en": "Wash hands",
             "icon_item_id": "waterdrop",
             "color": null
           },
@@ -82,6 +91,7 @@
             "block_id": "b",
             "label_zh": "吃麵包",
             "label_ivs": "吃麵包",
+            "label_en": "Eat bread",
             "icon_item_id": "bread",
             "color": null
           },
@@ -89,6 +99,7 @@
             "block_id": "c",
             "label_zh": "喝牛奶",
             "label_ivs": "喝牛奶",
+            "label_en": "Drink milk",
             "icon_item_id": "milk",
             "color": null
           }
@@ -128,12 +139,20 @@
           "先去買好車票",
           "下車再走進公園"
         ],
+        "story_lines_en": [
+          "Before riding a train,",
+          "buy your train ticket first,",
+          "then walk into the park"
+        ],
         "question_zh": "照真正時間排列！",
         "question_ivs": "照真正時間排列！",
+        "question_en": "Put them in true time order!",
         "scene_item_id": null,
         "clue_label_zh": "先買票才能搭上火車",
+        "clue_label_en": "Buy your ticket before boarding the train",
         "evidence_zh": "買車票、搭火車、去公園",
         "evidence_ivs": "買車票、搭火車、去公園",
+        "evidence_en": "Buy ticket, take train, go to park",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -174,6 +193,7 @@
             "block_id": "a",
             "label_zh": "買車票",
             "label_ivs": "買車票",
+            "label_en": "Buy ticket",
             "icon_item_id": "ticket",
             "color": null
           },
@@ -181,6 +201,7 @@
             "block_id": "b",
             "label_zh": "搭火車",
             "label_ivs": "搭火車",
+            "label_en": "Take train",
             "icon_item_id": "train",
             "color": null
           },
@@ -188,6 +209,7 @@
             "block_id": "c",
             "label_zh": "去公園",
             "label_ivs": "去公園",
+            "label_en": "Go to park",
             "icon_item_id": "park",
             "color": null
           }
@@ -227,12 +249,20 @@
           "先戴安全頭盔",
           "騎完再把車停好"
         ],
+        "story_lines_en": [
+          "Before riding a bike,",
+          "put on a safety helmet first,",
+          "then arrive safely after riding"
+        ],
         "question_zh": "把步驟排正確！",
         "question_ivs": "把步驟排正確！",
+        "question_en": "Put the steps in the right order!",
         "scene_item_id": null,
         "clue_label_zh": "「之前要先」的動作放最前面",
+        "clue_label_en": "Put the \"before\" action at the very start",
         "evidence_zh": "戴頭盔、騎單車、停好車",
         "evidence_ivs": "戴頭盔、騎單車、停好車",
+        "evidence_en": "Wear helmet, ride bike, park safely",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -273,6 +303,7 @@
             "block_id": "a",
             "label_zh": "戴頭盔",
             "label_ivs": "戴頭盔",
+            "label_en": "Wear helmet",
             "icon_item_id": "helmet",
             "color": null
           },
@@ -280,6 +311,7 @@
             "block_id": "b",
             "label_zh": "騎單車",
             "label_ivs": "騎單車",
+            "label_en": "Ride bike",
             "icon_item_id": "bike",
             "color": null
           },
@@ -287,6 +319,7 @@
             "block_id": "c",
             "label_zh": "到學校",
             "label_ivs": "到學校",
+            "label_en": "Reach school",
             "icon_item_id": "school",
             "color": null
           }
@@ -326,12 +359,20 @@
           "先關掉小檯燈",
           "早起再背書包"
         ],
+        "story_lines_en": [
+          "Before going to sleep,",
+          "turn off the small lamp first,",
+          "wake up and wear your schoolbag"
+        ],
         "question_zh": "照時間先後排好！",
         "question_ivs": "照時間先後排好！",
+        "question_en": "Order from earliest to latest!",
         "scene_item_id": null,
         "clue_label_zh": "先關燈、睡覺、早上背書包",
+        "clue_label_en": "Turn off lamp, sleep, then wear bag in the morning",
         "evidence_zh": "關檯燈、睡覺、背書包",
         "evidence_ivs": "關檯燈、睡覺、背書包",
+        "evidence_en": "Turn off lamp, sleep, wear bag",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -372,6 +413,7 @@
             "block_id": "a",
             "label_zh": "關檯燈",
             "label_ivs": "關檯燈",
+            "label_en": "Turn off lamp",
             "icon_item_id": "lamp",
             "color": null
           },
@@ -379,6 +421,7 @@
             "block_id": "b",
             "label_zh": "去睡覺",
             "label_ivs": "去睡覺",
+            "label_en": "Go to sleep",
             "icon_item_id": "bed",
             "color": null
           },
@@ -386,6 +429,7 @@
             "block_id": "c",
             "label_zh": "背書包",
             "label_ivs": "背書包",
+            "label_en": "Wear bag",
             "icon_item_id": "bag",
             "color": null
           }
@@ -425,12 +469,20 @@
           "先穿上小襪子",
           "出門再記得帶傘"
         ],
+        "story_lines_en": [
+          "Before putting on sneakers,",
+          "put on little socks first,",
+          "then wear a coat before going out"
+        ],
         "question_zh": "真正先後順序？",
         "question_ivs": "真正先後順序？",
+        "question_en": "What is the true order?",
         "scene_item_id": null,
         "clue_label_zh": "襪子穿在球鞋裡面喔",
+        "clue_label_en": "Socks go inside your sneakers",
         "evidence_zh": "穿襪子、穿球鞋、穿外套",
         "evidence_ivs": "穿襪子、穿球鞋、穿外套",
+        "evidence_en": "Wear socks, wear sneakers, wear coat",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -471,6 +523,7 @@
             "block_id": "a",
             "label_zh": "穿襪子",
             "label_ivs": "穿襪子",
+            "label_en": "Wear socks",
             "icon_item_id": "sock",
             "color": null
           },
@@ -478,6 +531,7 @@
             "block_id": "b",
             "label_zh": "穿球鞋",
             "label_ivs": "穿球鞋",
+            "label_en": "Wear sneakers",
             "icon_item_id": "shoe",
             "color": null
           },
@@ -485,6 +539,7 @@
             "block_id": "c",
             "label_zh": "穿外套",
             "label_ivs": "穿外套",
+            "label_en": "Wear coat",
             "icon_item_id": "coat",
             "color": null
           }
@@ -524,12 +579,20 @@
           "要先拿鉛筆畫線",
           "最後再用橡皮擦"
         ],
+        "story_lines_en": [
+          "Before finishing the drawing,",
+          "grab a pencil first to draw,",
+          "last, fix mistakes with an eraser"
+        ],
         "question_zh": "步驟順序怎麼排？",
         "question_ivs": "步驟順序怎麼排？",
+        "question_en": "Put the steps in order!",
         "scene_item_id": null,
         "clue_label_zh": "先拿筆、畫在紙上、擦修正",
+        "clue_label_en": "Grab pencil, draw, then fix with eraser",
         "evidence_zh": "拿鉛筆、畫圖紙、橡皮擦",
         "evidence_ivs": "拿鉛筆、畫圖紙、橡皮擦",
+        "evidence_en": "Grab pencil, draw, use eraser",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -570,6 +633,7 @@
             "block_id": "a",
             "label_zh": "拿鉛筆",
             "label_ivs": "拿鉛筆",
+            "label_en": "Grab pencil",
             "icon_item_id": "pencil",
             "color": null
           },
@@ -577,6 +641,7 @@
             "block_id": "b",
             "label_zh": "畫筆記",
             "label_ivs": "畫筆記",
+            "label_en": "Draw picture",
             "icon_item_id": "notebook",
             "color": null
           },
@@ -584,6 +649,7 @@
             "block_id": "c",
             "label_zh": "橡皮擦",
             "label_ivs": "橡皮擦",
+            "label_en": "Eraser",
             "icon_item_id": "eraser",
             "color": null
           }

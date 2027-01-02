@@ -488,9 +488,9 @@ class AttentionEngine:
         luma: float,
         yaw: float | None,
         pitch: float | None,
-        blendshapes: dict[str, float] | None,
-        hand_gesture: str | None,
-        hand_score: float,
+        blendshapes: dict[str, float] | None = None,
+        hand_gesture: str | None = None,
+        hand_score: float = 0.0,
         gesture_available: bool,
         baseline_yaw: float | None,
         baseline_pitch: float | None,
@@ -505,6 +505,7 @@ class AttentionEngine:
                 matched=False,
                 progress=0.0,
                 feedback_zh="尚未下載手勢模型，請直接點下方動作按鈕！",
+                feedback_code="gesture_model_missing",
             )
 
         if luma < LUMA_MIN:
@@ -514,6 +515,7 @@ class AttentionEngine:
                 matched=False,
                 progress=0.0,
                 feedback_zh="光線有點暗，也可以點下方按鈕喔！",
+                feedback_code="low_light",
             )
 
         if expected_action not in _HAND_ACTION_CODES and faces_count == 0:
@@ -523,6 +525,7 @@ class AttentionEngine:
                 matched=False,
                 progress=0.0,
                 feedback_zh="請把臉或手放進鏡頭前，或點下方按鈕",
+                feedback_code="face_or_hand_missing",
             )
 
         rel_yaw: float | None = None
@@ -595,6 +598,7 @@ class AttentionEngine:
                         matched=True,
                         progress=1.0,
                         feedback_zh="太棒了！動作完成！",
+                        feedback_code="action_matched",
                     )
                 if dipped_idx is not None:
                     return VisionActionResponse(
@@ -604,6 +608,7 @@ class AttentionEngine:
                         matched=False,
                         progress=0.5,
                         feedback_zh="快到了！再點一下頭！",
+                        feedback_code="nod_progress",
                     )
                 return VisionActionResponse(
                     ml_available=True,
@@ -612,6 +617,7 @@ class AttentionEngine:
                     matched=False,
                     progress=0.0,
                     feedback_zh="試著點點頭回答喔！",
+                    feedback_code="nod_prompt",
                 )
 
             if expected_action == "shake_no":
@@ -627,6 +633,7 @@ class AttentionEngine:
                         matched=True,
                         progress=1.0,
                         feedback_zh="太棒了！動作完成！",
+                        feedback_code="action_matched",
                     )
                 if has_left or has_right:
                     return VisionActionResponse(
@@ -636,6 +643,7 @@ class AttentionEngine:
                         matched=False,
                         progress=0.5,
                         feedback_zh="快到了！換另一邊搖一搖！",
+                        feedback_code="shake_progress",
                     )
                 return VisionActionResponse(
                     ml_available=True,
@@ -644,6 +652,7 @@ class AttentionEngine:
                     matched=False,
                     progress=0.0,
                     feedback_zh="試著左右搖搖頭回答喔！",
+                    feedback_code="shake_prompt",
                 )
 
             hits = sum(1 for s in samples if s.instant_action == expected_action)
@@ -656,6 +665,7 @@ class AttentionEngine:
                     matched=True,
                     progress=1.0,
                     feedback_zh="太棒了！動作完成！",
+                    feedback_code="action_matched",
                 )
             if hits == 1:
                 return VisionActionResponse(
@@ -665,6 +675,7 @@ class AttentionEngine:
                     matched=False,
                     progress=0.5,
                     feedback_zh="快到了！再保持一下下！",
+                    feedback_code="hold_progress",
                 )
             return VisionActionResponse(
                 ml_available=True,
@@ -673,6 +684,7 @@ class AttentionEngine:
                 matched=False,
                 progress=0.0,
                 feedback_zh="照著句子做做看，或點下方按鈕喔！",
+                feedback_code="action_prompt",
             )
 
     def store_calibration_frame(

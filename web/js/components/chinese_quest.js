@@ -9,6 +9,12 @@
  */
 
 import { isOfflineMode, worldAssetUrl } from "../asset_urls.js";
+import {
+  getLanguageMeta,
+  getVoiceMeta,
+  pickLocalized,
+  t,
+} from "../i18n.js";
 import { formatVerticalZhHtml } from "./story_panels.js";
 
 function esc(str) {
@@ -23,12 +29,7 @@ function worldImg(path, sha8) {
   return worldAssetUrl(path, sha8);
 }
 
-const MODE_LABELS = {
-  block_build: "國語理解 · 空間擺積木",
-  order_blocks: "國語理解 · 順序排積木",
-  condition_pick: "國語理解 · 條件挑積木",
-  body_action: "國語理解 · 做動作回答",
-};
+const VALID_MODES = new Set(["block_build", "order_blocks", "condition_pick", "body_action"]);
 
 const _draftByVariant = new Map();
 
@@ -81,8 +82,16 @@ export function renderChineseQuest(
 ) {
   if (!containerEl) return;
 
+  const langMeta = getLanguageMeta();
+  const voiceMeta = getVoiceMeta();
+  const hideZhHints = Boolean(langMeta.hide_zh_hints);
+  const isHorizontal = langMeta.writing_mode === "horizontal";
+  const allowZhStoryBtn =
+    langMeta.allow_zh_story_audio !== false &&
+    (voiceMeta.secondary_trigger !== "none" || zhSpeechMode !== "off");
+
   const payload = variant.payload || {};
-  const mode = payload.mode || "block_build";
+  const mode = VALID_MODES.has(payload.mode) ? payload.mode : "block_build";
   const tier = Number(payload.difficulty_tier || 1);
   const sha8 = worldManifest.world_assets_sha8 || "";
   const scaffoldLevel = variant.scaffold_level || "L0";
@@ -90,19 +99,29 @@ export function renderChineseQuest(
   const isDisabled = isClosure || Boolean(inputsDisabled);
   const draft = getDraft(variant.variant_id, mode);
 
-  const storyLines = Array.isArray(payload.story_lines_ivs) ? payload.story_lines_ivs : [];
-  const questionIvs = payload.question_ivs || payload.question_zh || "";
-  const evidenceIvs = payload.evidence_ivs || payload.evidence_zh || "";
-  const clueZh = String(payload.clue_label_zh || "");
-  const badgeText = MODE_LABELS[mode] || "國語理解";
+  const pickedLines = pickLocalized(payload, "story_lines");
+  const storyLines = Array.isArray(pickedLines)
+    ? pickedLines
+    : Array.isArray(payload.story_lines_ivs)
+    ? payload.story_lines_ivs
+    : [];
+  const questionText = pickLocalized(payload, "question") || "";
+  const evidenceText = pickLocalized(payload, "evidence") || "";
+  const clueText = String(pickLocalized(payload, "clue_label") || "");
+  const badgeText = VALID_MODES.has(payload.mode)
+    ? t(`encounter.chinese_quest.mode_labels.${mode}`)
+    : t("encounter.chinese_quest.badge_default");
+  const tierLabel = t("encounter.chinese_quest.tier_label", { tier });
   const promptCue = payload.prompt_cue || {};
 
   const l2Banner =
     scaffoldLevel === "L2"
-      ? `<div class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;" data-testid="zh-l2-badge">閱讀線索：${esc(clueZh)}</div>`
+      ? `<div class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;" data-testid="zh-l2-badge">${esc(t("encounter.chinese_quest.l2_badge", { clue: clueText }))}</div>`
       : scaffoldLevel === "guided_completion"
-      ? `<div class="mq-pill" style="background:#FFE49A;border-color:#C9981B;" data-testid="zh-guided-badge">跟著金色亮框一起完成！${esc(clueZh)}</div>`
+      ? `<div class="mq-pill" style="background:#FFE49A;border-color:#C9981B;" data-testid="zh-guided-badge">${esc(t("encounter.chinese_quest.guided_badge", { clue: clueText }))}</div>`
       : "";
+
+  const formatLine = (txt) => (hideZhHints ? esc(txt) : formatVerticalZhHtml(txt));
 
   const storyHtml = `
     <div class="mq-zh-passage-row">
@@ -111,17 +130,21 @@ export function renderChineseQuest(
           ? `<img class="mq-zh-scene-icon" src="${esc(worldImg(`items/${payload.scene_item_id}.svg`, sha8))}" alt="" width="74" height="74" />`
           : ""
       }
-      <div class="mq-zh-story-box ${subtitleLit || isClosure ? "zh-subtitle-lit" : ""}" data-testid="zh-story-box">
+      <div
+        class="mq-zh-story-box ${subtitleLit || isClosure ? "zh-subtitle-lit" : ""}"
+        data-testid="zh-story-box"
+        ${isHorizontal ? 'style="flex-direction:column;align-items:flex-start;"' : ""}
+      >
         ${storyLines
           .map(
             (line) =>
-              `<div class="mq-zh-line zh-vertical">${formatVerticalZhHtml(line)}</div>`
+              `<div class="mq-zh-line zh-vertical" ${isHorizontal ? 'style="max-height:none;"' : ""}>${formatLine(line)}</div>`
           )
           .join("")}
       </div>
       <div class="mq-zh-question-box" data-testid="zh-question-box">
-        <span class="mq-pill" style="background:#FFE4E6;border-color:#E11D48;color:#9F1239;font-size:0.78rem;">題目</span>
-        <div class="mq-zh-q-line zh-vertical">${formatVerticalZhHtml(questionIvs)}</div>
+        <span class="mq-pill" style="background:#FFE4E6;border-color:#E11D48;color:#9F1239;font-size:0.78rem;">${esc(t("encounter.chinese_quest.question_pill"))}</span>
+        <div class="mq-zh-q-line zh-vertical" ${isHorizontal ? 'style="max-height:none;"' : ""}>${formatLine(questionText)}</div>
       </div>
     </div>
   `;
@@ -167,13 +190,15 @@ export function renderChineseQuest(
         const pb = placedByCell.get(key);
         const isGuided = guidedCells.has(key);
         if (ab) {
+          const abLabel = pickLocalized(ab, "label") || ab.block_id || "";
           cells.push(`
             <div class="mq-zh-cell is-anchor" data-grid-row="${r}" data-grid-col="${c}" style="background:${esc(ab.color || "#FEF3C7")};">
               ${ab.icon_item_id ? `<img src="${esc(worldImg(`items/${ab.icon_item_id}.svg`, sha8))}" alt="" width="40" height="40" />` : ""}
-              <span class="mq-zh-cell-lbl">${esc(ab.label_zh)}</span>
+              <span class="mq-zh-cell-lbl">${esc(abLabel)}</span>
             </div>
           `);
         } else {
+          const pbLabel = pb ? pickLocalized(pb, "label") || pb.block_id : "";
           cells.push(`
             <button
               type="button"
@@ -186,8 +211,8 @@ export function renderChineseQuest(
             >
               ${
                 pb
-                  ? `${pb.icon_item_id ? `<img src="${esc(worldImg(`items/${pb.icon_item_id}.svg`, sha8))}" alt="" width="40" height="40" />` : ""}<span class="mq-zh-cell-lbl">${esc(pb.label_zh)}</span>`
-                  : `<span class="mq-zh-cell-empty">點此放</span>`
+                  ? `${pb.icon_item_id ? `<img src="${esc(worldImg(`items/${pb.icon_item_id}.svg`, sha8))}" alt="" width="40" height="40" />` : ""}<span class="mq-zh-cell-lbl">${esc(pbLabel)}</span>`
+                  : `<span class="mq-zh-cell-empty">${esc(t("encounter.chinese_quest.tap_cell_empty"))}</span>`
               }
             </button>
           `);
@@ -202,12 +227,13 @@ export function renderChineseQuest(
           ${cells.join("")}
         </div>
         <div class="mq-zh-tray-col">
-          <div style="font-size:0.86rem;font-weight:800;color:var(--ink-muted);">先點積木，再點格子（點已放格可收回）</div>
+          <div style="font-size:0.86rem;font-weight:800;color:var(--ink-muted);">${esc(t("encounter.chinese_quest.tray_hint"))}</div>
           <div class="mq-zh-tray">
             ${blocks
               .map((b) => {
                 const isSel = draft.selectedBlockId === b.block_id;
                 const isPlaced = Boolean(draft.placements[b.block_id]);
+                const bLabel = pickLocalized(b, "label") || b.block_id;
                 return `
                   <button
                     type="button"
@@ -220,7 +246,7 @@ export function renderChineseQuest(
                     ${isDisabled ? 'disabled aria-disabled="true"' : ""}
                   >
                     ${b.icon_item_id ? `<img src="${esc(worldImg(`items/${b.icon_item_id}.svg`, sha8))}" alt="" width="44" height="44" />` : ""}
-                    <span>${esc(b.label_zh)}</span>
+                    <span>${esc(bLabel)}</span>
                   </button>
                 `;
               })
@@ -233,7 +259,7 @@ export function renderChineseQuest(
             data-testid="btn-zh-submit"
             ${isDisabled || !allPlaced ? "disabled" : ""}
           >
-            檢查擺放！
+            ${esc(t("encounter.chinese_quest.check_placement_btn"))}
           </button>
         </div>
       </div>
@@ -248,11 +274,13 @@ export function renderChineseQuest(
     for (let i = 0; i < expectedLen; i += 1) {
       const bid = draft.order[i];
       const bObj = bid ? blockById.get(bid) : null;
+      const bLabel = bObj ? pickLocalized(bObj, "label") || bObj.block_id : "";
       const guidedId =
         scaffoldLevel === "guided_completion" && Array.isArray(guidedAnswer?.order)
           ? guidedAnswer.order[i]
           : null;
-      const guidedHint = guidedId ? blockById.get(guidedId)?.label_zh || "" : "";
+      const guidedBlock = guidedId ? blockById.get(guidedId) : null;
+      const guidedHint = guidedBlock ? pickLocalized(guidedBlock, "label") || "" : "";
       slotsHtml.push(`
         <button
           type="button"
@@ -261,11 +289,11 @@ export function renderChineseQuest(
           data-testid="zh-order-slot-${i}"
           ${isDisabled || !bObj ? "disabled" : ""}
         >
-          <span class="mq-zh-step-num">第 ${i + 1} 步</span>
+          <span class="mq-zh-step-num">${esc(t("encounter.chinese_quest.step_num", { num: i + 1 }))}</span>
           ${
             bObj
-              ? `${bObj.icon_item_id ? `<img src="${esc(worldImg(`items/${bObj.icon_item_id}.svg`, sha8))}" alt="" width="40" height="40" />` : ""}<span>${esc(bObj.label_zh)}</span>`
-              : `<span class="mq-zh-cell-empty">${guidedHint ? `提示：${esc(guidedHint)}` : "空"}</span>`
+              ? `${bObj.icon_item_id ? `<img src="${esc(worldImg(`items/${bObj.icon_item_id}.svg`, sha8))}" alt="" width="40" height="40" />` : ""}<span>${esc(bLabel)}</span>`
+              : `<span class="mq-zh-cell-empty">${guidedHint ? esc(t("encounter.chinese_quest.guided_hint_prefix", { hint: guidedHint })) : esc(t("encounter.chinese_quest.empty_slot"))}</span>`
           }
         </button>
       `);
@@ -280,6 +308,7 @@ export function renderChineseQuest(
           ${blocks
             .map((b) => {
               const used = draft.order.includes(b.block_id);
+              const bLabel = pickLocalized(b, "label") || b.block_id;
               return `
                 <button
                   type="button"
@@ -289,7 +318,7 @@ export function renderChineseQuest(
                   ${isDisabled || used || ready ? "disabled" : ""}
                 >
                   ${b.icon_item_id ? `<img src="${esc(worldImg(`items/${b.icon_item_id}.svg`, sha8))}" alt="" width="44" height="44" />` : ""}
-                  <span>${esc(b.label_zh)}</span>
+                  <span>${esc(bLabel)}</span>
                 </button>
               `;
             })
@@ -303,7 +332,7 @@ export function renderChineseQuest(
             data-testid="btn-zh-submit"
             ${isDisabled || !ready ? "disabled" : ""}
           >
-            排好了！
+            ${esc(t("encounter.chinese_quest.order_done_btn"))}
           </button>
         </div>
       </div>
@@ -320,13 +349,14 @@ export function renderChineseQuest(
     workspaceHtml = `
       <div class="mq-zh-cond-area">
         <div class="mq-pill" data-testid="zh-condition-box" style="background:#FFF1F2;border-color:#F43F5E;color:#9F1239;">
-          已挑選：${draft.selectedIds.length} / ${targetCount} 塊
+          ${esc(t("encounter.chinese_quest.cond_picked_count", { selected: draft.selectedIds.length, target: targetCount }))}
         </div>
         <div class="mq-zh-cond-grid">
           ${blocks
             .map((b) => {
               const isSel = draft.selectedIds.includes(b.block_id);
               const isGuided = guidedSet.has(String(b.block_id));
+              const bLabel = pickLocalized(b, "label") || b.block_id;
               return `
                 <button
                   type="button"
@@ -338,7 +368,7 @@ export function renderChineseQuest(
                   ${isDisabled ? 'disabled aria-disabled="true"' : ""}
                 >
                   ${b.icon_item_id ? `<img src="${esc(worldImg(`items/${b.icon_item_id}.svg`, sha8))}" alt="" width="56" height="56" />` : ""}
-                  <span style="font-size:1.05rem;font-weight:900;">${esc(b.label_zh)}</span>
+                  <span style="font-size:1.05rem;font-weight:900;">${esc(bLabel)}</span>
                 </button>
               `;
             })
@@ -351,7 +381,7 @@ export function renderChineseQuest(
           data-testid="btn-zh-submit"
           ${isDisabled || !hasSelection ? "disabled" : ""}
         >
-          裝好了！
+          ${esc(t("encounter.chinese_quest.cond_done_btn"))}
         </button>
       </div>
     `;
@@ -361,7 +391,14 @@ export function renderChineseQuest(
       scaffoldLevel === "guided_completion" ? String(guidedAnswer?.action || "") : "";
     const effectiveVisionReady = Boolean(visionReady) && !isOfflineMode();
     const pct = Math.round(Math.max(0, Math.min(1, Number(actionLiveState?.progress || 0))) * 100);
-    const liveMsg = actionLiveState?.feedback_zh || "對著鏡頭做動作，或點下方按鈕回答！";
+    let liveMsg = t("encounter.chinese_quest.camera_prompt_hint");
+    if (actionLiveState?.feedback_code) {
+      const fbKey = `vision_feedback.${actionLiveState.feedback_code}`;
+      const translated = t(fbKey);
+      liveMsg = translated !== fbKey ? translated : actionLiveState.feedback_zh || liveMsg;
+    } else if (actionLiveState?.feedback_zh) {
+      liveMsg = actionLiveState.feedback_zh;
+    }
     const mustShowButtons = !effectiveVisionReady || Boolean(showTouchFallback);
 
     workspaceHtml = `
@@ -380,11 +417,11 @@ export function renderChineseQuest(
           </div>
           ${
             !mustShowButtons
-              ? `<button type="button" class="mq-btn mq-btn-secondary" id="btn-zh-action-fallback" data-testid="btn-zh-action-fallback">改用按鈕做動作</button>`
+              ? `<button type="button" class="mq-btn mq-btn-secondary" id="btn-zh-action-fallback" data-testid="btn-zh-action-fallback">${esc(t("encounter.chinese_quest.touch_fallback_btn"))}</button>`
               : ""
           }
         `
-            : `<div class="mq-pill" style="background:#FFF1F2;border-color:#F43F5E;color:#9F1239;">純觸控模式：點選正確的動作卡回答！</div>`
+            : `<div class="mq-pill" style="background:#FFF1F2;border-color:#F43F5E;color:#9F1239;">${esc(t("encounter.chinese_quest.touch_mode_pill"))}</div>`
         }
         ${
           mustShowButtons
@@ -393,6 +430,7 @@ export function renderChineseQuest(
             ${opts
               .map((ao) => {
                 const isGuided = guidedAct && guidedAct === ao.action_code;
+                const aoLabel = pickLocalized(ao, "label") || ao.action_code;
                 return `
                   <button
                     type="button"
@@ -403,7 +441,7 @@ export function renderChineseQuest(
                     ${isDisabled ? 'disabled aria-disabled="true"' : ""}
                   >
                     <span class="mq-zh-action-glyph">${esc(ao.icon_glyph || "✨")}</span>
-                    <span style="font-size:1.05rem;font-weight:900;">${esc(ao.label_zh)}</span>
+                    <span style="font-size:1.05rem;font-weight:900;">${esc(aoLabel)}</span>
                   </button>
                 `;
               })
@@ -426,7 +464,7 @@ export function renderChineseQuest(
     >
       <div class="mq-row" style="justify-content:space-between;">
         <div class="mq-row" style="gap:8px;">
-          <span class="mq-pill mq-zh-badge" data-testid="zh-mode-badge">${esc(badgeText)} · Lv${tier}</span>
+          <span class="mq-pill mq-zh-badge" data-testid="zh-mode-badge">${esc(badgeText)} · ${esc(tierLabel)}</span>
           ${l2Banner}
         </div>
         <div class="mq-row" style="gap:8px;">
@@ -436,13 +474,13 @@ export function renderChineseQuest(
             class="mq-btn mq-btn-blue"
             data-testid="btn-zh-replay"
           >
-            再聽一次 (Space)
+            ${esc(t("common.replay_audio_space"))}
           </button>
           ${
-            zhSpeechMode !== "off" &&
+            allowZhStoryBtn &&
             typeof hasZhAudio === "function" &&
             hasZhAudio(`zh_story_${variant.variant_id}`)
-              ? `<button type="button" id="btn-zh-play-story" class="mq-btn mq-btn-secondary" data-testid="btn-play-zh-audio">🔊 聽中文</button>`
+              ? `<button type="button" id="btn-zh-play-story" class="mq-btn mq-btn-secondary" data-testid="btn-play-zh-audio">${esc(t("common.play_zh_audio"))}</button>`
               : ""
           }
         </div>
@@ -451,7 +489,7 @@ export function renderChineseQuest(
       ${
         closureMessage
           ? `<div class="mq-closure-banner" data-testid="zh-closure-banner">
-              ${esc(closureMessage)}${evidenceIvs ? ` · ${esc(payload.evidence_zh || "")}` : ""}
+              ${esc(closureMessage)}${evidenceText ? ` · ${esc(evidenceText)}` : ""}
             </div>`
           : ""
       }

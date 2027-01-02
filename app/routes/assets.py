@@ -22,6 +22,7 @@ mimetypes.add_type("audio/mp4", ".m4a")
 mimetypes.add_type("image/webp", ".webp")
 mimetypes.add_type("image/svg+xml", ".svg")
 mimetypes.add_type("application/javascript", ".js")
+mimetypes.add_type("application/json", ".json")
 
 
 def _safe_resolve(root: Path, rel_path: str) -> Path:
@@ -38,6 +39,8 @@ def _guess_media_type(path: Path) -> str:
     ext = path.suffix.lower()
     if ext == ".js":
         return "application/javascript; charset=utf-8"
+    if ext == ".json":
+        return "application/json; charset=utf-8"
     if ext == ".css":
         return "text/css; charset=utf-8"
     if ext == ".woff2":
@@ -166,6 +169,17 @@ def serve_web_js(file_path: str) -> FileResponse:
 def serve_web_styles(file_path: str) -> FileResponse:
     """Serve CSS stylesheets with Cache-Control: no-cache."""
     target = _safe_resolve(WEB_DIR / "styles", file_path)
+    return FileResponse(
+        path=target,
+        media_type=_guess_media_type(target),
+        headers={"Cache-Control": "no-cache"},
+    )
+
+
+@router.get("/locales/{file_path:path}")
+def serve_web_locales(file_path: str) -> FileResponse:
+    """Serve capability registry and UI locale JSON files with Cache-Control: no-cache."""
+    target = _safe_resolve(WEB_DIR / "locales", file_path)
     return FileResponse(
         path=target,
         media_type=_guess_media_type(target),

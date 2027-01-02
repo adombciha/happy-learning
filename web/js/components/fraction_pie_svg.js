@@ -9,6 +9,8 @@
  *     dashed partition highlights and data-testid="fraction-l2-hint".
  */
 
+import { t } from "../i18n.js";
+
 function esc(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -163,7 +165,7 @@ export function renderFractionPieSvg(
   if (isCompare) {
     if (isBar) {
       svgContent = `
-        <text x="152" y="28" text-anchor="middle" font-size="14" font-weight="900" fill="#D96922">左邊這條</text>
+        <text x="152" y="28" text-anchor="middle" font-size="14" font-weight="900" fill="#D96922">${esc(t("encounter.math_helpers.fraction_left_bar"))}</text>
         ${drawBarShape({
           x: 32,
           y: 42,
@@ -175,7 +177,7 @@ export function renderFractionPieSvg(
           strokeColor: "#D96922",
           showDashedPartitions: isDemo,
         })}
-        <text x="448" y="28" text-anchor="middle" font-size="14" font-weight="900" fill="#2C6CB5">右邊這條</text>
+        <text x="448" y="28" text-anchor="middle" font-size="14" font-weight="900" fill="#2C6CB5">${esc(t("encounter.math_helpers.fraction_right_bar"))}</text>
         ${drawBarShape({
           x: 328,
           y: 42,
@@ -191,7 +193,7 @@ export function renderFractionPieSvg(
       svgH = 118;
     } else {
       svgContent = `
-        <text x="170" y="22" text-anchor="middle" font-size="14" font-weight="900" fill="#D96922">左邊這份</text>
+        <text x="170" y="22" text-anchor="middle" font-size="14" font-weight="900" fill="#D96922">${esc(t("encounter.math_helpers.fraction_left_pie"))}</text>
         ${drawPieShape({
           cx: 170,
           cy: 102,
@@ -202,7 +204,7 @@ export function renderFractionPieSvg(
           strokeColor: "#D96922",
           showDashedPartitions: isDemo,
         })}
-        <text x="430" y="22" text-anchor="middle" font-size="14" font-weight="900" fill="#2C6CB5">右邊這份</text>
+        <text x="430" y="22" text-anchor="middle" font-size="14" font-weight="900" fill="#2C6CB5">${esc(t("encounter.math_helpers.fraction_right_pie"))}</text>
         ${drawPieShape({
           cx: 430,
           cy: 102,
@@ -246,8 +248,15 @@ export function renderFractionPieSvg(
   let l2HintHtml = "";
   if (isDemo) {
     const hintText = isCompare
-      ? `分母都是 ${denominator}，比分子大小（${numerator}/${denominator} 和 ${compareNumerator}/${denominator}）`
-      : `平分成 ${denominator} 份（分母 ${denominator}），塗色 ${numerator} 份（分子 ${numerator}）→ ${numerator}/${denominator}`;
+      ? t("encounter.math_helpers.fraction_compare_hint", {
+          den: denominator,
+          num: numerator,
+          cmpNum: compareNumerator,
+        })
+      : t("encounter.math_helpers.fraction_identify_hint", {
+          den: denominator,
+          num: numerator,
+        });
     l2HintHtml = `
       <div
         class="mq-pill"
@@ -260,12 +269,12 @@ export function renderFractionPieSvg(
   }
 
   const caption = !lock1Passed
-    ? "先數一數整個披薩／長條平分成幾等份！"
+    ? t("encounter.math_helpers.fraction_lock1_caption")
     : isCompare
     ? compareGoal === "smaller"
-      ? "兩份平分的份數一樣多，哪一個塗色比較少（比較小）？"
-      : "兩份平分的份數一樣多，哪一個塗色比較多（比較大）？"
-    : "數數看有塗色的佔了幾份？選出正確的分數！";
+      ? t("encounter.math_helpers.fraction_compare_smaller_caption")
+      : t("encounter.math_helpers.fraction_compare_bigger_caption")
+    : t("encounter.math_helpers.fraction_identify_caption");
 
   containerEl.innerHTML = `
     <div
@@ -275,7 +284,7 @@ export function renderFractionPieSvg(
       data-op="${esc(payload?.op || (isCompare ? "fraction_compare" : "fraction_identify"))}"
       data-scaffold="${esc(scaffoldLevel)}"
     >
-      <svg viewBox="0 0 600 ${svgH}" width="100%" style="max-width:600px;" role="img" aria-label="${esc(caption)}">
+      <svg viewBox="0 0 600 ${svgH}" width="100%" style="max-width:600px;" role="img" aria-label="${esc(t("encounter.math_helpers.fraction_aria"))}">
         ${svgContent}
       </svg>
       ${l2HintHtml}

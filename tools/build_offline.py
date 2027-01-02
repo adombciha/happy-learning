@@ -21,6 +21,7 @@ DEFAULT_PACKS_DIR = Path("content_packs")
 DEFAULT_WORLD_DIR = Path("world_registry")
 DEFAULT_WEB_DIR = Path("web")
 DEFAULT_HQ_NAME = "喵喵樹屋基地"
+DEFAULT_HQ_NAME_EN = "Cat Tree HQ"
 
 # Verified 15-stage demo selection covering all 4 tracks, all 9 interaction types,
 # all 3 English modes, and all 4 Chinese modes while staying well under 30 MB.
@@ -57,35 +58,58 @@ DEFAULT_REWARDS_COPY: dict[str, Any] = {
         "explore_new": {
             "title_zh": "今天完成一關冒險",
             "title_ivs": "今天完成一關冒險",
+            "title_en": "Complete 1 adventure stage today",
         },
         "animal_helper_review": {
             "title_zh": "小動物需要你幫忙再巡邏一次",
             "title_ivs": "小動物需要你幫忙再巡邏一次",
+            "title_en": "An animal friend needs your patrol help again",
         },
         "earn_stars": {
             "title_zh": "收集閃亮星星或完成兩關",
             "title_ivs": "收集閃亮星星或完成兩關",
+            "title_en": "Collect 3 bright stars or clear 2 stages",
         },
     },
     "unlock_hints": {
         "daily_gift": {
             "text_zh": "完成今日禮盒解鎖",
             "text_ivs": "完成今日禮盒解鎖",
+            "text_en": "Unlock with today's gift box",
         },
         "star_milestone": {
             "text_zh": "累積星星解鎖",
             "text_ivs": "累積星星解鎖",
+            "text_en": "Unlock by collecting stars",
         },
         "stage": {
             "text_zh": "過關解鎖",
             "text_ivs": "過關解鎖",
+            "text_en": "Clear stage to unlock",
         },
     },
     "gift_unbox": {
         "heading_zh": "打開今日可愛禮盒",
         "heading_ivs": "打開今日可愛禮盒",
+        "heading_en": "Open Today's Cute Gift Box",
+        "title_zh": "今日驚喜禮盒",
+        "title_ivs": "今日驚喜禮盒",
+        "title_en": "Today's Surprise Gift Box",
+        "subtitle_zh": "可愛的新夥伴來找你玩囉",
+        "subtitle_ivs": "可愛的新夥伴來找你玩囉",
+        "subtitle_en": "A cute new friend is here to play!",
         "collected_all_zh": "全部可愛夥伴都收集齊全了",
         "collected_all_ivs": "全部可愛夥伴都收集齊全了",
+        "collected_all_en": "You have collected all the cute partners!",
+        "equip_btn_zh": "馬上帶在身邊",
+        "equip_btn_ivs": "馬上帶在身邊",
+        "equip_btn_en": "Equip Right Now",
+        "stash_btn_zh": "收進裝備櫃",
+        "stash_btn_ivs": "收進裝備櫃",
+        "stash_btn_en": "Put in Gear Locker",
+        "done_btn_zh": "完成",
+        "done_btn_ivs": "完成",
+        "done_btn_en": "Done",
     },
 }
 
@@ -224,10 +248,38 @@ def _load_public_rewards_copy(world_dir: Path) -> dict[str, Any]:
     if not isinstance(loaded, dict):
         return copy.deepcopy(DEFAULT_REWARDS_COPY)
     merged = copy.deepcopy(DEFAULT_REWARDS_COPY)
-    for section in ("missions", "unlock_hints", "gift_unbox"):
-        if isinstance(loaded.get(section), dict):
-            merged[section] = {**merged[section], **loaded[section]}
+    for section in ("missions", "unlock_hints"):
+        raw_sec = loaded.get(section)
+        if not isinstance(raw_sec, dict):
+            continue
+        for k, v in raw_sec.items():
+            if isinstance(v, dict) and isinstance(merged[section].get(k), dict):
+                merged[section][k] = {**merged[section][k], **v}
+            else:
+                merged[section][k] = v
+    if isinstance(loaded.get("gift_unbox"), dict):
+        merged["gift_unbox"] = {**merged["gift_unbox"], **loaded["gift_unbox"]}
     return merged
+
+
+def _normalize_public_characters(raw_chars: Any) -> Any:
+    """Ensure public character entries include a generic display_name_en fallback."""
+    def _norm_entry(item: dict[str, Any]) -> dict[str, Any]:
+        out = dict(item)
+        if not str(out.get("display_name_en") or "").strip():
+            callsign = str(out.get("role_callsign") or "").strip()
+            if callsign:
+                out["display_name_en"] = callsign
+        return out
+
+    if isinstance(raw_chars, dict):
+        return {
+            key: (_norm_entry(val) if isinstance(val, dict) else val)
+            for key, val in raw_chars.items()
+        }
+    if isinstance(raw_chars, list):
+        return [_norm_entry(item) if isinstance(item, dict) else item for item in raw_chars]
+    return raw_chars
 
 
 def _build_public_world_manifest(world_dir: Path) -> dict[str, Any]:
@@ -236,7 +288,7 @@ def _build_public_world_manifest(world_dir: Path) -> dict[str, Any]:
         path = world_dir / name
         return _read_json(path) if path.is_file() else default
 
-    characters = _load_public("characters.json", {})
+    characters = _normalize_public_characters(_load_public("characters.json", {}))
     vehicles = _load_public("vehicles.json", {})
     bosses = _load_public("bosses.json", {})
     biomes = _load_public("biomes.json", {})
@@ -249,6 +301,7 @@ def _build_public_world_manifest(world_dir: Path) -> dict[str, Any]:
     return {
         "world_assets_sha8": world_assets_sha8,
         "hq_name": DEFAULT_HQ_NAME,
+        "hq_name_en": DEFAULT_HQ_NAME_EN,
         "characters": characters,
         "vehicles": vehicles,
         "bosses": bosses,
@@ -530,6 +583,7 @@ def _build_demo_seed(
             {
                 "profile_id": "demo_hero",
                 "display_name": "示範小隊長",
+                "display_name_en": "Demo Captain",
                 "partner_id": "captain_milo",
                 "theme_color": "#FF8C42",
                 "avatar_style": "default_partner",
@@ -537,8 +591,10 @@ def _build_demo_seed(
                 "avatar_anchor": None,
                 "is_active": 1,
                 "sort_order": 0,
-                "show_zhuyin": True,
-                "zh_speech_mode": "off",
+                "show_zhuyin": None,
+                "zh_speech_mode": None,
+                "ui_language": None,
+                "voice_locale": None,
                 "unlocked_parts": hero_unlocked,
                 "equipped_parts": hero_equipped,
                 "created_at": DEMO_SEED_TS,
@@ -546,6 +602,7 @@ def _build_demo_seed(
             {
                 "profile_id": "demo_rookie",
                 "display_name": "新手探險家",
+                "display_name_en": "Rookie Explorer",
                 "partner_id": "patrol_blue",
                 "theme_color": "#4A90E2",
                 "avatar_style": "default_partner",
@@ -553,8 +610,10 @@ def _build_demo_seed(
                 "avatar_anchor": None,
                 "is_active": 1,
                 "sort_order": 1,
-                "show_zhuyin": True,
-                "zh_speech_mode": "off",
+                "show_zhuyin": None,
+                "zh_speech_mode": None,
+                "ui_language": None,
+                "voice_locale": None,
                 "unlocked_parts": [],
                 "equipped_parts": {},
                 "created_at": DEMO_SEED_TS + 1,
@@ -585,6 +644,9 @@ def _build_demo_seed(
                         "kind": "explore_new",
                         "title_zh": m1_copy.get("title_zh", "今天完成一關冒險"),
                         "title_ivs": m1_copy.get("title_ivs", "今天完成一關冒險"),
+                        "title_en": m1_copy.get(
+                            "title_en", "Complete 1 adventure stage today"
+                        ),
                         "target_count": 1,
                         "current_count": 1,
                         "completed": True,
@@ -595,6 +657,9 @@ def _build_demo_seed(
                         "kind": "animal_helper_review",
                         "title_zh": m2_copy.get("title_zh", "小動物需要你幫忙再巡邏一次"),
                         "title_ivs": m2_copy.get("title_ivs", "小動物需要你幫忙再巡邏一次"),
+                        "title_en": m2_copy.get(
+                            "title_en", "An animal friend needs your patrol help again"
+                        ),
                         "target_count": 1,
                         "current_count": 1,
                         "completed": True,
@@ -606,6 +671,9 @@ def _build_demo_seed(
                         "kind": "earn_stars",
                         "title_zh": m3_copy.get("title_zh", "收集閃亮星星或完成兩關"),
                         "title_ivs": m3_copy.get("title_ivs", "收集閃亮星星或完成兩關"),
+                        "title_en": m3_copy.get(
+                            "title_en", "Collect 3 bright stars or clear 2 stages"
+                        ),
                         "target_count": 3,
                         "current_count": 3,
                         "completed": True,
@@ -641,6 +709,8 @@ def _build_demo_seed(
             {"key": "sfx_enabled", "value": True},
             {"key": "show_zhuyin", "value": True},
             {"key": "zh_speech_mode", "value": "off"},
+            {"key": "ui_language", "value": "zh-TW-bpmf"},
+            {"key": "voice_locale", "value": "en-US"},
             {"key": "demo_relaxed_quota", "value": True},
             {"key": "timezone", "value": "Asia/Taipei"},
             {"key": "turn_soft_cap_seconds", "value": 600},
@@ -676,6 +746,12 @@ def _build_precache_manifest(
             for path in sorted(root.rglob("*")):
                 if path.is_file() and not path.name.startswith("."):
                     app_shell.append(f"./{path.relative_to(out_dir).as_posix()}")
+
+    locales_dir = out_dir / "locales"
+    if locales_dir.is_dir():
+        for path in sorted(locales_dir.rglob("*")):
+            if path.is_file() and not path.name.startswith("."):
+                app_shell.append(f"./{path.relative_to(out_dir).as_posix()}")
 
     app_shell.extend(
         [
@@ -815,7 +891,7 @@ def _build_precache_manifest(
 
 
 def _collect_public_character_strings(world_dir: Path) -> set[str]:
-    strings: set[str] = {DEFAULT_HQ_NAME}
+    strings: set[str] = {DEFAULT_HQ_NAME, DEFAULT_HQ_NAME_EN}
     chars_path = world_dir / "characters.json"
     if chars_path.is_file():
         chars_raw = _read_json(chars_path)
@@ -824,11 +900,69 @@ def _collect_public_character_strings(world_dir: Path) -> set[str]:
         )
         for item in items:
             if isinstance(item, dict):
-                for key in ("display_name", "zh_ivs"):
+                for key in ("display_name", "zh_ivs", "display_name_en", "role_callsign"):
                     val = item.get(key)
                     if isinstance(val, str) and val.strip():
                         strings.add(val.strip())
     return strings
+
+
+def _collect_nested_strings(
+    val: Any, public_strings: set[str], out: set[str]
+) -> None:
+    if isinstance(val, str):
+        s = val.strip()
+        if s and s not in public_strings:
+            out.add(s)
+    elif isinstance(val, dict):
+        for sub in val.values():
+            _collect_nested_strings(sub, public_strings, out)
+    elif isinstance(val, list):
+        for sub in val:
+            _collect_nested_strings(sub, public_strings, out)
+
+
+def _copy_locales(web_dir: Path, out_dir: Path) -> None:
+    """Dynamically copy web/locales/index.json and all referenced resource/overlay files."""
+    locales_src = web_dir / "locales"
+    index_path = locales_src / "index.json"
+    if not index_path.is_file():
+        return
+
+    index_data = _read_json(index_path)
+    if not isinstance(index_data, dict) or not isinstance(index_data.get("languages"), list):
+        raise OfflineBuildError(f"Invalid locale manifest: {index_path}")
+
+    locales_out = out_dir / "locales"
+    locales_out.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(index_path, locales_out / "index.json")
+
+    resolved_src_root = locales_src.resolve()
+    copied_rels: set[str] = set()
+    for entry in index_data.get("languages", []):
+        if not isinstance(entry, dict):
+            continue
+        for field in ("resource_file", "content_overlay_file"):
+            rel_raw = entry.get(field)
+            if not isinstance(rel_raw, str) or not rel_raw.strip():
+                continue
+            rel_clean = rel_raw.strip().lstrip("/")
+            if rel_clean in copied_rels:
+                continue
+            candidate = (resolved_src_root / rel_clean).resolve()
+            if candidate != resolved_src_root and resolved_src_root not in candidate.parents:
+                raise OfflineBuildError(
+                    f"Path traversal in locale {field}: {rel_raw!r}"
+                )
+            if not candidate.is_file():
+                raise OfflineBuildError(
+                    f"Missing locale {field} referenced by index.json: {candidate}"
+                )
+            rel_posix = candidate.relative_to(resolved_src_root)
+            dest_file = locales_out / rel_posix
+            dest_file.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(candidate, dest_file)
+            copied_rels.add(rel_clean)
 
 
 def run_privacy_audit(
@@ -869,9 +1003,13 @@ def run_privacy_audit(
         raise PrivacyAuditError(
             f"world_manifest.json hq_name mismatch: {out_manifest.get('hq_name')!r}"
         )
+    if out_manifest.get("hq_name_en") != DEFAULT_HQ_NAME_EN:
+        raise PrivacyAuditError(
+            f"world_manifest.json hq_name_en mismatch: {out_manifest.get('hq_name_en')!r}"
+        )
     public_chars_path = world_dir / "characters.json"
     if public_chars_path.is_file():
-        expected_chars = _read_json(public_chars_path)
+        expected_chars = _normalize_public_characters(_read_json(public_chars_path))
         if out_manifest.get("characters") != expected_chars:
             raise PrivacyAuditError(
                 "world_manifest.json characters do not match public characters.json."
@@ -919,18 +1057,22 @@ def run_privacy_audit(
                     f"Unable to parse {local_file} during audit: {exc}"
                 ) from exc
             if isinstance(names_raw, dict):
-                hq_val = names_raw.get("hq_name")
-                if (
-                    isinstance(hq_val, str)
-                    and hq_val.strip()
-                    and hq_val.strip() not in public_strings
-                ):
-                    forbidden_strings.add(hq_val.strip())
+                for hq_key in ("hq_name", "hq_name_en"):
+                    hq_val = names_raw.get(hq_key)
+                    if (
+                        isinstance(hq_val, str)
+                        and hq_val.strip()
+                        and hq_val.strip() not in public_strings
+                    ):
+                        forbidden_strings.add(hq_val.strip())
+                _collect_nested_strings(
+                    names_raw.get("hq_name_i18n"), public_strings, forbidden_strings
+                )
                 chars_val = names_raw.get("characters")
                 if isinstance(chars_val, dict):
                     for override in chars_val.values():
                         if isinstance(override, dict):
-                            for key in ("display_name", "zh_ivs"):
+                            for key in ("display_name", "zh_ivs", "display_name_en"):
                                 sval = override.get(key)
                                 if (
                                     isinstance(sval, str)
@@ -938,6 +1080,9 @@ def run_privacy_audit(
                                     and sval.strip() not in public_strings
                                 ):
                                     forbidden_strings.add(sval.strip())
+                            _collect_nested_strings(
+                                override.get("i18n"), public_strings, forbidden_strings
+                            )
             continue
 
         digest = _sha256_file(local_file)
@@ -1033,6 +1178,8 @@ def build_offline(
         if not src_static.is_file():
             raise OfflineBuildError(f"Missing required PWA file: {src_static}")
         shutil.copy2(src_static, out_dir / static_name)
+
+    _copy_locales(web_dir, out_dir)
 
     offline_config = {
         "mode": mode,

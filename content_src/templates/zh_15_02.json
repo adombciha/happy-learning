@@ -27,12 +27,19 @@
           "小貓找到了媽媽",
           "高興地󠇡抱在一起"
         ],
+        "story_lines_en": [
+          "Kitty found its mom!",
+          "They hug each other happily"
+        ],
         "question_zh": "小貓現在做什麼？",
         "question_ivs": "小貓現在做什麼？",
+        "question_en": "What does Kitty do now?",
         "scene_item_id": "cat",
         "clue_label_zh": "跟家人團聚心情非常開心",
+        "clue_label_en": "Reuniting with family feels super happy",
         "evidence_zh": "開心應該笑一笑",
         "evidence_ivs": "開心應該笑一笑",
+        "evidence_en": "Smile happily",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -78,24 +85,28 @@
             "action_code": "smile_big",
             "label_zh": "笑一笑",
             "label_ivs": "笑一笑",
+            "label_en": "Big smile",
             "icon_glyph": "😊"
           },
           {
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "closed_fist",
             "label_zh": "握拳頭",
             "label_ivs": "握拳頭",
+            "label_en": "Make a fist",
             "icon_glyph": "✊"
           }
         ]
@@ -123,12 +134,19 @@
           "星星突然閃一下",
           "好像在屋頂上方"
         ],
+        "story_lines_en": [
+          "A star twinkles up high",
+          "It shines right above the roof"
+        ],
         "question_zh": "你要往哪裡看？",
         "question_ivs": "你要往哪裡看？",
+        "question_en": "Which way should you look?",
         "scene_item_id": "star",
         "clue_label_zh": "星星亮在屋頂上面",
+        "clue_label_en": "Stars shine above the roof",
         "evidence_zh": "抬頭看上面找星星",
         "evidence_ivs": "抬頭看上面找星星",
+        "evidence_en": "Look up to spot the star",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -174,24 +192,28 @@
             "action_code": "look_up",
             "label_zh": "看上面",
             "label_ivs": "看上面",
+            "label_en": "Look up",
             "icon_glyph": "👆"
           },
           {
             "action_code": "look_left",
             "label_zh": "看左邊",
             "label_ivs": "看左邊",
+            "label_en": "Look left",
             "icon_glyph": "👈"
           },
           {
             "action_code": "look_right",
             "label_zh": "看右邊",
             "label_ivs": "看右邊",
+            "label_en": "Look right",
             "icon_glyph": "👉"
           },
           {
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           }
         ]
@@ -219,12 +241,19 @@
           "左邊傳來喵喵聲",
           "小貓可能在那裡"
         ],
+        "story_lines_en": [
+          "A meow sound comes from the left",
+          "Kitty might be over there"
+        ],
         "question_zh": "快去確認方向！",
         "question_ivs": "快去確認方向！",
+        "question_en": "Look to check the direction!",
         "scene_item_id": "ear",
         "clue_label_zh": "聲音從哪一邊傳出來？",
+        "clue_label_en": "Which side is the sound coming from?",
         "evidence_zh": "轉頭往左邊尋找",
         "evidence_ivs": "轉頭往左邊尋找",
+        "evidence_en": "Look to the left",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -270,24 +299,28 @@
             "action_code": "look_left",
             "label_zh": "看左邊",
             "label_ivs": "看左邊",
+            "label_en": "Look left",
             "icon_glyph": "👈"
           },
           {
             "action_code": "look_right",
             "label_zh": "看右邊",
             "label_ivs": "看右邊",
+            "label_en": "Look right",
             "icon_glyph": "👉"
           },
           {
             "action_code": "look_up",
             "label_zh": "看上面",
             "label_ivs": "看上面",
+            "label_en": "Look up",
             "icon_glyph": "👆"
           },
           {
             "action_code": "open_mouth",
             "label_zh": "張大嘴",
             "label_ivs": "張大嘴",
+            "label_en": "Open mouth",
             "icon_glyph": "😮"
           }
         ]
@@ -315,12 +348,19 @@
           "右邊草叢晃一下",
           "笑笑羊在那邊喔"
         ],
+        "story_lines_en": [
+          "The bushes rustle on the right",
+          "Sheep is over there!"
+        ],
         "question_zh": "快轉頭看哪一邊？",
         "question_ivs": "快轉頭看哪一邊？",
+        "question_en": "Which side should you look?",
         "scene_item_id": "sheep",
         "clue_label_zh": "找草叢晃動的那一側",
+        "clue_label_en": "Look toward the shaking bushes",
         "evidence_zh": "轉頭看右邊",
         "evidence_ivs": "轉頭看右邊",
+        "evidence_en": "Look to the right",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -366,24 +406,28 @@
             "action_code": "look_right",
             "label_zh": "看右邊",
             "label_ivs": "看右邊",
+            "label_en": "Look right",
             "icon_glyph": "👉"
           },
           {
             "action_code": "look_left",
             "label_zh": "看左邊",
             "label_ivs": "看左邊",
+            "label_en": "Look left",
             "icon_glyph": "👈"
           },
           {
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "closed_fist",
             "label_zh": "握拳頭",
             "label_ivs": "握拳頭",
+            "label_en": "Make a fist",
             "icon_glyph": "✊"
           }
         ]
@@ -411,12 +455,19 @@
           "烤好香噴噴麵包",
           "咬下去一口好香"
         ],
+        "story_lines_en": [
+          "Baked warm, yummy bread",
+          "Take a big yummy bite"
+        ],
         "question_zh": "要做出什麼動作？",
         "question_ivs": "要做出什麼動作？",
+        "question_en": "Which action should you do?",
         "scene_item_id": "bread",
         "clue_label_zh": "吃大口麵包先張開嘴",
+        "clue_label_en": "Open wide to take a big bite of bread",
         "evidence_zh": "張大嘴巴吃一口",
         "evidence_ivs": "張大嘴巴吃一口",
+        "evidence_en": "Open mouth wide for a bite",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -462,24 +513,28 @@
             "action_code": "open_mouth",
             "label_zh": "張大嘴",
             "label_ivs": "張大嘴",
+            "label_en": "Open mouth",
             "icon_glyph": "😮"
           },
           {
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "look_up",
             "label_zh": "看上面",
             "label_ivs": "看上面",
+            "label_en": "Look up",
             "icon_glyph": "👆"
           },
           {
             "action_code": "point_up",
             "label_zh": "指上面",
             "label_ivs": "指上面",
+            "label_en": "Point up",
             "icon_glyph": "☝️"
           }
         ]
@@ -507,12 +562,19 @@
           "哥哥讓弟弟先選",
           "弟弟開心地󠇡道謝"
         ],
+        "story_lines_en": [
+          "Big brother lets little brother pick first",
+          "Little brother says thank you happily"
+        ],
         "question_zh": "這個舉動比什麼？",
         "question_ivs": "這個舉動比什麼？",
+        "question_en": "Which sign fits this kind act?",
         "scene_item_id": "heart",
         "clue_label_zh": "互相禮讓是非常棒的事",
+        "clue_label_en": "Sharing turns kindly is wonderful",
         "evidence_zh": "比個讚誇獎哥哥",
         "evidence_ivs": "比個讚誇獎哥哥",
+        "evidence_en": "Thumbs up to praise big brother",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -558,24 +620,28 @@
             "action_code": "thumb_up",
             "label_zh": "比個讚",
             "label_ivs": "比個讚",
+            "label_en": "Thumbs up",
             "icon_glyph": "👍"
           },
           {
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "look_left",
             "label_zh": "看左邊",
             "label_ivs": "看左邊",
+            "label_en": "Look left",
             "icon_glyph": "👈"
           }
         ]

@@ -366,7 +366,7 @@ def test_offline_demo_standalone_subpath_e2e(tmp_path: Path) -> None:
         page.locator('[data-testid="toggle-sfx-enabled"]').click()
         expect(page.locator('[data-testid="sfx-global-status"]')).to_contain_text("靜音")
 
-        page.locator('[data-testid="btn-toggle-zhuyin"]').click()
+        page.locator('[data-testid="select-global-ui-language"]').select_option("zh-TW")
         expect(page.locator('[data-testid="zhuyin-global-status"]')).to_contain_text("關閉注音")
 
         page.locator('[data-testid="input-new-profile-name"]').fill("測試新小貓")

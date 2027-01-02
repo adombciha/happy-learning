@@ -27,12 +27,19 @@
           "彩虹掛在高空",
           "抬頭才看得到"
         ],
+        "story_lines_en": [
+          "A rainbow shines high in the sky",
+          "Look up high to see it"
+        ],
         "question_zh": "請跟著一起做！",
         "question_ivs": "請跟著一起做！",
+        "question_en": "Please do it together!",
         "scene_item_id": "rainbow",
         "clue_label_zh": "高空在你的頭頂方向",
+        "clue_label_en": "The high sky is above your head",
         "evidence_zh": "抬頭往上面看",
         "evidence_ivs": "抬頭往上面看",
+        "evidence_en": "Look up high",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -78,24 +85,28 @@
             "action_code": "look_up",
             "label_zh": "看上面",
             "label_ivs": "看上面",
+            "label_en": "Look up",
             "icon_glyph": "👆"
           },
           {
             "action_code": "look_left",
             "label_zh": "看左邊",
             "label_ivs": "看左邊",
+            "label_en": "Look left",
             "icon_glyph": "👈"
           },
           {
             "action_code": "look_right",
             "label_zh": "看右邊",
             "label_ivs": "看右邊",
+            "label_en": "Look right",
             "icon_glyph": "👉"
           },
           {
             "action_code": "open_mouth",
             "label_zh": "張大嘴",
             "label_ivs": "張大嘴",
+            "label_en": "Open mouth",
             "icon_glyph": "😮"
           }
         ]
@@ -123,12 +134,19 @@
           "公車從左邊來",
           "轉頭往左看吧"
         ],
+        "story_lines_en": [
+          "The bus comes from the left",
+          "Turn your head and look left"
+        ],
         "question_zh": "你要往哪裡看？",
         "question_ivs": "你要往哪裡看？",
+        "question_en": "Which way should you look?",
         "scene_item_id": "bus",
         "clue_label_zh": "讀出句子裡的方位詞",
+        "clue_label_en": "Read the direction word in the sentence",
         "evidence_zh": "轉頭看左邊",
         "evidence_ivs": "轉頭看左邊",
+        "evidence_en": "Look to the left",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -174,24 +192,28 @@
             "action_code": "look_left",
             "label_zh": "看左邊",
             "label_ivs": "看左邊",
+            "label_en": "Look left",
             "icon_glyph": "👈"
           },
           {
             "action_code": "look_right",
             "label_zh": "看右邊",
             "label_ivs": "看右邊",
+            "label_en": "Look right",
             "icon_glyph": "👉"
           },
           {
             "action_code": "look_up",
             "label_zh": "看上面",
             "label_ivs": "看上面",
+            "label_en": "Look up",
             "icon_glyph": "👆"
           },
           {
             "action_code": "smile_big",
             "label_zh": "笑一笑",
             "label_ivs": "笑一笑",
+            "label_en": "Big smile",
             "icon_glyph": "😊"
           }
         ]
@@ -219,12 +241,19 @@
           "小鳥停在右邊",
           "快轉頭看右邊"
         ],
+        "story_lines_en": [
+          "A little bird perches on the right",
+          "Turn your head to look right"
+        ],
         "question_zh": "請做對的動作！",
         "question_ivs": "請做對的動作！",
+        "question_en": "Do the matching action!",
         "scene_item_id": "bird",
         "clue_label_zh": "讀出「右邊」這個方向",
+        "clue_label_en": "Read the direction \"right\"",
         "evidence_zh": "轉頭看右邊",
         "evidence_ivs": "轉頭看右邊",
+        "evidence_en": "Look to the right",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -270,24 +299,28 @@
             "action_code": "look_right",
             "label_zh": "看右邊",
             "label_ivs": "看右邊",
+            "label_en": "Look right",
             "icon_glyph": "👉"
           },
           {
             "action_code": "look_left",
             "label_zh": "看左邊",
             "label_ivs": "看左邊",
+            "label_en": "Look left",
             "icon_glyph": "👈"
           },
           {
             "action_code": "look_up",
             "label_zh": "看上面",
             "label_ivs": "看上面",
+            "label_en": "Look up",
             "icon_glyph": "👆"
           },
           {
             "action_code": "open_mouth",
             "label_zh": "張大嘴",
             "label_ivs": "張大嘴",
+            "label_en": "Open mouth",
             "icon_glyph": "😮"
           }
         ]
@@ -315,12 +348,19 @@
           "我要咬大蘋果",
           "先張開大嘴巴"
         ],
+        "story_lines_en": [
+          "I want to bite a big apple",
+          "Open your mouth wide first"
+        ],
         "question_zh": "快做出動作吧！",
         "question_ivs": "快做出動作吧！",
+        "question_en": "Show the matching action!",
         "scene_item_id": "apple",
         "clue_label_zh": "吃大口蘋果嘴巴要張大",
+        "clue_label_en": "Open your mouth wide to bite a big apple",
         "evidence_zh": "張大嘴巴咬一口",
         "evidence_ivs": "張大嘴巴咬一口",
+        "evidence_en": "Open mouth wide to take a bite",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -366,24 +406,28 @@
             "action_code": "open_mouth",
             "label_zh": "張大嘴",
             "label_ivs": "張大嘴",
+            "label_en": "Open mouth",
             "icon_glyph": "😮"
           },
           {
             "action_code": "smile_big",
             "label_zh": "笑一笑",
             "label_ivs": "笑一笑",
+            "label_en": "Big smile",
             "icon_glyph": "😊"
           },
           {
             "action_code": "look_up",
             "label_zh": "看上面",
             "label_ivs": "看上面",
+            "label_en": "Look up",
             "icon_glyph": "👆"
           },
           {
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           }
         ]
@@ -411,12 +455,19 @@
           "拿到星星徽章",
           "大家開心笑一笑"
         ],
+        "story_lines_en": [
+          "You earned a star badge!",
+          "Everyone gives a happy smile"
+        ],
         "question_zh": "做什麼表情呢？",
         "question_ivs": "做什麼表情呢？",
+        "question_en": "What face should you make?",
         "scene_item_id": "star",
         "clue_label_zh": "開心的表情就是嘴角上揚",
+        "clue_label_en": "A happy face has a big smile",
         "evidence_zh": "開心笑一笑",
         "evidence_ivs": "開心笑一笑",
+        "evidence_en": "Smile happily",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -462,24 +513,28 @@
             "action_code": "smile_big",
             "label_zh": "笑一笑",
             "label_ivs": "笑一笑",
+            "label_en": "Big smile",
             "icon_glyph": "😊"
           },
           {
             "action_code": "open_mouth",
             "label_zh": "張大嘴",
             "label_ivs": "張大嘴",
+            "label_en": "Open mouth",
             "icon_glyph": "😮"
           },
           {
             "action_code": "look_left",
             "label_zh": "看左邊",
             "label_ivs": "看左邊",
+            "label_en": "Look left",
             "icon_glyph": "👈"
           },
           {
             "action_code": "look_right",
             "label_zh": "看右邊",
             "label_ivs": "看右邊",
+            "label_en": "Look right",
             "icon_glyph": "👉"
           }
         ]
@@ -507,12 +562,19 @@
           "老鷹飛在天上",
           "快抬頭看上面"
         ],
+        "story_lines_en": [
+          "Eagle flies high in the sky",
+          "Look up above right now"
+        ],
         "question_zh": "你要往哪邊看？",
         "question_ivs": "你要往哪邊看？",
+        "question_en": "Which way should you look?",
         "scene_item_id": "eagle",
         "clue_label_zh": "老鷹在天上，不是在地上",
+        "clue_label_en": "Eagles fly in the sky, not on the ground",
         "evidence_zh": "往上面看老鷹",
         "evidence_ivs": "往上面看老鷹",
+        "evidence_en": "Look up to see Eagle",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -558,24 +620,28 @@
             "action_code": "look_up",
             "label_zh": "看上面",
             "label_ivs": "看上面",
+            "label_en": "Look up",
             "icon_glyph": "👆"
           },
           {
             "action_code": "open_mouth",
             "label_zh": "張大嘴",
             "label_ivs": "張大嘴",
+            "label_en": "Open mouth",
             "icon_glyph": "😮"
           },
           {
             "action_code": "smile_big",
             "label_zh": "笑一笑",
             "label_ivs": "笑一笑",
+            "label_en": "Big smile",
             "icon_glyph": "😊"
           },
           {
             "action_code": "look_left",
             "label_zh": "看左邊",
             "label_ivs": "看左邊",
+            "label_en": "Look left",
             "icon_glyph": "👈"
           }
         ]

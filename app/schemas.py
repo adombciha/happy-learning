@@ -214,6 +214,7 @@ class TwoLockMathPayload(BaseModel):
     visual_groups: list[int]
     en_text: str
     zh_tw: str
+    i18n: dict[str, dict[str, Any]] | None = None
 
 
 class EcoComicBeat(BaseModel):
@@ -229,6 +230,9 @@ class EcoComicPayload(BaseModel):
     options: list[dict[str, Any]]
     correct_option_id: str
     closure_cue: LocalizedRichCue
+    theme_badge: str | None = None
+    theme_badge_en: str | None = None
+    i18n: dict[str, dict[str, Any]] | None = None
 
 
 class MathVariant(BaseModel):
@@ -255,6 +259,7 @@ class ClockReadPayload(BaseModel):
     visual_groups: list[int]
     en_text: str
     zh_tw: str
+    i18n: dict[str, dict[str, Any]] | None = None
 
 
 class ClockVariant(BaseModel):
@@ -281,6 +286,7 @@ class FractionPayload(BaseModel):
     visual_groups: list[int]
     en_text: str
     zh_tw: str
+    i18n: dict[str, dict[str, Any]] | None = None
 
 
 class FractionVariant(BaseModel):
@@ -308,6 +314,7 @@ class EnglishOption(BaseModel):
     label_ivs: str = ""
     icon_item_id: str | None = None
     letter_badge: str | None = None
+    i18n: dict[str, dict[str, Any]] | None = None
 
 
 class EnglishQuestPayload(BaseModel):
@@ -320,6 +327,7 @@ class EnglishQuestPayload(BaseModel):
     options: list[EnglishOption]
     correct_option_id: str
     closure_cue: LocalizedRichCue
+    i18n: dict[str, dict[str, Any]] | None = None
 
 
 class EnglishVariant(BaseModel):
@@ -335,25 +343,31 @@ class ChineseBlockItem(BaseModel):
     block_id: str
     label_zh: str
     label_ivs: str
+    label_en: str | None = None
     icon_item_id: str | None = None
     color: str | None = None
+    i18n: dict[str, dict[str, Any]] | None = None
 
 
 class ChineseAnchorBlock(BaseModel):
     block_id: str
     label_zh: str
     label_ivs: str
+    label_en: str | None = None
     row: int = Field(..., ge=0, le=3)
     col: int = Field(..., ge=0, le=3)
     icon_item_id: str | None = None
     color: str | None = None
+    i18n: dict[str, dict[str, Any]] | None = None
 
 
 class ChineseActionOption(BaseModel):
     action_code: BodyActionCode
     label_zh: str
     label_ivs: str
+    label_en: str | None = None
     icon_glyph: str = ""
+    i18n: dict[str, dict[str, Any]] | None = None
 
 
 class ChineseQuestPayload(BaseModel):
@@ -361,12 +375,16 @@ class ChineseQuestPayload(BaseModel):
     difficulty_tier: Literal[1, 2, 3, 4] = 1
     story_lines_zh: list[str]
     story_lines_ivs: list[str]
+    story_lines_en: list[str] = Field(default_factory=list)
     question_zh: str
     question_ivs: str
+    question_en: str = ""
     scene_item_id: str | None = None
     clue_label_zh: str = ""
+    clue_label_en: str = ""
     evidence_zh: str = ""
     evidence_ivs: str = ""
+    evidence_en: str = ""
     prompt_cue: LocalizedRichCue
     closure_cue: LocalizedRichCue
     grid_rows: int = Field(2, ge=1, le=3)
@@ -378,6 +396,7 @@ class ChineseQuestPayload(BaseModel):
     expected_ids: list[str] = Field(default_factory=list)
     expected_action: BodyActionCode | None = None
     action_options: list[ChineseActionOption] = Field(default_factory=list)
+    i18n: dict[str, dict[str, Any]] | None = None
 
 
 class ChineseVariant(BaseModel):
@@ -396,6 +415,7 @@ class VisionActionResponse(BaseModel):
     matched: bool = False
     progress: float = Field(0.0, ge=0.0, le=1.0)
     feedback_zh: str = ""
+    feedback_code: str | None = None
 
 
 class RuleFeedbackCue(BaseModel):
@@ -414,6 +434,7 @@ class TowerHanoiPayload(BaseModel):
     rule_badge_ids: list[str] = Field(default_factory=list)
     rule_check_templates: list[dict[str, Any]] = Field(default_factory=list)
     onboarding_cues: list[LocalizedRichCue] = Field(default_factory=list)
+    i18n: dict[str, dict[str, Any]] | None = None
 
 
 class RuleGridPayload(BaseModel):
@@ -428,6 +449,7 @@ class RuleGridPayload(BaseModel):
     rule_badge_ids: list[str] = Field(default_factory=list)
     rule_check_templates: list[dict[str, Any]] = Field(default_factory=list)
     onboarding_cues: list[LocalizedRichCue] = Field(default_factory=list)
+    i18n: dict[str, dict[str, Any]] | None = None
 
 
 class MathPathNode(BaseModel):
@@ -435,6 +457,7 @@ class MathPathNode(BaseModel):
     op: Literal["add", "sub", "mul", "div"]
     operand: int = Field(..., ge=1)
     label: str
+    i18n: dict[str, dict[str, Any]] | None = None
 
 
 class MathPathPayload(BaseModel):
@@ -445,13 +468,16 @@ class MathPathPayload(BaseModel):
     rule_badge_ids: list[str] = Field(default_factory=list)
     rule_check_templates: list[dict[str, Any]] = Field(default_factory=list)
     onboarding_cues: list[LocalizedRichCue] = Field(default_factory=list)
+    i18n: dict[str, dict[str, Any]] | None = None
 
 
 class ChapterSpec(BaseModel):
     chapter_index: int = Field(..., ge=1)
     title_zh: str
     title_ivs: str
+    title_en: str | None = None
     biome_id: str
+    i18n: dict[str, dict[str, Any]] | None = None
 
 
 class VariantPool(BaseModel):
@@ -486,6 +512,7 @@ class StageSpec(BaseModel):
     order: int = Field(..., ge=1)
     title_zh: str
     title_ivs: str
+    title_en: str | None = None
     biome_id: str
     dispatch_beat_id: str
     unlock_after_stage_id: str | None = None
@@ -495,6 +522,7 @@ class StageSpec(BaseModel):
     onboarding_demo_id: str | None = None
     reward_part_ids: list[str]
     slots: list[ChallengeSlot]
+    i18n: dict[str, dict[str, Any]] | None = None
 
 
 class CurriculumGraph(BaseModel):
@@ -528,11 +556,13 @@ class AvatarPartSpec(BaseModel):
     layer: LayerName
     name_zh: str
     name_ivs: str
+    name_en: str | None = None
     asset_path: str
     unlock_stage_id: str | None = None
     unlock_source: UnlockSource = "stage"
     star_cost: int | None = None
     rarity: PartRarity = "common"
+    i18n: dict[str, dict[str, Any]] | None = None
 
 
 class DailyMissionItem(BaseModel):
@@ -540,10 +570,12 @@ class DailyMissionItem(BaseModel):
     kind: Literal["explore_new", "animal_helper_review", "earn_stars"]
     title_zh: str
     title_ivs: str
+    title_en: str | None = None
     target_count: int = Field(..., ge=1)
     current_count: int = Field(0, ge=0)
     completed: bool = False
     target_stage_id: str | None = None
+    i18n: dict[str, dict[str, Any]] | None = None
 
 
 class DailyMissionsSnapshot(BaseModel):
@@ -568,11 +600,13 @@ class ParentDailyMissionItem(BaseModel):
     mission_id: str
     kind: Literal["explore_new", "animal_helper_review", "earn_stars"]
     title_zh: str
+    title_en: str | None = None
     target_count: int = Field(..., ge=1)
     current_count: int = Field(0, ge=0)
     completed: bool = False
     target_stage_id: str | None = None
     reason_code: MissionReasonCode | None = None
+    i18n: dict[str, dict[str, Any]] | None = None
 
 
 class ParentDailyMissionSummary(BaseModel):
@@ -622,16 +656,21 @@ class MissionDispatchBeat(BaseModel):
     partner_id: str
     dispatch_cue: LocalizedRichCue
     victory_cue: LocalizedRichCue
+    i18n: dict[str, dict[str, Any]] | None = None
 
 
 class CharacterNameOverride(BaseModel):
     display_name: str
     zh_ivs: str | None = None
+    display_name_en: str | None = None
+    i18n: dict[str, dict[str, str]] | dict[str, str] | None = None
 
 
 class LocalNameOverrides(BaseModel):
     characters: dict[str, CharacterNameOverride] = Field(default_factory=dict)
     hq_name: str | None = None
+    hq_name_en: str | None = None
+    hq_name_i18n: dict[str, str] | None = None
 
 
 class WorldRegistry(BaseModel):
@@ -681,6 +720,8 @@ class ProfileSummary(BaseModel):
     equipped_parts: EquippedPartsMap = Field(default_factory=dict)
     show_zhuyin: bool = True
     zh_speech_mode: Literal["off", "on_tap", "auto"] = "off"
+    ui_language: str | None = None
+    voice_locale: str | None = None
 
 
 class ProfilesResponse(BaseModel):
@@ -904,6 +945,8 @@ class ParentSettingsUpdate(BaseModel):
     telemetry_ttl_days: int | None = Field(None, ge=7, le=365)
     show_zhuyin: bool | None = None
     zh_speech_mode: Literal["off", "on_tap", "auto"] | None = None
+    ui_language: str | None = None
+    voice_locale: str | None = None
     sfx_enabled: bool | None = None
 
 
@@ -911,21 +954,25 @@ class StageProgressSummary(BaseModel):
     stage_id: str
     order: int
     title_zh: str
+    title_en: str | None = None
     status: Literal["locked", "available", "in_progress", "cleared"]
     stars: int = Field(0, ge=0, le=3)
     independent_rate: float = Field(0.0, ge=0.0, le=1.0)
     stage_track: StageTrack = "core"
+    i18n: dict[str, dict[str, Any]] | None = None
 
 
 class ChapterDiagnostics(BaseModel):
     chapter_index: int = Field(..., ge=1)
     title_zh: str
+    title_en: str | None = None
     stages_total: int = Field(0, ge=0)
     stages_cleared: int = Field(0, ge=0)
     stars_earned: int = Field(0, ge=0)
     stars_max: int = Field(0, ge=0)
     mean_independent_rate: float = Field(0.0, ge=0.0, le=1.0)
     stages: list[StageProgressSummary] = Field(default_factory=list)
+    i18n: dict[str, dict[str, Any]] | None = None
 
 
 class ReasoningDiagnostics(BaseModel):
@@ -950,6 +997,8 @@ class ProfileCreateRequest(BaseModel):
     profile_id: str | None = Field(None, pattern=r"^[a-z0-9][a-z0-9_-]{1,31}$")
     show_zhuyin_override: ZhuyinOverride = "inherit"
     zh_speech_mode_override: ZhSpeechOverride = "inherit"
+    ui_language_override: str | None = None
+    voice_locale_override: str | None = None
 
 
 class ProfileUpdateRequest(BaseModel):
@@ -960,6 +1009,8 @@ class ProfileUpdateRequest(BaseModel):
     sort_order: int | None = Field(None, ge=0, le=999)
     show_zhuyin_override: ZhuyinOverride | None = None
     zh_speech_mode_override: ZhSpeechOverride | None = None
+    ui_language_override: str | None = None
+    voice_locale_override: str | None = None
 
 
 class ProfileManageResponse(BaseModel):
@@ -971,6 +1022,8 @@ class ProfileManageResponse(BaseModel):
     sort_order: int = 0
     show_zhuyin_override: ZhuyinOverride = "inherit"
     zh_speech_mode_override: ZhSpeechOverride = "inherit"
+    ui_language_override: str = "inherit"
+    voice_locale_override: str = "inherit"
 
 
 ExpressionLabel = Literal["FOCUSED", "HAPPY", "PUZZLED", "DISCOURAGED", "NEUTRAL"]
@@ -988,9 +1041,11 @@ class ExpressionEnrollResponse(BaseModel):
 class StageExpressionHotspot(BaseModel):
     stage_id: str
     title_zh: str
+    title_en: str | None = None
     puzzled_count: int = 0
     discouraged_count: int = 0
     total_samples: int = 0
+    i18n: dict[str, dict[str, Any]] | None = None
 
 
 class ExpressionDiagnostics(BaseModel):
@@ -1008,6 +1063,8 @@ class TwinDiagnostics(BaseModel):
     sort_order: int = 0
     show_zhuyin_override: ZhuyinOverride = "inherit"
     zh_speech_mode_override: ZhSpeechOverride = "inherit"
+    ui_language_override: str = "inherit"
+    voice_locale_override: str = "inherit"
     lock1_first_attempt_rate: float
     lock2_mean_sec: float
     lock2_median_sec: float
@@ -1032,6 +1089,7 @@ class ParentOverviewResponse(BaseModel):
     system_health: dict[str, Any]
     available_partners: dict[str, Any] = Field(default_factory=dict)
     archived_profiles: list[ProfileManageResponse] = Field(default_factory=list)
+    rewards_copy: dict[str, Any] = Field(default_factory=dict)
 
 
 class PartnerUpdateRequest(BaseModel):

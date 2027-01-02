@@ -11,12 +11,203 @@
 import { MAX_BINARY_BYTES } from "./api_client.js";
 import { packAssetUrl, worldAssetUrl } from "./asset_urls.js";
 
+/**
+ * Resolve an audio file entry for an assetId and targetAudioLocale.
+ * Checks future multi-locale audioManifest.locales[targetAudioLocale] first,
+ * then falls back to legacy audioManifest.files (en-US) / audioManifest.zh_files (cmn-TW).
+ */
+export function resolveAudioFile(assetId, targetAudioLocale, audioManifest) {
+  if (!assetId || !targetAudioLocale || !audioManifest || typeof audioManifest !== "object") {
+    return null;
+  }
+  const localeMap = audioManifest.locales?.[targetAudioLocale];
+  if (localeMap && typeof localeMap === "object" && localeMap[assetId]) {
+    return { locale: targetAudioLocale, entry: localeMap[assetId] };
+  }
+  if (targetAudioLocale === "en-US") {
+    const legacyEn = audioManifest.files?.[assetId] || audioManifest.assets?.[assetId];
+    if (legacyEn) {
+      return { locale: "en-US", entry: legacyEn };
+    }
+  }
+  if (targetAudioLocale === "cmn-TW") {
+    const legacyZh = audioManifest.zh_files?.[assetId];
+    if (legacyZh) {
+      return { locale: "cmn-TW", entry: legacyZh };
+    }
+  }
+  return null;
+}
+
+/**
+ * Pure playback-routing planner implementing the v0.23.0 cross-axis (language x voice) matrix.
+ */
+export function resolveCuePlaybackPlan({
+  cue = null,
+  voiceMeta = null,
+  langMeta = null,
+  interactionType = null,
+  variantId = null,
+  isClosure = false,
+  audioManifest = null,
+} = {}) {
+  const voice = voiceMeta || {};
+  const lang = langMeta || {};
+  const assetId = cue?.audio?.asset_id || null;
+
+  // Row 7: voice === "off" (primary_audio_locale === null)
+  if (!voice.primary_audio_locale) {
+    return {
+      primaryKey: null,
+      primaryLocale: null,
+      secondaryKey: null,
+      secondaryLocale: null,
+      secondaryTrigger: "none",
+      preloadEn: false,
+      preloadZh: false,
+    };
+  }
+
+  // Rows 1 & 2: english_quest_v1 target audio is ALWAYS locked to en-US
+  if (interactionType === "english_quest_v1") {
+    const hasSecondary =
+      (voice.secondary_trigger === "on_tap" || voice.secondary_trigger === "auto") &&
+      Boolean(voice.secondary_audio_locale);
+    const secondaryLocale = hasSecondary ? voice.secondary_audio_locale : null;
+    return {
+      primaryKey: assetId,
+      primaryLocale: "en-US",
+      secondaryKey: hasSecondary ? assetId : null,
+      secondaryLocale,
+      secondaryTrigger: hasSecondary ? voice.secondary_trigger : "none",
+      preloadEn: true,
+      preloadZh: secondaryLocale === "cmn-TW",
+    };
+  }
+
+  // Rows 3-6: chinese_quest_v1 respects allow_zh_story_audio for zh_story_* / zh_evidence_*
+  if (interactionType === "chinese_quest_v1") {
+    const allowZhStoryAudio = lang.allow_zh_story_audio !== false;
+    const storyOrEvidenceKey = variantId
+      ? isClosure
+        ? `zh_evidence_${variantId}`
+        : `zh_story_${variantId}`
+      : assetId;
+
+    if (allowZhStoryAudio) {
+      if (voice.primary_audio_locale === "cmn-TW") {
+        let primaryLocale = "cmn-TW";
+        let primaryKey = storyOrEvidenceKey;
+        if (
+          audioManifest &&
+          primaryKey &&
+          !resolveAudioFile(primaryKey, "cmn-TW", audioManifest) &&
+          voice.fallback_audio_locale &&
+          assetId &&
+          resolveAudioFile(assetId, voice.fallback_audio_locale, audioManifest)
+        ) {
+          primaryLocale = voice.fallback_audio_locale;
+          primaryKey = assetId;
+        }
+        return {
+          primaryKey,
+          primaryLocale,
+          secondaryKey: null,
+          secondaryLocale: null,
+          secondaryTrigger: "none",
+          preloadEn: voice.fallback_audio_locale === "en-US",
+          preloadZh: true,
+        };
+      }
+
+      const hasSecondary =
+        (voice.secondary_trigger === "on_tap" || voice.secondary_trigger === "auto") &&
+        Boolean(voice.secondary_audio_locale);
+      const secondaryLocale = hasSecondary ? voice.secondary_audio_locale : null;
+      return {
+        primaryKey: assetId,
+        primaryLocale: voice.primary_audio_locale,
+        secondaryKey: hasSecondary ? storyOrEvidenceKey : null,
+        secondaryLocale,
+        secondaryTrigger: hasSecondary ? voice.secondary_trigger : "none",
+        preloadEn:
+          voice.primary_audio_locale === "en-US" || voice.fallback_audio_locale === "en-US",
+        preloadZh: secondaryLocale === "cmn-TW",
+      };
+    }
+
+    // allow_zh_story_audio === false (e.g. en-US reading story_lines_en):
+    // Block BOTH zh_story_* and zh_evidence_*; cmn-TW plays short instruction prompt_cue only.
+    if (voice.primary_audio_locale === "cmn-TW") {
+      let primaryLocale = "cmn-TW";
+      if (
+        audioManifest &&
+        assetId &&
+        !resolveAudioFile(assetId, "cmn-TW", audioManifest) &&
+        voice.fallback_audio_locale &&
+        resolveAudioFile(assetId, voice.fallback_audio_locale, audioManifest)
+      ) {
+        primaryLocale = voice.fallback_audio_locale;
+      }
+      return {
+        primaryKey: assetId,
+        primaryLocale,
+        secondaryKey: null,
+        secondaryLocale: null,
+        secondaryTrigger: "none",
+        preloadEn: voice.fallback_audio_locale === "en-US",
+        preloadZh: true,
+      };
+    }
+
+    return {
+      primaryKey: assetId,
+      primaryLocale: voice.primary_audio_locale,
+      secondaryKey: null,
+      secondaryLocale: null,
+      secondaryTrigger: "none",
+      preloadEn:
+        voice.primary_audio_locale === "en-US" || voice.fallback_audio_locale === "en-US",
+      preloadZh: false,
+    };
+  }
+
+  // All other interaction types (math, logic, eco_comic, clock, fraction, dispatch)
+  let primaryLocale = voice.primary_audio_locale;
+  if (
+    audioManifest &&
+    assetId &&
+    !resolveAudioFile(assetId, primaryLocale, audioManifest) &&
+    voice.fallback_audio_locale &&
+    resolveAudioFile(assetId, voice.fallback_audio_locale, audioManifest)
+  ) {
+    primaryLocale = voice.fallback_audio_locale;
+  }
+
+  const hasSecondary =
+    (voice.secondary_trigger === "on_tap" || voice.secondary_trigger === "auto") &&
+    Boolean(voice.secondary_audio_locale);
+  const secondaryLocale = hasSecondary ? voice.secondary_audio_locale : null;
+
+  return {
+    primaryKey: assetId,
+    primaryLocale,
+    secondaryKey: hasSecondary ? assetId : null,
+    secondaryLocale,
+    secondaryTrigger: hasSecondary ? voice.secondary_trigger : "none",
+    preloadEn:
+      primaryLocale === "en-US" || voice.fallback_audio_locale === "en-US",
+    preloadZh: primaryLocale === "cmn-TW" || secondaryLocale === "cmn-TW",
+  };
+}
+
 export class MediaController {
   constructor({ onHealthIssue = null } = {}) {
     this.onHealthIssue = onHealthIssue;
     this.audioCtx = null;
-    this._stageBuffers = new Map(); // asset_id -> AudioBuffer
-    this._zhBuffers = new Map(); // zh_key -> AudioBuffer
+    this._stageBuffers = new Map(); // asset_id -> AudioBuffer (en-US / default)
+    this._zhBuffers = new Map(); // zh_key -> AudioBuffer (cmn-TW)
+    this._localeBuffers = new Map(); // audioLocale -> Map(key -> AudioBuffer)
     this._sfxBuffers = new Map(); // sfx_id -> AudioBuffer
     this._sfxVolumes = new Map(); // sfx_id -> number (0..1)
     this._activeSource = null;
@@ -183,26 +374,142 @@ export class MediaController {
   }
 
   /**
-   * Preload and decode stage .m4a AudioBuffers (and optional cmn-TW buffers);
-   * clears previous stage cache first.
+   * Collect audio assetIds and cmn-TW zhKeys from a stage/variant payload object.
    */
-  async preloadStageAudio(packVersion, audioManifest, assetIds = [], zhKeys = []) {
+  _extractCuesFromStageData(stageData) {
+    const assetIds = [];
+    const zhKeys = [];
+    if (!stageData || typeof stageData !== "object") {
+      return { assetIds, zhKeys };
+    }
+
+    const pushCue = (cue) => {
+      if (cue?.audio?.asset_id) {
+        assetIds.push(cue.audio.asset_id);
+        zhKeys.push(cue.audio.asset_id);
+      }
+    };
+
+    const visitVariant = (v) => {
+      if (!v || typeof v !== "object") return;
+      for (const p of v.story_panels || []) {
+        pushCue(p?.cue);
+      }
+      pushCue(v.payload?.prompt_cue);
+      pushCue(v.payload?.question_cue);
+      pushCue(v.payload?.closure_cue);
+      for (const ob of v.payload?.onboarding_cues || []) {
+        pushCue(ob);
+      }
+      for (const rc of v.payload?.rule_check_templates || []) {
+        pushCue(rc?.prompt_cue);
+      }
+      if (v.interaction_type === "chinese_quest_v1" && v.variant_id) {
+        zhKeys.push(`zh_story_${v.variant_id}`);
+        zhKeys.push(`zh_evidence_${v.variant_id}`);
+      }
+    };
+
+    pushCue(stageData.dispatch_cue);
+    pushCue(stageData.victory_cue);
+    for (const slot of stageData.slots || []) {
+      if (!slot || typeof slot !== "object") continue;
+      if (slot.variant) {
+        visitVariant(slot.variant);
+      } else {
+        visitVariant(slot);
+      }
+    }
+    if (stageData.variant) {
+      visitVariant(stageData.variant);
+    }
+    if (stageData.payload || stageData.story_panels) {
+      visitVariant(stageData);
+    }
+    return { assetIds, zhKeys };
+  }
+
+  /**
+   * Preload and decode stage .m4a AudioBuffers (and optional cmn-TW / locale buffers);
+   * clears previous stage cache first.
+   * Supports both:
+   *   - preloadStageAudio(packVersion, audioManifest, assetIds = [], zhKeys = [], options = {})
+   *   - preloadStageAudio(stageData, audioManifest, { packVersion, voiceMeta, langMeta, assetIds, zhKeys })
+   * Respects voiceMeta (skips preload when voice === "off") and langMeta.allow_zh_story_audio.
+   */
+  async preloadStageAudio(
+    packVersionOrStage,
+    audioManifest,
+    assetIdsOrOptions = [],
+    zhKeysArg = [],
+    optionsArg = {}
+  ) {
     this.releaseStageAudio();
-    if (!packVersion || !audioManifest) {
+    if (!packVersionOrStage || !audioManifest) {
       return;
     }
-    const enList = Array.isArray(assetIds) ? assetIds : [];
-    const zhList = Array.isArray(zhKeys) ? zhKeys : [];
-    if (enList.length === 0 && zhList.length === 0) {
+
+    let packVersion = "";
+    let enList = [];
+    let rawZhList = [];
+    let options = {};
+
+    if (typeof packVersionOrStage === "object") {
+      options =
+        assetIdsOrOptions && !Array.isArray(assetIdsOrOptions) ? assetIdsOrOptions : {};
+      packVersion = options.packVersion || packVersionOrStage.pack_version || "";
+      const extracted = this._extractCuesFromStageData(packVersionOrStage);
+      enList = Array.isArray(options.assetIds) ? options.assetIds : extracted.assetIds;
+      rawZhList = Array.isArray(options.zhKeys) ? options.zhKeys : extracted.zhKeys;
+    } else {
+      packVersion = packVersionOrStage;
+      enList = Array.isArray(assetIdsOrOptions) ? assetIdsOrOptions : [];
+      rawZhList = Array.isArray(zhKeysArg) ? zhKeysArg : [];
+      options = optionsArg && typeof optionsArg === "object" ? optionsArg : {};
+    }
+
+    if (!packVersion) {
+      return;
+    }
+
+    const { voiceMeta = null, langMeta = null } = options;
+    if (voiceMeta && !voiceMeta.primary_audio_locale) {
+      return;
+    }
+
+    const allowZhStory = langMeta ? langMeta.allow_zh_story_audio !== false : true;
+    const zhList = allowZhStory
+      ? rawZhList
+      : rawZhList.filter(
+          (k) => !String(k).startsWith("zh_story_") && !String(k).startsWith("zh_evidence_")
+        );
+
+    const uniqueIds = [...new Set(enList.filter(Boolean))];
+    const wantZh =
+      !voiceMeta ||
+      voiceMeta.primary_audio_locale === "cmn-TW" ||
+      voiceMeta.secondary_audio_locale === "cmn-TW";
+    const zhCandidates = wantZh
+      ? [
+          ...new Set([
+            ...zhList.filter(Boolean),
+            ...(voiceMeta?.primary_audio_locale === "cmn-TW" ? uniqueIds : []),
+          ]),
+        ]
+      : [];
+
+    const extraPrimaryLocale =
+      voiceMeta?.primary_audio_locale &&
+      voiceMeta.primary_audio_locale !== "en-US" &&
+      voiceMeta.primary_audio_locale !== "cmn-TW"
+        ? voiceMeta.primary_audio_locale
+        : null;
+
+    if (uniqueIds.length === 0 && zhCandidates.length === 0) {
       return;
     }
     await this._ensureAudioContext();
     if (!this.audioCtx) return;
-
-    const filesMap = audioManifest.files || audioManifest.assets || audioManifest;
-    const zhFilesMap = audioManifest.zh_files || {};
-    const uniqueIds = [...new Set(enList.filter(Boolean))];
-    const uniqueZhKeys = [...new Set(zhList.filter((k) => k && zhFilesMap[k]))];
 
     try {
       this._stagePreloadAbort?.abort();
@@ -210,7 +517,15 @@ export class MediaController {
     const controller = new AbortController();
     this._stagePreloadAbort = controller;
 
-    const decodeInto = async (targetMap, key, entry) => {
+    const getLocaleMap = (loc) => {
+      if (!this._localeBuffers.has(loc)) {
+        this._localeBuffers.set(loc, new Map());
+      }
+      return this._localeBuffers.get(loc);
+    };
+
+    const decodeInto = async (targetMap, localeName, key, entry) => {
+      if (!entry) return;
       const relPath =
         typeof entry === "string"
           ? entry
@@ -240,6 +555,9 @@ export class MediaController {
         }
         if (controller.signal.aborted || !this.audioCtx) return;
         targetMap.set(key, decoded);
+        if (localeName) {
+          getLocaleMap(localeName).set(key, decoded);
+        }
       } catch (err) {
         if (err?.name === "AbortError" || controller.signal.aborted) return;
         this._reportIssue("audio_decode_fallback", {
@@ -250,14 +568,57 @@ export class MediaController {
       }
     };
 
-    await Promise.all([
-      ...uniqueIds.map((assetId) => decodeInto(this._stageBuffers, assetId, filesMap?.[assetId])),
-      ...uniqueZhKeys.map((zk) => decodeInto(this._zhBuffers, zk, zhFilesMap[zk])),
-    ]);
+    const tasks = [];
+    const needEn =
+      !voiceMeta ||
+      voiceMeta.primary_audio_locale === "en-US" ||
+      voiceMeta.fallback_audio_locale === "en-US";
+    if (needEn) {
+      for (const assetId of uniqueIds) {
+        const resolved = resolveAudioFile(assetId, "en-US", audioManifest);
+        const fallbackEntry =
+          resolved?.entry || audioManifest?.files?.[assetId] || audioManifest?.assets?.[assetId];
+        if (fallbackEntry) {
+          tasks.push(decodeInto(this._stageBuffers, "en-US", assetId, fallbackEntry));
+        }
+      }
+    }
+
+    if (wantZh) {
+      for (const zk of zhCandidates) {
+        const resolved = resolveAudioFile(zk, "cmn-TW", audioManifest);
+        if (resolved?.entry) {
+          tasks.push(decodeInto(this._zhBuffers, "cmn-TW", zk, resolved.entry));
+        }
+      }
+    }
+
+    if (extraPrimaryLocale) {
+      const locMap = getLocaleMap(extraPrimaryLocale);
+      for (const assetId of uniqueIds) {
+        const resolved = resolveAudioFile(assetId, extraPrimaryLocale, audioManifest);
+        if (resolved?.entry) {
+          tasks.push(decodeInto(locMap, extraPrimaryLocale, assetId, resolved.entry));
+        }
+      }
+    }
+
+    await Promise.all(tasks);
   }
 
   hasZhAudio(zhKey) {
     return Boolean(zhKey && this._zhBuffers.has(zhKey));
+  }
+
+  _getBufferForLocale(key, audioLocale = "en-US") {
+    if (!key) return null;
+    if (audioLocale === "cmn-TW") {
+      return this._zhBuffers.get(key) || this._localeBuffers.get("cmn-TW")?.get(key) || null;
+    }
+    if (audioLocale === "en-US") {
+      return this._stageBuffers.get(key) || this._localeBuffers.get("en-US")?.get(key) || null;
+    }
+    return this._localeBuffers.get(audioLocale)?.get(key) || null;
   }
 
   releaseStageAudio() {
@@ -268,6 +629,7 @@ export class MediaController {
     this.stopCurrentCue();
     this._stageBuffers.clear();
     this._zhBuffers.clear();
+    this._localeBuffers.clear();
   }
 
   releaseAll() {
@@ -423,6 +785,124 @@ export class MediaController {
         }
       },
     });
+  }
+
+  /**
+   * Play a preloaded buffer for a specific audio locale with guaranteed onSubtitleReveal timing.
+   */
+  async _playBuffer(buffer, assetId, durationMs = 0, { onAudioStart = null, onSubtitleReveal = null } = {}) {
+    this.stopCurrentCue();
+    if (typeof onAudioStart === "function") {
+      onAudioStart();
+    }
+
+    let revealed = false;
+    const revealOnce = () => {
+      if (revealed) return;
+      revealed = true;
+      if (this._activeSubtitleTimer !== null) {
+        clearTimeout(this._activeSubtitleTimer);
+        this._activeSubtitleTimer = null;
+      }
+      if (typeof onSubtitleReveal === "function") {
+        onSubtitleReveal();
+      }
+    };
+
+    const bufferDurationMs = buffer ? Math.round(buffer.duration * 1000) : 0;
+    const effectiveDurationMs = Math.max(Number(durationMs) || 0, bufferDurationMs);
+    const fallbackMs = Math.max(1200, effectiveDurationMs + 300);
+
+    this._activeSubtitleTimer = setTimeout(revealOnce, fallbackMs);
+
+    if (buffer && this.audioCtx) {
+      try {
+        if (
+          this.audioCtx.state === "suspended" &&
+          typeof this.audioCtx.resume === "function"
+        ) {
+          const res = this.audioCtx.resume();
+          if (res && typeof res.catch === "function") res.catch(() => {});
+        }
+        const source = this.audioCtx.createBufferSource();
+        source.buffer = buffer;
+        source.connect(this.audioCtx.destination);
+        source.onended = () => {
+          if (this._activeSource === source) {
+            this._activeSource = null;
+          }
+          revealOnce();
+        };
+        this._activeSource = source;
+        source.start(0);
+      } catch (err) {
+        this._reportIssue("audio_playback_fallback", {
+          asset_id: assetId,
+          message: err?.message || String(err),
+        });
+      }
+    }
+  }
+
+  /**
+   * Play a cue according to the dual-axis (language x voice) routing matrix.
+   */
+  async playCueForVoice(
+    cue,
+    voiceMeta,
+    {
+      langMeta = null,
+      interactionType = null,
+      variantId = null,
+      isClosure = false,
+      audioManifest = null,
+      onAudioStart = null,
+      onSubtitleReveal = null,
+    } = {}
+  ) {
+    const plan = resolveCuePlaybackPlan({
+      cue,
+      voiceMeta,
+      langMeta,
+      interactionType,
+      variantId,
+      isClosure,
+      audioManifest,
+    });
+    const durationMs = Number(cue?.audio?.duration_ms || 0);
+
+    if (!plan.primaryKey || !plan.primaryLocale) {
+      await this._playBuffer(null, null, durationMs, { onAudioStart, onSubtitleReveal });
+      return plan;
+    }
+
+    let primaryBuf = this._getBufferForLocale(plan.primaryKey, plan.primaryLocale);
+    if (!primaryBuf && voiceMeta?.fallback_audio_locale) {
+      const fallbackKey = cue?.audio?.asset_id || plan.primaryKey;
+      primaryBuf = this._getBufferForLocale(fallbackKey, voiceMeta.fallback_audio_locale);
+    }
+
+    const secondaryBuf =
+      plan.secondaryTrigger === "auto" && plan.secondaryKey && plan.secondaryLocale
+        ? this._getBufferForLocale(plan.secondaryKey, plan.secondaryLocale)
+        : null;
+
+    await this._playBuffer(primaryBuf, plan.primaryKey, durationMs, {
+      onAudioStart,
+      onSubtitleReveal: () => {
+        if (typeof onSubtitleReveal === "function") {
+          onSubtitleReveal();
+        }
+        if (secondaryBuf && plan.secondaryTrigger === "auto") {
+          if (plan.secondaryLocale === "cmn-TW") {
+            this.playZhCue(plan.secondaryKey);
+          } else {
+            this._playBuffer(secondaryBuf, plan.secondaryKey, 0);
+          }
+        }
+      },
+    });
+    return plan;
   }
 
   /**

@@ -11,6 +11,8 @@
  *   5. Division with remainder (group_basket_rem_v1) with div-basket-items + div-remainder-tray.
  */
 
+import { t } from "../i18n.js";
+
 function esc(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -152,7 +154,7 @@ export function renderGroupArraySvg(
         <g data-testid="div-basket">
           <rect x="${bx}" y="${basketTopY}" width="${basketW}" height="${basketH}" rx="16" fill="#FFFDF7" stroke="#C7A472" stroke-width="3" />
           <path d="M${bx + 8},${basketTopY + 8} L${bx + basketW - 8},${basketTopY + 8}" stroke="#E3C9A2" stroke-width="3" stroke-linecap="round" />
-          <text x="${centerX}" y="${basketTopY + basketH + 18}" text-anchor="middle" font-size="13" font-weight="800" fill="#766150">籃子 ${b + 1}</text>
+          <text x="${centerX}" y="${basketTopY + basketH + 18}" text-anchor="middle" font-size="13" font-weight="800" fill="#766150">${esc(t("encounter.math_helpers.group_basket_label", { num: b + 1 }))}</text>
           ${innerItems}
         </g>
       `;
@@ -179,7 +181,7 @@ export function renderGroupArraySvg(
           <rect x="${remX}" y="${basketTopY}" width="${remW}" height="${basketH}" rx="16" fill="rgba(247, 201, 72, 0.14)" stroke="#C9981B" stroke-width="2.8" stroke-dasharray="6 4" />
           ${remDots}
           <text x="${remX + remW / 2}" y="${basketTopY + basketH + 18}" text-anchor="middle" font-size="13" font-weight="900" fill="#9A6F08">
-            ${showDistributed ? `剩下 ${remainder} 個` : "剩下的放這"}
+            ${esc(showDistributed ? t("encounter.math_helpers.group_remainder_left", { count: remainder }) : t("encounter.math_helpers.group_remainder_label"))}
           </text>
         </g>
       `;
@@ -188,11 +190,11 @@ export function renderGroupArraySvg(
     const svgH = basketTopY + basketH + 30;
     const caption = isRemMode
       ? showDistributed
-        ? `每籃平分到 ${perBasket} 個，還剩下 ${remainder} 個！`
-        : `把 ${total} 個平分放進 ${baskets} 個籃子，看最後還剩下幾個`
+        ? t("encounter.math_helpers.group_div_rem_demo_caption", { perBasket, remainder })
+        : t("encounter.math_helpers.group_div_rem_caption", { total, baskets })
       : showDistributed
-      ? `每籃平分到 ${perBasket} 個！`
-      : `把 ${total} 個平分放進 ${baskets} 個籃子`;
+      ? t("encounter.math_helpers.group_div_demo_caption", { perBasket })
+      : t("encounter.math_helpers.group_div_caption", { total, baskets });
 
     containerEl.innerHTML = `
       <div
@@ -202,7 +204,7 @@ export function renderGroupArraySvg(
         data-op="${esc(op)}"
         data-scaffold="${esc(scaffoldLevel)}"
       >
-        <svg viewBox="0 0 600 ${svgH}" width="100%" style="max-width:600px;" role="img" aria-label="${esc(caption)}">
+        <svg viewBox="0 0 600 ${svgH}" width="100%" style="max-width:600px;" role="img" aria-label="${esc(t("encounter.math_helpers.group_basket_aria"))}">
           <rect x="30" y="10" width="540" height="${supplyH}" rx="14" fill="#FFF6E5" stroke="#E3C9A2" stroke-width="2.5" />
           ${supplyDots}
           ${arrowsHtml}
@@ -266,18 +268,18 @@ export function renderGroupArraySvg(
       hintContent = `
         <rect x="70" y="${hintY}" width="130" height="68" rx="14" fill="#FFFDF7" stroke="#FF8C42" stroke-width="2.8" />
         ${renderDotsInTray({ x: 70, y: hintY, w: 130, h: 68, count: Math.min(9, perGroup), dotColor: "#FF8C42", strokeColor: "#D96922" })}
-        <text x="135" y="${hintY + 86}" text-anchor="middle" font-size="13" font-weight="800" fill="#D96922">每組 ${perGroup} 個</text>
+        <text x="135" y="${hintY + 86}" text-anchor="middle" font-size="13" font-weight="800" fill="#D96922">${esc(t("encounter.math_helpers.group_per_group_label", { perGroup }))}</text>
         <text x="235" y="${hintY + 42}" text-anchor="middle" font-size="24" font-weight="900" fill="#3A2C22">×</text>
         <rect x="270" y="${hintY}" width="130" height="68" rx="14" fill="rgba(247, 201, 72, 0.16)" stroke="#C9981B" stroke-width="3" stroke-dasharray="6 4" />
-        <text x="335" y="${hintY + 44}" text-anchor="middle" font-size="26" font-weight="900" fill="#9A6F08">？ 組</text>
+        <text x="335" y="${hintY + 44}" text-anchor="middle" font-size="26" font-weight="900" fill="#9A6F08">${esc(t("encounter.math_helpers.group_unknown_groups_label"))}</text>
         <text x="435" y="${hintY + 42}" text-anchor="middle" font-size="24" font-weight="900" fill="#3A2C22">＝</text>
         <text x="498" y="${hintY + 44}" text-anchor="middle" font-size="24" font-weight="900" fill="#2C6CB5">${total}</text>
       `;
     }
 
     const caption = isDemo
-      ? `總共 ${total} 個，每組 ${perGroup} 個，剛好排成 ${groupCount} 組！`
-      : `共有 ${total} 個，每組放 ${perGroup} 個，需要幾組？`;
+      ? t("encounter.math_helpers.group_missing_demo_caption", { total, perGroup, groups: groupCount })
+      : t("encounter.math_helpers.group_missing_caption", { total, perGroup });
 
     containerEl.innerHTML = `
       <div
@@ -287,7 +289,7 @@ export function renderGroupArraySvg(
         data-op="${esc(op)}"
         data-scaffold="${esc(scaffoldLevel)}"
       >
-        <svg viewBox="0 0 600 ${svgH}" width="100%" style="max-width:600px;" role="img" aria-label="${esc(caption)}">
+        <svg viewBox="0 0 600 ${svgH}" width="100%" style="max-width:600px;" role="img" aria-label="${esc(t("encounter.math_helpers.group_array_aria"))}">
           <rect x="30" y="10" width="540" height="${supplyH}" rx="14" fill="#FFF6E5" stroke="#E3C9A2" stroke-width="2.5" />
           ${supplyDots}
           <g data-testid="mul-missing-hint">
@@ -353,7 +355,17 @@ export function renderGroupArraySvg(
         <g data-testid="mul-2step-sub">
           <rect x="160" y="${arraysBottomY + 4}" width="280" height="40" rx="12" fill="rgba(242, 108, 108, 0.14)" stroke="#C44A4A" stroke-width="2.4" stroke-dasharray="6 4" />
           <text x="300" y="${arraysBottomY + 29}" text-anchor="middle" font-size="15" font-weight="900" fill="#C44A4A">
-            ${isDemo ? `先算 ${groups} × ${perGroup} ＝ ${groups * perGroup}，再減掉 ${extraC} → ${groups * perGroup - extraC}` : `先算 ${groups} 組共有幾個，再拿走 ${extraC} 個`}
+            ${esc(
+              isDemo
+                ? t("encounter.math_helpers.group_2step_sub_demo_hint", {
+                    groups,
+                    perGroup,
+                    prod: groups * perGroup,
+                    extra: extraC,
+                    result: groups * perGroup - extraC,
+                  })
+                : t("encounter.math_helpers.group_2step_sub_hint", { groups, extra: extraC })
+            )}
           </text>
         </g>
       `;
@@ -375,7 +387,7 @@ export function renderGroupArraySvg(
             dotColor: "#4A90E2",
             strokeColor: "#2C6CB5",
           })}
-          <text x="${addBoxX + addBoxW / 2}" y="${22 + addBoxH + 18}" text-anchor="middle" font-size="14" font-weight="900" fill="#2C6CB5">多出 ${extraC} 個</text>
+          <text x="${addBoxX + addBoxW / 2}" y="${22 + addBoxH + 18}" text-anchor="middle" font-size="14" font-weight="900" fill="#2C6CB5">${esc(t("encounter.math_helpers.group_2step_extra_label", { extra: extraC }))}</text>
         </g>
       `;
       svgH = Math.max(svgH, 22 + addBoxH + 30);
@@ -383,11 +395,31 @@ export function renderGroupArraySvg(
 
     const caption = isSub
       ? isDemo
-        ? `${groups} × ${perGroup} ＝ ${groups * perGroup}，減掉 ${extraC} 剩下 ${groups * perGroup - extraC} 個！`
-        : `共有 ${groups} 組各 ${perGroup} 個，拿走 ${extraC} 個後剩多少？`
+        ? t("encounter.math_helpers.group_2step_sub_demo_caption", {
+            groups,
+            perGroup,
+            prod: groups * perGroup,
+            extra: extraC,
+            result: groups * perGroup - extraC,
+          })
+        : t("encounter.math_helpers.group_2step_sub_caption", {
+            groups,
+            perGroup,
+            extra: extraC,
+          })
       : isDemo
-      ? `${groups} × ${perGroup} ＝ ${groups * perGroup}，再加上 ${extraC} 一共 ${groups * perGroup + extraC} 個！`
-      : `共有 ${groups} 組各 ${perGroup} 個，再加上多出來的 ${extraC} 個`;
+      ? t("encounter.math_helpers.group_2step_add_demo_caption", {
+          groups,
+          perGroup,
+          prod: groups * perGroup,
+          extra: extraC,
+          result: groups * perGroup + extraC,
+        })
+      : t("encounter.math_helpers.group_2step_add_caption", {
+          groups,
+          perGroup,
+          extra: extraC,
+        });
 
     containerEl.innerHTML = `
       <div
@@ -397,7 +429,7 @@ export function renderGroupArraySvg(
         data-op="${esc(op)}"
         data-scaffold="${esc(scaffoldLevel)}"
       >
-        <svg viewBox="0 0 600 ${svgH}" width="100%" style="max-width:600px;" role="img" aria-label="${esc(caption)}">
+        <svg viewBox="0 0 600 ${svgH}" width="100%" style="max-width:600px;" role="img" aria-label="${esc(t("encounter.math_helpers.group_array_aria"))}">
           ${traysHtml}
           ${step2Html}
         </svg>
@@ -413,7 +445,7 @@ export function renderGroupArraySvg(
   if (op === "add") {
     const pileW = 220;
     const pileH = 120;
-    const caption = `${g0} 個和 ${g1} 個合起來（兩堆數量不一樣，用加法）`;
+    const caption = t("encounter.math_helpers.group_add_unequal_caption", { a: g0, b: g1 });
     containerEl.innerHTML = `
       <div
         class="mq-visual-board"
@@ -422,14 +454,14 @@ export function renderGroupArraySvg(
         data-op="add"
         data-scaffold="${esc(scaffoldLevel)}"
       >
-        <svg viewBox="0 0 580 156" width="100%" style="max-width:580px;" role="img" aria-label="${esc(caption)}">
+        <svg viewBox="0 0 580 156" width="100%" style="max-width:580px;" role="img" aria-label="${esc(t("encounter.math_helpers.group_array_aria"))}">
           <rect x="24" y="18" width="${pileW}" height="${pileH}" rx="16" fill="#FFF6E5" stroke="#FF8C42" stroke-width="3" />
           ${renderDotsInTray({ x: 24, y: 18, w: pileW, h: pileH, count: Math.min(15, g0), dotColor: "#FF8C42", strokeColor: "#D96922" })}
-          <text x="134" y="152" text-anchor="middle" font-size="14" font-weight="800" fill="#D96922">${g0} 個</text>
+          <text x="134" y="152" text-anchor="middle" font-size="14" font-weight="800" fill="#D96922">${esc(t("encounter.math_helpers.group_count_label", { count: g0 }))}</text>
           <text x="290" y="88" text-anchor="middle" font-size="32" font-weight="900" fill="#3A2C22">＋</text>
           <rect x="336" y="18" width="${pileW}" height="${pileH}" rx="16" fill="#EDF5FF" stroke="#4A90E2" stroke-width="3" />
           ${renderDotsInTray({ x: 336, y: 18, w: pileW, h: pileH, count: Math.min(15, g1), dotColor: "#4A90E2", strokeColor: "#2C6CB5" })}
-          <text x="446" y="152" text-anchor="middle" font-size="14" font-weight="800" fill="#2C6CB5">${g1} 個</text>
+          <text x="446" y="152" text-anchor="middle" font-size="14" font-weight="800" fill="#2C6CB5">${esc(t("encounter.math_helpers.group_count_label", { count: g1 }))}</text>
         </svg>
         <div style="font-weight:800;color:var(--ink-muted);font-size:0.98rem;">
           ${esc(caption)}
@@ -449,7 +481,7 @@ export function renderGroupArraySvg(
   let traysHtml = "";
   let splitHintHtml = "";
   let svgH = 156;
-  let caption = `共有 ${groups} 組，每組有 ${perGroup} 個`;
+  let caption = t("encounter.math_helpers.group_equal_caption", { groups, perGroup });
 
   if (splitByGroups) {
     const trayW = 102;
@@ -485,12 +517,12 @@ export function renderGroupArraySvg(
       <g data-testid="mul-5split-hint">
         <rect x="${topStartX - 8}" y="12" width="${5 * trayW + 4 * gap + 16}" height="${trayH + 20}" rx="16" fill="rgba(247, 201, 72, 0.10)" stroke="#C9981B" stroke-width="3" stroke-dasharray="7 5" />
         <text x="300" y="${22 + trayH + 24}" text-anchor="middle" font-size="13" font-weight="900" fill="#9A6F08">
-          先算上面 5 組（5 × ${perGroup}），再加下面 ${rem} 組！
+          ${esc(t("encounter.math_helpers.group_5split_group_hint", { perGroup, rem }))}
         </text>
       </g>
     `;
     svgH = botY + trayH + 18;
-    caption = `拆成 5 組 ＋ ${rem} 組，先算 5 組再加起來！`;
+    caption = t("encounter.math_helpers.group_5split_group_caption", { rem });
   } else {
     const trayW = Math.min(130, Math.floor((560 - (groups - 1) * 14) / groups));
     const trayH = perGroup > 5 ? 88 : 68;
@@ -513,7 +545,7 @@ export function renderGroupArraySvg(
             dotColor: "#FF8C42",
             strokeColor: "#D96922",
           })}
-          <text x="${tx + trayW / 2}" y="${ty + trayH + 20}" text-anchor="middle" font-size="13" font-weight="800" fill="#766150">第 ${i + 1} 組</text>
+          <text x="${tx + trayW / 2}" y="${ty + trayH + 20}" text-anchor="middle" font-size="13" font-weight="800" fill="#766150">${esc(t("encounter.math_helpers.group_item_label", { num: i + 1 }))}</text>
         </g>
       `;
     }
@@ -524,9 +556,13 @@ export function renderGroupArraySvg(
           <line x1="${startX - 4}" y1="${ty + 33}" x2="${startX + groups * trayW + (groups - 1) * gap + 4}" y2="${ty + 33}" stroke="#C9981B" stroke-width="2.5" stroke-dasharray="6 4" opacity="0.7" />
         </g>
       `;
-      caption = `每組拆成 5 個 ＋ ${perGroup - 5} 個一起算！`;
+      caption = t("encounter.math_helpers.group_5split_item_caption", { rem: perGroup - 5 });
     } else if (isDemo) {
-      caption = `${groups} 組，每組 ${perGroup} 個，合起來有 ${groups * perGroup} 個！`;
+      caption = t("encounter.math_helpers.group_equal_demo_caption", {
+        groups,
+        perGroup,
+        total: groups * perGroup,
+      });
     }
     svgH = ty + trayH + 34;
   }
@@ -539,7 +575,7 @@ export function renderGroupArraySvg(
       data-op="${esc(op)}"
       data-scaffold="${esc(scaffoldLevel)}"
     >
-      <svg viewBox="0 0 600 ${svgH}" width="100%" style="max-width:600px;" role="img" aria-label="${esc(caption)}">
+      <svg viewBox="0 0 600 ${svgH}" width="100%" style="max-width:600px;" role="img" aria-label="${esc(t("encounter.math_helpers.group_array_aria"))}">
         ${splitHintHtml}
         ${traysHtml}
       </svg>

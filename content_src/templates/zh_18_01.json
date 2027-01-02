@@ -27,12 +27,19 @@
           "太陽不放最左邊",
           "放雲上，雨放雲下"
         ],
+        "story_lines_en": [
+          "Do not put Sun on the far left",
+          "Put Sun above Cloud, Raindrop below"
+        ],
         "question_zh": "把太陽和雨放好！",
         "question_ivs": "把太陽和雨放好！",
+        "question_en": "Place the sun and raindrops!",
         "scene_item_id": null,
         "clue_label_zh": "以雲朵為中心放上面與下面",
+        "clue_label_en": "Start from Cloud, place above and below",
         "evidence_zh": "上太陽中雲朵下雨滴",
         "evidence_ivs": "上太陽中雲朵下雨滴",
+        "evidence_en": "Sun above, Cloud middle, Raindrop below",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -72,6 +79,7 @@
             "block_id": "cd",
             "label_zh": "雲朵",
             "label_ivs": "雲朵",
+            "label_en": "Cloud",
             "row": 1,
             "col": 1,
             "icon_item_id": "cloud",
@@ -83,6 +91,7 @@
             "block_id": "sn",
             "label_zh": "太陽",
             "label_ivs": "太陽",
+            "label_en": "Sun",
             "icon_item_id": "sun",
             "color": null
           },
@@ -90,6 +99,7 @@
             "block_id": "rn",
             "label_zh": "雨滴",
             "label_ivs": "雨滴",
+            "label_en": "Raindrop",
             "icon_item_id": "rain",
             "color": null
           }
@@ -132,12 +142,19 @@
           "小狗別站公園右",
           "站公園左，鳥站上"
         ],
+        "story_lines_en": [
+          "Do not put Puppy right of Park",
+          "Puppy left of Park, Bird above"
+        ],
         "question_zh": "排好小狗和小鳥！",
         "question_ivs": "排好小狗和小鳥！",
+        "question_en": "Place the puppy and bird!",
         "scene_item_id": null,
         "clue_label_zh": "讀清楚「別站」與「站」",
+        "clue_label_en": "Read \"do not stand\" and \"stand\" carefully",
         "evidence_zh": "左小狗上小鳥",
         "evidence_ivs": "左小狗上小鳥",
+        "evidence_en": "Puppy left, Bird above",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -177,6 +194,7 @@
             "block_id": "pk",
             "label_zh": "公園",
             "label_ivs": "公園",
+            "label_en": "Park",
             "row": 1,
             "col": 1,
             "icon_item_id": "park",
@@ -188,6 +206,7 @@
             "block_id": "dg",
             "label_zh": "小狗",
             "label_ivs": "小狗",
+            "label_en": "Puppy",
             "icon_item_id": "dog",
             "color": null
           },
@@ -195,6 +214,7 @@
             "block_id": "bd",
             "label_zh": "小鳥",
             "label_ivs": "小鳥",
+            "label_en": "Bird",
             "icon_item_id": "bird",
             "color": null
           }
@@ -237,12 +257,19 @@
           "麵包別放杯下面",
           "放杯右邊，蛋放上"
         ],
+        "story_lines_en": [
+          "Do not put Bread below Cup",
+          "Put Bread right of Cup, Egg above"
+        ],
         "question_zh": "放對兩塊早餐！",
         "question_ivs": "放對兩塊早餐！",
+        "question_en": "Place both breakfast blocks!",
         "scene_item_id": null,
         "clue_label_zh": "以水杯位置找右邊與上面",
+        "clue_label_en": "Start from Cup, look right and above",
         "evidence_zh": "右邊麵包上方雞蛋",
         "evidence_ivs": "右邊麵包上方雞蛋",
+        "evidence_en": "Bread on the right, Egg above",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -282,6 +309,7 @@
             "block_id": "cp",
             "label_zh": "水杯",
             "label_ivs": "水杯",
+            "label_en": "Cup",
             "row": 1,
             "col": 0,
             "icon_item_id": "cup",
@@ -293,6 +321,7 @@
             "block_id": "br",
             "label_zh": "麵包",
             "label_ivs": "麵包",
+            "label_en": "Bread",
             "icon_item_id": "bread",
             "color": null
           },
@@ -300,6 +329,7 @@
             "block_id": "eg",
             "label_zh": "雞蛋",
             "label_ivs": "雞蛋",
+            "label_en": "Egg",
             "icon_item_id": "egg",
             "color": null
           }
@@ -342,12 +372,19 @@
           "帽子放貓頭上面",
           "圍巾別放上放左"
         ],
+        "story_lines_en": [
+          "Hat goes right above Kitty",
+          "Do not put Scarf above; put it left"
+        ],
         "question_zh": "幫小貓穿好衣物！",
         "question_ivs": "幫小貓穿好衣物！",
+        "question_en": "Place Kitty's clothes!",
         "scene_item_id": null,
         "clue_label_zh": "帽子在上面，圍巾放左邊",
+        "clue_label_en": "Hat on top, Scarf on the left",
         "evidence_zh": "上方帽子左邊圍巾",
         "evidence_ivs": "上方帽子左邊圍巾",
+        "evidence_en": "Hat above, Scarf on the left",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -387,6 +424,7 @@
             "block_id": "ct",
             "label_zh": "小貓",
             "label_ivs": "小貓",
+            "label_en": "Kitty",
             "row": 1,
             "col": 1,
             "icon_item_id": "cat",
@@ -398,6 +436,7 @@
             "block_id": "ht",
             "label_zh": "帽子",
             "label_ivs": "帽子",
+            "label_en": "Hat",
             "icon_item_id": "hat",
             "color": null
           },
@@ -405,6 +444,7 @@
             "block_id": "sc",
             "label_zh": "圍巾",
             "label_ivs": "圍巾",
+            "label_en": "Scarf",
             "icon_item_id": "scarf",
             "color": null
           }
@@ -447,12 +487,19 @@
           "直尺別放書上面",
           "放書右邊，筆放左"
         ],
+        "story_lines_en": [
+          "Do not put Ruler above Book",
+          "Put Ruler right of Book, Pencil left"
+        ],
         "question_zh": "整理好書桌位置！",
         "question_ivs": "整理好書桌位置！",
+        "question_en": "Arrange the desk items!",
         "scene_item_id": null,
         "clue_label_zh": "左邊鉛筆，中間書，右邊尺",
+        "clue_label_en": "Pencil on left, Book in middle, Ruler on right",
         "evidence_zh": "左筆中書本右直尺",
         "evidence_ivs": "左筆中書本右直尺",
+        "evidence_en": "Pencil left, Book middle, Ruler right",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -492,6 +539,7 @@
             "block_id": "bk",
             "label_zh": "書本",
             "label_ivs": "書本",
+            "label_en": "Book",
             "row": 0,
             "col": 1,
             "icon_item_id": "book",
@@ -503,6 +551,7 @@
             "block_id": "rl",
             "label_zh": "直尺",
             "label_ivs": "直尺",
+            "label_en": "Ruler",
             "icon_item_id": "ruler",
             "color": null
           },
@@ -510,6 +559,7 @@
             "block_id": "pn",
             "label_zh": "鉛筆",
             "label_ivs": "鉛筆",
+            "label_en": "Pencil",
             "icon_item_id": "pencil",
             "color": null
           }
@@ -552,12 +602,19 @@
           "馴鹿別站冰下面",
           "站冰左，企鵝站右"
         ],
+        "story_lines_en": [
+          "Reindeer does not stand below",
+          "Reindeer on the left, Penguin on the right"
+        ],
         "question_zh": "排好冰地小隊伍！",
         "question_ivs": "排好冰地小隊伍！",
+        "question_en": "Line up the ice team!",
         "scene_item_id": null,
         "clue_label_zh": "馴鹿在左邊，企鵝在右邊",
+        "clue_label_en": "Reindeer on the left, Penguin on the right",
         "evidence_zh": "左馴鹿中冰塊右企鵝",
         "evidence_ivs": "左馴鹿中冰塊右企鵝",
+        "evidence_en": "Reindeer left, middle anchor, Penguin right",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -597,6 +654,7 @@
             "block_id": "pb",
             "label_zh": "北極熊",
             "label_ivs": "北極熊",
+            "label_en": "Polar Bear",
             "row": 0,
             "col": 1,
             "icon_item_id": "polar_bear",
@@ -608,6 +666,7 @@
             "block_id": "rd",
             "label_zh": "馴鹿",
             "label_ivs": "馴鹿",
+            "label_en": "Reindeer",
             "icon_item_id": "reindeer",
             "color": null
           },
@@ -615,6 +674,7 @@
             "block_id": "pg",
             "label_zh": "企鵝",
             "label_ivs": "企鵝",
+            "label_en": "Penguin",
             "icon_item_id": "penguin",
             "color": null
           }

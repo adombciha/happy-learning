@@ -35,7 +35,7 @@ def test_seed_only_populates_empty_profiles_table(tmp_path: Path) -> None:
     try:
         run_migrations(conn, "learning")
         seed_database(conn, settings)
-        assert int(conn.execute("PRAGMA user_version;").fetchone()[0]) == 5
+        assert int(conn.execute("PRAGMA user_version;").fetchone()[0]) == 6
         assert int(conn.execute("SELECT COUNT(*) FROM profiles;").fetchone()[0]) == 2
 
         # Replace defaults with a single custom child and re-seed: must NOT resurrect twin_a/twin_b

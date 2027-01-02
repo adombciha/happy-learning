@@ -7,6 +7,8 @@
  * borrow (1 ten -> 10 ones, 1 hundred -> 10 tens) hints.
  */
 
+import { t } from "../i18n.js";
+
 function esc(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -178,7 +180,7 @@ function renderTwoDigitBlocks(a, b, op, isDemo) {
           <path d="M${breakRodX + 16},66 Q${(breakRodX + onesOriginX) / 2},24 ${onesOriginX + 14},42" fill="none" stroke="#C9981B" stroke-width="3.2" stroke-dasharray="5 3" />
           <polygon points="${onesOriginX + 14},46 ${onesOriginX + 6},36 ${onesOriginX + 19},35" fill="#C9981B" />
           <rect x="${onesOriginX - 6}" y="38" width="112" height="122" rx="12" fill="rgba(247, 201, 72, 0.14)" stroke="#C9981B" stroke-width="2.5" stroke-dasharray="6 4" />
-          <text x="${onesOriginX + 50}" y="176" text-anchor="middle" font-size="13" font-weight="800" fill="#9A6F08">拆 1 十條 ＝ 10 個塊</text>
+          <text x="${onesOriginX + 50}" y="176" text-anchor="middle" font-size="13" font-weight="800" fill="#9A6F08">${esc(t("encounter.math_helpers.pv_break_ten_label"))}</text>
         </g>
       `;
 
@@ -199,7 +201,7 @@ function renderTwoDigitBlocks(a, b, op, isDemo) {
           dashed: isBorrowed,
         });
       }
-      caption = "退位提示：個位不夠減，拆 1 條十條變成 10 個小方塊！";
+      caption = t("encounter.math_helpers.pv_borrow_ten_caption");
     } else {
       for (let i = 0; i < tensA; i += 1) {
         const crossed = i >= Math.max(0, tensA - tensB);
@@ -223,17 +225,17 @@ function renderTwoDigitBlocks(a, b, op, isDemo) {
       if (isBorrow) {
         extraHintHtml += `
           <rect x="360" y="42" width="212" height="114" rx="14" fill="#FFFDF7" stroke="#E3C9A2" stroke-width="2.5" stroke-dasharray="6 4" />
-          <text x="466" y="88" text-anchor="middle" font-size="16" font-weight="800" fill="#766150">拿走 ${b}（${tensB} 十 ${onesB} 個）</text>
-          <text x="466" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#C9981B">想一想：個位 ${onesA} 不夠減 ${onesB} 喔！</text>
+          <text x="466" y="88" text-anchor="middle" font-size="16" font-weight="800" fill="#766150">${esc(t("encounter.math_helpers.pv_take_2d_label", { b, tensB, onesB }))}</text>
+          <text x="466" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#C9981B">${esc(t("encounter.math_helpers.pv_ones_short_label", { onesA, onesB }))}</text>
         `;
-        caption = `從 ${a} 裡面拿走 ${b}（提示：個位不夠減時需要拆十）`;
+        caption = t("encounter.math_helpers.pv_sub_2d_borrow_caption", { a, b });
       } else {
-        caption = `從 ${a} 裡面拿走 ${b}`;
+        caption = t("encounter.math_helpers.pv_sub_2d_caption", { a, b });
       }
     }
 
     svgContent = `
-      <text x="24" y="26" font-size="17" font-weight="900" fill="#3A2C22">原本有 ${a}（${tensA} 條十條、${onesA} 個方塊）</text>
+      <text x="24" y="26" font-size="17" font-weight="900" fill="#3A2C22">${esc(t("encounter.math_helpers.pv_start_2d_label", { a, tensA, onesA }))}</text>
       ${rodsHtml}
       ${cubesHtml}
       ${extraHintHtml}
@@ -295,14 +297,14 @@ function renderTwoDigitBlocks(a, b, op, isDemo) {
             stroke: "#C9981B",
             dashed: true,
           })}
-          <text x="${newRodX + 8}" y="176" text-anchor="middle" font-size="13" font-weight="900" fill="#9A6F08">+1 十條</text>
+          <text x="${newRodX + 8}" y="176" text-anchor="middle" font-size="13" font-weight="900" fill="#9A6F08">${esc(t("encounter.math_helpers.pv_plus_one_ten_label"))}</text>
         </g>
       `;
-      caption = "進位提示：10 個小方塊合成 1 條十條！";
+      caption = t("encounter.math_helpers.pv_carry_ones_caption");
     } else if (isCarry) {
-      caption = `${a} ＋ ${b}：把十條合起來，再把個塊湊滿 10 個看看！`;
+      caption = t("encounter.math_helpers.pv_add_2d_carry_caption", { a, b });
     } else {
-      caption = `${a} ＋ ${b}：十條配十條，個塊配個塊`;
+      caption = t("encounter.math_helpers.pv_add_2d_caption", { a, b });
     }
 
     svgContent = `
@@ -385,7 +387,7 @@ function renderThreeDigitBlocks(a, b, op, isDemo) {
           <g data-testid="borrow-break-hundred">
             <path d="M${bx + 38},${by + 16} Q${(bx + 38 + tensStartX) / 2},28 ${tensStartX + 10},44" fill="none" stroke="#C9981B" stroke-width="3" stroke-dasharray="5 3" />
             <rect x="18" y="182" width="232" height="44" rx="10" fill="rgba(247, 201, 72, 0.16)" stroke="#C9981B" stroke-width="2.2" stroke-dasharray="6 4" />
-            <text x="134" y="209" text-anchor="middle" font-size="13" font-weight="900" fill="#9A6F08">百位退位：拆 1 百片 ＝ 10 條十</text>
+            <text x="134" y="209" text-anchor="middle" font-size="13" font-weight="900" fill="#9A6F08">${esc(t("encounter.math_helpers.pv_break_hundred_label"))}</text>
           </g>
         `;
       }
@@ -438,7 +440,7 @@ function renderThreeDigitBlocks(a, b, op, isDemo) {
             <path d="M${brx + rodW + 2},${bry + 24} Q${(brx + onesOriginX) / 2},24 ${onesOriginX + 12},42" fill="none" stroke="#C9981B" stroke-width="3" stroke-dasharray="5 3" />
             <rect x="${onesOriginX - 8}" y="38" width="112" height="122" rx="12" fill="rgba(247, 201, 72, 0.14)" stroke="#C9981B" stroke-width="2.5" stroke-dasharray="6 4" />
             <rect x="272" y="182" width="236" height="44" rx="10" fill="rgba(247, 201, 72, 0.16)" stroke="#C9981B" stroke-width="2.2" stroke-dasharray="6 4" />
-            <text x="390" y="209" text-anchor="middle" font-size="13" font-weight="900" fill="#9A6F08">個位退位：拆 1 十條 ＝ 10 個塊</text>
+            <text x="390" y="209" text-anchor="middle" font-size="13" font-weight="900" fill="#9A6F08">${esc(t("encounter.math_helpers.pv_break_ten_label"))}</text>
           </g>
         `;
         const totalExpandedOnes = onesA + 10;
@@ -474,10 +476,10 @@ function renderThreeDigitBlocks(a, b, op, isDemo) {
       }
 
       caption = tensBorrow && onesBorrow
-        ? "連續退位提示：百位拆 10 條十、十位拆 10 個塊來減！"
+        ? t("encounter.math_helpers.pv_double_borrow_caption")
         : tensBorrow
-        ? "百位退位提示：十位不夠減，拆 1 片百片變成 10 條十條！"
-        : "個位退位提示：個位不夠減，拆 1 條十條變成 10 個小方塊！";
+        ? t("encounter.math_helpers.pv_borrow_hundred_caption")
+        : t("encounter.math_helpers.pv_borrow_ten_caption");
     } else {
       // Standard 3-digit sub (or L0 borrow prompt)
       hundredsHtml += drawHundredsGrid({
@@ -519,17 +521,17 @@ function renderThreeDigitBlocks(a, b, op, isDemo) {
       if (onesBorrow || tensBorrow) {
         extraHintHtml += `
           <rect x="458" y="46" width="242" height="114" rx="14" fill="#FFFDF7" stroke="#E3C9A2" stroke-width="2.5" stroke-dasharray="6 4" />
-          <text x="579" y="92" text-anchor="middle" font-size="15" font-weight="800" fill="#766150">拿走 ${b}（${hundredsB} 百 ${tensB} 十 ${onesB} 個）</text>
-          <text x="579" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#C9981B">不夠減的時候要往左邊借位喔！</text>
+          <text x="579" y="92" text-anchor="middle" font-size="15" font-weight="800" fill="#766150">${esc(t("encounter.math_helpers.pv_take_3d_label", { b, hundredsB, tensB, onesB }))}</text>
+          <text x="579" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#C9981B">${esc(t("encounter.math_helpers.pv_borrow_left_label"))}</text>
         `;
-        caption = `從 ${a} 裡面拿走 ${b}（提示：不夠減時需要退位借 10）`;
+        caption = t("encounter.math_helpers.pv_sub_3d_borrow_caption", { a, b });
       } else {
-        caption = `從 ${a} 裡面拿走 ${b}（百位減百位、十位減十位、個位減個位）`;
+        caption = t("encounter.math_helpers.pv_sub_3d_caption", { a, b });
       }
     }
 
     svgContent = `
-      <text x="20" y="28" font-size="17" font-weight="900" fill="#3A2C22">原本有 ${a}（${hundredsA} 百 ${tensA} 十 ${onesA} 個）</text>
+      <text x="20" y="28" font-size="17" font-weight="900" fill="#3A2C22">${esc(t("encounter.math_helpers.pv_start_3d_label", { a, hundredsA, tensA, onesA }))}</text>
       ${hundredsHtml}
       ${rodsHtml}
       ${cubesHtml}
@@ -634,7 +636,7 @@ function renderThreeDigitBlocks(a, b, op, isDemo) {
             stroke: "#C9981B",
             dashed: true,
           })}
-          <text x="54" y="214" font-size="14" font-weight="900" fill="#9A6F08">個位進位：10 個塊 ＝ +1 十條</text>
+          <text x="54" y="214" font-size="14" font-weight="900" fill="#9A6F08">${esc(t("encounter.math_helpers.pv_ones_carry_label"))}</text>
         </g>
       `;
     }
@@ -651,21 +653,21 @@ function renderThreeDigitBlocks(a, b, op, isDemo) {
             stroke: "#C9981B",
             dashed: true,
           })}
-          <text x="${boxX + 62}" y="214" font-size="14" font-weight="900" fill="#9A6F08">十位進位：10 十條 ＝ +1 百片</text>
+          <text x="${boxX + 62}" y="214" font-size="14" font-weight="900" fill="#9A6F08">${esc(t("encounter.math_helpers.pv_tens_carry_label"))}</text>
         </g>
       `;
     }
 
     if (isDemo && onesCarry && tensCarry) {
-      caption = "連續進位提示：10 個塊合成 1 十條，10 十條再合成 1 百片！";
+      caption = t("encounter.math_helpers.pv_double_carry_caption");
     } else if (isDemo && tensCarry) {
-      caption = "進位提示：10 條十條合成 1 片百片！";
+      caption = t("encounter.math_helpers.pv_carry_tens_caption");
     } else if (isDemo && onesCarry) {
-      caption = "進位提示：10 個小方塊合成 1 條十條！";
+      caption = t("encounter.math_helpers.pv_carry_ones_caption");
     } else if (onesCarry || tensCarry) {
-      caption = `${a} ＋ ${b}：百位配百位、十位配十位，滿 10 就進位！`;
+      caption = t("encounter.math_helpers.pv_add_3d_carry_caption", { a, b });
     } else {
-      caption = `${a} ＋ ${b}：百片配百片、十條配十條、個塊配個塊`;
+      caption = t("encounter.math_helpers.pv_add_3d_caption", { a, b });
     }
 
     svgContent = `
@@ -722,7 +724,7 @@ export function renderPlaceValueBlocksSvg(
       data-op="${esc(op)}"
       data-scaffold="${esc(scaffoldLevel)}"
     >
-      <svg viewBox="${rendered.viewBox}" width="100%" style="max-width:${rendered.maxWidth}px;" role="img" aria-label="${esc(rendered.caption)}">
+      <svg viewBox="${rendered.viewBox}" width="100%" style="max-width:${rendered.maxWidth}px;" role="img" aria-label="${esc(t("encounter.math_helpers.place_value_aria"))}">
         ${rendered.svgContent}
       </svg>
       <div style="font-weight:800;color:var(--ink-muted);font-size:0.98rem;">

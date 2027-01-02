@@ -2,6 +2,8 @@
  * Meow Quest V1 — Aligned Comparison Bar SVG (S4 bar_compare_v1)
  */
 
+import { t } from "../i18n.js";
+
 function esc(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -33,7 +35,7 @@ export function renderBarCompareSvg(
 
   containerEl.innerHTML = `
     <div class="mq-visual-board" data-testid="bar-compare-board" data-scaffold="${esc(scaffoldLevel)}">
-      <svg viewBox="0 0 520 144" width="100%" style="max-width:540px;" role="img" aria-label="對齊比較條狀圖 ${a} 與 ${b}">
+      <svg viewBox="0 0 520 144" width="100%" style="max-width:540px;" role="img" aria-label="${esc(t("encounter.math_helpers.bar_compare_aria", { a, b }))}">
         <!-- Top bar -->
         <text x="16" y="42" font-size="18" font-weight="800" fill="#3A2C22">${a}</text>
         <rect x="64" y="20" width="${wA}" height="34" rx="10" fill="#FF8C42" stroke="#D96922" stroke-width="3" />
@@ -59,14 +61,14 @@ export function renderBarCompareSvg(
             stroke-dasharray="6 4"
           />
           <text x="${64 + minW + diffW / 2}" y="134" text-anchor="middle" font-size="15" font-weight="800" fill="#C9981B">
-            多出 / 相差這一段！
+            ${esc(t("encounter.math_helpers.bar_compare_diff"))}
           </text>
         `
             : ""
         }
       </svg>
       <div style="font-weight:800;color:var(--ink-muted);font-size:0.98rem;">
-        ${isL2 ? "比一比虛線右邊相差的長度，用大數減小數！" : "把兩條排齊，比比看相差多少"}
+        ${esc(isL2 ? t("encounter.math_helpers.bar_compare_l2") : t("encounter.math_helpers.bar_compare_default"))}
       </div>
     </div>
   `;

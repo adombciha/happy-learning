@@ -15,6 +15,7 @@
  */
 
 import { worldAssetUrl } from "../asset_urls.js";
+import { t } from "../i18n.js";
 
 export const PAPER_DOLL_LAYERS = Object.freeze([
   "scene_bg",
@@ -365,6 +366,10 @@ export function renderPaperDollSvg(
 
   const cartoonFilterAttr = isFeathered ? ' style="filter: saturate(1.08) contrast(1.02);"' : "";
 
+  const dollAria = t("common.paper_doll_aria", {
+    name: profile.display_name || t("common.default_captain_label"),
+  });
+
   const svgHtml = `
     <svg
       class="mq-paper-doll-svg"
@@ -372,7 +377,7 @@ export function renderPaperDollSvg(
       width="${esc(size)}"
       height="${esc(size)}"
       role="img"
-      aria-label="${esc(profile.display_name || "救援隊員")} 紙娃娃"
+      aria-label="${esc(dollAria)}"
       data-avatar-fallback="${useCustomPhoto ? "false" : "true"}"
       data-partner-id="${esc(partnerId)}"
       ${animateEquipLayer ? `data-equip-anim="${esc(animateEquipLayer)}"` : ""}

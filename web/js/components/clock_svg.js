@@ -8,6 +8,8 @@
  *   - L2 / guided / demo: outer 5-minute helper labels (05, 10, ..., 55, 00).
  */
 
+import { t } from "../i18n.js";
+
 function esc(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -151,12 +153,12 @@ export function renderClockSvg(
     : "";
 
   const caption = !lock1Passed
-    ? "先看橘色短針，指在哪一個數字附近（現在幾點）？"
+    ? t("encounter.math_helpers.clock_lock1_caption")
     : elapsed > 0
     ? crossesHour
-      ? `再看藍色長針，往後轉 ${elapsed} 分鐘會跨過 12、短針往下一格（幾點幾分）？`
-      : `再看藍色長針，往後轉 ${elapsed} 分鐘會指到幾點幾分？`
-    : "再看藍色長針，指在幾分鐘的位置？";
+      ? t("encounter.math_helpers.clock_elapsed_cross_caption", { mins: elapsed })
+      : t("encounter.math_helpers.clock_elapsed_caption", { mins: elapsed })
+    : t("encounter.math_helpers.clock_lock2_caption");
 
   containerEl.innerHTML = `
     <div
@@ -175,7 +177,7 @@ export function renderClockSvg(
         height="280"
         style="max-width:100%;height:auto;"
         role="img"
-        aria-label="類比時鐘 ${hNorm} 點 ${String(mNorm).padStart(2, "0")} 分"
+        aria-label="${esc(t("encounter.math_helpers.clock_aria", { hour: hNorm, minute: String(mNorm).padStart(2, "0") }))}"
       >
         <!-- Outer bezel -->
         <circle cx="${cx}" cy="${cy}" r="${dialR + 6}" fill="#E3C9A2" stroke="#C7A472" stroke-width="4" />

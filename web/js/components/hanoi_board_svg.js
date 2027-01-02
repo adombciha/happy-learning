@@ -8,6 +8,8 @@
  *   - 3-stage causal revert visual highlight & persistent rule badges.
  */
 
+import { t } from "../i18n.js";
+
 function esc(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -22,8 +24,6 @@ const DISK_COLORS = {
   3: { fill: "#58B970", stroke: "#2F7D43", label: "3" },
   4: { fill: "#9B72CF", stroke: "#69419E", label: "4" },
 };
-
-const PEG_NAMES = ["左柱", "中柱", "右柱"];
 
 export function renderHanoiBoardSvg(
   containerEl,
@@ -71,7 +71,7 @@ export function renderHanoiBoardSvg(
     diskCount === 4 && Array.isArray(milestoneThresholds) && milestoneThresholds.length > 0
       ? `
       <div class="mq-hanoi-milestones" data-testid="hanoi-milestones">
-        <span style="font-weight:800;font-size:0.85rem;color:var(--ink-muted);">階段里程碑：</span>
+        <span style="font-weight:800;font-size:0.85rem;color:var(--ink-muted);">${esc(t("encounter.rule_puzzle.hanoi.milestones_label"))}</span>
         ${milestoneThresholds
           .map((m, idx) => {
             const prefix = Array.isArray(m.disks) ? m.disks : [];
@@ -81,7 +81,7 @@ export function renderHanoiBoardSvg(
               prefix.every((d, i) => Number(goalStack[i]) === Number(d));
             return `
               <span class="mq-milestone-pill" data-reached="${ok ? "true" : "false"}">
-                ${ok ? "✓" : `${idx + 1}`} 底座[${esc(prefix.join(","))}]
+                ${ok ? "✓" : `${idx + 1}`} ${esc(t("encounter.rule_puzzle.hanoi.milestone_prefix", { prefix: prefix.join(",") }))}
               </span>
             `;
           })
@@ -188,10 +188,12 @@ export function renderHanoiBoardSvg(
           <g transform="translate(${cx + 12}, 26)" data-goal-peg="true">
             <line x1="0" y1="0" x2="0" y2="34" stroke="#3B9150" stroke-width="3" />
             <polygon points="0,0 44,10 0,20" fill="#58B970" stroke="#3B9150" stroke-width="2" />
-            <text x="14" y="14" fill="#FFFFFF" font-size="10" font-weight="900" text-anchor="middle">目標</text>
+            <text x="14" y="14" fill="#FFFFFF" font-size="10" font-weight="900" text-anchor="middle">${esc(t("encounter.rule_puzzle.hanoi.goal_flag"))}</text>
           </g>
         `
         : "";
+      const pegName = t(`encounter.rule_puzzle.hanoi.peg_names.${pegIdx}`);
+      const goalSuffix = isGoal ? ` (${t("encounter.rule_puzzle.hanoi.goal_flag")})` : "";
 
       return `
         <g
@@ -203,7 +205,7 @@ export function renderHanoiBoardSvg(
           data-selected="${isSelected ? "true" : "false"}"
           data-goal="${isGoal ? "true" : "false"}"
           data-hint="${isHintSrc ? "from" : isHintDst ? "to" : "none"}"
-          aria-label="${esc(PEG_NAMES[pegIdx])}${isGoal ? "（目標柱）" : ""}，目前有 ${stack.length} 個圓盤"
+          aria-label="${esc(t("encounter.rule_puzzle.hanoi.peg_label", { name: pegName, goal: goalSuffix }))}"
           style="cursor:${disabled ? "not-allowed" : "pointer"};"
         >
           <!-- Whole-peg hit target >= 180x240px (210x244px) -->
@@ -232,7 +234,7 @@ export function renderHanoiBoardSvg(
             font-size="13"
             font-weight="800"
             style="pointer-events:none;"
-          >${esc(PEG_NAMES[pegIdx])}${isGoal ? " ★" : ""}</text>
+          >${esc(pegName)}${isGoal ? " ★" : ""}</text>
         </g>
       `;
     })
@@ -298,10 +300,10 @@ export function renderHanoiBoardSvg(
         ${milestonesHtml}
         <div class="mq-rule-badges" data-testid="hanoi-rule-badges">
           <span class="mq-rule-badge" data-badge-id="badge_big_on_small" data-active="${badgeBigActive ? "true" : "false"}">
-            規則：小的在上面
+            ${esc(t("encounter.rule_puzzle.hanoi.rule_big_on_small"))}
           </span>
           <span class="mq-rule-badge" data-badge-id="badge_top_only" data-active="${badgeTopActive ? "true" : "false"}">
-            規則：只能拿最上層
+            ${esc(t("encounter.rule_puzzle.hanoi.rule_top_only"))}
           </span>
         </div>
       </div>
@@ -312,7 +314,7 @@ export function renderHanoiBoardSvg(
         width="720"
         height="260"
         role="group"
-        aria-label="河內塔操作盤面"
+        aria-label="${esc(t("encounter.rule_puzzle.hanoi.board_label"))}"
       >
         ${pegsSvg}
         ${hintArcSvg}

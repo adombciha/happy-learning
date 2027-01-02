@@ -27,12 +27,19 @@
           "企鵝會飛上天嗎",
           "對點頭錯搖頭"
         ],
+        "story_lines_en": [
+          "Can penguins fly up in the sky?",
+          "Nod yes if true, shake no if false"
+        ],
         "question_zh": "請用動作回答！",
         "question_ivs": "請用動作回答！",
+        "question_en": "Please answer with an action!",
         "scene_item_id": "penguin",
         "clue_label_zh": "想一想企鵝是在天飛還是游泳",
+        "clue_label_en": "Think: do penguins fly in the sky or swim?",
         "evidence_zh": "企鵝不會飛，要搖頭",
         "evidence_ivs": "企鵝不會飛，要搖頭",
+        "evidence_en": "Penguins cannot fly — shake your head",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -78,24 +85,28 @@
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "nod_yes",
             "label_zh": "點點頭",
             "label_ivs": "點點頭",
+            "label_en": "Nod yes",
             "icon_glyph": "🙆"
           },
           {
             "action_code": "look_up",
             "label_zh": "看上面",
             "label_ivs": "看上面",
+            "label_en": "Look up",
             "icon_glyph": "👆"
           },
           {
             "action_code": "open_mouth",
             "label_zh": "張大嘴",
             "label_ivs": "張大嘴",
+            "label_en": "Open mouth",
             "icon_glyph": "😮"
           }
         ]
@@ -123,12 +134,19 @@
           "老鷹會飛高空嗎",
           "對點頭錯搖頭"
         ],
+        "story_lines_en": [
+          "Do eagles fly high in the sky?",
+          "Nod yes if true, shake no if false"
+        ],
         "question_zh": "請用動作回答！",
         "question_ivs": "請用動作回答！",
+        "question_en": "Please answer with an action!",
         "scene_item_id": "eagle",
         "clue_label_zh": "老鷹有一雙強壯的大翅膀",
+        "clue_label_en": "Eagles have big, strong wings",
         "evidence_zh": "老鷹會飛，要點頭",
         "evidence_ivs": "老鷹會飛，要點頭",
+        "evidence_en": "Eagles fly — nod yes",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -174,24 +192,28 @@
             "action_code": "nod_yes",
             "label_zh": "點點頭",
             "label_ivs": "點點頭",
+            "label_en": "Nod yes",
             "icon_glyph": "🙆"
           },
           {
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "look_left",
             "label_zh": "看左邊",
             "label_ivs": "看左邊",
+            "label_en": "Look left",
             "icon_glyph": "👈"
           },
           {
             "action_code": "smile_big",
             "label_zh": "笑一笑",
             "label_ivs": "笑一笑",
+            "label_en": "Big smile",
             "icon_glyph": "😊"
           }
         ]
@@ -219,12 +241,19 @@
           "小魚會在樹飛嗎",
           "對點頭錯搖頭"
         ],
+        "story_lines_en": [
+          "Do fish fly around in trees?",
+          "Nod yes if true, shake no if false"
+        ],
         "question_zh": "這句話對不對？",
         "question_ivs": "這句話對不對？",
+        "question_en": "Is this statement true?",
         "scene_item_id": "fish",
         "clue_label_zh": "小魚住在水裡用游的",
+        "clue_label_en": "Fish live in water and swim",
         "evidence_zh": "魚不會飛，要搖頭",
         "evidence_ivs": "魚不會飛，要搖頭",
+        "evidence_en": "Fish cannot fly — shake head",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -270,24 +299,28 @@
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "nod_yes",
             "label_zh": "點點頭",
             "label_ivs": "點點頭",
+            "label_en": "Nod yes",
             "icon_glyph": "🙆"
           },
           {
             "action_code": "look_right",
             "label_zh": "看右邊",
             "label_ivs": "看右邊",
+            "label_en": "Look right",
             "icon_glyph": "👉"
           },
           {
             "action_code": "smile_big",
             "label_zh": "笑一笑",
             "label_ivs": "笑一笑",
+            "label_en": "Big smile",
             "icon_glyph": "😊"
           }
         ]
@@ -315,12 +348,19 @@
           "下雨衣服會濕嗎",
           "對點頭錯搖頭"
         ],
+        "story_lines_en": [
+          "Do clothes get wet in the rain?",
+          "Nod yes if true, shake no if false"
+        ],
         "question_zh": "想清楚再回答！",
         "question_ivs": "想清楚再回答！",
+        "question_en": "Think carefully and answer!",
         "scene_item_id": "rain",
         "clue_label_zh": "雨水滴在身上會濕答答",
+        "clue_label_en": "Raindrops will make clothes wet",
         "evidence_zh": "會弄濕，要點點頭",
         "evidence_ivs": "會弄濕，要點點頭",
+        "evidence_en": "Yes, rain makes clothes wet — nod",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -366,24 +406,28 @@
             "action_code": "nod_yes",
             "label_zh": "點點頭",
             "label_ivs": "點點頭",
+            "label_en": "Nod yes",
             "icon_glyph": "🙆"
           },
           {
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "open_mouth",
             "label_zh": "張大嘴",
             "label_ivs": "張大嘴",
+            "label_en": "Open mouth",
             "icon_glyph": "😮"
           },
           {
             "action_code": "look_up",
             "label_zh": "看上面",
             "label_ivs": "看上面",
+            "label_en": "Look up",
             "icon_glyph": "👆"
           }
         ]
@@ -411,12 +455,19 @@
           "太陽半夜出來嗎",
           "對點頭錯搖頭"
         ],
+        "story_lines_en": [
+          "Does the sun come out at midnight?",
+          "Nod yes if true, shake no if false"
+        ],
         "question_zh": "這句話對不對？",
         "question_ivs": "這句話對不對？",
+        "question_en": "Is this statement true?",
         "scene_item_id": "moon",
         "clue_label_zh": "晚上天空看到的是月亮",
+        "clue_label_en": "At night we see the moon in the sky",
         "evidence_zh": "半夜沒太陽，要搖頭",
         "evidence_ivs": "半夜沒太陽，要搖頭",
+        "evidence_en": "No sun at midnight — shake head",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -462,24 +513,28 @@
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "nod_yes",
             "label_zh": "點點頭",
             "label_ivs": "點點頭",
+            "label_en": "Nod yes",
             "icon_glyph": "🙆"
           },
           {
             "action_code": "look_left",
             "label_zh": "看左邊",
             "label_ivs": "看左邊",
+            "label_en": "Look left",
             "icon_glyph": "👈"
           },
           {
             "action_code": "open_mouth",
             "label_zh": "張大嘴",
             "label_ivs": "張大嘴",
+            "label_en": "Open mouth",
             "icon_glyph": "😮"
           }
         ]
@@ -507,12 +562,19 @@
           "小貓熊有長尾巴",
           "對點頭錯搖頭"
         ],
+        "story_lines_en": [
+          "Red pandas have long striped tails",
+          "Nod yes if true, shake no if false"
+        ],
         "question_zh": "想一想對不對？",
         "question_ivs": "想一想對不對？",
+        "question_en": "Think: is this true?",
         "scene_item_id": "panda",
         "clue_label_zh": "回想小貓熊蓬鬆條紋尾巴",
+        "clue_label_en": "Remember Red Panda's fluffy striped tail",
         "evidence_zh": "說得對，要點點頭",
         "evidence_ivs": "說得對，要點點頭",
+        "evidence_en": "That is true — nod yes",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -558,24 +620,28 @@
             "action_code": "nod_yes",
             "label_zh": "點點頭",
             "label_ivs": "點點頭",
+            "label_en": "Nod yes",
             "icon_glyph": "🙆"
           },
           {
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "look_right",
             "label_zh": "看右邊",
             "label_ivs": "看右邊",
+            "label_en": "Look right",
             "icon_glyph": "👉"
           },
           {
             "action_code": "look_up",
             "label_zh": "看上面",
             "label_ivs": "看上面",
+            "label_en": "Look up",
             "icon_glyph": "👆"
           }
         ]

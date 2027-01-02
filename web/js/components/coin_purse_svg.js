@@ -6,6 +6,8 @@
  *   - op === "sub": payment purse minus item price + change hint (coin-change-hint).
  */
 
+import { t } from "../i18n.js";
+
 function esc(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -140,28 +142,28 @@ export function renderCoinPurseSvg(
     svgContent = `
       <!-- Payment Purse (a) -->
       <rect x="18" y="38" width="268" height="${purseH}" rx="16" fill="#FFFDF7" stroke="#FF8C42" stroke-width="3" />
-      <text x="30" y="26" font-size="16" font-weight="900" fill="#D96922">付出 ${a} 元</text>
+      <text x="30" y="26" font-size="16" font-weight="900" fill="#D96922">${esc(t("encounter.math_helpers.coin_paid_label", { amount: a }))}</text>
       ${purseA.html}
 
       <text x="308" y="${38 + purseH / 2 + 8}" text-anchor="middle" font-size="28" font-weight="900" fill="#3A2C22">−</text>
 
       <!-- Price Tag (b) -->
       <rect x="330" y="38" width="256" height="${purseH}" rx="16" fill="#EDF5FF" stroke="#4A90E2" stroke-width="3" />
-      <text x="342" y="26" font-size="16" font-weight="900" fill="#2C6CB5">花掉 ${b} 元</text>
+      <text x="342" y="26" font-size="16" font-weight="900" fill="#2C6CB5">${esc(t("encounter.math_helpers.coin_spent_label", { amount: b }))}</text>
       ${purseB.html}
 
       <!-- Change Hint -->
       <g data-testid="coin-change-hint">
         <rect x="18" y="${changeHintY}" width="568" height="${hintH}" rx="14" fill="rgba(247, 201, 72, 0.16)" stroke="#C9981B" stroke-width="2.6" stroke-dasharray="6 4" />
         <text x="34" y="${changeHintY + 31}" font-size="15" font-weight="900" fill="#9A6F08">
-          ${isDemo ? `找零錢：${a} − ${b} ＝ ${changeAmt} 元` : "找零提示：用付出的錢減掉商品價錢"}
+          ${esc(isDemo ? t("encounter.math_helpers.coin_change_demo_label", { a, b, change: changeAmt }) : t("encounter.math_helpers.coin_change_hint"))}
         </text>
         ${isDemo ? changePreview.html : ""}
       </g>
     `;
     caption = isDemo
-      ? `付 ${a} 元買 ${b} 元的東西，找回 ${changeAmt} 元！`
-      : `付了 ${a} 元，買東西花掉 ${b} 元，要找回多少元？`;
+      ? t("encounter.math_helpers.coin_change_demo_caption", { a, b, change: changeAmt })
+      : t("encounter.math_helpers.coin_change_caption", { a, b });
   } else {
     // op === "add"
     const hasTwoGroups = b > 0;
@@ -177,13 +179,13 @@ export function renderCoinPurseSvg(
       purseH = Math.max(82, purseA.rowsHeight + 18, purseB.rowsHeight + 18);
       bodyHtml = `
         <rect x="18" y="38" width="268" height="${purseH}" rx="16" fill="#FFFDF7" stroke="#FF8C42" stroke-width="3" />
-        <text x="30" y="26" font-size="16" font-weight="900" fill="#D96922">左邊 ${a} 元</text>
+        <text x="30" y="26" font-size="16" font-weight="900" fill="#D96922">${esc(t("encounter.math_helpers.coin_left_label", { amount: a }))}</text>
         ${purseA.html}
 
         <text x="308" y="${38 + purseH / 2 + 8}" text-anchor="middle" font-size="28" font-weight="900" fill="#3A2C22">＋</text>
 
         <rect x="330" y="38" width="256" height="${purseH}" rx="16" fill="#EDF5FF" stroke="#4A90E2" stroke-width="3" />
-        <text x="342" y="26" font-size="16" font-weight="900" fill="#2C6CB5">右邊 ${b} 元</text>
+        <text x="342" y="26" font-size="16" font-weight="900" fill="#2C6CB5">${esc(t("encounter.math_helpers.coin_right_label", { amount: b }))}</text>
         ${purseB.html}
       `;
     } else {
@@ -191,7 +193,7 @@ export function renderCoinPurseSvg(
       purseH = Math.max(82, purseA.rowsHeight + 18);
       bodyHtml = `
         <rect x="24" y="38" width="552" height="${purseH}" rx="16" fill="#FFFDF7" stroke="#FF8C42" stroke-width="3" />
-        <text x="34" y="26" font-size="16" font-weight="900" fill="#D96922">錢包裡的錢幣（合起來是多少元？）</text>
+        <text x="34" y="26" font-size="16" font-weight="900" fill="#D96922">${esc(t("encounter.math_helpers.coin_purse_total_label"))}</text>
         ${purseA.html}
       `;
     }
@@ -212,18 +214,18 @@ export function renderCoinPurseSvg(
         <g data-testid="coin-make10-hint">
           <rect x="18" y="${hintY}" width="568" height="${hintH}" rx="14" fill="rgba(247, 201, 72, 0.16)" stroke="#C9981B" stroke-width="2.6" stroke-dasharray="6 4" />
           <text x="34" y="${hintY + 32}" font-size="15" font-weight="900" fill="#9A6F08">
-            錢幣湊十：合起來共 ${totalAmt} 元
+            ${esc(t("encounter.math_helpers.coin_make10_total_label", { total: totalAmt }))}
           </text>
           ${bundled.html}
         </g>
       `;
       svgH = hintY + hintH + 16;
-      caption = `錢幣湊十提示：10 個 1 元換 1 個 10 元，合起來一共 ${totalAmt} 元！`;
+      caption = t("encounter.math_helpers.coin_make10_demo_caption", { total: totalAmt });
     } else {
       svgH = 42 + purseH + 22;
       caption = hasTwoGroups
-        ? `把 ${a} 元和 ${b} 元的錢幣合起來算算看`
-        : "點一點錢包裡的 100 元、50 元、10 元、5 元和 1 元";
+        ? t("encounter.math_helpers.coin_add_two_caption", { a, b })
+        : t("encounter.math_helpers.coin_count_caption");
     }
 
     svgContent = `${bodyHtml}${make10Html}`;
@@ -237,7 +239,7 @@ export function renderCoinPurseSvg(
       data-op="${esc(op)}"
       data-scaffold="${esc(scaffoldLevel)}"
     >
-      <svg viewBox="0 0 600 ${svgH}" width="100%" style="max-width:600px;" role="img" aria-label="${esc(caption)}">
+      <svg viewBox="0 0 600 ${svgH}" width="100%" style="max-width:600px;" role="img" aria-label="${esc(t("encounter.math_helpers.coin_purse_aria"))}">
         ${svgContent}
       </svg>
       <div style="font-weight:800;color:var(--ink-muted);font-size:0.98rem;">

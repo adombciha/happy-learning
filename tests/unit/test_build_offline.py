@@ -13,6 +13,7 @@ from pathlib import Path
 import pytest
 
 from tools.build_offline import (
+    OfflineBuildError,
     PrivacyAuditError,
     build_offline,
     main,
@@ -400,8 +401,13 @@ def test_build_offline_demo_v190_cli(tmp_path: Path) -> None:
     # World manifest normalization
     wm = json.loads((out_dir / "world-assets" / "world_manifest.json").read_text(encoding="utf-8"))
     assert wm["hq_name"] == "喵喵樹屋基地"
+    assert wm["hq_name_en"] == "Cat Tree HQ"
     assert isinstance(wm.get("rewards_copy"), dict)
+    assert wm["rewards_copy"]["missions"]["explore_new"]["title_en"]
+    assert wm["rewards_copy"]["gift_unbox"]["heading_en"]
     assert len(wm.get("world_assets_sha8", "")) == 8
+    for char in wm["characters"].values():
+        assert char.get("display_name_en")
     for part in wm["avatar_parts"].values():
         assert part["unlock_source"] in {"stage", "daily_gift", "star_milestone"}
         assert part["rarity"] in {"common", "cute", "special"}
@@ -410,6 +416,15 @@ def test_build_offline_demo_v190_cli(tmp_path: Path) -> None:
     seed = json.loads((out_dir / "demo_seed.json").read_text(encoding="utf-8"))
     profiles = {p["profile_id"]: p for p in seed["profiles"]}
     assert set(profiles.keys()) == {"demo_hero", "demo_rookie"}
+    assert profiles["demo_hero"]["ui_language"] is None
+    assert profiles["demo_hero"]["voice_locale"] is None
+    assert profiles["demo_hero"]["display_name_en"] == "Demo Captain"
+    assert profiles["demo_rookie"]["ui_language"] is None
+    assert profiles["demo_rookie"]["voice_locale"] is None
+    assert profiles["demo_rookie"]["display_name_en"] == "Rookie Explorer"
+    seed_settings = {s["key"]: s["value"] for s in seed["parent_settings"]}
+    assert seed_settings["ui_language"] == "zh-TW-bpmf"
+    assert seed_settings["voice_locale"] == "en-US"
     assert {"pet_eagle", "pet_panda", "pet_sheep", "bg_treehouse_picnic", "prop_star_wand"} <= set(
         profiles["demo_hero"]["unlocked_parts"]
     )
@@ -420,12 +435,29 @@ def test_build_offline_demo_v190_cli(tmp_path: Path) -> None:
     assert len(hero_prog) == 15 and all(r["status"] == "cleared" for r in hero_prog)
     assert len([r for r in rookie_prog if r["status"] == "available"]) == 4
 
+    # Dynamic locales/ copy & precache verification
+    locales_index = out_dir / "locales" / "index.json"
+    assert locales_index.is_file()
+    index_obj = json.loads(locales_index.read_text(encoding="utf-8"))
+    expected_locale_urls = {"./locales/index.json"}
+    for lang_entry in index_obj.get("languages", []):
+        for field in ("resource_file", "content_overlay_file"):
+            rel = lang_entry.get(field)
+            if rel:
+                assert (out_dir / "locales" / rel).is_file()
+                expected_locale_urls.add(f"./locales/{rel}")
+
+    sw_text = (out_dir / "sw.js").read_text(encoding="utf-8")
+    assert "./locales/index.json" in sw_text
+    assert '"/locales/"' in sw_text
+
     # PWA manifest & precache_manifest.json
     webmanifest = json.loads((out_dir / "manifest.webmanifest").read_text(encoding="utf-8"))
     assert webmanifest["start_url"] == "./index.html"
     assert webmanifest["scope"] == "./"
     precache = json.loads((out_dir / "precache_manifest.json").read_text(encoding="utf-8"))
     assert "./demo_seed.json" in precache["app_shell"]
+    assert expected_locale_urls <= set(precache["app_shell"])
     assert len(precache["groups"]) >= 2
     for grp in precache["groups"]:
         assert grp["locale"] in {"en-US", "cmn-TW"}
@@ -576,3 +608,184 @@ def test_build_offline_full_v190_passes_privacy_audit(tmp_path: Path) -> None:
         (out_full / "pack-assets" / "curriculum_graph.json").read_text(encoding="utf-8")
     )
     assert len(cg["stages"]) == 160
+
+
+def test_build_offline_copies_locales_and_content_overlay(tmp_path: Path) -> None:
+    """Verify dynamic locale copy/precache incl. non-null content_overlay_file & guard."""
+    packs_dir = tmp_path / "packs"
+    world_dir = tmp_path / "world"
+    web_dir = tmp_path / "web"
+    _create_synthetic_pack(packs_dir, world_dir, web_dir)
+
+    locales_dir = web_dir / "locales"
+    (locales_dir / "overlays").mkdir(parents=True, exist_ok=True)
+    (locales_dir / "lang_a.json").write_text('{"common": {"title": "A"}}', encoding="utf-8")
+    (locales_dir / "lang_b.json").write_text('{"common": {"title": "B"}}', encoding="utf-8")
+    (locales_dir / "overlays" / "lang_b_overlay.json").write_text(
+        '{"stages": {"syn_core_1": {"title": "Overlay Stage"}}}',
+        encoding="utf-8",
+    )
+    (locales_dir / "index.json").write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "default_language": "lang-a",
+                "default_voice": "en-US",
+                "languages": [
+                    {
+                        "code": "lang-a",
+                        "resource_file": "lang_a.json",
+                        "content_overlay_file": None,
+                    },
+                    {
+                        "code": "lang-b",
+                        "resource_file": "lang_b.json",
+                        "content_overlay_file": "overlays/lang_b_overlay.json",
+                    },
+                ],
+                "voices": [{"code": "en-US", "is_default": True}],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    out_dir = tmp_path / "out_locales"
+    build_offline(
+        pack_version="v0.0.1-test",
+        mode="demo",
+        out_dir=out_dir,
+        packs_dir=packs_dir,
+        world_dir=world_dir,
+        web_dir=web_dir,
+    )
+
+    assert (out_dir / "locales" / "index.json").is_file()
+    assert (out_dir / "locales" / "lang_a.json").is_file()
+    assert (out_dir / "locales" / "lang_b.json").is_file()
+    assert (out_dir / "locales" / "overlays" / "lang_b_overlay.json").is_file()
+
+    precache = json.loads((out_dir / "precache_manifest.json").read_text(encoding="utf-8"))
+    app_shell = set(precache["app_shell"])
+    assert {
+        "./locales/index.json",
+        "./locales/lang_a.json",
+        "./locales/lang_b.json",
+        "./locales/overlays/lang_b_overlay.json",
+    } <= app_shell
+
+    # Path traversal in content_overlay_file must be rejected
+    (locales_dir / "index.json").write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "languages": [
+                    {
+                        "code": "lang-bad",
+                        "resource_file": "lang_a.json",
+                        "content_overlay_file": "../secret.json",
+                    }
+                ],
+                "voices": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(OfflineBuildError):
+        build_offline(
+            pack_version="v0.0.1-test",
+            mode="demo",
+            out_dir=tmp_path / "out_bad_locale",
+            packs_dir=packs_dir,
+            world_dir=world_dir,
+            web_dir=web_dir,
+        )
+
+
+def test_privacy_audit_rejects_i18n_local_overrides_and_locales_leaks(tmp_path: Path) -> None:
+    """Privacy gate must reject hq_name_en/hq_name_i18n/display_name_en/i18n leaks in locales/."""
+    packs_dir = tmp_path / "packs"
+    world_dir = tmp_path / "world"
+    web_dir = tmp_path / "web"
+    local_dir = tmp_path / "world_local"
+    _create_synthetic_pack(packs_dir, world_dir, web_dir)
+
+    # Public characters.json includes generic display_name_en and role_callsign
+    (world_dir / "characters.json").write_text(
+        json.dumps(
+            {
+                "captain_milo": {
+                    "character_id": "captain_milo",
+                    "role_callsign": "Captain",
+                    "display_name": "米樂隊長",
+                    "zh_ivs": "米樂隊長",
+                    "display_name_en": "Captain Milo",
+                    "theme_color": "#F59E0B",
+                    "asset_path": "characters/captain_milo.svg",
+                }
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+
+    locales_dir = web_dir / "locales"
+    locales_dir.mkdir(parents=True, exist_ok=True)
+    (locales_dir / "clean_dict.json").write_text(
+        json.dumps({"common": {"hq": "Cat Tree HQ", "hero": "Captain Milo"}}),
+        encoding="utf-8",
+    )
+    (locales_dir / "index.json").write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "languages": [{"code": "en-US", "resource_file": "clean_dict.json"}],
+                "voices": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    local_dir.mkdir(parents=True, exist_ok=True)
+    (local_dir / "names.json").write_text(
+        json.dumps(
+            {
+                "hq_name": "秘密中文總部",
+                "hq_name_en": "Private Family HQ",
+                "hq_name_i18n": {"ja-JP": "秘密の猫基地"},
+                "characters": {
+                    "captain_milo": {
+                        "display_name": "私人貓咪中文",
+                        "display_name_en": "PrivateCatEn",
+                        "i18n": {"ja-JP": "秘密の猫"},
+                    }
+                },
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+
+    out_dir = tmp_path / "out_audit"
+    build_offline(
+        pack_version="v0.0.1-test",
+        mode="demo",
+        out_dir=out_dir,
+        packs_dir=packs_dir,
+        world_dir=world_dir,
+        web_dir=web_dir,
+        world_local_dir=local_dir,
+    )
+    # Generic public names pass cleanly
+    run_privacy_audit(out_dir, world_dir=world_dir, world_local_dir=local_dir)
+
+    # Leaking any *_en / i18n private override into locales/*.json must fail
+    dict_path = out_dir / "locales" / "clean_dict.json"
+    orig_dict = dict_path.read_text(encoding="utf-8")
+    for leaked in ("Private Family HQ", "秘密の猫基地", "PrivateCatEn", "秘密の猫"):
+        dict_path.write_text(
+            json.dumps({"common": {"leak": leaked}}, ensure_ascii=False),
+            encoding="utf-8",
+        )
+        with pytest.raises(PrivacyAuditError):
+            run_privacy_audit(out_dir, world_dir=world_dir, world_local_dir=local_dir)
+    dict_path.write_text(orig_dict, encoding="utf-8")

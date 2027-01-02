@@ -27,12 +27,19 @@
           "請幫我拿水果",
           "我要挑兩樣喔"
         ],
+        "story_lines_en": [
+          "Please bring me some fruit",
+          "I want to pick two items"
+        ],
         "question_zh": "哪兩樣是水果？",
         "question_ivs": "哪兩樣是水果？",
+        "question_en": "Which two are fruits?",
         "scene_item_id": null,
         "clue_label_zh": "找出可以吃的甜水果",
+        "clue_label_en": "Find the sweet fruits you can eat",
         "evidence_zh": "蘋果和香蕉是水果",
         "evidence_ivs": "蘋果和香蕉是水果",
+        "evidence_en": "Apple and Banana are fruits",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -73,6 +80,7 @@
             "block_id": "apple",
             "label_zh": "蘋果",
             "label_ivs": "蘋果",
+            "label_en": "Apple",
             "icon_item_id": "apple",
             "color": null
           },
@@ -80,6 +88,7 @@
             "block_id": "banana",
             "label_zh": "香蕉",
             "label_ivs": "香蕉",
+            "label_en": "Banana",
             "icon_item_id": "banana",
             "color": null
           },
@@ -87,6 +96,7 @@
             "block_id": "ruler",
             "label_zh": "直尺",
             "label_ivs": "直尺",
+            "label_en": "Ruler",
             "icon_item_id": "ruler",
             "color": null
           },
@@ -94,6 +104,7 @@
             "block_id": "sock",
             "label_zh": "襪子",
             "label_ivs": "襪子",
+            "label_en": "Socks",
             "icon_item_id": "sock",
             "color": null
           }
@@ -130,12 +141,19 @@
           "收拾我的書包",
           "裝進兩樣文具"
         ],
+        "story_lines_en": [
+          "Pack up my schoolbag",
+          "Pack two stationery items"
+        ],
         "question_zh": "哪兩樣是文具？",
         "question_ivs": "哪兩樣是文具？",
+        "question_en": "Which two are stationery?",
         "scene_item_id": null,
         "clue_label_zh": "寫字畫畫會用到的工具",
+        "clue_label_en": "Tools used for writing and drawing",
         "evidence_zh": "鉛筆和橡皮擦是文具",
         "evidence_ivs": "鉛筆和橡皮擦是文具",
+        "evidence_en": "Pencil and Eraser are stationery",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -176,6 +194,7 @@
             "block_id": "pen",
             "label_zh": "鉛筆",
             "label_ivs": "鉛筆",
+            "label_en": "Pencil",
             "icon_item_id": "pencil",
             "color": null
           },
@@ -183,6 +202,7 @@
             "block_id": "er",
             "label_zh": "橡皮擦",
             "label_ivs": "橡皮擦",
+            "label_en": "Eraser",
             "icon_item_id": "eraser",
             "color": null
           },
@@ -190,6 +210,7 @@
             "block_id": "duck",
             "label_zh": "鴨子",
             "label_ivs": "鴨子",
+            "label_en": "Duck",
             "icon_item_id": "duck",
             "color": null
           },
@@ -197,6 +218,7 @@
             "block_id": "bread",
             "label_zh": "麵包",
             "label_ivs": "麵包",
+            "label_en": "Bread",
             "icon_item_id": "bread",
             "color": null
           }
@@ -233,12 +255,19 @@
           "冰天雪地好冷",
           "挑出住雪地的"
         ],
+        "story_lines_en": [
+          "The icy snowland is freezing",
+          "Pick two that live in snow"
+        ],
         "question_zh": "哪兩隻怕熱呢？",
         "question_ivs": "哪兩隻怕熱呢？",
+        "question_en": "Which two love the cold?",
         "scene_item_id": null,
         "clue_label_zh": "找喜歡冰塊和雪的動物",
+        "clue_label_en": "Find animals that love ice and snow",
         "evidence_zh": "北極熊和企鵝住雪地",
         "evidence_ivs": "北極熊和企鵝住雪地",
+        "evidence_en": "Polar Bear and Penguin live in snow",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -279,6 +308,7 @@
             "block_id": "pb",
             "label_zh": "北極熊",
             "label_ivs": "北極熊",
+            "label_en": "Polar Bear",
             "icon_item_id": "polar_bear",
             "color": null
           },
@@ -286,6 +316,7 @@
             "block_id": "pg",
             "label_zh": "企鵝",
             "label_ivs": "企鵝",
+            "label_en": "Penguin",
             "icon_item_id": "penguin",
             "color": null
           },
@@ -293,6 +324,7 @@
             "block_id": "frog",
             "label_zh": "青蛙",
             "label_ivs": "青蛙",
+            "label_en": "Frog",
             "icon_item_id": "frog",
             "color": null
           },
@@ -300,6 +332,7 @@
             "block_id": "eagle",
             "label_zh": "老鷹",
             "label_ivs": "老鷹",
+            "label_en": "Eagle",
             "icon_item_id": "eagle",
             "color": null
           }
@@ -336,12 +369,19 @@
           "抬頭看看天空",
           "找出會出現的"
         ],
+        "story_lines_en": [
+          "Look up at the sky",
+          "Pick the two you see up there"
+        ],
         "question_zh": "哪兩樣在天上？",
         "question_ivs": "哪兩樣在天上？",
+        "question_en": "Which two are in the sky?",
         "scene_item_id": null,
         "clue_label_zh": "白天黑夜看得到的天空物",
+        "clue_label_en": "Things seen in the daytime or night sky",
         "evidence_zh": "太陽和雲在天空中",
         "evidence_ivs": "太陽和雲在天空中",
+        "evidence_en": "Sun and Cloud are in the sky",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -382,6 +422,7 @@
             "block_id": "sun",
             "label_zh": "太陽",
             "label_ivs": "太陽",
+            "label_en": "Sun",
             "icon_item_id": "sun",
             "color": null
           },
@@ -389,6 +430,7 @@
             "block_id": "cld",
             "label_zh": "雲朵",
             "label_ivs": "雲朵",
+            "label_en": "Cloud",
             "icon_item_id": "cloud",
             "color": null
           },
@@ -396,6 +438,7 @@
             "block_id": "fish",
             "label_zh": "小魚",
             "label_ivs": "小魚",
+            "label_en": "Fish",
             "icon_item_id": "fish",
             "color": null
           },
@@ -403,6 +446,7 @@
             "block_id": "chr",
             "label_zh": "椅子",
             "label_ivs": "椅子",
+            "label_en": "Chair",
             "icon_item_id": "chair",
             "color": null
           }
@@ -439,12 +483,19 @@
           "天氣突然變冷",
           "挑兩樣保暖衣物"
         ],
+        "story_lines_en": [
+          "The weather suddenly turns cold",
+          "Pick two warm clothes"
+        ],
         "question_zh": "哪兩樣能保暖？",
         "question_ivs": "哪兩樣能保暖？",
+        "question_en": "Which two keep you warm?",
         "scene_item_id": null,
         "clue_label_zh": "穿在身上或圍脖子的",
+        "clue_label_en": "Worn on the body or around the neck",
         "evidence_zh": "外套和圍巾能保暖",
         "evidence_ivs": "外套和圍巾能保暖",
+        "evidence_en": "Coat and scarf keep you warm",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -485,6 +536,7 @@
             "block_id": "coat",
             "label_zh": "外套",
             "label_ivs": "外套",
+            "label_en": "Coat",
             "icon_item_id": "coat",
             "color": null
           },
@@ -492,6 +544,7 @@
             "block_id": "scarf",
             "label_zh": "圍巾",
             "label_ivs": "圍巾",
+            "label_en": "Scarf",
             "icon_item_id": "scarf",
             "color": null
           },
@@ -499,6 +552,7 @@
             "block_id": "coin",
             "label_zh": "錢幣",
             "label_ivs": "錢幣",
+            "label_en": "Coin",
             "icon_item_id": "coin",
             "color": null
           },
@@ -506,6 +560,7 @@
             "block_id": "leaf",
             "label_zh": "樹葉",
             "label_ivs": "樹葉",
+            "label_en": "Leaf",
             "icon_item_id": "leaf",
             "color": null
           }
@@ -542,12 +597,19 @@
           "馬路上跑很快",
           "挑出兩種車子"
         ],
+        "story_lines_en": [
+          "Rolls fast along the road",
+          "Pick two kinds of cars"
+        ],
         "question_zh": "哪兩樣是車子？",
         "question_ivs": "哪兩樣是車子？",
+        "question_en": "Which two are vehicles?",
         "scene_item_id": null,
         "clue_label_zh": "有輪子在地上跑的",
+        "clue_label_en": "Things with wheels that roll on roads",
         "evidence_zh": "公車和汽車都是車",
         "evidence_ivs": "公車和汽車都是車",
+        "evidence_en": "Bus and Car are both vehicles",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -588,6 +650,7 @@
             "block_id": "bus",
             "label_zh": "公車",
             "label_ivs": "公車",
+            "label_en": "Bus",
             "icon_item_id": "bus",
             "color": null
           },
@@ -595,6 +658,7 @@
             "block_id": "car",
             "label_zh": "汽車",
             "label_ivs": "汽車",
+            "label_en": "Car",
             "icon_item_id": "car",
             "color": null
           },
@@ -602,6 +666,7 @@
             "block_id": "boat",
             "label_zh": "小船",
             "label_ivs": "小船",
+            "label_en": "Boat",
             "icon_item_id": "boat",
             "color": null
           },
@@ -609,6 +674,7 @@
             "block_id": "plane",
             "label_zh": "飛機",
             "label_ivs": "飛機",
+            "label_en": "Airplane",
             "icon_item_id": "plane",
             "color": null
           }

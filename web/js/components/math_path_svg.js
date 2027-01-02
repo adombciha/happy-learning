@@ -7,6 +7,8 @@
  *   - Zero Game Over: losing final path prompts Undo to try another branch
  */
 
+import { t } from "../i18n.js";
+
 function esc(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -69,7 +71,11 @@ export function renderMathPathSvg(
       const isCurrent = lIdx === activeLayerIdx;
       const isDone = lIdx < activeLayerIdx;
       const chosenId = isDone ? chosenNodes[lIdx] : null;
-      const stateLabel = isDone ? "已選" : isCurrent ? "請選這層" : "待解鎖";
+      const stateLabel = isDone
+        ? t("encounter.rule_puzzle.math_path.state_done")
+        : isCurrent
+        ? t("encounter.rule_puzzle.math_path.state_current")
+        : t("encounter.rule_puzzle.math_path.state_locked");
 
       const nodesHtml = (layer || [])
         .map((node) => {
@@ -98,7 +104,7 @@ export function renderMathPathSvg(
             >
               <span class="mq-mp-op">${esc(displayLabel)}</span>
               ${isChosen ? `<span class="mq-mp-tag">✓</span>` : ""}
-              ${isHint ? `<span class="mq-mp-tag is-hint">提示</span>` : ""}
+              ${isHint ? `<span class="mq-mp-tag is-hint">${esc(t("encounter.rule_puzzle.math_path.hint_tag"))}</span>` : ""}
             </button>
           `;
         })
@@ -107,8 +113,8 @@ export function renderMathPathSvg(
       return `
         <div class="mq-math-path-col ${isCurrent ? "is-active" : ""} ${isDone ? "is-done" : ""}" data-layer-col="${lIdx}">
           <div class="mq-mp-col-header">
-            <strong>第 ${lIdx + 1} 層</strong>
-            <span class="mq-mp-col-state">${stateLabel}</span>
+            <strong>${esc(t("encounter.rule_puzzle.math_path.layer_num", { num: lIdx + 1 }))}</strong>
+            <span class="mq-mp-col-state">${esc(stateLabel)}</span>
           </div>
           <div class="mq-mp-col-nodes">
             ${nodesHtml}
@@ -120,27 +126,27 @@ export function renderMathPathSvg(
 
   let statusCallout = "";
   if (isWinning) {
-    statusCallout = `<div class="mq-mp-callout is-win" data-testid="math-path-win">目前 ${currentValue} ＞ 魔王 ${bossTarget}！成功突破！</div>`;
+    statusCallout = `<div class="mq-mp-callout is-win" data-testid="math-path-win">${esc(t("encounter.rule_puzzle.math_path.win_callout"))} (${currentValue} &gt; ${bossTarget})</div>`;
   } else if (isLosingEnd) {
-    statusCallout = `<div class="mq-mp-callout is-dead-end" data-testid="math-path-dead-end">目前 ${currentValue}，還沒超過魔王 ${bossTarget}！點「退一步」換一條路試試</div>`;
+    statusCallout = `<div class="mq-mp-callout is-dead-end" data-testid="math-path-dead-end">${esc(t("encounter.rule_puzzle.math_path.lose_callout"))}</div>`;
   } else if (boardSolvable === false) {
-    statusCallout = `<div class="mq-mp-callout is-dead-end" data-testid="math-path-dead-end">這條路後面都贏不了魔王 ${bossTarget}，點「退一步」換路試試</div>`;
+    statusCallout = `<div class="mq-mp-callout is-dead-end" data-testid="math-path-dead-end">${esc(t("encounter.rule_puzzle.math_path.dead_end_callout"))}</div>`;
   }
 
   containerEl.innerHTML = `
     <div class="mq-math-path-wrap" data-testid="math-path-board">
       <div class="mq-math-path-banner">
         <div class="mq-mp-stat">
-          <span class="mq-mp-stat-label">起點</span>
+          <span class="mq-mp-stat-label">${esc(t("encounter.rule_puzzle.math_path.start_label"))}</span>
           <strong class="mq-mp-stat-val">${esc(startValue)}</strong>
         </div>
         <div class="mq-mp-stat is-current">
-          <span class="mq-mp-stat-label">目前結果</span>
+          <span class="mq-mp-stat-label">${esc(t("encounter.rule_puzzle.math_path.current_label"))}</span>
           <strong class="mq-mp-stat-val" data-testid="math-path-current">${esc(currentValue)}</strong>
         </div>
         <div class="mq-mp-vs">VS</div>
         <div class="mq-mp-stat is-boss">
-          <span class="mq-mp-stat-label">魔王目標（要比它大）</span>
+          <span class="mq-mp-stat-label">${esc(t("encounter.rule_puzzle.math_path.boss_label"))}</span>
           <strong class="mq-mp-stat-val" data-testid="math-path-boss">＞ ${esc(bossTarget)}</strong>
         </div>
       </div>

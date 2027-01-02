@@ -27,12 +27,19 @@
           "蘋果不要放左邊",
           "請放在杯子下面"
         ],
+        "story_lines_en": [
+          "Do not put Apple on the left",
+          "Place it below Cup"
+        ],
         "question_zh": "蘋果要放哪一格？",
         "question_ivs": "蘋果要放哪一格？",
+        "question_en": "Which cell should Apple go in?",
         "scene_item_id": null,
         "clue_label_zh": "排除左邊，照第二句位置放",
+        "clue_label_en": "Skip the left, follow the second clue",
         "evidence_zh": "蘋果放在杯子下方",
         "evidence_ivs": "蘋果放在杯子下方",
+        "evidence_en": "Apple goes below Cup",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -72,6 +79,7 @@
             "block_id": "cp",
             "label_zh": "水杯",
             "label_ivs": "水杯",
+            "label_en": "Cup",
             "row": 0,
             "col": 1,
             "icon_item_id": "cup",
@@ -83,6 +91,7 @@
             "block_id": "ap",
             "label_zh": "蘋果",
             "label_ivs": "蘋果",
+            "label_en": "Apple",
             "icon_item_id": "apple",
             "color": null
           }
@@ -121,12 +130,19 @@
           "小狗別放貓右邊",
           "請放在小貓左邊"
         ],
+        "story_lines_en": [
+          "Do not put Puppy right of Kitty",
+          "Place it to the left of Kitty"
+        ],
         "question_zh": "小狗該站哪一格？",
         "question_ivs": "小狗該站哪一格？",
+        "question_en": "Which cell should Puppy take?",
         "scene_item_id": null,
         "clue_label_zh": "看到「別放」就不要放那邊",
+        "clue_label_en": "\"Do not place\" tells you where NOT to put it",
         "evidence_zh": "小狗放在小貓左邊",
         "evidence_ivs": "小狗放在小貓左邊",
+        "evidence_en": "Place Puppy to the left of Kitty",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -166,6 +182,7 @@
             "block_id": "ct",
             "label_zh": "小貓",
             "label_ivs": "小貓",
+            "label_en": "Kitty",
             "row": 1,
             "col": 1,
             "icon_item_id": "cat",
@@ -177,6 +194,7 @@
             "block_id": "dg",
             "label_zh": "小狗",
             "label_ivs": "小狗",
+            "label_en": "Puppy",
             "icon_item_id": "dog",
             "color": null
           }
@@ -215,12 +233,19 @@
           "帽子不放椅下面",
           "放在椅右，鞋放左"
         ],
+        "story_lines_en": [
+          "Do not put Hat below Chair",
+          "Put Hat right of Chair, Shoes left"
+        ],
         "question_zh": "擺好帽子和鞋子！",
         "question_ivs": "擺好帽子和鞋子！",
+        "question_en": "Place the hat and shoes!",
         "scene_item_id": null,
         "clue_label_zh": "帽子放右邊，鞋子放左邊",
+        "clue_label_en": "Hat on the right, Shoes on the left",
         "evidence_zh": "左鞋中椅右帽子",
         "evidence_ivs": "左鞋中椅右帽子",
+        "evidence_en": "Shoes left, Chair middle, Hat right",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -260,6 +285,7 @@
             "block_id": "ch",
             "label_zh": "椅子",
             "label_ivs": "椅子",
+            "label_en": "Chair",
             "row": 1,
             "col": 1,
             "icon_item_id": "chair",
@@ -271,6 +297,7 @@
             "block_id": "ht",
             "label_zh": "帽子",
             "label_ivs": "帽子",
+            "label_en": "Hat",
             "icon_item_id": "hat",
             "color": null
           },
@@ -278,6 +305,7 @@
             "block_id": "sh",
             "label_zh": "鞋子",
             "label_ivs": "鞋子",
+            "label_en": "Shoes",
             "icon_item_id": "shoe",
             "color": null
           }
@@ -320,12 +348,19 @@
           "飛機不要停下面",
           "飛在雲右，船放下"
         ],
+        "story_lines_en": [
+          "Do not put Airplane below",
+          "Flies right of Cloud, Boat below"
+        ],
         "question_zh": "飛機和小船放哪？",
         "question_ivs": "飛機和小船放哪？",
+        "question_en": "Where do Airplane and Boat go?",
         "scene_item_id": null,
         "clue_label_zh": "分別讀兩件交通工具的位置",
+        "clue_label_en": "Read where each vehicle goes",
         "evidence_zh": "飛機在雲右，船在雲下",
         "evidence_ivs": "飛機在雲右，船在雲下",
+        "evidence_en": "Airplane right of Cloud, Boat below",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -365,6 +400,7 @@
             "block_id": "cd",
             "label_zh": "雲朵",
             "label_ivs": "雲朵",
+            "label_en": "Cloud",
             "row": 0,
             "col": 1,
             "icon_item_id": "cloud",
@@ -376,6 +412,7 @@
             "block_id": "pl",
             "label_zh": "飛機",
             "label_ivs": "飛機",
+            "label_en": "Airplane",
             "icon_item_id": "plane",
             "color": null
           },
@@ -383,6 +420,7 @@
             "block_id": "bt",
             "label_zh": "小船",
             "label_ivs": "小船",
+            "label_en": "Boat",
             "icon_item_id": "boat",
             "color": null
           }
@@ -425,12 +463,19 @@
           "黑熊別放公園右",
           "放公園左，鷹放上"
         ],
+        "story_lines_en": [
+          "Do not put Black Bear right of Park",
+          "Put it left of Park, Eagle above"
+        ],
         "question_zh": "擺好黑熊和老鷹！",
         "question_ivs": "擺好黑熊和老鷹！",
+        "question_en": "Place Black Bear and Eagle!",
         "scene_item_id": null,
         "clue_label_zh": "看清誰在左邊誰在上面",
+        "clue_label_en": "Check who goes left and who goes above",
         "evidence_zh": "左黑熊上老鷹",
         "evidence_ivs": "左黑熊上老鷹",
+        "evidence_en": "Black Bear left, Eagle above",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -470,6 +515,7 @@
             "block_id": "pk",
             "label_zh": "公園",
             "label_ivs": "公園",
+            "label_en": "Park",
             "row": 1,
             "col": 1,
             "icon_item_id": "park",
@@ -481,6 +527,7 @@
             "block_id": "tb",
             "label_zh": "台灣黑熊",
             "label_ivs": "台灣黑熊",
+            "label_en": "Black Bear",
             "icon_item_id": "taiwan_black_bear",
             "color": null
           },
@@ -488,6 +535,7 @@
             "block_id": "eg",
             "label_zh": "老鷹",
             "label_ivs": "老鷹",
+            "label_en": "Eagle",
             "icon_item_id": "eagle",
             "color": null
           }
@@ -530,12 +578,19 @@
           "鑰匙別放書包上",
           "放書包右，筆放左"
         ],
+        "story_lines_en": [
+          "Do not put Key above Schoolbag",
+          "Put Key right of Schoolbag, Pencil left"
+        ],
         "question_zh": "擺好鑰匙和鉛筆！",
         "question_ivs": "擺好鑰匙和鉛筆！",
+        "question_en": "Place the key and pencil!",
         "scene_item_id": null,
         "clue_label_zh": "鑰匙放右邊，鉛筆放左邊",
+        "clue_label_en": "Key on the right, Pencil on the left",
         "evidence_zh": "左鉛筆中書包右鑰匙",
         "evidence_ivs": "左鉛筆中書包右鑰匙",
+        "evidence_en": "Pencil left, Schoolbag middle, Key right",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -575,6 +630,7 @@
             "block_id": "bg",
             "label_zh": "書包",
             "label_ivs": "書包",
+            "label_en": "Schoolbag",
             "row": 0,
             "col": 1,
             "icon_item_id": "bag",
@@ -586,6 +642,7 @@
             "block_id": "ky",
             "label_zh": "鑰匙",
             "label_ivs": "鑰匙",
+            "label_en": "Key",
             "icon_item_id": "key",
             "color": null
           },
@@ -593,6 +650,7 @@
             "block_id": "pn",
             "label_zh": "鉛筆",
             "label_ivs": "鉛筆",
+            "label_en": "Pencil",
             "icon_item_id": "pencil",
             "color": null
           }

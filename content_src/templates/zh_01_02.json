@@ -28,12 +28,19 @@
           "有翅膀會飛翔",
           "住在天空雲端裡"
         ],
+        "story_lines_en": [
+          "Has wings and can fly",
+          "Lives high among the sky clouds"
+        ],
         "question_zh": "這是哪隻小動物？",
         "question_ivs": "這是哪隻小動物？",
+        "question_en": "Which animal is this?",
         "scene_item_id": null,
         "clue_label_zh": "把兩句線索合起來想一想",
+        "clue_label_en": "Put both clues together and think",
         "evidence_zh": "有翅膀會飛翔又住在天空雲端裡",
         "evidence_ivs": "有翅膀會飛翔又住在天空雲端裡",
+        "evidence_en": "Has wings, flies high, lives in the clouds",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -74,6 +81,7 @@
             "block_id": "eagle",
             "label_zh": "老鷹",
             "label_ivs": "老鷹",
+            "label_en": "Eagle",
             "icon_item_id": "eagle",
             "color": null
           },
@@ -81,6 +89,7 @@
             "block_id": "panda",
             "label_zh": "熊貓",
             "label_ivs": "熊貓",
+            "label_en": "Panda",
             "icon_item_id": "panda",
             "color": null
           },
@@ -88,6 +97,7 @@
             "block_id": "sheep",
             "label_zh": "笑笑羊",
             "label_ivs": "笑笑羊",
+            "label_en": "Sheep",
             "icon_item_id": "sheep",
             "color": null
           },
@@ -95,6 +105,7 @@
             "block_id": "polar_bear",
             "label_zh": "北極熊",
             "label_ivs": "北極熊",
+            "label_en": "Polar Bear",
             "icon_item_id": "polar_bear",
             "color": null
           }
@@ -131,12 +142,19 @@
           "黑白毛圓耳朵",
           "最愛吃綠竹子葉"
         ],
+        "story_lines_en": [
+          "Black-and-white fur and round ears",
+          "Loves eating green bamboo leaves"
+        ],
         "question_zh": "這是哪隻小動物？",
         "question_ivs": "這是哪隻小動物？",
+        "question_en": "Which animal is this?",
         "scene_item_id": null,
         "clue_label_zh": "把兩句線索合起來想一想",
+        "clue_label_en": "Put both clues together and think",
         "evidence_zh": "黑白毛圓耳朵又最愛吃綠竹子葉",
         "evidence_ivs": "黑白毛圓耳朵又最愛吃綠竹子葉",
+        "evidence_en": "Black-and-white fur, round ears, loves bamboo leaves",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -177,6 +195,7 @@
             "block_id": "panda",
             "label_zh": "熊貓",
             "label_ivs": "熊貓",
+            "label_en": "Panda",
             "icon_item_id": "panda",
             "color": null
           },
@@ -184,6 +203,7 @@
             "block_id": "sheep",
             "label_zh": "笑笑羊",
             "label_ivs": "笑笑羊",
+            "label_en": "Sheep",
             "icon_item_id": "sheep",
             "color": null
           },
@@ -191,6 +211,7 @@
             "block_id": "polar_bear",
             "label_zh": "北極熊",
             "label_ivs": "北極熊",
+            "label_en": "Polar Bear",
             "icon_item_id": "polar_bear",
             "color": null
           },
@@ -198,6 +219,7 @@
             "block_id": "penguin",
             "label_zh": "企鵝",
             "label_ivs": "企鵝",
+            "label_en": "Penguin",
             "icon_item_id": "penguin",
             "color": null
           }
@@ -234,12 +256,19 @@
           "毛絨絨會微笑",
           "在綠草地散步"
         ],
+        "story_lines_en": [
+          "Fluffy wool and a sweet smile",
+          "Walks on the green meadow"
+        ],
         "question_zh": "這是哪隻小動物？",
         "question_ivs": "這是哪隻小動物？",
+        "question_en": "Which animal is this?",
         "scene_item_id": null,
         "clue_label_zh": "把兩句線索合起來想一想",
+        "clue_label_en": "Put both clues together and think",
         "evidence_zh": "毛絨絨會微笑又在綠草地散步",
         "evidence_ivs": "毛絨絨會微笑又在綠草地散步",
+        "evidence_en": "Fluffy wool, sweet smile, walks on green grass",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -280,6 +309,7 @@
             "block_id": "sheep",
             "label_zh": "笑笑羊",
             "label_ivs": "笑笑羊",
+            "label_en": "Sheep",
             "icon_item_id": "sheep",
             "color": null
           },
@@ -287,6 +317,7 @@
             "block_id": "polar_bear",
             "label_zh": "北極熊",
             "label_ivs": "北極熊",
+            "label_en": "Polar Bear",
             "icon_item_id": "polar_bear",
             "color": null
           },
@@ -294,6 +325,7 @@
             "block_id": "penguin",
             "label_zh": "企鵝",
             "label_ivs": "企鵝",
+            "label_en": "Penguin",
             "icon_item_id": "penguin",
             "color": null
           },
@@ -301,6 +333,7 @@
             "block_id": "taiwan_black_bear",
             "label_zh": "台灣黑熊",
             "label_ivs": "台灣黑熊",
+            "label_en": "Black Bear",
             "icon_item_id": "taiwan_black_bear",
             "color": null
           }
@@ -337,12 +370,19 @@
           "全身白呼呼的",
           "住在冰冷雪地裡"
         ],
+        "story_lines_en": [
+          "Covered in fluffy white fur",
+          "Lives in the icy, snowy cold"
+        ],
         "question_zh": "這是哪隻小動物？",
         "question_ivs": "這是哪隻小動物？",
+        "question_en": "Which animal is this?",
         "scene_item_id": null,
         "clue_label_zh": "把兩句線索合起來想一想",
+        "clue_label_en": "Put both clues together and think",
         "evidence_zh": "全身白呼呼的又住在冰冷雪地裡",
         "evidence_ivs": "全身白呼呼的又住在冰冷雪地裡",
+        "evidence_en": "All-white fur and lives in cold snow",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -383,6 +423,7 @@
             "block_id": "polar_bear",
             "label_zh": "北極熊",
             "label_ivs": "北極熊",
+            "label_en": "Polar Bear",
             "icon_item_id": "polar_bear",
             "color": null
           },
@@ -390,6 +431,7 @@
             "block_id": "penguin",
             "label_zh": "企鵝",
             "label_ivs": "企鵝",
+            "label_en": "Penguin",
             "icon_item_id": "penguin",
             "color": null
           },
@@ -397,6 +439,7 @@
             "block_id": "taiwan_black_bear",
             "label_zh": "台灣黑熊",
             "label_ivs": "台灣黑熊",
+            "label_en": "Black Bear",
             "icon_item_id": "taiwan_black_bear",
             "color": null
           },
@@ -404,6 +447,7 @@
             "block_id": "reindeer",
             "label_zh": "馴鹿",
             "label_ivs": "馴鹿",
+            "label_en": "Reindeer",
             "icon_item_id": "reindeer",
             "color": null
           }
@@ -440,12 +484,19 @@
           "有翅膀不會飛",
           "很會游泳又怕熱"
         ],
+        "story_lines_en": [
+          "Has wings but cannot fly",
+          "Swims great and loves the cold"
+        ],
         "question_zh": "這是哪隻小動物？",
         "question_ivs": "這是哪隻小動物？",
+        "question_en": "Which animal is this?",
         "scene_item_id": null,
         "clue_label_zh": "把兩句線索合起來想一想",
+        "clue_label_en": "Put both clues together and think",
         "evidence_zh": "有翅膀不會飛又很會游泳又怕熱",
         "evidence_ivs": "有翅膀不會飛又很會游泳又怕熱",
+        "evidence_en": "Has wings, swims great, loves the cold",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -486,6 +537,7 @@
             "block_id": "penguin",
             "label_zh": "企鵝",
             "label_ivs": "企鵝",
+            "label_en": "Penguin",
             "icon_item_id": "penguin",
             "color": null
           },
@@ -493,6 +545,7 @@
             "block_id": "taiwan_black_bear",
             "label_zh": "台灣黑熊",
             "label_ivs": "台灣黑熊",
+            "label_en": "Black Bear",
             "icon_item_id": "taiwan_black_bear",
             "color": null
           },
@@ -500,6 +553,7 @@
             "block_id": "reindeer",
             "label_zh": "馴鹿",
             "label_ivs": "馴鹿",
+            "label_en": "Reindeer",
             "icon_item_id": "reindeer",
             "color": null
           },
@@ -507,6 +561,7 @@
             "block_id": "eagle",
             "label_zh": "老鷹",
             "label_ivs": "老鷹",
+            "label_en": "Eagle",
             "icon_item_id": "eagle",
             "color": null
           }
@@ -543,12 +598,19 @@
           "胸前有白色月牙",
           "住在台灣高山裡"
         ],
+        "story_lines_en": [
+          "Has a white chest crescent",
+          "Lives in high mountain forests"
+        ],
         "question_zh": "這是哪隻小動物？",
         "question_ivs": "這是哪隻小動物？",
+        "question_en": "Which animal is this?",
         "scene_item_id": null,
         "clue_label_zh": "把兩句線索合起來想一想",
+        "clue_label_en": "Put both clues together and think",
         "evidence_zh": "胸前有白色月牙又住在台灣高山裡",
         "evidence_ivs": "胸前有白色月牙又住在台灣高山裡",
+        "evidence_en": "White chest crescent and lives in high mountains",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -589,6 +651,7 @@
             "block_id": "taiwan_black_bear",
             "label_zh": "台灣黑熊",
             "label_ivs": "台灣黑熊",
+            "label_en": "Black Bear",
             "icon_item_id": "taiwan_black_bear",
             "color": null
           },
@@ -596,6 +659,7 @@
             "block_id": "reindeer",
             "label_zh": "馴鹿",
             "label_ivs": "馴鹿",
+            "label_en": "Reindeer",
             "icon_item_id": "reindeer",
             "color": null
           },
@@ -603,6 +667,7 @@
             "block_id": "eagle",
             "label_zh": "老鷹",
             "label_ivs": "老鷹",
+            "label_en": "Eagle",
             "icon_item_id": "eagle",
             "color": null
           },
@@ -610,6 +675,7 @@
             "block_id": "panda",
             "label_zh": "熊貓",
             "label_ivs": "熊貓",
+            "label_en": "Panda",
             "icon_item_id": "panda",
             "color": null
           }
@@ -646,12 +712,19 @@
           "頭上有大鹿角",
           "冬天幫忙拉雪橇"
         ],
+        "story_lines_en": [
+          "Has big antlers on its head",
+          "Helps pull sleighs in winter"
+        ],
         "question_zh": "這是哪隻小動物？",
         "question_ivs": "這是哪隻小動物？",
+        "question_en": "Which animal is this?",
         "scene_item_id": null,
         "clue_label_zh": "把兩句線索合起來想一想",
+        "clue_label_en": "Put both clues together and think",
         "evidence_zh": "頭上有大鹿角又冬天幫忙拉雪橇",
         "evidence_ivs": "頭上有大鹿角又冬天幫忙拉雪橇",
+        "evidence_en": "Big antlers and pulls sleighs in winter",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -692,6 +765,7 @@
             "block_id": "reindeer",
             "label_zh": "馴鹿",
             "label_ivs": "馴鹿",
+            "label_en": "Reindeer",
             "icon_item_id": "reindeer",
             "color": null
           },
@@ -699,6 +773,7 @@
             "block_id": "eagle",
             "label_zh": "老鷹",
             "label_ivs": "老鷹",
+            "label_en": "Eagle",
             "icon_item_id": "eagle",
             "color": null
           },
@@ -706,6 +781,7 @@
             "block_id": "panda",
             "label_zh": "熊貓",
             "label_ivs": "熊貓",
+            "label_en": "Panda",
             "icon_item_id": "panda",
             "color": null
           },
@@ -713,6 +789,7 @@
             "block_id": "sheep",
             "label_zh": "笑笑羊",
             "label_ivs": "笑笑羊",
+            "label_en": "Sheep",
             "icon_item_id": "sheep",
             "color": null
           }

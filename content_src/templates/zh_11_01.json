@@ -27,12 +27,19 @@
           "我找一種甜水果",
           "它不是圓形紅色"
         ],
+        "story_lines_en": [
+          "I am looking for a sweet fruit",
+          "It is not round and red"
+        ],
         "question_zh": "該挑哪一種水果？",
         "question_ivs": "該挑哪一種水果？",
+        "question_en": "Which fruit should you pick?",
         "scene_item_id": null,
         "clue_label_zh": "把圓形又是紅色的排除掉",
+        "clue_label_en": "Skip anything round and red",
         "evidence_zh": "香蕉長長黃黃不是紅圓",
         "evidence_ivs": "香蕉長長黃黃不是紅圓",
+        "evidence_en": "Banana is long and yellow, not round and red",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -73,6 +80,7 @@
             "block_id": "bn",
             "label_zh": "香蕉",
             "label_ivs": "香蕉",
+            "label_en": "Banana",
             "icon_item_id": "banana",
             "color": null
           },
@@ -80,6 +88,7 @@
             "block_id": "ap",
             "label_zh": "蘋果",
             "label_ivs": "蘋果",
+            "label_en": "Apple",
             "icon_item_id": "apple",
             "color": null
           },
@@ -87,6 +96,7 @@
             "block_id": "br",
             "label_zh": "麵包",
             "label_ivs": "麵包",
+            "label_en": "Bread",
             "icon_item_id": "bread",
             "color": null
           },
@@ -94,6 +104,7 @@
             "block_id": "eg",
             "label_zh": "雞蛋",
             "label_ivs": "雞蛋",
+            "label_en": "Egg",
             "icon_item_id": "egg",
             "color": null
           }
@@ -129,12 +140,19 @@
           "我想搭交通工具",
           "不在路上也不飛"
         ],
+        "story_lines_en": [
+          "I want to take a ride",
+          "Not on roads and does not fly"
+        ],
         "question_zh": "要搭哪一種呢？",
         "question_ivs": "要搭哪一種呢？",
+        "question_en": "Which ride should you take?",
         "scene_item_id": null,
         "clue_label_zh": "不在陸地也不在天空，剩哪裡？",
+        "clue_label_en": "Not on land and not in the sky — where is left?",
         "evidence_zh": "小船開在水面上",
         "evidence_ivs": "小船開在水面上",
+        "evidence_en": "A boat travels on water",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -175,6 +193,7 @@
             "block_id": "bt",
             "label_zh": "小船",
             "label_ivs": "小船",
+            "label_en": "Boat",
             "icon_item_id": "boat",
             "color": null
           },
@@ -182,6 +201,7 @@
             "block_id": "bs",
             "label_zh": "公車",
             "label_ivs": "公車",
+            "label_en": "Bus",
             "icon_item_id": "bus",
             "color": null
           },
@@ -189,6 +209,7 @@
             "block_id": "pl",
             "label_zh": "飛機",
             "label_ivs": "飛機",
+            "label_en": "Airplane",
             "icon_item_id": "plane",
             "color": null
           },
@@ -196,6 +217,7 @@
             "block_id": "cr",
             "label_zh": "汽車",
             "label_ivs": "汽車",
+            "label_en": "Car",
             "icon_item_id": "car",
             "color": null
           }
@@ -231,12 +253,19 @@
           "這隻熊有黑毛",
           "不是全身白呼呼"
         ],
+        "story_lines_en": [
+          "This bear has black fur",
+          "Not covered in all-white fur"
+        ],
         "question_zh": "挑兩隻符合的熊！",
         "question_ivs": "挑兩隻符合的熊！",
+        "question_en": "Pick the two matching bears!",
         "scene_item_id": null,
         "clue_label_zh": "排除全身白色的北極熊",
+        "clue_label_en": "Skip the all-white polar bear",
         "evidence_zh": "熊貓與台灣黑熊有黑毛",
         "evidence_ivs": "熊貓與台灣黑熊有黑毛",
+        "evidence_en": "Panda and Black Bear have black fur",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -277,6 +306,7 @@
             "block_id": "pd",
             "label_zh": "熊貓",
             "label_ivs": "熊貓",
+            "label_en": "Panda",
             "icon_item_id": "panda",
             "color": null
           },
@@ -284,6 +314,7 @@
             "block_id": "tb",
             "label_zh": "台灣黑熊",
             "label_ivs": "台灣黑熊",
+            "label_en": "Black Bear",
             "icon_item_id": "taiwan_black_bear",
             "color": null
           },
@@ -291,6 +322,7 @@
             "block_id": "pb",
             "label_zh": "北極熊",
             "label_ivs": "北極熊",
+            "label_en": "Polar Bear",
             "icon_item_id": "polar_bear",
             "color": null
           },
@@ -298,6 +330,7 @@
             "block_id": "sp",
             "label_zh": "笑笑羊",
             "label_ivs": "笑笑羊",
+            "label_en": "Sheep",
             "icon_item_id": "sheep",
             "color": null
           }
@@ -334,12 +367,19 @@
           "挑能量的文具",
           "不是用來寫字的"
         ],
+        "story_lines_en": [
+          "Pick the school tool that measures",
+          "It is not used for writing"
+        ],
         "question_zh": "要拿哪一樣工具？",
         "question_ivs": "要拿哪一樣工具？",
+        "question_en": "Which tool do you need?",
         "scene_item_id": null,
         "clue_label_zh": "排除鉛筆，找能測量長短的",
+        "clue_label_en": "Skip pencils; find the length tool",
         "evidence_zh": "直尺不是寫字的筆",
         "evidence_ivs": "直尺不是寫字的筆",
+        "evidence_en": "A ruler is not for writing",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -380,6 +420,7 @@
             "block_id": "rl",
             "label_zh": "直尺",
             "label_ivs": "直尺",
+            "label_en": "Ruler",
             "icon_item_id": "ruler",
             "color": null
           },
@@ -387,6 +428,7 @@
             "block_id": "pn",
             "label_zh": "鉛筆",
             "label_ivs": "鉛筆",
+            "label_en": "Pencil",
             "icon_item_id": "pencil",
             "color": null
           },
@@ -394,6 +436,7 @@
             "block_id": "er",
             "label_zh": "橡皮擦",
             "label_ivs": "橡皮擦",
+            "label_en": "Eraser",
             "icon_item_id": "eraser",
             "color": null
           },
@@ -401,6 +444,7 @@
             "block_id": "bk",
             "label_zh": "筆記本",
             "label_ivs": "筆記本",
+            "label_en": "Notebook",
             "icon_item_id": "notebook",
             "color": null
           }
@@ -436,12 +480,19 @@
           "這東西掛在夜空",
           "不是白天的太陽"
         ],
+        "story_lines_en": [
+          "This shines in the night sky",
+          "It is not the daytime sun"
+        ],
         "question_zh": "是哪一樣東西呢？",
         "question_ivs": "是哪一樣東西呢？",
+        "question_en": "Which item is it?",
         "scene_item_id": null,
         "clue_label_zh": "晚上發光又不是太陽",
+        "clue_label_en": "Shines at night and is not the sun",
         "evidence_zh": "月亮掛在夜晚天空",
         "evidence_ivs": "月亮掛在夜晚天空",
+        "evidence_en": "Moon shines in the night sky",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -482,6 +533,7 @@
             "block_id": "mn",
             "label_zh": "月亮",
             "label_ivs": "月亮",
+            "label_en": "Moon",
             "icon_item_id": "moon",
             "color": null
           },
@@ -489,6 +541,7 @@
             "block_id": "sn",
             "label_zh": "太陽",
             "label_ivs": "太陽",
+            "label_en": "Sun",
             "icon_item_id": "sun",
             "color": null
           },
@@ -496,6 +549,7 @@
             "block_id": "cd",
             "label_zh": "雲朵",
             "label_ivs": "雲朵",
+            "label_en": "Cloud",
             "icon_item_id": "cloud",
             "color": null
           },
@@ -503,6 +557,7 @@
             "block_id": "rb",
             "label_zh": "彩虹",
             "label_ivs": "彩虹",
+            "label_en": "Rainbow",
             "icon_item_id": "rainbow",
             "color": null
           }
@@ -538,12 +593,19 @@
           "我口渴想喝東西",
           "不要買蛋糕麵包"
         ],
+        "story_lines_en": [
+          "I am thirsty and want a drink",
+          "Do not buy cake or bread"
+        ],
         "question_zh": "可以選哪一種？",
         "question_ivs": "可以選哪一種？",
+        "question_en": "Which one can you pick?",
         "scene_item_id": null,
         "clue_label_zh": "挑能直接喝的飲料",
+        "clue_label_en": "Pick the drink you can sip",
         "evidence_zh": "牛奶可以解渴",
         "evidence_ivs": "牛奶可以解渴",
+        "evidence_en": "Milk quenches thirst",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -584,6 +646,7 @@
             "block_id": "mk",
             "label_zh": "牛奶",
             "label_ivs": "牛奶",
+            "label_en": "Milk",
             "icon_item_id": "milk",
             "color": null
           },
@@ -591,6 +654,7 @@
             "block_id": "ck",
             "label_zh": "蛋糕",
             "label_ivs": "蛋糕",
+            "label_en": "Cake",
             "icon_item_id": "cake",
             "color": null
           },
@@ -598,6 +662,7 @@
             "block_id": "br",
             "label_zh": "麵包",
             "label_ivs": "麵包",
+            "label_en": "Bread",
             "icon_item_id": "bread",
             "color": null
           },
@@ -605,6 +670,7 @@
             "block_id": "co",
             "label_zh": "餅乾",
             "label_ivs": "餅乾",
+            "label_en": "Cookie",
             "icon_item_id": "cookie",
             "color": null
           }

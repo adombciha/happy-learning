@@ -28,12 +28,19 @@
           "老鷹想找星星",
           "請放星星的上面"
         ],
+        "story_lines_en": [
+          "Eagle wants to find Star",
+          "Place it above Star"
+        ],
         "question_zh": "把老鷹放哪格？",
         "question_ivs": "把老鷹放哪格？",
+        "question_en": "Where does Eagle go?",
         "scene_item_id": null,
         "clue_label_zh": "先找到星星，再看「上面」那一格",
+        "clue_label_en": "Find Star first, then look one cell above",
         "evidence_zh": "星星的上面就是答案",
         "evidence_ivs": "星星的上面就是答案",
+        "evidence_en": "Above Star is the answer",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -73,6 +80,7 @@
             "block_id": "star",
             "label_zh": "星星",
             "label_ivs": "星星",
+            "label_en": "Star",
             "row": 1,
             "col": 1,
             "icon_item_id": "star",
@@ -84,6 +92,7 @@
             "block_id": "eagle",
             "label_zh": "老鷹",
             "label_ivs": "老鷹",
+            "label_en": "Eagle",
             "icon_item_id": "eagle",
             "color": "#FFE8DE"
           }
@@ -123,12 +132,19 @@
           "熊貓想找星星",
           "請放星星的下面"
         ],
+        "story_lines_en": [
+          "Panda wants to find Star",
+          "Place it below Star"
+        ],
         "question_zh": "把熊貓放哪格？",
         "question_ivs": "把熊貓放哪格？",
+        "question_en": "Where does Panda go?",
         "scene_item_id": null,
         "clue_label_zh": "先找到星星，再看「下面」那一格",
+        "clue_label_en": "Find Star first, then look one cell below",
         "evidence_zh": "星星的下面就是答案",
         "evidence_ivs": "星星的下面就是答案",
+        "evidence_en": "Below Star is the answer",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -168,6 +184,7 @@
             "block_id": "star",
             "label_zh": "星星",
             "label_ivs": "星星",
+            "label_en": "Star",
             "row": 0,
             "col": 1,
             "icon_item_id": "star",
@@ -179,6 +196,7 @@
             "block_id": "panda",
             "label_zh": "熊貓",
             "label_ivs": "熊貓",
+            "label_en": "Panda",
             "icon_item_id": "panda",
             "color": "#FFE8DE"
           }
@@ -218,12 +236,19 @@
           "笑笑羊想找星星",
           "請放星星的左邊"
         ],
+        "story_lines_en": [
+          "Sheep wants to find Star",
+          "Place it to the left of Star"
+        ],
         "question_zh": "把笑笑羊放哪格？",
         "question_ivs": "把笑笑羊放哪格？",
+        "question_en": "Where does Sheep go?",
         "scene_item_id": null,
         "clue_label_zh": "先找到星星，再看「左邊」那一格",
+        "clue_label_en": "Find Star first, then look one cell to the left",
         "evidence_zh": "星星的左邊就是答案",
         "evidence_ivs": "星星的左邊就是答案",
+        "evidence_en": "Left of Star is the answer",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -263,6 +288,7 @@
             "block_id": "star",
             "label_zh": "星星",
             "label_ivs": "星星",
+            "label_en": "Star",
             "row": 0,
             "col": 1,
             "icon_item_id": "star",
@@ -274,6 +300,7 @@
             "block_id": "sheep",
             "label_zh": "笑笑羊",
             "label_ivs": "笑笑羊",
+            "label_en": "Sheep",
             "icon_item_id": "sheep",
             "color": "#FFE8DE"
           }
@@ -313,12 +340,19 @@
           "北極熊想找星星",
           "請放星星的右邊"
         ],
+        "story_lines_en": [
+          "Polar Bear wants to find Star",
+          "Place it to the right of Star"
+        ],
         "question_zh": "把北極熊放哪格？",
         "question_ivs": "把北極熊放哪格？",
+        "question_en": "Where does Polar Bear go?",
         "scene_item_id": null,
         "clue_label_zh": "先找到星星，再看「右邊」那一格",
+        "clue_label_en": "Find Star first, then look one cell to the right",
         "evidence_zh": "星星的右邊就是答案",
         "evidence_ivs": "星星的右邊就是答案",
+        "evidence_en": "Right of Star is the answer",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -358,6 +392,7 @@
             "block_id": "star",
             "label_zh": "星星",
             "label_ivs": "星星",
+            "label_en": "Star",
             "row": 0,
             "col": 1,
             "icon_item_id": "star",
@@ -369,6 +404,7 @@
             "block_id": "polar_bear",
             "label_zh": "北極熊",
             "label_ivs": "北極熊",
+            "label_en": "Polar Bear",
             "icon_item_id": "polar_bear",
             "color": "#FFE8DE"
           }
@@ -408,12 +444,19 @@
           "企鵝想找星星",
           "請放星星的上面"
         ],
+        "story_lines_en": [
+          "Penguin wants to find Star",
+          "Place it above Star"
+        ],
         "question_zh": "把企鵝放哪格？",
         "question_ivs": "把企鵝放哪格？",
+        "question_en": "Where does Penguin go?",
         "scene_item_id": null,
         "clue_label_zh": "先找到星星，再看「上面」那一格",
+        "clue_label_en": "Find Star first, then look one cell above",
         "evidence_zh": "星星的上面就是答案",
         "evidence_ivs": "星星的上面就是答案",
+        "evidence_en": "Above Star is the answer",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -453,6 +496,7 @@
             "block_id": "star",
             "label_zh": "星星",
             "label_ivs": "星星",
+            "label_en": "Star",
             "row": 1,
             "col": 2,
             "icon_item_id": "star",
@@ -464,6 +508,7 @@
             "block_id": "penguin",
             "label_zh": "企鵝",
             "label_ivs": "企鵝",
+            "label_en": "Penguin",
             "icon_item_id": "penguin",
             "color": "#FFE8DE"
           }
@@ -503,12 +548,19 @@
           "台灣黑熊想找星星",
           "請放星星的左邊"
         ],
+        "story_lines_en": [
+          "Black Bear wants to find Star",
+          "Place it to the left of Star"
+        ],
         "question_zh": "把台灣黑熊放哪格？",
         "question_ivs": "把台灣黑熊放哪格？",
+        "question_en": "Where does Black Bear go?",
         "scene_item_id": null,
         "clue_label_zh": "先找到星星，再看「左邊」那一格",
+        "clue_label_en": "Find Star first, then look one cell to the left",
         "evidence_zh": "星星的左邊就是答案",
         "evidence_ivs": "星星的左邊就是答案",
+        "evidence_en": "Left of Star is the answer",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -548,6 +600,7 @@
             "block_id": "star",
             "label_zh": "星星",
             "label_ivs": "星星",
+            "label_en": "Star",
             "row": 1,
             "col": 1,
             "icon_item_id": "star",
@@ -559,6 +612,7 @@
             "block_id": "taiwan_black_bear",
             "label_zh": "台灣黑熊",
             "label_ivs": "台灣黑熊",
+            "label_en": "Black Bear",
             "icon_item_id": "taiwan_black_bear",
             "color": "#FFE8DE"
           }
@@ -598,12 +652,19 @@
           "馴鹿想找星星",
           "請放星星的右邊"
         ],
+        "story_lines_en": [
+          "Reindeer wants to find Star",
+          "Place it to the right of Star"
+        ],
         "question_zh": "把馴鹿放哪格？",
         "question_ivs": "把馴鹿放哪格？",
+        "question_en": "Where does Reindeer go?",
         "scene_item_id": null,
         "clue_label_zh": "先找到星星，再看「右邊」那一格",
+        "clue_label_en": "Find Star first, then look one cell to the right",
         "evidence_zh": "星星的右邊就是答案",
         "evidence_ivs": "星星的右邊就是答案",
+        "evidence_en": "Right of Star is the answer",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -643,6 +704,7 @@
             "block_id": "star",
             "label_zh": "星星",
             "label_ivs": "星星",
+            "label_en": "Star",
             "row": 1,
             "col": 1,
             "icon_item_id": "star",
@@ -654,6 +716,7 @@
             "block_id": "reindeer",
             "label_zh": "馴鹿",
             "label_ivs": "馴鹿",
+            "label_en": "Reindeer",
             "icon_item_id": "reindeer",
             "color": "#FFE8DE"
           }

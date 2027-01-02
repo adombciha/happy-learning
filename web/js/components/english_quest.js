@@ -8,6 +8,7 @@
  */
 
 import { worldAssetUrl } from "../asset_urls.js";
+import { getLanguageMeta, getVoiceMeta, pickCueText, t } from "../i18n.js";
 import { formatVerticalZhHtml } from "./story_panels.js";
 
 function esc(str) {
@@ -28,11 +29,7 @@ function maskFirstLetter(word) {
   return `_${s.slice(1)}`;
 }
 
-const MODE_LABELS = {
-  listen_picture: "英文冒險 · 聽音辨圖",
-  phonics_letter: "英文冒險 · 自然發音",
-  sentence_scene: "英文冒險 · 生活短句",
-};
+const VALID_MODES = new Set(["listen_picture", "phonics_letter", "sentence_scene"]);
 
 export function renderEnglishQuest(
   containerEl,
@@ -54,13 +51,15 @@ export function renderEnglishQuest(
 ) {
   if (!containerEl) return;
 
+  const langMeta = getLanguageMeta();
+  const voiceMeta = getVoiceMeta();
+  const hideZhHints = Boolean(langMeta.hide_zh_hints);
+  const allowZhBtn = voiceMeta.secondary_trigger !== "none" || zhSpeechMode !== "off";
+
   const payload = variant.payload || {};
-  const mode = payload.mode || "listen_picture";
+  const mode = VALID_MODES.has(payload.mode) ? payload.mode : "listen_picture";
   const promptCue = payload.prompt_cue || {};
-  const pZh =
-    promptCue.transcript?.zh_tw?.ivs ||
-    promptCue.transcript?.zh_tw?.plain ||
-    "聽英文選出正確圖卡！";
+  const nonSpoilerPrompt = t(`encounter.english_quest.prompt_${mode}`);
   const options = Array.isArray(payload.options) ? payload.options : [];
   const sha8 = worldManifest.world_assets_sha8 || "";
   const scaffoldLevel = variant.scaffold_level || "L0";
@@ -71,17 +70,27 @@ export function renderEnglishQuest(
   const targetEn = String(payload.target_en || "");
   const targetPhonics = String(payload.target_phonics || "");
   const hintZh = String(payload.hint_zh || "");
-  const badgeText = MODE_LABELS[mode] || "英文冒險";
+  const badgeText = VALID_MODES.has(payload.mode)
+    ? t(`encounter.english_quest.mode_labels.${mode}`)
+    : t("encounter.english_quest.badge_default");
+
+  // L0 non-spoiler guardrail: NEVER render prompt_cue.transcript.en or hint_zh when hide_zh_hints === true
+  const l2HintPayload = hideZhHints
+    ? targetPhonics || nonSpoilerPrompt
+    : `${hintZh}${targetPhonics ? ` · ${targetPhonics}` : ""}`;
+  const guidedHintPayload = hideZhHints ? "" : hintZh;
 
   const l2Banner =
     scaffoldLevel === "L2"
-      ? `<div class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;" data-testid="eng-l2-badge">小幫手提示：${esc(hintZh)}${targetPhonics ? ` · ${esc(targetPhonics)}` : ""}</div>`
+      ? `<div class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;" data-testid="eng-l2-badge">${esc(t("encounter.english_quest.l2_badge", { hint: l2HintPayload }))}</div>`
       : scaffoldLevel === "guided_completion"
-      ? `<div class="mq-pill" style="background:#FFE49A;border-color:#C9981B;" data-testid="eng-guided-badge">跟著金色亮框一起選喔！${esc(hintZh)}</div>`
+      ? `<div class="mq-pill" style="background:#FFE49A;border-color:#C9981B;" data-testid="eng-guided-badge">${esc(t("encounter.english_quest.guided_badge", { hint: guidedHintPayload }).trim())}</div>`
       : "";
 
   const revealText = isClosure
-    ? `${targetEn}${hintZh ? `（${hintZh}）` : ""}`
+    ? hideZhHints
+      ? targetEn
+      : `${targetEn}${hintZh ? `（${hintZh}）` : ""}`
     : "";
 
   let heroVisualHtml = "";
@@ -107,6 +116,10 @@ export function renderEnglishQuest(
     `;
   }
 
+  const promptContentHtml = hideZhHints
+    ? esc(nonSpoilerPrompt)
+    : formatVerticalZhHtml(pickCueText(promptCue) || nonSpoilerPrompt);
+
   containerEl.innerHTML = `
     <section
       class="mq-card mq-lock-section mq-eng-card ${flipAnimate ? "mq-card-flip-anim" : ""}"
@@ -126,14 +139,14 @@ export function renderEnglishQuest(
             class="mq-btn mq-btn-blue"
             data-testid="btn-eng-replay"
           >
-            再聽一次 (Space)
+            ${esc(t("common.replay_audio_space"))}
           </button>
           ${
-            zhSpeechMode !== "off" &&
+            allowZhBtn &&
             promptCue?.audio?.asset_id &&
             typeof hasZhAudio === "function" &&
             hasZhAudio(promptCue.audio.asset_id)
-              ? `<button type="button" id="btn-eng-zh" class="mq-btn mq-btn-secondary" data-testid="btn-play-zh-audio">🔊 聽中文</button>`
+              ? `<button type="button" id="btn-eng-zh" class="mq-btn mq-btn-secondary" data-testid="btn-play-zh-audio">${esc(t("common.play_zh_audio"))}</button>`
               : ""
           }
         </div>
@@ -151,8 +164,8 @@ export function renderEnglishQuest(
         <div
           class="mq-eco-zh zh-vertical ${subtitleLit || isClosure ? "zh-subtitle-lit" : "zh-subtitle-dim"}"
           data-testid="eng-prompt-zh"
-          style="background:#EEFBF8;border:2px solid #5EC2B2;"
-        >${formatVerticalZhHtml(pZh)}</div>
+          style="background:#EEFBF8;border:2px solid #5EC2B2;${hideZhHints ? "white-space:normal;min-height:auto;padding:12px 18px;" : ""}"
+        >${promptContentHtml}</div>
         ${heroVisualHtml}
       </div>
 

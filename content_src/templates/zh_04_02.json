@@ -27,12 +27,19 @@
           "出門先穿襪子",
           "再套上運動鞋"
         ],
+        "story_lines_en": [
+          "First wear socks before going out",
+          "Then put on sneakers"
+        ],
         "question_zh": "先穿哪一樣呢？",
         "question_ivs": "先穿哪一樣呢？",
+        "question_en": "Which goes on first?",
         "scene_item_id": null,
         "clue_label_zh": "先貼腳穿襪子，再穿鞋",
+        "clue_label_en": "Socks go on feet before shoes",
         "evidence_zh": "先穿襪子再穿鞋",
         "evidence_ivs": "先穿襪子再穿鞋",
+        "evidence_en": "Wear socks first, then shoes",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -73,6 +80,7 @@
             "block_id": "a",
             "label_zh": "穿襪子",
             "label_ivs": "穿襪子",
+            "label_en": "Wear socks",
             "icon_item_id": "sock",
             "color": null
           },
@@ -80,6 +88,7 @@
             "block_id": "b",
             "label_zh": "穿鞋子",
             "label_ivs": "穿鞋子",
+            "label_en": "Wear shoes",
             "icon_item_id": "shoe",
             "color": null
           }
@@ -116,12 +125,19 @@
           "先去車站買票",
           "再坐上大火車"
         ],
+        "story_lines_en": [
+          "First buy a ticket at the station",
+          "Then ride the big train"
+        ],
         "question_zh": "搭車順序怎麼排？",
         "question_ivs": "搭車順序怎麼排？",
+        "question_en": "Put the train ride in order!",
         "scene_item_id": null,
         "clue_label_zh": "沒有車票不能先上車",
+        "clue_label_en": "You need a ticket before boarding",
         "evidence_zh": "先買票再上車",
         "evidence_ivs": "先買票再上車",
+        "evidence_en": "Buy ticket first, then board train",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -162,6 +178,7 @@
             "block_id": "a",
             "label_zh": "去買票",
             "label_ivs": "去買票",
+            "label_en": "Buy ticket",
             "icon_item_id": "ticket",
             "color": null
           },
@@ -169,6 +186,7 @@
             "block_id": "b",
             "label_zh": "去搭車",
             "label_ivs": "去搭車",
+            "label_en": "Ride train",
             "icon_item_id": "train",
             "color": null
           }
@@ -205,12 +223,19 @@
           "先飄來厚烏雲",
           "再落下小雨滴"
         ],
+        "story_lines_en": [
+          "First thick dark clouds roll in",
+          "Then little raindrops fall"
+        ],
         "question_zh": "天空先有什麼？",
         "question_ivs": "天空先有什麼？",
+        "question_en": "What comes first in the sky?",
         "scene_item_id": null,
         "clue_label_zh": "先有雲才會下雨喔",
+        "clue_label_en": "Clouds form before rain falls",
         "evidence_zh": "先有烏雲再下雨",
         "evidence_ivs": "先有烏雲再下雨",
+        "evidence_en": "Dark clouds first, then rain",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -251,6 +276,7 @@
             "block_id": "a",
             "label_zh": "厚烏雲",
             "label_ivs": "厚烏雲",
+            "label_en": "Dark clouds",
             "icon_item_id": "cloud",
             "color": null
           },
@@ -258,6 +284,7 @@
             "block_id": "b",
             "label_zh": "小雨滴",
             "label_ivs": "小雨滴",
+            "label_en": "Raindrops",
             "icon_item_id": "rain",
             "color": null
           }
@@ -294,12 +321,19 @@
           "先用鉛筆畫圖",
           "畫錯再用橡皮擦"
         ],
+        "story_lines_en": [
+          "First draw with a pencil",
+          "Then fix mistakes with an eraser"
+        ],
         "question_zh": "先後順序怎麼排？",
         "question_ivs": "先後順序怎麼排？",
+        "question_en": "Put the steps in order!",
         "scene_item_id": null,
         "clue_label_zh": "畫上去之後才能擦掉",
+        "clue_label_en": "You draw first before using an eraser",
         "evidence_zh": "先畫圖再用橡皮擦",
         "evidence_ivs": "先畫圖再用橡皮擦",
+        "evidence_en": "Draw first, then use eraser",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -340,6 +374,7 @@
             "block_id": "a",
             "label_zh": "鉛筆畫",
             "label_ivs": "鉛筆畫",
+            "label_en": "Draw with pencil",
             "icon_item_id": "pencil",
             "color": null
           },
@@ -347,6 +382,7 @@
             "block_id": "b",
             "label_zh": "橡皮擦",
             "label_ivs": "橡皮擦",
+            "label_en": "Eraser",
             "icon_item_id": "eraser",
             "color": null
           }
@@ -383,12 +419,19 @@
           "先走進小商店",
           "再買甜美小蛋糕"
         ],
+        "story_lines_en": [
+          "First walk into the little shop",
+          "Then buy a sweet little cake"
+        ],
         "question_zh": "先做哪一件事？",
         "question_ivs": "先做哪一件事？",
+        "question_en": "Which step comes first?",
         "scene_item_id": null,
         "clue_label_zh": "走到商店才能買到點心",
+        "clue_label_en": "Enter the shop before buying cake",
         "evidence_zh": "先走進商店再買蛋糕",
         "evidence_ivs": "先走進商店再買蛋糕",
+        "evidence_en": "Enter shop first, then buy cake",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -429,6 +472,7 @@
             "block_id": "a",
             "label_zh": "進商店",
             "label_ivs": "進商店",
+            "label_en": "Enter shop",
             "icon_item_id": "shop",
             "color": null
           },
@@ -436,6 +480,7 @@
             "block_id": "b",
             "label_zh": "買蛋糕",
             "label_ivs": "買蛋糕",
+            "label_en": "Buy cake",
             "icon_item_id": "cake",
             "color": null
           }
@@ -472,12 +517,19 @@
           "騎車先戴頭盔",
           "再騎上腳踏車"
         ],
+        "story_lines_en": [
+          "Wear a helmet first to ride",
+          "Then ride your bicycle"
+        ],
         "question_zh": "安全順序怎麼排？",
         "question_ivs": "安全順序怎麼排？",
+        "question_en": "Put the safety steps in order!",
         "scene_item_id": null,
         "clue_label_zh": "保護頭部的裝備先戴好",
+        "clue_label_en": "Put on your head gear first for safety",
         "evidence_zh": "先戴頭盔再騎車",
         "evidence_ivs": "先戴頭盔再騎車",
+        "evidence_en": "Wear helmet first, then ride bike",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -518,6 +570,7 @@
             "block_id": "a",
             "label_zh": "戴頭盔",
             "label_ivs": "戴頭盔",
+            "label_en": "Wear helmet",
             "icon_item_id": "helmet",
             "color": null
           },
@@ -525,6 +578,7 @@
             "block_id": "b",
             "label_zh": "騎單車",
             "label_ivs": "騎單車",
+            "label_en": "Ride bike",
             "icon_item_id": "bike",
             "color": null
           }

@@ -3,6 +3,7 @@
     "biome_id": "biome_treehouse",
     "name_zh": "喵喵樹屋基地",
     "name_ivs": "喵喵樹屋基地",
+    "name_en": "Meow Treehouse HQ",
     "bg_color": "#EBF6FF",
     "accent_color": "#F59E0B",
     "asset_path": "biomes/biome_treehouse.svg"
@@ -11,6 +12,7 @@
     "biome_id": "biome_sunny_park",
     "name_zh": "陽光大公園",
     "name_ivs": "陽光大公園",
+    "name_en": "Sunny Park",
     "bg_color": "#ECFDF5",
     "accent_color": "#3B82F6",
     "asset_path": "biomes/biome_sunny_park.svg"
@@ -19,6 +21,7 @@
     "biome_id": "biome_fire_station",
     "name_zh": "消防救援站",
     "name_ivs": "消防救援站",
+    "name_en": "Fire Rescue Station",
     "bg_color": "#FEF2F2",
     "accent_color": "#EF4444",
     "asset_path": "biomes/biome_fire_station.svg"
@@ -27,6 +30,7 @@
     "biome_id": "biome_green_forest",
     "name_zh": "綠色大森林",
     "name_ivs": "綠色大森林",
+    "name_en": "Green Forest",
     "bg_color": "#F0FDF4",
     "accent_color": "#22C55E",
     "asset_path": "biomes/biome_green_forest.svg"
@@ -35,6 +39,7 @@
     "biome_id": "biome_storm_peak",
     "name_zh": "風暴大山頂",
     "name_ivs": "風暴大山頂",
+    "name_en": "Storm Peak",
     "bg_color": "#EEF2FF",
     "accent_color": "#6366F1",
     "asset_path": "biomes/biome_storm_peak.svg"
@@ -43,6 +48,7 @@
     "biome_id": "biome_builder_yard",
     "name_zh": "建築工地基地",
     "name_ivs": "建築工地基地",
+    "name_en": "Builder Yard",
     "bg_color": "#FFF7ED",
     "accent_color": "#F97316",
     "asset_path": "biomes/biome_builder_yard.svg"
@@ -51,6 +57,7 @@
     "biome_id": "biome_quiet_library",
     "name_zh": "安靜圖書館",
     "name_ivs": "安靜圖書館",
+    "name_en": "Quiet Library",
     "bg_color": "#FEFCE8",
     "accent_color": "#EAB308",
     "asset_path": "biomes/biome_quiet_library.svg"
@@ -59,6 +66,7 @@
     "biome_id": "biome_cloud_fortress",
     "name_zh": "雲端迷霧堡",
     "name_ivs": "雲端迷霧堡",
+    "name_en": "Cloud Fortress",
     "bg_color": "#F5F3FF",
     "accent_color": "#8B5CF6",
     "asset_path": "biomes/biome_cloud_fortress.svg"
@@ -67,6 +75,7 @@
     "biome_id": "biome_sky_meadow",
     "name_zh": "天空大草原",
     "name_ivs": "天空大草原",
+    "name_en": "Sky Meadow",
     "bg_color": "#FDF2F8",
     "accent_color": "#EC4899",
     "asset_path": "biomes/biome_sky_meadow.svg"
@@ -75,6 +84,7 @@
     "biome_id": "biome_safety_plaza",
     "name_zh": "安全小廣場",
     "name_ivs": "安全小廣場",
+    "name_en": "Safety Plaza",
     "bg_color": "#EFF6FF",
     "accent_color": "#2563EB",
     "asset_path": "biomes/biome_safety_plaza.svg"
@@ -83,6 +93,7 @@
     "biome_id": "biome_star_observatory",
     "name_zh": "星空觀測站",
     "name_ivs": "星空觀測站",
+    "name_en": "Star Observatory",
     "bg_color": "#EEF2FF",
     "accent_color": "#4F46E5",
     "asset_path": "biomes/biome_star_observatory.svg"
@@ -91,6 +102,7 @@
     "biome_id": "biome_clock_tower",
     "name_zh": "魔法大鐘樓",
     "name_ivs": "魔法大鐘樓",
+    "name_en": "Magic Clock Tower",
     "bg_color": "#F0F9FF",
     "accent_color": "#0284C7",
     "asset_path": "biomes/biome_clock_tower.svg"
@@ -99,6 +111,7 @@
     "biome_id": "biome_sharing_orchard",
     "name_zh": "分享大果園",
     "name_ivs": "分享大果園",
+    "name_en": "Sharing Orchard",
     "bg_color": "#F0FDF4",
     "accent_color": "#16A34A",
     "asset_path": "biomes/biome_sharing_orchard.svg"
@@ -107,6 +120,7 @@
     "biome_id": "biome_grand_citadel",
     "name_zh": "救援總部城",
     "name_ivs": "救援總部城",
+    "name_en": "Grand Rescue Citadel",
     "bg_color": "#FFFBEB",
     "accent_color": "#D97706",
     "asset_path": "biomes/biome_grand_citadel.svg"
@@ -115,6 +129,7 @@
     "biome_id": "biome_hydro_dam",
     "name_zh": "水力發電站",
     "name_ivs": "水力發電站",
+    "name_en": "Hydro Dam",
     "bg_color": "#ECFEFF",
     "accent_color": "#06B6D4",
     "asset_path": "biomes/biome_hydro_dam.svg"
@@ -123,6 +138,7 @@
     "biome_id": "biome_market_square",
     "name_zh": "陽光小市集",
     "name_ivs": "陽光小市集",
+    "name_en": "Sunny Market Square",
     "bg_color": "#FEF9C3",
     "accent_color": "#EAB308",
     "asset_path": "biomes/biome_market_square.svg"
@@ -131,6 +147,7 @@
     "biome_id": "biome_measure_park",
     "name_zh": "尺規小公園",
     "name_ivs": "尺規小公園",
+    "name_en": "Measure Park",
     "bg_color": "#ECFDF5",
     "accent_color": "#10B981",
     "asset_path": "biomes/biome_measure_park.svg"
@@ -139,6 +156,7 @@
     "biome_id": "biome_breeze_valley",
     "name_zh": "微風大峽谷",
     "name_ivs": "微風大峽谷",
+    "name_en": "Breeze Valley",
     "bg_color": "#F0F9FF",
     "accent_color": "#38BDF8",
     "asset_path": "biomes/biome_breeze_valley.svg"
@@ -147,6 +165,7 @@
     "biome_id": "biome_cyber_lighthouse",
     "name_zh": "守護小燈塔",
     "name_ivs": "守護小燈塔",
+    "name_en": "Guardian Lighthouse",
     "bg_color": "#EFF6FF",
     "accent_color": "#3B82F6",
     "asset_path": "biomes/biome_cyber_lighthouse.svg"
@@ -155,6 +174,7 @@
     "biome_id": "biome_prism_garden",
     "name_zh": "稜鏡大花園",
     "name_ivs": "稜鏡大花園",
+    "name_en": "Prism Garden",
     "bg_color": "#FDF4FF",
     "accent_color": "#A855F7",
     "asset_path": "biomes/biome_prism_garden.svg"

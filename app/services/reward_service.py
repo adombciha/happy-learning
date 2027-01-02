@@ -25,6 +25,7 @@ from app.schemas import (
     StageSpec,
 )
 from app.services.avatar_service import normalize_characters_map
+from app.services.content_loader import DEFAULT_REWARDS_COPY, load_rewards_copy_from_dir
 from app.services.quota_service import (
     assert_gear_locker_window_active,
     ensure_today_ledger,
@@ -57,62 +58,9 @@ WISHLIST_PET_PART_IDS: tuple[str, ...] = (
     "pet_reindeer",
 )
 
-# Built-in pure-Hanzi fallback copy when world_registry/rewards_copy.json is absent
-# (e.g., synthetic test workspaces). All *_ivs strings contain strictly pure Hanzi.
-DEFAULT_REWARDS_COPY: dict[str, Any] = {
-    "missions": {
-        "explore_new": {
-            "title_zh": "今天完成一關冒險",
-            "title_ivs": "今天完成一關冒險",
-        },
-        "animal_helper_review": {
-            "title_zh": "小動物需要你幫忙再巡邏一次",
-            "title_ivs": "小動物需要你幫忙再巡邏一次",
-        },
-        "earn_stars": {
-            "title_zh": "收集閃亮星星或完成兩關",
-            "title_ivs": "收集閃亮星星或完成兩關",
-        },
-    },
-    "unlock_hints": {
-        "daily_gift": {
-            "text_zh": "完成今日禮盒解鎖",
-            "text_ivs": "完成今日禮盒解鎖",
-        },
-        "star_milestone": {
-            "text_zh": "累積星星解鎖",
-            "text_ivs": "累積星星解鎖",
-        },
-        "stage": {
-            "text_zh": "過關解鎖",
-            "text_ivs": "過關解鎖",
-        },
-    },
-    "gift_unbox": {
-        "heading_zh": "打開今日可愛禮盒",
-        "heading_ivs": "打開今日可愛禮盒",
-        "collected_all_zh": "全部可愛夥伴都收集齊全了",
-        "collected_all_ivs": "全部可愛夥伴都收集齊全了",
-    },
-}
-
-
 def load_rewards_copy(content_loader: ContentLoader) -> dict[str, Any]:
-    """Load world_registry/rewards_copy.json if present, falling back to pure-Hanzi defaults."""
-    copy_path = content_loader.settings.world_registry_dir / "rewards_copy.json"
-    if not copy_path.is_file():
-        return DEFAULT_REWARDS_COPY
-    try:
-        loaded = json.loads(copy_path.read_text(encoding="utf-8"))
-        if isinstance(loaded, dict):
-            merged = dict(DEFAULT_REWARDS_COPY)
-            for section in ("missions", "unlock_hints", "gift_unbox"):
-                if isinstance(loaded.get(section), dict):
-                    merged[section] = {**DEFAULT_REWARDS_COPY[section], **loaded[section]}
-            return merged
-    except (OSError, ValueError, TypeError):
-        pass
-    return DEFAULT_REWARDS_COPY
+    """Load world_registry/rewards_copy.json if present, falling back to built-in defaults."""
+    return load_rewards_copy_from_dir(content_loader.settings.world_registry_dir)
 
 
 def _visible_avatar_parts_map(content_loader: ContentLoader) -> dict[str, AvatarPartSpec]:
@@ -319,21 +267,55 @@ def _parse_missions_storage(raw_json: str) -> tuple[list[dict[str, Any]], int, i
     return [], 0, 0
 
 
-def _to_child_snapshot(row: dict[str, Any]) -> DailyMissionsSnapshot:
+def _resolve_mission_copy(
+    kind: str,
+    stored_item: dict[str, Any],
+    copy_dict: dict[str, Any] | None,
+) -> tuple[str, str, str | None, dict[str, Any] | None]:
+    """Resolve mission titles dynamically by kind from rewards_copy with stored fallback."""
+    missions_copy = (copy_dict or DEFAULT_REWARDS_COPY).get("missions", {})
+    kind_copy = missions_copy.get(kind) if isinstance(missions_copy, dict) else None
+    kind_dict = kind_copy if isinstance(kind_copy, dict) else {}
+
+    title_zh = str(stored_item.get("title_zh") or kind_dict.get("title_zh") or "")
+    title_ivs = str(stored_item.get("title_ivs") or kind_dict.get("title_ivs") or title_zh)
+    raw_en = kind_dict.get("title_en") or stored_item.get("title_en")
+    title_en = str(raw_en) if raw_en else None
+    raw_i18n = kind_dict.get("i18n") or stored_item.get("i18n")
+    i18n = raw_i18n if isinstance(raw_i18n, dict) else None
+    return title_zh, title_ivs, title_en, i18n
+
+
+def _to_child_snapshot(
+    row: dict[str, Any],
+    *_extra: Any,
+    copy_dict: dict[str, Any] | None = None,
+    content_loader: ContentLoader | None = None,
+) -> DailyMissionsSnapshot:
+    resolved_copy = (
+        copy_dict
+        if copy_dict is not None
+        else (load_rewards_copy(content_loader) if content_loader is not None else None)
+    )
     items, _, _ = _parse_missions_storage(str(row["missions_json"]))
-    child_items = [
-        DailyMissionItem(
-            mission_id=str(m["mission_id"]),
-            kind=m["kind"],
-            title_zh=str(m["title_zh"]),
-            title_ivs=str(m["title_ivs"]),
-            target_count=int(m["target_count"]),
-            current_count=int(m["current_count"]),
-            completed=bool(m["completed"]),
-            target_stage_id=m.get("target_stage_id"),
+    child_items: list[DailyMissionItem] = []
+    for m in items:
+        kind = str(m["kind"])
+        title_zh, title_ivs, title_en, i18n = _resolve_mission_copy(kind, m, resolved_copy)
+        child_items.append(
+            DailyMissionItem(
+                mission_id=str(m["mission_id"]),
+                kind=m["kind"],
+                title_zh=title_zh,
+                title_ivs=title_ivs,
+                title_en=title_en,
+                target_count=int(m["target_count"]),
+                current_count=int(m["current_count"]),
+                completed=bool(m["completed"]),
+                target_stage_id=m.get("target_stage_id"),
+                i18n=i18n,
+            )
         )
-        for m in items
-    ]
     return DailyMissionsSnapshot(
         local_date=str(row["local_date"]),
         missions=child_items,
@@ -440,7 +422,7 @@ def ensure_daily_missions(
     now = int(now_ts if now_ts is not None else time.time())
     with transaction(conn):
         row = _ensure_daily_missions_row(conn, content_loader, profile_id, now)
-    return _to_child_snapshot(row)
+    return _to_child_snapshot(row, copy_dict=load_rewards_copy(content_loader))
 
 
 def sync_star_milestones(
@@ -595,7 +577,7 @@ def record_stage_clear_progress(
     unclaimed_count = len(unclaimed_dates)
     daily_gift_ready = unclaimed_count > 0
     return (
-        _to_child_snapshot(dict(updated_row)),
+        _to_child_snapshot(dict(updated_row), copy_dict=load_rewards_copy(content_loader)),
         newly_unlocked_star_parts,
         daily_gift_ready,
         unclaimed_count,
@@ -726,20 +708,26 @@ def build_parent_mission_summary(
         row = _ensure_daily_missions_row(conn, content_loader, profile_id, now)
         meta = _ensure_reward_meta(conn, profile_id)
 
+    copy_dict = load_rewards_copy(content_loader)
     items, _, _ = _parse_missions_storage(str(row["missions_json"]))
-    parent_items = [
-        ParentDailyMissionItem(
-            mission_id=str(m["mission_id"]),
-            kind=m["kind"],
-            title_zh=str(m["title_zh"]),
-            target_count=int(m["target_count"]),
-            current_count=int(m["current_count"]),
-            completed=bool(m["completed"]),
-            target_stage_id=m.get("target_stage_id"),
-            reason_code=m.get("reason_code"),
+    parent_items: list[ParentDailyMissionItem] = []
+    for m in items:
+        kind = str(m["kind"])
+        title_zh, _, title_en, i18n = _resolve_mission_copy(kind, m, copy_dict)
+        parent_items.append(
+            ParentDailyMissionItem(
+                mission_id=str(m["mission_id"]),
+                kind=m["kind"],
+                title_zh=title_zh,
+                title_en=title_en,
+                target_count=int(m["target_count"]),
+                current_count=int(m["current_count"]),
+                completed=bool(m["completed"]),
+                target_stage_id=m.get("target_stage_id"),
+                reason_code=m.get("reason_code"),
+                i18n=i18n,
+            )
         )
-        for m in items
-    ]
     unclaimed = _parse_json_list(meta.get("unclaimed_gift_dates_json"))
     return ParentDailyMissionSummary(
         local_date=str(row["local_date"]),

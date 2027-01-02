@@ -8,6 +8,8 @@
  *   - m_to_cm: meter-to-centimeter conversion bar (data-testid="ruler-meter-hint").
  */
 
+import { t } from "../i18n.js";
+
 function esc(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -81,13 +83,13 @@ export function renderRulerMeasureSvg(
     svgContent = `
       <g data-testid="ruler-meter-hint">
         <rect x="${startX}" y="22" width="${meterPx}" height="40" rx="10" fill="#FF8C42" stroke="#D96922" stroke-width="2.8" />
-        <text x="${startX + meterPx / 2}" y="47" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">${meters} 公尺 ＝ ${meters * 100} 公分</text>
+        <text x="${startX + meterPx / 2}" y="47" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">${esc(t("encounter.math_helpers.ruler_meters_cm_eq", { meters, cm: meters * 100 }))}</text>
         <rect x="${startX + meterPx + 8}" y="22" width="${cmPx}" height="40" rx="10" fill="#4A90E2" stroke="#2C6CB5" stroke-width="2.8" />
-        <text x="${startX + meterPx + 8 + cmPx / 2}" y="47" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">+ ${extraCm} 公分</text>
+        <text x="${startX + meterPx + 8 + cmPx / 2}" y="47" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">${esc(t("encounter.math_helpers.ruler_plus_cm", { extraCm }))}</text>
 
         <rect x="${startX}" y="78" width="548" height="44" rx="12" fill="rgba(247, 201, 72, 0.16)" stroke="#C9981B" stroke-width="2.5" stroke-dasharray="6 4" />
         <text x="${startX + 274}" y="105" text-anchor="middle" font-size="15" font-weight="900" fill="#9A6F08">
-          ${isDemo ? `1 公尺 ＝ 100 公分 → ${meters * 100} ＋ ${extraCm} ＝ ${totalCm} 公分` : "記住：1 公尺 ＝ 100 公分，先換成公分再合起來！"}
+          ${esc(isDemo ? t("encounter.math_helpers.ruler_meter_demo_box", { meterCm: meters * 100, extraCm, totalCm }) : t("encounter.math_helpers.ruler_meter_hint"))}
         </text>
       </g>
       <rect x="${startX - 8}" y="136" width="564" height="36" rx="8" fill="#FFF1B8" stroke="#C9981B" stroke-width="2.4" />
@@ -97,8 +99,13 @@ export function renderRulerMeasureSvg(
     `;
     svgH = 186;
     caption = isDemo
-      ? `${meters} 公尺 ${extraCm} 公分 ＝ ${meters * 100} ＋ ${extraCm} ＝ ${totalCm} 公分！`
-      : `${meters} 公尺又 ${extraCm} 公分，合起來一共是幾公分？`;
+      ? t("encounter.math_helpers.ruler_meter_demo_caption", {
+          meters,
+          extraCm,
+          meterCm: meters * 100,
+          totalCm,
+        })
+      : t("encounter.math_helpers.ruler_meter_caption", { meters, extraCm });
   } else if (op === "sub") {
     // Non-0-start ruler measurement: bar spans from startTick (b) to endTick (a)
     const startTick = Math.min(a, b);
@@ -114,19 +121,23 @@ export function renderRulerMeasureSvg(
         <line x1="${startPx.toFixed(1)}" y1="44" x2="${startPx.toFixed(1)}" y2="128" stroke="#C9981B" stroke-width="3" stroke-dasharray="5 4" />
         <line x1="${endPx.toFixed(1)}" y1="44" x2="${endPx.toFixed(1)}" y2="128" stroke="#C9981B" stroke-width="3" stroke-dasharray="5 4" />
         <rect x="${startPx.toFixed(1)}" y="56" width="${barW.toFixed(1)}" height="36" rx="9" fill="#FF8C42" stroke="#D96922" stroke-width="2.8" />
-        <text x="${startPx.toFixed(1)}" y="34" text-anchor="middle" font-size="14" font-weight="900" fill="#9A6F08">起點 ${startTick}</text>
-        <text x="${endPx.toFixed(1)}" y="34" text-anchor="middle" font-size="14" font-weight="900" fill="#2C6CB5">終點 ${endTick}</text>
+        <text x="${startPx.toFixed(1)}" y="34" text-anchor="middle" font-size="14" font-weight="900" fill="#9A6F08">${esc(t("encounter.math_helpers.ruler_start_tick", { tick: startTick }))}</text>
+        <text x="${endPx.toFixed(1)}" y="34" text-anchor="middle" font-size="14" font-weight="900" fill="#2C6CB5">${esc(t("encounter.math_helpers.ruler_end_tick", { tick: endTick }))}</text>
         ${
           isDemo
             ? `<text x="${(startPx + barW / 2).toFixed(1)}" y="79" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">${endTick} − ${startTick} ＝ ${diffLen} cm</text>`
-            : `<text x="${(startPx + barW / 2).toFixed(1)}" y="79" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">這段多長？</text>`
+            : `<text x="${(startPx + barW / 2).toFixed(1)}" y="79" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">${esc(t("encounter.math_helpers.ruler_how_long_label"))}</text>`
         }
       </g>
       ${drawRulerTrack({ x0, x1, rulerY: 128, maxTick })}
     `;
     caption = isDemo
-      ? `沒對齊 0！從刻度 ${startTick} 到 ${endTick}，用 ${endTick} − ${startTick} ＝ ${diffLen} 公分！`
-      : `起點在刻度 ${startTick}，終點在刻度 ${endTick}，這一段有幾公分？`;
+      ? t("encounter.math_helpers.ruler_non0_demo_caption", {
+          start: startTick,
+          end: endTick,
+          diff: diffLen,
+        })
+      : t("encounter.math_helpers.ruler_non0_hint");
   } else if (op === "cmp_diff") {
     const maxVal = Math.max(a, b);
     const minVal = Math.min(a, b);
@@ -148,14 +159,18 @@ export function renderRulerMeasureSvg(
         <line x1="${minPx.toFixed(1)}" y1="14" x2="${minPx.toFixed(1)}" y2="128" stroke="#C9981B" stroke-width="2.8" stroke-dasharray="5 4" />
         <rect x="${minPx.toFixed(1)}" y="16" width="${diffW.toFixed(1)}" height="84" rx="8" fill="rgba(247, 201, 72, 0.22)" stroke="#C9981B" stroke-width="2.5" stroke-dasharray="6 4" />
         <text x="${(minPx + diffW / 2).toFixed(1)}" y="116" text-anchor="middle" font-size="13" font-weight="900" fill="#9A6F08">
-          ${isDemo ? `相差 ${maxVal - minVal} cm` : "相差這一段"}
+          ${esc(isDemo ? t("encounter.math_helpers.ruler_diff_cm_badge", { diff: maxVal - minVal }) : t("encounter.math_helpers.ruler_diff_badge"))}
         </text>
       </g>
       ${drawRulerTrack({ x0, x1, rulerY: 128, maxTick })}
     `;
     caption = isDemo
-      ? `對齊 0 刻度比長度：${maxVal} − ${minVal} ＝ 相差 ${maxVal - minVal} 公分！`
-      : `兩條都從 0 開始量，相差幾公分？`;
+      ? t("encounter.math_helpers.ruler_diff_demo_caption", {
+          max: maxVal,
+          min: minVal,
+          diff: maxVal - minVal,
+        })
+      : t("encounter.math_helpers.ruler_diff_hint");
   } else {
     // op === "add": 0-aligned segments joined end-to-end
     const total = a + b;
@@ -175,14 +190,14 @@ export function renderRulerMeasureSvg(
       <line x1="${(joinX + wB).toFixed(1)}" y1="36" x2="${(joinX + wB).toFixed(1)}" y2="128" stroke="#2C6CB5" stroke-width="2.5" stroke-dasharray="4 3" />
       ${
         isDemo
-          ? `<text x="${(x0 + (wA + wB) / 2).toFixed(1)}" y="34" text-anchor="middle" font-size="15" font-weight="900" fill="#9A6F08">${a} ＋ ${b} ＝ ${total} 公分</text>`
-          : `<text x="${(x0 + (wA + wB) / 2).toFixed(1)}" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="#766150">從 0 接在一起有多長？</text>`
+          ? `<text x="${(x0 + (wA + wB) / 2).toFixed(1)}" y="34" text-anchor="middle" font-size="15" font-weight="900" fill="#9A6F08">${esc(t("encounter.math_helpers.ruler_add_demo_label", { a, b, total }))}</text>`
+          : `<text x="${(x0 + (wA + wB) / 2).toFixed(1)}" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="#766150">${esc(t("encounter.math_helpers.ruler_add_prompt_label"))}</text>`
       }
       ${drawRulerTrack({ x0, x1, rulerY: 128, maxTick })}
     `;
     caption = isDemo
-      ? `對齊 0 刻度接起來：${a} ＋ ${b} ＝ ${total} 公分！`
-      : `從 0 刻度開始，把 ${a} 公分和 ${b} 公分接在一起`;
+      ? t("encounter.math_helpers.ruler_add_demo_caption", { a, b, total })
+      : t("encounter.math_helpers.ruler_add_caption", { a, b });
   }
 
   containerEl.innerHTML = `
@@ -193,7 +208,7 @@ export function renderRulerMeasureSvg(
       data-op="${esc(op)}"
       data-scaffold="${esc(scaffoldLevel)}"
     >
-      <svg viewBox="0 0 640 ${svgH}" width="100%" style="max-width:640px;" role="img" aria-label="${esc(caption)}">
+      <svg viewBox="0 0 640 ${svgH}" width="100%" style="max-width:640px;" role="img" aria-label="${esc(t("encounter.math_helpers.ruler_aria"))}">
         ${svgContent}
       </svg>
       <div style="font-weight:800;color:var(--ink-muted);font-size:0.98rem;">

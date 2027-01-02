@@ -20,11 +20,13 @@ const FALLBACK_APP_SHELL = [
   "./index.html",
   "./parent.html",
   "./manifest.webmanifest",
+  "./locales/index.json",
   "./styles/base.css",
   "./styles/workspace.css",
   "./styles/parent.css",
   "./js/api_client.js",
   "./js/asset_urls.js",
+  "./js/i18n.js",
   "./js/media_controller.js",
   "./js/state_machine.js",
   "./js/ui_workspace.js",
@@ -148,6 +150,7 @@ async function handleShellCacheFirst(request, url) {
       const shouldCache =
         url.pathname.includes("/pack-assets/") ||
         url.pathname.includes("/world-assets/") ||
+        url.pathname.includes("/locales/") ||
         url.pathname.includes("/styles/") ||
         url.pathname.includes("/js/");
       if (shouldCache) {

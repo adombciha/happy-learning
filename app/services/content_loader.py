@@ -5,6 +5,7 @@ IMPORTANT: Pure stdlib + pydantic only (zero fonttools/brotli/[vision] imports).
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import logging
@@ -27,6 +28,96 @@ from app.schemas import (
 logger = logging.getLogger(__name__)
 
 DEFAULT_HQ_NAME = "喵喵樹屋基地"
+DEFAULT_HQ_NAME_EN = "Cat Tree HQ"
+
+# Built-in pure-Hanzi + English fallback copy when world_registry/rewards_copy.json is absent
+# (e.g., synthetic test workspaces). All *_ivs strings contain strictly pure Hanzi.
+DEFAULT_REWARDS_COPY: dict[str, Any] = {
+    "missions": {
+        "explore_new": {
+            "title_zh": "今天完成一關冒險",
+            "title_ivs": "今天完成一關冒險",
+            "title_en": "Complete 1 adventure stage today",
+        },
+        "animal_helper_review": {
+            "title_zh": "小動物需要你幫忙再巡邏一次",
+            "title_ivs": "小動物需要你幫忙再巡邏一次",
+            "title_en": "An animal friend needs your patrol help again",
+        },
+        "earn_stars": {
+            "title_zh": "收集閃亮星星或完成兩關",
+            "title_ivs": "收集閃亮星星或完成兩關",
+            "title_en": "Collect 3 bright stars or clear 2 stages",
+        },
+    },
+    "unlock_hints": {
+        "daily_gift": {
+            "text_zh": "完成今日禮盒解鎖",
+            "text_ivs": "完成今日禮盒解鎖",
+            "text_en": "Unlock with today's gift box",
+        },
+        "star_milestone": {
+            "text_zh": "累積星星解鎖",
+            "text_ivs": "累積星星解鎖",
+            "text_en": "Unlock by collecting stars",
+        },
+        "stage": {
+            "text_zh": "過關解鎖",
+            "text_ivs": "過關解鎖",
+            "text_en": "Clear stage to unlock",
+        },
+    },
+    "gift_unbox": {
+        "heading_zh": "打開今日可愛禮盒",
+        "heading_ivs": "打開今日可愛禮盒",
+        "heading_en": "Open Today's Cute Gift Box",
+        "title_zh": "今日驚喜禮盒",
+        "title_ivs": "今日驚喜禮盒",
+        "title_en": "Today's Surprise Gift Box",
+        "subtitle_zh": "可愛的新夥伴來找你玩囉",
+        "subtitle_ivs": "可愛的新夥伴來找你玩囉",
+        "subtitle_en": "A cute new friend is here to play!",
+        "collected_all_zh": "全部可愛夥伴都收集齊全了",
+        "collected_all_ivs": "全部可愛夥伴都收集齊全了",
+        "collected_all_en": "You have collected all the cute partners!",
+        "equip_btn_zh": "馬上帶在身邊",
+        "equip_btn_ivs": "馬上帶在身邊",
+        "equip_btn_en": "Equip Right Now",
+        "stash_btn_zh": "收進裝備櫃",
+        "stash_btn_ivs": "收進裝備櫃",
+        "stash_btn_en": "Put in Gear Locker",
+        "done_btn_zh": "完成",
+        "done_btn_ivs": "完成",
+        "done_btn_en": "Done",
+    },
+}
+
+
+def load_rewards_copy_from_dir(world_dir: Path) -> dict[str, Any]:
+    """Load world_registry/rewards_copy.json if present, deeply merging onto defaults."""
+    copy_path = world_dir / "rewards_copy.json"
+    if not copy_path.is_file():
+        return copy.deepcopy(DEFAULT_REWARDS_COPY)
+    try:
+        loaded = json.loads(copy_path.read_text(encoding="utf-8"))
+        if isinstance(loaded, dict):
+            merged = copy.deepcopy(DEFAULT_REWARDS_COPY)
+            for section in ("missions", "unlock_hints", "gift_unbox"):
+                raw_sec = loaded.get(section)
+                if not isinstance(raw_sec, dict):
+                    continue
+                if section in ("missions", "unlock_hints"):
+                    for k, v in raw_sec.items():
+                        if isinstance(v, dict) and isinstance(merged[section].get(k), dict):
+                            merged[section][k] = {**merged[section][k], **v}
+                        else:
+                            merged[section][k] = v
+                else:
+                    merged[section] = {**merged[section], **raw_sec}
+            return merged
+    except (OSError, ValueError, TypeError):
+        pass
+    return copy.deepcopy(DEFAULT_REWARDS_COPY)
 
 
 def _sha256_file(path: Path) -> str:
@@ -120,11 +211,17 @@ class LoadedWorldRegistry:
     avatar_parts_by_id: dict[str, AvatarPartSpec] = field(default_factory=dict)
     names_overrides: LocalNameOverrides = field(default_factory=LocalNameOverrides)
     fallback_warnings: list[str] = field(default_factory=list)
+    hq_name_en: str = DEFAULT_HQ_NAME_EN
+    hq_name_i18n: dict[str, str] = field(default_factory=dict)
+    rewards_copy: dict[str, Any] = field(
+        default_factory=lambda: copy.deepcopy(DEFAULT_REWARDS_COPY)
+    )
 
     def to_manifest_dict(self) -> dict[str, Any]:
-        return {
+        out: dict[str, Any] = {
             "world_assets_sha8": self.world_assets_sha8,
             "hq_name": self.hq_name,
+            "hq_name_en": self.hq_name_en,
             "characters": self.characters,
             "vehicles": self.vehicles,
             "bosses": self.bosses,
@@ -140,7 +237,11 @@ class LoadedWorldRegistry:
                 if isinstance(self.avatar_parts, list)
                 else {k: v.model_dump() for k, v in self.avatar_parts.items()}
             ),
+            "rewards_copy": self.rewards_copy,
         }
+        if self.hq_name_i18n:
+            out["hq_name_i18n"] = self.hq_name_i18n
+        return out
 
 
 def _read_json(path: Path) -> Any:
@@ -312,22 +413,32 @@ def _apply_character_override(
     char_id: str,
     display_name: str,
     zh_ivs: str | None,
+    display_name_en: str | None = None,
+    i18n: dict[str, Any] | None = None,
 ) -> None:
+    def _merge_entry(entry: dict[str, Any]) -> None:
+        entry["display_name"] = display_name
+        if zh_ivs is not None:
+            entry["zh_ivs"] = zh_ivs
+        if display_name_en is not None and display_name_en.strip():
+            entry["display_name_en"] = display_name_en.strip()
+        if isinstance(i18n, dict) and i18n:
+            existing_i18n = entry.get("i18n")
+            merged_i18n = dict(existing_i18n) if isinstance(existing_i18n, dict) else {}
+            merged_i18n.update(i18n)
+            entry["i18n"] = merged_i18n
+
     if isinstance(characters, dict):
         entry = characters.get(char_id)
         if isinstance(entry, dict):
-            entry["display_name"] = display_name
-            if zh_ivs is not None:
-                entry["zh_ivs"] = zh_ivs
+            _merge_entry(entry)
     elif isinstance(characters, list):
         for entry in characters:
             if not isinstance(entry, dict):
                 continue
             eid = entry.get("character_id") or entry.get("partner_id") or entry.get("id")
             if eid == char_id:
-                entry["display_name"] = display_name
-                if zh_ivs is not None:
-                    entry["zh_ivs"] = zh_ivs
+                _merge_entry(entry)
 
 
 def load_world_registry(
@@ -353,8 +464,11 @@ def load_world_registry(
     avatar_parts, avatar_parts_by_id = _normalize_avatar_parts(
         _load_optional("avatar_parts.json", [])
     )
+    rewards_copy = load_rewards_copy_from_dir(world_dir)
 
     hq_name = DEFAULT_HQ_NAME
+    hq_name_en = DEFAULT_HQ_NAME_EN
+    hq_name_i18n: dict[str, str] = {}
     overrides = LocalNameOverrides()
     warnings: list[str] = []
 
@@ -386,6 +500,11 @@ def load_world_registry(
         else:
             hq_name = overrides.hq_name
 
+    if overrides.hq_name_en and overrides.hq_name_en.strip():
+        hq_name_en = overrides.hq_name_en.strip()
+    if isinstance(overrides.hq_name_i18n, dict) and overrides.hq_name_i18n:
+        hq_name_i18n = dict(overrides.hq_name_i18n)
+
     for char_id, char_override in overrides.characters.items():
         texts_to_check = [char_override.display_name]
         if char_override.zh_ivs:
@@ -407,12 +526,16 @@ def load_world_registry(
             char_id,
             char_override.display_name,
             char_override.zh_ivs,
+            display_name_en=char_override.display_name_en,
+            i18n=char_override.i18n,
         )
 
     sha8 = _compute_world_assets_sha8(world_dir, local_dir)
     return LoadedWorldRegistry(
         world_assets_sha8=sha8,
         hq_name=hq_name,
+        hq_name_en=hq_name_en,
+        hq_name_i18n=hq_name_i18n,
         characters=characters,
         vehicles=vehicles,
         bosses=bosses,
@@ -423,6 +546,7 @@ def load_world_registry(
         avatar_parts_by_id=avatar_parts_by_id,
         names_overrides=overrides,
         fallback_warnings=warnings,
+        rewards_copy=rewards_copy,
     )
 
 
@@ -436,6 +560,7 @@ class ContentLoader:
         self.world: LoadedWorldRegistry = LoadedWorldRegistry(
             world_assets_sha8="00000000",
             hq_name=DEFAULT_HQ_NAME,
+            hq_name_en=DEFAULT_HQ_NAME_EN,
             characters=[],
             vehicles=[],
             bosses=[],
@@ -443,6 +568,7 @@ class ContentLoader:
             sfx=[],
             mission_dispatch=[],
             avatar_parts=[],
+            rewards_copy=copy.deepcopy(DEFAULT_REWARDS_COPY),
         )
 
     def reload(self) -> None:

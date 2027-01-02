@@ -27,12 +27,19 @@
           "中間格要放星星",
           "小貓放在最左邊"
         ],
+        "story_lines_en": [
+          "Star goes in the middle cell",
+          "Kitty goes on the far left"
+        ],
         "question_zh": "把兩塊都放好！",
         "question_ivs": "把兩塊都放好！",
+        "question_en": "Place both blocks!",
         "scene_item_id": null,
         "clue_label_zh": "注意「中間」與「最左邊」",
+        "clue_label_en": "Check \"middle\" and \"far left\"",
         "evidence_zh": "左邊小貓中間星星",
         "evidence_ivs": "左邊小貓中間星星",
+        "evidence_en": "Kitty on the left, Star in the middle",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -73,6 +80,7 @@
             "block_id": "st",
             "label_zh": "星星",
             "label_ivs": "星星",
+            "label_en": "Star",
             "icon_item_id": "star",
             "color": null
           },
@@ -80,6 +88,7 @@
             "block_id": "ct",
             "label_zh": "小貓",
             "label_ivs": "小貓",
+            "label_en": "Kitty",
             "icon_item_id": "cat",
             "color": null
           }
@@ -122,12 +131,19 @@
           "蘋果放在公園上",
           "香蕉放在公園左"
         ],
+        "story_lines_en": [
+          "Apple goes above Park",
+          "Banana goes to the left of Park"
+        ],
         "question_zh": "兩個水果放哪格？",
         "question_ivs": "兩個水果放哪格？",
+        "question_en": "Where do the two fruits go?",
         "scene_item_id": null,
         "clue_label_zh": "找基準「公園」的上面與左邊",
+        "clue_label_en": "Find above Park and left of Park",
         "evidence_zh": "上蘋果左香蕉",
         "evidence_ivs": "上蘋果左香蕉",
+        "evidence_en": "Apple above, Banana on the left",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -167,6 +183,7 @@
             "block_id": "pk",
             "label_zh": "公園",
             "label_ivs": "公園",
+            "label_en": "Park",
             "row": 1,
             "col": 1,
             "icon_item_id": "park",
@@ -178,6 +195,7 @@
             "block_id": "ap",
             "label_zh": "蘋果",
             "label_ivs": "蘋果",
+            "label_en": "Apple",
             "icon_item_id": "apple",
             "color": null
           },
@@ -185,6 +203,7 @@
             "block_id": "bn",
             "label_zh": "香蕉",
             "label_ivs": "香蕉",
+            "label_en": "Banana",
             "icon_item_id": "banana",
             "color": null
           }
@@ -227,12 +246,19 @@
           "帽子放燈的右邊",
           "書本放燈的下面"
         ],
+        "story_lines_en": [
+          "Hat goes to the right of Lamp",
+          "Book goes below Lamp"
+        ],
         "question_zh": "兩樣東西擺哪格？",
         "question_ivs": "兩樣東西擺哪格？",
+        "question_en": "Where do the two items go?",
         "scene_item_id": null,
         "clue_label_zh": "以檯燈為中心找右邊和下面",
+        "clue_label_en": "Start from Lamp, look right and below",
         "evidence_zh": "右邊帽子下面書本",
         "evidence_ivs": "右邊帽子下面書本",
+        "evidence_en": "Hat on the right, Book below",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -272,6 +298,7 @@
             "block_id": "lp",
             "label_zh": "檯燈",
             "label_ivs": "檯燈",
+            "label_en": "Lamp",
             "row": 0,
             "col": 1,
             "icon_item_id": "lamp",
@@ -283,6 +310,7 @@
             "block_id": "ht",
             "label_zh": "帽子",
             "label_ivs": "帽子",
+            "label_en": "Hat",
             "icon_item_id": "hat",
             "color": null
           },
@@ -290,6 +318,7 @@
             "block_id": "bk",
             "label_zh": "書本",
             "label_ivs": "書本",
+            "label_en": "Book",
             "icon_item_id": "book",
             "color": null
           }
@@ -332,12 +361,19 @@
           "企鵝站黑熊左邊",
           "馴鹿站黑熊右邊"
         ],
+        "story_lines_en": [
+          "Penguin stands left of Black Bear",
+          "Reindeer stands right of Black Bear"
+        ],
         "question_zh": "幫忙排好站位！",
         "question_ivs": "幫忙排好站位！",
+        "question_en": "Put them in the right spots!",
         "scene_item_id": null,
         "clue_label_zh": "台灣黑熊在中間當基準",
+        "clue_label_en": "Black Bear sits in the middle as anchor",
         "evidence_zh": "左企鵝中黑熊右馴鹿",
         "evidence_ivs": "左企鵝中黑熊右馴鹿",
+        "evidence_en": "Penguin left, Black Bear middle, Reindeer right",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -377,6 +413,7 @@
             "block_id": "tb",
             "label_zh": "台灣黑熊",
             "label_ivs": "台灣黑熊",
+            "label_en": "Black Bear",
             "row": 0,
             "col": 1,
             "icon_item_id": "taiwan_black_bear",
@@ -388,6 +425,7 @@
             "block_id": "pg",
             "label_zh": "企鵝",
             "label_ivs": "企鵝",
+            "label_en": "Penguin",
             "icon_item_id": "penguin",
             "color": null
           },
@@ -395,6 +433,7 @@
             "block_id": "rd",
             "label_zh": "馴鹿",
             "label_ivs": "馴鹿",
+            "label_en": "Reindeer",
             "icon_item_id": "reindeer",
             "color": null
           }
@@ -437,12 +476,19 @@
           "飛機飛學校上面",
           "公車停學校左邊"
         ],
+        "story_lines_en": [
+          "Airplane flies above School",
+          "Bus stops to the left of School"
+        ],
         "question_zh": "擺對交通位置！",
         "question_ivs": "擺對交通位置！",
+        "question_en": "Place the vehicles in the right spots!",
         "scene_item_id": null,
         "clue_label_zh": "天上在上面，馬路在旁邊",
+        "clue_label_en": "Sky is above, and road is on the side",
         "evidence_zh": "上方飛機左邊公車",
         "evidence_ivs": "上方飛機左邊公車",
+        "evidence_en": "Airplane above, Bus on the left",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -482,6 +528,7 @@
             "block_id": "sc",
             "label_zh": "學校",
             "label_ivs": "學校",
+            "label_en": "School",
             "row": 1,
             "col": 2,
             "icon_item_id": "school",
@@ -493,6 +540,7 @@
             "block_id": "pl",
             "label_zh": "飛機",
             "label_ivs": "飛機",
+            "label_en": "Airplane",
             "icon_item_id": "plane",
             "color": null
           },
@@ -500,6 +548,7 @@
             "block_id": "bs",
             "label_zh": "公車",
             "label_ivs": "公車",
+            "label_en": "Bus",
             "icon_item_id": "bus",
             "color": null
           }
@@ -542,12 +591,19 @@
           "雞蛋放水杯右邊",
           "餅乾放水杯下面"
         ],
+        "story_lines_en": [
+          "Egg goes to the right of Cup",
+          "Cookie goes below Cup"
+        ],
         "question_zh": "排好兩塊點心！",
         "question_ivs": "排好兩塊點心！",
+        "question_en": "Place the two snacks!",
         "scene_item_id": null,
         "clue_label_zh": "分清右邊與下面兩格",
+        "clue_label_en": "Check the cell to the right and the cell below",
         "evidence_zh": "右邊雞蛋下方餅乾",
         "evidence_ivs": "右邊雞蛋下方餅乾",
+        "evidence_en": "Egg on the right, Cookie below",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -587,6 +643,7 @@
             "block_id": "cp",
             "label_zh": "水杯",
             "label_ivs": "水杯",
+            "label_en": "Cup",
             "row": 0,
             "col": 0,
             "icon_item_id": "cup",
@@ -598,6 +655,7 @@
             "block_id": "eg",
             "label_zh": "雞蛋",
             "label_ivs": "雞蛋",
+            "label_en": "Egg",
             "icon_item_id": "egg",
             "color": null
           },
@@ -605,6 +663,7 @@
             "block_id": "ck",
             "label_zh": "餅乾",
             "label_ivs": "餅乾",
+            "label_en": "Cookie",
             "icon_item_id": "cookie",
             "color": null
           }

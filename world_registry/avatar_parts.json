@@ -4,6 +4,7 @@
     "layer": "chest_badge",
     "name_zh": "新兵小徽章",
     "name_ivs": "新兵小徽章",
+    "name_en": "Rookie Star Badge",
     "asset_path": "parts/badge_rookie.svg",
     "unlock_stage_id": "stg_math_addsub10_001"
   },
@@ -12,6 +13,7 @@
     "layer": "headgear",
     "name_zh": "偵探小藍帽",
     "name_ivs": "偵探小藍帽",
+    "name_en": "Patrol Blue Cap",
     "asset_path": "parts/hat_patrol_blue.svg",
     "unlock_stage_id": "stg_math_add20_002"
   },
@@ -20,6 +22,7 @@
     "layer": "eyewear",
     "name_zh": "消防護目鏡",
     "name_ivs": "消防護目鏡",
+    "name_en": "Fire Safety Goggles",
     "asset_path": "parts/goggles_fire_red.svg",
     "unlock_stage_id": "stg_math_sub20_003"
   },
@@ -28,6 +31,7 @@
     "layer": "uniform_body",
     "name_zh": "環保小背心",
     "name_ivs": "環保小背心",
+    "name_en": "Eco Green Vest",
     "asset_path": "parts/vest_eco_green.svg",
     "unlock_stage_id": "stg_math_cmp_eco_004"
   },
@@ -36,6 +40,7 @@
     "layer": "cape_back",
     "name_zh": "綠葉小披風",
     "name_ivs": "綠葉小披風",
+    "name_en": "Green Leaf Cape",
     "asset_path": "parts/cape_eco_green.svg",
     "unlock_stage_id": "stg_math_cmp_eco_004"
   },
@@ -44,6 +49,7 @@
     "layer": "headgear",
     "name_zh": "黃金隊長帽",
     "name_ivs": "黃金隊長󠇡帽",
+    "name_en": "Gold Captain Hat",
     "asset_path": "parts/hat_gold_captain.svg",
     "unlock_stage_id": "stg_math_boss_005"
   },
@@ -52,6 +58,7 @@
     "layer": "vehicle_frame",
     "name_zh": "救援巡邏艦",
     "name_ivs": "救援巡邏艦",
+    "name_en": "Rescue Cruiser",
     "asset_path": "parts/frame_rescue_cruiser.svg",
     "unlock_stage_id": "stg_math_boss_005"
   },
@@ -60,6 +67,7 @@
     "layer": "chest_badge",
     "name_zh": "工程小徽章",
     "name_ivs": "工程小徽章",
+    "name_en": "Builder Badge",
     "asset_path": "parts/badge_builder.svg",
     "unlock_stage_id": "stg_math_add2d_nocarry_006"
   },
@@ -68,6 +76,7 @@
     "layer": "headgear",
     "name_zh": "黃色工程帽",
     "name_ivs": "黃色工程帽",
+    "name_en": "Yellow Hard Hat",
     "asset_path": "parts/hat_builder_yellow.svg",
     "unlock_stage_id": "stg_math_add2d_carry_007"
   },
@@ -76,6 +85,7 @@
     "layer": "eyewear",
     "name_zh": "琥珀護目鏡",
     "name_ivs": "琥珀護目鏡",
+    "name_en": "Amber Safety Goggles",
     "asset_path": "parts/goggles_builder_amber.svg",
     "unlock_stage_id": "stg_math_sub2d_008"
   },
@@ -84,6 +94,7 @@
     "layer": "uniform_body",
     "name_zh": "橘色工程背心",
     "name_ivs": "橘色工程背心",
+    "name_en": "Orange Builder Vest",
     "asset_path": "parts/vest_builder_orange.svg",
     "unlock_stage_id": "stg_math_2d_quiet_009"
   },
@@ -92,6 +103,7 @@
     "layer": "vehicle_frame",
     "name_zh": "工程鏟裝車",
     "name_ivs": "工程鏟裝車",
+    "name_en": "Builder Loader",
     "asset_path": "parts/frame_builder_loader.svg",
     "unlock_stage_id": "stg_math_boss_ch2_010"
   },
@@ -100,6 +112,7 @@
     "layer": "chest_badge",
     "name_zh": "飛翼小徽章",
     "name_ivs": "飛翼小徽章",
+    "name_en": "Sky Wing Badge",
     "asset_path": "parts/badge_sky_wing.svg",
     "unlock_stage_id": "stg_math_mul_2_5_011"
   },
@@ -108,6 +121,7 @@
     "layer": "eyewear",
     "name_zh": "粉紅飛行鏡",
     "name_ivs": "粉紅飛行鏡",
+    "name_en": "Pink Pilot Goggles",
     "asset_path": "parts/goggles_sky_pink.svg",
     "unlock_stage_id": "stg_math_mul_3_4_012"
   },
@@ -116,6 +130,7 @@
     "layer": "cape_back",
     "name_zh": "雲朵小披風",
     "name_ivs": "雲朵小披風",
+    "name_en": "Cloud Fluff Cape",
     "asset_path": "parts/cape_sky_pink.svg",
     "unlock_stage_id": "stg_math_mul_6_9_013"
   },
@@ -124,6 +139,7 @@
     "layer": "headgear",
     "name_zh": "飛行頭盔帽",
     "name_ivs": "飛行頭盔帽",
+    "name_en": "Sky Pilot Helmet",
     "asset_path": "parts/hat_sky_pilot.svg",
     "unlock_stage_id": "stg_math_mul_safety_014"
   },
@@ -132,6 +148,7 @@
     "layer": "vehicle_frame",
     "name_zh": "粉紅噴射機",
     "name_ivs": "粉紅噴射機",
+    "name_en": "Pink Sky Jet",
     "asset_path": "parts/frame_sky_jet.svg",
     "unlock_stage_id": "stg_math_boss_ch3_015"
   },
@@ -140,6 +157,7 @@
     "layer": "chest_badge",
     "name_zh": "時光星徽章",
     "name_ivs": "時光星徽章",
+    "name_en": "Time Star Badge",
     "asset_path": "parts/badge_time_star.svg",
     "unlock_stage_id": "stg_clock_hour_half_016"
   },
@@ -148,6 +166,7 @@
     "layer": "eyewear",
     "name_zh": "星光計時鏡",
     "name_ivs": "星光計時鏡",
+    "name_en": "Star Chrono Goggles",
     "asset_path": "parts/goggles_star_chrono.svg",
     "unlock_stage_id": "stg_clock_5min_elapsed_017"
   },
@@ -156,6 +175,7 @@
     "layer": "uniform_body",
     "name_zh": "英雄救援服",
     "name_ivs": "英雄救援服",
+    "name_en": "Hero Rescue Suit",
     "asset_path": "parts/vest_rescue_hero.svg",
     "unlock_stage_id": "stg_math_div_share_018"
   },
@@ -164,6 +184,7 @@
     "layer": "cape_back",
     "name_zh": "閃亮星披風",
     "name_ivs": "閃亮星披風",
+    "name_en": "Sparkle Star Cape",
     "asset_path": "parts/cape_ultimate_star.svg",
     "unlock_stage_id": "stg_math_daily_traffic_019"
   },
@@ -172,6 +193,7 @@
     "layer": "headgear",
     "name_zh": "終極英雄冠",
     "name_ivs": "終極英雄冠󠇡",
+    "name_en": "Ultimate Hero Crown",
     "asset_path": "parts/hat_ultimate_hero.svg",
     "unlock_stage_id": "stg_math_boss_final_020"
   },
@@ -180,6 +202,7 @@
     "layer": "vehicle_frame",
     "name_zh": "終極飛空艦",
     "name_ivs": "終極飛空艦",
+    "name_en": "Ultimate Skyship",
     "asset_path": "parts/frame_ultimate_skyship.svg",
     "unlock_stage_id": "stg_math_boss_final_020"
   },
@@ -188,6 +211,7 @@
     "layer": "chest_badge",
     "name_zh": "水滴小徽章",
     "name_ivs": "水滴小徽章",
+    "name_en": "Water Drop Badge",
     "asset_path": "parts/badge_aqua_drop.svg",
     "unlock_stage_id": "stg_math_add3d_hundreds_021"
   },
@@ -196,6 +220,7 @@
     "layer": "eyewear",
     "name_zh": "澄淨潛水鏡",
     "name_ivs": "澄淨潛水鏡",
+    "name_en": "Clear Dive Goggles",
     "asset_path": "parts/goggles_aqua_clear.svg",
     "unlock_stage_id": "stg_math_add3d_carry_022"
   },
@@ -204,6 +229,7 @@
     "layer": "uniform_body",
     "name_zh": "節水防護服",
     "name_ivs": "節水防護服",
+    "name_en": "Water Saver Vest",
     "asset_path": "parts/vest_aqua_saver.svg",
     "unlock_stage_id": "stg_math_sub3d_borrow_023"
   },
@@ -212,6 +238,7 @@
     "layer": "cape_back",
     "name_zh": "波浪小披風",
     "name_ivs": "波浪小披風",
+    "name_en": "Ocean Wave Cape",
     "asset_path": "parts/cape_aqua_wave.svg",
     "unlock_stage_id": "stg_math_3d_water_024"
   },
@@ -220,6 +247,7 @@
     "layer": "headgear",
     "name_zh": "水滴隊長帽",
     "name_ivs": "水滴隊長󠇡帽",
+    "name_en": "Aqua Captain Hat",
     "asset_path": "parts/hat_aqua_captain.svg",
     "unlock_stage_id": "stg_math_boss_ch5_025"
   },
@@ -228,6 +256,7 @@
     "layer": "vehicle_frame",
     "name_zh": "水動力潛艦",
     "name_ivs": "水動力潛艦",
+    "name_en": "Hydro Submarine",
     "asset_path": "parts/frame_aqua_hydro.svg",
     "unlock_stage_id": "stg_math_boss_ch5_025"
   },
@@ -236,6 +265,7 @@
     "layer": "chest_badge",
     "name_zh": "金幣星徽章",
     "name_ivs": "金幣星徽章",
+    "name_en": "Coin Star Badge",
     "asset_path": "parts/badge_coin_star.svg",
     "unlock_stage_id": "stg_math_coin_convert_026"
   },
@@ -244,6 +274,7 @@
     "layer": "eyewear",
     "name_zh": "金幣掃描鏡",
     "name_ivs": "金幣掃描鏡",
+    "name_en": "Gold Scanner Goggles",
     "asset_path": "parts/goggles_gold_scanner.svg",
     "unlock_stage_id": "stg_math_coin_sum_027"
   },
@@ -252,6 +283,7 @@
     "layer": "uniform_body",
     "name_zh": "市集小背心",
     "name_ivs": "市集小背心",
+    "name_en": "Market Helper Vest",
     "asset_path": "parts/vest_market_helper.svg",
     "unlock_stage_id": "stg_math_coin_change_028"
   },
@@ -260,6 +292,7 @@
     "layer": "cape_back",
     "name_zh": "誠實金披風",
     "name_ivs": "誠實金披風",
+    "name_en": "Honest Gold Cape",
     "asset_path": "parts/cape_honest_gold.svg",
     "unlock_stage_id": "stg_math_coin_honesty_029"
   },
@@ -268,6 +301,7 @@
     "layer": "headgear",
     "name_zh": "金幣騎士帽",
     "name_ivs": "金幣騎士帽",
+    "name_en": "Coin Knight Helm",
     "asset_path": "parts/hat_coin_knight.svg",
     "unlock_stage_id": "stg_math_boss_ch6_030"
   },
@@ -276,6 +310,7 @@
     "layer": "vehicle_frame",
     "name_zh": "黃金巡邏車",
     "name_ivs": "黃金巡邏車",
+    "name_en": "Golden Patrol Wagon",
     "asset_path": "parts/frame_coin_wagon.svg",
     "unlock_stage_id": "stg_math_boss_ch6_030"
   },
@@ -284,6 +319,7 @@
     "layer": "chest_badge",
     "name_zh": "直尺小徽章",
     "name_ivs": "直尺小徽章",
+    "name_en": "Ruler Pro Badge",
     "asset_path": "parts/badge_ruler_pro.svg",
     "unlock_stage_id": "stg_math_len_zero_031"
   },
@@ -292,6 +328,7 @@
     "layer": "eyewear",
     "name_zh": "測量放大鏡",
     "name_ivs": "測量放大鏡",
+    "name_en": "Measure Zoom Lens",
     "asset_path": "parts/goggles_measure_zoom.svg",
     "unlock_stage_id": "stg_math_len_non0_032"
   },
@@ -300,6 +337,7 @@
     "layer": "uniform_body",
     "name_zh": "合作橘背心",
     "name_ivs": "合作橘背心",
+    "name_en": "Teamwork Orange Vest",
     "asset_path": "parts/vest_team_orange.svg",
     "unlock_stage_id": "stg_math_len_cmp_033"
   },
@@ -308,6 +346,7 @@
     "layer": "cape_back",
     "name_zh": "團結小披風",
     "name_ivs": "團結小披風",
+    "name_en": "Unity Banner Cape",
     "asset_path": "parts/cape_team_banner.svg",
     "unlock_stage_id": "stg_math_len_m_team_034"
   },
@@ -316,6 +355,7 @@
     "layer": "headgear",
     "name_zh": "測量專家帽",
     "name_ivs": "測量專家帽",
+    "name_en": "Measure Master Hat",
     "asset_path": "parts/hat_measure_master.svg",
     "unlock_stage_id": "stg_math_boss_ch7_035"
   },
@@ -324,6 +364,7 @@
     "layer": "vehicle_frame",
     "name_zh": "尺規探險車",
     "name_ivs": "尺規探險車",
+    "name_en": "Ruler Explorer Rover",
     "asset_path": "parts/frame_ruler_rover.svg",
     "unlock_stage_id": "stg_math_boss_ch7_035"
   },
@@ -332,6 +373,7 @@
     "layer": "chest_badge",
     "name_zh": "微風小徽章",
     "name_ivs": "微風小徽章",
+    "name_en": "Calm Breeze Badge",
     "asset_path": "parts/badge_breeze_calm.svg",
     "unlock_stage_id": "stg_math_mul_commute_036"
   },
@@ -340,6 +382,7 @@
     "layer": "eyewear",
     "name_zh": "雲端護目鏡",
     "name_ivs": "雲端護目鏡",
+    "name_en": "Cloud Zen Goggles",
     "asset_path": "parts/goggles_cloud_zen.svg",
     "unlock_stage_id": "stg_math_mul_missing_037"
   },
@@ -348,6 +391,7 @@
     "layer": "uniform_body",
     "name_zh": "平靜藍背心",
     "name_ivs": "平靜藍背心",
+    "name_en": "Calm Sky Vest",
     "asset_path": "parts/vest_sky_calm.svg",
     "unlock_stage_id": "stg_math_mul_2step_add_038"
   },
@@ -356,6 +400,7 @@
     "layer": "cape_back",
     "name_zh": "彩虹呼吸披",
     "name_ivs": "彩虹呼吸披",
+    "name_en": "Rainbow Breath Cape",
     "asset_path": "parts/cape_rainbow_breath.svg",
     "unlock_stage_id": "stg_math_mul_2step_emotion_039"
   },
@@ -364,6 +409,7 @@
     "layer": "headgear",
     "name_zh": "冷靜領航帽",
     "name_ivs": "冷靜領航帽",
+    "name_en": "Calm Navigator Hat",
     "asset_path": "parts/hat_calm_navigator.svg",
     "unlock_stage_id": "stg_math_boss_ch8_040"
   },
@@ -372,6 +418,7 @@
     "layer": "vehicle_frame",
     "name_zh": "微風滑翔機",
     "name_ivs": "微風滑翔機",
+    "name_en": "Breeze Sky Glider",
     "asset_path": "parts/frame_cloud_glider.svg",
     "unlock_stage_id": "stg_math_boss_ch8_040"
   },
@@ -380,6 +427,7 @@
     "layer": "chest_badge",
     "name_zh": "網安盾徽章",
     "name_ivs": "網安盾徽章",
+    "name_en": "Cyber Shield Badge",
     "asset_path": "parts/badge_cyber_shield.svg",
     "unlock_stage_id": "stg_clock_quarter_041"
   },
@@ -388,6 +436,7 @@
     "layer": "eyewear",
     "name_zh": "跨時護目鏡",
     "name_ivs": "跨時護目鏡",
+    "name_en": "Chrono Amber Goggles",
     "asset_path": "parts/goggles_chrono_amber.svg",
     "unlock_stage_id": "stg_clock_cross_hour_042"
   },
@@ -396,6 +445,7 @@
     "layer": "uniform_body",
     "name_zh": "網安守護服",
     "name_ivs": "網安守護服",
+    "name_en": "Cyber Guard Suit",
     "asset_path": "parts/vest_cyber_guard.svg",
     "unlock_stage_id": "stg_math_div_remainder_043"
   },
@@ -404,6 +454,7 @@
     "layer": "cape_back",
     "name_zh": "時光藍披風",
     "name_ivs": "時光藍披風",
+    "name_en": "Chrono Blue Cape",
     "asset_path": "parts/cape_chrono_blue.svg",
     "unlock_stage_id": "stg_math_time_cyber_044"
   },
@@ -412,6 +463,7 @@
     "layer": "headgear",
     "name_zh": "守護頭盔帽",
     "name_ivs": "守護頭盔帽",
+    "name_en": "Guardian Helmet",
     "asset_path": "parts/hat_cyber_guardian.svg",
     "unlock_stage_id": "stg_math_boss_ch9_045"
   },
@@ -420,6 +472,7 @@
     "layer": "vehicle_frame",
     "name_zh": "時光氣墊船",
     "name_ivs": "時光氣墊船",
+    "name_en": "Chrono Hovercraft",
     "asset_path": "parts/frame_chrono_hover.svg",
     "unlock_stage_id": "stg_math_boss_ch9_045"
   },
@@ -428,6 +481,7 @@
     "layer": "chest_badge",
     "name_zh": "稜鏡半徽章",
     "name_ivs": "稜鏡半徽章",
+    "name_en": "Halfway Prism Badge",
     "asset_path": "parts/badge_prism_half.svg",
     "unlock_stage_id": "stg_frac_half_unit_046"
   },
@@ -436,6 +490,7 @@
     "layer": "eyewear",
     "name_zh": "稜鏡聚焦鏡",
     "name_ivs": "稜鏡聚焦鏡",
+    "name_en": "Prism Focus Goggles",
     "asset_path": "parts/goggles_prism_focus.svg",
     "unlock_stage_id": "stg_frac_compare_047"
   },
@@ -444,6 +499,7 @@
     "layer": "uniform_body",
     "name_zh": "友善薄荷服",
     "name_ivs": "友善薄荷服",
+    "name_en": "Kindness Mint Vest",
     "asset_path": "parts/vest_inclusion_mint.svg",
     "unlock_stage_id": "stg_frac_multi_parts_048"
   },
@@ -452,6 +508,7 @@
     "layer": "cape_back",
     "name_zh": "和諧彩虹披",
     "name_ivs": "和諧彩虹披",
+    "name_en": "Harmony Prism Cape",
     "asset_path": "parts/cape_harmony_prism.svg",
     "unlock_stage_id": "stg_frac_share_respect_049"
   },
@@ -460,6 +517,7 @@
     "layer": "headgear",
     "name_zh": "傳奇稜鏡冠",
     "name_ivs": "傳奇稜鏡冠󠇡",
+    "name_en": "Legend Prism Crown",
     "asset_path": "parts/hat_legend_prism.svg",
     "unlock_stage_id": "stg_math_boss_halfway_050"
   },
@@ -468,6 +526,7 @@
     "layer": "eyewear",
     "name_zh": "傳奇星彩鏡",
     "name_ivs": "傳奇星彩鏡",
+    "name_en": "Legend Star Goggles",
     "asset_path": "parts/goggles_legend_prism.svg",
     "unlock_stage_id": "stg_math_boss_halfway_050"
   },
@@ -476,6 +535,7 @@
     "layer": "uniform_body",
     "name_zh": "傳奇稜鏡鎧",
     "name_ivs": "傳奇稜鏡鎧",
+    "name_en": "Legend Prism Armor",
     "asset_path": "parts/vest_legend_prism.svg",
     "unlock_stage_id": "stg_math_boss_halfway_050"
   },
@@ -484,6 +544,7 @@
     "layer": "cape_back",
     "name_zh": "傳奇光輝披",
     "name_ivs": "傳奇光輝披",
+    "name_en": "Legend Glow Cape",
     "asset_path": "parts/cape_legend_prism.svg",
     "unlock_stage_id": "stg_math_boss_halfway_050"
   },
@@ -492,6 +553,7 @@
     "layer": "chest_badge",
     "name_zh": "傳奇彩虹徽",
     "name_ivs": "傳奇彩虹徽",
+    "name_en": "Legend Rainbow Badge",
     "asset_path": "parts/badge_legend_prism.svg",
     "unlock_stage_id": "stg_math_boss_halfway_050"
   },
@@ -500,6 +562,7 @@
     "layer": "vehicle_frame",
     "name_zh": "傳奇稜鏡艦",
     "name_ivs": "傳奇稜鏡艦",
+    "name_en": "Legend Prism Ship",
     "asset_path": "parts/frame_legend_prism.svg",
     "unlock_stage_id": "stg_math_boss_halfway_050"
   },
@@ -508,6 +571,7 @@
     "layer": "chest_badge",
     "name_zh": "銅牌邏輯徽章",
     "name_ivs": "銅牌邏輯徽章",
+    "name_en": "Bronze Logic Badge",
     "asset_path": "parts/logic_badge_bronze.svg",
     "unlock_stage_id": "stg_logic_hanoi2_01"
   },
@@ -516,6 +580,7 @@
     "layer": "eyewear",
     "name_zh": "邏輯推理眼鏡",
     "name_ivs": "邏輯推理眼鏡",
+    "name_en": "Logic Detective Specs",
     "asset_path": "parts/logic_goggles_lens.svg",
     "unlock_stage_id": "stg_logic_grid3_easy_02"
   },
@@ -524,6 +589,7 @@
     "layer": "headgear",
     "name_zh": "思考貝雷小帽",
     "name_ivs": "思考貝雷小帽",
+    "name_en": "Thinker Beret",
     "asset_path": "parts/logic_hat_beret.svg",
     "unlock_stage_id": "stg_logic_hanoi3_03"
   },
@@ -532,6 +598,7 @@
     "layer": "cape_back",
     "name_zh": "羅盤指引披風",
     "name_ivs": "羅盤指引披風",
+    "name_en": "Compass Guide Cape",
     "asset_path": "parts/logic_cape_compass.svg",
     "unlock_stage_id": "stg_logic_grid3_block_04"
   },
@@ -540,6 +607,7 @@
     "layer": "uniform_body",
     "name_zh": "方陣智多星服",
     "name_ivs": "方陣智多星服",
+    "name_en": "Grid Whiz Suit",
     "asset_path": "parts/logic_vest_grid.svg",
     "unlock_stage_id": "stg_logic_grid4_easy_05"
   },
@@ -548,6 +616,7 @@
     "layer": "vehicle_frame",
     "name_zh": "智慧探索號",
     "name_ivs": "智慧探索號",
+    "name_en": "Wisdom Rover",
     "asset_path": "parts/logic_frame_rover.svg",
     "unlock_stage_id": "stg_logic_hanoi4_mid_06"
   },
@@ -556,6 +625,7 @@
     "layer": "chest_badge",
     "name_zh": "銀牌邏輯徽章",
     "name_ivs": "銀牌邏輯徽章",
+    "name_en": "Silver Logic Badge",
     "asset_path": "parts/logic_badge_silver.svg",
     "unlock_stage_id": "stg_logic_grid4_block_07"
   },
@@ -564,6 +634,7 @@
     "layer": "headgear",
     "name_zh": "推理小皇冠",
     "name_ivs": "推理小皇冠󠇡",
+    "name_en": "Reasoning Crown",
     "asset_path": "parts/logic_hat_crown.svg",
     "unlock_stage_id": "stg_logic_hanoi4_full_08"
   },
@@ -572,6 +643,7 @@
     "layer": "cape_back",
     "name_zh": "極光思考披風",
     "name_ivs": "極光思考披風",
+    "name_en": "Aurora Thinker Cape",
     "asset_path": "parts/logic_cape_aurora.svg",
     "unlock_stage_id": "stg_logic_grid4_hard_09"
   },
@@ -580,6 +652,7 @@
     "layer": "chest_badge",
     "name_zh": "大師金星徽章",
     "name_ivs": "大師金星徽章",
+    "name_en": "Grandmaster Star Badge",
     "asset_path": "parts/logic_badge_grandmaster.svg",
     "unlock_stage_id": "stg_logic_master_10"
   },
@@ -588,6 +661,7 @@
     "layer": "vehicle_frame",
     "name_zh": "思考領航飛船",
     "name_ivs": "思考領航飛船",
+    "name_en": "Thinker Airship",
     "asset_path": "parts/logic_frame_airship.svg",
     "unlock_stage_id": "stg_logic_master_10"
   },
@@ -596,6 +670,7 @@
     "layer": "chest_badge",
     "name_zh": "連進銅星章",
     "name_ivs": "連進銅星章",
+    "name_en": "Bronze Carry Star",
     "asset_path": "parts/badge_g3_c11_1.svg",
     "unlock_stage_id": "stg_g3_add3d_carry_051"
   },
@@ -604,6 +679,7 @@
     "layer": "eyewear",
     "name_zh": "進位護目鏡",
     "name_ivs": "進位護目鏡",
+    "name_en": "Carry Goggles",
     "asset_path": "parts/goggles_g3_c11_2.svg",
     "unlock_stage_id": "stg_g3_add3d_cascade_052"
   },
@@ -612,6 +688,7 @@
     "layer": "uniform_body",
     "name_zh": "水站工程服",
     "name_ivs": "水站工程服",
+    "name_en": "Hydro Engineer Suit",
     "asset_path": "parts/vest_g3_c11_3.svg",
     "unlock_stage_id": "stg_g3_add3d_bar_053"
   },
@@ -620,6 +697,7 @@
     "layer": "cape_back",
     "name_zh": "互助藍披風",
     "name_ivs": "互助藍披風",
+    "name_en": "Helping Blue Cape",
     "asset_path": "parts/cape_g3_c11_4.svg",
     "unlock_stage_id": "stg_g3_add3d_kind_054"
   },
@@ -628,6 +706,7 @@
     "layer": "headgear",
     "name_zh": "百位連進冠",
     "name_ivs": "百位連進冠",
+    "name_en": "Hundreds Carry Crown",
     "asset_path": "parts/hat_g3_c11_5.svg",
     "unlock_stage_id": "stg_g3_boss_c11_055"
   },
@@ -636,6 +715,7 @@
     "layer": "chest_badge",
     "name_zh": "退位銅星章",
     "name_ivs": "退位銅星章",
+    "name_en": "Bronze Borrow Star",
     "asset_path": "parts/badge_g3_c12_1.svg",
     "unlock_stage_id": "stg_g3_sub3d_borrow_056"
   },
@@ -644,6 +724,7 @@
     "layer": "eyewear",
     "name_zh": "退位護目鏡",
     "name_ivs": "退位護目鏡",
+    "name_en": "Borrow Goggles",
     "asset_path": "parts/goggles_g3_c12_2.svg",
     "unlock_stage_id": "stg_g3_sub3d_zero_057"
   },
@@ -652,6 +733,7 @@
     "layer": "uniform_body",
     "name_zh": "建築銀戰服",
     "name_ivs": "建築銀戰服",
+    "name_en": "Silver Builder Suit",
     "asset_path": "parts/vest_g3_c12_3.svg",
     "unlock_stage_id": "stg_g3_cmp3d_diff_058"
   },
@@ -660,6 +742,7 @@
     "layer": "cape_back",
     "name_zh": "誠實黃披風",
     "name_ivs": "誠實黃披風",
+    "name_en": "Honest Yellow Cape",
     "asset_path": "parts/cape_g3_c12_4.svg",
     "unlock_stage_id": "stg_g3_sub3d_trust_059"
   },
@@ -668,6 +751,7 @@
     "layer": "headgear",
     "name_zh": "退位工程帽",
     "name_ivs": "退位工程帽",
+    "name_en": "Borrow Hard Hat",
     "asset_path": "parts/hat_g3_c12_5.svg",
     "unlock_stage_id": "stg_g3_boss_c12_060"
   },
@@ -676,6 +760,7 @@
     "layer": "chest_badge",
     "name_zh": "乘法高星章",
     "name_ivs": "乘法高星章",
+    "name_en": "Multiply Star Badge",
     "asset_path": "parts/badge_g3_c13_1.svg",
     "unlock_stage_id": "stg_g3_mul_high_061"
   },
@@ -684,6 +769,7 @@
     "layer": "eyewear",
     "name_zh": "未知放大鏡",
     "name_ivs": "未知放大鏡",
+    "name_en": "Mystery Zoom Lens",
     "asset_path": "parts/goggles_g3_c13_2.svg",
     "unlock_stage_id": "stg_g3_mmul_high_062"
   },
@@ -692,6 +778,7 @@
     "layer": "uniform_body",
     "name_zh": "方陣天空服",
     "name_ivs": "方陣天空服",
+    "name_en": "Array Sky Suit",
     "asset_path": "parts/vest_g3_c13_3.svg",
     "unlock_stage_id": "stg_g3_mul_square_063"
   },
@@ -700,6 +787,7 @@
     "layer": "cape_back",
     "name_zh": "公平粉披風",
     "name_ivs": "公平粉披風",
+    "name_en": "Fairness Pink Cape",
     "asset_path": "parts/cape_g3_c13_4.svg",
     "unlock_stage_id": "stg_g3_mul_fair_064"
   },
@@ -708,6 +796,7 @@
     "layer": "headgear",
     "name_zh": "方陣星空冠",
     "name_ivs": "方陣星空冠",
+    "name_en": "Array Star Crown",
     "asset_path": "parts/hat_g3_c13_5.svg",
     "unlock_stage_id": "stg_g3_boss_c13_065"
   },
@@ -716,6 +805,7 @@
     "layer": "chest_badge",
     "name_zh": "兩步藍星章",
     "name_ivs": "兩步藍星章",
+    "name_en": "Two-Step Blue Star",
     "asset_path": "parts/badge_g3_c14_1.svg",
     "unlock_stage_id": "stg_g3_muladd_066"
   },
@@ -724,6 +814,7 @@
     "layer": "eyewear",
     "name_zh": "兩步藍眼鏡",
     "name_ivs": "兩步藍眼鏡",
+    "name_en": "Two-Step Blue Specs",
     "asset_path": "parts/goggles_g3_c14_2.svg",
     "unlock_stage_id": "stg_g3_mulsub_067"
   },
@@ -732,6 +823,7 @@
     "layer": "uniform_body",
     "name_zh": "兩步微風服",
     "name_ivs": "兩步微風服",
+    "name_en": "Two-Step Breeze Suit",
     "asset_path": "parts/vest_g3_c14_3.svg",
     "unlock_stage_id": "stg_g3_mul2step_mix_068"
   },
@@ -740,6 +832,7 @@
     "layer": "cape_back",
     "name_zh": "冷靜微風披",
     "name_ivs": "冷靜微風披",
+    "name_en": "Calm Breeze Cape",
     "asset_path": "parts/cape_g3_c14_4.svg",
     "unlock_stage_id": "stg_g3_mul2step_calm_069"
   },
@@ -748,6 +841,7 @@
     "layer": "headgear",
     "name_zh": "兩步微風冠",
     "name_ivs": "兩步微風冠",
+    "name_en": "Two-Step Breeze Crown",
     "asset_path": "parts/hat_g3_c14_5.svg",
     "unlock_stage_id": "stg_g3_boss_c14_070"
   },
@@ -756,6 +850,7 @@
     "layer": "chest_badge",
     "name_zh": "平分綠星章",
     "name_ivs": "平分綠星章",
+    "name_en": "Share Green Star",
     "asset_path": "parts/badge_g3_c15_1.svg",
     "unlock_stage_id": "stg_g3_div_exact_071"
   },
@@ -764,6 +859,7 @@
     "layer": "eyewear",
     "name_zh": "餘數偵測鏡",
     "name_ivs": "餘數偵測鏡",
+    "name_en": "Remainder Finder Lens",
     "asset_path": "parts/goggles_g3_c15_2.svg",
     "unlock_stage_id": "stg_g3_div_rem_072"
   },
@@ -772,6 +868,7 @@
     "layer": "uniform_body",
     "name_zh": "果園分享服",
     "name_ivs": "果園分享服",
+    "name_en": "Orchard Share Suit",
     "asset_path": "parts/vest_g3_c15_3.svg",
     "unlock_stage_id": "stg_g3_div_high_073"
   },
@@ -780,6 +877,7 @@
     "layer": "cape_back",
     "name_zh": "分享綠披風",
     "name_ivs": "分享綠披風",
+    "name_en": "Sharing Green Cape",
     "asset_path": "parts/cape_g3_c15_4.svg",
     "unlock_stage_id": "stg_g3_div_share_074"
   },
@@ -788,6 +886,7 @@
     "layer": "headgear",
     "name_zh": "餘數果園冠",
     "name_ivs": "餘數果園冠",
+    "name_en": "Orchard Share Crown",
     "asset_path": "parts/hat_g3_c15_5.svg",
     "unlock_stage_id": "stg_g3_boss_c15_075"
   },
@@ -796,6 +895,7 @@
     "layer": "chest_badge",
     "name_zh": "市集金星章",
     "name_ivs": "市集金星章",
+    "name_en": "Market Gold Star",
     "asset_path": "parts/badge_g3_c16_1.svg",
     "unlock_stage_id": "stg_g3_coin_sum_076"
   },
@@ -804,6 +904,7 @@
     "layer": "eyewear",
     "name_zh": "金幣掃描鏡",
     "name_ivs": "金幣掃描鏡",
+    "name_en": "Coin Scan Goggles",
     "asset_path": "parts/goggles_g3_c16_2.svg",
     "unlock_stage_id": "stg_g3_coin_change_077"
   },
@@ -812,6 +913,7 @@
     "layer": "uniform_body",
     "name_zh": "市集金幣服",
     "name_ivs": "市集金幣服",
+    "name_en": "Market Coin Suit",
     "asset_path": "parts/vest_g3_c16_3.svg",
     "unlock_stage_id": "stg_g3_coin_shop_078"
   },
@@ -820,6 +922,7 @@
     "layer": "cape_back",
     "name_zh": "金幣守門披",
     "name_ivs": "金幣守門披",
+    "name_en": "Coin Guard Cape",
     "asset_path": "parts/cape_g3_c16_4.svg",
     "unlock_stage_id": "stg_g3_coin_save_079"
   },
@@ -828,6 +931,7 @@
     "layer": "headgear",
     "name_zh": "金幣市集冠",
     "name_ivs": "金幣市集冠",
+    "name_en": "Coin Market Crown",
     "asset_path": "parts/hat_g3_c16_5.svg",
     "unlock_stage_id": "stg_g3_boss_c16_080"
   },
@@ -836,6 +940,7 @@
     "layer": "chest_badge",
     "name_zh": "尺規綠星章",
     "name_ivs": "尺規綠星章",
+    "name_en": "Ruler Green Star",
     "asset_path": "parts/badge_g3_c17_1.svg",
     "unlock_stage_id": "stg_g3_len_conv_081"
   },
@@ -844,6 +949,7 @@
     "layer": "eyewear",
     "name_zh": "尺規量測鏡",
     "name_ivs": "尺規量測鏡",
+    "name_en": "Measure Lens",
     "asset_path": "parts/goggles_g3_c17_2.svg",
     "unlock_stage_id": "stg_g3_len_addsub_082"
   },
@@ -852,6 +958,7 @@
     "layer": "uniform_body",
     "name_zh": "測量黃戰服",
     "name_ivs": "測量黃戰服",
+    "name_en": "Measure Yellow Suit",
     "asset_path": "parts/vest_g3_c17_3.svg",
     "unlock_stage_id": "stg_g3_len_cmp_083"
   },
@@ -860,6 +967,7 @@
     "layer": "cape_back",
     "name_zh": "量測綠披風",
     "name_ivs": "量測綠披風",
+    "name_en": "Measure Green Cape",
     "asset_path": "parts/cape_g3_c17_4.svg",
     "unlock_stage_id": "stg_g3_len_safe_084"
   },
@@ -868,6 +976,7 @@
     "layer": "headgear",
     "name_zh": "長尺測量冠",
     "name_ivs": "長尺測量冠",
+    "name_en": "Long Ruler Crown",
     "asset_path": "parts/hat_g3_c17_5.svg",
     "unlock_stage_id": "stg_g3_boss_c17_085"
   },
@@ -876,6 +985,7 @@
     "layer": "chest_badge",
     "name_zh": "鐘樓藍星章",
     "name_ivs": "鐘樓藍星章",
+    "name_en": "Clocktower Blue Star",
     "asset_path": "parts/badge_g3_c18_1.svg",
     "unlock_stage_id": "stg_g3_clock_45_086"
   },
@@ -884,6 +994,7 @@
     "layer": "eyewear",
     "name_zh": "時光星空鏡",
     "name_ivs": "時光星空鏡",
+    "name_en": "Starlight Time Lens",
     "asset_path": "parts/goggles_g3_c18_2.svg",
     "unlock_stage_id": "stg_g3_clock_90_087"
   },
@@ -892,6 +1003,7 @@
     "layer": "uniform_body",
     "name_zh": "鐘樓守時服",
     "name_ivs": "鐘樓守時服",
+    "name_en": "Punctual Tower Suit",
     "asset_path": "parts/vest_g3_c18_3.svg",
     "unlock_stage_id": "stg_g3_clock_wrap_088"
   },
@@ -900,6 +1012,7 @@
     "layer": "cape_back",
     "name_zh": "守時藍披風",
     "name_ivs": "守時藍披風",
+    "name_en": "On-Time Blue Cape",
     "asset_path": "parts/cape_g3_c18_4.svg",
     "unlock_stage_id": "stg_g3_clock_time_089"
   },
@@ -908,6 +1021,7 @@
     "layer": "headgear",
     "name_zh": "時光時鐘冠",
     "name_ivs": "時光時鐘冠",
+    "name_en": "Chrono Clock Crown",
     "asset_path": "parts/hat_g3_c18_5.svg",
     "unlock_stage_id": "stg_g3_boss_c18_090"
   },
@@ -916,6 +1030,7 @@
     "layer": "chest_badge",
     "name_zh": "稜鏡彩星章",
     "name_ivs": "稜鏡彩星章",
+    "name_en": "Prism Color Star",
     "asset_path": "parts/badge_g3_c19_1.svg",
     "unlock_stage_id": "stg_g3_frac_id_091"
   },
@@ -924,6 +1039,7 @@
     "layer": "eyewear",
     "name_zh": "稜鏡比色鏡",
     "name_ivs": "稜鏡比色鏡",
+    "name_en": "Prism Color Specs",
     "asset_path": "parts/goggles_g3_c19_2.svg",
     "unlock_stage_id": "stg_g3_frac_cmp_092"
   },
@@ -932,6 +1048,7 @@
     "layer": "uniform_body",
     "name_zh": "稜鏡彩虹服",
     "name_ivs": "稜鏡彩虹服",
+    "name_en": "Prism Rainbow Suit",
     "asset_path": "parts/vest_g3_c19_3.svg",
     "unlock_stage_id": "stg_g3_frac_adv_093"
   },
@@ -940,6 +1057,7 @@
     "layer": "cape_back",
     "name_zh": "靜聽彩披風",
     "name_ivs": "靜聽彩披風",
+    "name_en": "Kind Listening Cape",
     "asset_path": "parts/cape_g3_c19_4.svg",
     "unlock_stage_id": "stg_g3_frac_listen_094"
   },
@@ -948,6 +1066,7 @@
     "layer": "headgear",
     "name_zh": "魔鏡稜鏡冠",
     "name_ivs": "魔鏡稜鏡冠",
+    "name_en": "Mirror Prism Crown",
     "asset_path": "parts/hat_g3_c19_5.svg",
     "unlock_stage_id": "stg_g3_boss_c19_095"
   },
@@ -956,6 +1075,7 @@
     "layer": "chest_badge",
     "name_zh": "極光光光章",
     "name_ivs": "極光光光章",
+    "name_en": "Aurora Light Star",
     "asset_path": "parts/badge_g3_c20_1.svg",
     "unlock_stage_id": "stg_g3_rev_3d_096"
   },
@@ -964,6 +1084,7 @@
     "layer": "eyewear",
     "name_zh": "極光領航鏡",
     "name_ivs": "極光領航鏡",
+    "name_en": "Aurora Pilot Lens",
     "asset_path": "parts/goggles_g3_c20_2.svg",
     "unlock_stage_id": "stg_g3_rev_md_097"
   },
@@ -972,6 +1093,7 @@
     "layer": "uniform_body",
     "name_zh": "極光守護服",
     "name_ivs": "極光守護服",
+    "name_en": "Aurora Guard Suit",
     "asset_path": "parts/vest_g3_c20_3.svg",
     "unlock_stage_id": "stg_g3_rev_cf_098"
   },
@@ -980,6 +1102,7 @@
     "layer": "cape_back",
     "name_zh": "極光光輝披",
     "name_ivs": "極光光輝披",
+    "name_en": "Aurora Glow Cape",
     "asset_path": "parts/cape_g3_c20_4.svg",
     "unlock_stage_id": "stg_g3_rev_team_099"
   },
@@ -988,6 +1111,7 @@
     "layer": "headgear",
     "name_zh": "極光傳奇冠",
     "name_ivs": "極光傳奇冠",
+    "name_en": "Grand Aurora Crown",
     "asset_path": "parts/hat_grand_aurora.svg",
     "unlock_stage_id": "stg_math_boss_g3_final_100"
   },
@@ -996,6 +1120,7 @@
     "layer": "eyewear",
     "name_zh": "極光星光鏡",
     "name_ivs": "極光星光鏡",
+    "name_en": "Aurora Star Goggles",
     "asset_path": "parts/goggles_grand_aurora.svg",
     "unlock_stage_id": "stg_math_boss_g3_final_100"
   },
@@ -1004,6 +1129,7 @@
     "layer": "uniform_body",
     "name_zh": "極光光明服",
     "name_ivs": "極光光明服",
+    "name_en": "Aurora Bright Suit",
     "asset_path": "parts/vest_grand_aurora.svg",
     "unlock_stage_id": "stg_math_boss_g3_final_100"
   },
@@ -1012,6 +1138,7 @@
     "layer": "cape_back",
     "name_zh": "極光彩虹披",
     "name_ivs": "極光彩虹披",
+    "name_en": "Aurora Rainbow Cape",
     "asset_path": "parts/cape_grand_aurora.svg",
     "unlock_stage_id": "stg_math_boss_g3_final_100"
   },
@@ -1020,6 +1147,7 @@
     "layer": "chest_badge",
     "name_zh": "極光百關章",
     "name_ivs": "極光百關章",
+    "name_en": "100-Stage Aurora Badge",
     "asset_path": "parts/badge_grand_aurora.svg",
     "unlock_stage_id": "stg_math_boss_g3_final_100"
   },
@@ -1028,6 +1156,7 @@
     "layer": "vehicle_frame",
     "name_zh": "極光傳奇艦",
     "name_ivs": "極光傳奇艦",
+    "name_en": "Grand Aurora Ship",
     "asset_path": "parts/frame_grand_aurora.svg",
     "unlock_stage_id": "stg_math_boss_g3_final_100"
   },
@@ -1036,6 +1165,7 @@
     "layer": "chest_badge",
     "name_zh": "路線銅星章",
     "name_ivs": "路線銅星章",
+    "name_en": "Path Bronze Star",
     "asset_path": "parts/badge_logic_11.svg",
     "unlock_stage_id": "stg_logic_mathpath_11"
   },
@@ -1044,6 +1174,7 @@
     "layer": "eyewear",
     "name_zh": "五宮放大鏡",
     "name_ivs": "五宮放大鏡",
+    "name_en": "5x5 Zoom Lens",
     "asset_path": "parts/goggles_logic_12.svg",
     "unlock_stage_id": "stg_logic_grid5_easy_12"
   },
@@ -1052,6 +1183,7 @@
     "layer": "headgear",
     "name_zh": "乘法探索帽",
     "name_ivs": "乘法探索帽",
+    "name_en": "Multiply Explorer Hat",
     "asset_path": "parts/hat_logic_13.svg",
     "unlock_stage_id": "stg_logic_mathpath_13"
   },
@@ -1060,6 +1192,7 @@
     "layer": "cape_back",
     "name_zh": "繞道風行披",
     "name_ivs": "繞道風行󠇡披",
+    "name_en": "Detour Wind Cape",
     "asset_path": "parts/cape_logic_14.svg",
     "unlock_stage_id": "stg_logic_grid5_block_14"
   },
@@ -1068,6 +1201,7 @@
     "layer": "uniform_body",
     "name_zh": "三層領航服",
     "name_ivs": "三層領航服",
+    "name_en": "Three-Layer Pilot Suit",
     "asset_path": "parts/vest_logic_15.svg",
     "unlock_stage_id": "stg_logic_mathpath_15"
   },
@@ -1076,6 +1210,7 @@
     "layer": "vehicle_frame",
     "name_zh": "六宮探索號",
     "name_ivs": "六宮探索號",
+    "name_en": "6x6 Explorer",
     "asset_path": "parts/frame_logic_16.svg",
     "unlock_stage_id": "stg_logic_grid6_easy_16"
   },
@@ -1084,6 +1219,7 @@
     "layer": "chest_badge",
     "name_zh": "四算銀星章",
     "name_ivs": "四算銀星章",
+    "name_en": "Four-Ops Silver Star",
     "asset_path": "parts/badge_logic_17.svg",
     "unlock_stage_id": "stg_logic_mathpath_17"
   },
@@ -1092,6 +1228,7 @@
     "layer": "headgear",
     "name_zh": "六宮大師帽",
     "name_ivs": "六宮大師帽",
+    "name_en": "6x6 Master Hat",
     "asset_path": "parts/hat_logic_18.svg",
     "unlock_stage_id": "stg_logic_grid6_block_18"
   },
@@ -1100,6 +1237,7 @@
     "layer": "cape_back",
     "name_zh": "路線極光披",
     "name_ivs": "路線極光披",
+    "name_en": "Path Aurora Cape",
     "asset_path": "parts/cape_logic_19.svg",
     "unlock_stage_id": "stg_logic_mathpath_19"
   },
@@ -1108,6 +1246,7 @@
     "layer": "chest_badge",
     "name_zh": "極光大師徽",
     "name_ivs": "極光大師徽",
+    "name_en": "Aurora Logic Master Badge",
     "asset_path": "parts/badge_logic_master_20.svg",
     "unlock_stage_id": "stg_logic_master_20"
   },
@@ -1116,6 +1255,7 @@
     "layer": "vehicle_frame",
     "name_zh": "極光飛翔號",
     "name_ivs": "極光飛翔號",
+    "name_en": "Aurora Flyer",
     "asset_path": "parts/frame_logic_master_20.svg",
     "unlock_stage_id": "stg_logic_master_20"
   },
@@ -1124,6 +1264,7 @@
     "layer": "chest_badge",
     "name_zh": "黑熊探險徽",
     "name_ivs": "黑熊探險徽",
+    "name_en": "Black Bear Explorer Badge",
     "asset_path": "parts/badge_eng_01.svg",
     "unlock_stage_id": "stg_eng_01"
   },
@@ -1132,6 +1273,7 @@
     "layer": "eyewear",
     "name_zh": "英文探險鏡",
     "name_ivs": "英文探險鏡",
+    "name_en": "English Explorer Lens",
     "asset_path": "parts/goggles_eng_02.svg",
     "unlock_stage_id": "stg_eng_02"
   },
@@ -1140,6 +1282,7 @@
     "layer": "headgear",
     "name_zh": "英文探索帽",
     "name_ivs": "英文探索帽",
+    "name_en": "English Explorer Cap",
     "asset_path": "parts/hat_eng_03.svg",
     "unlock_stage_id": "stg_eng_03"
   },
@@ -1148,6 +1291,7 @@
     "layer": "uniform_body",
     "name_zh": "英文探索衣",
     "name_ivs": "英文探索衣",
+    "name_en": "English Explorer Vest",
     "asset_path": "parts/vest_eng_04.svg",
     "unlock_stage_id": "stg_eng_04"
   },
@@ -1156,6 +1300,7 @@
     "layer": "cape_back",
     "name_zh": "英文彩虹披",
     "name_ivs": "英文彩虹披",
+    "name_en": "English Rainbow Cape",
     "asset_path": "parts/cape_eng_05.svg",
     "unlock_stage_id": "stg_eng_05"
   },
@@ -1164,6 +1309,7 @@
     "layer": "vehicle_frame",
     "name_zh": "英文小飛船",
     "name_ivs": "英文小飛船",
+    "name_en": "English Mini Blimp",
     "asset_path": "parts/frame_eng_06.svg",
     "unlock_stage_id": "stg_eng_06"
   },
@@ -1172,6 +1318,7 @@
     "layer": "chest_badge",
     "name_zh": "企鵝冒險徽",
     "name_ivs": "企鵝冒險徽",
+    "name_en": "Penguin Adventure Badge",
     "asset_path": "parts/badge_eng_07.svg",
     "unlock_stage_id": "stg_eng_07"
   },
@@ -1180,6 +1327,7 @@
     "layer": "eyewear",
     "name_zh": "點心觀察鏡",
     "name_ivs": "點心觀察鏡",
+    "name_en": "Snack Spotter Specs",
     "asset_path": "parts/goggles_eng_08.svg",
     "unlock_stage_id": "stg_eng_08"
   },
@@ -1188,6 +1336,7 @@
     "layer": "headgear",
     "name_zh": "天空探險帽",
     "name_ivs": "天空探險帽",
+    "name_en": "Sky Explorer Hat",
     "asset_path": "parts/hat_eng_09.svg",
     "unlock_stage_id": "stg_eng_09"
   },
@@ -1196,6 +1345,7 @@
     "layer": "uniform_body",
     "name_zh": "初階英文衣",
     "name_ivs": "初階英文衣",
+    "name_en": "Starter English Suit",
     "asset_path": "parts/vest_eng_10.svg",
     "unlock_stage_id": "stg_eng_10"
   },
@@ -1204,6 +1354,7 @@
     "layer": "cape_back",
     "name_zh": "居家探索披",
     "name_ivs": "居家探索披",
+    "name_en": "Home Explorer Cape",
     "asset_path": "parts/cape_eng_11.svg",
     "unlock_stage_id": "stg_eng_11"
   },
@@ -1212,6 +1363,7 @@
     "layer": "vehicle_frame",
     "name_zh": "單字小跑車",
     "name_ivs": "單字小跑車",
+    "name_en": "Word Racer Car",
     "asset_path": "parts/frame_eng_12.svg",
     "unlock_stage_id": "stg_eng_12"
   },
@@ -1220,6 +1372,7 @@
     "layer": "chest_badge",
     "name_zh": "圖形英文徽",
     "name_ivs": "圖形英文徽",
+    "name_en": "Shapes English Badge",
     "asset_path": "parts/badge_eng_13.svg",
     "unlock_stage_id": "stg_eng_13"
   },
@@ -1228,6 +1381,7 @@
     "layer": "eyewear",
     "name_zh": "亮眼英文鏡",
     "name_ivs": "亮眼英文鏡",
+    "name_en": "Bright Look Specs",
     "asset_path": "parts/goggles_eng_14.svg",
     "unlock_stage_id": "stg_eng_14"
   },
@@ -1236,6 +1390,7 @@
     "layer": "headgear",
     "name_zh": "交通探索帽",
     "name_ivs": "交通探索帽",
+    "name_en": "Travel Explorer Hat",
     "asset_path": "parts/hat_eng_15.svg",
     "unlock_stage_id": "stg_eng_15"
   },
@@ -1244,6 +1399,7 @@
     "layer": "uniform_body",
     "name_zh": "感官探索衣",
     "name_ivs": "感官探索衣",
+    "name_en": "Senses Explorer Suit",
     "asset_path": "parts/vest_eng_16.svg",
     "unlock_stage_id": "stg_eng_16"
   },
@@ -1252,6 +1408,7 @@
     "layer": "cape_back",
     "name_zh": "作息英文披",
     "name_ivs": "作息英文披",
+    "name_en": "Daily Routine Cape",
     "asset_path": "parts/cape_eng_17.svg",
     "unlock_stage_id": "stg_eng_17"
   },
@@ -1260,6 +1417,7 @@
     "layer": "vehicle_frame",
     "name_zh": "禮貌小飛車",
     "name_ivs": "禮貌小飛車",
+    "name_en": "Polite Flyer",
     "asset_path": "parts/frame_eng_18.svg",
     "unlock_stage_id": "stg_eng_18"
   },
@@ -1268,6 +1426,7 @@
     "layer": "headgear",
     "name_zh": "雙語領航帽",
     "name_ivs": "雙語領航帽",
+    "name_en": "Bilingual Pilot Hat",
     "asset_path": "parts/hat_eng_19.svg",
     "unlock_stage_id": "stg_eng_19"
   },
@@ -1276,6 +1435,7 @@
     "layer": "chest_badge",
     "name_zh": "雙語大師徽",
     "name_ivs": "雙語大師徽",
+    "name_en": "Bilingual Master Badge",
     "asset_path": "parts/badge_eng_master_20.svg",
     "unlock_stage_id": "stg_eng_20"
   },
@@ -1284,6 +1444,7 @@
     "layer": "vehicle_frame",
     "name_zh": "雙語極光號",
     "name_ivs": "雙語極光號",
+    "name_en": "Bilingual Aurora",
     "asset_path": "parts/frame_eng_master_20.svg",
     "unlock_stage_id": "stg_eng_20"
   },
@@ -1292,6 +1453,7 @@
     "layer": "chest_badge",
     "name_zh": "小貓熊閱讀徽",
     "name_ivs": "小貓熊閱讀徽",
+    "name_en": "Red Panda Reading Badge",
     "asset_path": "parts/badge_zh_01.svg",
     "unlock_stage_id": "stg_zh_01"
   },
@@ -1300,6 +1462,7 @@
     "layer": "eyewear",
     "name_zh": "思考探索鏡",
     "name_ivs": "思考探索鏡",
+    "name_en": "Thinking Explorer Lens",
     "asset_path": "parts/goggles_zh_02.svg",
     "unlock_stage_id": "stg_zh_02"
   },
@@ -1308,6 +1471,7 @@
     "layer": "headgear",
     "name_zh": "線索偵探帽",
     "name_ivs": "線索偵探帽",
+    "name_en": "Clue Detective Hat",
     "asset_path": "parts/hat_zh_03.svg",
     "unlock_stage_id": "stg_zh_03"
   },
@@ -1316,6 +1480,7 @@
     "layer": "uniform_body",
     "name_zh": "表情小背心",
     "name_ivs": "表情小背心",
+    "name_en": "Expression Vest",
     "asset_path": "parts/vest_zh_04.svg",
     "unlock_stage_id": "stg_zh_04"
   },
@@ -1324,6 +1489,7 @@
     "layer": "cape_back",
     "name_zh": "判斷力披風",
     "name_ivs": "判斷力披風",
+    "name_en": "Wise Choice Cape",
     "asset_path": "parts/cape_zh_05.svg",
     "unlock_stage_id": "stg_zh_05"
   },
@@ -1332,6 +1498,7 @@
     "layer": "vehicle_frame",
     "name_zh": "手勢救援車",
     "name_ivs": "手勢救援車",
+    "name_en": "Gesture Rescue Car",
     "asset_path": "parts/frame_zh_06.svg",
     "unlock_stage_id": "stg_zh_06"
   },
@@ -1340,6 +1507,7 @@
     "layer": "chest_badge",
     "name_zh": "細心小徽章",
     "name_ivs": "細心小徽章",
+    "name_en": "Careful Reader Badge",
     "asset_path": "parts/badge_zh_07.svg",
     "unlock_stage_id": "stg_zh_07"
   },
@@ -1348,6 +1516,7 @@
     "layer": "eyewear",
     "name_zh": "方位觀察鏡",
     "name_ivs": "方位觀察鏡",
+    "name_en": "Direction Spotter Specs",
     "asset_path": "parts/goggles_zh_08.svg",
     "unlock_stage_id": "stg_zh_08"
   },
@@ -1356,6 +1525,7 @@
     "layer": "headgear",
     "name_zh": "故事小作家帽",
     "name_ivs": "故事小作家帽",
+    "name_en": "Story Writer Hat",
     "asset_path": "parts/hat_zh_09.svg",
     "unlock_stage_id": "stg_zh_09"
   },
@@ -1364,6 +1534,7 @@
     "layer": "uniform_body",
     "name_zh": "理解小隊長服",
     "name_ivs": "理解小隊長󠇡服",
+    "name_en": "Story Captain Suit",
     "asset_path": "parts/vest_zh_10.svg",
     "unlock_stage_id": "stg_zh_10"
   },
@@ -1372,6 +1543,7 @@
     "layer": "cape_back",
     "name_zh": "條件思辨披風",
     "name_ivs": "條件思辨披風",
+    "name_en": "Condition Logic Cape",
     "asset_path": "parts/cape_zh_11.svg",
     "unlock_stage_id": "stg_zh_11"
   },
@@ -1380,6 +1552,7 @@
     "layer": "vehicle_frame",
     "name_zh": "時光推理車",
     "name_ivs": "時光推理車",
+    "name_en": "Time Clue Cruiser",
     "asset_path": "parts/frame_zh_12.svg",
     "unlock_stage_id": "stg_zh_12"
   },
@@ -1388,6 +1561,7 @@
     "layer": "chest_badge",
     "name_zh": "比較小徽章",
     "name_ivs": "比較小徽章",
+    "name_en": "Compare Star Badge",
     "asset_path": "parts/badge_zh_13.svg",
     "unlock_stage_id": "stg_zh_13"
   },
@@ -1396,6 +1570,7 @@
     "layer": "eyewear",
     "name_zh": "反向思辨鏡",
     "name_ivs": "反向思辨鏡",
+    "name_en": "Reverse Clue Specs",
     "asset_path": "parts/goggles_zh_14.svg",
     "unlock_stage_id": "stg_zh_14"
   },
@@ -1404,6 +1579,7 @@
     "layer": "headgear",
     "name_zh": "雙線索探險帽",
     "name_ivs": "雙線索探險帽",
+    "name_en": "Twin-Clue Explorer Hat",
     "asset_path": "parts/hat_zh_15.svg",
     "unlock_stage_id": "stg_zh_15"
   },
@@ -1412,6 +1588,7 @@
     "layer": "uniform_body",
     "name_zh": "空間理解背心",
     "name_ivs": "空間理解背心",
+    "name_en": "Space Clue Vest",
     "asset_path": "parts/vest_zh_16.svg",
     "unlock_stage_id": "stg_zh_16"
   },
@@ -1420,6 +1597,7 @@
     "layer": "cape_back",
     "name_zh": "火眼金睛披風",
     "name_ivs": "火眼金睛披風",
+    "name_en": "Eagle-Eye Cape",
     "asset_path": "parts/cape_zh_17.svg",
     "unlock_stage_id": "stg_zh_17"
   },
@@ -1428,6 +1606,7 @@
     "layer": "vehicle_frame",
     "name_zh": "閱讀飛空號",
     "name_ivs": "閱讀飛空號",
+    "name_en": "Reading Skyship",
     "asset_path": "parts/frame_zh_18.svg",
     "unlock_stage_id": "stg_zh_18"
   },
@@ -1436,6 +1615,7 @@
     "layer": "headgear",
     "name_zh": "小貓熊故事冠",
     "name_ivs": "小貓熊故事冠",
+    "name_en": "Red Panda Story Crown",
     "asset_path": "parts/hat_zh_19.svg",
     "unlock_stage_id": "stg_zh_19"
   },
@@ -1444,6 +1624,7 @@
     "layer": "chest_badge",
     "name_zh": "閱讀大師金徽",
     "name_ivs": "閱讀大師金徽",
+    "name_en": "Reading Master Gold Badge",
     "asset_path": "parts/badge_zh_master_20.svg",
     "unlock_stage_id": "stg_zh_20"
   },
@@ -1452,6 +1633,7 @@
     "layer": "vehicle_frame",
     "name_zh": "閱讀極光號",
     "name_ivs": "閱讀極光號",
+    "name_en": "Reading Aurora",
     "asset_path": "parts/frame_zh_master_20.svg",
     "unlock_stage_id": "stg_zh_20"
   },
@@ -1460,6 +1642,7 @@
     "layer": "pet_companion",
     "name_zh": "老鷹小夥伴",
     "name_ivs": "老鷹小夥伴",
+    "name_en": "Eagle Buddy",
     "asset_path": "parts/pet_eagle.svg",
     "unlock_stage_id": null,
     "unlock_source": "daily_gift",
@@ -1471,6 +1654,7 @@
     "layer": "pet_companion",
     "name_zh": "熊貓小夥伴",
     "name_ivs": "熊貓小夥伴",
+    "name_en": "Panda Buddy",
     "asset_path": "parts/pet_panda.svg",
     "unlock_stage_id": null,
     "unlock_source": "daily_gift",
@@ -1482,6 +1666,7 @@
     "layer": "pet_companion",
     "name_zh": "綿羊小夥伴",
     "name_ivs": "綿羊小夥伴",
+    "name_en": "Sheep Buddy",
     "asset_path": "parts/pet_sheep.svg",
     "unlock_stage_id": null,
     "unlock_source": "daily_gift",
@@ -1493,6 +1678,7 @@
     "layer": "pet_companion",
     "name_zh": "北極熊夥伴",
     "name_ivs": "北極熊夥伴",
+    "name_en": "Polar Bear Buddy",
     "asset_path": "parts/pet_polar_bear.svg",
     "unlock_stage_id": null,
     "unlock_source": "daily_gift",
@@ -1504,6 +1690,7 @@
     "layer": "pet_companion",
     "name_zh": "企鵝小夥伴",
     "name_ivs": "企鵝小夥伴",
+    "name_en": "Penguin Buddy",
     "asset_path": "parts/pet_penguin.svg",
     "unlock_stage_id": null,
     "unlock_source": "daily_gift",
@@ -1515,6 +1702,7 @@
     "layer": "pet_companion",
     "name_zh": "黑熊小夥伴",
     "name_ivs": "黑熊小夥伴",
+    "name_en": "Black Bear Buddy",
     "asset_path": "parts/pet_taiwan_black_bear.svg",
     "unlock_stage_id": null,
     "unlock_source": "daily_gift",
@@ -1526,6 +1714,7 @@
     "layer": "pet_companion",
     "name_zh": "馴鹿小夥伴",
     "name_ivs": "馴鹿小夥伴",
+    "name_en": "Reindeer Buddy",
     "asset_path": "parts/pet_reindeer.svg",
     "unlock_stage_id": null,
     "unlock_source": "daily_gift",
@@ -1537,6 +1726,7 @@
     "layer": "pet_companion",
     "name_zh": "雲朵小兔",
     "name_ivs": "雲朵小兔",
+    "name_en": "Cloud Bunny",
     "asset_path": "parts/pet_bunny_cloud.svg",
     "unlock_stage_id": null,
     "unlock_source": "star_milestone",
@@ -1548,6 +1738,7 @@
     "layer": "pet_companion",
     "name_zh": "星光小狐狸",
     "name_ivs": "星光小狐狸",
+    "name_en": "Star Fox",
     "asset_path": "parts/pet_fox_star.svg",
     "unlock_stage_id": null,
     "unlock_source": "star_milestone",
@@ -1559,6 +1750,7 @@
     "layer": "headgear",
     "name_zh": "老鷹連帽帽",
     "name_ivs": "老鷹連帽帽",
+    "name_en": "Eagle Hood",
     "asset_path": "parts/hood_eagle_feather.svg",
     "unlock_stage_id": null,
     "unlock_source": "daily_gift",
@@ -1570,6 +1762,7 @@
     "layer": "headgear",
     "name_zh": "熊貓連帽帽",
     "name_ivs": "熊貓連帽帽",
+    "name_en": "Panda Hood",
     "asset_path": "parts/hood_panda_bamboo.svg",
     "unlock_stage_id": null,
     "unlock_source": "star_milestone",
@@ -1581,6 +1774,7 @@
     "layer": "headgear",
     "name_zh": "綿羊蓬蓬帽",
     "name_ivs": "綿羊蓬蓬帽",
+    "name_en": "Fluffy Sheep Hood",
     "asset_path": "parts/hood_sheep_fluffy.svg",
     "unlock_stage_id": null,
     "unlock_source": "daily_gift",
@@ -1592,6 +1786,7 @@
     "layer": "headgear",
     "name_zh": "北極熊雪帽",
     "name_ivs": "北極熊雪帽",
+    "name_en": "Polar Bear Snow Hood",
     "asset_path": "parts/hood_polar_bear_snow.svg",
     "unlock_stage_id": null,
     "unlock_source": "star_milestone",
@@ -1603,6 +1798,7 @@
     "layer": "headgear",
     "name_zh": "企鵝冰冰帽",
     "name_ivs": "企鵝冰冰帽",
+    "name_en": "Penguin Ice Hood",
     "asset_path": "parts/hood_penguin_ice.svg",
     "unlock_stage_id": null,
     "unlock_source": "daily_gift",
@@ -1614,6 +1810,7 @@
     "layer": "headgear",
     "name_zh": "黑熊暖暖帽",
     "name_ivs": "黑熊暖暖帽",
+    "name_en": "Cozy Black Bear Hood",
     "asset_path": "parts/hood_black_bear_v.svg",
     "unlock_stage_id": null,
     "unlock_source": "star_milestone",
@@ -1625,6 +1822,7 @@
     "layer": "headgear",
     "name_zh": "馴鹿鈴鐺帽",
     "name_ivs": "馴鹿鈴鐺帽",
+    "name_en": "Reindeer Bell Hood",
     "asset_path": "parts/hood_reindeer_bell.svg",
     "unlock_stage_id": null,
     "unlock_source": "daily_gift",
@@ -1636,6 +1834,7 @@
     "layer": "hand_prop",
     "name_zh": "彩虹泡泡棒",
     "name_ivs": "彩虹泡泡棒",
+    "name_en": "Rainbow Bubble Wand",
     "asset_path": "parts/prop_bubble_wand.svg",
     "unlock_stage_id": null,
     "unlock_source": "daily_gift",
@@ -1647,6 +1846,7 @@
     "layer": "hand_prop",
     "name_zh": "星星仙女棒",
     "name_ivs": "星星仙女棒",
+    "name_en": "Starry Fairy Wand",
     "asset_path": "parts/prop_star_wand.svg",
     "unlock_stage_id": null,
     "unlock_source": "star_milestone",
@@ -1658,6 +1858,7 @@
     "layer": "hand_prop",
     "name_zh": "嫩綠竹葉枝",
     "name_ivs": "嫩綠竹葉枝",
+    "name_en": "Fresh Bamboo Twig",
     "asset_path": "parts/prop_bamboo_twig.svg",
     "unlock_stage_id": null,
     "unlock_source": "daily_gift",
@@ -1669,6 +1870,7 @@
     "layer": "hand_prop",
     "name_zh": "草莓冰淇淋",
     "name_ivs": "草莓冰淇淋",
+    "name_en": "Strawberry Ice Cream",
     "asset_path": "parts/prop_ice_cream.svg",
     "unlock_stage_id": null,
     "unlock_source": "daily_gift",
@@ -1680,6 +1882,7 @@
     "layer": "hand_prop",
     "name_zh": "香甜蜂蜜罐",
     "name_ivs": "香甜蜂蜜罐",
+    "name_en": "Sweet Honey Jar",
     "asset_path": "parts/prop_honey_jar.svg",
     "unlock_stage_id": null,
     "unlock_source": "daily_gift",
@@ -1691,6 +1894,7 @@
     "layer": "hand_prop",
     "name_zh": "棉花糖氣球",
     "name_ivs": "棉花糖氣球",
+    "name_en": "Cotton Cloud Balloon",
     "asset_path": "parts/prop_cloud_balloon.svg",
     "unlock_stage_id": null,
     "unlock_source": "star_milestone",
@@ -1702,6 +1906,7 @@
     "layer": "hand_prop",
     "name_zh": "暖暖小燈籠",
     "name_ivs": "暖暖小燈籠",
+    "name_en": "Warm Glow Lantern",
     "asset_path": "parts/prop_lantern_warm.svg",
     "unlock_stage_id": null,
     "unlock_source": "daily_gift",
@@ -1713,6 +1918,7 @@
     "layer": "hand_prop",
     "name_zh": "彩虹小風車",
     "name_ivs": "彩虹小風車",
+    "name_en": "Rainbow Pinwheel",
     "asset_path": "parts/prop_pinwheel_spring.svg",
     "unlock_stage_id": null,
     "unlock_source": "daily_gift",
@@ -1724,6 +1930,7 @@
     "layer": "hand_prop",
     "name_zh": "向日葵花束",
     "name_ivs": "向日葵花束",
+    "name_en": "Sunflower Bouquet",
     "asset_path": "parts/prop_flower_bouquet.svg",
     "unlock_stage_id": null,
     "unlock_source": "star_milestone",
@@ -1735,6 +1942,7 @@
     "layer": "hand_prop",
     "name_zh": "蝴蝶發光棒",
     "name_ivs": "蝴蝶發光棒",
+    "name_en": "Butterfly Glow Wand",
     "asset_path": "parts/prop_butterfly_wand.svg",
     "unlock_stage_id": null,
     "unlock_source": "daily_gift",
@@ -1746,6 +1954,7 @@
     "layer": "scene_bg",
     "name_zh": "翠綠竹林間",
     "name_ivs": "翠綠竹林間",
+    "name_en": "Green Bamboo Grove",
     "asset_path": "parts/bg_bamboo_forest.svg",
     "unlock_stage_id": null,
     "unlock_source": "daily_gift",
@@ -1757,6 +1966,7 @@
     "layer": "scene_bg",
     "name_zh": "閃亮雪地景",
     "name_ivs": "閃亮雪地景",
+    "name_en": "Sparkling Snowfield",
     "asset_path": "parts/bg_snowfield_sparkle.svg",
     "unlock_stage_id": null,
     "unlock_source": "daily_gift",
@@ -1768,6 +1978,7 @@
     "layer": "scene_bg",
     "name_zh": "極光星空夜",
     "name_ivs": "極光星空夜",
+    "name_en": "Aurora Starry Night",
     "asset_path": "parts/bg_aurora_night.svg",
     "unlock_stage_id": null,
     "unlock_source": "star_milestone",
@@ -1779,6 +1990,7 @@
     "layer": "scene_bg",
     "name_zh": "樹屋野餐墊",
     "name_ivs": "樹屋野餐墊",
+    "name_en": "Treehouse Picnic Mat",
     "asset_path": "parts/bg_treehouse_picnic.svg",
     "unlock_stage_id": null,
     "unlock_source": "star_milestone",
@@ -1790,6 +2002,7 @@
     "layer": "scene_bg",
     "name_zh": "彩虹雲朵海",
     "name_ivs": "彩虹雲朵海",
+    "name_en": "Rainbow Cloud Sea",
     "asset_path": "parts/bg_rainbow_clouds.svg",
     "unlock_stage_id": null,
     "unlock_source": "daily_gift",
@@ -1801,6 +2014,7 @@
     "layer": "scene_bg",
     "name_zh": "粉櫻小花園",
     "name_ivs": "粉櫻小花園",
+    "name_en": "Cherry Blossom Garden",
     "asset_path": "parts/bg_cherry_garden.svg",
     "unlock_stage_id": null,
     "unlock_source": "daily_gift",
@@ -1812,6 +2026,7 @@
     "layer": "scene_bg",
     "name_zh": "暖陽沙灘灣",
     "name_ivs": "暖陽沙灘灣",
+    "name_en": "Sunny Sunset Beach",
     "asset_path": "parts/bg_beach_sunset.svg",
     "unlock_stage_id": null,
     "unlock_source": "daily_gift",
@@ -1823,6 +2038,7 @@
     "layer": "scene_bg",
     "name_zh": "星光大草地",
     "name_ivs": "星光大草地",
+    "name_en": "Starry Green Meadow",
     "asset_path": "parts/bg_starry_meadow.svg",
     "unlock_stage_id": null,
     "unlock_source": "star_milestone",
@@ -1834,6 +2050,7 @@
     "layer": "chest_badge",
     "name_zh": "軟萌愛心章",
     "name_ivs": "軟萌愛心章",
+    "name_en": "Fluffy Heart Badge",
     "asset_path": "parts/badge_plush_heart.svg",
     "unlock_stage_id": null,
     "unlock_source": "star_milestone",
@@ -1845,6 +2062,7 @@
     "layer": "chest_badge",
     "name_zh": "動物好朋友",
     "name_ivs": "動物好朋友",
+    "name_en": "Animal Friends Badge",
     "asset_path": "parts/badge_animal_friend.svg",
     "unlock_stage_id": null,
     "unlock_source": "star_milestone",
@@ -1856,6 +2074,7 @@
     "layer": "cape_back",
     "name_zh": "粉彩蝴蝶翅",
     "name_ivs": "粉彩蝴蝶翅",
+    "name_en": "Pastel Butterfly Wings",
     "asset_path": "parts/cape_butterfly_pastel.svg",
     "unlock_stage_id": null,
     "unlock_source": "star_milestone",
@@ -1867,6 +2086,7 @@
     "layer": "cape_back",
     "name_zh": "雲朵小翅膀",
     "name_ivs": "雲朵小翅膀",
+    "name_en": "Fluffy Cloud Wings",
     "asset_path": "parts/cape_angel_cloud.svg",
     "unlock_stage_id": null,
     "unlock_source": "star_milestone",

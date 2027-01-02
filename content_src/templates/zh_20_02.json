@@ -27,12 +27,19 @@
           "闖完二十章國語",
           "比勝利當閱讀王"
         ],
+        "story_lines_en": [
+          "Cleared 20 reading chapters!",
+          "Peace sign for Reading Champion!"
+        ],
         "question_zh": "快比出勝利手勢！",
         "question_ivs": "快比出勝利手勢！",
+        "question_en": "Show the victory sign!",
         "scene_item_id": "star",
         "clue_label_zh": "兩根手指高高比勝利",
+        "clue_label_en": "Hold two fingers high for victory",
         "evidence_zh": "比勝利慶祝閱讀大師",
         "evidence_ivs": "比勝利慶祝閱讀大師",
+        "evidence_en": "Peace sign for Reading Master",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -78,24 +85,28 @@
             "action_code": "victory",
             "label_zh": "比勝利",
             "label_ivs": "比勝利",
+            "label_en": "Peace sign",
             "icon_glyph": "✌️"
           },
           {
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "closed_fist",
             "label_zh": "握拳頭",
             "label_ivs": "握拳頭",
+            "label_en": "Make a fist",
             "icon_glyph": "✊"
           }
         ]
@@ -123,12 +134,19 @@
           "每天認真讀題目",
           "給自己比一個讚"
         ],
+        "story_lines_en": [
+          "Read every prompt carefully each day",
+          "Give yourself a big thumbs up"
+        ],
         "question_zh": "給努力的你比讚",
         "question_ivs": "給努力的你比讚",
+        "question_en": "Give a thumbs up for working hard!",
         "scene_item_id": "heart",
         "clue_label_zh": "豎起大拇指稱讚自己",
+        "clue_label_en": "Give yourself a big thumbs up",
         "evidence_zh": "你超棒的！比個讚",
         "evidence_ivs": "你超棒的！比個讚",
+        "evidence_en": "You are awesome! Thumbs up",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -174,24 +192,28 @@
             "action_code": "thumb_up",
             "label_zh": "比個讚",
             "label_ivs": "比個讚",
+            "label_en": "Thumbs up",
             "icon_glyph": "👍"
           },
           {
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "look_left",
             "label_zh": "看左邊",
             "label_ivs": "看左邊",
+            "label_en": "Look left",
             "icon_glyph": "👈"
           }
         ]
@@ -219,12 +241,19 @@
           "救援隊準備出發",
           "握拳大聲喊加油"
         ],
+        "story_lines_en": [
+          "The rescue team is ready to roll",
+          "Make a fist and cheer loudly"
+        ],
         "question_zh": "做出加油手勢吧！",
         "question_ivs": "做出加油手勢吧！",
+        "question_en": "Show the cheer-on sign!",
         "scene_item_id": "star",
         "clue_label_zh": "五指收攏握緊拳頭",
+        "clue_label_en": "Curl all five fingers into a tight fist",
         "evidence_zh": "握拳喊出發加油",
         "evidence_ivs": "握拳喊出發加油",
+        "evidence_en": "Make a fist to cheer",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -270,24 +299,28 @@
             "action_code": "closed_fist",
             "label_zh": "握拳頭",
             "label_ivs": "握拳頭",
+            "label_en": "Make a fist",
             "icon_glyph": "✊"
           },
           {
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "victory",
             "label_zh": "比勝利",
             "label_ivs": "比勝利",
+            "label_en": "Peace sign",
             "icon_glyph": "✌️"
           },
           {
             "action_code": "point_up",
             "label_zh": "指上面",
             "label_ivs": "指上面",
+            "label_en": "Point up",
             "icon_glyph": "☝️"
           }
         ]
@@ -315,12 +348,19 @@
           "答題前別急著點",
           "先張開手停一秒"
         ],
+        "story_lines_en": [
+          "Do not rush to tap before reading",
+          "Open your palm and pause a second"
+        ],
         "question_zh": "請做出冷靜手勢！",
         "question_ivs": "請做出冷靜手勢！",
+        "question_en": "Show the calm-down sign!",
         "scene_item_id": "hand",
         "clue_label_zh": "舉起張開的手掌等一下",
+        "clue_label_en": "Hold up an open palm to wait",
         "evidence_zh": "先張開手再看題目",
         "evidence_ivs": "先張開手再看題目",
+        "evidence_en": "Open palm first, then read carefully",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -366,24 +406,28 @@
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "victory",
             "label_zh": "比勝利",
             "label_ivs": "比勝利",
+            "label_en": "Peace sign",
             "icon_glyph": "✌️"
           },
           {
             "action_code": "thumb_up",
             "label_zh": "比個讚",
             "label_ivs": "比個讚",
+            "label_en": "Thumbs up",
             "icon_glyph": "👍"
           },
           {
             "action_code": "open_mouth",
             "label_zh": "張大嘴",
             "label_ivs": "張大嘴",
+            "label_en": "Open mouth",
             "icon_glyph": "😮"
           }
         ]
@@ -411,12 +455,19 @@
           "先看題目再作答",
           "這是對的嗎點頭"
         ],
+        "story_lines_en": [
+          "Read the prompt before answering",
+          "Is this right? Nod yes!"
+        ],
         "question_zh": "快用動作回答！",
         "question_ivs": "快用動作回答！",
+        "question_en": "Answer with an action!",
         "scene_item_id": "book",
         "clue_label_zh": "先讀清楚再點最聰明",
+        "clue_label_en": "Reading carefully first is super smart",
         "evidence_zh": "說得對，點點頭",
         "evidence_ivs": "說得對，點點頭",
+        "evidence_en": "That is right — nod yes",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -462,24 +513,28 @@
             "action_code": "nod_yes",
             "label_zh": "點點頭",
             "label_ivs": "點點頭",
+            "label_en": "Nod yes",
             "icon_glyph": "🙆"
           },
           {
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "look_right",
             "label_zh": "看右邊",
             "label_ivs": "看右邊",
+            "label_en": "Look right",
             "icon_glyph": "👉"
           }
         ]
@@ -507,12 +562,19 @@
           "雙胞胎互相鼓勵",
           "對鏡頭開心笑吧"
         ],
+        "story_lines_en": [
+          "The twins cheer each other on",
+          "Give a happy smile to the camera"
+        ],
         "question_zh": "露出大大的笑容",
         "question_ivs": "露出大大的笑容",
+        "question_en": "Show a big bright smile!",
         "scene_item_id": "rainbow",
         "clue_label_zh": "嘴角上揚開心笑一下",
+        "clue_label_en": "Curve your mouth up in a happy smile",
         "evidence_zh": "開心笑一笑",
         "evidence_ivs": "開心笑一笑",
+        "evidence_en": "Smile happily",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -558,24 +620,28 @@
             "action_code": "smile_big",
             "label_zh": "笑一笑",
             "label_ivs": "笑一笑",
+            "label_en": "Big smile",
             "icon_glyph": "😊"
           },
           {
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "closed_fist",
             "label_zh": "握拳頭",
             "label_ivs": "握拳頭",
+            "label_en": "Make a fist",
             "icon_glyph": "✊"
           },
           {
             "action_code": "point_up",
             "label_zh": "指上面",
             "label_ivs": "指上面",
+            "label_en": "Point up",
             "icon_glyph": "☝️"
           }
         ]

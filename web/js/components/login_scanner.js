@@ -2,6 +2,7 @@
  * Meow Quest V1 — Cat-Ear Mirror Login Scanner & 1-Tap Twin Fallback Cards
  */
 
+import { t } from "../i18n.js";
 import { renderPaperDollSvg } from "./paper_doll_svg.js";
 
 function esc(str) {
@@ -17,17 +18,17 @@ function statusBadgeText(profile) {
   const mins = Math.max(1, Math.ceil(sec / 60));
   switch (profile.status) {
     case "turn_cooldown":
-      return `換手休息中（約 ${mins} 分鐘）`;
+      return t("login.status_badges.turn_cooldown", { mins });
     case "single_rest":
-      return `護眼短休中（${sec} 秒）`;
+      return t("login.status_badges.single_rest", { sec });
     case "daily_locked":
-      return "今日任務已完成，明天見！";
+      return t("login.status_badges.daily_locked");
     case "active_other_device":
-      return "另一台裝置遊玩中";
+      return t("login.status_badges.active_other_device");
     case "active_same_device":
-      return "繼續冒險";
+      return t("login.status_badges.active_same_device");
     default:
-      return "準備出發！";
+      return t("login.status_badges.available");
   }
 }
 
@@ -37,7 +38,7 @@ export function renderLoginScanner(
     subPhase = "SCAN", // "SCAN" | "CONFIRM" | "FALLBACK_TAP"
     profiles = [],
     matchedProfile = null,
-    statusMessage = "對準貓耳小鏡子，準備刷臉登入！",
+    statusMessage = "",
     visionEnabled = false,
     worldManifest = {},
     isOffline = false,
@@ -52,6 +53,9 @@ export function renderLoginScanner(
 ) {
   if (!rootEl) return;
 
+  const effectiveStatus = statusMessage || t("login.scan_prompt");
+  const mirrorAria = t("login.scan_mirror_aria");
+
   const isDisabled = (p) =>
     p.status === "turn_cooldown" ||
     p.status === "single_rest" ||
@@ -62,10 +66,10 @@ export function renderLoginScanner(
     rootEl.innerHTML = `
       <section class="mq-login-wrap" data-testid="offline-empty-welcome" data-offline-mode="${esc(offlineMode || "full")}">
         <div class="mq-card" style="text-align:center;max-width:600px;width:100%;">
-          <div class="mq-pill" style="margin-bottom:10px;">Cat Tree HQ 貓貓救援大冒險</div>
-          <h1 style="margin:6px 0 10px;">歡迎來到喵喵樹屋基地！</h1>
+          <div class="mq-pill" style="margin-bottom:10px;">${esc(t("login.hq_pill"))}</div>
+          <h1 style="margin:6px 0 10px;">${esc(t("login.offline_empty.title"))}</h1>
           <p style="margin:0 0 20px;color:var(--ink-muted);font-weight:700;">
-            目前尚未建立救援隊員角色。您可以前往家長後台設定 PIN 並新增角色，或一鍵建立預設新手角色立即體驗！
+            ${esc(t("login.offline_empty.body"))}
           </p>
           <div class="mq-row" style="justify-content:center;">
             <a
@@ -73,7 +77,7 @@ export function renderLoginScanner(
               class="mq-btn mq-btn-blue"
               data-testid="btn-welcome-parent"
             >
-              前往家長後台建立角色
+              ${esc(t("login.offline_empty.parent_btn"))}
             </a>
             <button
               type="button"
@@ -81,7 +85,7 @@ export function renderLoginScanner(
               class="mq-btn mq-btn-primary"
               data-testid="btn-create-starter-profile"
             >
-              一鍵建立預設新手角色
+              ${esc(t("login.offline_empty.starter_btn"))}
             </button>
           </div>
         </div>
@@ -97,15 +101,15 @@ export function renderLoginScanner(
     rootEl.innerHTML = `
       <section class="mq-login-wrap" data-testid="login-confirm">
         <div class="mq-card" style="text-align:center;max-width:460px;width:100%;">
-          <div class="mq-pill" style="margin-bottom:12px;">喵喵樹屋基地報到</div>
-          <h1 style="margin:0 0 12px;">歡迎 ${esc(matchedProfile.display_name)} 隊長！</h1>
+          <div class="mq-pill" style="margin-bottom:12px;">${esc(t("login.confirm_pill"))}</div>
+          <h1 style="margin:0 0 12px;">${esc(t("login.welcome_captain", { name: matchedProfile.display_name }))}</h1>
           <div id="confirm-doll-slot" style="display:flex;justify-content:center;margin:8px 0 16px;"></div>
           <div class="mq-row" style="justify-content:center;">
             <button type="button" id="btn-confirm-go" class="mq-btn mq-btn-primary" data-testid="btn-confirm-go">
-              點一下出發！
+              ${esc(t("login.go_btn"))}
             </button>
             <button type="button" id="btn-not-me" class="mq-btn mq-btn-secondary" data-testid="btn-not-me">
-              換人登入
+              ${esc(t("login.not_me_btn"))}
             </button>
           </div>
         </div>
@@ -134,17 +138,17 @@ export function renderLoginScanner(
   rootEl.innerHTML = `
     <section class="mq-login-wrap" data-testid="login-screen">
       <div class="mq-card" style="text-align:center;max-width:740px;width:100%;">
-        <div class="mq-pill" style="margin-bottom:10px;">Cat Tree HQ 貓貓救援大冒險</div>
-        <h1 style="margin:4px 0 8px;">${showFallbackGrid ? "點選你的救援隊員頭像" : "貓耳小鏡子刷臉登入"}</h1>
+        <div class="mq-pill" style="margin-bottom:10px;">${esc(t("login.hq_pill"))}</div>
+        <h1 style="margin:4px 0 8px;">${esc(showFallbackGrid ? t("login.fallback_heading") : t("login.scan_heading"))}</h1>
         <p style="margin:0 0 18px;color:var(--ink-muted);font-weight:700;" data-testid="login-status-msg">
-          ${esc(statusMessage)}
+          ${esc(effectiveStatus)}
         </p>
 
         ${
           subPhase === "SCAN"
             ? `
           <div style="display:flex;flex-direction:column;align-items:center;gap:16px;margin-bottom:18px;">
-            <div class="mq-cat-mirror" aria-label="貓耳刷臉掃描框">
+            <div class="mq-cat-mirror" aria-label="${esc(mirrorAria)}">
               <svg viewBox="0 0 240 240" width="240" height="240">
                 <polygon points="40,86 58,18 104,58" fill="#FF8C42" stroke="#D96922" stroke-width="5" stroke-linejoin="round" />
                 <polygon points="200,86 182,18 136,58" fill="#FF8C42" stroke="#D96922" stroke-width="5" stroke-linejoin="round" />
@@ -156,10 +160,10 @@ export function renderLoginScanner(
             </div>
             <div class="mq-row" style="justify-content:center;">
               <button type="button" id="btn-start-mission" class="mq-btn mq-btn-primary" data-testid="btn-start-mission">
-                開始救援任務
+                ${esc(t("login.start_mission_btn"))}
               </button>
               <button type="button" id="btn-manual-fallback" class="mq-btn mq-btn-secondary" data-testid="btn-manual-fallback">
-                改用頭像登入
+                ${esc(t("login.manual_fallback_btn"))}
               </button>
             </div>
           </div>

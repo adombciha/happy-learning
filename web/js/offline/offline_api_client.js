@@ -39,6 +39,7 @@ import {
   getRewardMetaSummary,
   getSecretBase,
   getTodayLedger,
+  loadRewardsCopy,
   parseUnlockedParts,
   RewardError,
   syncStarMilestones,
@@ -73,6 +74,130 @@ const DEFAULT_CHAPTER_TITLES = Object.freeze({
   10: "第 10 章・分數與總挑戰",
 });
 
+const DEFAULT_CHAPTER_TITLES_EN = Object.freeze({
+  1: "Chapter 1: Add & Subtract Within 20",
+  2: "Chapter 2: Add & Subtract Within 100",
+  3: "Chapter 3: Times Tables (1-9)",
+  4: "Chapter 4: Clocks & Equal Sharing",
+  5: "Chapter 5: Add & Subtract Within 1,000",
+  6: "Chapter 6: Coins & Making Change",
+  7: "Chapter 7: Length & Centimeters",
+  8: "Chapter 8: Two-Step Multiplication",
+  9: "Chapter 9: Cross-Hour & Remainders",
+  10: "Chapter 10: Fractions & Grand Quest",
+});
+
+const BUILTIN_FALLBACK_MANIFEST = Object.freeze({
+  schema_version: 1,
+  default_language: "zh-TW-bpmf",
+  default_voice: "en-US",
+  languages: [
+    {
+      code: "zh-TW-bpmf",
+      base_locale: "zh-TW",
+      label: "繁體中文（含注音）",
+      short_label: "注",
+      html_lang: "zh-Hant-TW",
+      dir: "ltr",
+      writing_mode: "vertical-zh",
+      show_zhuyin: true,
+      show_en_subtitle: false,
+      hide_zh_hints: false,
+      allow_zh_story_audio: true,
+      fallback_language: null,
+      resource_file: null,
+      content_overlay_file: null,
+      is_default: true,
+    },
+    {
+      code: "zh-TW",
+      base_locale: "zh-TW",
+      label: "繁體中文（無注音）",
+      short_label: "繁",
+      html_lang: "zh-Hant-TW",
+      dir: "ltr",
+      writing_mode: "vertical-zh",
+      show_zhuyin: false,
+      show_en_subtitle: false,
+      hide_zh_hints: false,
+      allow_zh_story_audio: true,
+      fallback_language: "zh-TW-bpmf",
+      resource_file: null,
+      content_overlay_file: null,
+      is_default: false,
+    },
+    {
+      code: "en-US",
+      base_locale: "en-US",
+      label: "English",
+      short_label: "EN",
+      html_lang: "en-US",
+      dir: "ltr",
+      writing_mode: "horizontal",
+      show_zhuyin: false,
+      show_en_subtitle: true,
+      hide_zh_hints: true,
+      allow_zh_story_audio: false,
+      fallback_language: "zh-TW",
+      resource_file: null,
+      content_overlay_file: null,
+      is_default: false,
+    },
+  ],
+  voices: [
+    {
+      code: "en-US",
+      label: "English voice",
+      short_label: "EN",
+      primary_audio_locale: "en-US",
+      secondary_audio_locale: null,
+      secondary_trigger: "none",
+      fallback_audio_locale: "en-US",
+      is_default: true,
+    },
+    {
+      code: "cmn-TW",
+      label: "中文語音",
+      short_label: "中",
+      primary_audio_locale: "cmn-TW",
+      secondary_audio_locale: null,
+      secondary_trigger: "none",
+      fallback_audio_locale: "en-US",
+      is_default: false,
+    },
+    {
+      code: "en-US+cmn-TW-tap",
+      label: "英文為主＋點擊中文",
+      short_label: "EN+點中",
+      primary_audio_locale: "en-US",
+      secondary_audio_locale: "cmn-TW",
+      secondary_trigger: "on_tap",
+      fallback_audio_locale: "en-US",
+      is_default: false,
+    },
+    {
+      code: "en-US+cmn-TW-auto",
+      label: "英文為主＋自動接播中文",
+      short_label: "EN+自動中",
+      primary_audio_locale: "en-US",
+      secondary_audio_locale: "cmn-TW",
+      secondary_trigger: "auto",
+      fallback_audio_locale: "en-US",
+      is_default: false,
+    },
+    {
+      code: "off",
+      label: "關閉語音",
+      short_label: "靜音",
+      primary_audio_locale: null,
+      secondary_audio_locale: null,
+      secondary_trigger: "none",
+      fallback_audio_locale: null,
+      is_default: false,
+    },
+  ],
+});
+
 const ALLOWED_PARENT_SETTINGS_KEYS = new Set([
   "vision_enabled",
   "turn_soft_cap_seconds",
@@ -83,6 +208,8 @@ const ALLOWED_PARENT_SETTINGS_KEYS = new Set([
   "timezone",
   "show_zhuyin",
   "zh_speech_mode",
+  "ui_language",
+  "voice_locale",
   "sfx_enabled",
   "demo_relaxed_quota",
 ]);
@@ -158,30 +285,219 @@ function parseEquippedParts(profile) {
   return {};
 }
 
-function decodeProfileOverrides(profile) {
-  let zhuyinOvr = "inherit";
+function getLanguageRegistry(manifest) {
+  const map = new Map();
+  for (const entry of manifest?.languages || []) {
+    if (entry && typeof entry === "object" && typeof entry.code === "string") {
+      map.set(entry.code, entry);
+    }
+  }
+  return map;
+}
+
+function getVoiceRegistry(manifest) {
+  const map = new Map();
+  for (const entry of manifest?.voices || []) {
+    if (entry && typeof entry === "object" && typeof entry.code === "string") {
+      map.set(entry.code, entry);
+    }
+  }
+  return map;
+}
+
+function languageFromLegacyZhuyin(showZhuyin, manifest) {
+  const langs = (manifest?.languages || []).filter((e) => e && typeof e.code === "string");
+  if (showZhuyin) {
+    for (const entry of langs) {
+      if (Boolean(entry.show_zhuyin) && Boolean(entry.is_default)) {
+        return String(entry.code);
+      }
+    }
+    for (const entry of langs) {
+      if (Boolean(entry.show_zhuyin)) {
+        return String(entry.code);
+      }
+    }
+  } else {
+    for (const entry of langs) {
+      if (!entry.show_zhuyin && entry.base_locale === "zh-TW") {
+        return String(entry.code);
+      }
+    }
+    for (const entry of langs) {
+      if (!entry.show_zhuyin) {
+        return String(entry.code);
+      }
+    }
+  }
+  return String(manifest?.default_language || "zh-TW-bpmf");
+}
+
+function voiceFromLegacySpeech(zhSpeechMode, manifest) {
+  const voices = (manifest?.voices || []).filter((e) => e && typeof e.code === "string");
+  if (zhSpeechMode === "on_tap" || zhSpeechMode === "auto") {
+    for (const entry of voices) {
+      if (entry.secondary_trigger === zhSpeechMode) {
+        return String(entry.code);
+      }
+    }
+  }
+  for (const entry of voices) {
+    if (entry.primary_audio_locale === "en-US" && entry.secondary_trigger === "none") {
+      return String(entry.code);
+    }
+  }
+  for (const entry of voices) {
+    if (entry.secondary_trigger === "none" && Boolean(entry.is_default)) {
+      return String(entry.code);
+    }
+  }
+  return String(manifest?.default_voice || "en-US");
+}
+
+function legacyZhuyinFromLanguage(uiLanguage, manifest) {
+  const entry = getLanguageRegistry(manifest).get(uiLanguage);
+  if (entry) {
+    return Boolean(entry.show_zhuyin);
+  }
+  return true;
+}
+
+function legacySpeechFromVoice(voiceLocale, manifest) {
+  const entry = getVoiceRegistry(manifest).get(voiceLocale);
+  if (entry) {
+    const trigger = String(entry.secondary_trigger || "none");
+    if (trigger === "on_tap" || trigger === "auto") {
+      return trigger;
+    }
+  }
+  return "off";
+}
+
+function resolveGlobalDisplayPrefs(settingsMap, manifest) {
+  const langMap = getLanguageRegistry(manifest);
+  const voiceMap = getVoiceRegistry(manifest);
+
+  let hasUiLang = false;
+  let hasVoice = false;
+  let globalUiLang = String(manifest?.default_language || "zh-TW-bpmf");
+  let globalVoice = String(manifest?.default_voice || "en-US");
+  let legacyZhuyin = true;
+  let legacySpeech = "off";
+
+  if (settingsMap.has("show_zhuyin") && settingsMap.get("show_zhuyin") !== null) {
+    legacyZhuyin = Boolean(settingsMap.get("show_zhuyin"));
+  }
+  const rawSpeech = settingsMap.get("zh_speech_mode");
+  if (typeof rawSpeech === "string" && ["off", "on_tap", "auto"].includes(rawSpeech)) {
+    legacySpeech = rawSpeech;
+  }
+
+  const rawLang = settingsMap.get("ui_language");
+  if (typeof rawLang === "string" && langMap.has(rawLang)) {
+    globalUiLang = rawLang;
+    hasUiLang = true;
+  } else if (settingsMap.has("show_zhuyin") && settingsMap.get("show_zhuyin") !== null) {
+    globalUiLang = languageFromLegacyZhuyin(legacyZhuyin, manifest);
+  }
+
+  const rawVoice = settingsMap.get("voice_locale");
+  if (typeof rawVoice === "string" && voiceMap.has(rawVoice)) {
+    globalVoice = rawVoice;
+    hasVoice = true;
+  } else if (typeof rawSpeech === "string" && ["off", "on_tap", "auto"].includes(rawSpeech)) {
+    globalVoice = voiceFromLegacySpeech(legacySpeech, manifest);
+  }
+
+  if (hasUiLang) {
+    legacyZhuyin = legacyZhuyinFromLanguage(globalUiLang, manifest);
+  }
+  if (hasVoice) {
+    legacySpeech = legacySpeechFromVoice(globalVoice, manifest);
+  }
+
+  return {
+    ui_language: globalUiLang,
+    voice_locale: globalVoice,
+    show_zhuyin: legacyZhuyin,
+    zh_speech_mode: legacySpeech,
+  };
+}
+
+function decodeProfileOverrides(profile, manifest = BUILTIN_FALLBACK_MANIFEST) {
+  const langMap = getLanguageRegistry(manifest);
+  const voiceMap = getVoiceRegistry(manifest);
+
+  let legacyZhuyinOvr = "inherit";
   if (
     profile?.show_zhuyin_override === "on" ||
     profile?.show_zhuyin_override === "off" ||
     profile?.show_zhuyin_override === "inherit"
   ) {
-    zhuyinOvr = profile.show_zhuyin_override;
+    legacyZhuyinOvr = profile.show_zhuyin_override;
   } else if (profile?.show_zhuyin !== undefined && profile?.show_zhuyin !== null) {
-    zhuyinOvr = profile.show_zhuyin === true || Number(profile.show_zhuyin) === 1 ? "on" : "off";
+    legacyZhuyinOvr = profile.show_zhuyin === true || Number(profile.show_zhuyin) === 1 ? "on" : "off";
   }
 
-  let speechOvr = "inherit";
+  let legacySpeechOvr = "inherit";
   const validSpeech = new Set(["off", "on_tap", "auto"]);
   if (
     profile?.zh_speech_mode_override === "inherit" ||
     validSpeech.has(profile?.zh_speech_mode_override)
   ) {
-    speechOvr = profile.zh_speech_mode_override;
+    legacySpeechOvr = profile.zh_speech_mode_override;
   } else if (typeof profile?.zh_speech_mode === "string" && validSpeech.has(profile.zh_speech_mode)) {
-    speechOvr = profile.zh_speech_mode;
+    legacySpeechOvr = profile.zh_speech_mode;
   }
 
-  return { show_zhuyin_override: zhuyinOvr, zh_speech_mode_override: speechOvr };
+  let rawUiLang = null;
+  if (
+    typeof profile?.ui_language_override === "string" &&
+    profile.ui_language_override !== "inherit" &&
+    langMap.has(profile.ui_language_override)
+  ) {
+    rawUiLang = profile.ui_language_override;
+  } else if (typeof profile?.ui_language === "string" && langMap.has(profile.ui_language)) {
+    rawUiLang = profile.ui_language;
+  }
+
+  let uiLangOvr = "inherit";
+  let zhuyinOvr = "inherit";
+  if (rawUiLang !== null) {
+    uiLangOvr = rawUiLang;
+    zhuyinOvr = legacyZhuyinFromLanguage(rawUiLang, manifest) ? "on" : "off";
+  } else if (legacyZhuyinOvr !== "inherit" && profile?.ui_language_override !== "inherit") {
+    uiLangOvr = languageFromLegacyZhuyin(legacyZhuyinOvr === "on", manifest);
+    zhuyinOvr = legacyZhuyinOvr;
+  }
+
+  let rawVoice = null;
+  if (
+    typeof profile?.voice_locale_override === "string" &&
+    profile.voice_locale_override !== "inherit" &&
+    voiceMap.has(profile.voice_locale_override)
+  ) {
+    rawVoice = profile.voice_locale_override;
+  } else if (typeof profile?.voice_locale === "string" && voiceMap.has(profile.voice_locale)) {
+    rawVoice = profile.voice_locale;
+  }
+
+  let voiceOvr = "inherit";
+  let speechOvr = "inherit";
+  if (rawVoice !== null) {
+    voiceOvr = rawVoice;
+    speechOvr = legacySpeechFromVoice(rawVoice, manifest);
+  } else if (legacySpeechOvr !== "inherit" && profile?.voice_locale_override !== "inherit") {
+    voiceOvr = voiceFromLegacySpeech(legacySpeechOvr, manifest);
+    speechOvr = legacySpeechOvr;
+  }
+
+  return {
+    ui_language_override: uiLangOvr,
+    voice_locale_override: voiceOvr,
+    show_zhuyin_override: zhuyinOvr,
+    zh_speech_mode_override: speechOvr,
+  };
 }
 
 function clampAnchor(raw = {}) {
@@ -384,6 +700,7 @@ export class OfflineApiClient {
     this._telemetryQueue = [];
     this._flushingTelemetry = false;
     this._readyPromise = null;
+    this._localeManifest = null;
   }
 
   _now() {
@@ -482,20 +799,49 @@ export class OfflineApiClient {
     return Boolean(this.config.demoRelaxedQuota);
   }
 
-  async _resolveDisplayPrefs(profile, settingsMap = null) {
+  async _getLocaleManifest() {
+    if (this._localeManifest) {
+      return this._localeManifest;
+    }
+    const url = `${this.config.assetBase}/locales/index.json`;
+    const parsed = await this._fetchJsonOptional(url);
+    if (
+      parsed &&
+      typeof parsed === "object" &&
+      Array.isArray(parsed.languages) &&
+      Array.isArray(parsed.voices)
+    ) {
+      this._localeManifest = parsed;
+      return parsed;
+    }
+    return deepClone(BUILTIN_FALLBACK_MANIFEST);
+  }
+
+  async _resolveDisplayPrefs(profile, settingsMap = null, manifest = null) {
+    const resolvedManifest = manifest || (await this._getLocaleManifest());
     const map = settingsMap || (await this._getSettingsMap());
-    const globalZhuyin = map.has("show_zhuyin") ? Boolean(map.get("show_zhuyin")) : true;
-    const rawGlobalSpeech = map.get("zh_speech_mode");
-    const globalSpeech = ["off", "on_tap", "auto"].includes(rawGlobalSpeech)
-      ? rawGlobalSpeech
-      : "off";
-    const { show_zhuyin_override, zh_speech_mode_override } = decodeProfileOverrides(profile);
+    const globalPrefs = resolveGlobalDisplayPrefs(map, resolvedManifest);
+    const {
+      ui_language_override,
+      voice_locale_override,
+      show_zhuyin_override,
+      zh_speech_mode_override,
+    } = decodeProfileOverrides(profile, resolvedManifest);
+
+    const effectiveUiLang =
+      ui_language_override === "inherit" ? globalPrefs.ui_language : ui_language_override;
+    const effectiveVoice =
+      voice_locale_override === "inherit" ? globalPrefs.voice_locale : voice_locale_override;
+    const effectiveZhuyin = legacyZhuyinFromLanguage(effectiveUiLang, resolvedManifest);
+    const effectiveSpeech = legacySpeechFromVoice(effectiveVoice, resolvedManifest);
 
     return {
-      show_zhuyin:
-        show_zhuyin_override === "inherit" ? globalZhuyin : show_zhuyin_override === "on",
-      zh_speech_mode:
-        zh_speech_mode_override === "inherit" ? globalSpeech : zh_speech_mode_override,
+      ui_language: effectiveUiLang,
+      voice_locale: effectiveVoice,
+      ui_language_override,
+      voice_locale_override,
+      show_zhuyin: effectiveZhuyin,
+      zh_speech_mode: effectiveSpeech,
       show_zhuyin_override,
       zh_speech_mode_override,
     };
@@ -561,7 +907,7 @@ export class OfflineApiClient {
     return false;
   }
 
-  // ---- Health & Auth ----
+  // ---- Health, Locales & Auth ----
   async getHealth() {
     await this.ensureReady();
     const curriculum = this.packStore.getCurriculumGraph() || {};
@@ -572,6 +918,18 @@ export class OfflineApiClient {
       font_source: this.config.fontSource || "BpmfGenSenRounded-Regular",
       ivs_verified: Boolean(this.config.ivsVerified),
       tls_cert_days_remaining: null,
+    };
+  }
+
+  async getLocales() {
+    await this.ensureReady();
+    const manifest = await this._getLocaleManifest();
+    const settingsMap = await this._getSettingsMap();
+    const globalPrefs = resolveGlobalDisplayPrefs(settingsMap, manifest);
+    return {
+      ...deepClone(manifest),
+      active_global_language: globalPrefs.ui_language,
+      active_global_voice: globalPrefs.voice_locale,
     };
   }
 
@@ -599,6 +957,7 @@ export class OfflineApiClient {
     });
 
     const settingsMap = await this._getSettingsMap();
+    const localeManifest = await this._getLocaleManifest();
     const demoRelaxed = await this._isDemoRelaxedQuota();
     const visibleParts = this.packStore.getVisibleAvatarParts();
     const activeSessProfIds = new Set();
@@ -626,7 +985,7 @@ export class OfflineApiClient {
           filteredEquipped[layer] = partId;
         }
       }
-      const displayPrefs = await this._resolveDisplayPrefs(row, settingsMap);
+      const displayPrefs = await this._resolveDisplayPrefs(row, settingsMap, localeManifest);
 
       summaries.push({
         profile_id: pid,
@@ -642,6 +1001,8 @@ export class OfflineApiClient {
         equipped_parts: filteredEquipped,
         show_zhuyin: Boolean(displayPrefs.show_zhuyin),
         zh_speech_mode: displayPrefs.zh_speech_mode,
+        ui_language: displayPrefs.ui_language,
+        voice_locale: displayPrefs.voice_locale,
       });
     }
     return { profiles: summaries };
@@ -996,6 +1357,7 @@ export class OfflineApiClient {
       matched: false,
       progress: 0,
       feedback_zh: "",
+      feedback_code: "touch_only_mode",
     };
   }
 
@@ -1233,6 +1595,7 @@ export class OfflineApiClient {
     await this.ensureReady();
     this._requireParentAuth();
     const map = await this._getSettingsMap();
+    const manifest = await this._getLocaleManifest();
     const out = {};
     for (const [k, v] of map.entries()) {
       if (
@@ -1262,10 +1625,12 @@ export class OfflineApiClient {
     out.vision_enabled = false;
     out.calibration_mode_active = false;
     out.sfx_enabled = out.sfx_enabled === undefined ? true : Boolean(out.sfx_enabled);
-    out.show_zhuyin = out.show_zhuyin === undefined ? true : Boolean(out.show_zhuyin);
-    out.zh_speech_mode = ["off", "on_tap", "auto"].includes(out.zh_speech_mode)
-      ? out.zh_speech_mode
-      : "off";
+
+    const globalPrefs = resolveGlobalDisplayPrefs(map, manifest);
+    out.ui_language = globalPrefs.ui_language;
+    out.voice_locale = globalPrefs.voice_locale;
+    out.show_zhuyin = globalPrefs.show_zhuyin;
+    out.zh_speech_mode = globalPrefs.zh_speech_mode;
     out.pin_configured = await this.isPinConfigured();
     return { settings: out };
   }
@@ -1278,6 +1643,37 @@ export class OfflineApiClient {
 
     if (body.vision_enabled === true) {
       throw new ApiError(400, "離線獨立版不支援啟用 M2 視覺辨識。");
+    }
+
+    const manifest = await this._getLocaleManifest();
+    const langMap = getLanguageRegistry(manifest);
+    const voiceMap = getVoiceRegistry(manifest);
+
+    const hasUiLang =
+      Object.prototype.hasOwnProperty.call(body, "ui_language") &&
+      body.ui_language !== undefined &&
+      body.ui_language !== null;
+    const hasZhuyin =
+      Object.prototype.hasOwnProperty.call(body, "show_zhuyin") &&
+      body.show_zhuyin !== undefined &&
+      body.show_zhuyin !== null;
+    const hasVoice =
+      Object.prototype.hasOwnProperty.call(body, "voice_locale") &&
+      body.voice_locale !== undefined &&
+      body.voice_locale !== null;
+    const hasSpeech =
+      Object.prototype.hasOwnProperty.call(body, "zh_speech_mode") &&
+      body.zh_speech_mode !== undefined &&
+      body.zh_speech_mode !== null;
+
+    if (hasUiLang && !langMap.has(String(body.ui_language))) {
+      throw new ApiError(422, `Unknown ui_language '${body.ui_language}'.`);
+    }
+    if (hasVoice && !voiceMap.has(String(body.voice_locale))) {
+      throw new ApiError(422, `Unknown voice_locale '${body.voice_locale}'.`);
+    }
+    if (hasSpeech && !["off", "on_tap", "auto"].includes(String(body.zh_speech_mode))) {
+      throw new ApiError(422, `Unknown zh_speech_mode '${body.zh_speech_mode}'.`);
     }
 
     if (body.unlock_today && typeof body.unlock_today === "object") {
@@ -1299,10 +1695,48 @@ export class OfflineApiClient {
       await this.storage.put("parent_settings", { key: ledgerKey, value: nextLedger });
     }
 
+    const updates = {};
     for (const [k, v] of Object.entries(body)) {
       if (v === undefined || v === null) continue;
       if (!ALLOWED_PARENT_SETTINGS_KEYS.has(k)) continue;
       if (k === "vision_enabled") continue;
+      if (k === "ui_language" || k === "show_zhuyin" || k === "voice_locale" || k === "zh_speech_mode") {
+        continue;
+      }
+      updates[k] = v;
+    }
+
+    if (hasUiLang) {
+      const validLang = String(body.ui_language);
+      updates.ui_language = validLang;
+      if (!hasZhuyin) {
+        updates.show_zhuyin = legacyZhuyinFromLanguage(validLang, manifest);
+      }
+    }
+    if (hasZhuyin) {
+      const boolZhuyin = Boolean(body.show_zhuyin);
+      updates.show_zhuyin = boolZhuyin;
+      if (!hasUiLang) {
+        updates.ui_language = languageFromLegacyZhuyin(boolZhuyin, manifest);
+      }
+    }
+
+    if (hasVoice) {
+      const validVoice = String(body.voice_locale);
+      updates.voice_locale = validVoice;
+      if (!hasSpeech) {
+        updates.zh_speech_mode = legacySpeechFromVoice(validVoice, manifest);
+      }
+    }
+    if (hasSpeech) {
+      const validSpeech = String(body.zh_speech_mode);
+      updates.zh_speech_mode = validSpeech;
+      if (!hasVoice) {
+        updates.voice_locale = voiceFromLegacySpeech(validSpeech, manifest);
+      }
+    }
+
+    for (const [k, v] of Object.entries(updates)) {
       await this.storage.put("parent_settings", { key: k, value: v });
     }
 
@@ -1319,13 +1753,22 @@ export class OfflineApiClient {
         ? chapterDefs.map((c) => Number(c.chapter_index))
         : Object.keys(DEFAULT_CHAPTER_TITLES).map(Number);
     const chapterTitles = new Map();
+    const chapterTitlesEn = new Map();
+    const chapterI18n = new Map();
     if (chapterDefs.length > 0) {
       for (const c of chapterDefs) {
-        chapterTitles.set(Number(c.chapter_index), String(c.title_zh || `第 ${c.chapter_index} 章`));
+        const cidx = Number(c.chapter_index);
+        chapterTitles.set(cidx, String(c.title_zh || `第 ${cidx} 章`));
+        chapterTitlesEn.set(cidx, c.title_en || DEFAULT_CHAPTER_TITLES_EN[cidx] || null);
+        if (c.i18n && typeof c.i18n === "object") {
+          chapterI18n.set(cidx, c.i18n);
+        }
       }
     } else {
       for (const [idx, title] of Object.entries(DEFAULT_CHAPTER_TITLES)) {
-        chapterTitles.set(Number(idx), title);
+        const cidx = Number(idx);
+        chapterTitles.set(cidx, title);
+        chapterTitlesEn.set(cidx, DEFAULT_CHAPTER_TITLES_EN[cidx] || null);
       }
     }
 
@@ -1373,10 +1816,12 @@ export class OfflineApiClient {
         stage_id: sid,
         order: Number(stage.order || 0),
         title_zh: String(stage.title_zh || sid),
+        title_en: stage.title_en ?? null,
         status,
         stars: Math.max(0, Math.min(3, stars)),
         independent_rate: Math.max(0.0, Math.min(1.0, Number(independentRate.toFixed(4)))),
         stage_track: stage.stage_track || "core",
+        i18n: stage.i18n ?? null,
       });
     }
 
@@ -1393,12 +1838,14 @@ export class OfflineApiClient {
       return {
         chapter_index: chIdx,
         title_zh: chapterTitles.get(chIdx) || `第 ${chIdx} 章`,
+        title_en: chapterTitlesEn.get(chIdx) ?? null,
         stages_total: total,
         stages_cleared: cleared,
         stars_earned: starsEarned,
         stars_max: starsMax,
         mean_independent_rate: meanRate,
         stages: chStages,
+        i18n: chapterI18n.get(chIdx) ?? null,
       };
     });
   }
@@ -1514,6 +1961,7 @@ export class OfflineApiClient {
     }
 
     const demoRelaxed = await this._isDemoRelaxedQuota();
+    const localeManifest = await this._getLocaleManifest();
     const twins = [];
     for (const prof of activeProfiles) {
       const pid = String(prof.profile_id);
@@ -1538,7 +1986,12 @@ export class OfflineApiClient {
       };
 
       const avatarRec = await this.storage.get("avatars", pid);
-      const { show_zhuyin_override, zh_speech_mode_override } = decodeProfileOverrides(prof);
+      const {
+        ui_language_override,
+        voice_locale_override,
+        show_zhuyin_override,
+        zh_speech_mode_override,
+      } = decodeProfileOverrides(prof, localeManifest);
       const chapterProgress = await this._computeChapterProgress(pid);
       const dailyMissionsSummary = await buildParentMissionSummary(
         this.storage,
@@ -1556,6 +2009,8 @@ export class OfflineApiClient {
         sort_order: Number(prof.sort_order ?? 0),
         show_zhuyin_override,
         zh_speech_mode_override,
+        ui_language_override,
+        voice_locale_override,
         lock1_first_attempt_rate: telDiag.lock1_first_attempt_rate,
         lock2_mean_sec: telDiag.lock2_mean_sec,
         lock2_median_sec: telDiag.lock2_median_sec,
@@ -1608,7 +2063,7 @@ export class OfflineApiClient {
     const zhFiles = audioManifest.zh_files || {};
 
     const archivedProfiles = archivedRows.map((r) => {
-      const ovr = decodeProfileOverrides(r);
+      const ovr = decodeProfileOverrides(r, localeManifest);
       return {
         profile_id: String(r.profile_id),
         display_name: String(r.display_name),
@@ -1618,6 +2073,8 @@ export class OfflineApiClient {
         sort_order: Number(r.sort_order ?? 0),
         show_zhuyin_override: ovr.show_zhuyin_override,
         zh_speech_mode_override: ovr.zh_speech_mode_override,
+        ui_language_override: ovr.ui_language_override,
+        voice_locale_override: ovr.voice_locale_override,
       };
     });
 
@@ -1640,6 +2097,7 @@ export class OfflineApiClient {
       },
       available_partners: normalizeCharactersMap(worldManifest.characters),
       archived_profiles: archivedProfiles,
+      rewards_copy: loadRewardsCopy(this.packStore),
     };
   }
 
@@ -1659,6 +2117,79 @@ export class OfflineApiClient {
       throw new ApiError(422, `Unknown partner_id '${partnerId}'.`);
     }
 
+    const manifest = await this._getLocaleManifest();
+    const langMap = getLanguageRegistry(manifest);
+    const voiceMap = getVoiceRegistry(manifest);
+
+    const hasUiLang =
+      Object.prototype.hasOwnProperty.call(req, "ui_language_override") &&
+      req.ui_language_override !== null &&
+      req.ui_language_override !== undefined;
+    const hasZhuyin =
+      Object.prototype.hasOwnProperty.call(req, "show_zhuyin_override") &&
+      req.show_zhuyin_override !== null &&
+      req.show_zhuyin_override !== undefined;
+    const hasVoice =
+      Object.prototype.hasOwnProperty.call(req, "voice_locale_override") &&
+      req.voice_locale_override !== null &&
+      req.voice_locale_override !== undefined;
+    const hasSpeech =
+      Object.prototype.hasOwnProperty.call(req, "zh_speech_mode_override") &&
+      req.zh_speech_mode_override !== null &&
+      req.zh_speech_mode_override !== undefined;
+
+    if (hasUiLang && req.ui_language_override !== "inherit" && !langMap.has(String(req.ui_language_override))) {
+      throw new ApiError(422, `Unknown ui_language '${req.ui_language_override}'.`);
+    }
+    if (hasVoice && req.voice_locale_override !== "inherit" && !voiceMap.has(String(req.voice_locale_override))) {
+      throw new ApiError(422, `Unknown voice_locale '${req.voice_locale_override}'.`);
+    }
+
+    let uiLangOvr = "inherit";
+    let showZhuyinOvr = "inherit";
+    const explicitNonInheritZhuyin = hasZhuyin && req.show_zhuyin_override !== "inherit";
+    if (hasUiLang && (!explicitNonInheritZhuyin || req.ui_language_override !== "inherit")) {
+      uiLangOvr = String(req.ui_language_override);
+      if (explicitNonInheritZhuyin) {
+        showZhuyinOvr = String(req.show_zhuyin_override);
+      } else {
+        showZhuyinOvr =
+          uiLangOvr === "inherit"
+            ? "inherit"
+            : legacyZhuyinFromLanguage(uiLangOvr, manifest)
+              ? "on"
+              : "off";
+      }
+    } else if (hasZhuyin && ["inherit", "on", "off"].includes(req.show_zhuyin_override)) {
+      showZhuyinOvr = String(req.show_zhuyin_override);
+      uiLangOvr =
+        showZhuyinOvr === "inherit"
+          ? "inherit"
+          : languageFromLegacyZhuyin(showZhuyinOvr === "on", manifest);
+    }
+
+    let voiceOvr = "inherit";
+    let zhSpeechOvr = "inherit";
+    const explicitNonInheritSpeech =
+      hasSpeech && ["off", "on_tap", "auto"].includes(req.zh_speech_mode_override);
+    if (hasVoice && (!explicitNonInheritSpeech || req.voice_locale_override !== "inherit")) {
+      voiceOvr = String(req.voice_locale_override);
+      if (explicitNonInheritSpeech) {
+        zhSpeechOvr = String(req.zh_speech_mode_override);
+      } else {
+        zhSpeechOvr =
+          voiceOvr === "inherit"
+            ? "inherit"
+            : legacySpeechFromVoice(voiceOvr, manifest);
+      }
+    } else if (hasSpeech && ["inherit", "off", "on_tap", "auto"].includes(req.zh_speech_mode_override)) {
+      zhSpeechOvr = String(req.zh_speech_mode_override);
+      voiceOvr =
+        zhSpeechOvr === "inherit"
+          ? "inherit"
+          : voiceFromLegacySpeech(zhSpeechOvr, manifest);
+    }
+
     const allProfiles = await this.storage.getAll("profiles");
     let profileId = req.profile_id ? String(req.profile_id).trim() : "";
     if (profileId) {
@@ -1676,14 +2207,6 @@ export class OfflineApiClient {
       -1
     );
     const now = this._now();
-    const showZhuyinOvr = ["inherit", "on", "off"].includes(req.show_zhuyin_override)
-      ? req.show_zhuyin_override
-      : "inherit";
-    const zhSpeechOvr = ["inherit", "off", "on_tap", "auto"].includes(
-      req.zh_speech_mode_override
-    )
-      ? req.zh_speech_mode_override
-      : "inherit";
 
     const record = {
       profile_id: profileId,
@@ -1699,6 +2222,10 @@ export class OfflineApiClient {
       sort_order: maxSort + 1,
       show_zhuyin_override: showZhuyinOvr,
       zh_speech_mode_override: zhSpeechOvr,
+      ui_language_override: uiLangOvr,
+      voice_locale_override: voiceOvr,
+      ui_language: uiLangOvr === "inherit" ? null : uiLangOvr,
+      voice_locale: voiceOvr === "inherit" ? null : voiceOvr,
       created_at: now,
     };
     await this.storage.put("profiles", record);
@@ -1712,6 +2239,8 @@ export class OfflineApiClient {
       sort_order: record.sort_order,
       show_zhuyin_override: showZhuyinOvr,
       zh_speech_mode_override: zhSpeechOvr,
+      ui_language_override: uiLangOvr,
+      voice_locale_override: voiceOvr,
     };
   }
 
@@ -1742,6 +2271,34 @@ export class OfflineApiClient {
       }
     }
 
+    const manifest = await this._getLocaleManifest();
+    const langMap = getLanguageRegistry(manifest);
+    const voiceMap = getVoiceRegistry(manifest);
+
+    const hasUiLang =
+      Object.prototype.hasOwnProperty.call(req, "ui_language_override") &&
+      req.ui_language_override !== null &&
+      req.ui_language_override !== undefined;
+    const hasZhuyin =
+      Object.prototype.hasOwnProperty.call(req, "show_zhuyin_override") &&
+      req.show_zhuyin_override !== null &&
+      req.show_zhuyin_override !== undefined;
+    const hasVoice =
+      Object.prototype.hasOwnProperty.call(req, "voice_locale_override") &&
+      req.voice_locale_override !== null &&
+      req.voice_locale_override !== undefined;
+    const hasSpeech =
+      Object.prototype.hasOwnProperty.call(req, "zh_speech_mode_override") &&
+      req.zh_speech_mode_override !== null &&
+      req.zh_speech_mode_override !== undefined;
+
+    if (hasUiLang && req.ui_language_override !== "inherit" && !langMap.has(String(req.ui_language_override))) {
+      throw new ApiError(422, `Unknown ui_language '${req.ui_language_override}'.`);
+    }
+    if (hasVoice && req.voice_locale_override !== "inherit" && !voiceMap.has(String(req.voice_locale_override))) {
+      throw new ApiError(422, `Unknown voice_locale '${req.voice_locale_override}'.`);
+    }
+
     let isActive = existing.is_active !== 0 && existing.is_active !== false;
     if (req.is_active === false && isActive) {
       const activeRows = await this.storage.getAllByIndex("profiles", "by_active", 1);
@@ -1758,15 +2315,51 @@ export class OfflineApiClient {
       isActive = true;
     }
 
-    const prevOvr = decodeProfileOverrides(existing);
-    const showZhuyinOvr = ["inherit", "on", "off"].includes(req.show_zhuyin_override)
-      ? req.show_zhuyin_override
-      : prevOvr.show_zhuyin_override;
-    const zhSpeechOvr = ["inherit", "off", "on_tap", "auto"].includes(
-      req.zh_speech_mode_override
-    )
-      ? req.zh_speech_mode_override
-      : prevOvr.zh_speech_mode_override;
+    const prevOvr = decodeProfileOverrides(existing, manifest);
+    let uiLangOvr = prevOvr.ui_language_override;
+    let showZhuyinOvr = prevOvr.show_zhuyin_override;
+    const explicitNonInheritZhuyin = hasZhuyin && req.show_zhuyin_override !== "inherit";
+    if (hasUiLang && (!explicitNonInheritZhuyin || req.ui_language_override !== "inherit")) {
+      uiLangOvr = String(req.ui_language_override);
+      if (explicitNonInheritZhuyin) {
+        showZhuyinOvr = String(req.show_zhuyin_override);
+      } else {
+        showZhuyinOvr =
+          uiLangOvr === "inherit"
+            ? "inherit"
+            : legacyZhuyinFromLanguage(uiLangOvr, manifest)
+              ? "on"
+              : "off";
+      }
+    } else if (hasZhuyin && ["inherit", "on", "off"].includes(req.show_zhuyin_override)) {
+      showZhuyinOvr = String(req.show_zhuyin_override);
+      uiLangOvr =
+        showZhuyinOvr === "inherit"
+          ? "inherit"
+          : languageFromLegacyZhuyin(showZhuyinOvr === "on", manifest);
+    }
+
+    let voiceOvr = prevOvr.voice_locale_override;
+    let zhSpeechOvr = prevOvr.zh_speech_mode_override;
+    const explicitNonInheritSpeech =
+      hasSpeech && ["off", "on_tap", "auto"].includes(req.zh_speech_mode_override);
+    if (hasVoice && (!explicitNonInheritSpeech || req.voice_locale_override !== "inherit")) {
+      voiceOvr = String(req.voice_locale_override);
+      if (explicitNonInheritSpeech) {
+        zhSpeechOvr = String(req.zh_speech_mode_override);
+      } else {
+        zhSpeechOvr =
+          voiceOvr === "inherit"
+            ? "inherit"
+            : legacySpeechFromVoice(voiceOvr, manifest);
+      }
+    } else if (hasSpeech && ["inherit", "off", "on_tap", "auto"].includes(req.zh_speech_mode_override)) {
+      zhSpeechOvr = String(req.zh_speech_mode_override);
+      voiceOvr =
+        zhSpeechOvr === "inherit"
+          ? "inherit"
+          : voiceFromLegacySpeech(zhSpeechOvr, manifest);
+    }
 
     const updated = {
       ...existing,
@@ -1784,6 +2377,13 @@ export class OfflineApiClient {
           : Number(existing.sort_order ?? 0),
       show_zhuyin_override: showZhuyinOvr,
       zh_speech_mode_override: zhSpeechOvr,
+      ui_language_override: uiLangOvr,
+      voice_locale_override: voiceOvr,
+      ui_language: uiLangOvr === "inherit" ? null : uiLangOvr,
+      voice_locale: voiceOvr === "inherit" ? null : voiceOvr,
+      show_zhuyin:
+        showZhuyinOvr === "inherit" ? null : showZhuyinOvr === "on",
+      zh_speech_mode: zhSpeechOvr === "inherit" ? null : zhSpeechOvr,
     };
     await this.storage.put("profiles", updated);
 
@@ -1796,6 +2396,8 @@ export class OfflineApiClient {
       sort_order: updated.sort_order,
       show_zhuyin_override: showZhuyinOvr,
       zh_speech_mode_override: zhSpeechOvr,
+      ui_language_override: uiLangOvr,
+      voice_locale_override: voiceOvr,
     };
   }
 
@@ -1914,16 +2516,35 @@ export class OfflineApiClient {
     };
   }
 
-  getExportUrl(format = "json") {
-    return `#export-${String(format || "json")}`;
+  getExportUrl(format = "json", lang = null) {
+    const suffix = lang ? `&lang=${encodeURIComponent(String(lang))}` : "";
+    return `#export-${String(format || "json")}${suffix}`;
   }
 
   // ---- Offline-Only Methods ----
-  async exportReportData(format = "json") {
+  async exportReportData(format = "json", lang = null) {
     await this.ensureReady();
     this._requireParentAuth();
     const now = this._now();
     const fmt = format === "csv" ? "csv" : "json";
+
+    const curriculum = this.packStore.getCurriculumGraph() || { stages: [] };
+    const stageTitlesMap = new Map();
+    const stageTitlesEnMap = new Map();
+    for (const stg of curriculum.stages || []) {
+      if (stg && stg.stage_id) {
+        if (stg.title_zh) stageTitlesMap.set(String(stg.stage_id), String(stg.title_zh));
+        if (stg.title_en) stageTitlesEnMap.set(String(stg.stage_id), String(stg.title_en));
+      }
+    }
+
+    const localeManifest = await this._getLocaleManifest();
+    const langMap = getLanguageRegistry(localeManifest);
+    const settingsMap = await this._getSettingsMap();
+    const globalPrefs = resolveGlobalDisplayPrefs(settingsMap, localeManifest);
+    const activeLang = lang ? String(lang) : globalPrefs.ui_language || "";
+    const langMeta = langMap.get(activeLang);
+    const preferEn = Boolean(langMeta && langMeta.hide_zh_hints);
 
     const rawProfiles = await this.storage.getAll("profiles");
     rawProfiles.sort((a, b) => String(a.profile_id).localeCompare(String(b.profile_id)));
@@ -1938,15 +2559,34 @@ export class OfflineApiClient {
     }));
 
     const stageProgress = (await this.storage.getAll("stage_progress"))
-      .map((r) => ({
-        profile_id: String(r.profile_id),
-        stage_id: String(r.stage_id),
-        status: String(r.status),
-        stars: Number(r.stars || 0),
-        independent_rate: Number(r.independent_rate || 0),
-        cleared_at: r.cleared_at ?? null,
-        updated_at: Number(r.updated_at || 0),
-      }))
+      .map((r) => {
+        const sid = String(r.stage_id);
+        const tZh = stageTitlesMap.get(sid) ?? null;
+        const tEn = stageTitlesEnMap.get(sid) ?? null;
+        let resolvedTitle = null;
+        if (tZh !== null || tEn !== null) {
+          if (preferEn) {
+            resolvedTitle = tEn || tZh || sid;
+          } else if (activeLang && tZh && tEn) {
+            resolvedTitle = `${tZh} (${tEn})`;
+          } else {
+            resolvedTitle = tZh || tEn || sid;
+          }
+        }
+        const entry = {
+          profile_id: String(r.profile_id),
+          stage_id: sid,
+          status: String(r.status),
+          stars: Number(r.stars || 0),
+          independent_rate: Number(r.independent_rate || 0),
+          cleared_at: r.cleared_at ?? null,
+          updated_at: Number(r.updated_at || 0),
+        };
+        if (tZh !== null) entry.title_zh = tZh;
+        if (tEn !== null) entry.title_en = tEn;
+        if (resolvedTitle !== null) entry.stage_title = resolvedTitle;
+        return entry;
+      })
       .sort((a, b) =>
         `${a.profile_id}:${a.stage_id}`.localeCompare(`${b.profile_id}:${b.stage_id}`)
       );
@@ -2020,7 +2660,7 @@ export class OfflineApiClient {
             sp.status,
             sp.stars,
             sp.independent_rate,
-            "",
+            sp.stage_title || "",
           ]
             .map(csvCell)
             .join(",")
@@ -2072,6 +2712,9 @@ export class OfflineApiClient {
       parent_settings: safeSettings,
       telemetry_events: telRows,
     };
+    if (activeLang) {
+      report.locale = activeLang;
+    }
     return {
       filename: "meow_quest_report.json",
       mimeType: "application/json;charset=utf-8",
@@ -2125,6 +2768,7 @@ export class OfflineApiClient {
     const starter = {
       profile_id: "starter_1",
       display_name: "冒險小隊長",
+      display_name_en: "Adventure Captain",
       theme_color: "#FF8C42",
       partner_id: partnerId,
       avatar_style: "default_partner",
@@ -2136,6 +2780,8 @@ export class OfflineApiClient {
       sort_order: 0,
       show_zhuyin_override: "inherit",
       zh_speech_mode_override: "inherit",
+      ui_language_override: "inherit",
+      voice_locale_override: "inherit",
       created_at: now,
     };
     await this.storage.put("profiles", starter);

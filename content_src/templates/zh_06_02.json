@@ -27,12 +27,19 @@
           "貓放星星的左邊",
           "狗放星星的右邊"
         ],
+        "story_lines_en": [
+          "Kitty goes to the left of Star",
+          "Puppy goes right of Star"
+        ],
         "question_zh": "把兩隻動物擺好！",
         "question_ivs": "把兩隻動物擺好！",
+        "question_en": "Place both animals!",
         "scene_item_id": null,
         "clue_label_zh": "先看星星位置，分清左與右",
+        "clue_label_en": "Find Star first, then tell left from right",
         "evidence_zh": "左邊是貓右邊是狗",
         "evidence_ivs": "左邊是貓右邊是狗",
+        "evidence_en": "Kitty on the left, Puppy on the right",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -72,6 +79,7 @@
             "block_id": "st",
             "label_zh": "星星",
             "label_ivs": "星星",
+            "label_en": "Star",
             "row": 0,
             "col": 1,
             "icon_item_id": "star",
@@ -83,6 +91,7 @@
             "block_id": "cat",
             "label_zh": "小貓",
             "label_ivs": "小貓",
+            "label_en": "Kitty",
             "icon_item_id": "cat",
             "color": null
           },
@@ -90,6 +99,7 @@
             "block_id": "dog",
             "label_zh": "小狗",
             "label_ivs": "小狗",
+            "label_en": "Puppy",
             "icon_item_id": "dog",
             "color": null
           }
@@ -132,12 +142,19 @@
           "鳥飛公園的上面",
           "魚在公園的右邊"
         ],
+        "story_lines_en": [
+          "Bird flies above Park",
+          "Fish is to the right of Park"
+        ],
         "question_zh": "擺好小鳥和小魚！",
         "question_ivs": "擺好小鳥和小魚！",
+        "question_en": "Place Bird and Fish!",
         "scene_item_id": null,
         "clue_label_zh": "一個看上面，一個看右邊",
+        "clue_label_en": "Check one above and one to the right",
         "evidence_zh": "鳥在上方魚在右邊",
         "evidence_ivs": "鳥在上方魚在右邊",
+        "evidence_en": "Bird above, Fish on the right",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -177,6 +194,7 @@
             "block_id": "pk",
             "label_zh": "公園",
             "label_ivs": "公園",
+            "label_en": "Park",
             "row": 1,
             "col": 1,
             "icon_item_id": "park",
@@ -188,6 +206,7 @@
             "block_id": "bd",
             "label_zh": "小鳥",
             "label_ivs": "小鳥",
+            "label_en": "Bird",
             "icon_item_id": "bird",
             "color": null
           },
@@ -195,6 +214,7 @@
             "block_id": "fs",
             "label_zh": "小魚",
             "label_ivs": "小魚",
+            "label_en": "Fish",
             "icon_item_id": "fish",
             "color": null
           }
@@ -237,12 +257,19 @@
           "牛奶放桌子左邊",
           "麵包放桌子下面"
         ],
+        "story_lines_en": [
+          "Milk goes to the left of Table",
+          "Bread goes below Table"
+        ],
         "question_zh": "擺好這兩份早餐！",
         "question_ivs": "擺好這兩份早餐！",
+        "question_en": "Place these two breakfast items!",
         "scene_item_id": null,
         "clue_label_zh": "照兩句位置分別放好",
+        "clue_label_en": "Follow both clues to place each block",
         "evidence_zh": "左邊牛奶下方麵包",
         "evidence_ivs": "左邊牛奶下方麵包",
+        "evidence_en": "Milk on the left, Bread below",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -282,6 +309,7 @@
             "block_id": "ch",
             "label_zh": "桌子",
             "label_ivs": "桌子",
+            "label_en": "Table",
             "row": 0,
             "col": 1,
             "icon_item_id": "chair",
@@ -293,6 +321,7 @@
             "block_id": "mk",
             "label_zh": "牛奶",
             "label_ivs": "牛奶",
+            "label_en": "Milk",
             "icon_item_id": "milk",
             "color": null
           },
@@ -300,6 +329,7 @@
             "block_id": "br",
             "label_zh": "麵包",
             "label_ivs": "麵包",
+            "label_en": "Bread",
             "icon_item_id": "bread",
             "color": null
           }
@@ -342,12 +372,19 @@
           "太陽在屋頂上面",
           "青蛙在屋頂下面"
         ],
+        "story_lines_en": [
+          "Sun shines above Little House",
+          "Frog sits below Little House"
+        ],
         "question_zh": "兩塊積木放哪格？",
         "question_ivs": "兩塊積木放哪格？",
+        "question_en": "Where do the two blocks go?",
         "scene_item_id": null,
         "clue_label_zh": "太陽在天上，青蛙在地上",
+        "clue_label_en": "Sun goes in the sky; Frog goes below",
         "evidence_zh": "上方太陽下方青蛙",
         "evidence_ivs": "上方太陽下方青蛙",
+        "evidence_en": "Sun above, Frog below",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -387,6 +424,7 @@
             "block_id": "sch",
             "label_zh": "小屋",
             "label_ivs": "小屋",
+            "label_en": "Little House",
             "row": 1,
             "col": 1,
             "icon_item_id": "school",
@@ -398,6 +436,7 @@
             "block_id": "sn",
             "label_zh": "太陽",
             "label_ivs": "太陽",
+            "label_en": "Sun",
             "icon_item_id": "sun",
             "color": null
           },
@@ -405,6 +444,7 @@
             "block_id": "fr",
             "label_zh": "青蛙",
             "label_ivs": "青蛙",
+            "label_en": "Frog",
             "icon_item_id": "frog",
             "color": null
           }
@@ -447,12 +487,19 @@
           "鉛筆放書包右邊",
           "書本放書包上面"
         ],
+        "story_lines_en": [
+          "Pencil goes right of Schoolbag",
+          "Book goes above Schoolbag"
+        ],
         "question_zh": "整理好兩樣文具！",
         "question_ivs": "整理好兩樣文具！",
+        "question_en": "Arrange the two school items!",
         "scene_item_id": null,
         "clue_label_zh": "別把鉛筆和書本放反囉",
+        "clue_label_en": "Don't swap the pencil and the book",
         "evidence_zh": "右邊鉛筆上方書本",
         "evidence_ivs": "右邊鉛筆上方書本",
+        "evidence_en": "Pencil on the right, Book above",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -492,6 +539,7 @@
             "block_id": "bg",
             "label_zh": "書包",
             "label_ivs": "書包",
+            "label_en": "Schoolbag",
             "row": 1,
             "col": 1,
             "icon_item_id": "bag",
@@ -503,6 +551,7 @@
             "block_id": "pn",
             "label_zh": "鉛筆",
             "label_ivs": "鉛筆",
+            "label_en": "Pencil",
             "icon_item_id": "pencil",
             "color": null
           },
@@ -510,6 +559,7 @@
             "block_id": "bk",
             "label_zh": "書本",
             "label_ivs": "書本",
+            "label_en": "Book",
             "icon_item_id": "book",
             "color": null
           }
@@ -552,12 +602,19 @@
           "小船放橋的右邊",
           "鴨子放橋的左邊"
         ],
+        "story_lines_en": [
+          "Boat goes to the right of Bridge",
+          "Duck goes to the left of Bridge"
+        ],
         "question_zh": "把船和鴨子擺好！",
         "question_ivs": "把船和鴨子擺好！",
+        "question_en": "Place the boat and duck!",
         "scene_item_id": null,
         "clue_label_zh": "留意左邊和右邊不能搞錯",
+        "clue_label_en": "Be careful not to mix up left and right",
         "evidence_zh": "左邊鴨子右邊小船",
         "evidence_ivs": "左邊鴨子右邊小船",
+        "evidence_en": "Duck on the left, Boat on the right",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -597,6 +654,7 @@
             "block_id": "br",
             "label_zh": "小橋",
             "label_ivs": "小橋",
+            "label_en": "Bridge",
             "row": 1,
             "col": 1,
             "icon_item_id": "bridge",
@@ -608,6 +666,7 @@
             "block_id": "bt",
             "label_zh": "小船",
             "label_ivs": "小船",
+            "label_en": "Boat",
             "icon_item_id": "boat",
             "color": null
           },
@@ -615,6 +674,7 @@
             "block_id": "dk",
             "label_zh": "鴨子",
             "label_ivs": "鴨子",
+            "label_en": "Duck",
             "icon_item_id": "duck",
             "color": null
           }

@@ -10,6 +10,7 @@
  */
 
 import { worldAssetUrl } from "../asset_urls.js";
+import { t } from "../i18n.js";
 
 function esc(str) {
   return String(str ?? "")
@@ -56,6 +57,12 @@ export const SYMBOL_ZH = Object.freeze({
   yarn: "毛線球",
 });
 
+function symbolLabel(sym) {
+  const key = `encounter.rule_puzzle.grid.symbols.${sym}`;
+  const translated = t(key);
+  return translated !== key ? translated : SYMBOL_ZH[sym] || String(sym || "");
+}
+
 function computeZones(gridSize, subgridShape) {
   const hasSubgrid = Array.isArray(subgridShape) && subgridShape.length === 2;
   if (hasSubgrid && Number(subgridShape[0]) > 0 && Number(subgridShape[1]) > 0) {
@@ -67,7 +74,7 @@ function computeZones(gridSize, subgridShape) {
       for (let c0 = 0; c0 < gridSize; c0 += bw) {
         zones.push({
           id: `z_${r0}_${c0}`,
-          label: `第 ${idx} 區`,
+          label: t("encounter.rule_puzzle.grid.zone_labels.zone_num", { num: idx }),
           r0,
           r1: Math.min(gridSize, r0 + bh),
           c0,
@@ -80,10 +87,10 @@ function computeZones(gridSize, subgridShape) {
   }
   const mid = Math.ceil(gridSize / 2);
   return [
-    { id: "z_0_0", label: "左上區", r0: 0, r1: mid, c0: 0, c1: mid },
-    { id: "z_0_1", label: "右上區", r0: 0, r1: mid, c0: mid, c1: gridSize },
-    { id: "z_1_0", label: "左下區", r0: mid, r1: gridSize, c0: 0, c1: mid },
-    { id: "z_1_1", label: "右下區", r0: mid, r1: gridSize, c0: mid, c1: gridSize },
+    { id: "z_0_0", label: t("encounter.rule_puzzle.grid.zone_labels.tl"), r0: 0, r1: mid, c0: 0, c1: mid },
+    { id: "z_0_1", label: t("encounter.rule_puzzle.grid.zone_labels.tr"), r0: 0, r1: mid, c0: mid, c1: gridSize },
+    { id: "z_1_0", label: t("encounter.rule_puzzle.grid.zone_labels.bl"), r0: mid, r1: gridSize, c0: 0, c1: mid },
+    { id: "z_1_1", label: t("encounter.rule_puzzle.grid.zone_labels.br"), r0: mid, r1: gridSize, c0: mid, c1: gridSize },
   ];
 }
 
@@ -205,26 +212,35 @@ export function renderGridBoardSvg(
         />
       `;
     } else if (sym) {
+      const symLbl = symbolLabel(sym);
       innerHtml = `
         <img
           src="${esc(itemUrl(sym, worldSha8))}"
-          alt="${esc(SYMBOL_ZH[sym] || sym)}"
+          alt="${esc(symLbl)}"
           width="40"
           height="40"
         />
-        ${isGiven ? `<span class="mq-grid-lock-pin" title="固定線索">鎖</span>` : ""}
+        ${isGiven ? `<span class="mq-grid-lock-pin" title="${esc(t("encounter.rule_puzzle.grid.locked_pin"))}">${esc(t("encounter.rule_puzzle.grid.locked_pin"))}</span>` : ""}
       `;
     } else if (isHint && hintSpec?.symbol) {
       innerHtml = `
         <img
           src="${esc(itemUrl(hintSpec.symbol, worldSha8))}"
-          alt="提示"
+          alt="${esc(t("encounter.rule_puzzle.tools.hint"))}"
           width="34"
           height="34"
           style="opacity:0.42;"
         />
       `;
     }
+
+    const cellAria = isBlocked
+      ? t("encounter.rule_puzzle.grid.blocked_cell_aria")
+      : isGiven
+      ? t("encounter.rule_puzzle.grid.locked_cell_aria", { symbol: symbolLabel(sym) })
+      : sym
+      ? symbolLabel(sym)
+      : t("encounter.rule_puzzle.grid.empty_cell_aria");
 
     return `
       <button
@@ -240,7 +256,7 @@ export function renderGridBoardSvg(
         data-dead-end="${isDeadEnd ? "true" : "false"}"
         data-hint="${isHint ? "true" : "false"}"
         data-testid="grid-cell-${r}-${c}"
-        aria-label="第 ${r + 1} 橫行第 ${c + 1} 格${isBlocked ? "（石頭障礙）" : isGiven ? "（固定線索）" : sym ? `（${SYMBOL_ZH[sym] || sym}）` : "（空格）"}"
+        aria-label="R${r + 1}C${c + 1} (${esc(cellAria)})"
         ${disabled ? "disabled" : ""}
       >
         ${innerHtml}
@@ -273,7 +289,7 @@ export function renderGridBoardSvg(
                 ${disabled ? "disabled" : ""}
               >
                 <span class="mq-zone-title">${esc(z.label)}</span>
-                <span class="mq-zone-meta">剩 ${emptyCount} / ${totalPlayable} 格</span>
+                <span class="mq-zone-meta">${esc(t("encounter.rule_puzzle.grid.remaining_cells", { count: emptyCount }))} (${emptyCount}/${totalPlayable})</span>
               </button>
             `;
           })
@@ -308,9 +324,9 @@ export function renderGridBoardSvg(
             data-testid="grid-zone-back"
             ${disabled ? "disabled" : ""}
           >
-            查看全盤
+            ${esc(t("encounter.rule_puzzle.grid.view_full_board"))}
           </button>
-          <span class="mq-pill">${esc(activeZone.label)}（${activeZone.r0 + 1}–${activeZone.r1} 橫行）</span>
+          <span class="mq-pill">${esc(activeZone.label)} (${activeZone.r0 + 1}–${activeZone.r1})</span>
           <div class="mq-grid-mini-locator" style="--grid-n:${gridSize};" aria-hidden="true" data-testid="grid-mini-locator">
             ${miniCells.join("")}
           </div>
@@ -343,10 +359,11 @@ export function renderGridBoardSvg(
   const badgeDeadEndActive = boardSolvable === false;
 
   const paletteHtml = `
-    <div class="mq-grid-palette" role="group" aria-label="圖示選擇盤" data-testid="grid-palette">
+    <div class="mq-grid-palette" role="group" aria-label="${esc(t("encounter.rule_puzzle.grid.palette_label"))}" data-testid="grid-palette">
       ${symbolSet
         .map((sym) => {
           const active = selectedSymbol === sym;
+          const symLbl = symbolLabel(sym);
           return `
             <button
               type="button"
@@ -357,8 +374,8 @@ export function renderGridBoardSvg(
               aria-pressed="${active ? "true" : "false"}"
               ${disabled ? "disabled" : ""}
             >
-              <img src="${esc(itemUrl(sym, worldSha8))}" alt="${esc(SYMBOL_ZH[sym] || sym)}" width="34" height="34" />
-              <span style="font-size:0.85rem;">${esc(SYMBOL_ZH[sym] || sym)}</span>
+              <img src="${esc(itemUrl(sym, worldSha8))}" alt="${esc(symLbl)}" width="34" height="34" />
+              <span style="font-size:0.85rem;">${esc(symLbl)}</span>
             </button>
           `;
         })
@@ -373,7 +390,7 @@ export function renderGridBoardSvg(
         ${disabled ? "disabled" : ""}
       >
         <span style="font-size:1.1rem;">✕</span>
-        <span style="font-size:0.85rem;">清除</span>
+        <span style="font-size:0.85rem;">${esc(t("encounter.rule_puzzle.grid.palette_clear"))}</span>
       </button>
     </div>
   `;
@@ -381,16 +398,16 @@ export function renderGridBoardSvg(
   containerEl.innerHTML = `
     <div class="mq-grid-wrap ${useSplitLayout ? "is-split" : ""}" data-testid="rule-grid-board" data-focus-mode="${useZoneZoom ? "zone_zoom" : "none"}">
       <div class="mq-rule-badges" data-testid="grid-rule-badges">
-        <span class="mq-rule-badge" data-badge-id="badge_row_dup" data-active="${badgeRowsActive ? "true" : "false"}">橫行不重複</span>
-        <span class="mq-rule-badge" data-badge-id="badge_col_dup" data-active="${badgeColsActive ? "true" : "false"}">直行不重複</span>
+        <span class="mq-rule-badge" data-badge-id="badge_row_dup" data-active="${badgeRowsActive ? "true" : "false"}">${esc(t("encounter.rule_puzzle.grid.rule_row_dup"))}</span>
+        <span class="mq-rule-badge" data-badge-id="badge_col_dup" data-active="${badgeColsActive ? "true" : "false"}">${esc(t("encounter.rule_puzzle.grid.rule_col_dup"))}</span>
         ${
           hasSubgrid
-            ? `<span class="mq-rule-badge" data-badge-id="badge_box_dup" data-active="${badgeBoxActive ? "true" : "false"}">小宮格不重複</span>`
+            ? `<span class="mq-rule-badge" data-badge-id="badge_box_dup" data-active="${badgeBoxActive ? "true" : "false"}">${esc(t("encounter.rule_puzzle.grid.rule_box_dup"))}</span>`
             : ""
         }
         ${
           badgeDeadEndActive
-            ? `<span class="mq-rule-badge" data-badge-id="badge_dead_end" data-active="true" data-testid="grid-dead-end-warning">卡住了！建議按「退一步」</span>`
+            ? `<span class="mq-rule-badge" data-badge-id="badge_dead_end" data-active="true" data-testid="grid-dead-end-warning">${esc(t("encounter.rule_puzzle.grid.rule_dead_end"))}</span>`
             : ""
         }
       </div>

@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "default_language": "zh-TW-bpmf",
+  "default_voice": "en-US",
+  "languages": [
+    {
+      "code": "zh-TW-bpmf",
+      "base_locale": "zh-TW",
+      "label": "繁體中文（含注音）",
+      "short_label": "注",
+      "html_lang": "zh-Hant-TW",
+      "dir": "ltr",
+      "writing_mode": "vertical-zh",
+      "show_zhuyin": true,
+      "show_en_subtitle": false,
+      "hide_zh_hints": false,
+      "allow_zh_story_audio": true,
+      "fallback_language": null,
+      "resource_file": "zh-TW.json",
+      "content_overlay_file": null,
+      "is_default": true
+    },
+    {
+      "code": "zh-TW",
+      "base_locale": "zh-TW",
+      "label": "繁體中文（無注音）",
+      "short_label": "繁",
+      "html_lang": "zh-Hant-TW",
+      "dir": "ltr",
+      "writing_mode": "vertical-zh",
+      "show_zhuyin": false,
+      "show_en_subtitle": false,
+      "hide_zh_hints": false,
+      "allow_zh_story_audio": true,
+      "fallback_language": "zh-TW-bpmf",
+      "resource_file": "zh-TW.json",
+      "content_overlay_file": null,
+      "is_default": false
+    },
+    {
+      "code": "en-US",
+      "base_locale": "en-US",
+      "label": "English",
+      "short_label": "EN",
+      "html_lang": "en-US",
+      "dir": "ltr",
+      "writing_mode": "horizontal",
+      "show_zhuyin": false,
+      "show_en_subtitle": true,
+      "hide_zh_hints": true,
+      "allow_zh_story_audio": false,
+      "fallback_language": "zh-TW",
+      "resource_file": "en-US.json",
+      "content_overlay_file": null,
+      "is_default": false
+    }
+  ],
+  "voices": [
+    {
+      "code": "en-US",
+      "label": "English voice",
+      "short_label": "EN",
+      "primary_audio_locale": "en-US",
+      "secondary_audio_locale": null,
+      "secondary_trigger": "none",
+      "fallback_audio_locale": "en-US",
+      "is_default": true
+    },
+    {
+      "code": "cmn-TW",
+      "label": "中文語音",
+      "short_label": "中",
+      "primary_audio_locale": "cmn-TW",
+      "secondary_audio_locale": null,
+      "secondary_trigger": "none",
+      "fallback_audio_locale": "en-US",
+      "is_default": false
+    },
+    {
+      "code": "en-US+cmn-TW-tap",
+      "label": "英文為主＋點擊中文",
+      "short_label": "EN+點中",
+      "primary_audio_locale": "en-US",
+      "secondary_audio_locale": "cmn-TW",
+      "secondary_trigger": "on_tap",
+      "fallback_audio_locale": "en-US",
+      "is_default": false
+    },
+    {
+      "code": "en-US+cmn-TW-auto",
+      "label": "英文為主＋自動接播中文",
+      "short_label": "EN+自動中",
+      "primary_audio_locale": "en-US",
+      "secondary_audio_locale": "cmn-TW",
+      "secondary_trigger": "auto",
+      "fallback_audio_locale": "en-US",
+      "is_default": false
+    },
+    {
+      "code": "off",
+      "label": "關閉語音",
+      "short_label": "靜音",
+      "primary_audio_locale": null,
+      "secondary_audio_locale": null,
+      "secondary_trigger": "none",
+      "fallback_audio_locale": null,
+      "is_default": false
+    }
+  ]
+}

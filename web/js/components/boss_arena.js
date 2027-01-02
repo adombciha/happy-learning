@@ -7,6 +7,7 @@
  */
 
 import { worldAssetUrl } from "../asset_urls.js";
+import { pickLocalized, t } from "../i18n.js";
 
 function esc(str) {
   return String(str ?? "")
@@ -34,7 +35,7 @@ export function renderBossArena(
     return;
   }
 
-  const bossName = bossMeta.name_zh || "亂丟垃圾機械怪";
+  const bossName = pickLocalized(bossMeta, "name") || t("encounter.boss_arena.default_boss_name");
   const bossAsset = bossMeta.asset_path || "bosses/boss_litter_mech.svg";
   const bossUrl = worldAssetUrl(bossAsset, worldSha8);
   const isRecharge = phase === "recharge_subround";
@@ -42,7 +43,7 @@ export function renderBossArena(
   const plates = Array.from({ length: bossHpMax })
     .map((_, idx) => {
       const intact = idx < bossHpCurrent;
-      return `<div class="mq-armor-plate" data-intact="${intact ? "true" : "false"}" title="護甲 ${idx + 1}"></div>`;
+      return `<div class="mq-armor-plate" data-intact="${intact ? "true" : "false"}" title="${esc(t("encounter.boss_arena.armor_title", { index: idx + 1 }))}"></div>`;
     })
     .join("");
 
@@ -54,17 +55,17 @@ export function renderBossArena(
           <div>
             <div style="font-weight:900;font-size:1.05rem;">${esc(bossName)}</div>
             <div style="font-size:0.85rem;color:var(--ink-muted);">
-              剩餘護甲：${bossHpCurrent} / ${bossHpMax} · 夥伴充能：${rechargeCharges} / 2
+              ${esc(t("encounter.boss_arena.remaining_hp", { current: bossHpCurrent, max: bossHpMax }))} · ${esc(t("encounter.boss_arena.partner_charge", { charges: rechargeCharges }))}
             </div>
           </div>
         </div>
         <div class="mq-row">
           ${
             isRecharge
-              ? `<span class="mq-pill" style="background:#D8F3DC;border-color:#3B9150;" data-testid="recharge-badge">夥伴充能暖身中 (+1 格)</span>`
+              ? `<span class="mq-pill" style="background:#D8F3DC;border-color:#3B9150;" data-testid="recharge-badge">${esc(t("encounter.boss_arena.recharge_badge"))}</span>`
               : ""
           }
-          <div class="mq-armor-plates" aria-label="Boss 護甲">${plates}</div>
+          <div class="mq-armor-plates" aria-label="${esc(t("encounter.boss_arena.armor_group_label"))}">${plates}</div>
         </div>
       </div>
 

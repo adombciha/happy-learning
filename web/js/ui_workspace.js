@@ -21,6 +21,19 @@ import {
 } from "./asset_urls.js";
 import { MediaController } from "./media_controller.js";
 import {
+  getAvailableLanguages,
+  getAvailableVoices,
+  getLanguageMeta,
+  getVoiceMeta,
+  loadLocales,
+  pickCueText,
+  pickLocalized,
+  setLanguage,
+  setVoice,
+  t,
+  formatNumber,
+} from "./i18n.js";
+import {
   CLOSURE_DEMO_MS,
   SUB_PHASES,
   TOP_PHASES,
@@ -45,6 +58,27 @@ import {
 } from "./components/twilight_overlay.js";
 
 const STATEFUL_PUZZLE_TYPES = new Set(["tower_hanoi_v1", "rule_grid_v1", "math_path_v1"]);
+
+const DEMO_LANGUAGE_STORAGE_KEY = "mq_ui_language_override";
+const DEMO_VOICE_STORAGE_KEY = "mq_voice_locale_override";
+
+function safeLocalGet(key) {
+  try {
+    return globalThis.localStorage?.getItem(key) || null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function safeLocalSet(key, value) {
+  try {
+    if (value === null || value === undefined) {
+      globalThis.localStorage?.removeItem(key);
+    } else {
+      globalThis.localStorage?.setItem(key, String(value));
+    }
+  } catch (_) {}
+}
 
 const DEFAULT_CHAPTER_TITLES = [
   "第 1 章・20以內加減",
@@ -147,6 +181,7 @@ class WorkspaceApp {
       media: this.media,
       getContext: () => ({
         profileId: this.activeProfile?.profile_id || null,
+        audioManifest: this.stageManifest?.audio_manifest || null,
         nextTurnSeq: () => {
           this.turnSeq += 1;
           return this.turnSeq;
@@ -217,6 +252,7 @@ class WorkspaceApp {
 
   async init() {
     this.api = await createApiClient();
+    await loadLocales(this.api);
     if (this.puzzleController) {
       this.puzzleController.api = this.api;
     }
@@ -244,29 +280,139 @@ class WorkspaceApp {
     await this._loadProfilesOrPair();
   }
 
-  _applyDisplayPrefs(prefs = null) {
-    const showZhuyin = prefs?.show_zhuyin !== false;
-    if (document.body) {
-      document.body.dataset.zhuyin = showZhuyin ? "on" : "off";
+  async _applyDisplayPrefs(prefs = null, { profile = null, isLoginScreen = false } = {}) {
+    const offCfg = getOfflineConfig();
+    const isDemo = Boolean(offCfg?.showDemoBanner);
+    const langs = getAvailableLanguages();
+    const voices = getAvailableVoices();
+    const validLang = (code) => Boolean(code && langs.some((l) => l.code === code));
+    const validVoice = (code) => Boolean(code && voices.some((v) => v.code === code));
+
+    let nextLang = prefs?.ui_language || null;
+    if (!nextLang && prefs && typeof prefs.show_zhuyin === "boolean") {
+      nextLang = prefs.show_zhuyin ? "zh-TW-bpmf" : "zh-TW";
     }
+    let nextVoice = prefs?.voice_locale || null;
+    if (!nextVoice && prefs && prefs.zh_speech_mode) {
+      if (prefs.zh_speech_mode === "on_tap") nextVoice = "en-US+cmn-TW-tap";
+      else if (prefs.zh_speech_mode === "auto") nextVoice = "en-US+cmn-TW-auto";
+      else nextVoice = "en-US";
+    }
+
+    if (isLoginScreen) {
+      if (isDemo) {
+        const storedLang = safeLocalGet(DEMO_LANGUAGE_STORAGE_KEY);
+        const storedVoice = safeLocalGet(DEMO_VOICE_STORAGE_KEY);
+        if (validLang(storedLang)) nextLang = storedLang;
+        if (validVoice(storedVoice)) nextVoice = storedVoice;
+      } else {
+        if (validLang(this._loginQuickLanguage)) nextLang = this._loginQuickLanguage;
+        if (validVoice(this._loginQuickVoice)) nextVoice = this._loginQuickVoice;
+      }
+    } else if (isDemo) {
+      const storedLang = safeLocalGet(DEMO_LANGUAGE_STORAGE_KEY);
+      const storedVoice = safeLocalGet(DEMO_VOICE_STORAGE_KEY);
+      const profLangOv = profile?.ui_language_override ?? prefs?.ui_language_override ?? null;
+      const profVoiceOv = profile?.voice_locale_override ?? prefs?.voice_locale_override ?? null;
+      if (profLangOv == null && validLang(storedLang)) nextLang = storedLang;
+      if (profVoiceOv == null && validVoice(storedVoice)) nextVoice = storedVoice;
+    }
+
+    await setLanguage(validLang(nextLang) ? nextLang : getLanguageMeta().code, { applyDom: true });
+    setVoice(validVoice(nextVoice) ? nextVoice : getVoiceMeta().code);
+
     const mode = prefs?.zh_speech_mode;
     this.zhSpeechMode =
       mode === "on_tap" || mode === "auto" || mode === "off" ? mode : "off";
   }
 
+  _renderQuickSwitcherHtml({ scope = "login" } = {}) {
+    const langs = getAvailableLanguages();
+    const voices = getAvailableVoices();
+    const curLang = getLanguageMeta().code;
+    const curVoice = getVoiceMeta().code;
+    return `
+      <div class="mq-locale-switcher" data-testid="quick-locale-switcher">
+        <label class="mq-row" style="gap:6px;">
+          <span style="font-size:0.82rem;font-weight:800;">${esc(t("common.language_label"))}</span>
+          <select
+            class="mq-locale-select"
+            data-quick-language="${esc(scope)}"
+            data-testid="quick-select-language"
+            aria-label="${esc(t("common.language_label"))}"
+          >
+            ${langs
+              .map(
+                (l) =>
+                  `<option value="${esc(l.code)}" ${l.code === curLang ? "selected" : ""}>${esc(l.native_label || l.label || l.code)}</option>`
+              )
+              .join("")}
+          </select>
+        </label>
+        <label class="mq-row" style="gap:6px;">
+          <span style="font-size:0.82rem;font-weight:800;">${esc(t("common.voice_label"))}</span>
+          <select
+            class="mq-locale-select"
+            data-quick-voice="${esc(scope)}"
+            data-testid="quick-select-voice"
+            aria-label="${esc(t("common.voice_label"))}"
+          >
+            ${voices
+              .map(
+                (v) =>
+                  `<option value="${esc(v.code)}" ${v.code === curVoice ? "selected" : ""}>${esc(pickLocalized(v, "label") || v.label || v.code)}</option>`
+              )
+              .join("")}
+          </select>
+        </label>
+      </div>
+    `;
+  }
+
+  _bindQuickSwitcherEvents(container) {
+    if (!container) return;
+    const offCfg = getOfflineConfig();
+    const isDemo = Boolean(offCfg?.showDemoBanner);
+    container.querySelectorAll("[data-quick-language]").forEach((sel) => {
+      sel.addEventListener("change", async (e) => {
+        const nextLang = e.target.value;
+        if (isDemo) {
+          safeLocalSet(DEMO_LANGUAGE_STORAGE_KEY, nextLang);
+        } else {
+          this._loginQuickLanguage = nextLang;
+        }
+        await setLanguage(nextLang, { applyDom: true });
+        this.render();
+      });
+    });
+    container.querySelectorAll("[data-quick-voice]").forEach((sel) => {
+      sel.addEventListener("change", (e) => {
+        const nextVoice = e.target.value;
+        if (isDemo) {
+          safeLocalSet(DEMO_VOICE_STORAGE_KEY, nextVoice);
+        } else {
+          this._loginQuickVoice = nextVoice;
+        }
+        setVoice(nextVoice);
+        this.render();
+      });
+    });
+  }
+
   async _loadProfilesOrPair() {
-    this._applyDisplayPrefs({ show_zhuyin: true, zh_speech_mode: "off" });
+    await this._applyDisplayPrefs(null, { isLoginScreen: true });
     try {
       const data = await this.api.getProfiles();
       this.profiles = data.profiles || [];
+      await this._applyDisplayPrefs(this.profiles[0]?.display_prefs || null, { isLoginScreen: true });
       const visionActive = !isOfflineMode() && Boolean(this.health?.vision_ready);
       this.sm.setPhase(
         TOP_PHASES.LOGIN,
         visionActive ? SUB_PHASES.SCAN : SUB_PHASES.FALLBACK_TAP
       );
       this._loginStatusMsg = visionActive
-        ? "對準貓耳小鏡子，點一下「開始救援任務」！"
-        : "點選你的救援隊員大頭貼開始冒險！";
+        ? t("login.scan_prompt")
+        : t("login.fallback_prompt");
       this._matchedProfile = null;
       this.render();
     } catch (err) {
@@ -274,16 +420,16 @@ class WorkspaceApp {
         this._renderDevicePairPrompt();
         return;
       }
-      this._renderFatalNotice(err?.message || "無法連線至喵喵樹屋伺服器，請稍後重試。");
+      this._renderFatalNotice(err?.message || t("common.fatal_default_msg"));
     }
   }
 
   _renderFatalNotice(msg) {
     this.rootEl.innerHTML = `
       <div class="mq-card mq-pair-modal" data-testid="fatal-notice">
-        <h2 style="margin:0;">樹屋通訊休息中</h2>
+        <h2 style="margin:0;">${esc(t("common.fatal_title"))}</h2>
         <p style="margin:0;color:var(--ink-muted);">${esc(msg)}</p>
-        <button type="button" id="btn-retry-boot" class="mq-btn mq-btn-primary">重新連線</button>
+        <button type="button" id="btn-retry-boot" class="mq-btn mq-btn-primary">${esc(t("common.retry"))}</button>
       </div>
     `;
     this.rootEl.querySelector("#btn-retry-boot")?.addEventListener("pointerup", () => {
@@ -295,10 +441,10 @@ class WorkspaceApp {
     this.rootEl.dataset.phase = "PAIR_DEVICE";
     this.rootEl.innerHTML = `
       <section class="mq-card mq-pair-modal" data-testid="pair-device-view">
-        <div class="mq-pill">首次裝置配對</div>
-        <h1 style="margin:0;">請家長輸入 6 位數配對碼</h1>
+        <div class="mq-pill">${esc(t("common.pair_pill"))}</div>
+        <h1 style="margin:0;">${esc(t("common.pair_title"))}</h1>
         <p style="margin:0;color:var(--ink-muted);">
-          請於家長控制台（/parent/status）產生一次性配對碼，將此裝置綁定至喵喵樹屋基地。
+          ${esc(t("common.pair_desc"))}
         </p>
         ${
           errorText
@@ -311,11 +457,11 @@ class WorkspaceApp {
           type="text"
           inputmode="numeric"
           maxlength="16"
-          placeholder="例如 123456"
+          placeholder="${esc(t("common.pair_placeholder"))}"
           data-testid="input-pair-code"
         />
         <button type="button" id="btn-submit-pair" class="mq-btn mq-btn-primary" data-testid="btn-submit-pair">
-          完成配對
+          ${esc(t("common.pair_submit"))}
         </button>
       </section>
     `;
@@ -323,14 +469,14 @@ class WorkspaceApp {
     const submitPair = async () => {
       const code = this.rootEl.querySelector("#input-pair-code")?.value?.trim() || "";
       if (!code) {
-        this._renderDevicePairPrompt("請輸入配對碼");
+        this._renderDevicePairPrompt(t("common.pair_empty_error"));
         return;
       }
       try {
         await this.api.pairDevice(code);
         await this._loadProfilesOrPair();
       } catch (err) {
-        this._renderDevicePairPrompt(err?.detail || "配對碼無效或已過期");
+        this._renderDevicePairPrompt(err?.detail || t("common.pair_invalid_error"));
       }
     };
 
@@ -343,7 +489,7 @@ class WorkspaceApp {
       await this.api.createStarterProfile();
       await this._loadProfilesOrPair();
     } catch (err) {
-      this._loginStatusMsg = err?.detail || "建立預設角色失敗";
+      this._loginStatusMsg = err?.detail || t("login.offline_empty.starter_failed");
       this.render();
     }
   }
@@ -363,7 +509,7 @@ class WorkspaceApp {
       this.giftUnboxModal = null;
       await this._loadProfilesOrPair();
     } catch (err) {
-      this._loginStatusMsg = err?.detail || "重置體驗失敗";
+      this._loginStatusMsg = err?.detail || t("offline_demo.reset_demo_failed");
       this.render();
     }
   }
@@ -378,15 +524,16 @@ class WorkspaceApp {
           data-testid="demo-banner"
         >
           <div class="mq-row" style="gap:10px;">
-            <span class="mq-pill" style="background:#FFFFFF;">示範體驗模式</span>
-            <span style="font-weight:800;">免伺服器離線版・資料僅存於本機瀏覽器</span>
+            <span class="mq-pill" style="background:#FFFFFF;">${esc(t("offline_demo.demo_badge"))}</span>
+            <span style="font-weight:800;">${esc(t("offline_demo.demo_desc"))}</span>
           </div>
-          <div class="mq-row" style="gap:16px;">
+          <div class="mq-row" style="gap:12px;">
+            ${this._renderQuickSwitcherHtml({ scope: "demo-banner" })}
             <button type="button" id="btn-reset-demo" class="mq-btn mq-btn-secondary" data-testid="btn-reset-demo">
-              重置體驗
+              ${esc(t("offline_demo.reset_demo_btn"))}
             </button>
             <a href="${esc(parentPageUrl())}" class="mq-btn mq-btn-blue" data-testid="btn-open-parent">
-              家長後台
+              ${esc(t("offline_demo.parent_link"))}
             </a>
           </div>
         </div>
@@ -396,7 +543,7 @@ class WorkspaceApp {
     return `
       <div class="mq-row" style="justify-content:flex-end;" data-testid="offline-full-topbar">
         <a href="${esc(parentPageUrl())}" class="mq-btn mq-btn-secondary" data-testid="btn-open-parent">
-          家長後台
+          ${esc(t("common.offline_parent_link"))}
         </a>
       </div>
     `;
@@ -408,13 +555,13 @@ class WorkspaceApp {
     await this.media.initMedia({ useCamera: visionActive });
     if (!visionActive || !this.media.mediaStream) {
       this.sm.setPhase(TOP_PHASES.LOGIN, SUB_PHASES.FALLBACK_TAP);
-      this._loginStatusMsg = "請直接點選你的救援隊員頭像出發！";
+      this._loginStatusMsg = t("login.scan_camera_unavailable");
       this.render();
       return;
     }
 
     this._scanAbort = false;
-    this._loginStatusMsg = "正在掃描隊長臉龐，請看貓耳小鏡子...";
+    this._loginStatusMsg = t("login.scan_starting");
     this.render();
 
     const deadline = Date.now() + 3500;
@@ -433,10 +580,10 @@ class WorkspaceApp {
           break;
         }
         if (res.decision === "multi_face") {
-          this._loginStatusMsg = "一次掃一位隊長喔！或直接點選下方頭像";
+          this._loginStatusMsg = t("login.scan_multi_face");
           this.render();
         } else if (res.decision === "dark") {
-          this._loginStatusMsg = "光線有點暗喔，也可以直接點頭像登入！";
+          this._loginStatusMsg = t("login.scan_dark");
           this.render();
         } else if (res.decision === "match" && res.matched_profile_id) {
           if (voteProfile === res.matched_profile_id) {
@@ -467,7 +614,7 @@ class WorkspaceApp {
 
     // Timeout or unavailable -> non-blocking fallback tap buttons
     this.sm.setPhase(TOP_PHASES.LOGIN, SUB_PHASES.FALLBACK_TAP);
-    this._loginStatusMsg = "沒關係！點選你的救援隊員頭像就能出發！";
+    this._loginStatusMsg = t("login.scan_fallback_hint");
     this.render();
   }
 
@@ -518,11 +665,14 @@ class WorkspaceApp {
       this.selectedSecretBaseSlot = 0;
       this.animateEquipLayer = null;
 
-      this._applyDisplayPrefs(
+      await this._applyDisplayPrefs(
         resp.display_prefs || {
           show_zhuyin: profile.show_zhuyin,
           zh_speech_mode: profile.zh_speech_mode,
-        }
+          ui_language_override: profile.ui_language_override,
+          voice_locale_override: profile.voice_locale_override,
+        },
+        { profile, isLoginScreen: false }
       );
       this.activeChapter = null;
       this.pendingResumeStageId = null;
@@ -555,11 +705,11 @@ class WorkspaceApp {
       }, 0);
     } catch (err) {
       if (err instanceof ApiError && err.status === 409) {
-        this._loginStatusMsg = err.detail || "目前正在休息或另一台裝置遊玩中";
+        this._loginStatusMsg = err.detail || t("login.session_conflict");
         await this._loadProfilesOrPair();
         return;
       }
-      this._loginStatusMsg = err?.detail || "無法開啟冒險回合";
+      this._loginStatusMsg = err?.detail || t("login.session_start_failed");
       this.sm.setPhase(TOP_PHASES.LOGIN, SUB_PHASES.FALLBACK_TAP);
       this.render();
     }
@@ -800,7 +950,7 @@ class WorkspaceApp {
         this._lockerRemainingSec = Math.max(0, this._lockerRemainingSec - 1);
         const cd = this.rootEl.querySelector('[data-testid="locker-countdown"]');
         if (cd) {
-          cd.textContent = `裝備時間：${this._lockerRemainingSec} 秒`;
+          cd.textContent = t("gear_locker.timer", { sec: formatNumber(this._lockerRemainingSec) });
         }
         if (this._lockerRemainingSec <= 0) {
           this._exitGearLocker();
@@ -925,7 +1075,7 @@ class WorkspaceApp {
     if (![1, 2, 3].includes(idx)) return;
     try {
       const saved = await this.api.saveOutfit(this.activeProfile.profile_id, idx, {
-        label: `穿搭 ${idx}`,
+        label: t("gear_locker.outfit_slot", { slot: formatNumber(idx) }),
         partner_id: this.activeProfile.partner_id || "captain_milo",
         equipped_parts: { ...(this.activeProfile.equipped_parts || {}) },
         source: "gear_locker",
@@ -994,7 +1144,7 @@ class WorkspaceApp {
         alreadyClaimed: false,
         alreadyCollectedAll: false,
         equipped: false,
-        error: err?.detail || "暫時無法打開禮盒，請稍後再試",
+        error: err?.detail || t("rewards.gift_modal.default_error"),
       };
       this.render();
     }
@@ -1138,13 +1288,18 @@ class WorkspaceApp {
 
   async _preloadVariantAudio(stage, variant) {
     const ids = this._collectStageAudioAssetIds(stage, variant);
-    const zhKeys =
-      this.zhSpeechMode !== "off" ? this._collectStageZhAudioKeys(stage, variant) : [];
+    const voiceMeta = getVoiceMeta();
+    const langMeta = getLanguageMeta();
+    const needsZhKeys =
+      voiceMeta?.primary_audio_locale === "cmn-TW" ||
+      voiceMeta?.secondary_audio_locale === "cmn-TW";
+    const zhKeys = needsZhKeys ? this._collectStageZhAudioKeys(stage, variant) : [];
     await this.media.preloadStageAudio(
       this.stageManifest?.pack_version,
       this.stageManifest?.audio_manifest,
       ids,
-      zhKeys
+      zhKeys,
+      { voiceMeta, langMeta }
     );
   }
 
@@ -1161,9 +1316,9 @@ class WorkspaceApp {
       scaffoldLevel: this.currentVariant?.scaffold_level || "L0",
     });
 
-    this.media.playCueWithOptionalZh(cue?.audio?.asset_id, cue?.audio?.duration_ms || 1200, {
-      zhKey: cue?.audio?.asset_id || null,
-      zhMode: this.zhSpeechMode,
+    this.media.playCueForVoice(cue, getVoiceMeta(), {
+      langMeta: getLanguageMeta(),
+      audioManifest: this.stageManifest?.audio_manifest || null,
       onAudioStart: () => {
         this.subtitleLit = false;
       },
@@ -1207,30 +1362,22 @@ class WorkspaceApp {
       this.currentVariant?.payload?.question_cue ||
       null;
 
-    const primaryZhKey =
-      this.currentVariant?.interaction_type === "chinese_quest_v1" &&
-      this.currentVariant?.variant_id
-        ? `zh_story_${this.currentVariant.variant_id}`
-        : primaryCue?.audio?.asset_id || null;
-
-    this.media.playCueWithOptionalZh(
-      primaryCue?.audio?.asset_id,
-      primaryCue?.audio?.duration_ms || 1000,
-      {
-        zhKey: primaryZhKey,
-        zhMode: this.zhSpeechMode,
-        onAudioStart: () => {
-          this.subtitleLit = false;
-        },
-        onSubtitleReveal: () => {
-          if (this.sm.topPhase !== TOP_PHASES.ENCOUNTER) return;
-          this.subtitleLit = true;
-          this.sm.setSubPhase(SUB_PHASES.SUBTITLE_REVEAL);
-          // Immediately reveal active interaction lock
-          this._activateCurrentLockStep();
-        },
-      }
-    );
+    this.media.playCueForVoice(primaryCue, getVoiceMeta(), {
+      langMeta: getLanguageMeta(),
+      interactionType: this.currentVariant?.interaction_type || null,
+      variantId: this.currentVariant?.variant_id || null,
+      audioManifest: this.stageManifest?.audio_manifest || null,
+      onAudioStart: () => {
+        this.subtitleLit = false;
+      },
+      onSubtitleReveal: () => {
+        if (this.sm.topPhase !== TOP_PHASES.ENCOUNTER) return;
+        this.subtitleLit = true;
+        this.sm.setSubPhase(SUB_PHASES.SUBTITLE_REVEAL);
+        // Immediately reveal active interaction lock
+        this._activateCurrentLockStep();
+      },
+    });
   }
 
   _activateCurrentLockStep() {
@@ -1272,9 +1419,10 @@ class WorkspaceApp {
       this.puzzleController?.replayActiveAudio();
       return;
     }
+    const isDispatch = this.sm.subPhase === SUB_PHASES.DISPATCH;
     const cue =
       explicitCue ||
-      (this.sm.subPhase === SUB_PHASES.DISPATCH
+      (isDispatch
         ? this.worldManifest?.mission_dispatch?.[this.currentStage?.dispatch_beat_id]?.dispatch_cue
         : this.currentVariant?.story_panels?.[0]?.cue ||
           this.currentVariant?.payload?.prompt_cue ||
@@ -1283,7 +1431,11 @@ class WorkspaceApp {
     if (!cue?.audio?.asset_id) return;
     this.subtitleLit = false;
     this.render();
-    this.media.playCue(cue.audio.asset_id, cue.audio.duration_ms || 1000, {
+    this.media.playCueForVoice(cue, getVoiceMeta(), {
+      langMeta: getLanguageMeta(),
+      interactionType: isDispatch ? null : this.currentVariant?.interaction_type || null,
+      variantId: isDispatch ? null : this.currentVariant?.variant_id || null,
+      audioManifest: this.stageManifest?.audio_manifest || null,
       onSubtitleReveal: () => {
         this.subtitleLit = true;
         this.render();
@@ -1392,11 +1544,11 @@ class WorkspaceApp {
             // Slot completed -> optional boss payoff then next variant
             if ((res.boss_hp_max || 0) > 0) {
               if (res.boss_hp_current < prevBossHp) {
-                this.bossPayoffMsg = "答對了！成功擊破一塊護甲！";
+                this.bossPayoffMsg = t("encounter.boss_arena.payoff_armor_hit");
               } else if ((res.recharge_charges || 0) > prevRechargeCharges) {
-                this.bossPayoffMsg = "答對了！幫夥伴充能 +1！";
+                this.bossPayoffMsg = t("encounter.boss_arena.payoff_recharge");
               } else {
-                this.bossPayoffMsg = "答對了！繼續前進！";
+                this.bossPayoffMsg = t("encounter.boss_arena.payoff_continue");
               }
               this.sm.setSubPhase(SUB_PHASES.BOSS_PAYOFF);
               this.render();
@@ -1422,8 +1574,8 @@ class WorkspaceApp {
         duration_ms: CLOSURE_DEMO_MS,
       };
       this.closureMessage =
-        this.currentVariant?.payload?.closure_cue?.transcript?.zh_tw?.plain ||
-        "沒關係，我們一起看看怎麼分組，再換一題試試！";
+        pickCueText(this.currentVariant?.payload?.closure_cue) ||
+        t("encounter.two_lock_math.default_closure_msg");
       this.sm.setSubPhase(SUB_PHASES.CLOSURE_DEMO);
       this.render();
       if (
@@ -1431,15 +1583,13 @@ class WorkspaceApp {
         this.currentVariant?.interaction_type === "chinese_quest_v1"
       ) {
         const cCue = this.currentVariant?.payload?.closure_cue;
-        const cZhKey =
-          this.currentVariant?.interaction_type === "chinese_quest_v1" &&
-          this.currentVariant?.variant_id
-            ? `zh_evidence_${this.currentVariant.variant_id}`
-            : cCue?.audio?.asset_id || null;
         if (cCue?.audio?.asset_id) {
-          this.media.playCueWithOptionalZh(cCue.audio.asset_id, cCue.audio.duration_ms || 1200, {
-            zhKey: cZhKey,
-            zhMode: this.zhSpeechMode,
+          this.media.playCueForVoice(cCue, getVoiceMeta(), {
+            langMeta: getLanguageMeta(),
+            interactionType: this.currentVariant?.interaction_type || null,
+            variantId: this.currentVariant?.variant_id || null,
+            isClosure: true,
+            audioManifest: this.stageManifest?.audio_manifest || null,
           });
         }
       }
@@ -1552,14 +1702,17 @@ class WorkspaceApp {
     }
 
     this._playSfx("sfx_stage_clear");
-    this.bossPayoffMsg = "太棒了！所有救援任務都完成囉！";
+    this.bossPayoffMsg = t("encounter.boss_arena.payoff_victory");
     this.bossPayoffIsVictory = true;
     this.sm.setPhase(TOP_PHASES.ENCOUNTER, SUB_PHASES.BOSS_PAYOFF);
     this.render();
 
     const beat = this.worldManifest?.mission_dispatch?.[this.currentStage?.dispatch_beat_id];
     if (beat?.victory_cue?.audio?.asset_id) {
-      this.media.playCue(beat.victory_cue.audio.asset_id, beat.victory_cue.audio.duration_ms || 1200);
+      this.media.playCueForVoice(beat.victory_cue, getVoiceMeta(), {
+        langMeta: getLanguageMeta(),
+        audioManifest: this.stageManifest?.audio_manifest || null,
+      });
     }
 
     this._dispatchTimer = setTimeout(() => {
@@ -1590,7 +1743,7 @@ class WorkspaceApp {
       { boss_frame: { puzzle_state: { board_step_seq: 0 } } },
       nextVariant
     );
-    this.puzzleController.statusBannerMsg = "第一階段試煉通過！繼續完成下一道謎題！";
+    this.puzzleController.statusBannerMsg = t("encounter.rule_puzzle.slot_advance_banner");
     this.questionReadyTs = performance.now();
     this.render();
   }
@@ -1683,10 +1836,21 @@ class WorkspaceApp {
         const bannerHtml = this._renderOfflineBannerHtml(offCfg, {
           includeCompactLink: this.profiles.length > 0,
         });
-        this.rootEl.innerHTML = `${bannerHtml}<div id="login-scanner-slot"></div>`;
+        const preLoginSwitcher = offCfg.showDemoBanner
+          ? ""
+          : `<div class="mq-row" style="justify-content:flex-end;margin-bottom:8px;">${this._renderQuickSwitcherHtml({ scope: "login" })}</div>`;
+        this.rootEl.innerHTML = `${bannerHtml}${preLoginSwitcher}<div id="login-scanner-slot"></div>`;
         this.rootEl.querySelector("#btn-reset-demo")?.addEventListener("pointerup", () => {
           this._handleResetDemo();
         });
+        loginSlot = this.rootEl.querySelector("#login-scanner-slot");
+      } else {
+        this.rootEl.innerHTML = `
+          <div class="mq-row" style="justify-content:flex-end;margin-bottom:8px;">
+            ${this._renderQuickSwitcherHtml({ scope: "login" })}
+          </div>
+          <div id="login-scanner-slot"></div>
+        `;
         loginSlot = this.rootEl.querySelector("#login-scanner-slot");
       }
       renderLoginScanner(loginSlot, {
@@ -1706,10 +1870,11 @@ class WorkspaceApp {
         onShowFallback: () => {
           this._scanAbort = true;
           this.sm.setPhase(TOP_PHASES.LOGIN, SUB_PHASES.FALLBACK_TAP);
-          this._loginStatusMsg = "點選你的救援隊員頭像出發！";
+          this._loginStatusMsg = t("login.scan_fallback_hint");
           this.render();
         },
       });
+      this._bindQuickSwitcherEvents(this.rootEl);
       return;
     }
 
@@ -1737,7 +1902,7 @@ class WorkspaceApp {
         : "";
     const compactParentBtnHtml =
       offCfg && this.sm.topPhase === TOP_PHASES.STAGE_MAP && !offCfg.showDemoBanner
-        ? `<a href="${esc(parentPageUrl())}" class="mq-btn mq-btn-secondary" data-testid="btn-open-parent">家長後台</a>`
+        ? `<a href="${esc(parentPageUrl())}" class="mq-btn mq-btn-secondary" data-testid="btn-open-parent">${esc(t("common.offline_parent_link"))}</a>`
         : "";
 
     this.rootEl.innerHTML = `
@@ -1747,10 +1912,10 @@ class WorkspaceApp {
           <div class="mq-topbar-avatar" id="topbar-mini-doll"></div>
           <div>
             <div style="font-weight:900;font-size:1.15rem;">
-              ${esc(this.activeProfile?.display_name || "隊長")}
+              ${esc(this.activeProfile?.display_name || t("common.default_captain_label"))}
             </div>
             <div style="font-size:0.85rem;color:var(--ink-muted);font-weight:700;">
-              本輪約 ${turnMins} 分 · 今日剩餘 ${dailyMins} 分
+              ${esc(t("common.quota_summary", { turnMins: formatNumber(turnMins), dailyMins: formatNumber(dailyMins) }))}
             </div>
           </div>
         </div>
@@ -1758,8 +1923,8 @@ class WorkspaceApp {
           ${compactParentBtnHtml}
           ${
             this.sm.topPhase === TOP_PHASES.ENCOUNTER
-              ? `<button type="button" id="btn-back-map" class="mq-btn mq-btn-secondary">回地圖</button>`
-              : `<button type="button" id="btn-switch-player" class="mq-btn mq-btn-secondary">換人登入</button>`
+              ? `<button type="button" id="btn-back-map" class="mq-btn mq-btn-secondary">${esc(t("common.back_map"))}</button>`
+              : `<button type="button" id="btn-switch-player" class="mq-btn mq-btn-secondary">${esc(t("common.switch_player"))}</button>`
           }
         </div>
       </header>
@@ -1771,6 +1936,9 @@ class WorkspaceApp {
     this.rootEl.querySelector("#btn-reset-demo")?.addEventListener("pointerup", () => {
       this._handleResetDemo();
     });
+    if (stageMapBannerHtml) {
+      this._bindQuickSwitcherEvents(this.rootEl);
+    }
 
     renderPaperDollSvg(this.rootEl.querySelector("#topbar-mini-doll"), {
       profile: this.activeProfile || {},
@@ -1878,25 +2046,34 @@ class WorkspaceApp {
     if (!Array.isArray(this.retroactiveStarParts) || this.retroactiveStarParts.length === 0) {
       return "";
     }
+    const langMeta = getLanguageMeta();
     const catalog = this.worldManifest?.avatar_parts || {};
     const names = this.retroactiveStarParts
-      .map((pid) => catalog[pid]?.name_zh || pid)
+      .map((pid) => (catalog[pid] ? pickLocalized(catalog[pid], "name") : pid))
       .slice(0, 4)
-      .join("、");
+      .join(langMeta.hide_zh_hints ? ", " : "、");
     const extraCount =
       this.retroactiveStarParts.length > 4
-        ? ` 等共 ${this.retroactiveStarParts.length} 件`
+        ? t("stage_map.daily_missions.retro_extra", {
+            count: formatNumber(this.retroactiveStarParts.length - 4),
+          })
         : "";
     return `
       <div class="mq-retro-toast" data-testid="retroactive-star-toast" role="status">
         <div class="mq-row" style="gap:12px;">
-          <span class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;">⭐ 累積星星驚喜解鎖</span>
+          <span class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;">${esc(t("stage_map.daily_missions.retro_badge"))}</span>
           <span style="font-weight:800;">
-            太棒了！你累積了 ${this.totalStars} 顆星星，自動解鎖了：${esc(names)}${esc(extraCount)}！
+            ${esc(
+              t("stage_map.daily_missions.retro_toast", {
+                stars: formatNumber(this.totalStars),
+                names,
+                extra: extraCount,
+              })
+            )}
           </span>
         </div>
         <button type="button" id="btn-dismiss-retro-toast" class="mq-btn mq-btn-secondary" style="padding:10px 18px;">
-          收下驚喜
+          ${esc(t("stage_map.daily_missions.retro_dismiss_btn"))}
         </button>
       </div>
     `;
@@ -1907,26 +2084,38 @@ class WorkspaceApp {
     if (!snap || !Array.isArray(snap.missions)) {
       return "";
     }
+    const langMeta = getLanguageMeta();
     const giftCount = Number(this.unclaimedGiftCount || 0);
     const completedCount = Number(snap.completed_count || 0);
+    const missionsCopy = this.worldManifest?.rewards_copy?.missions || {};
 
     const chipsHtml = snap.missions
       .map((m) => {
         const done = Boolean(m.completed);
+        const missionCopy = missionsCopy[m.kind];
+        const missionTitle =
+          (missionCopy && pickLocalized(missionCopy, "title")) ||
+          pickLocalized(m, "title") ||
+          m.kind;
         if (m.kind === "animal_helper_review") {
           const targetSid = m.target_stage_id || "";
           const targetStg = stages.find((s) => s.stage_id === targetSid);
           const helperDisabled = isTwilightOrGrace && targetSid !== parkedStageId;
-          const stageLabel = targetStg ? `（${targetStg.title_zh}）` : "";
+          const stageTitle = targetStg ? pickLocalized(targetStg, "title") : "";
+          const stageLabel = stageTitle
+            ? langMeta.hide_zh_hints
+              ? `(${stageTitle})`
+              : `（${stageTitle}）`
+            : "";
           return `
             <div class="mq-mission-chip" data-kind="animal_helper_review" data-completed="${done ? "true" : "false"}" data-testid="mission-chip-animal_helper_review">
               <div class="mq-mission-chip-text">
-                <div class="mq-mission-title">🐾 ${esc(m.title_zh)}</div>
-                <div class="mq-mission-sub">${esc(stageLabel || "陪小動物再巡邏一次")}</div>
+                <div class="mq-mission-title">🐾 ${esc(missionTitle)}</div>
+                <div class="mq-mission-sub">${esc(stageLabel || t("stage_map.daily_missions.helper_default_sub"))}</div>
               </div>
               ${
                 done
-                  ? `<span class="mq-mission-done-pill">✓ 完成！</span>`
+                  ? `<span class="mq-mission-done-pill">${esc(t("stage_map.daily_missions.done_pill"))}</span>`
                   : `<button
                       type="button"
                       id="btn-mission-helper"
@@ -1934,7 +2123,7 @@ class WorkspaceApp {
                       data-target-stage="${esc(targetSid)}"
                       data-testid="btn-mission-helper"
                       ${helperDisabled ? "disabled" : ""}
-                    >去幫忙！</button>`
+                    >${esc(t("stage_map.daily_missions.helper_go_btn"))}</button>`
               }
             </div>
           `;
@@ -1942,12 +2131,12 @@ class WorkspaceApp {
 
         const icon = m.kind === "explore_new" ? "🗺️" : "⭐";
         const progressLabel = done
-          ? "✓ 完成！"
-          : `${Number(m.current_count || 0)} / ${Number(m.target_count || 1)}`;
+          ? t("stage_map.daily_missions.done_pill")
+          : `${formatNumber(Number(m.current_count || 0))} / ${formatNumber(Number(m.target_count || 1))}`;
         return `
           <div class="mq-mission-chip" data-kind="${esc(m.kind)}" data-completed="${done ? "true" : "false"}" data-testid="mission-chip-${esc(m.kind)}">
             <div class="mq-mission-chip-text">
-              <div class="mq-mission-title">${icon} ${esc(m.title_zh)}</div>
+              <div class="mq-mission-title">${icon} ${esc(missionTitle)}</div>
             </div>
             <span class="${done ? "mq-mission-done-pill" : "mq-mission-progress-pill"}">${esc(progressLabel)}</span>
           </div>
@@ -1955,13 +2144,18 @@ class WorkspaceApp {
       })
       .join("");
 
+    const giftBtnText =
+      giftCount > 1
+        ? t("stage_map.daily_missions.open_gift_multi", { count: formatNumber(giftCount) })
+        : t("stage_map.daily_missions.open_gift_btn");
+
     return `
       <section class="mq-card mq-mission-bar" data-testid="daily-missions-bar">
         <div class="mq-mission-bar-header">
           <div class="mq-row" style="gap:10px;">
-            <span class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;">☀️ 今日 3 任務（${completedCount}/3）</span>
-            <span class="mq-pill">🎁 已收集 ${Math.max(0, Number(this.rewardDaysCompleted) || 0)} 天禮盒</span>
-            <span class="mq-pill">⭐ 累積 ${Math.max(0, Number(this.totalStars) || 0)} 顆星</span>
+            <span class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;">${esc(t("stage_map.daily_missions.title", { done: formatNumber(completedCount), total: formatNumber(3) }))}</span>
+            <span class="mq-pill">${esc(t("stage_map.daily_missions.days_pill", { days: formatNumber(Math.max(0, Number(this.rewardDaysCompleted) || 0)) }))}</span>
+            <span class="mq-pill">${esc(t("stage_map.daily_missions.stars_pill", { stars: formatNumber(Math.max(0, Number(this.totalStars) || 0)) }))}</span>
           </div>
           ${
             giftCount > 0
@@ -1972,7 +2166,7 @@ class WorkspaceApp {
                   class="mq-btn mq-btn-gold mq-gift-cta"
                   data-testid="btn-open-daily-gift"
                 >
-                  🎁 打開今日可愛禮盒！${giftCount > 1 ? ` (×${giftCount})` : ""}
+                  ${esc(giftBtnText)}
                 </button>
               `
               : ""
@@ -2002,15 +2196,15 @@ class WorkspaceApp {
     let bodyHtml = "";
     if (modal.loading) {
       bodyHtml = `
-        <div class="mq-pill">今日任務達成獎勵</div>
-        <h2 style="margin:8px 0;">正在打開今日可愛禮盒...</h2>
+        <div class="mq-pill">${esc(t("rewards.gift_modal.badge"))}</div>
+        <h2 style="margin:8px 0;">${esc(t("rewards.gift_modal.loading_title"))}</h2>
       `;
     } else if (modal.error) {
       bodyHtml = `
-        <div class="mq-pill">提示</div>
+        <div class="mq-pill">${esc(t("rewards.gift_modal.error_title"))}</div>
         <h2 style="margin:8px 0;">${esc(modal.error)}</h2>
         <button type="button" id="btn-close-daily-gift" class="mq-btn mq-btn-secondary" data-testid="btn-close-daily-gift">
-          完成
+          ${esc(t("rewards.gift_modal.done_btn"))}
         </button>
       `;
     } else if (modal.claimedPartId) {
@@ -2018,10 +2212,10 @@ class WorkspaceApp {
       const imgUrl = part?.asset_path
         ? worldAssetUrl(part.asset_path, this.worldManifest?.world_assets_sha8 || "")
         : "";
-      const partName = part?.name_zh || modal.claimedPartId;
+      const partName = (part && pickLocalized(part, "name")) || modal.claimedPartId;
       bodyHtml = `
-        <div class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;">今日任務達成獎勵</div>
-        <h2 style="margin:6px 0 4px;">驚喜禮盒開箱！</h2>
+        <div class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;">${esc(t("rewards.gift_modal.badge"))}</div>
+        <h2 style="margin:6px 0 4px;">${esc(t("rewards.gift_modal.unbox_title"))}</h2>
         ${
           imgUrl
             ? `
@@ -2033,7 +2227,7 @@ class WorkspaceApp {
         }
         <div class="mq-gift-part-name" data-testid="gift-claimed-part-name">${esc(partName)}</div>
         <p style="margin:0;color:var(--ink-muted);font-weight:700;">
-          可愛的新禮物已經放進你的裝備櫃囉！
+          ${esc(t("rewards.gift_modal.unbox_sub"))}
         </p>
         <div class="mq-row" style="justify-content:center;margin-top:8px;">
           <button
@@ -2043,7 +2237,7 @@ class WorkspaceApp {
             data-testid="btn-equip-daily-gift"
             ${modal.equipped ? "disabled" : ""}
           >
-            ${modal.equipped ? "✓ 已帶在身邊！" : "♡ 馬上帶在身邊！"}
+            ${esc(modal.equipped ? t("rewards.gift_modal.equipped_btn") : t("rewards.gift_modal.equip_btn"))}
           </button>
           <button
             type="button"
@@ -2051,17 +2245,17 @@ class WorkspaceApp {
             class="mq-btn mq-btn-secondary"
             data-testid="btn-close-daily-gift"
           >
-            收進裝備櫃
+            ${esc(t("rewards.gift_modal.stash_btn"))}
           </button>
         </div>
       `;
     } else {
       const msg = modal.alreadyCollectedAll
-        ? "全部可愛夥伴都收集齊全了！你是最棒的救援小隊長！"
-        : "今日的可愛禮盒已經收進裝備櫃囉！";
+        ? t("rewards.gift_modal.all_collected_msg")
+        : t("rewards.gift_modal.already_claimed_msg");
       bodyHtml = `
-        <div class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;">特別慶祝貼紙</div>
-        <h2 style="margin:8px 0 4px;">太厲害了！</h2>
+        <div class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;">${esc(t("rewards.gift_modal.celebrate_badge"))}</div>
+        <h2 style="margin:8px 0 4px;">${esc(t("rewards.gift_modal.celebrate_title"))}</h2>
         <div class="mq-gift-sticker-celebrate" aria-hidden="true">🌟🎖️🌟</div>
         <p style="margin:0;color:var(--ink-muted);font-weight:700;">${esc(msg)}</p>
         <div class="mq-row" style="justify-content:center;margin-top:8px;">
@@ -2071,7 +2265,7 @@ class WorkspaceApp {
             class="mq-btn mq-btn-primary"
             data-testid="btn-close-daily-gift"
           >
-            收進裝備櫃・完成
+            ${esc(t("rewards.gift_modal.done_all_btn"))}
           </button>
         </div>
       `;
@@ -2102,6 +2296,9 @@ class WorkspaceApp {
     const chaptersByIdx = new Map();
     const chapterMetaByIdx = new Map();
 
+    const langMeta = getLanguageMeta();
+    const showVerticalZh = !langMeta.hide_zh_hints;
+
     if (manifestChapters.length > 0) {
       for (const ch of manifestChapters) {
         const idx = Number(ch.chapter_index);
@@ -2117,6 +2314,7 @@ class WorkspaceApp {
           chapter_index: i,
           title_zh: DEFAULT_CHAPTER_TITLES[i - 1],
           title_ivs: DEFAULT_CHAPTER_TITLES[i - 1],
+          title_en: t("stage_map.chapter_num", { num: formatNumber(i) }),
         });
       }
     }
@@ -2129,6 +2327,7 @@ class WorkspaceApp {
           chapter_index: chIdx,
           title_zh: `第 ${chIdx} 章`,
           title_ivs: `第 ${chIdx} 章`,
+          title_en: t("stage_map.chapter_num", { num: formatNumber(chIdx) }),
         });
       }
       chaptersByIdx.get(chIdx).push(stg);
@@ -2170,7 +2369,7 @@ class WorkspaceApp {
     const chapterPagerHtml =
       totalPages > 1
         ? `
-          <div class="mq-chapter-pager" role="group" aria-label="章節冊數切換" data-testid="chapter-pager">
+          <div class="mq-chapter-pager" role="group" aria-label="${esc(t("stage_map.chapter_pager_label"))}" data-testid="chapter-pager">
             ${Array.from({ length: totalPages }, (_, pIdx) => {
               const slice = sortedChapterIndices.slice(
                 pIdx * CHAPTERS_PER_PAGE,
@@ -2187,7 +2386,7 @@ class WorkspaceApp {
                   data-testid="chapter-page-${pIdx}"
                   aria-pressed="${pressed ? "true" : "false"}"
                 >
-                  第 ${firstCh}–${lastCh} 章
+                  ${esc(t("stage_map.chapter_range", { start: formatNumber(firstCh), end: formatNumber(lastCh) }))}
                 </button>
               `;
             }).join("")}
@@ -2223,6 +2422,10 @@ class WorkspaceApp {
     });
     const giftModalHtml = this._renderDailyGiftUnboxModalHtml();
 
+    const hqName =
+      (this.worldManifest?.hq_name_en ? pickLocalized(this.worldManifest, "hq_name") : null) ||
+      t("common.default_hq_name");
+
     mainEl.innerHTML = `
       ${retroToastHtml}
       <div class="mq-stage-map-top-row">
@@ -2232,8 +2435,8 @@ class WorkspaceApp {
       <section class="mq-card mq-stage-map-card" data-testid="stage-map">
         <div class="mq-row" style="justify-content:space-between;margin-bottom:8px;">
           <div class="mq-row" style="gap:10px;">
-            <span class="mq-pill">${esc(this.worldManifest?.hq_name || "喵喵樹屋基地")}</span>
-            <h1 style="margin:0;font-size:1.3rem;">選擇救援關卡</h1>
+            <span class="mq-pill">${esc(hqName)}</span>
+            <h1 style="margin:0;font-size:1.3rem;">${esc(t("stage_map.choose_stage"))}</h1>
           </div>
           ${chapterPagerHtml}
           <button
@@ -2243,11 +2446,11 @@ class WorkspaceApp {
             data-testid="btn-open-locker"
             ${lockerUsed ? "disabled" : ""}
           >
-            ${lockerUsed ? "本輪已使用裝備櫃" : "打開救援裝備櫃"}
+            ${esc(lockerUsed ? t("stage_map.locker_used_btn") : t("stage_map.open_locker_btn"))}
           </button>
         </div>
 
-        <div class="mq-chapter-tabs" role="tablist" aria-label="救援章節分頁">
+        <div class="mq-chapter-tabs" role="tablist" aria-label="${esc(t("stage_map.chapter_tabs_label"))}">
           ${pageChapterIndices
             .map((ch) => {
               const chStages = chaptersByIdx.get(ch) || [];
@@ -2257,6 +2460,9 @@ class WorkspaceApp {
               ).length;
               const selected = this.activeChapter === ch;
               const chMeta = chapterMetaByIdx.get(ch) || {};
+              const chTitle =
+                pickLocalized(chMeta, "title") ||
+                t("stage_map.chapter_num", { num: formatNumber(ch) });
               return `
                 <button
                   type="button"
@@ -2266,8 +2472,8 @@ class WorkspaceApp {
                   data-chapter-tab="${ch}"
                   data-testid="chapter-tab-${ch}"
                 >
-                  <span>${esc(chMeta.title_zh || `第 ${ch} 章`)}</span>
-                  <span style="font-size:0.82rem;opacity:0.9;">${clearedCount}/${chCoreStages.length} 關</span>
+                  <span>${esc(chTitle)}</span>
+                  <span style="font-size:0.82rem;opacity:0.9;">${esc(t("stage_map.cleared_count", { cleared: formatNumber(clearedCount), total: formatNumber(chCoreStages.length) }))}</span>
                 </button>
               `;
             })
@@ -2283,6 +2489,7 @@ class WorkspaceApp {
               const isParked = parkedStageId === stg.stage_id;
               const disabled = locked || (isTwilightOrGrace && !isParked);
               const starText = "★".repeat(stars) + "☆".repeat(Math.max(0, 3 - stars));
+              const stgTitle = pickLocalized(stg, "title") || stg.stage_id;
               return `
                 <article
                   class="mq-stage-card ${isParked ? "is-parked" : ""}"
@@ -2293,12 +2500,16 @@ class WorkspaceApp {
                 >
                   <div>
                     <div class="mq-row" style="justify-content:space-between;">
-                      <span class="mq-pill">第 ${esc(stg.order)} 關</span>
+                      <span class="mq-pill">${esc(t("stage_map.stage_num", { num: formatNumber(stg.order) }))}</span>
                       <span class="mq-stars">${esc(starText)}</span>
                     </div>
                     <div class="mq-stage-title-row">
-                      <h2 style="margin:0;font-size:1.02rem;line-height:1.3;min-width:0;overflow-wrap:anywhere;">${esc(stg.title_zh)}</h2>
-                      <div class="mq-stage-zh zh-vertical" data-testid="stage-zh-${esc(stg.stage_id)}">${formatVerticalZhHtml(stg.title_ivs || stg.title_zh)}</div>
+                      <h2 style="margin:0;font-size:1.02rem;line-height:1.3;min-width:0;overflow-wrap:anywhere;">${esc(stgTitle)}</h2>
+                      ${
+                        showVerticalZh
+                          ? `<div class="mq-stage-zh zh-vertical" data-testid="stage-zh-${esc(stg.stage_id)}">${formatVerticalZhHtml(stg.title_ivs || stg.title_zh)}</div>`
+                          : ""
+                      }
                     </div>
                   </div>
                   <button
@@ -2308,17 +2519,17 @@ class WorkspaceApp {
                     data-testid="btn-start-${esc(stg.stage_id)}"
                     ${disabled ? "disabled" : ""}
                   >
-                    ${
+                    ${esc(
                       locked
-                        ? "尚未解鎖"
+                        ? t("stage_map.locked")
                         : isTwilightOrGrace && !isParked
-                        ? "黃昏時間禁止開新關"
+                        ? t("stage_map.twilight_locked")
                         : isParked
-                        ? "繼續上次進度"
+                        ? t("stage_map.continue_parked")
                         : status === "cleared"
-                        ? "再挑戰一次"
-                        : "出發救援！"
-                    }
+                        ? t("stage_map.replay_stage")
+                        : t("stage_map.start_core")
+                    )}
                   </button>
                 </article>
               `;
@@ -2343,8 +2554,9 @@ class WorkspaceApp {
                   ? stages.find((s) => s.stage_id === stg.unlock_after_stage_id)
                   : null;
                 const lockedLabel = prereqStage
-                  ? `先完成第 ${prereqStage.order} 關解鎖`
-                  : "尚未解鎖";
+                  ? t("stage_map.prereq_stage", { num: formatNumber(prereqStage.order) })
+                  : t("stage_map.locked");
+                const stgTitle = pickLocalized(stg, "title") || stg.stage_id;
 
                 return `
                   <article
@@ -2356,22 +2568,24 @@ class WorkspaceApp {
                   >
                     <div class="mq-logic-card-info">
                       <span class="mq-pill" style="background:#E6DDF7;border-color:#B195E2;color:#4B2E83;">
-                        邏輯挑戰
+                        ${esc(t("stage_map.logic_badge"))}
                       </span>
                       ${
                         isParked
-                          ? `<span class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;" data-testid="parked-checkpoint-badge">進行中盤面</span>`
+                          ? `<span class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;" data-testid="parked-checkpoint-badge">${esc(t("stage_map.parked_badge"))}</span>`
                           : ""
                       }
                       <div style="min-width:0;">
-                        <div style="font-weight:900;font-size:1.05rem;">${esc(stg.title_zh)}</div>
+                        <div style="font-weight:900;font-size:1.05rem;">${esc(stgTitle)}</div>
                         <div style="font-size:0.85rem;color:var(--ink-muted);font-weight:700;">
-                          平行推理挑戰 · ${esc(starText)}
+                          ${esc(t("stage_map.logic_sub"))} · ${esc(starText)}
                         </div>
                       </div>
-                      <div class="mq-logic-zh zh-vertical" data-testid="stage-zh-${esc(stg.stage_id)}">
-                        ${formatVerticalZhHtml(stg.title_ivs || stg.title_zh)}
-                      </div>
+                      ${
+                        showVerticalZh
+                          ? `<div class="mq-logic-zh zh-vertical" data-testid="stage-zh-${esc(stg.stage_id)}">${formatVerticalZhHtml(stg.title_ivs || stg.title_zh)}</div>`
+                          : ""
+                      }
                     </div>
 
                     ${
@@ -2384,7 +2598,7 @@ class WorkspaceApp {
                           data-resume-continue="${esc(stg.stage_id)}"
                           data-testid="btn-resume-continue"
                         >
-                          繼續上次盤面
+                          ${esc(t("stage_map.resume_continue_btn"))}
                         </button>
                         <button
                           type="button"
@@ -2393,7 +2607,7 @@ class WorkspaceApp {
                           data-testid="btn-resume-restart"
                           ${isTwilightOrGrace ? "disabled" : ""}
                         >
-                          重新開始這盤
+                          ${esc(t("stage_map.resume_restart_btn"))}
                         </button>
                       </div>
                     `
@@ -2405,17 +2619,17 @@ class WorkspaceApp {
                         data-testid="btn-start-${esc(stg.stage_id)}"
                         ${disabled ? "disabled" : ""}
                       >
-                        ${
+                        ${esc(
                           locked
-                            ? esc(lockedLabel)
+                            ? lockedLabel
                             : isTwilightOrGrace && !isParked
-                            ? "黃昏時間禁止開新關"
+                            ? t("stage_map.twilight_locked")
                             : isParked
-                            ? "繼續上次挑戰"
+                            ? t("stage_map.continue_challenge")
                             : status === "cleared"
-                            ? "再挑戰一次"
-                            : "開始邏輯挑戰"
-                        }
+                            ? t("stage_map.replay_stage")
+                            : t("stage_map.start_logic")
+                        )}
                       </button>
                     `
                     }
@@ -2435,8 +2649,9 @@ class WorkspaceApp {
                   ? stages.find((s) => s.stage_id === stg.unlock_after_stage_id)
                   : null;
                 const lockedLabel = prereqStage
-                  ? `完成前一關英文解鎖`
-                  : "尚未解鎖";
+                  ? t("stage_map.prereq_english")
+                  : t("stage_map.locked");
+                const stgTitle = pickLocalized(stg, "title") || stg.stage_id;
 
                 return `
                   <article
@@ -2448,17 +2663,19 @@ class WorkspaceApp {
                   >
                     <div class="mq-logic-card-info">
                       <span class="mq-pill mq-eng-badge">
-                        英文冒險
+                        ${esc(t("stage_map.english_badge"))}
                       </span>
                       <div style="min-width:0;">
-                        <div style="font-weight:900;font-size:1.05rem;">${esc(stg.title_zh)}</div>
+                        <div style="font-weight:900;font-size:1.05rem;">${esc(stgTitle)}</div>
                         <div style="font-size:0.85rem;color:var(--ink-muted);font-weight:700;">
-                          聽力發音挑戰 · ${esc(starText)}
+                          ${esc(t("stage_map.english_sub"))} · ${esc(starText)}
                         </div>
                       </div>
-                      <div class="mq-logic-zh zh-vertical" data-testid="stage-zh-${esc(stg.stage_id)}">
-                        ${formatVerticalZhHtml(stg.title_ivs || stg.title_zh)}
-                      </div>
+                      ${
+                        showVerticalZh
+                          ? `<div class="mq-logic-zh zh-vertical" data-testid="stage-zh-${esc(stg.stage_id)}">${formatVerticalZhHtml(stg.title_ivs || stg.title_zh)}</div>`
+                          : ""
+                      }
                     </div>
 
                     <button
@@ -2468,17 +2685,17 @@ class WorkspaceApp {
                       data-testid="btn-start-${esc(stg.stage_id)}"
                       ${disabled ? "disabled" : ""}
                     >
-                      ${
+                      ${esc(
                         locked
-                          ? esc(lockedLabel)
+                          ? lockedLabel
                           : isTwilightOrGrace && !isParked
-                          ? "黃昏時間禁止開新關"
+                          ? t("stage_map.twilight_locked")
                           : isParked
-                          ? "繼續上次挑戰"
+                          ? t("stage_map.continue_challenge")
                           : status === "cleared"
-                          ? "再挑戰一次"
-                          : "開始英文冒險"
-                      }
+                          ? t("stage_map.replay_stage")
+                          : t("stage_map.start_english")
+                      )}
                     </button>
                   </article>
                 `;
@@ -2495,7 +2712,10 @@ class WorkspaceApp {
                 const prereqStage = stg.unlock_after_stage_id
                   ? stages.find((s) => s.stage_id === stg.unlock_after_stage_id)
                   : null;
-                const lockedLabel = prereqStage ? "完成前關解鎖" : "尚未解鎖";
+                const lockedLabel = prereqStage
+                  ? t("stage_map.prereq_prev")
+                  : t("stage_map.locked");
+                const stgTitle = pickLocalized(stg, "title") || stg.stage_id;
 
                 return `
                   <article
@@ -2506,16 +2726,18 @@ class WorkspaceApp {
                     data-testid="stage-card-${esc(stg.stage_id)}"
                   >
                     <div class="mq-logic-card-info">
-                      <span class="mq-pill mq-zh-badge">國語理解</span>
+                      <span class="mq-pill mq-zh-badge">${esc(t("stage_map.chinese_badge"))}</span>
                       <div style="min-width:0;">
-                        <div style="font-weight:900;font-size:0.95rem;">${esc(stg.title_zh)}</div>
+                        <div style="font-weight:900;font-size:0.95rem;">${esc(stgTitle)}</div>
                         <div style="font-size:0.8rem;color:var(--ink-muted);font-weight:700;">
-                          積木動作挑戰 · ${esc(starText)}
+                          ${esc(t("stage_map.chinese_sub"))} · ${esc(starText)}
                         </div>
                       </div>
-                      <div class="mq-logic-zh zh-vertical" data-testid="stage-zh-${esc(stg.stage_id)}">
-                        ${formatVerticalZhHtml(stg.title_ivs || stg.title_zh)}
-                      </div>
+                      ${
+                        showVerticalZh
+                          ? `<div class="mq-logic-zh zh-vertical" data-testid="stage-zh-${esc(stg.stage_id)}">${formatVerticalZhHtml(stg.title_ivs || stg.title_zh)}</div>`
+                          : ""
+                      }
                     </div>
 
                     <button
@@ -2525,17 +2747,17 @@ class WorkspaceApp {
                       data-testid="btn-start-${esc(stg.stage_id)}"
                       ${disabled ? "disabled" : ""}
                     >
-                      ${
+                      ${esc(
                         locked
-                          ? esc(lockedLabel)
+                          ? lockedLabel
                           : isTwilightOrGrace && !isParked
-                          ? "黃昏時間禁開"
+                          ? t("stage_map.twilight_locked_short")
                           : isParked
-                          ? "繼續上次挑戰"
+                          ? t("stage_map.continue_challenge")
                           : status === "cleared"
-                          ? "再玩一次"
-                          : "開始國語"
-                      }
+                          ? t("stage_map.replay_short")
+                          : t("stage_map.start_chinese")
+                      )}
                     </button>
                   </article>
                 `;
@@ -2552,17 +2774,21 @@ class WorkspaceApp {
           ? `
         <div class="mq-modal-backdrop" data-testid="checkpoint-overwrite-modal" role="dialog" aria-modal="true">
           <div class="mq-card mq-overwrite-modal">
-            <div class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;">進度提醒</div>
-            <h2 style="margin:0;">目前還有未完的挑戰盤面，開新關卡會蓋掉舊進度喔！</h2>
+            <div class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;">${esc(t("stage_map.overwrite_modal.pill"))}</div>
+            <h2 style="margin:0;">${esc(t("stage_map.overwrite_modal.title"))}</h2>
             <p style="margin:0;color:var(--ink-muted);font-weight:700;">
-              確定要改玩「${esc(this.pendingOverwriteStage.title_zh)}」嗎？
+              ${esc(
+                t("stage_map.overwrite_modal.desc", {
+                  title: pickLocalized(this.pendingOverwriteStage, "title") || "",
+                })
+              )}
             </p>
             <div class="mq-row" style="justify-content:flex-end;">
               <button type="button" id="btn-cancel-overwrite" class="mq-btn mq-btn-secondary" data-testid="btn-cancel-overwrite">
-                先不換關
+                ${esc(t("stage_map.overwrite_modal.cancel_btn"))}
               </button>
               <button type="button" id="btn-confirm-overwrite" class="mq-btn mq-btn-primary" data-testid="btn-confirm-overwrite">
-                確定開新關卡
+                ${esc(t("stage_map.overwrite_modal.confirm_btn"))}
               </button>
             </div>
           </div>

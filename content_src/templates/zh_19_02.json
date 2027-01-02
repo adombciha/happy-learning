@@ -27,12 +27,19 @@
           "台灣黑熊有月牙",
           "對點頭錯搖頭"
         ],
+        "story_lines_en": [
+          "Black Bear has a white crescent",
+          "Nod yes if true, shake no if false"
+        ],
         "question_zh": "這句話對不對？",
         "question_ivs": "這句話對不對？",
+        "question_en": "Is this statement true?",
         "scene_item_id": "taiwan_black_bear",
         "clue_label_zh": "回想台灣黑熊胸前的記號",
+        "clue_label_en": "Remember the mark on Black Bear's chest",
         "evidence_zh": "沒錯！胸前有月牙",
         "evidence_ivs": "沒錯！胸前有月牙",
+        "evidence_en": "Yes! Has a crescent on its chest",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -78,24 +85,28 @@
             "action_code": "nod_yes",
             "label_zh": "點點頭",
             "label_ivs": "點點頭",
+            "label_en": "Nod yes",
             "icon_glyph": "🙆"
           },
           {
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "closed_fist",
             "label_zh": "握拳頭",
             "label_ivs": "握拳頭",
+            "label_en": "Make a fist",
             "icon_glyph": "✊"
           }
         ]
@@ -123,12 +134,19 @@
           "馴鹿沒有大角嗎",
           "對點頭錯搖頭"
         ],
+        "story_lines_en": [
+          "Do reindeer have no antlers?",
+          "Nod yes if true, shake no if false"
+        ],
         "question_zh": "想清楚再回答！",
         "question_ivs": "想清楚再回答！",
+        "question_en": "Think carefully and answer!",
         "scene_item_id": "reindeer",
         "clue_label_zh": "馴鹿頭上其實長了大角",
+        "clue_label_en": "Reindeer actually have big antlers",
         "evidence_zh": "不對喔，馴鹿有大角",
         "evidence_ivs": "不對喔，馴鹿有大角",
+        "evidence_en": "False — reindeer have big antlers",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -174,24 +192,28 @@
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "nod_yes",
             "label_zh": "點點頭",
             "label_ivs": "點點頭",
+            "label_en": "Nod yes",
             "icon_glyph": "🙆"
           },
           {
             "action_code": "thumb_up",
             "label_zh": "比個讚",
             "label_ivs": "比個讚",
+            "label_en": "Thumbs up",
             "icon_glyph": "👍"
           },
           {
             "action_code": "victory",
             "label_zh": "比勝利",
             "label_ivs": "比勝利",
+            "label_en": "Peace sign",
             "icon_glyph": "✌️"
           }
         ]
@@ -219,12 +241,19 @@
           "老鷹飛在最高空",
           "快用手指向上面"
         ],
+        "story_lines_en": [
+          "Eagle flies highest in the sky",
+          "Point your finger up right now"
+        ],
         "question_zh": "指給大家看看吧",
         "question_ivs": "指給大家看看吧",
+        "question_en": "Point to show everyone!",
         "scene_item_id": "eagle",
         "clue_label_zh": "高空在頭頂上面方向",
+        "clue_label_en": "High up means above your head",
         "evidence_zh": "指上面找老鷹",
         "evidence_ivs": "指上面找老鷹",
+        "evidence_en": "Point up to spot Eagle",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -270,24 +299,28 @@
             "action_code": "point_up",
             "label_zh": "指上面",
             "label_ivs": "指上面",
+            "label_en": "Point up",
             "icon_glyph": "☝️"
           },
           {
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "closed_fist",
             "label_zh": "握拳頭",
             "label_ivs": "握拳頭",
+            "label_en": "Make a fist",
             "icon_glyph": "✊"
           }
         ]
@@ -315,12 +348,19 @@
           "熊貓最愛吃竹葉",
           "這個答對比個讚"
         ],
+        "story_lines_en": [
+          "Pandas love eating bamboo leaves",
+          "Correct answer — give a thumbs up!"
+        ],
         "question_zh": "快比出稱讚手勢！",
         "question_ivs": "快比出稱讚手勢！",
+        "question_en": "Show the praise sign!",
         "scene_item_id": "panda",
         "clue_label_zh": "說對了就豎起大拇指",
+        "clue_label_en": "Give a thumbs up for a true fact",
         "evidence_zh": "熊貓吃竹葉比個讚",
         "evidence_ivs": "熊貓吃竹葉比個讚",
+        "evidence_en": "Panda loves bamboo — thumbs up",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -366,24 +406,28 @@
             "action_code": "thumb_up",
             "label_zh": "比個讚",
             "label_ivs": "比個讚",
+            "label_en": "Thumbs up",
             "icon_glyph": "👍"
           },
           {
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "look_left",
             "label_zh": "看左邊",
             "label_ivs": "看左邊",
+            "label_en": "Look left",
             "icon_glyph": "👈"
           }
         ]
@@ -411,12 +455,19 @@
           "企鵝住在火熱地",
           "對點頭錯搖頭"
         ],
+        "story_lines_en": [
+          "Do penguins live in hot deserts?",
+          "Nod yes if true, shake no if false"
+        ],
         "question_zh": "快用動作回答！",
         "question_ivs": "快用動作回答！",
+        "question_en": "Answer with an action!",
         "scene_item_id": "penguin",
         "clue_label_zh": "企鵝住在寒冷冰天雪地",
+        "clue_label_en": "Penguins live in snowy, icy places",
         "evidence_zh": "錯！要左右搖搖頭",
         "evidence_ivs": "錯！要左右搖搖頭",
+        "evidence_en": "False! Shake your head",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -462,24 +513,28 @@
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "nod_yes",
             "label_zh": "點點頭",
             "label_ivs": "點點頭",
+            "label_en": "Nod yes",
             "icon_glyph": "🙆"
           },
           {
             "action_code": "smile_big",
             "label_zh": "笑一笑",
             "label_ivs": "笑一笑",
+            "label_en": "Big smile",
             "icon_glyph": "😊"
           },
           {
             "action_code": "victory",
             "label_zh": "比勝利",
             "label_ivs": "比勝利",
+            "label_en": "Peace sign",
             "icon_glyph": "✌️"
           }
         ]
@@ -507,12 +562,19 @@
           "笑笑羊笑得好甜",
           "一起開心笑一笑"
         ],
+        "story_lines_en": [
+          "Sheep has the sweetest smile",
+          "Let's all smile happily"
+        ],
         "question_zh": "露出一樣的笑容",
         "question_ivs": "露出一樣的笑容",
+        "question_en": "Show the same big smile!",
         "scene_item_id": "sheep",
         "clue_label_zh": "學笑笑羊嘴角往上笑",
+        "clue_label_en": "Smile brightly just like Sheep",
         "evidence_zh": "一起開心笑一笑",
         "evidence_ivs": "一起開心笑一笑",
+        "evidence_en": "Give a happy smile together",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -558,24 +620,28 @@
             "action_code": "smile_big",
             "label_zh": "笑一笑",
             "label_ivs": "笑一笑",
+            "label_en": "Big smile",
             "icon_glyph": "😊"
           },
           {
             "action_code": "open_mouth",
             "label_zh": "張大嘴",
             "label_ivs": "張大嘴",
+            "label_en": "Open mouth",
             "icon_glyph": "😮"
           },
           {
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "closed_fist",
             "label_zh": "握拳頭",
             "label_ivs": "握拳頭",
+            "label_en": "Make a fist",
             "icon_glyph": "✊"
           }
         ]

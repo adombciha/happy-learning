@@ -34,35 +34,58 @@ export const DEFAULT_REWARDS_COPY = Object.freeze({
     explore_new: {
       title_zh: "今天完成一關冒險",
       title_ivs: "今天完成一關冒險",
+      title_en: "Complete 1 adventure stage today",
     },
     animal_helper_review: {
       title_zh: "小動物需要你幫忙再巡邏一次",
       title_ivs: "小動物需要你幫忙再巡邏一次",
+      title_en: "An animal friend needs your patrol help again",
     },
     earn_stars: {
       title_zh: "收集閃亮星星或完成兩關",
       title_ivs: "收集閃亮星星或完成兩關",
+      title_en: "Collect 3 bright stars or clear 2 stages",
     },
   },
   unlock_hints: {
     daily_gift: {
       text_zh: "完成今日禮盒解鎖",
       text_ivs: "完成今日禮盒解鎖",
+      text_en: "Unlock with today's gift box",
     },
     star_milestone: {
       text_zh: "累積星星解鎖",
       text_ivs: "累積星星解鎖",
+      text_en: "Unlock by collecting stars",
     },
     stage: {
       text_zh: "過關解鎖",
       text_ivs: "過關解鎖",
+      text_en: "Clear stage to unlock",
     },
   },
   gift_unbox: {
     heading_zh: "打開今日可愛禮盒",
     heading_ivs: "打開今日可愛禮盒",
+    heading_en: "Open Today's Cute Gift Box",
+    title_zh: "今日驚喜禮盒",
+    title_ivs: "今日驚喜禮盒",
+    title_en: "Today's Surprise Gift Box",
+    subtitle_zh: "可愛的新夥伴來找你玩囉",
+    subtitle_ivs: "可愛的新夥伴來找你玩囉",
+    subtitle_en: "A cute new friend is here to play!",
     collected_all_zh: "全部可愛夥伴都收集齊全了",
     collected_all_ivs: "全部可愛夥伴都收集齊全了",
+    collected_all_en: "You have collected all the cute partners!",
+    equip_btn_zh: "馬上帶在身邊",
+    equip_btn_ivs: "馬上帶在身邊",
+    equip_btn_en: "Equip Right Now",
+    stash_btn_zh: "收進裝備櫃",
+    stash_btn_ivs: "收進裝備櫃",
+    stash_btn_en: "Put in Gear Locker",
+    done_btn_zh: "完成",
+    done_btn_ivs: "完成",
+    done_btn_en: "Done",
   },
 });
 
@@ -156,7 +179,7 @@ async function ensurePackBootstrap(packStore) {
 }
 
 export function loadRewardsCopy(packStore) {
-  const worldManifest = packStore.getWorldManifest() || {};
+  const worldManifest = packStore?.getWorldManifest?.() || {};
   const loaded = worldManifest.rewards_copy;
   if (!loaded || typeof loaded !== "object") {
     return DEFAULT_REWARDS_COPY;
@@ -166,10 +189,20 @@ export function loadRewardsCopy(packStore) {
     unlock_hints: { ...DEFAULT_REWARDS_COPY.unlock_hints },
     gift_unbox: { ...DEFAULT_REWARDS_COPY.gift_unbox },
   };
-  for (const section of ["missions", "unlock_hints", "gift_unbox"]) {
-    if (loaded[section] && typeof loaded[section] === "object") {
-      merged[section] = { ...merged[section], ...loaded[section] };
+  for (const section of ["missions", "unlock_hints"]) {
+    const rawSec = loaded[section];
+    if (rawSec && typeof rawSec === "object") {
+      for (const [k, v] of Object.entries(rawSec)) {
+        if (v && typeof v === "object" && merged[section][k]) {
+          merged[section][k] = { ...merged[section][k], ...v };
+        } else {
+          merged[section][k] = v;
+        }
+      }
     }
+  }
+  if (loaded.gift_unbox && typeof loaded.gift_unbox === "object") {
+    merged.gift_unbox = { ...merged.gift_unbox, ...loaded.gift_unbox };
   }
   return merged;
 }
@@ -267,20 +300,47 @@ function decodeMissionsStorage(row) {
   return { items: [], stars_earned_today: 0, clears_today: 0 };
 }
 
-function toChildSnapshot(row) {
+function resolveMissionCopy(kind, storedItem, copyDict) {
+  const missionsCopy = (copyDict || DEFAULT_REWARDS_COPY).missions || {};
+  const kindCopy =
+    missionsCopy && typeof missionsCopy === "object" ? missionsCopy[kind] : null;
+  const kindObj = kindCopy && typeof kindCopy === "object" ? kindCopy : {};
+
+  const titleZh = String(storedItem.title_zh || kindObj.title_zh || "");
+  const titleIvs = String(storedItem.title_ivs || kindObj.title_ivs || titleZh);
+  const rawEn = kindObj.title_en || storedItem.title_en || null;
+  const titleEn = rawEn ? String(rawEn) : null;
+  const rawI18n = kindObj.i18n || storedItem.i18n || null;
+  const i18n = rawI18n && typeof rawI18n === "object" ? rawI18n : null;
+  return { titleZh, titleIvs, titleEn, i18n };
+}
+
+function toChildSnapshot(row, copyDict = null, packStore = null) {
+  const resolvedCopy =
+    copyDict || (packStore ? loadRewardsCopy(packStore) : DEFAULT_REWARDS_COPY);
   const { items } = decodeMissionsStorage(row);
   return {
     local_date: String(row.local_date),
-    missions: items.map((m) => ({
-      mission_id: String(m.mission_id),
-      kind: m.kind,
-      title_zh: String(m.title_zh),
-      title_ivs: String(m.title_ivs),
-      target_count: Number(m.target_count),
-      current_count: Number(m.current_count),
-      completed: Boolean(m.completed),
-      target_stage_id: m.target_stage_id ?? null,
-    })),
+    missions: items.map((m) => {
+      const kind = String(m.kind);
+      const { titleZh, titleIvs, titleEn, i18n } = resolveMissionCopy(
+        kind,
+        m,
+        resolvedCopy
+      );
+      return {
+        mission_id: String(m.mission_id),
+        kind: m.kind,
+        title_zh: titleZh,
+        title_ivs: titleIvs,
+        title_en: titleEn,
+        target_count: Number(m.target_count),
+        current_count: Number(m.current_count),
+        completed: Boolean(m.completed),
+        target_stage_id: m.target_stage_id ?? null,
+        i18n,
+      };
+    }),
     completed_count: Number(row.completed_count || 0),
     gift_earned: Boolean(row.gift_earned),
     gift_claimed: row.gift_claimed_at !== null && row.gift_claimed_at !== undefined,
@@ -532,7 +592,7 @@ async function ensureDailyMissionsRow(storage, packStore, profileId, nowTs = und
 export async function ensureDailyMissions(storage, packStore, profileOrId, { nowTs } = {}) {
   const profileId = resolveProfileId(profileOrId);
   const row = await ensureDailyMissionsRow(storage, packStore, profileId, nowTs);
-  return toChildSnapshot(row);
+  return toChildSnapshot(row, loadRewardsCopy(packStore), packStore);
 }
 
 /**
@@ -542,18 +602,25 @@ export async function buildParentMissionSummary(storage, packStore, profileOrId,
   const profileId = resolveProfileId(profileOrId);
   const row = await ensureDailyMissionsRow(storage, packStore, profileId, nowTs);
   const meta = await ensureRewardMeta(storage, profileId);
+  const copyDict = loadRewardsCopy(packStore);
   const { items } = decodeMissionsStorage(row);
 
-  const parentItems = items.map((m) => ({
-    mission_id: String(m.mission_id),
-    kind: m.kind,
-    title_zh: String(m.title_zh),
-    target_count: Number(m.target_count),
-    current_count: Number(m.current_count),
-    completed: Boolean(m.completed),
-    target_stage_id: m.target_stage_id ?? null,
-    reason_code: m.reason_code ?? null,
-  }));
+  const parentItems = items.map((m) => {
+    const kind = String(m.kind);
+    const { titleZh, titleEn, i18n } = resolveMissionCopy(kind, m, copyDict);
+    return {
+      mission_id: String(m.mission_id),
+      kind: m.kind,
+      title_zh: titleZh,
+      title_en: titleEn,
+      target_count: Number(m.target_count),
+      current_count: Number(m.current_count),
+      completed: Boolean(m.completed),
+      target_stage_id: m.target_stage_id ?? null,
+      reason_code: m.reason_code ?? null,
+      i18n,
+    };
+  });
 
   const unclaimed = meta.unclaimed_gift_dates || [];
   return {
@@ -703,7 +770,7 @@ export async function recordStageClearForRewards(
 
   const unclaimedCount = unclaimedDates.length;
   return {
-    daily_missions: toChildSnapshot(updatedRow),
+    daily_missions: toChildSnapshot(updatedRow, loadRewardsCopy(packStore), packStore),
     newly_unlocked_star_parts: newlyUnlockedStarParts,
     daily_gift_ready: unclaimedCount > 0,
     unclaimed_gift_count: unclaimedCount,

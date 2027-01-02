@@ -12,6 +12,12 @@ from typing import Any
 DEFAULT_CONTENT_SRC = Path("content_src")
 DEFAULT_WORLD_DIR = Path("world_registry")
 
+CJK_RE = re.compile(r"[\u4e00-\u9fff\u3100-\u312f]")
+PLACEHOLDER_RE = re.compile(r"\{([a-zA-Z0-9_]+)\}")
+PLURAL_CATEGORIES: frozenset[str] = frozenset(
+    {"zero", "one", "two", "few", "many", "other"}
+)
+
 REQUIRED_RULE_FEEDBACK_IDS: frozenset[str] = frozenset(
     {
         "RULE_BIG_ON_SMALL",
@@ -1597,6 +1603,386 @@ def validate_world_asset_references(
                         )
 
 
+def load_dynamic_forbidden_local_names(world_dir: Path) -> set[str]:
+    """Load personal/local names dynamically from world_registry/local/names.json if present."""
+    names: set[str] = set()
+    local_names_path = world_dir / "local" / "names.json"
+    if not local_names_path.is_file():
+        return names
+    try:
+        data = json.loads(local_names_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError):
+        return names
+    if not isinstance(data, dict):
+        return names
+
+    def _collect_str(val: Any) -> None:
+        if isinstance(val, str) and val.strip():
+            names.add(val.strip().lower())
+        elif isinstance(val, dict):
+            for sub in val.values():
+                _collect_str(sub)
+
+    for key in ("hq_name", "hq_name_en", "hq_name_i18n"):
+        _collect_str(data.get(key))
+    chars = data.get("characters")
+    if isinstance(chars, dict):
+        for entry in chars.values():
+            if isinstance(entry, dict):
+                for key in ("display_name", "display_name_en", "zh_ivs", "i18n"):
+                    _collect_str(entry.get(key))
+    return names
+
+
+def validate_clean_en_text(
+    value: Any,
+    *,
+    context: str,
+    forbidden_local_names: set[str] | None = None,
+    check_proper_names: bool = False,
+) -> None:
+    """Validate a non-empty English field free of CJK characters and personal names."""
+    if not isinstance(value, str) or not value.strip():
+        raise ContentValidationError(f"Missing or empty English field: {context}")
+    if CJK_RE.search(value):
+        raise ContentValidationError(
+            f"CJK character leaked into English field {context}: {value!r}"
+        )
+    if check_proper_names:
+        lint_role_callsign(value, context=context)
+    if forbidden_local_names:
+        lowered = value.lower()
+        for bad in forbidden_local_names:
+            if len(bad) < 2:
+                continue
+            if bad.isascii():
+                if re.search(rf"\b{re.escape(bad)}\b", lowered):
+                    raise ContentValidationError(
+                        f"Personal/local name leaked into {context}: {value!r}"
+                    )
+            elif bad in value:
+                raise ContentValidationError(
+                    f"Personal/local name leaked into {context}: {value!r}"
+                )
+
+
+def _iter_registry_entries(raw: Any) -> list[dict[str, Any]]:
+    if isinstance(raw, dict):
+        return [v for v in raw.values() if isinstance(v, dict)]
+    if isinstance(raw, list):
+        return [v for v in raw if isinstance(v, dict)]
+    return []
+
+
+def validate_world_bilingual(
+    world_dir: Path,
+    forbidden_local_names: set[str],
+) -> None:
+    """Validate required *_en fields across public world_registry/*.json files."""
+    parts_raw = json.loads((world_dir / "avatar_parts.json").read_text(encoding="utf-8"))
+    for idx, item in enumerate(_iter_registry_entries(parts_raw)):
+        pid = item.get("part_id", idx)
+        validate_clean_en_text(
+            item.get("name_en"),
+            context=f"avatar_parts[{pid}].name_en",
+            forbidden_local_names=forbidden_local_names,
+        )
+
+    biomes_raw = json.loads((world_dir / "biomes.json").read_text(encoding="utf-8"))
+    for idx, item in enumerate(_iter_registry_entries(biomes_raw)):
+        bid = item.get("biome_id", idx)
+        validate_clean_en_text(
+            item.get("name_en"),
+            context=f"biomes[{bid}].name_en",
+            forbidden_local_names=forbidden_local_names,
+        )
+
+    bosses_raw = json.loads((world_dir / "bosses.json").read_text(encoding="utf-8"))
+    for idx, item in enumerate(_iter_registry_entries(bosses_raw)):
+        bid = item.get("boss_id", idx)
+        validate_clean_en_text(
+            item.get("name_en"),
+            context=f"bosses[{bid}].name_en",
+            forbidden_local_names=forbidden_local_names,
+        )
+
+    chars_raw = json.loads((world_dir / "characters.json").read_text(encoding="utf-8"))
+    for idx, item in enumerate(_iter_registry_entries(chars_raw)):
+        cid = item.get("character_id", idx)
+        validate_clean_en_text(
+            item.get("display_name_en"),
+            context=f"characters[{cid}].display_name_en",
+            forbidden_local_names=forbidden_local_names,
+            check_proper_names=True,
+        )
+
+    vehicles_raw = json.loads((world_dir / "vehicles.json").read_text(encoding="utf-8"))
+    for idx, item in enumerate(_iter_registry_entries(vehicles_raw)):
+        vid = item.get("vehicle_id", idx)
+        validate_clean_en_text(
+            item.get("name_en"),
+            context=f"vehicles[{vid}].name_en",
+            forbidden_local_names=forbidden_local_names,
+        )
+
+    rewards_path = world_dir / "rewards_copy.json"
+    if not rewards_path.is_file():
+        raise ContentValidationError(f"Missing required {rewards_path}")
+    rewards_copy = json.loads(rewards_path.read_text(encoding="utf-8"))
+    missions = rewards_copy.get("missions")
+    if not isinstance(missions, dict) or not missions:
+        raise ContentValidationError("rewards_copy.json missing missions group")
+    for kind, entry in missions.items():
+        if not isinstance(entry, dict):
+            raise ContentValidationError(f"rewards_copy.missions[{kind}] must be an object")
+        validate_clean_en_text(
+            entry.get("title_en"),
+            context=f"rewards_copy.missions[{kind}].title_en",
+            forbidden_local_names=forbidden_local_names,
+        )
+    hints = rewards_copy.get("unlock_hints")
+    if not isinstance(hints, dict) or not hints:
+        raise ContentValidationError("rewards_copy.json missing unlock_hints group")
+    for kind, entry in hints.items():
+        if not isinstance(entry, dict):
+            raise ContentValidationError(f"rewards_copy.unlock_hints[{kind}] must be an object")
+        validate_clean_en_text(
+            entry.get("text_en"),
+            context=f"rewards_copy.unlock_hints[{kind}].text_en",
+            forbidden_local_names=forbidden_local_names,
+        )
+    gift_unbox = rewards_copy.get("gift_unbox")
+    if not isinstance(gift_unbox, dict):
+        raise ContentValidationError("rewards_copy.json missing gift_unbox group")
+    for key in (
+        "heading_en",
+        "title_en",
+        "subtitle_en",
+        "collected_all_en",
+        "equip_btn_en",
+        "stash_btn_en",
+        "done_btn_en",
+    ):
+        validate_clean_en_text(
+            gift_unbox.get(key),
+            context=f"rewards_copy.gift_unbox.{key}",
+            forbidden_local_names=forbidden_local_names,
+        )
+
+
+def validate_curriculum_bilingual(
+    curriculum: dict[str, Any],
+    forbidden_local_names: set[str],
+) -> None:
+    """Validate title_en on all chapters and stages in curriculum_v1.json."""
+    for ch in curriculum.get("chapters", []):
+        validate_clean_en_text(
+            ch.get("title_en"),
+            context=f"curriculum.chapters[{ch.get('chapter_index')}].title_en",
+            forbidden_local_names=forbidden_local_names,
+        )
+    for stg in curriculum.get("stages", []):
+        validate_clean_en_text(
+            stg.get("title_en"),
+            context=f"curriculum.stages[{stg.get('stage_id')}].title_en",
+            forbidden_local_names=forbidden_local_names,
+        )
+
+
+def _flatten_locale_dict(obj: Any, prefix: str = "") -> dict[str, str]:
+    if not isinstance(obj, dict):
+        raise ContentValidationError(f"Locale resource must be a JSON object at {prefix or 'root'}")
+    out: dict[str, str] = {}
+    for k, v in obj.items():
+        full = f"{prefix}.{k}" if prefix else str(k)
+        if isinstance(v, dict):
+            out.update(_flatten_locale_dict(v, full))
+        elif isinstance(v, str):
+            out[full] = v
+        else:
+            raise ContentValidationError(
+                f"Locale resource value must be string or object at {full}: {v!r}"
+            )
+    return out
+
+
+def _group_plural_keys(flat: dict[str, str]) -> dict[str, dict[str, str]]:
+    grouped: dict[str, dict[str, str]] = {}
+    for key, val in flat.items():
+        if "." in key:
+            base, suffix = key.rsplit(".", 1)
+            if suffix in PLURAL_CATEGORIES:
+                grouped.setdefault(base, {})[suffix] = val
+                continue
+        grouped.setdefault(key, {})["_exact"] = val
+    return grouped
+
+
+def validate_locales_manifest(
+    locales_dir: Path,
+    forbidden_local_names: set[str],
+) -> None:
+    """Validate web/locales/index.json capabilities, fallback cycles, and dictionary symmetry."""
+    index_path = locales_dir / "index.json"
+    if not index_path.is_file():
+        raise ContentValidationError(f"Missing locale manifest: {index_path}")
+    try:
+        manifest = json.loads(index_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError) as exc:
+        raise ContentValidationError(f"Invalid locale manifest {index_path}: {exc}") from exc
+
+    if not isinstance(manifest, dict):
+        raise ContentValidationError("web/locales/index.json must be a JSON object")
+
+    languages = manifest.get("languages")
+    voices = manifest.get("voices")
+    if not isinstance(languages, list) or not languages:
+        raise ContentValidationError("web/locales/index.json languages[] must be non-empty")
+    if not isinstance(voices, list) or not voices:
+        raise ContentValidationError("web/locales/index.json voices[] must be non-empty")
+
+    by_lang: dict[str, dict[str, Any]] = {}
+    for entry in languages:
+        if (
+            not isinstance(entry, dict)
+            or not isinstance(entry.get("code"), str)
+            or not entry["code"].strip()
+        ):
+            raise ContentValidationError(f"Invalid language entry in index.json: {entry!r}")
+        code = entry["code"]
+        if code in by_lang:
+            raise ContentValidationError(f"Duplicate language code {code!r} in index.json")
+        by_lang[code] = entry
+
+    by_voice: dict[str, dict[str, Any]] = {}
+    for entry in voices:
+        if (
+            not isinstance(entry, dict)
+            or not isinstance(entry.get("code"), str)
+            or not entry["code"].strip()
+        ):
+            raise ContentValidationError(f"Invalid voice entry in index.json: {entry!r}")
+        code = entry["code"]
+        if code in by_voice:
+            raise ContentValidationError(f"Duplicate voice code {code!r} in index.json")
+        by_voice[code] = entry
+
+    default_lang = manifest.get("default_language")
+    default_voice = manifest.get("default_voice")
+    if default_lang not in by_lang:
+        raise ContentValidationError(f"Invalid default_language {default_lang!r} in index.json")
+    if default_voice not in by_voice:
+        raise ContentValidationError(f"Invalid default_voice {default_voice!r} in index.json")
+
+    locales_root = locales_dir.resolve()
+    resource_files: dict[str, list[dict[str, Any]]] = {}
+    for code, entry in by_lang.items():
+        if not isinstance(entry.get("show_en_subtitle"), bool):
+            raise ContentValidationError(
+                f"Language {code!r} must define boolean show_en_subtitle"
+            )
+        if code in {"zh-TW-bpmf", "zh-TW"} and entry["show_en_subtitle"] is not False:
+            raise ContentValidationError(
+                f"Language {code!r} must set show_en_subtitle to false"
+            )
+
+        res_file = entry.get("resource_file")
+        if not isinstance(res_file, str) or not res_file.strip():
+            raise ContentValidationError(f"Language {code!r} missing resource_file")
+        res_path = (locales_root / res_file).resolve()
+        if locales_root not in res_path.parents or not res_path.is_file():
+            raise ContentValidationError(
+                f"Language {code!r} resource_file missing or escapes locales dir: {res_file!r}"
+            )
+        resource_files.setdefault(res_file, []).append(entry)
+
+        overlay_file = entry.get("content_overlay_file")
+        if overlay_file is not None:
+            if not isinstance(overlay_file, str) or not overlay_file.strip():
+                raise ContentValidationError(
+                    f"Language {code!r} has invalid content_overlay_file {overlay_file!r}"
+                )
+            ov_path = (locales_root / overlay_file).resolve()
+            if locales_root not in ov_path.parents or not ov_path.is_file():
+                raise ContentValidationError(
+                    f"Language {code!r} content_overlay_file missing/invalid: {overlay_file!r}"
+                )
+
+        seen: set[str] = {code}
+        cur = entry.get("fallback_language")
+        while cur is not None:
+            if cur not in by_lang:
+                raise ContentValidationError(
+                    f"Language {code!r} references unknown fallback_language {cur!r}"
+                )
+            if cur in seen:
+                raise ContentValidationError(
+                    f"Cycle detected in fallback_language chain at {cur!r}"
+                )
+            seen.add(cur)
+            cur = by_lang[cur].get("fallback_language")
+
+    grouped_dicts: dict[str, dict[str, dict[str, str]]] = {}
+    for res_file, lang_entries in resource_files.items():
+        res_path = locales_root / res_file
+        try:
+            raw = json.loads(res_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError, TypeError) as exc:
+            raise ContentValidationError(f"Invalid locale dictionary {res_file}: {exc}") from exc
+        flat = _flatten_locale_dict(raw)
+        is_english_only = any(
+            e.get("base_locale") == "en-US" or e.get("hide_zh_hints") is True
+            for e in lang_entries
+        )
+        for k, val in flat.items():
+            if not val.strip():
+                raise ContentValidationError(f"Empty locale value at {res_file}:{k}")
+            if is_english_only and CJK_RE.search(val):
+                raise ContentValidationError(
+                    f"CJK character leaked into English locale {res_file}:{k}: {val!r}"
+                )
+            if forbidden_local_names:
+                lowered = val.lower()
+                for bad in forbidden_local_names:
+                    if len(bad) < 2:
+                        continue
+                    if bad.isascii():
+                        if re.search(rf"\b{re.escape(bad)}\b", lowered):
+                            raise ContentValidationError(
+                                f"Personal/local name leaked into {res_file}:{k}"
+                            )
+                    elif bad in val:
+                        raise ContentValidationError(
+                            f"Personal/local name leaked into {res_file}:{k}"
+                        )
+        grouped_dicts[res_file] = _group_plural_keys(flat)
+
+    ref_file = languages[0]["resource_file"]
+    ref_grouped = grouped_dicts[ref_file]
+    ref_keys = set(ref_grouped.keys())
+    for res_file, grp in grouped_dicts.items():
+        cur_keys = set(grp.keys())
+        if cur_keys != ref_keys:
+            missing = sorted(ref_keys - cur_keys)[:5]
+            extra = sorted(cur_keys - ref_keys)[:5]
+            raise ContentValidationError(
+                f"Locale key mismatch ({ref_file} vs {res_file}): "
+                f"missing={missing}, extra={extra}"
+            )
+        for base_key in sorted(ref_keys):
+            ref_ph = {
+                tuple(sorted(PLACEHOLDER_RE.findall(txt))) for txt in ref_grouped[base_key].values()
+            }
+            cur_ph = {
+                tuple(sorted(PLACEHOLDER_RE.findall(txt))) for txt in grp[base_key].values()
+            }
+            if ref_ph != cur_ph:
+                raise ContentValidationError(
+                    f"Placeholder mismatch at {base_key} ({ref_file} vs {res_file}): "
+                    f"{ref_ph} != {cur_ph}"
+                )
+
+
 def _lint_logic_cues(payload: dict[str, Any], ctx: str) -> None:
     """Validate onboarding_cues and rule_check_templates inside logic puzzle payloads."""
     for ob_idx, cue in enumerate(payload.get("onboarding_cues", [])):
@@ -1745,6 +2131,7 @@ def validate_math_path_pool(
     variants: list[dict[str, Any]],
     *,
     min_k: int,
+    forbidden_local_names: set[str] | None = None,
 ) -> None:
     """Validate math_path_v1 pool: valid integer ops, >=1 winning and >=1 losing path."""
     from app.services.puzzle_engine import evaluate_math_path_payload
@@ -1773,6 +2160,14 @@ def validate_math_path_pool(
             raise ContentValidationError(
                 f"{pool_id}.{vid}: optimal_steps {payload['optimal_steps']} != {expected_steps}"
             )
+        for rc_idx, rc in enumerate(payload.get("rule_check_templates", [])):
+            for o_idx, opt in enumerate(rc.get("options", [])):
+                validate_clean_en_text(
+                    opt.get("label_en"),
+                    context=f"{pool_id}.{vid}.rule_check_templates[{rc_idx}].options[{o_idx}].label_en",
+                    forbidden_local_names=forbidden_local_names,
+                    check_proper_names=True,
+                )
         _lint_logic_cues(payload, f"{pool_id}[{v_idx}]")
 
 
@@ -2041,6 +2436,7 @@ def validate_chinese_quest_pool(
     variants: list[dict[str, Any]],
     *,
     min_k: int = 6,
+    forbidden_local_names: set[str] | None = None,
 ) -> None:
     """Validate chinese_quest_v1 pool size, uniqueness, mode invariants, and callsigns."""
     if len(variants) < min_k:
@@ -2070,6 +2466,45 @@ def validate_chinese_quest_pool(
             raise ContentValidationError(f"{pool_id}.{vid}: story_lines_zh/ivs length mismatch")
         if not str(payload.get("question_ivs", "")).strip():
             raise ContentValidationError(f"{pool_id}.{vid}: question_ivs required")
+
+        story_lines_en = payload.get("story_lines_en")
+        if not isinstance(story_lines_en, list) or len(story_lines_en) != len(
+            payload.get("story_lines_zh", [])
+        ):
+            raise ContentValidationError(
+                f"{pool_id}.{vid}: story_lines_en must match story_lines_zh length"
+            )
+        for s_idx, line_en in enumerate(story_lines_en):
+            validate_clean_en_text(
+                line_en,
+                context=f"{pool_id}.{vid}.story_lines_en[{s_idx}]",
+                forbidden_local_names=forbidden_local_names,
+            )
+        for field in ("question_en", "clue_label_en", "evidence_en"):
+            validate_clean_en_text(
+                payload.get(field),
+                context=f"{pool_id}.{vid}.{field}",
+                forbidden_local_names=forbidden_local_names,
+            )
+
+        for ab_idx, ab in enumerate(payload.get("anchor_blocks", [])):
+            validate_clean_en_text(
+                ab.get("label_en"),
+                context=f"{pool_id}.{vid}.anchor_blocks[{ab_idx}].label_en",
+                forbidden_local_names=forbidden_local_names,
+            )
+        for b_idx, blk in enumerate(payload.get("blocks", [])):
+            validate_clean_en_text(
+                blk.get("label_en"),
+                context=f"{pool_id}.{vid}.blocks[{b_idx}].label_en",
+                forbidden_local_names=forbidden_local_names,
+            )
+        for a_idx, opt in enumerate(payload.get("action_options", [])):
+            validate_clean_en_text(
+                opt.get("label_en"),
+                context=f"{pool_id}.{vid}.action_options[{a_idx}].label_en",
+                forbidden_local_names=forbidden_local_names,
+            )
 
         prompt_cue = payload.get("prompt_cue", {})
         closure_cue = payload.get("closure_cue", {})
@@ -2212,6 +2647,12 @@ def expand_and_validate_all(
     """Expand all templates and run full deterministic validation gates."""
     curriculum_path = content_src_dir / "curriculum_v1.json"
     curriculum = json.loads(curriculum_path.read_text(encoding="utf-8"))
+    forbidden_local_names = load_dynamic_forbidden_local_names(world_dir)
+    validate_world_bilingual(world_dir, forbidden_local_names)
+    validate_curriculum_bilingual(curriculum, forbidden_local_names)
+    locales_dir = world_dir.parent / "web" / "locales"
+    if locales_dir.is_dir():
+        validate_locales_manifest(locales_dir, forbidden_local_names)
     concepts = curriculum.get("concepts", {})
     templates_dir = content_src_dir / "templates"
     template_files = sorted(templates_dir.glob("*.json"))
@@ -2353,6 +2794,13 @@ def expand_and_validate_all(
                         str(opt.get("label_en", "")),
                         context=f"{pool_id}[{v_idx}].options[{o_idx}]",
                     )
+                if payload.get("theme_badge"):
+                    validate_clean_en_text(
+                        payload.get("theme_badge_en"),
+                        context=f"{pool_id}[{v_idx}].payload.theme_badge_en",
+                        forbidden_local_names=forbidden_local_names,
+                        check_proper_names=True,
+                    )
                 option_ids = {opt["option_id"] for opt in payload["options"]}
                 if payload["correct_option_id"] not in option_ids:
                     raise ContentValidationError(
@@ -2402,7 +2850,12 @@ def expand_and_validate_all(
                 else int(tpl.get("min_pool_k", 6))
             )
             min_k = max(4, min_k)
-            validate_math_path_pool(pool_id, variants, min_k=min_k)
+            validate_math_path_pool(
+                pool_id,
+                variants,
+                min_k=min_k,
+                forbidden_local_names=forbidden_local_names,
+            )
             pools[pool_id] = {
                 "pool_id": pool_id,
                 "interaction_type": interaction_type,
@@ -2432,7 +2885,12 @@ def expand_and_validate_all(
                 else int(tpl.get("min_pool_k", 6))
             )
             min_k = max(6, min_k)
-            validate_chinese_quest_pool(pool_id, variants, min_k=min_k)
+            validate_chinese_quest_pool(
+                pool_id,
+                variants,
+                min_k=min_k,
+                forbidden_local_names=forbidden_local_names,
+            )
             pools[pool_id] = {
                 "pool_id": pool_id,
                 "interaction_type": interaction_type,

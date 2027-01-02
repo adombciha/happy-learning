@@ -27,12 +27,19 @@
           "我要準備早餐",
           "不要拿香蕉喔"
         ],
+        "story_lines_en": [
+          "I am getting breakfast ready",
+          "Do not pick the banana"
+        ],
         "question_zh": "挑兩樣早餐食物！",
         "question_ivs": "挑兩樣早餐食物！",
+        "question_en": "Pick two breakfast foods!",
         "scene_item_id": null,
         "clue_label_zh": "特別看清楚「不要」這個詞",
+        "clue_label_en": "Watch out for the word \"do not\"",
         "evidence_zh": "挑麵包和牛奶，不拿香蕉",
         "evidence_ivs": "挑麵包和牛奶，不拿香蕉",
+        "evidence_en": "Pick Bread and Milk, not Banana",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -73,6 +80,7 @@
             "block_id": "bread",
             "label_zh": "麵包",
             "label_ivs": "麵包",
+            "label_en": "Bread",
             "icon_item_id": "bread",
             "color": null
           },
@@ -80,6 +88,7 @@
             "block_id": "milk",
             "label_zh": "牛奶",
             "label_ivs": "牛奶",
+            "label_en": "Milk",
             "icon_item_id": "milk",
             "color": null
           },
@@ -87,6 +96,7 @@
             "block_id": "ban",
             "label_zh": "香蕉",
             "label_ivs": "香蕉",
+            "label_en": "Banana",
             "icon_item_id": "banana",
             "color": null
           },
@@ -94,6 +104,7 @@
             "block_id": "hat",
             "label_zh": "帽子",
             "label_ivs": "帽子",
+            "label_en": "Hat",
             "icon_item_id": "hat",
             "color": null
           }
@@ -130,12 +141,19 @@
           "挑出兩隻小動物",
           "不要會飛上天的"
         ],
+        "story_lines_en": [
+          "Pick two animals",
+          "Do not pick animals that fly"
+        ],
         "question_zh": "該挑哪兩隻呢？",
         "question_ivs": "該挑哪兩隻呢？",
+        "question_en": "Which two should you pick?",
         "scene_item_id": null,
         "clue_label_zh": "排除有翅膀在天上飛的",
+        "clue_label_en": "Skip winged flyers in the sky",
         "evidence_zh": "熊貓和青蛙不會飛",
         "evidence_ivs": "熊貓和青蛙不會飛",
+        "evidence_en": "Panda and Frog cannot fly",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -176,6 +194,7 @@
             "block_id": "pd",
             "label_zh": "熊貓",
             "label_ivs": "熊貓",
+            "label_en": "Panda",
             "icon_item_id": "panda",
             "color": null
           },
@@ -183,6 +202,7 @@
             "block_id": "fr",
             "label_zh": "青蛙",
             "label_ivs": "青蛙",
+            "label_en": "Frog",
             "icon_item_id": "frog",
             "color": null
           },
@@ -190,6 +210,7 @@
             "block_id": "eg",
             "label_zh": "老鷹",
             "label_ivs": "老鷹",
+            "label_en": "Eagle",
             "icon_item_id": "eagle",
             "color": null
           },
@@ -197,6 +218,7 @@
             "block_id": "bd",
             "label_zh": "小鳥",
             "label_ivs": "小鳥",
+            "label_en": "Bird",
             "icon_item_id": "bird",
             "color": null
           }
@@ -233,12 +255,19 @@
           "挑兩種陸上車子",
           "不要水裡開的"
         ],
+        "story_lines_en": [
+          "Pick two land vehicles",
+          "Do not pick rides on water"
+        ],
         "question_zh": "選哪兩種載具？",
         "question_ivs": "選哪兩種載具？",
+        "question_en": "Which two vehicles match?",
         "scene_item_id": null,
         "clue_label_zh": "排除在河裡或海裡開的",
+        "clue_label_en": "Skip rides that go on water",
         "evidence_zh": "公車和火車都在陸上跑",
         "evidence_ivs": "公車和火車都在陸上跑",
+        "evidence_en": "Bus and Train both travel on land",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -279,6 +308,7 @@
             "block_id": "bs",
             "label_zh": "公車",
             "label_ivs": "公車",
+            "label_en": "Bus",
             "icon_item_id": "bus",
             "color": null
           },
@@ -286,6 +316,7 @@
             "block_id": "tr",
             "label_zh": "火車",
             "label_ivs": "火車",
+            "label_en": "Train",
             "icon_item_id": "train",
             "color": null
           },
@@ -293,6 +324,7 @@
             "block_id": "bt",
             "label_zh": "小船",
             "label_ivs": "小船",
+            "label_en": "Boat",
             "icon_item_id": "boat",
             "color": null
           },
@@ -300,6 +332,7 @@
             "block_id": "pl",
             "label_zh": "飛機",
             "label_ivs": "飛機",
+            "label_en": "Airplane",
             "icon_item_id": "plane",
             "color": null
           }
@@ -336,12 +369,19 @@
           "裝兩樣上學用品",
           "不要放進吃的"
         ],
+        "story_lines_en": [
+          "Pack two school supplies",
+          "Do not pack food items"
+        ],
         "question_zh": "哪兩樣要放書包？",
         "question_ivs": "哪兩樣要放書包？",
+        "question_en": "Which two go in the schoolbag?",
         "scene_item_id": null,
         "clue_label_zh": "排除食物，只選學習用品",
+        "clue_label_en": "Skip food; pick school supplies only",
         "evidence_zh": "書本和直尺是上學用品",
         "evidence_ivs": "書本和直尺是上學用品",
+        "evidence_en": "Book and Ruler are school supplies",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -382,6 +422,7 @@
             "block_id": "bk",
             "label_zh": "書本",
             "label_ivs": "書本",
+            "label_en": "Book",
             "icon_item_id": "book",
             "color": null
           },
@@ -389,6 +430,7 @@
             "block_id": "rl",
             "label_zh": "直尺",
             "label_ivs": "直尺",
+            "label_en": "Ruler",
             "icon_item_id": "ruler",
             "color": null
           },
@@ -396,6 +438,7 @@
             "block_id": "ck",
             "label_zh": "蛋糕",
             "label_ivs": "蛋糕",
+            "label_en": "Cake",
             "icon_item_id": "cake",
             "color": null
           },
@@ -403,6 +446,7 @@
             "block_id": "ap",
             "label_zh": "蘋果",
             "label_ivs": "蘋果",
+            "label_en": "Apple",
             "icon_item_id": "apple",
             "color": null
           }
@@ -439,12 +483,19 @@
           "挑兩樣穿上半身",
           "不要穿在腳上的"
         ],
+        "story_lines_en": [
+          "Pick two worn on the upper body",
+          "Do not pick items worn on feet"
+        ],
         "question_zh": "該挑哪兩樣衣物？",
         "question_ivs": "該挑哪兩樣衣物？",
+        "question_en": "Which two clothes should you pick?",
         "scene_item_id": null,
         "clue_label_zh": "排除鞋子和襪子",
+        "clue_label_en": "Skip shoes and socks",
         "evidence_zh": "帽子和圍巾都在上半身",
         "evidence_ivs": "帽子和圍巾都在上半身",
+        "evidence_en": "Hat and Scarf go on the upper body",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -485,6 +536,7 @@
             "block_id": "ht",
             "label_zh": "帽子",
             "label_ivs": "帽子",
+            "label_en": "Hat",
             "icon_item_id": "hat",
             "color": null
           },
@@ -492,6 +544,7 @@
             "block_id": "sc",
             "label_zh": "圍巾",
             "label_ivs": "圍巾",
+            "label_en": "Scarf",
             "icon_item_id": "scarf",
             "color": null
           },
@@ -499,6 +552,7 @@
             "block_id": "sh",
             "label_zh": "鞋子",
             "label_ivs": "鞋子",
+            "label_en": "Shoes",
             "icon_item_id": "shoe",
             "color": null
           },
@@ -506,6 +560,7 @@
             "block_id": "sk",
             "label_zh": "襪子",
             "label_ivs": "襪子",
+            "label_en": "Socks",
             "icon_item_id": "sock",
             "color": null
           }
@@ -542,12 +597,19 @@
           "挑兩隻黑毛動物",
           "不要白色北極熊"
         ],
+        "story_lines_en": [
+          "Pick two black-furred animals",
+          "Do not pick the white polar bear"
+        ],
         "question_zh": "選哪兩隻動物？",
         "question_ivs": "選哪兩隻動物？",
+        "question_en": "Which two animals match?",
         "scene_item_id": null,
         "clue_label_zh": "排除全白的動物",
+        "clue_label_en": "Skip the all-white animals",
         "evidence_zh": "台灣黑熊和熊貓有黑毛",
         "evidence_ivs": "台灣黑熊和熊貓有黑毛",
+        "evidence_en": "Black Bear and Panda have black fur",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -588,6 +650,7 @@
             "block_id": "tb",
             "label_zh": "台灣黑熊",
             "label_ivs": "台灣黑熊",
+            "label_en": "Black Bear",
             "icon_item_id": "taiwan_black_bear",
             "color": null
           },
@@ -595,6 +658,7 @@
             "block_id": "pd",
             "label_zh": "熊貓",
             "label_ivs": "熊貓",
+            "label_en": "Panda",
             "icon_item_id": "panda",
             "color": null
           },
@@ -602,6 +666,7 @@
             "block_id": "pb",
             "label_zh": "北極熊",
             "label_ivs": "北極熊",
+            "label_en": "Polar Bear",
             "icon_item_id": "polar_bear",
             "color": null
           },
@@ -609,6 +674,7 @@
             "block_id": "sp",
             "label_zh": "笑笑羊",
             "label_ivs": "笑笑羊",
+            "label_en": "Sheep",
             "icon_item_id": "sheep",
             "color": null
           }

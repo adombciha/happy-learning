@@ -28,12 +28,19 @@
           "藍積木在底下",
           "紅積木放它上面"
         ],
+        "story_lines_en": [
+          "Blue block is at the bottom",
+          "Red block goes above it"
+        ],
         "question_zh": "紅積木要放哪？",
         "question_ivs": "紅積木要放哪？",
+        "question_en": "Where does the red block go?",
         "scene_item_id": null,
         "clue_label_zh": "「上面」就是正上方那一格",
+        "clue_label_en": "\"Above\" means the cell right on top",
         "evidence_zh": "紅積木在藍積木上方",
         "evidence_ivs": "紅積木在藍積木上方",
+        "evidence_en": "Red block is above Blue block",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -73,6 +80,7 @@
             "block_id": "blue",
             "label_zh": "藍積木",
             "label_ivs": "藍積木",
+            "label_en": "Blue block",
             "row": 1,
             "col": 0,
             "icon_item_id": "block",
@@ -84,6 +92,7 @@
             "block_id": "red",
             "label_zh": "紅積木",
             "label_ivs": "紅積木",
+            "label_en": "Red block",
             "icon_item_id": "block",
             "color": "#FECACA"
           }
@@ -123,12 +132,19 @@
           "藍積木在左邊",
           "黃積木放它右邊"
         ],
+        "story_lines_en": [
+          "Blue block is on the left",
+          "Yellow block goes to its right"
+        ],
         "question_zh": "黃積木放哪格？",
         "question_ivs": "黃積木放哪格？",
+        "question_en": "Where does the yellow block go?",
         "scene_item_id": null,
         "clue_label_zh": "面向螢幕，找「右邊」隔壁格",
+        "clue_label_en": "Look at the cell right next to the right side",
         "evidence_zh": "黃積木在藍積木右邊",
         "evidence_ivs": "黃積木在藍積木右邊",
+        "evidence_en": "Yellow block is right of Blue block",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -168,6 +184,7 @@
             "block_id": "blue",
             "label_zh": "藍積木",
             "label_ivs": "藍積木",
+            "label_en": "Blue block",
             "row": 0,
             "col": 0,
             "icon_item_id": "block",
@@ -179,6 +196,7 @@
             "block_id": "yel",
             "label_zh": "黃積木",
             "label_ivs": "黃積木",
+            "label_en": "Yellow block",
             "icon_item_id": "block",
             "color": "#FEF08A"
           }
@@ -218,12 +236,19 @@
           "紅積木在右邊",
           "綠積木放它左邊"
         ],
+        "story_lines_en": [
+          "Red block is on the right",
+          "Green block goes to its left"
+        ],
         "question_zh": "綠積木放哪格？",
         "question_ivs": "綠積木放哪格？",
+        "question_en": "Where does the green block go?",
         "scene_item_id": null,
         "clue_label_zh": "找到基準積木再往左移一格",
+        "clue_label_en": "Find the anchor block, then move one cell left",
         "evidence_zh": "綠積木在紅積木左邊",
         "evidence_ivs": "綠積木在紅積木左邊",
+        "evidence_en": "Green block is left of Red block",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -263,6 +288,7 @@
             "block_id": "red",
             "label_zh": "紅積木",
             "label_ivs": "紅積木",
+            "label_en": "Red block",
             "row": 1,
             "col": 1,
             "icon_item_id": "block",
@@ -274,6 +300,7 @@
             "block_id": "grn",
             "label_zh": "綠積木",
             "label_ivs": "綠積木",
+            "label_en": "Green block",
             "icon_item_id": "block",
             "color": "#BBF7D0"
           }
@@ -313,12 +340,19 @@
           "黃積木在上面",
           "藍積木放它下面"
         ],
+        "story_lines_en": [
+          "Yellow block is at the top",
+          "Blue block goes below it"
+        ],
         "question_zh": "藍積木放哪格？",
         "question_ivs": "藍積木放哪格？",
+        "question_en": "Where does the blue block go?",
         "scene_item_id": null,
         "clue_label_zh": "往下看「下面」那一格",
+        "clue_label_en": "Look down at the cell below",
         "evidence_zh": "藍積木在黃積木下方",
         "evidence_ivs": "藍積木在黃積木下方",
+        "evidence_en": "Blue block is below Yellow block",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -358,6 +392,7 @@
             "block_id": "yel",
             "label_zh": "黃積木",
             "label_ivs": "黃積木",
+            "label_en": "Yellow block",
             "row": 0,
             "col": 1,
             "icon_item_id": "block",
@@ -369,6 +404,7 @@
             "block_id": "blu",
             "label_zh": "藍積木",
             "label_ivs": "藍積木",
+            "label_en": "Blue block",
             "icon_item_id": "block",
             "color": "#BFDBFE"
           }
@@ -408,12 +444,19 @@
           "水杯放在下面",
           "蘋果放水杯上面"
         ],
+        "story_lines_en": [
+          "Cup is placed below",
+          "Apple goes above Cup"
+        ],
         "question_zh": "蘋果要放哪裡？",
         "question_ivs": "蘋果要放哪裡？",
+        "question_en": "Where does Apple go?",
         "scene_item_id": null,
         "clue_label_zh": "找基準物「上面」那一格",
+        "clue_label_en": "Find the cell right above the anchor",
         "evidence_zh": "蘋果在水杯正上方",
         "evidence_ivs": "蘋果在水杯正上方",
+        "evidence_en": "Apple is right above Cup",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -453,6 +496,7 @@
             "block_id": "cup",
             "label_zh": "水杯",
             "label_ivs": "水杯",
+            "label_en": "Cup",
             "row": 1,
             "col": 1,
             "icon_item_id": "cup",
@@ -464,6 +508,7 @@
             "block_id": "app",
             "label_zh": "蘋果",
             "label_ivs": "蘋果",
+            "label_en": "Apple",
             "icon_item_id": "apple",
             "color": "#FEE2E2"
           }
@@ -503,12 +548,19 @@
           "檯燈放在右邊",
           "書本放檯燈左邊"
         ],
+        "story_lines_en": [
+          "Lamp is placed on the right",
+          "Book goes to the left of Lamp"
+        ],
         "question_zh": "書本放哪一格？",
         "question_ivs": "書本放哪一格？",
+        "question_en": "Where does the book go?",
         "scene_item_id": null,
         "clue_label_zh": "找檯燈「左邊」隔壁格",
+        "clue_label_en": "Find the cell next to the left of Lamp",
         "evidence_zh": "書本在檯燈左邊",
         "evidence_ivs": "書本在檯燈左邊",
+        "evidence_en": "Book is to the left of Lamp",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -548,6 +600,7 @@
             "block_id": "lamp",
             "label_zh": "檯燈",
             "label_ivs": "檯燈",
+            "label_en": "Lamp",
             "row": 0,
             "col": 1,
             "icon_item_id": "lamp",
@@ -559,6 +612,7 @@
             "block_id": "bk",
             "label_zh": "書本",
             "label_ivs": "書本",
+            "label_en": "Book",
             "icon_item_id": "book",
             "color": "#DBEAFE"
           }

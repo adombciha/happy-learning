@@ -163,12 +163,21 @@ assert.equal(frameRes.ml_available, false);
 const actRes = await client.sendVisionAction(new Uint8Array([1, 2, 3]), "nod_yes");
 assert.equal(actRes.ml_available, false);
 assert.equal(actRes.matched, false);
+assert.equal(actRes.feedback_code, "touch_only_mode");
+
+const localesRes = await client.getLocales();
+assert.ok(Array.isArray(localesRes.languages) && localesRes.languages.length >= 3);
+assert.ok(Array.isArray(localesRes.voices) && localesRes.voices.length >= 5);
+assert.equal(localesRes.active_global_language, "zh-TW-bpmf");
+assert.equal(localesRes.active_global_voice, "en-US");
 
 const pairRes = await client.pairDevice("123456", "node-test");
 assert.equal(pairRes.paired, true);
 
 const profResp = await client.getProfiles();
 assert.equal(profResp.profiles.length, 2);
+assert.equal(profResp.profiles[0].ui_language, "zh-TW-bpmf");
+assert.equal(profResp.profiles[0].voice_locale, "en-US");
 
 // 4. Child Session + Gameplay (two_lock_math_v1, chinese body_action, stateful checkpoint)
 const sessHero = await client.startSession("demo_hero", "fallback_tap");
@@ -363,6 +372,32 @@ const settingsAfter = await client.updateParentSettings({{
 }});
 assert.equal(settingsAfter.settings.sfx_enabled, false);
 assert.equal(settingsAfter.settings.turn_soft_cap_seconds, 1800);
+assert.equal(settingsAfter.settings.ui_language, "zh-TW");
+assert.equal(settingsAfter.settings.voice_locale, "en-US+cmn-TW-tap");
+
+// Invalid ui_language or voice_locale must return 422
+await assert.rejects(
+  () => client.updateParentSettings({{ ui_language: "xx-UNKNOWN" }}),
+  (e) => e instanceof ApiError && e.status === 422
+);
+await assert.rejects(
+  () => client.updateParentSettings({{ voice_locale: "xx-VOICE" }}),
+  (e) => e instanceof ApiError && e.status === 422
+);
+
+// Update new dual-axis settings directly and verify getLocales() reflects them
+const dualSettings = await client.updateParentSettings({{
+  ui_language: "en-US",
+  voice_locale: "cmn-TW",
+}});
+assert.equal(dualSettings.settings.ui_language, "en-US");
+assert.equal(dualSettings.settings.show_zhuyin, false);
+assert.equal(dualSettings.settings.voice_locale, "cmn-TW");
+assert.equal(dualSettings.settings.zh_speech_mode, "off");
+
+const localesAfterUpdate = await client.getLocales();
+assert.equal(localesAfterUpdate.active_global_language, "en-US");
+assert.equal(localesAfterUpdate.active_global_voice, "cmn-TW");
 
 const overview = await client.getParentOverview();
 const heroDiag = overview.twins.find((t) => t.profile_id === "demo_hero");
@@ -373,10 +408,16 @@ assert.equal(heroDiag.reasoning_diagnostics.total_violations, 1);
 assert.equal(heroDiag.face_scan_audit.total_scans, 0);
 assert.equal(heroDiag.expression_diagnostics.total_samples, 0);
 assert.ok(heroDiag.avatar_url.startsWith("data:"));
+assert.equal(heroDiag.ui_language_override, "inherit");
+assert.equal(heroDiag.voice_locale_override, "inherit");
+assert.ok(overview.rewards_copy?.missions?.explore_new?.title_en);
+assert.ok(heroDiag.daily_missions_summary?.missions?.every((m) => Boolean(m.title_en)));
 
 const jsonReport = await client.exportReportData("json");
 assert.equal(jsonReport.filename, "meow_quest_report.json");
-assert.equal(JSON.parse(jsonReport.content).redacted, true);
+const parsedJsonReport = JSON.parse(jsonReport.content);
+assert.equal(parsedJsonReport.redacted, true);
+assert.equal(parsedJsonReport.locale, "en-US");
 
 const csvReport = await client.exportReportData("csv");
 assert.equal(csvReport.filename, "meow_quest_report.csv");
@@ -736,6 +777,10 @@ const client = new OfflineApiClient(
 );
 
 await client.ensureReady();
+// Graceful 404 fallback on locales/index.json in minimal unit mocks
+const fallbackLocales = await client.getLocales();
+assert.equal(fallbackLocales.active_global_language, "zh-TW-bpmf");
+assert.equal(fallbackLocales.active_global_voice, "en-US");
 const p1 = client.reportBehaviorTelemetry("rapid_tap_burst", {{ count: 3 }});
 const p2 = client.reportBehaviorTelemetry("position_bias", {{ idx: 0 }});
 const p3 = client.reportClientHealth("audio_error", {{ code: 1 }});

@@ -27,12 +27,19 @@
           "弟弟主動收玩具",
           "我們比讚稱讚他"
         ],
+        "story_lines_en": [
+          "Little brother puts away his toys",
+          "Let's give him a big thumbs up"
+        ],
         "question_zh": "要比哪個手勢？",
         "question_ivs": "要比哪個手勢？",
+        "question_en": "Which hand sign should you show?",
         "scene_item_id": "star",
         "clue_label_zh": "誇獎別人做得很好時比什麼？",
+        "clue_label_en": "What sign praises someone for doing great?",
         "evidence_zh": "比個讚稱讚弟弟",
         "evidence_ivs": "比個讚稱讚弟弟",
+        "evidence_en": "Thumbs up to praise little brother",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -78,24 +85,28 @@
             "action_code": "thumb_up",
             "label_zh": "比個讚",
             "label_ivs": "比個讚",
+            "label_en": "Thumbs up",
             "icon_glyph": "👍"
           },
           {
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "victory",
             "label_zh": "比勝利",
             "label_ivs": "比勝利",
+            "label_en": "Peace sign",
             "icon_glyph": "✌️"
           },
           {
             "action_code": "closed_fist",
             "label_zh": "握拳頭",
             "label_ivs": "握拳頭",
+            "label_en": "Make a fist",
             "icon_glyph": "✊"
           }
         ]
@@ -123,12 +134,19 @@
           "紅燈亮了要停下",
           "舉起手掌說停吧"
         ],
+        "story_lines_en": [
+          "Red light is on — time to stop",
+          "Hold up your palm to say stop"
+        ],
         "question_zh": "要比哪個手勢？",
         "question_ivs": "要比哪個手勢？",
+        "question_en": "Which hand sign should you show?",
         "scene_item_id": "bus",
         "clue_label_zh": "五根手指張開像停下符號",
+        "clue_label_en": "Open all five fingers like a stop sign",
         "evidence_zh": "張開手掌代表停",
         "evidence_ivs": "張開手掌代表停",
+        "evidence_en": "Open palm means stop",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -174,24 +192,28 @@
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "thumb_up",
             "label_zh": "比個讚",
             "label_ivs": "比個讚",
+            "label_en": "Thumbs up",
             "icon_glyph": "👍"
           },
           {
             "action_code": "victory",
             "label_zh": "比勝利",
             "label_ivs": "比勝利",
+            "label_en": "Peace sign",
             "icon_glyph": "✌️"
           },
           {
             "action_code": "point_up",
             "label_zh": "指上面",
             "label_ivs": "指上面",
+            "label_en": "Point up",
             "icon_glyph": "☝️"
           }
         ]
@@ -219,12 +241,19 @@
           "大家完成救援戰",
           "一起比勝利拍照"
         ],
+        "story_lines_en": [
+          "Everyone finished the rescue mission",
+          "Make a peace sign for a photo"
+        ],
         "question_zh": "快比出勝利手勢！",
         "question_ivs": "快比出勝利手勢！",
+        "question_en": "Show the victory sign!",
         "scene_item_id": "star",
         "clue_label_zh": "伸出兩根手指比勝利",
+        "clue_label_en": "Hold up two fingers for a victory sign",
         "evidence_zh": "比勝利慶祝勝利",
         "evidence_ivs": "比勝利慶祝勝利",
+        "evidence_en": "Peace sign to celebrate victory",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -270,24 +299,28 @@
             "action_code": "victory",
             "label_zh": "比勝利",
             "label_ivs": "比勝利",
+            "label_en": "Peace sign",
             "icon_glyph": "✌️"
           },
           {
             "action_code": "thumb_up",
             "label_zh": "比個讚",
             "label_ivs": "比個讚",
+            "label_en": "Thumbs up",
             "icon_glyph": "👍"
           },
           {
             "action_code": "closed_fist",
             "label_zh": "握拳頭",
             "label_ivs": "握拳頭",
+            "label_en": "Make a fist",
             "icon_glyph": "✊"
           },
           {
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           }
         ]
@@ -315,12 +348,19 @@
           "飛機飛過雲朵上",
           "用手指向上面吧"
         ],
+        "story_lines_en": [
+          "An airplane flies above the clouds",
+          "Point your finger up high"
+        ],
         "question_zh": "你要比哪個手勢？",
         "question_ivs": "你要比哪個手勢？",
+        "question_en": "Which hand sign should you show?",
         "scene_item_id": "plane",
         "clue_label_zh": "用一根食指指著天空",
+        "clue_label_en": "Point one finger up toward the sky",
         "evidence_zh": "指上面找飛機",
         "evidence_ivs": "指上面找飛機",
+        "evidence_en": "Point up to spot Airplane",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -366,24 +406,28 @@
             "action_code": "point_up",
             "label_zh": "指上面",
             "label_ivs": "指上面",
+            "label_en": "Point up",
             "icon_glyph": "☝️"
           },
           {
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "closed_fist",
             "label_zh": "握拳頭",
             "label_ivs": "握拳頭",
+            "label_en": "Make a fist",
             "icon_glyph": "✊"
           },
           {
             "action_code": "thumb_up",
             "label_zh": "比個讚",
             "label_ivs": "比個讚",
+            "label_en": "Thumbs up",
             "icon_glyph": "👍"
           }
         ]
@@ -411,12 +455,19 @@
           "任務加油不放棄",
           "握緊拳頭喊加油"
         ],
+        "story_lines_en": [
+          "Cheer on the mission, never give up",
+          "Make a tight fist to cheer"
+        ],
         "question_zh": "要比哪個手勢？",
         "question_ivs": "要比哪個手勢？",
+        "question_en": "Which hand sign should you show?",
         "scene_item_id": "heart",
         "clue_label_zh": "五根手指收起來加油打氣",
+        "clue_label_en": "Curl five fingers into a fist to cheer",
         "evidence_zh": "握拳頭喊加油",
         "evidence_ivs": "握拳頭喊加油",
+        "evidence_en": "Make a fist and cheer",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -462,24 +513,28 @@
             "action_code": "closed_fist",
             "label_zh": "握拳頭",
             "label_ivs": "握拳頭",
+            "label_en": "Make a fist",
             "icon_glyph": "✊"
           },
           {
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "victory",
             "label_zh": "比勝利",
             "label_ivs": "比勝利",
+            "label_en": "Peace sign",
             "icon_glyph": "✌️"
           },
           {
             "action_code": "point_up",
             "label_zh": "指上面",
             "label_ivs": "指上面",
+            "label_en": "Point up",
             "icon_glyph": "☝️"
           }
         ]
@@ -507,12 +562,19 @@
           "遇見朋友打招呼",
           "張開小手揮一揮"
         ],
+        "story_lines_en": [
+          "When you meet a friend, say hi",
+          "Open your hand and wave hello"
+        ],
         "question_zh": "請做出打招呼！",
         "question_ivs": "請做出打招呼！",
+        "question_en": "Wave hello with your hand!",
         "scene_item_id": "park",
         "clue_label_zh": "打開手掌說哈囉",
+        "clue_label_en": "Open your palm to wave hello",
         "evidence_zh": "張開手掌打招呼",
         "evidence_ivs": "張開手掌打招呼",
+        "evidence_en": "Open palm to wave hello",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -558,24 +620,28 @@
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "closed_fist",
             "label_zh": "握拳頭",
             "label_ivs": "握拳頭",
+            "label_en": "Make a fist",
             "icon_glyph": "✊"
           },
           {
             "action_code": "point_up",
             "label_zh": "指上面",
             "label_ivs": "指上面",
+            "label_en": "Point up",
             "icon_glyph": "☝️"
           },
           {
             "action_code": "thumb_up",
             "label_zh": "比個讚",
             "label_ivs": "比個讚",
+            "label_en": "Thumbs up",
             "icon_glyph": "👍"
           }
         ]

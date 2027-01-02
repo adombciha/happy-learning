@@ -574,6 +574,7 @@ class VisionManager:
                 matched=False,
                 progress=0.0,
                 feedback_zh="偵測忙碌中，也可以點下方按鈕喔！",
+                feedback_code="detection_busy",
             )
         return self._engine.evaluate_body_action(
             session_id,

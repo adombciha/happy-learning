@@ -7,6 +7,7 @@
  *   - Shows L2 dashed hints and guided_completion highlight without red X popups.
  */
 
+import { getLanguageMeta, t } from "../i18n.js";
 import { renderTenFrameSvg } from "./ten_frame_svg.js";
 import { renderBarCompareSvg } from "./bar_compare_svg.js";
 import { renderPlaceValueBlocksSvg } from "./place_value_blocks_svg.js";
@@ -29,42 +30,53 @@ export function normalizeLock2Value(raw) {
   return /^\d+$/.test(s) ? Number(s) : s;
 }
 
-const OP_LABELS = {
-  add: { symbol: "+", title: "合起來（加法 ＋）", hint: "越變越多，合起來算總數" },
-  sub: { symbol: "−", title: "拿走／剩下（減法 −）", hint: "用掉或拿走，看還剩多少" },
-  cmp_diff: { symbol: "↔", title: "比多少（相差 −）", hint: "比誰多、比誰少，算相差" },
-  mul: { symbol: "×", title: "每組一樣多（乘法 ×）", hint: "幾組各有幾個，每組數量一樣多" },
-  div: { symbol: "÷", title: "平分給大家（除法 ÷）", hint: "全部平分成一樣多的幾份" },
-  m_to_cm: { symbol: "m→cm", title: "公尺換公分再合 (m→cm)", hint: "1 公尺＝100 公分，先換算再合起來" },
-  missing_mul: { symbol: "?×", title: "已知總數找幾組 (?×)", hint: "每組一樣多，算出總共分成幾組" },
-  mul_add: { symbol: "×,+", title: "先乘再加 (× 再 ＋)", hint: "先算幾組有多少，再加上多的" },
-  mul_sub: { symbol: "×,−", title: "先乘再減 (× 再 −)", hint: "先算幾組有多少，再減掉拿走的" },
-  div_rem: { symbol: "÷…", title: "平分後看剩下 (÷ 餘數)", hint: "每籃平分一樣多，看還剩下幾個" },
+const OP_SYMBOLS = {
+  add: "+",
+  sub: "−",
+  cmp_diff: "↔",
+  mul: "×",
+  div: "÷",
+  m_to_cm: "m→cm",
+  missing_mul: "?×",
+  mul_add: "×,+",
+  mul_sub: "×,−",
+  div_rem: "÷…",
 };
 
-const FRAC_LOCK1_LABELS = {
-  equal_2: { symbol: "½", title: "平分成 2 等份" },
-  equal_3: { symbol: "⅓", title: "平分成 3 等份" },
-  equal_4: { symbol: "¼", title: "平分成 4 等份" },
-  unequal: { symbol: "≠", title: "沒有平分" },
+const FRAC_LOCK1_SYMBOLS = {
+  equal_2: "½",
+  equal_3: "⅓",
+  equal_4: "¼",
+  unequal: "≠",
 };
 
 function resolveLock1OptionMeta(opKey, { layoutFrame, isFraction }) {
   if (isFraction) {
-    return FRAC_LOCK1_LABELS[opKey] || { symbol: opKey, title: opKey };
+    const titleKey = `encounter.two_lock_math.frac_lock1_labels.${opKey}`;
+    const title = t(titleKey);
+    return {
+      symbol: FRAC_LOCK1_SYMBOLS[opKey] || opKey,
+      title: title !== titleKey ? title : opKey,
+    };
   }
-  if (layoutFrame === "coin_purse_v1") {
-    if (opKey === "add") {
-      return { symbol: "+", title: "合計一共多少元 (＋)" };
-    }
-    if (opKey === "sub") {
-      return { symbol: "−", title: "付錢要找回多少元 (−)" };
-    }
+  if (layoutFrame === "coin_purse_v1" && (opKey === "add" || opKey === "sub")) {
+    return {
+      symbol: OP_SYMBOLS[opKey] || opKey,
+      title: t(`encounter.two_lock_math.coin_lock1.${opKey}`),
+    };
   }
   if (layoutFrame === "ruler_measure_v1" && opKey === "sub") {
-    return { symbol: "−", title: "非 0 起點算長度 (−)" };
+    return {
+      symbol: "−",
+      title: t("encounter.two_lock_math.ruler_lock1.sub"),
+    };
   }
-  return OP_LABELS[opKey] || { symbol: opKey, title: opKey, hint: "" };
+  const opKeyPath = `encounter.two_lock_math.op_labels.${opKey}`;
+  const opTitle = t(opKeyPath);
+  return {
+    symbol: OP_SYMBOLS[opKey] || opKey,
+    title: opTitle !== opKeyPath ? opTitle : opKey,
+  };
 }
 
 export function renderTwoLockMath(
@@ -82,6 +94,10 @@ export function renderTwoLockMath(
   } = {}
 ) {
   if (!containerEl) return;
+
+  const langMeta = getLanguageMeta();
+  const hideZhHints = Boolean(langMeta.hide_zh_hints);
+  const showEnSubtitle = Boolean(langMeta.show_en_subtitle);
 
   const payload = variant.payload || {};
   const lock1Passed = Boolean(variant.lock1_passed) || Number(variant.current_lock_step) === 2;
@@ -108,57 +124,58 @@ export function renderTwoLockMath(
 
   const l2Banner =
     scaffoldLevel === "L2"
-      ? `<div class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;" data-testid="l2-scaffold-badge">小幫手提示已開啟：看虛線分組推算喔！</div>`
+      ? `<div class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;" data-testid="l2-scaffold-badge">${esc(t("encounter.two_lock_math.l2_badge"))}</div>`
       : scaffoldLevel === "guided_completion"
-      ? `<div class="mq-pill" style="background:#FFE49A;border-color:#C9981B;" data-testid="guided-badge">跟著金色亮框一起完成這一步！</div>`
+      ? `<div class="mq-pill" style="background:#FFE49A;border-color:#C9981B;" data-testid="guided-badge">${esc(t("encounter.two_lock_math.guided_badge"))}</div>`
       : "";
 
   const closureBanner = isClosure
     ? `<div class="mq-closure-banner" data-testid="closure-demo-banner">
-        先看看動畫怎麼分組，再試下一題新挑戰喔！
+        ${esc(t("encounter.two_lock_math.closure_banner"))}
       </div>`
     : "";
 
   const questionEn = payload.en_text || "";
   const questionZh = payload.zh_tw || "";
+  const primaryQuestion = hideZhHints ? questionEn || questionZh : questionZh || questionEn;
 
   const lock1BadgeText = lock1Passed
-    ? "第一鎖已解開 ✓"
+    ? t("encounter.two_lock_math.lock1_passed")
     : isClock
-    ? "第一鎖：先看短針認幾點"
+    ? t("encounter.two_lock_math.lock1_clock_badge")
     : isFraction
-    ? "第一鎖：先看平分成幾等份"
-    : "第一鎖：先選運算關係";
+    ? t("encounter.two_lock_math.lock1_fraction_badge")
+    : t("encounter.two_lock_math.lock1_default_badge");
 
   const lock1Prompt = isClock
-    ? "第一鎖：先看橘色短針，現在是幾點？（長針選項已鎖定）"
+    ? t("encounter.two_lock_math.lock1_prompt_clock")
     : isFraction
-    ? "第一鎖：披薩／蛋糕平分成幾等份？（分數選項已鎖定）"
+    ? t("encounter.two_lock_math.lock1_prompt_fraction")
     : isCoinPurse
-    ? "第一鎖：先看是要算合計還是算找零？（數字選項已鎖定）"
+    ? t("encounter.two_lock_math.lock1_prompt_coin")
     : isRuler
-    ? "第一鎖：先看尺上的起點和終點，要怎麼算？"
-    : "這題是要怎麼算呢？（數字卡已鎖定，解開第一鎖才會出現）";
+    ? t("encounter.two_lock_math.lock1_prompt_ruler")
+    : t("encounter.two_lock_math.lock1_prompt_default");
 
   const isFracCompare =
     payload.mode === "compare" || payload.op === "fraction_compare";
   const lock2Prompt = isClock
     ? elapsedMinutes > 0
-      ? `第二鎖：過了 ${elapsedMinutes} 分鐘，目標是幾點幾分？`
-      : "第二鎖：再看藍色長針，是幾分呢？"
+      ? t("encounter.two_lock_math.lock2_prompt_clock_elapsed", { mins: elapsedMinutes })
+      : t("encounter.two_lock_math.lock2_prompt_clock")
     : isFraction
     ? isFracCompare
       ? payload.compare_goal === "smaller"
-        ? "第二鎖：哪一個分數比較小？"
-        : "第二鎖：哪一個分數比較大？"
-      : "第二鎖：塗色佔了幾份？選出正確分數！"
+        ? t("encounter.two_lock_math.lock2_prompt_fraction_smaller")
+        : t("encounter.two_lock_math.lock2_prompt_fraction_bigger")
+      : t("encounter.two_lock_math.lock2_prompt_fraction_identify")
     : isCoinPurse
-    ? "第二鎖：用錢幣湊十算算看，答案是幾元？"
+    ? t("encounter.two_lock_math.lock2_prompt_coin")
     : isRuler
     ? payload.op === "m_to_cm"
-      ? "第二鎖：一共有幾公分？"
-      : "第二鎖：算出正確的長度是幾公分！"
-    : "第二鎖：選出正確答案！";
+      ? t("encounter.two_lock_math.lock2_prompt_ruler_m_to_cm")
+      : t("encounter.two_lock_math.lock2_prompt_ruler")
+    : t("encounter.two_lock_math.lock2_prompt_default");
 
   containerEl.innerHTML = `
     <section
@@ -175,15 +192,19 @@ export function renderTwoLockMath(
           ${l2Banner}
         </div>
         <button type="button" id="btn-replay-hand-demo" class="mq-btn mq-btn-secondary" style="padding:8px 16px;font-size:0.95rem;">
-          重看示範
+          ${esc(t("encounter.two_lock_math.replay_demo"))}
         </button>
       </div>
 
       ${closureBanner}
 
       <div style="text-align:center;padding:4px 8px;">
-        <div style="font-size:1.35rem;font-weight:900;color:var(--ink-primary);">${esc(questionZh)}</div>
-        <div style="font-size:1.05rem;font-weight:700;color:var(--accent-blue-dark);margin-top:4px;">${esc(questionEn)}</div>
+        <div style="font-size:1.35rem;font-weight:900;color:var(--ink-primary);" data-testid="two-lock-question-primary">${esc(primaryQuestion)}</div>
+        ${
+          !hideZhHints && showEnSubtitle && questionEn
+            ? `<div style="font-size:1.05rem;font-weight:700;color:var(--accent-blue-dark);margin-top:4px;" data-testid="two-lock-question-en">${esc(questionEn)}</div>`
+            : ""
+        }
       </div>
 
       <div id="math-visual-slot"></div>
@@ -214,7 +235,7 @@ export function renderTwoLockMath(
                     data-testid="lock1-opt-${esc(opKey)}"
                     ${isDisabled ? 'disabled aria-disabled="true"' : ""}
                   >
-                    <span style="font-size:1.55rem;">${esc(opKey)} 點</span>
+                    <span style="font-size:1.55rem;">${esc(t("encounter.two_lock_math.clock_units.hour_unit", { hour: opKey }))}</span>
                     <span style="font-size:0.8rem;opacity:0.9;">[${idx + 1}]</span>
                   </button>
                 `;
@@ -256,7 +277,9 @@ export function renderTwoLockMath(
                 const displayVal = isClock
                   ? elapsedMinutes > 0
                     ? String(val)
-                    : `${String(val).padStart(2, "0")} 分`
+                    : t("encounter.two_lock_math.clock_units.minute_unit", {
+                        minute: String(val).padStart(2, "0"),
+                      })
                   : String(val);
                 return `
                   <button

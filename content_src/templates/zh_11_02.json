@@ -27,12 +27,19 @@
           "下雨了就張開手",
           "沒下雨就笑一笑"
         ],
+        "story_lines_en": [
+          "If it rains, open your palm",
+          "If not raining, give a big smile"
+        ],
         "question_zh": "今天大太陽喔！",
         "question_ivs": "今天大太陽喔！",
+        "question_en": "It is sunny today!",
         "scene_item_id": "sun",
         "clue_label_zh": "今天不是下雨，看後半句",
+        "clue_label_en": "It is not raining today, so read the second half",
         "evidence_zh": "大太陽要笑一笑",
         "evidence_ivs": "大太陽要笑一笑",
+        "evidence_en": "Big sunny day — give a smile",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -78,24 +85,28 @@
             "action_code": "smile_big",
             "label_zh": "笑一笑",
             "label_ivs": "笑一笑",
+            "label_en": "Big smile",
             "icon_glyph": "😊"
           },
           {
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "closed_fist",
             "label_zh": "握拳頭",
             "label_ivs": "握拳頭",
+            "label_en": "Make a fist",
             "icon_glyph": "✊"
           }
         ]
@@ -123,12 +134,19 @@
           "好習慣就比個讚",
           "壞習慣就搖搖頭"
         ],
+        "story_lines_en": [
+          "For a good habit, give a thumbs up",
+          "For a bad habit, shake your head"
+        ],
         "question_zh": "借書有準時歸還",
         "question_ivs": "借書有準時歸還󠇡",
+        "question_en": "Returning a library book on time",
         "scene_item_id": "book",
         "clue_label_zh": "先判斷這是好習慣還是壞習慣",
+        "clue_label_en": "Decide if this is a good habit or bad habit",
         "evidence_zh": "準時歸還書要比讚",
         "evidence_ivs": "準時歸還󠇡書要比讚",
+        "evidence_en": "Returning books on time — thumbs up",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -174,24 +192,28 @@
             "action_code": "thumb_up",
             "label_zh": "比個讚",
             "label_ivs": "比個讚",
+            "label_en": "Thumbs up",
             "icon_glyph": "👍"
           },
           {
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "look_left",
             "label_zh": "看左邊",
             "label_ivs": "看左邊",
+            "label_en": "Look left",
             "icon_glyph": "👈"
           }
         ]
@@ -219,12 +241,19 @@
           "好習慣就比個讚",
           "壞習慣就搖搖頭"
         ],
+        "story_lines_en": [
+          "For a good habit, give a thumbs up",
+          "For a bad habit, shake your head"
+        ],
         "question_zh": "過馬路邊走邊跑",
         "question_ivs": "過馬路邊走邊跑",
+        "question_en": "Running while crossing the street",
         "scene_item_id": "car",
         "clue_label_zh": "過馬路奔跑非常危險",
+        "clue_label_en": "Running across a street is unsafe",
         "evidence_zh": "危險壞習慣要搖頭",
         "evidence_ivs": "危險壞習慣要搖頭",
+        "evidence_en": "Unsafe behavior — shake your head",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -270,24 +299,28 @@
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "thumb_up",
             "label_zh": "比個讚",
             "label_ivs": "比個讚",
+            "label_en": "Thumbs up",
             "icon_glyph": "👍"
           },
           {
             "action_code": "nod_yes",
             "label_zh": "點點頭",
             "label_ivs": "點點頭",
+            "label_en": "Nod yes",
             "icon_glyph": "🙆"
           },
           {
             "action_code": "victory",
             "label_zh": "比勝利",
             "label_ivs": "比勝利",
+            "label_en": "Peace sign",
             "icon_glyph": "✌️"
           }
         ]
@@ -315,12 +348,19 @@
           "紅燈請張開手掌",
           "綠燈請快比勝利"
         ],
+        "story_lines_en": [
+          "Red light: open your palm",
+          "Green light: show peace sign"
+        ],
         "question_zh": "現在亮起紅燈啦",
         "question_ivs": "現在亮起紅燈啦",
+        "question_en": "The light just turned red!",
         "scene_item_id": "bus",
         "clue_label_zh": "看準是紅燈還是綠燈",
+        "clue_label_en": "Check if the light is red or green",
         "evidence_zh": "紅燈張開手掌停下",
         "evidence_ivs": "紅燈張開手掌停下",
+        "evidence_en": "Red light — open palm to stop",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -366,24 +406,28 @@
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "victory",
             "label_zh": "比勝利",
             "label_ivs": "比勝利",
+            "label_en": "Peace sign",
             "icon_glyph": "✌️"
           },
           {
             "action_code": "thumb_up",
             "label_zh": "比個讚",
             "label_ivs": "比個讚",
+            "label_en": "Thumbs up",
             "icon_glyph": "👍"
           },
           {
             "action_code": "smile_big",
             "label_zh": "笑一笑",
             "label_ivs": "笑一笑",
+            "label_en": "Big smile",
             "icon_glyph": "😊"
           }
         ]
@@ -411,12 +455,19 @@
           "會飛就指著上面",
           "不會飛就搖搖頭"
         ],
+        "story_lines_en": [
+          "If it can fly, point up",
+          "If it cannot fly, shake your head"
+        ],
         "question_zh": "主角是小企鵝喔",
         "question_ivs": "主角是小企鵝喔",
+        "question_en": "This is about a little penguin!",
         "scene_item_id": "penguin",
         "clue_label_zh": "先想企鵝到底會不會飛",
+        "clue_label_en": "Think: can a penguin really fly?",
         "evidence_zh": "企鵝不會飛，搖搖頭",
         "evidence_ivs": "企鵝不會飛，搖搖頭",
+        "evidence_en": "Penguins cannot fly — shake head",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -462,24 +513,28 @@
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "point_up",
             "label_zh": "指上面",
             "label_ivs": "指上面",
+            "label_en": "Point up",
             "icon_glyph": "☝️"
           },
           {
             "action_code": "nod_yes",
             "label_zh": "點點頭",
             "label_ivs": "點點頭",
+            "label_en": "Nod yes",
             "icon_glyph": "🙆"
           },
           {
             "action_code": "thumb_up",
             "label_zh": "比個讚",
             "label_ivs": "比個讚",
+            "label_en": "Thumbs up",
             "icon_glyph": "👍"
           }
         ]
@@ -507,12 +562,19 @@
           "會飛就指著上面",
           "不會飛就搖搖頭"
         ],
+        "story_lines_en": [
+          "If it can fly, point up",
+          "If it cannot fly, shake your head"
+        ],
         "question_zh": "主角是山林老鷹",
         "question_ivs": "主角是山林老鷹",
+        "question_en": "This is about a mountain eagle!",
         "scene_item_id": "eagle",
         "clue_label_zh": "老鷹有一雙強壯翅膀",
+        "clue_label_en": "Eagles have strong wings to fly",
         "evidence_zh": "老鷹會飛，指著上面",
         "evidence_ivs": "老鷹會飛，指著上面",
+        "evidence_en": "Eagle flies — point up",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -558,24 +620,28 @@
             "action_code": "point_up",
             "label_zh": "指上面",
             "label_ivs": "指上面",
+            "label_en": "Point up",
             "icon_glyph": "☝️"
           },
           {
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "closed_fist",
             "label_zh": "握拳頭",
             "label_ivs": "握拳頭",
+            "label_en": "Make a fist",
             "icon_glyph": "✊"
           }
         ]

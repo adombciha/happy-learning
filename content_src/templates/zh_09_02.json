@@ -27,12 +27,19 @@
           "找會飛的動物",
           "不要挑會游的魚"
         ],
+        "story_lines_en": [
+          "Find animals that can fly",
+          "Do not pick swimming fish"
+        ],
         "question_zh": "挑兩隻會飛的！",
         "question_ivs": "挑兩隻會飛的！",
+        "question_en": "Pick two that can fly!",
         "scene_item_id": null,
         "clue_label_zh": "只有長翅膀飛高的才算",
+        "clue_label_en": "Only animals with wings that fly count",
         "evidence_zh": "老鷹和小鳥會飛翔",
         "evidence_ivs": "老鷹和小鳥會飛翔",
+        "evidence_en": "Eagle and Bird can fly",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -73,6 +80,7 @@
             "block_id": "eg",
             "label_zh": "老鷹",
             "label_ivs": "老鷹",
+            "label_en": "Eagle",
             "icon_item_id": "eagle",
             "color": null
           },
@@ -80,6 +88,7 @@
             "block_id": "bd",
             "label_zh": "小鳥",
             "label_ivs": "小鳥",
+            "label_en": "Bird",
             "icon_item_id": "bird",
             "color": null
           },
@@ -87,6 +96,7 @@
             "block_id": "fs",
             "label_zh": "小魚",
             "label_ivs": "小魚",
+            "label_en": "Fish",
             "icon_item_id": "fish",
             "color": null
           },
@@ -94,6 +104,7 @@
             "block_id": "fr",
             "label_zh": "青蛙",
             "label_ivs": "青蛙",
+            "label_en": "Frog",
             "icon_item_id": "frog",
             "color": null
           }
@@ -130,12 +141,19 @@
           "野餐帶兩樣甜點",
           "不要帶生紅蘿蔔"
         ],
+        "story_lines_en": [
+          "Bring two sweet treats for a picnic",
+          "Do not bring raw carrots"
+        ],
         "question_zh": "哪兩樣是甜點？",
         "question_ivs": "哪兩樣是甜點？",
+        "question_en": "Which two are sweet treats?",
         "scene_item_id": null,
         "clue_label_zh": "挑甜甜的點心類",
+        "clue_label_en": "Pick the sweet snacks",
         "evidence_zh": "蛋糕和餅乾都是甜點",
         "evidence_ivs": "蛋糕和餅乾都是甜點",
+        "evidence_en": "Cake and Cookie are sweet treats",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -176,6 +194,7 @@
             "block_id": "ck",
             "label_zh": "蛋糕",
             "label_ivs": "蛋糕",
+            "label_en": "Cake",
             "icon_item_id": "cake",
             "color": null
           },
@@ -183,6 +202,7 @@
             "block_id": "co",
             "label_zh": "餅乾",
             "label_ivs": "餅乾",
+            "label_en": "Cookie",
             "icon_item_id": "cookie",
             "color": null
           },
@@ -190,6 +210,7 @@
             "block_id": "cr",
             "label_zh": "紅蘿蔔",
             "label_ivs": "紅蘿蔔",
+            "label_en": "Carrot",
             "icon_item_id": "carrot",
             "color": null
           },
@@ -197,6 +218,7 @@
             "block_id": "bk",
             "label_zh": "書本",
             "label_ivs": "書本",
+            "label_en": "Book",
             "icon_item_id": "book",
             "color": null
           }
@@ -233,12 +255,19 @@
           "找臉上兩個部位",
           "不要選腳和耳朵"
         ],
+        "story_lines_en": [
+          "Find two parts on your face",
+          "Do not pick feet or ears"
+        ],
         "question_zh": "挑出眼睛和鼻子！",
         "question_ivs": "挑出眼睛和鼻子！",
+        "question_en": "Pick the eyes and nose!",
         "scene_item_id": null,
         "clue_label_zh": "排除耳朵與腳丫",
+        "clue_label_en": "Skip ears and feet",
         "evidence_zh": "眼睛和鼻子符合條件",
         "evidence_ivs": "眼睛和鼻子符合條件",
+        "evidence_en": "Eyes and Nose match the clues",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -279,6 +308,7 @@
             "block_id": "ey",
             "label_zh": "眼睛",
             "label_ivs": "眼睛",
+            "label_en": "Eyes",
             "icon_item_id": "eye",
             "color": null
           },
@@ -286,6 +316,7 @@
             "block_id": "ns",
             "label_zh": "鼻子",
             "label_ivs": "鼻子",
+            "label_en": "Nose",
             "icon_item_id": "nose",
             "color": null
           },
@@ -293,6 +324,7 @@
             "block_id": "ft",
             "label_zh": "腳掌",
             "label_ivs": "腳掌",
+            "label_en": "Feet",
             "icon_item_id": "foot",
             "color": null
           },
@@ -300,6 +332,7 @@
             "block_id": "er",
             "label_zh": "耳朵",
             "label_ivs": "耳朵",
+            "label_en": "Ears",
             "icon_item_id": "ear",
             "color": null
           }
@@ -336,12 +369,19 @@
           "只挑有角的圖形",
           "不要選圓圓圖形"
         ],
+        "story_lines_en": [
+          "Pick only shapes with corners",
+          "Do not pick round shapes"
+        ],
         "question_zh": "哪兩個有尖角？",
         "question_ivs": "哪兩個有尖角？",
+        "question_en": "Which two have sharp corners?",
         "scene_item_id": null,
         "clue_label_zh": "數一數哪個沒有直直邊角",
+        "clue_label_en": "Check which shapes have straight corners",
         "evidence_zh": "正方形三角形都有角",
         "evidence_ivs": "正方形三角形都有角",
+        "evidence_en": "Square and Triangle have corners",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -382,6 +422,7 @@
             "block_id": "sq",
             "label_zh": "正方形",
             "label_ivs": "正方形",
+            "label_en": "Square",
             "icon_item_id": "square",
             "color": null
           },
@@ -389,6 +430,7 @@
             "block_id": "tr",
             "label_zh": "三角形",
             "label_ivs": "三角形",
+            "label_en": "Triangle",
             "icon_item_id": "triangle",
             "color": null
           },
@@ -396,6 +438,7 @@
             "block_id": "cr",
             "label_zh": "圓形",
             "label_ivs": "圓形",
+            "label_en": "Circle",
             "icon_item_id": "circle",
             "color": null
           },
@@ -403,6 +446,7 @@
             "block_id": "ht",
             "label_zh": "愛心",
             "label_ivs": "愛心",
+            "label_en": "Heart",
             "icon_item_id": "heart",
             "color": null
           }
@@ -439,12 +483,19 @@
           "找計時與量長物",
           "不要挑食物水果"
         ],
+        "story_lines_en": [
+          "Find tools for time and length",
+          "Do not pick fruits or foods"
+        ],
         "question_zh": "哪兩樣是工具？",
         "question_ivs": "哪兩樣是工具？",
+        "question_en": "Which two are tools?",
         "scene_item_id": null,
         "clue_label_zh": "排除蘋果和麵包",
+        "clue_label_en": "Skip Apple and Bread",
         "evidence_zh": "時鐘和直尺都是工具",
         "evidence_ivs": "時鐘和直尺都是工具",
+        "evidence_en": "Clock and Ruler are both tools",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -485,6 +536,7 @@
             "block_id": "cl",
             "label_zh": "時鐘",
             "label_ivs": "時鐘",
+            "label_en": "Clock",
             "icon_item_id": "clock",
             "color": null
           },
@@ -492,6 +544,7 @@
             "block_id": "rl",
             "label_zh": "直尺",
             "label_ivs": "直尺",
+            "label_en": "Ruler",
             "icon_item_id": "ruler",
             "color": null
           },
@@ -499,6 +552,7 @@
             "block_id": "ap",
             "label_zh": "蘋果",
             "label_ivs": "蘋果",
+            "label_en": "Apple",
             "icon_item_id": "apple",
             "color": null
           },
@@ -506,6 +560,7 @@
             "block_id": "br",
             "label_zh": "麵包",
             "label_ivs": "麵包",
+            "label_en": "Bread",
             "icon_item_id": "bread",
             "color": null
           }
@@ -542,12 +597,19 @@
           "挑兩樣雨天常見",
           "不要大熱天太陽"
         ],
+        "story_lines_en": [
+          "Pick two seen on rainy days",
+          "Do not pick the sunny-day sun"
+        ],
         "question_zh": "雨天常見哪兩樣？",
         "question_ivs": "雨天常見哪兩樣？",
+        "question_en": "Which two appear on rainy days?",
         "scene_item_id": null,
         "clue_label_zh": "排除太陽與月亮",
+        "clue_label_en": "Skip Sun and Moon",
         "evidence_zh": "烏雲和雨滴在雨天出現",
         "evidence_ivs": "烏雲和雨滴在雨天出現",
+        "evidence_en": "Dark cloud and Raindrop appear in rain",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -588,6 +650,7 @@
             "block_id": "cd",
             "label_zh": "烏雲",
             "label_ivs": "烏雲",
+            "label_en": "Dark cloud",
             "icon_item_id": "cloud",
             "color": null
           },
@@ -595,6 +658,7 @@
             "block_id": "rn",
             "label_zh": "雨滴",
             "label_ivs": "雨滴",
+            "label_en": "Raindrop",
             "icon_item_id": "rain",
             "color": null
           },
@@ -602,6 +666,7 @@
             "block_id": "sn",
             "label_zh": "太陽",
             "label_ivs": "太陽",
+            "label_en": "Sun",
             "icon_item_id": "sun",
             "color": null
           },
@@ -609,6 +674,7 @@
             "block_id": "mn",
             "label_zh": "月亮",
             "label_ivs": "月亮",
+            "label_en": "Moon",
             "icon_item_id": "moon",
             "color": null
           }

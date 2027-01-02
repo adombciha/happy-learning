@@ -27,12 +27,19 @@
           "吃蛋糕之前洗手",
           "最後才喝甜牛奶"
         ],
+        "story_lines_en": [
+          "Wash hands before eating cake",
+          "Last of all, drink sweet milk"
+        ],
         "question_zh": "排好真正順序！",
         "question_ivs": "排好真正順序！",
+        "question_en": "Put them in the true order!",
         "scene_item_id": null,
         "clue_label_zh": "「之前」放最前，「最後才」放最後",
+        "clue_label_en": "\"Before\" goes first, and \"last\" goes at the end",
         "evidence_zh": "洗手、吃蛋糕、喝牛奶",
         "evidence_ivs": "洗手、吃蛋糕、喝牛奶",
+        "evidence_en": "Wash hands, eat cake, drink milk",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -73,6 +80,7 @@
             "block_id": "a",
             "label_zh": "洗雙手",
             "label_ivs": "洗雙手",
+            "label_en": "Wash hands",
             "icon_item_id": "waterdrop",
             "color": null
           },
@@ -80,6 +88,7 @@
             "block_id": "b",
             "label_zh": "吃蛋糕",
             "label_ivs": "吃蛋糕",
+            "label_en": "Eat cake",
             "icon_item_id": "cake",
             "color": null
           },
@@ -87,6 +96,7 @@
             "block_id": "c",
             "label_zh": "喝牛奶",
             "label_ivs": "喝牛奶",
+            "label_en": "Drink milk",
             "icon_item_id": "milk",
             "color": null
           }
@@ -124,12 +134,19 @@
           "去公園前先戴帽",
           "最後才脫鞋回家"
         ],
+        "story_lines_en": [
+          "Wear a hat before going to the park",
+          "Last of all, go back home to bed"
+        ],
         "question_zh": "出門到回家順序？",
         "question_ivs": "出門到回家順序？",
+        "question_en": "Order from going out to going home!",
         "scene_item_id": null,
         "clue_label_zh": "先準備帽子、玩、最後回家",
+        "clue_label_en": "Wear hat first, go play, then return home last",
         "evidence_zh": "戴帽子、去公園、回床上",
         "evidence_ivs": "戴帽子、去公園、回床上",
+        "evidence_en": "Wear hat, go to park, back to bed",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -170,6 +187,7 @@
             "block_id": "a",
             "label_zh": "戴帽子",
             "label_ivs": "戴帽子",
+            "label_en": "Wear hat",
             "icon_item_id": "hat",
             "color": null
           },
@@ -177,6 +195,7 @@
             "block_id": "b",
             "label_zh": "去公園",
             "label_ivs": "去公園",
+            "label_en": "Go to park",
             "icon_item_id": "park",
             "color": null
           },
@@ -184,6 +203,7 @@
             "block_id": "c",
             "label_zh": "回小床",
             "label_ivs": "回小床",
+            "label_en": "Back to bed",
             "icon_item_id": "bed",
             "color": null
           }
@@ -221,12 +241,19 @@
           "上火車前先買票",
           "最後才到達學校"
         ],
+        "story_lines_en": [
+          "Buy a ticket before riding the train",
+          "Last of all, arrive at school"
+        ],
         "question_zh": "照真正順序排好！",
         "question_ivs": "照真正順序排好！",
+        "question_en": "Put them in the true order!",
         "scene_item_id": null,
         "clue_label_zh": "買票最先，到學校最後",
+        "clue_label_en": "Buy ticket first, reach school last",
         "evidence_zh": "買車票、搭火車、到學校",
         "evidence_ivs": "買車票、搭火車、到學校",
+        "evidence_en": "Buy ticket, take train, reach school",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -267,6 +294,7 @@
             "block_id": "a",
             "label_zh": "買車票",
             "label_ivs": "買車票",
+            "label_en": "Buy ticket",
             "icon_item_id": "ticket",
             "color": null
           },
@@ -274,6 +302,7 @@
             "block_id": "b",
             "label_zh": "搭火車",
             "label_ivs": "搭火車",
+            "label_en": "Take train",
             "icon_item_id": "train",
             "color": null
           },
@@ -281,6 +310,7 @@
             "block_id": "c",
             "label_zh": "到學校",
             "label_ivs": "到學校",
+            "label_en": "Reach school",
             "icon_item_id": "school",
             "color": null
           }
@@ -318,12 +348,19 @@
           "歸還󠇡之前先讀完",
           "最後才背起書包"
         ],
+        "story_lines_en": [
+          "Finish reading before returning the book",
+          "Last of all, put on the schoolbag"
+        ],
         "question_zh": "照時間先後排列！",
         "question_ivs": "照時間先後排列！",
+        "question_en": "Order by time from first to last!",
         "scene_item_id": null,
         "clue_label_zh": "先看書、去還書、最後回家",
+        "clue_label_en": "Read first, return to library, then pack bag",
         "evidence_zh": "看繪本、去還書、背書包",
         "evidence_ivs": "看繪本、去還󠇡書、背書包",
+        "evidence_en": "Read book, return at library, wear bag",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -364,6 +401,7 @@
             "block_id": "a",
             "label_zh": "看繪本",
             "label_ivs": "看繪本",
+            "label_en": "Read book",
             "icon_item_id": "book",
             "color": null
           },
@@ -371,6 +409,7 @@
             "block_id": "b",
             "label_zh": "圖書館",
             "label_ivs": "圖書館",
+            "label_en": "Library",
             "icon_item_id": "library",
             "color": null
           },
@@ -378,6 +417,7 @@
             "block_id": "c",
             "label_zh": "背書包",
             "label_ivs": "背書包",
+            "label_en": "Wear bag",
             "icon_item_id": "bag",
             "color": null
           }
@@ -415,12 +455,19 @@
           "出門前先穿外套",
           "最後才進到商店"
         ],
+        "story_lines_en": [
+          "Wear your coat before going out",
+          "Last of all, enter the shop"
+        ],
         "question_zh": "把三塊排對順序！",
         "question_ivs": "把三塊排對順序！",
+        "question_en": "Put all three blocks in order!",
         "scene_item_id": null,
         "clue_label_zh": "穿外套在最前面，商店在最後",
+        "clue_label_en": "Wear coat first, enter shop last",
         "evidence_zh": "穿外套、拿鑰匙、進商店",
         "evidence_ivs": "穿外套、拿鑰匙、進商店",
+        "evidence_en": "Wear coat, grab key, enter shop",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -461,6 +508,7 @@
             "block_id": "a",
             "label_zh": "穿外套",
             "label_ivs": "穿外套",
+            "label_en": "Wear coat",
             "icon_item_id": "coat",
             "color": null
           },
@@ -468,6 +516,7 @@
             "block_id": "b",
             "label_zh": "拿鑰匙",
             "label_ivs": "拿鑰匙",
+            "label_en": "Grab key",
             "icon_item_id": "key",
             "color": null
           },
@@ -475,6 +524,7 @@
             "block_id": "c",
             "label_zh": "進商店",
             "label_ivs": "進商店",
+            "label_en": "Enter shop",
             "icon_item_id": "shop",
             "color": null
           }
@@ -512,12 +562,19 @@
           "下雨前先飄烏雲",
           "最後才出現彩虹"
         ],
+        "story_lines_en": [
+          "Dark clouds gather before the rain",
+          "Last of all, a rainbow appears"
+        ],
         "question_zh": "自然順序怎麼排？",
         "question_ivs": "自然順序怎麼排？",
+        "question_en": "Put nature's order together!",
         "scene_item_id": null,
         "clue_label_zh": "烏雲最先，彩虹最後",
+        "clue_label_en": "Dark clouds first, rainbow last",
         "evidence_zh": "飄烏雲、落大雨、出彩虹",
         "evidence_ivs": "飄烏雲、落大雨、出彩虹",
+        "evidence_en": "Dark clouds, heavy rain, rainbow",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -558,6 +615,7 @@
             "block_id": "a",
             "label_zh": "飄烏雲",
             "label_ivs": "飄烏雲",
+            "label_en": "Clouds gather",
             "icon_item_id": "cloud",
             "color": null
           },
@@ -565,6 +623,7 @@
             "block_id": "b",
             "label_zh": "下大雨",
             "label_ivs": "下大雨",
+            "label_en": "Heavy rain",
             "icon_item_id": "rain",
             "color": null
           },
@@ -572,6 +631,7 @@
             "block_id": "c",
             "label_zh": "出彩虹",
             "label_ivs": "出彩虹",
+            "label_en": "Rainbow appears",
             "icon_item_id": "rainbow",
             "color": null
           }

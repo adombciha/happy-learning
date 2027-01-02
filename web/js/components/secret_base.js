@@ -7,6 +7,7 @@
  */
 
 import { worldAssetUrl } from "../asset_urls.js";
+import { pickLocalized, t } from "../i18n.js";
 import { renderPaperDollSvg } from "./paper_doll_svg.js";
 
 export const SECRET_BASE_ALLOWED_LAYERS = Object.freeze([
@@ -16,11 +17,11 @@ export const SECRET_BASE_ALLOWED_LAYERS = Object.freeze([
 ]);
 
 const SNAP_SLOT_COORDS = Object.freeze([
-  { index: 0, cx: 195, cy: 205, leftPct: 15.2, topPct: 25.6, label: "左上位置" },
-  { index: 1, cx: 245, cy: 565, leftPct: 19.1, topPct: 70.6, label: "左下位置" },
-  { index: 2, cx: 1085, cy: 205, leftPct: 84.8, topPct: 25.6, label: "右上位置" },
-  { index: 3, cx: 1035, cy: 565, leftPct: 80.9, topPct: 70.6, label: "右下位置" },
-  { index: 4, cx: 1125, cy: 385, leftPct: 87.9, topPct: 48.1, label: "右側位置" },
+  { index: 0, cx: 195, cy: 205, leftPct: 15.2, topPct: 25.6 },
+  { index: 1, cx: 245, cy: 565, leftPct: 19.1, topPct: 70.6 },
+  { index: 2, cx: 1085, cy: 205, leftPct: 84.8, topPct: 25.6 },
+  { index: 3, cx: 1035, cy: 565, leftPct: 80.9, topPct: 70.6 },
+  { index: 4, cx: 1125, cy: 385, leftPct: 87.9, topPct: 48.1 },
 ]);
 
 function esc(str) {
@@ -218,13 +219,13 @@ function buildSceneSvgElement(
     `;
   }).join("");
 
-  const displayName = profile.display_name || "隊長";
+  const displayName = profile.display_name || t("common.default_captain_label");
   const captionSvg = includeCaption
     ? `
       <g data-role="sb-caption">
         <rect x="440" y="722" width="400" height="52" rx="26" fill="#FFF9EE" stroke="#E3C9A2" stroke-width="4" />
         <text x="640" y="756" text-anchor="middle" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="26" font-weight="800" fill="#3A2C22">
-          ✨ ${esc(displayName)} 的秘密基地
+          ${esc(t("secret_base.caption", { name: displayName }))}
         </text>
       </g>
     `
@@ -237,7 +238,7 @@ function buildSceneSvgElement(
       class="mq-secret-base-svg"
       viewBox="0 0 1280 800"
       role="img"
-      aria-label="${esc(displayName)} 的秘密基地合照場景"
+      aria-label="${esc(t("secret_base.aria_label", { name: displayName }))}"
     >
       <defs>
         <clipPath id="mq-sb-stage-clip">
@@ -432,9 +433,9 @@ export function renderSecretBaseMiniPreview(
     <div class="mq-sb-mini-card" data-testid="secret-base-mini-preview">
       <div class="mq-sb-mini-svg-wrap" id="sb-mini-svg-host"></div>
       <div class="mq-sb-mini-meta">
-        <span style="font-weight:800;font-size:0.95rem;">🏡 我的秘密基地</span>
+        <span style="font-weight:800;font-size:0.95rem;">${esc(t("secret_base.mini_title"))}</span>
         <span class="mq-pill" style="padding:2px 10px;font-size:0.95rem;" data-testid="secret-base-mini-count">
-          ${placedCount}/5 位夥伴
+          ${esc(t("secret_base.mini_partners_count", { placed: placedCount }))}
         </span>
       </div>
     </div>
@@ -511,7 +512,7 @@ export function renderSecretBase(
     <section class="mq-card mq-locker-card mq-secret-base-view" data-testid="secret-base-view">
       <div class="mq-row" style="justify-content:space-between;margin-bottom:14px;">
         <div class="mq-row" style="gap:16px;">
-          <div class="mq-mode-tabs" role="tablist" aria-label="裝備櫃與秘密基地切換">
+          <div class="mq-mode-tabs" role="tablist" aria-label="${esc(t("gear_locker.tablist_label"))}">
             <button
               type="button"
               role="tab"
@@ -520,7 +521,7 @@ export function renderSecretBase(
               data-mode-tab="outfit"
               data-testid="locker-tab-outfit"
             >
-              換裝穿搭
+              ${esc(t("gear_locker.outfit_tab"))}
             </button>
             <button
               type="button"
@@ -530,17 +531,17 @@ export function renderSecretBase(
               data-mode-tab="secret_base"
               data-testid="locker-tab-secret-base"
             >
-              我的秘密基地
+              ${esc(t("gear_locker.secret_base_tab"))}
             </button>
           </div>
           <span class="mq-pill" data-testid="secret-base-days-pill">
-            🌟 秘密基地裝飾：累積 ${Math.max(0, Number(rewardDaysCompleted) || 0)} 天（永遠保留）
+            ${esc(t("secret_base.days_pill", { days: Math.max(0, Number(rewardDaysCompleted) || 0) }))}
           </span>
         </div>
 
         <div class="mq-row">
           <div class="mq-pill mq-timer-pill" data-testid="locker-countdown">
-            裝備時間：${Math.max(0, Math.round(lockerRemainingSec))} 秒
+            ${esc(t("gear_locker.timer", { sec: Math.max(0, Math.round(lockerRemainingSec)) }))}
           </div>
           <button
             type="button"
@@ -548,7 +549,7 @@ export function renderSecretBase(
             class="mq-btn mq-btn-primary"
             data-testid="btn-export-photo-card"
           >
-            📷 拍張合照卡
+            ${esc(t("secret_base.export_btn"))}
           </button>
           <button
             type="button"
@@ -556,7 +557,7 @@ export function renderSecretBase(
             class="mq-btn mq-btn-green"
             data-testid="btn-locker-done"
           >
-            收好回到地圖
+            ${esc(t("secret_base.done_btn"))}
           </button>
         </div>
       </div>
@@ -566,7 +567,12 @@ export function renderSecretBase(
         ${SNAP_SLOT_COORDS.map((slot) => {
           const partId = placedBySlot.get(slot.index) || null;
           const partSpec = partId ? avatarParts[partId] : null;
+          const partName = partSpec ? pickLocalized(partSpec, "name") || partSpec.part_id : "";
+          const slotLabel = t(`secret_base.slot_labels.${slot.index}`);
           const isSel = activeSlot === slot.index;
+          const slotAria = partSpec
+            ? t("secret_base.slot_aria_filled", { label: slotLabel, name: partName })
+            : t("secret_base.slot_aria_empty", { label: slotLabel });
           return `
             <div
               class="mq-sb-slot-anchor"
@@ -579,13 +585,13 @@ export function renderSecretBase(
                 data-filled="${partSpec ? "true" : "false"}"
                 data-selected="${isSel ? "true" : "false"}"
                 data-testid="secret-base-slot-${slot.index}"
-                aria-label="${esc(slot.label)}${partSpec ? `：已放置 ${esc(partSpec.name_zh)}` : "：空位，點一下選擇後再點下方小夥伴"}"
+                aria-label="${esc(slotAria)}"
               >
-                <span class="mq-sb-slot-num">${slot.index + 1}</span>
+                <span class="mq-sb-slot-num">${esc(t("secret_base.slot_num", { num: slot.index + 1 }))}</span>
                 ${
                   partSpec
-                    ? `<span class="mq-sb-slot-name">${esc(partSpec.name_zh)}</span>`
-                    : `<span class="mq-sb-slot-empty">＋ 點這放置</span>`
+                    ? `<span class="mq-sb-slot-name">${esc(partName)}</span>`
+                    : `<span class="mq-sb-slot-empty">${esc(t("secret_base.slot_empty"))}</span>`
                 }
               </button>
               ${
@@ -596,7 +602,7 @@ export function renderSecretBase(
                       class="mq-btn mq-btn-secondary mq-sb-clear-btn"
                       data-clear-slot="${slot.index}"
                       data-testid="secret-base-clear-${slot.index}"
-                      aria-label="移開 ${esc(partSpec.name_zh)}"
+                      aria-label="${esc(t("secret_base.clear_slot_aria", { name: partName }))}"
                     >
                       ✕
                     </button>
@@ -610,18 +616,19 @@ export function renderSecretBase(
 
       <div class="mq-secret-base-dock" data-testid="secret-base-dock">
         <div class="mq-sb-bg-row" data-testid="secret-base-bg-picker">
-          <span style="font-weight:800;font-size:0.95rem;">換基地背景：</span>
+          <span style="font-weight:800;font-size:0.95rem;">${esc(t("secret_base.bg_picker_label"))}</span>
           <button
             type="button"
             class="mq-btn ${!currentBase.scene_bg_part_id ? "mq-btn-blue" : "mq-btn-secondary"} mq-sb-bg-btn"
             data-sb-bg=""
             data-testid="secret-base-bg-default"
           >
-            🌳 樹屋彩虹草地
+            ${esc(t("secret_base.bg_default"))}
           </button>
           ${unlockedSceneBgs
             .map((bg) => {
               const isActiveBg = currentBase.scene_bg_part_id === bg.part_id;
+              const bgName = pickLocalized(bg, "name") || bg.part_id;
               return `
                 <button
                   type="button"
@@ -629,7 +636,7 @@ export function renderSecretBase(
                   data-sb-bg="${esc(bg.part_id)}"
                   data-testid="secret-base-bg-${esc(bg.part_id)}"
                 >
-                  ${esc(bg.name_zh)}
+                  ${esc(bgName)}
                 </button>
               `;
             })
@@ -639,22 +646,23 @@ export function renderSecretBase(
         <div>
           <div class="mq-row" style="justify-content:space-between;margin-bottom:10px;">
             <span style="font-weight:800;font-size:0.95rem;">
-              先點上方第 ${activeSlot + 1} 格圓圈，再點已解鎖的小動物夥伴或小物放進基地！
+              ${esc(t("secret_base.dock_instruction", { slot: activeSlot + 1 }))}
             </span>
             <span class="mq-pill" style="font-size:0.95rem;">
-              已放置 ${currentBase.placed_items.length} / 5
+              ${esc(t("secret_base.placed_count", { placed: currentBase.placed_items.length }))}
             </span>
           </div>
 
           <div class="mq-sb-item-dock" data-testid="secret-base-item-dock">
             ${
               placeableUnlocked.length === 0
-                ? `<div class="mq-pill">完成今日 3 任務打開禮盒，就能邀請小動物來基地玩囉！</div>`
+                ? `<div class="mq-pill">${esc(t("secret_base.empty_dock_hint"))}</div>`
                 : placeableUnlocked
                     .map((part) => {
                       const placedIdx = slotByPart.get(part.part_id);
                       const isPlaced = placedIdx !== undefined;
                       const imgUrl = worldAssetUrl(part.asset_path, sha8);
+                      const partName = pickLocalized(part, "name") || part.part_id;
                       return `
                         <button
                           type="button"
@@ -664,12 +672,12 @@ export function renderSecretBase(
                           data-testid="secret-base-item-${esc(part.part_id)}"
                         >
                           <div class="mq-part-thumb mq-thumb-${esc(part.layer)}">
-                            <img src="${esc(imgUrl)}" alt="${esc(part.name_zh)}" width="72" height="72" loading="lazy" />
+                            <img src="${esc(imgUrl)}" alt="${esc(partName)}" width="72" height="72" loading="lazy" />
                           </div>
-                          <span style="font-size:0.95rem;font-weight:800;">${esc(part.name_zh)}</span>
+                          <span style="font-size:0.95rem;font-weight:800;">${esc(partName)}</span>
                           ${
                             isPlaced
-                              ? `<span class="mq-pill" style="padding:2px 8px;font-size:0.95rem;">第 ${placedIdx + 1} 格</span>`
+                              ? `<span class="mq-pill" style="padding:2px 8px;font-size:0.95rem;">${esc(t("secret_base.slot_placed_label", { num: placedIdx + 1 }))}</span>`
                               : ""
                           }
                         </button>
@@ -680,7 +688,9 @@ export function renderSecretBase(
             ${placeableLocked
               .slice(0, 4)
               .map(
-                (part) => `
+                (part) => {
+                  const partName = pickLocalized(part, "name") || part.part_id;
+                  return `
                   <button
                     type="button"
                     class="mq-btn mq-btn-secondary mq-sb-dock-item mq-part-locked"
@@ -688,12 +698,13 @@ export function renderSecretBase(
                     data-locked="true"
                   >
                     <div class="mq-part-thumb mq-thumb-${esc(part.layer)}">
-                      <img class="mq-part-silhouette" src="${esc(worldAssetUrl(part.asset_path, sha8))}" alt="${esc(part.name_zh)}" width="72" height="72" loading="lazy" />
+                      <img class="mq-part-silhouette" src="${esc(worldAssetUrl(part.asset_path, sha8))}" alt="${esc(partName)}" width="72" height="72" loading="lazy" />
                     </div>
-                    <span style="font-size:0.95rem;font-weight:800;">${esc(part.name_zh)}</span>
-                    <span style="font-size:0.95rem;color:var(--ink-muted);">未解鎖</span>
+                    <span style="font-size:0.95rem;font-weight:800;">${esc(partName)}</span>
+                    <span style="font-size:0.95rem;color:var(--ink-muted);">${esc(t("secret_base.badge_locked"))}</span>
                   </button>
-                `
+                `;
+                }
               )
               .join("")}
           </div>

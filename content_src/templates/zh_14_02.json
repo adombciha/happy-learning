@@ -29,12 +29,20 @@
           "所以先圍上圍巾",
           "再穿上厚厚外套"
         ],
+        "story_lines_en": [
+          "Because a cold wind blows",
+          "So put on a scarf first",
+          "Then put on a warm coat"
+        ],
         "question_zh": "按因果順序排好！",
         "question_ivs": "按因果順序排好！",
+        "question_en": "Order from cause to result!",
         "scene_item_id": null,
         "clue_label_zh": "先有冷風、先圍圍巾、穿外套",
+        "clue_label_en": "Cold wind blows, put on scarf, then coat",
         "evidence_zh": "冷風、圍巾、厚外套",
         "evidence_ivs": "冷風、圍巾、厚外套",
+        "evidence_en": "Cold wind, wear scarf, wear coat",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -75,6 +83,7 @@
             "block_id": "a",
             "label_zh": "大冷風",
             "label_ivs": "大冷風",
+            "label_en": "Cold wind",
             "icon_item_id": "wind",
             "color": null
           },
@@ -82,6 +91,7 @@
             "block_id": "b",
             "label_zh": "圍圍巾",
             "label_ivs": "圍圍巾",
+            "label_en": "Wear scarf",
             "icon_item_id": "scarf",
             "color": null
           },
@@ -89,6 +99,7 @@
             "block_id": "c",
             "label_zh": "穿外套",
             "label_ivs": "穿外套",
+            "label_en": "Wear coat",
             "icon_item_id": "coat",
             "color": null
           }
@@ -128,12 +139,20 @@
           "所以先撐起外套",
           "再跑進車站躲雨"
         ],
+        "story_lines_en": [
+          "Because heavy rain suddenly falls",
+          "So put on your coat first",
+          "Then duck into the station"
+        ],
         "question_zh": "照順序排三塊！",
         "question_ivs": "照順序排三塊！",
+        "question_en": "Put the three blocks in order!",
         "scene_item_id": null,
         "clue_label_zh": "找出原因放在第一步",
+        "clue_label_en": "Put the cause as step 1",
         "evidence_zh": "下大雨、穿外套、進車站",
         "evidence_ivs": "下大雨、穿外套、進車站",
+        "evidence_en": "Heavy rain, wear coat, enter station",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -174,6 +193,7 @@
             "block_id": "a",
             "label_zh": "下大雨",
             "label_ivs": "下大雨",
+            "label_en": "Heavy rain",
             "icon_item_id": "rain",
             "color": null
           },
@@ -181,6 +201,7 @@
             "block_id": "b",
             "label_zh": "穿外套",
             "label_ivs": "穿外套",
+            "label_en": "Wear coat",
             "icon_item_id": "coat",
             "color": null
           },
@@ -188,6 +209,7 @@
             "block_id": "c",
             "label_zh": "進車站",
             "label_ivs": "進車站",
+            "label_en": "Enter station",
             "icon_item_id": "station",
             "color": null
           }
@@ -227,12 +249,20 @@
           "所以走進小商店",
           "買麵包吃得飽飽"
         ],
+        "story_lines_en": [
+          "Because you feel very hungry",
+          "So walk into the little shop",
+          "Buy bread and eat till full"
+        ],
         "question_zh": "把故事排成三步！",
         "question_ivs": "把故事排成三步！",
+        "question_en": "Put the story into three steps!",
         "scene_item_id": null,
         "clue_label_zh": "餓是原因，最後才是吃飽",
+        "clue_label_en": "Hunger is the cause; eating comes last",
         "evidence_zh": "肚子餓、進商店、吃麵包",
         "evidence_ivs": "肚子餓、進商店、吃麵包",
+        "evidence_en": "Feel hungry, enter shop, eat bread",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -273,6 +303,7 @@
             "block_id": "a",
             "label_zh": "肚子餓",
             "label_ivs": "肚子餓",
+            "label_en": "Feel hungry",
             "icon_item_id": "cookie",
             "color": null
           },
@@ -280,6 +311,7 @@
             "block_id": "b",
             "label_zh": "進商店",
             "label_ivs": "進商店",
+            "label_en": "Enter shop",
             "icon_item_id": "shop",
             "color": null
           },
@@ -287,6 +319,7 @@
             "block_id": "c",
             "label_zh": "吃麵包",
             "label_ivs": "吃麵包",
+            "label_en": "Eat bread",
             "icon_item_id": "bread",
             "color": null
           }
@@ -326,12 +359,20 @@
           "所以打開小檯燈",
           "找到遺失的鑰匙"
         ],
+        "story_lines_en": [
+          "Because the sky turned dark",
+          "So turn on the desk lamp",
+          "Find the missing key"
+        ],
         "question_zh": "先後順序怎麼排？",
         "question_ivs": "先後順序怎麼排？",
+        "question_en": "Put the steps in order!",
         "scene_item_id": null,
         "clue_label_zh": "先變暗、開燈、終於找到",
+        "clue_label_en": "Gets dark, turn on lamp, then find the key",
         "evidence_zh": "天黑了、開檯燈、找鑰匙",
         "evidence_ivs": "天黑了、開檯燈、找鑰匙",
+        "evidence_en": "Gets dark, turn on lamp, find key",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -372,6 +413,7 @@
             "block_id": "a",
             "label_zh": "天全黑",
             "label_ivs": "天全黑",
+            "label_en": "Gets dark",
             "icon_item_id": "moon",
             "color": null
           },
@@ -379,6 +421,7 @@
             "block_id": "b",
             "label_zh": "開檯燈",
             "label_ivs": "開檯燈",
+            "label_en": "Turn on lamp",
             "icon_item_id": "lamp",
             "color": null
           },
@@ -386,6 +429,7 @@
             "block_id": "c",
             "label_zh": "找鑰匙",
             "label_ivs": "找鑰匙",
+            "label_en": "Find key",
             "icon_item_id": "key",
             "color": null
           }
@@ -425,12 +469,20 @@
           "所以走進圖書館",
           "借回一本好故事"
         ],
+        "story_lines_en": [
+          "Because you want to learn new things",
+          "So walk into the library",
+          "Borrow a great storybook"
+        ],
         "question_zh": "因果順序怎麼排？",
         "question_ivs": "因果順序怎麼排？",
+        "question_en": "Put cause and effect in order!",
         "scene_item_id": null,
         "clue_label_zh": "想去學、到圖書館、借書",
+        "clue_label_en": "Want to learn, go to library, borrow book",
         "evidence_zh": "想學習、圖書館、借好書",
         "evidence_ivs": "想學習、圖書館、借好書",
+        "evidence_en": "Want to learn, library, borrow book",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -471,6 +523,7 @@
             "block_id": "a",
             "label_zh": "想學習",
             "label_ivs": "想學習",
+            "label_en": "Want to learn",
             "icon_item_id": "star",
             "color": null
           },
@@ -478,6 +531,7 @@
             "block_id": "b",
             "label_zh": "圖書館",
             "label_ivs": "圖書館",
+            "label_en": "Library",
             "icon_item_id": "library",
             "color": null
           },
@@ -485,6 +539,7 @@
             "block_id": "c",
             "label_zh": "借好書",
             "label_ivs": "借好書",
+            "label_en": "Borrow book",
             "icon_item_id": "book",
             "color": null
           }
@@ -524,12 +579,20 @@
           "所以先搭上公車",
           "再換乘飛機起飛"
         ],
+        "story_lines_en": [
+          "Because you are going on a trip",
+          "So take the bus first",
+          "Then fly off on an airplane"
+        ],
         "question_zh": "排好旅行順序！",
         "question_ivs": "排好旅行順序！",
+        "question_en": "Put the trip in order!",
         "scene_item_id": null,
         "clue_label_zh": "照「因為、先、再」排出來",
+        "clue_label_en": "Order by Because, First, Next",
         "evidence_zh": "去旅行、搭公車、坐飛機",
         "evidence_ivs": "去旅行、搭公車、坐飛機",
+        "evidence_en": "Go on trip, take bus, fly by plane",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -570,6 +633,7 @@
             "block_id": "a",
             "label_zh": "要旅行",
             "label_ivs": "要旅行",
+            "label_en": "Go on trip",
             "icon_item_id": "ticket",
             "color": null
           },
@@ -577,6 +641,7 @@
             "block_id": "b",
             "label_zh": "搭公車",
             "label_ivs": "搭公車",
+            "label_en": "Take bus",
             "icon_item_id": "bus",
             "color": null
           },
@@ -584,6 +649,7 @@
             "block_id": "c",
             "label_zh": "坐飛機",
             "label_ivs": "坐飛機",
+            "label_en": "Fly by plane",
             "icon_item_id": "plane",
             "color": null
           }

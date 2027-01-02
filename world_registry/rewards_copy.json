@@ -2,45 +2,58 @@
   "missions": {
     "explore_new": {
       "title_zh": "今天完成一關冒險",
-      "title_ivs": "今天完成一關冒險"
+      "title_ivs": "今天完成一關冒險",
+      "title_en": "Complete 1 adventure stage today"
     },
     "animal_helper_review": {
       "title_zh": "小動物需要你幫忙再巡邏一次",
-      "title_ivs": "小動物需要你幫忙再巡邏一次"
+      "title_ivs": "小動物需要你幫忙再巡邏一次",
+      "title_en": "An animal friend needs your patrol help again"
     },
     "earn_stars": {
       "title_zh": "收集閃亮星星或完成兩關",
-      "title_ivs": "收集閃亮星星或完成兩關"
+      "title_ivs": "收集閃亮星星或完成兩關",
+      "title_en": "Collect 3 bright stars or clear 2 stages"
     }
   },
   "unlock_hints": {
     "daily_gift": {
       "text_zh": "完成今日禮盒解鎖",
-      "text_ivs": "完成今日禮盒解鎖"
+      "text_ivs": "完成今日禮盒解鎖",
+      "text_en": "Unlock with today's gift box"
     },
     "star_milestone": {
       "text_zh": "累積星星解鎖",
-      "text_ivs": "累\udb40\udde1積星星解鎖"
+      "text_ivs": "累󠇡積星星解鎖",
+      "text_en": "Unlock by collecting stars"
     },
     "stage": {
       "text_zh": "過關解鎖",
-      "text_ivs": "過關解鎖"
+      "text_ivs": "過關解鎖",
+      "text_en": "Clear stage to unlock"
     }
   },
   "gift_unbox": {
     "heading_zh": "打開今日可愛禮盒",
     "heading_ivs": "打開今日可愛禮盒",
+    "heading_en": "Open Today's Cute Gift Box",
     "title_zh": "今日驚喜禮盒",
     "title_ivs": "今日驚喜禮盒",
+    "title_en": "Today's Surprise Gift Box",
     "subtitle_zh": "可愛的新夥伴來找你玩囉",
     "subtitle_ivs": "可愛的新夥伴來找你玩囉",
+    "subtitle_en": "A cute new friend is here to play!",
     "collected_all_zh": "全部可愛夥伴都收集齊全了",
     "collected_all_ivs": "全部可愛夥伴都收集齊全了",
+    "collected_all_en": "You have collected all the cute partners!",
     "equip_btn_zh": "馬上帶在身邊",
     "equip_btn_ivs": "馬上帶在身邊",
+    "equip_btn_en": "Equip Right Now",
     "stash_btn_zh": "收進裝備櫃",
     "stash_btn_ivs": "收進裝備櫃",
+    "stash_btn_en": "Put in Gear Locker",
     "done_btn_zh": "完成",
-    "done_btn_ivs": "完成"
+    "done_btn_ivs": "完成",
+    "done_btn_en": "Done"
   }
 }

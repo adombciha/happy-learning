@@ -4,6 +4,8 @@
  * plus L2 dashed Make-10 / Break-10 hints and 2.0s closure demo highlights.
  */
 
+import { t } from "../i18n.js";
+
 function esc(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -89,8 +91,10 @@ export function renderTenFrameSvg(
 
   let svgContent = "";
   let caption = "";
+  let ariaLabel = t("encounter.math_helpers.ten_frame_merge");
 
   if (layoutFrame === "ten_frame_single_v1") {
+    ariaLabel = t("encounter.math_helpers.ten_frame_single");
     if (op === "sub") {
       svgContent = renderSingleTenGrid({
         offsetX: 160,
@@ -99,7 +103,7 @@ export function renderTenFrameSvg(
         crossedCount: Math.min(g0, g1),
         highlightGroup: isDemo,
       });
-      caption = `${g0} 個拿走 ${g1} 個`;
+      caption = t("encounter.math_helpers.ten_frame_single_sub_caption", { a: g0, b: g1 });
     } else {
       svgContent = renderSingleTenGrid({
         offsetX: 160,
@@ -109,9 +113,10 @@ export function renderTenFrameSvg(
         dashedMakeTen: isL2,
         highlightGroup: isDemo,
       });
-      caption = `${g0} 個和 ${g1} 個合起來`;
+      caption = t("encounter.math_helpers.ten_frame_single_add_caption", { a: g0, b: g1 });
     }
   } else if (layoutFrame === "ten_frame_take_v1") {
+    ariaLabel = t("encounter.math_helpers.ten_frame_take");
     // 10-20 subtraction (Break-10): first frame of 10, second frame of (g0 - 10)
     const firstTen = Math.min(10, g0);
     const secondPart = Math.max(0, g0 - 10);
@@ -143,8 +148,8 @@ export function renderTenFrameSvg(
       })}
     `;
     caption = isL2
-      ? `破十法提示：先從 10 個框裡拿走，再把剩下的合起來！`
-      : `從 ${g0} 個裡面拿走 ${g1} 個`;
+      ? t("encounter.math_helpers.ten_frame_break10_l2_caption")
+      : t("encounter.math_helpers.ten_frame_take_caption", { a: g0, b: g1 });
   } else {
     // ten_frame_merge_v1 (Make-10)
     const fillNeed = Math.max(0, 10 - g0);
@@ -174,13 +179,16 @@ export function renderTenFrameSvg(
       }
     `;
     caption = isL2
-      ? `湊十法提示：左邊還差 ${fillNeed} 個滿 10，從右邊借 ${moveCount} 個過來！`
-      : `把 ${g0} 個和 ${g1} 個合在一起`;
+      ? t("encounter.math_helpers.ten_frame_make10_l2_caption", {
+          need: fillNeed,
+          move: moveCount,
+        })
+      : t("encounter.math_helpers.ten_frame_merge_caption", { a: g0, b: g1 });
   }
 
   containerEl.innerHTML = `
     <div class="mq-visual-board" data-testid="ten-frame-board" data-layout="${esc(layoutFrame)}" data-scaffold="${esc(scaffoldLevel)}">
-      <svg viewBox="0 0 552 138" width="100%" style="max-width:560px;" role="img" aria-label="${esc(caption)}">
+      <svg viewBox="0 0 552 138" width="100%" style="max-width:560px;" role="img" aria-label="${esc(ariaLabel)}">
         ${svgContent}
       </svg>
       <div style="font-weight:800;color:var(--ink-muted);font-size:0.98rem;">

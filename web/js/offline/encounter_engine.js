@@ -303,12 +303,24 @@ export async function buildStageManifest(storage, packStore, profileOrId) {
       }
       prog = { status, stars: 0, independent_rate: 0.0 };
     }
-    stagesOut.push({ ...deepClone(stage), progress: prog });
+    const clonedStage = deepClone(stage);
+    if (!("title_en" in clonedStage)) {
+      clonedStage.title_en = stage.title_en ?? null;
+    }
+    stagesOut.push({ ...clonedStage, progress: prog });
   }
+
+  const chaptersOut = (curriculum.chapters || []).map((ch) => {
+    const cloned = deepClone(ch);
+    if (!("title_en" in cloned)) {
+      cloned.title_en = ch?.title_en ?? null;
+    }
+    return cloned;
+  });
 
   return {
     pack_version: packStore.config?.packVersion || "",
-    chapters: deepClone(curriculum.chapters || []),
+    chapters: chaptersOut,
     stages: stagesOut,
     audio_manifest: deepClone(packStore.getAudioManifest() || {}),
     rule_feedback_catalog: deepClone(packStore.getRuleFeedbackCatalog() || {}),

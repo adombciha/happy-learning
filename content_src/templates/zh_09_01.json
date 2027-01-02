@@ -29,12 +29,20 @@
           "再拿地圖找他家",
           "最後送他回溫暖家"
         ],
+        "story_lines_en": [
+          "First spot the lost kitty",
+          "Then check the map for home",
+          "Last, bring kitty safely home"
+        ],
         "question_zh": "救援步驟怎麼排？",
         "question_ivs": "救援步驟怎麼排？",
+        "question_en": "Put the rescue steps in order!",
         "scene_item_id": null,
         "clue_label_zh": "找到小貓、看路線、送回家",
+        "clue_label_en": "Find kitty, check map, bring kitty home",
         "evidence_zh": "發現、找路、送回家",
         "evidence_ivs": "發現、找路、送回家",
+        "evidence_en": "Find kitty, grab map, take home",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -75,6 +83,7 @@
             "block_id": "a",
             "label_zh": "發現小貓",
             "label_ivs": "發現小貓",
+            "label_en": "Find kitty",
             "icon_item_id": "cat",
             "color": null
           },
@@ -82,6 +91,7 @@
             "block_id": "b",
             "label_zh": "拿地圖",
             "label_ivs": "拿地圖",
+            "label_en": "Grab map",
             "icon_item_id": "star",
             "color": null
           },
@@ -89,6 +99,7 @@
             "block_id": "c",
             "label_zh": "送回家",
             "label_ivs": "送回家",
+            "label_en": "Take home",
             "icon_item_id": "bed",
             "color": null
           }
@@ -128,12 +139,20 @@
           "再穿上防水外套",
           "最後安心進學校"
         ],
+        "story_lines_en": [
+          "First hear thunder and rain",
+          "Then put on a raincoat",
+          "Last, arrive safely at school"
+        ],
         "question_zh": "因果順序怎麼排？",
         "question_ivs": "因果順序怎麼排？",
+        "question_en": "Put cause and effect in order!",
         "scene_item_id": null,
         "clue_label_zh": "先有原因下雨，再穿外套",
+        "clue_label_en": "Rain comes first, so put on a coat next",
         "evidence_zh": "下雨、穿外套、進學校",
         "evidence_ivs": "下雨、穿外套、進學校",
+        "evidence_en": "Rain, wear coat, enter school",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -174,6 +193,7 @@
             "block_id": "a",
             "label_zh": "下雨了",
             "label_ivs": "下雨了",
+            "label_en": "It rains",
             "icon_item_id": "rain",
             "color": null
           },
@@ -181,6 +201,7 @@
             "block_id": "b",
             "label_zh": "穿外套",
             "label_ivs": "穿外套",
+            "label_en": "Wear coat",
             "icon_item_id": "coat",
             "color": null
           },
@@ -188,6 +209,7 @@
             "block_id": "c",
             "label_zh": "進學校",
             "label_ivs": "進學校",
+            "label_en": "Enter school",
             "icon_item_id": "school",
             "color": null
           }
@@ -227,12 +249,20 @@
           "再走進麵包商店",
           "最後買回熱麵包"
         ],
+        "story_lines_en": [
+          "First count your coins",
+          "Then walk into the bakery",
+          "Last, buy warm bread"
+        ],
         "question_zh": "買麵包先後順序？",
         "question_ivs": "買麵包先後順序？",
+        "question_en": "Put buying bread in order!",
         "scene_item_id": null,
         "clue_label_zh": "先帶錢、到商店、買到",
+        "clue_label_en": "Count money first, enter shop, then buy",
         "evidence_zh": "數錢幣、進商店、買麵包",
         "evidence_ivs": "數󠇡錢幣、進商店、買麵包",
+        "evidence_en": "Count coins, enter shop, buy bread",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -273,6 +303,7 @@
             "block_id": "a",
             "label_zh": "數錢幣",
             "label_ivs": "數󠇡錢幣",
+            "label_en": "Count coins",
             "icon_item_id": "coin",
             "color": null
           },
@@ -280,6 +311,7 @@
             "block_id": "b",
             "label_zh": "進商店",
             "label_ivs": "進商店",
+            "label_en": "Enter shop",
             "icon_item_id": "shop",
             "color": null
           },
@@ -287,6 +319,7 @@
             "block_id": "c",
             "label_zh": "買麵包",
             "label_ivs": "買麵包",
+            "label_en": "Buy bread",
             "icon_item_id": "bread",
             "color": null
           }
@@ -326,12 +359,20 @@
           "再搭上救援小船",
           "最後抵達大公園"
         ],
+        "story_lines_en": [
+          "First find the treasure key",
+          "Then board the rescue boat",
+          "Last, reach the big park"
+        ],
         "question_zh": "尋寶順序怎麼排？",
         "question_ivs": "尋寶順序怎麼排？",
+        "question_en": "Put the treasure hunt in order!",
         "scene_item_id": null,
         "clue_label_zh": "先拿鑰匙才能搭船出發",
+        "clue_label_en": "Get the key first before sailing the boat",
         "evidence_zh": "鑰匙、小船、大公園",
         "evidence_ivs": "鑰匙、小船、大公園",
+        "evidence_en": "Find key, ride boat, reach park",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -372,6 +413,7 @@
             "block_id": "a",
             "label_zh": "找鑰匙",
             "label_ivs": "找鑰匙",
+            "label_en": "Find key",
             "icon_item_id": "key",
             "color": null
           },
@@ -379,6 +421,7 @@
             "block_id": "b",
             "label_zh": "搭小船",
             "label_ivs": "搭小船",
+            "label_en": "Ride boat",
             "icon_item_id": "boat",
             "color": null
           },
@@ -386,6 +429,7 @@
             "block_id": "c",
             "label_zh": "到公園",
             "label_ivs": "到公園",
+            "label_en": "Reach park",
             "icon_item_id": "park",
             "color": null
           }
@@ -425,12 +469,20 @@
           "再打開桌上檯燈",
           "最後安心看繪本"
         ],
+        "story_lines_en": [
+          "First notice the sky is dark",
+          "Then turn on the desk lamp",
+          "Last, read your picture book"
+        ],
         "question_zh": "先後順序是什麼？",
         "question_ivs": "先後順序是什麼？",
+        "question_en": "What is the right order?",
         "scene_item_id": null,
         "clue_label_zh": "暗了才要開燈才能看書",
+        "clue_label_en": "When dark, turn on lamp, then read",
         "evidence_zh": "天暗了、開檯燈、看書",
         "evidence_ivs": "天暗了、開檯燈、看書",
+        "evidence_en": "Gets dark, turn on lamp, read book",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -471,6 +523,7 @@
             "block_id": "a",
             "label_zh": "天色暗",
             "label_ivs": "天色暗",
+            "label_en": "Sky gets dark",
             "icon_item_id": "moon",
             "color": null
           },
@@ -478,6 +531,7 @@
             "block_id": "b",
             "label_zh": "開檯燈",
             "label_ivs": "開檯燈",
+            "label_en": "Turn on lamp",
             "icon_item_id": "lamp",
             "color": null
           },
@@ -485,6 +539,7 @@
             "block_id": "c",
             "label_zh": "看繪本",
             "label_ivs": "看繪本",
+            "label_en": "Read book",
             "icon_item_id": "book",
             "color": null
           }
@@ -524,12 +579,20 @@
           "再用清水洗淨手",
           "最後享用小蛋糕"
         ],
+        "story_lines_en": [
+          "First play on the grassy meadow",
+          "Then wash your hands with water",
+          "Last, enjoy a tasty cake"
+        ],
         "question_zh": "照順序排三塊！",
         "question_ivs": "照順序排三塊！",
+        "question_en": "Put the three blocks in order!",
         "scene_item_id": null,
         "clue_label_zh": "玩髒了要先洗手再吃點心",
+        "clue_label_en": "Wash muddy hands before eating cake",
         "evidence_zh": "玩泥巴、洗手、吃蛋糕",
         "evidence_ivs": "玩泥巴、洗手、吃蛋糕",
+        "evidence_en": "Play on grass, wash clean, eat cake",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -570,6 +633,7 @@
             "block_id": "a",
             "label_zh": "玩草地",
             "label_ivs": "玩草地",
+            "label_en": "Play on grass",
             "icon_item_id": "park",
             "color": null
           },
@@ -577,6 +641,7 @@
             "block_id": "b",
             "label_zh": "洗乾淨",
             "label_ivs": "洗乾淨",
+            "label_en": "Wash clean",
             "icon_item_id": "waterdrop",
             "color": null
           },
@@ -584,6 +649,7 @@
             "block_id": "c",
             "label_zh": "吃蛋糕",
             "label_ivs": "吃蛋糕",
+            "label_en": "Eat cake",
             "icon_item_id": "cake",
             "color": null
           }

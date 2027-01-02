@@ -27,12 +27,19 @@
           "熊貓在竹子的左",
           "笑笑羊在竹子右"
         ],
+        "story_lines_en": [
+          "Panda is to the left of Bamboo",
+          "Sheep is to the right of Bamboo"
+        ],
         "question_zh": "把兩位好朋友放好",
         "question_ivs": "把兩位好朋友放好",
+        "question_en": "Place the two good friends!",
         "scene_item_id": null,
         "clue_label_zh": "以竹子（公園）為中間基準",
+        "clue_label_en": "Use Bamboo (the park) as the middle anchor",
         "evidence_zh": "左熊貓中公園右笑笑羊",
         "evidence_ivs": "左熊貓中公園右笑笑羊",
+        "evidence_en": "Panda left, Bamboo middle, Sheep right",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -72,6 +79,7 @@
             "block_id": "pk",
             "label_zh": "竹林",
             "label_ivs": "竹林",
+            "label_en": "Bamboo",
             "row": 0,
             "col": 1,
             "icon_item_id": "park",
@@ -83,6 +91,7 @@
             "block_id": "pd",
             "label_zh": "熊貓",
             "label_ivs": "熊貓",
+            "label_en": "Panda",
             "icon_item_id": "panda",
             "color": null
           },
@@ -90,6 +99,7 @@
             "block_id": "sp",
             "label_zh": "笑笑羊",
             "label_ivs": "笑笑羊",
+            "label_en": "Sheep",
             "icon_item_id": "sheep",
             "color": null
           }
@@ -132,12 +142,19 @@
           "時鐘在書桌上面",
           "橡皮擦放它右邊"
         ],
+        "story_lines_en": [
+          "Clock goes above Desk",
+          "Eraser goes to its right"
+        ],
         "question_zh": "擺好兩塊書桌物！",
         "question_ivs": "擺好兩塊書桌物！",
+        "question_en": "Place the two desk items!",
         "scene_item_id": null,
         "clue_label_zh": "分清上面與右邊兩格",
+        "clue_label_en": "Check the cell above and the cell to the right",
         "evidence_zh": "上方時鐘右邊橡皮擦",
         "evidence_ivs": "上方時鐘右邊橡皮擦",
+        "evidence_en": "Clock above, Eraser on the right",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -177,6 +194,7 @@
             "block_id": "ch",
             "label_zh": "書桌",
             "label_ivs": "書桌",
+            "label_en": "Desk",
             "row": 1,
             "col": 1,
             "icon_item_id": "chair",
@@ -188,6 +206,7 @@
             "block_id": "cl",
             "label_zh": "時鐘",
             "label_ivs": "時鐘",
+            "label_en": "Clock",
             "icon_item_id": "clock",
             "color": null
           },
@@ -195,6 +214,7 @@
             "block_id": "er",
             "label_zh": "橡皮擦",
             "label_ivs": "橡皮擦",
+            "label_en": "Eraser",
             "icon_item_id": "eraser",
             "color": null
           }
@@ -237,12 +257,19 @@
           "星星在床的上面",
           "外套掛床的左邊"
         ],
+        "story_lines_en": [
+          "Star is above Bed",
+          "Coat hangs to the left of Bed"
+        ],
         "question_zh": "整理睡前房間！",
         "question_ivs": "整理睡前房間！",
+        "question_en": "Tidy up the bedtime room!",
         "scene_item_id": null,
         "clue_label_zh": "找小床的上方與左方",
+        "clue_label_en": "Find above Bed and left of Bed",
         "evidence_zh": "上方星星左邊外套",
         "evidence_ivs": "上方星星左邊外套",
+        "evidence_en": "Star above, Coat on the left",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -282,6 +309,7 @@
             "block_id": "bd",
             "label_zh": "小床",
             "label_ivs": "小床",
+            "label_en": "Bed",
             "row": 1,
             "col": 1,
             "icon_item_id": "bed",
@@ -293,6 +321,7 @@
             "block_id": "st",
             "label_zh": "星星",
             "label_ivs": "星星",
+            "label_en": "Star",
             "icon_item_id": "star",
             "color": null
           },
@@ -300,6 +329,7 @@
             "block_id": "ct",
             "label_zh": "外套",
             "label_ivs": "外套",
+            "label_en": "Coat",
             "icon_item_id": "coat",
             "color": null
           }
@@ -342,12 +372,19 @@
           "汽車停車站左邊",
           "公車停車站右邊"
         ],
+        "story_lines_en": [
+          "Car stops to the left of Station",
+          "Bus stops to the right of Station"
+        ],
         "question_zh": "排好兩台車子！",
         "question_ivs": "排好兩台車子！",
+        "question_en": "Place the two vehicles!",
         "scene_item_id": null,
         "clue_label_zh": "車站夾在兩台車中間",
+        "clue_label_en": "Station sits between the two vehicles",
         "evidence_zh": "左汽車中車站右公車",
         "evidence_ivs": "左汽車中車站右公車",
+        "evidence_en": "Car left, Station middle, Bus right",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -387,6 +424,7 @@
             "block_id": "sn",
             "label_zh": "車站",
             "label_ivs": "車站",
+            "label_en": "Station",
             "row": 1,
             "col": 1,
             "icon_item_id": "station",
@@ -398,6 +436,7 @@
             "block_id": "cr",
             "label_zh": "汽車",
             "label_ivs": "汽車",
+            "label_en": "Car",
             "icon_item_id": "car",
             "color": null
           },
@@ -405,6 +444,7 @@
             "block_id": "bs",
             "label_zh": "公車",
             "label_ivs": "公車",
+            "label_en": "Bus",
             "icon_item_id": "bus",
             "color": null
           }
@@ -447,12 +487,19 @@
           "老鷹在高山上面",
           "黑熊在高山下面"
         ],
+        "story_lines_en": [
+          "Eagle flies above Mountain",
+          "Black Bear stands below Mountain"
+        ],
         "question_zh": "擺好老鷹和黑熊！",
         "question_ivs": "擺好老鷹和黑熊！",
+        "question_en": "Place Eagle and Black Bear!",
         "scene_item_id": null,
         "clue_label_zh": "老鷹飛高，黑熊走山下",
+        "clue_label_en": "Eagle flies high; Black Bear below mountain",
         "evidence_zh": "上老鷹中高山下黑熊",
         "evidence_ivs": "上老鷹中高山下黑熊",
+        "evidence_en": "Eagle above, Mountain middle, Black Bear below",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -492,6 +539,7 @@
             "block_id": "pk",
             "label_zh": "高山",
             "label_ivs": "高山",
+            "label_en": "Mountain",
             "row": 1,
             "col": 1,
             "icon_item_id": "park",
@@ -503,6 +551,7 @@
             "block_id": "eg",
             "label_zh": "老鷹",
             "label_ivs": "老鷹",
+            "label_en": "Eagle",
             "icon_item_id": "eagle",
             "color": null
           },
@@ -510,6 +559,7 @@
             "block_id": "tb",
             "label_zh": "台灣黑熊",
             "label_ivs": "台灣黑熊",
+            "label_en": "Black Bear",
             "icon_item_id": "taiwan_black_bear",
             "color": null
           }
@@ -552,12 +602,19 @@
           "帽子放箱子上面",
           "圍巾放箱子左邊"
         ],
+        "story_lines_en": [
+          "Hat goes above Box",
+          "Scarf goes to the left of Box"
+        ],
         "question_zh": "整理冬天衣物！",
         "question_ivs": "整理冬天衣物！",
+        "question_en": "Sort the winter clothes!",
         "scene_item_id": null,
         "clue_label_zh": "以箱子為基準找兩邊",
+        "clue_label_en": "Use Box as the anchor for both spots",
         "evidence_zh": "上帽子左圍巾",
         "evidence_ivs": "上帽子左圍巾",
+        "evidence_en": "Hat above, Scarf on the left",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -597,6 +654,7 @@
             "block_id": "bg",
             "label_zh": "箱子",
             "label_ivs": "箱子",
+            "label_en": "Box",
             "row": 1,
             "col": 2,
             "icon_item_id": "bag",
@@ -608,6 +666,7 @@
             "block_id": "ht",
             "label_zh": "帽子",
             "label_ivs": "帽子",
+            "label_en": "Hat",
             "icon_item_id": "hat",
             "color": null
           },
@@ -615,6 +674,7 @@
             "block_id": "sc",
             "label_zh": "圍巾",
             "label_ivs": "圍巾",
+            "label_en": "Scarf",
             "icon_item_id": "scarf",
             "color": null
           }

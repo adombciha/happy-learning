@@ -140,6 +140,8 @@ def list_profiles(
                 equipped_parts=filtered_equipped,
                 show_zhuyin=bool(display_prefs["show_zhuyin"]),
                 zh_speech_mode=display_prefs["zh_speech_mode"],
+                ui_language=display_prefs["ui_language"],
+                voice_locale=display_prefs["voice_locale"],
             )
         )
 

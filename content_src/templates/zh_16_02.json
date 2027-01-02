@@ -27,12 +27,19 @@
           "圓形不放最左邊",
           "放星星右，角放左"
         ],
+        "story_lines_en": [
+          "Do not put Circle on the far left",
+          "Put Circle right of Star, Triangle left"
+        ],
         "question_zh": "擺好圓形和三角！",
         "question_ivs": "擺好圓形和三角！",
+        "question_en": "Place the circle and triangle!",
         "scene_item_id": null,
         "clue_label_zh": "圓形放右邊，三角形放左邊",
+        "clue_label_en": "Circle on the right, Triangle on the left",
         "evidence_zh": "左三角中星星右圓形",
         "evidence_ivs": "左三角中星星右圓形",
+        "evidence_en": "Triangle left, Star middle, Circle right",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -72,6 +79,7 @@
             "block_id": "st",
             "label_zh": "星星",
             "label_ivs": "星星",
+            "label_en": "Star",
             "row": 1,
             "col": 1,
             "icon_item_id": "star",
@@ -83,6 +91,7 @@
             "block_id": "cr",
             "label_zh": "圓形",
             "label_ivs": "圓形",
+            "label_en": "Circle",
             "icon_item_id": "circle",
             "color": null
           },
@@ -90,6 +99,7 @@
             "block_id": "tr",
             "label_zh": "三角形",
             "label_ivs": "三角形",
+            "label_en": "Triangle",
             "icon_item_id": "triangle",
             "color": null
           }
@@ -132,12 +142,19 @@
           "牛奶放麵包左邊",
           "蘋果放麵包下面"
         ],
+        "story_lines_en": [
+          "Milk goes to the left of Bread",
+          "Apple goes below Bread"
+        ],
         "question_zh": "排好早餐拼圖！",
         "question_ivs": "排好早餐拼圖！",
+        "question_en": "Place the breakfast puzzle!",
         "scene_item_id": null,
         "clue_label_zh": "先找到麵包，再看左與下",
+        "clue_label_en": "Find Bread first, then check left and below",
         "evidence_zh": "左牛奶中麵包下蘋果",
         "evidence_ivs": "左牛奶中麵包下蘋果",
+        "evidence_en": "Milk left, Bread middle, Apple below",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -177,6 +194,7 @@
             "block_id": "br",
             "label_zh": "麵包",
             "label_ivs": "麵包",
+            "label_en": "Bread",
             "row": 0,
             "col": 1,
             "icon_item_id": "bread",
@@ -188,6 +206,7 @@
             "block_id": "mk",
             "label_zh": "牛奶",
             "label_ivs": "牛奶",
+            "label_en": "Milk",
             "icon_item_id": "milk",
             "color": null
           },
@@ -195,6 +214,7 @@
             "block_id": "ap",
             "label_zh": "蘋果",
             "label_ivs": "蘋果",
+            "label_en": "Apple",
             "icon_item_id": "apple",
             "color": null
           }
@@ -237,12 +257,19 @@
           "單車別停橋上面",
           "停橋右邊，船放下"
         ],
+        "story_lines_en": [
+          "Do not park Bike above Bridge",
+          "Park right of Bridge, put Boat below"
+        ],
         "question_zh": "排好單車和小船！",
         "question_ivs": "排好單車和小船！",
+        "question_en": "Place the bike and boat!",
         "scene_item_id": null,
         "clue_label_zh": "單車放右邊，小船放橋下",
+        "clue_label_en": "Bike on the right, Boat below Bridge",
         "evidence_zh": "右邊單車下面小船",
         "evidence_ivs": "右邊單車下面小船",
+        "evidence_en": "Bike on the right, Boat below",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -282,6 +309,7 @@
             "block_id": "br",
             "label_zh": "小橋",
             "label_ivs": "小橋",
+            "label_en": "Bridge",
             "row": 0,
             "col": 1,
             "icon_item_id": "bridge",
@@ -293,6 +321,7 @@
             "block_id": "bk",
             "label_zh": "單車",
             "label_ivs": "單車",
+            "label_en": "Bike",
             "icon_item_id": "bike",
             "color": null
           },
@@ -300,6 +329,7 @@
             "block_id": "bt",
             "label_zh": "小船",
             "label_ivs": "小船",
+            "label_en": "Boat",
             "icon_item_id": "boat",
             "color": null
           }
@@ -342,12 +372,19 @@
           "檯燈不放床下面",
           "放床左邊，鐘放上"
         ],
+        "story_lines_en": [
+          "Do not put Lamp below Bed",
+          "Put Lamp left of Bed, Clock above"
+        ],
         "question_zh": "擺好檯燈和時鐘！",
         "question_ivs": "擺好檯燈和時鐘！",
+        "question_en": "Place the lamp and clock!",
         "scene_item_id": null,
         "clue_label_zh": "看準小床的左邊和上面",
+        "clue_label_en": "Check left of Bed and above Bed",
         "evidence_zh": "左邊檯燈上面時鐘",
         "evidence_ivs": "左邊檯燈上面時鐘",
+        "evidence_en": "Lamp on the left, Clock above",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -387,6 +424,7 @@
             "block_id": "bd",
             "label_zh": "小床",
             "label_ivs": "小床",
+            "label_en": "Bed",
             "row": 1,
             "col": 2,
             "icon_item_id": "bed",
@@ -398,6 +436,7 @@
             "block_id": "lp",
             "label_zh": "檯燈",
             "label_ivs": "檯燈",
+            "label_en": "Lamp",
             "icon_item_id": "lamp",
             "color": null
           },
@@ -405,6 +444,7 @@
             "block_id": "cl",
             "label_zh": "時鐘",
             "label_ivs": "時鐘",
+            "label_en": "Clock",
             "icon_item_id": "clock",
             "color": null
           }
@@ -447,12 +487,19 @@
           "青蛙跳到魚下面",
           "鴨子游到魚右邊"
         ],
+        "story_lines_en": [
+          "Frog hops below Fish",
+          "Duck swims to the right of Fish"
+        ],
         "question_zh": "放對青蛙和鴨子！",
         "question_ivs": "放對青蛙和鴨子！",
+        "question_en": "Place Frog and Duck!",
         "scene_item_id": null,
         "clue_label_zh": "以小魚位置為基準放兩格",
+        "clue_label_en": "Use Fish's spot to place both blocks",
         "evidence_zh": "下面青蛙右邊鴨子",
         "evidence_ivs": "下面青蛙右邊鴨子",
+        "evidence_en": "Frog below, Duck on the right",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -492,6 +539,7 @@
             "block_id": "fs",
             "label_zh": "小魚",
             "label_ivs": "小魚",
+            "label_en": "Fish",
             "row": 0,
             "col": 0,
             "icon_item_id": "fish",
@@ -503,6 +551,7 @@
             "block_id": "fr",
             "label_zh": "青蛙",
             "label_ivs": "青蛙",
+            "label_en": "Frog",
             "icon_item_id": "frog",
             "color": null
           },
@@ -510,6 +559,7 @@
             "block_id": "dk",
             "label_zh": "鴨子",
             "label_ivs": "鴨子",
+            "label_en": "Duck",
             "icon_item_id": "duck",
             "color": null
           }
@@ -552,12 +602,19 @@
           "車票放錢幣左邊",
           "錢包放錢幣上面"
         ],
+        "story_lines_en": [
+          "Ticket goes left of Coin",
+          "Wallet goes above Coin"
+        ],
         "question_zh": "擺好買票東西！",
         "question_ivs": "擺好買票東西！",
+        "question_en": "Place the ticket items!",
         "scene_item_id": null,
         "clue_label_zh": "找錢幣的左邊與上面",
+        "clue_label_en": "Find left of Coin and above Coin",
         "evidence_zh": "左車票上錢包",
         "evidence_ivs": "左車票上錢包",
+        "evidence_en": "Ticket left, Wallet above",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -597,6 +654,7 @@
             "block_id": "cn",
             "label_zh": "錢幣",
             "label_ivs": "錢幣",
+            "label_en": "Coin",
             "row": 1,
             "col": 1,
             "icon_item_id": "coin",
@@ -608,6 +666,7 @@
             "block_id": "tk",
             "label_zh": "車票",
             "label_ivs": "車票",
+            "label_en": "Ticket",
             "icon_item_id": "ticket",
             "color": null
           },
@@ -615,6 +674,7 @@
             "block_id": "bg",
             "label_zh": "錢包",
             "label_ivs": "錢包",
+            "label_en": "Wallet",
             "icon_item_id": "bag",
             "color": null
           }

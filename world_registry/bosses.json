@@ -4,6 +4,7 @@
     "stage_id": "stg_math_boss_005",
     "name_zh": "亂丟怪獸機",
     "name_ivs": "亂丟怪獸機",
+    "name_en": "Litter Mech",
     "hp_max": 4,
     "asset_path": "bosses/boss_litter_mech.svg"
   },
@@ -12,6 +13,7 @@
     "stage_id": "stg_math_boss_ch2_010",
     "name_zh": "喧鬧大機器",
     "name_ivs": "喧鬧大機器",
+    "name_en": "Noise Bot",
     "hp_max": 4,
     "asset_path": "bosses/boss_noise_bot.svg"
   },
@@ -20,6 +22,7 @@
     "stage_id": "stg_math_boss_ch3_015",
     "name_zh": "迷霧無人機",
     "name_ivs": "迷霧無人機",
+    "name_en": "Maze Drone",
     "hp_max": 4,
     "asset_path": "bosses/boss_maze_drone.svg"
   },
@@ -28,6 +31,7 @@
     "stage_id": "stg_math_boss_final_020",
     "name_zh": "時光飛龍機",
     "name_ivs": "時光飛龍機",
+    "name_en": "Time Dragon Mech",
     "hp_max": 4,
     "asset_path": "bosses/boss_time_dragon_mech.svg"
   },
@@ -36,6 +40,7 @@
     "stage_id": "stg_math_boss_ch5_025",
     "name_zh": "浪費漏水怪",
     "name_ivs": "浪費漏水怪",
+    "name_en": "Leak Bot",
     "hp_max": 4,
     "asset_path": "bosses/boss_leak_bot.svg"
   },
@@ -44,6 +49,7 @@
     "stage_id": "stg_math_boss_ch6_030",
     "name_zh": "貪心投幣機",
     "name_ivs": "貪心投幣機",
+    "name_en": "Coin Greed Mech",
     "hp_max": 4,
     "asset_path": "bosses/boss_coin_greed_mech.svg"
   },
@@ -52,6 +58,7 @@
     "stage_id": "stg_math_boss_ch7_035",
     "name_zh": "伸縮怪獸機",
     "name_ivs": "伸縮怪獸機",
+    "name_en": "Stretch Mech",
     "hp_max": 4,
     "asset_path": "bosses/boss_stretch_mech.svg"
   },
@@ -60,6 +67,7 @@
     "stage_id": "stg_math_boss_ch8_040",
     "name_zh": "暴風螺旋機",
     "name_ivs": "暴風螺旋機",
+    "name_en": "Spiral Storm Mech",
     "hp_max": 4,
     "asset_path": "bosses/boss_spiral_storm_mech.svg"
   },
@@ -68,6 +76,7 @@
     "stage_id": "stg_math_boss_ch9_045",
     "name_zh": "螢幕迷幻怪",
     "name_ivs": "螢幕迷幻怪",
+    "name_en": "Screen Static Mech",
     "hp_max": 4,
     "asset_path": "bosses/boss_screen_static_mech.svg"
   },
@@ -76,6 +85,7 @@
     "stage_id": "stg_math_boss_halfway_050",
     "name_zh": "稜鏡守護機",
     "name_ivs": "稜鏡守護機",
+    "name_en": "Prism Guardian Mech",
     "hp_max": 4,
     "asset_path": "bosses/boss_prism_guardian_mech.svg"
   },
@@ -84,6 +94,7 @@
     "stage_id": "stg_g3_boss_c11_055",
     "name_zh": "連進發電怪",
     "name_ivs": "連進發電怪",
+    "name_en": "Cascade Carry Mech",
     "hp_max": 4,
     "asset_path": "bosses/boss_cascade_carry_mech.svg"
   },
@@ -92,6 +103,7 @@
     "stage_id": "stg_g3_boss_c12_060",
     "name_zh": "退位方塊怪",
     "name_ivs": "退位方塊怪",
+    "name_en": "Borrow Block Mech",
     "hp_max": 4,
     "asset_path": "bosses/boss_borrow_block_mech.svg"
   },
@@ -100,6 +112,7 @@
     "stage_id": "stg_g3_boss_c13_065",
     "name_zh": "方陣魔王機",
     "name_ivs": "方陣魔王機",
+    "name_en": "Array Grid Mech",
     "hp_max": 4,
     "asset_path": "bosses/boss_array_grid_mech.svg"
   },
@@ -108,6 +121,7 @@
     "stage_id": "stg_g3_boss_c14_070",
     "name_zh": "兩步機械怪",
     "name_ivs": "兩步機械怪",
+    "name_en": "Two-Step Gear Mech",
     "hp_max": 4,
     "asset_path": "bosses/boss_twostep_gear_mech.svg"
   },
@@ -116,6 +130,7 @@
     "stage_id": "stg_g3_boss_c15_075",
     "name_zh": "餘數機器怪",
     "name_ivs": "餘數機器怪",
+    "name_en": "Remainder Bot",
     "hp_max": 4,
     "asset_path": "bosses/boss_remainder_bot.svg"
   },
@@ -124,6 +139,7 @@
     "stage_id": "stg_g3_boss_c16_080",
     "name_zh": "金庫大怪獸",
     "name_ivs": "金庫大怪獸",
+    "name_en": "Vault Counter Mech",
     "hp_max": 4,
     "asset_path": "bosses/boss_vault_counter_mech.svg"
   },
@@ -132,6 +148,7 @@
     "stage_id": "stg_g3_boss_c17_085",
     "name_zh": "長尺大大人",
     "name_ivs": "長尺大大人",
+    "name_en": "Gauge Titan Mech",
     "hp_max": 4,
     "asset_path": "bosses/boss_gauge_titan_mech.svg"
   },
@@ -140,6 +157,7 @@
     "stage_id": "stg_g3_boss_c18_090",
     "name_zh": "時光時鐘怪",
     "name_ivs": "時光時鐘怪",
+    "name_en": "Chrono Gear Mech",
     "hp_max": 4,
     "asset_path": "bosses/boss_chrono_gear_mech.svg"
   },
@@ -148,6 +166,7 @@
     "stage_id": "stg_g3_boss_c19_095",
     "name_zh": "分數魔鏡怪",
     "name_ivs": "分數魔鏡怪",
+    "name_en": "Fraction Mirror Mech",
     "hp_max": 4,
     "asset_path": "bosses/boss_fraction_mirror_mech.svg"
   },
@@ -156,6 +175,7 @@
     "stage_id": "stg_math_boss_g3_final_100",
     "name_zh": "極光守護機",
     "name_ivs": "極光守護機",
+    "name_en": "Grand Aurora Mech",
     "hp_max": 4,
     "asset_path": "bosses/boss_grand_aurora_mech.svg"
   }

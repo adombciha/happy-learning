@@ -197,6 +197,49 @@ body[data-zhuyin="off"] .zh-inline-bpmf {
   line-height: 1.55;
 }
 
+/* Horizontal writing-mode override driven by capability attribute (no hardcoded locale codes) */
+body[data-writing-mode="horizontal"] .zh-vertical,
+body[data-writing-mode="horizontal"] .zh-inline-bpmf {
+  font-family: var(--font-ui);
+  writing-mode: horizontal-tb;
+  text-orientation: mixed;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+/* Accessible dual-axis i18n switcher & selector controls (logical properties for RTL readiness) */
+.mq-locale-switcher {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-base);
+  margin-inline: 0;
+  padding-inline: 8px;
+  text-align: start;
+}
+
+.mq-locale-btn {
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  padding-inline: 16px;
+  text-align: start;
+}
+
+.mq-locale-select {
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  padding-inline: 14px;
+  text-align: start;
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  border: 3px solid var(--border-warm);
+  background: var(--bg-card-soft);
+  color: var(--ink-primary);
+}
+
 /* Temporal audio-subtitle separation: dim during audio, lit on audio ended */
 .zh-subtitle-dim {
   opacity: 0.35;

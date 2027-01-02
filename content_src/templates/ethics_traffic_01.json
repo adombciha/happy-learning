@@ -75,6 +75,7 @@
       ],
       "payload": {
         "theme_badge": "偵探藍貓 · 排隊與過馬路",
+        "theme_badge_en": "Patrol Cat · Line Up & Cross Safely",
         "accent_style": "blue",
         "panels": [
           {

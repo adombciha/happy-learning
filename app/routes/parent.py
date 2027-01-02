@@ -61,9 +61,18 @@ from app.services.profile_service import (
     ProfileError,
     archive_profile,
     create_profile,
-    decode_override_columns,
+    decode_locale_override_columns,
+    get_language_registry,
+    get_voice_registry,
+    language_from_legacy_zhuyin,
+    legacy_speech_from_voice,
+    legacy_zhuyin_from_language,
     list_archived_profiles,
+    load_locales_manifest,
     update_profile,
+    validate_ui_language,
+    validate_voice_locale,
+    voice_from_legacy_speech,
 )
 from app.services.quota_service import (
     QuotaError,
@@ -71,7 +80,7 @@ from app.services.quota_service import (
     build_quota_snapshot,
     ensure_today_ledger,
 )
-from app.services.reward_service import build_parent_mission_summary
+from app.services.reward_service import build_parent_mission_summary, load_rewards_copy
 from app.services.telemetry_service import (
     compute_chapter_progress,
     compute_twin_diagnostics,
@@ -103,6 +112,15 @@ def _read_all_safe_settings(conn: sqlite3.Connection) -> dict[str, Any]:
     out["calibration_mode_active"] = cal_until > now
     out["pin_configured"] = pin_configured
     out["sfx_enabled"] = bool(out.get("sfx_enabled", True))
+    manifest = load_locales_manifest()
+    if "ui_language" not in out or out["ui_language"] not in get_language_registry(manifest):
+        out["ui_language"] = language_from_legacy_zhuyin(
+            bool(out.get("show_zhuyin", True)), manifest
+        )
+    if "voice_locale" not in out or out["voice_locale"] not in get_voice_registry(manifest):
+        out["voice_locale"] = voice_from_legacy_speech(
+            str(out.get("zh_speech_mode", "off")), manifest
+        )
     return out
 
 
@@ -254,13 +272,48 @@ def update_parent_settings(
         "sface_top1_threshold",
         "sface_margin_threshold",
         "telemetry_ttl_days",
-        "show_zhuyin",
-        "zh_speech_mode",
         "sfx_enabled",
     ):
         val = getattr(body, field_name)
         if val is not None:
             updates[field_name] = val
+
+    manifest = load_locales_manifest()
+    fields_set = body.model_fields_set
+    has_ui_lang = "ui_language" in fields_set and body.ui_language is not None
+    has_zhuyin = "show_zhuyin" in fields_set and body.show_zhuyin is not None
+    has_voice = "voice_locale" in fields_set and body.voice_locale is not None
+    has_speech = "zh_speech_mode" in fields_set and body.zh_speech_mode is not None
+
+    if has_ui_lang:
+        try:
+            valid_lang = validate_ui_language(str(body.ui_language))
+        except ProfileError as exc:
+            raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+        updates["ui_language"] = valid_lang
+        if not has_zhuyin:
+            updates["show_zhuyin"] = legacy_zhuyin_from_language(valid_lang, manifest)
+    if has_zhuyin:
+        updates["show_zhuyin"] = bool(body.show_zhuyin)
+        if not has_ui_lang:
+            updates["ui_language"] = language_from_legacy_zhuyin(
+                bool(body.show_zhuyin), manifest
+            )
+
+    if has_voice:
+        try:
+            valid_voice = validate_voice_locale(str(body.voice_locale))
+        except ProfileError as exc:
+            raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+        updates["voice_locale"] = valid_voice
+        if not has_speech:
+            updates["zh_speech_mode"] = legacy_speech_from_voice(valid_voice, manifest)
+    if has_speech:
+        updates["zh_speech_mode"] = body.zh_speech_mode
+        if not has_voice:
+            updates["voice_locale"] = voice_from_legacy_speech(
+                str(body.zh_speech_mode), manifest
+            )
 
     if body.calibration_mode is True:
         updates["calibration_mode_until_ts"] = now + CALIBRATION_TTL_MAX_SEC
@@ -299,14 +352,21 @@ def get_parent_overview(
         expr_counts_by_profile = {}
 
     stage_titles_map: dict[str, str] = {}
+    stage_titles_en_map: dict[str, str] = {}
+    stage_i18n_map: dict[str, dict[str, Any]] = {}
     if content_loader.active_pack is not None:
         for stg in content_loader.active_pack.curriculum.stages:
             stage_titles_map[stg.stage_id] = stg.title_zh
+            if stg.title_en:
+                stage_titles_en_map[stg.stage_id] = stg.title_en
+            if stg.i18n:
+                stage_i18n_map[stg.stage_id] = stg.i18n
     profiles = learning_conn.execute(
         """
         SELECT profile_id, display_name, theme_color, partner_id,
                avatar_photo_path, avatar_style, avatar_anchor_json,
-               is_active, sort_order, show_zhuyin, zh_speech_mode
+               is_active, sort_order, show_zhuyin, zh_speech_mode,
+               ui_language, voice_locale
         FROM profiles
         WHERE is_active = 1
         ORDER BY sort_order ASC, created_at ASC, profile_id ASC;
@@ -362,7 +422,7 @@ def get_parent_overview(
             except Exception:
                 avatar_anchor = None
 
-        zhuyin_ovr, speech_ovr = decode_override_columns(prof)
+        ui_lang_ovr, voice_ovr, zhuyin_ovr, speech_ovr = decode_locale_override_columns(prof)
         daily_missions_summary = build_parent_mission_summary(
             learning_conn, content_loader, pid, now_ts=now
         )
@@ -385,8 +445,12 @@ def get_parent_overview(
                 sort_order=int(prof["sort_order"]),
                 show_zhuyin_override=zhuyin_ovr,
                 zh_speech_mode_override=speech_ovr,
+                ui_language_override=ui_lang_ovr,
+                voice_locale_override=voice_ovr,
                 expression_calibrated_counts=expr_counts_by_profile.get(pid, {}),
                 stage_titles_by_id=stage_titles_map,
+                stage_titles_en_by_id=stage_titles_en_map,
+                stage_i18n_by_id=stage_i18n_map,
                 daily_missions_summary=daily_missions_summary,
             )
         )
@@ -425,6 +489,7 @@ def get_parent_overview(
         system_health=system_health,
         available_partners=normalize_characters_map(content_loader.world.characters),
         archived_profiles=list_archived_profiles(learning_conn),
+        rewards_copy=load_rewards_copy(content_loader),
     )
 
 
@@ -1054,10 +1119,31 @@ def get_calibration_frame(
 def export_report(
     _: ParentAuthDep,
     learning_conn: LearningConnDep,
+    content_loader: ContentLoaderDep,
     format: Annotated[Literal["json", "csv"], Query()] = "json",
+    lang: Annotated[str | None, Query()] = None,
 ) -> Response:
     """Download redacted learning report (JSON or CSV), excluding secrets and biometrics."""
-    body_text, media_type = export_redacted_report(learning_conn, export_format=format)
+    stage_titles_map: dict[str, str] = {}
+    stage_titles_en_map: dict[str, str] = {}
+    if content_loader.active_pack is not None:
+        for stg in content_loader.active_pack.curriculum.stages:
+            stage_titles_map[stg.stage_id] = stg.title_zh
+            if stg.title_en:
+                stage_titles_en_map[stg.stage_id] = stg.title_en
+
+    active_lang = lang or str(_read_all_safe_settings(learning_conn).get("ui_language", ""))
+    lang_meta = get_language_registry(load_locales_manifest()).get(active_lang)
+    prefer_en = bool(lang_meta and lang_meta.get("hide_zh_hints"))
+
+    body_text, media_type = export_redacted_report(
+        learning_conn,
+        export_format=format,
+        stage_titles_by_id=stage_titles_map or None,
+        stage_titles_en_by_id=stage_titles_en_map or None,
+        locale=active_lang or None,
+        prefer_en=prefer_en,
+    )
     ext = "csv" if format == "csv" else "json"
     return Response(
         content=body_text,

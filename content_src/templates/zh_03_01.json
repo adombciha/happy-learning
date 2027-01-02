@@ -28,12 +28,19 @@
           "小貓來到房間",
           "坐在椅子左邊"
         ],
+        "story_lines_en": [
+          "Kitty comes into the room",
+          "Sits to the left of Chair"
+        ],
         "question_zh": "小貓要坐哪格？",
         "question_ivs": "小貓要坐哪格？",
+        "question_en": "Where does Kitty sit?",
         "scene_item_id": null,
         "clue_label_zh": "看椅子在哪，往左放一格",
+        "clue_label_en": "Find Chair, place one cell to its left",
         "evidence_zh": "椅子左邊才是對的",
         "evidence_ivs": "椅子左邊才是對的",
+        "evidence_en": "Left of Chair is right",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -73,6 +80,7 @@
             "block_id": "chair",
             "label_zh": "椅子",
             "label_ivs": "椅子",
+            "label_en": "Chair",
             "row": 1,
             "col": 1,
             "icon_item_id": "chair",
@@ -84,6 +92,7 @@
             "block_id": "cat",
             "label_zh": "小貓",
             "label_ivs": "小貓",
+            "label_en": "Kitty",
             "icon_item_id": "cat",
             "color": null
           }
@@ -123,12 +132,19 @@
           "小狗愛去散步",
           "站到公園右邊"
         ],
+        "story_lines_en": [
+          "Puppy loves going for walks",
+          "Stands to the right of Park"
+        ],
         "question_zh": "小狗站哪一格？",
         "question_ivs": "小狗站哪一格？",
+        "question_en": "Where does Puppy stand?",
         "scene_item_id": null,
         "clue_label_zh": "先找到公園，再往右放",
+        "clue_label_en": "Find Park first, then place to its right",
         "evidence_zh": "公園右邊是小狗的位置",
         "evidence_ivs": "公園右邊是小狗的位置",
+        "evidence_en": "Right of Park is Puppy's spot",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -168,6 +184,7 @@
             "block_id": "park",
             "label_zh": "公園",
             "label_ivs": "公園",
+            "label_en": "Park",
             "row": 0,
             "col": 1,
             "icon_item_id": "park",
@@ -179,6 +196,7 @@
             "block_id": "dog",
             "label_zh": "小狗",
             "label_ivs": "小狗",
+            "label_en": "Puppy",
             "icon_item_id": "dog",
             "color": null
           }
@@ -218,12 +236,19 @@
           "小鳥在天空飛",
           "飛在學校上面"
         ],
+        "story_lines_en": [
+          "Bird flies in the sky",
+          "Flies high above School"
+        ],
         "question_zh": "小鳥飛在哪格？",
         "question_ivs": "小鳥飛在哪格？",
+        "question_en": "Where does Bird fly?",
         "scene_item_id": null,
         "clue_label_zh": "天空在建築物「上面」",
+        "clue_label_en": "The sky is above the building",
         "evidence_zh": "學校正上方是天空",
         "evidence_ivs": "學校正上方是天空",
+        "evidence_en": "Right above School is the sky",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -263,6 +288,7 @@
             "block_id": "sch",
             "label_zh": "學校",
             "label_ivs": "學校",
+            "label_en": "School",
             "row": 1,
             "col": 2,
             "icon_item_id": "school",
@@ -274,6 +300,7 @@
             "block_id": "bird",
             "label_zh": "小鳥",
             "label_ivs": "小鳥",
+            "label_en": "Bird",
             "icon_item_id": "bird",
             "color": null
           }
@@ -313,12 +340,19 @@
           "青蛙愛玩清水",
           "躲在小橋下面"
         ],
+        "story_lines_en": [
+          "Frog loves splashing in water",
+          "Hides right below Bridge"
+        ],
         "question_zh": "青蛙躲在哪格？",
         "question_ivs": "青蛙躲在哪格？",
+        "question_en": "Where does Frog hide?",
         "scene_item_id": null,
         "clue_label_zh": "找小橋「下面」那一格",
+        "clue_label_en": "Find the cell below Bridge",
         "evidence_zh": "小橋下方才是青蛙的家",
         "evidence_ivs": "小橋下方才是青蛙的家",
+        "evidence_en": "Below Bridge is Frog's spot",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -358,6 +392,7 @@
             "block_id": "br",
             "label_zh": "小橋",
             "label_ivs": "小橋",
+            "label_en": "Bridge",
             "row": 0,
             "col": 0,
             "icon_item_id": "bridge",
@@ -369,6 +404,7 @@
             "block_id": "frog",
             "label_zh": "青蛙",
             "label_ivs": "青蛙",
+            "label_en": "Frog",
             "icon_item_id": "frog",
             "color": null
           }
@@ -408,12 +444,19 @@
           "鴨子游過河面",
           "跟著小船右邊"
         ],
+        "story_lines_en": [
+          "Duck swims across the river",
+          "Follows to the right of Boat"
+        ],
         "question_zh": "鴨子放哪一格？",
         "question_ivs": "鴨子放哪一格？",
+        "question_en": "Where does Duck go?",
         "scene_item_id": null,
         "clue_label_zh": "找小船的「右邊」",
+        "clue_label_en": "Find the cell to the right of Boat",
         "evidence_zh": "小船右邊是鴨子的位子",
         "evidence_ivs": "小船右邊是鴨子的位子",
+        "evidence_en": "Right of Boat is Duck's spot",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -453,6 +496,7 @@
             "block_id": "boat",
             "label_zh": "小船",
             "label_ivs": "小船",
+            "label_en": "Boat",
             "row": 1,
             "col": 0,
             "icon_item_id": "boat",
@@ -464,6 +508,7 @@
             "block_id": "duck",
             "label_zh": "鴨子",
             "label_ivs": "鴨子",
+            "label_en": "Duck",
             "icon_item_id": "duck",
             "color": null
           }
@@ -503,12 +548,19 @@
           "夜晚來了真安靜",
           "月亮掛在床上面"
         ],
+        "story_lines_en": [
+          "Night is here and so quiet",
+          "Moon hangs above Bed"
+        ],
         "question_zh": "月亮掛在哪格？",
         "question_ivs": "月亮掛在哪格？",
+        "question_en": "Where does the moon hang?",
         "scene_item_id": null,
         "clue_label_zh": "找床的「上面」那一格",
+        "clue_label_en": "Find the cell above Bed",
         "evidence_zh": "床的正上方掛著月亮",
         "evidence_ivs": "床的正上方掛著月亮",
+        "evidence_en": "Moon hangs right above Bed",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -548,6 +600,7 @@
             "block_id": "bed",
             "label_zh": "小床",
             "label_ivs": "小床",
+            "label_en": "Bed",
             "row": 1,
             "col": 0,
             "icon_item_id": "bed",
@@ -559,6 +612,7 @@
             "block_id": "moon",
             "label_zh": "月亮",
             "label_ivs": "月亮",
+            "label_en": "Moon",
             "icon_item_id": "moon",
             "color": null
           }

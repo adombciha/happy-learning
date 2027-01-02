@@ -27,12 +27,19 @@
           "哥哥快要撞到牆",
           "快舉手掌喊停下"
         ],
+        "story_lines_en": [
+          "Big brother is about to bump a wall",
+          "Hold up an open palm to stop"
+        ],
         "question_zh": "你要比什麼動作？",
         "question_ivs": "你要比什麼動作？",
+        "question_en": "Which action should you show?",
         "scene_item_id": "hand",
         "clue_label_zh": "喊停時伸出打開的手掌",
+        "clue_label_en": "Hold out an open palm to say stop",
         "evidence_zh": "張開手掌提醒停下",
         "evidence_ivs": "張開手掌提醒停下",
+        "evidence_en": "Open palm to signal stop",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -78,24 +85,28 @@
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "smile_big",
             "label_zh": "笑一笑",
             "label_ivs": "笑一笑",
+            "label_en": "Big smile",
             "icon_glyph": "😊"
           },
           {
             "action_code": "victory",
             "label_zh": "比勝利",
             "label_ivs": "比勝利",
+            "label_en": "Peace sign",
             "icon_glyph": "✌️"
           },
           {
             "action_code": "look_up",
             "label_zh": "看上面",
             "label_ivs": "看上面",
+            "label_en": "Look up",
             "icon_glyph": "👆"
           }
         ]
@@ -123,12 +134,19 @@
           "圖書館要小聲嗎",
           "對點頭錯搖頭"
         ],
+        "story_lines_en": [
+          "Should we keep quiet in the library?",
+          "Nod yes if true, shake no if false"
+        ],
         "question_zh": "用動作回答吧！",
         "question_ivs": "用動作回答吧！",
+        "question_en": "Answer with an action!",
         "scene_item_id": "library",
         "clue_label_zh": "大家都在看書要保持安靜",
+        "clue_label_en": "Everyone is reading, so keep quiet",
         "evidence_zh": "需要輕聲，點點頭",
         "evidence_ivs": "需要輕聲，點點頭",
+        "evidence_en": "Keep quiet — nod yes",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -174,24 +192,28 @@
             "action_code": "nod_yes",
             "label_zh": "點點頭",
             "label_ivs": "點點頭",
+            "label_en": "Nod yes",
             "icon_glyph": "🙆"
           },
           {
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "thumb_up",
             "label_zh": "比個讚",
             "label_ivs": "比個讚",
+            "label_en": "Thumbs up",
             "icon_glyph": "👍"
           },
           {
             "action_code": "open_mouth",
             "label_zh": "張大嘴",
             "label_ivs": "張大嘴",
+            "label_en": "Open mouth",
             "icon_glyph": "😮"
           }
         ]
@@ -219,12 +241,19 @@
           "同學分我吃蘋果",
           "比個讚謝謝他吧"
         ],
+        "story_lines_en": [
+          "A classmate shares an apple with me",
+          "Give a thumbs up to thank them"
+        ],
         "question_zh": "請做出好棒手勢！",
         "question_ivs": "請做出好棒手勢！",
+        "question_en": "Show the great-job sign!",
         "scene_item_id": "apple",
         "clue_label_zh": "豎起大拇指稱讚同學",
+        "clue_label_en": "Give a thumbs up to thank your friend",
         "evidence_zh": "比讚說謝謝你",
         "evidence_ivs": "比讚說謝謝你",
+        "evidence_en": "Thumbs up to say thank you",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -270,24 +299,28 @@
             "action_code": "thumb_up",
             "label_zh": "比個讚",
             "label_ivs": "比個讚",
+            "label_en": "Thumbs up",
             "icon_glyph": "👍"
           },
           {
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "closed_fist",
             "label_zh": "握拳頭",
             "label_ivs": "握拳頭",
+            "label_en": "Make a fist",
             "icon_glyph": "✊"
           },
           {
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           }
         ]
@@ -315,12 +348,19 @@
           "垃圾可以亂丟嗎",
           "對點頭錯搖頭"
         ],
+        "story_lines_en": [
+          "Is it okay to drop litter anywhere?",
+          "Nod yes if true, shake no if false"
+        ],
         "question_zh": "這件事對不對？",
         "question_ivs": "這件事對不對？",
+        "question_en": "Is this the right thing to do?",
         "scene_item_id": "park",
         "clue_label_zh": "亂丟垃圾會弄髒公園",
+        "clue_label_en": "Littering makes the park dirty",
         "evidence_zh": "不可以，要搖搖頭",
         "evidence_ivs": "不可以，要搖搖頭",
+        "evidence_en": "No — shake your head",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -366,24 +406,28 @@
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "nod_yes",
             "label_zh": "點點頭",
             "label_ivs": "點點頭",
+            "label_en": "Nod yes",
             "icon_glyph": "🙆"
           },
           {
             "action_code": "victory",
             "label_zh": "比勝利",
             "label_ivs": "比勝利",
+            "label_en": "Peace sign",
             "icon_glyph": "✌️"
           },
           {
             "action_code": "smile_big",
             "label_zh": "笑一笑",
             "label_ivs": "笑一笑",
+            "label_en": "Big smile",
             "icon_glyph": "😊"
           }
         ]
@@ -411,12 +455,19 @@
           "拼圖全部排好了",
           "大家比勝利慶祝"
         ],
+        "story_lines_en": [
+          "All the puzzle pieces are solved!",
+          "Everyone makes a peace sign to celebrate"
+        ],
         "question_zh": "快做出慶祝動作！",
         "question_ivs": "快做出慶祝動作！",
+        "question_en": "Show the celebration sign!",
         "scene_item_id": "star",
         "clue_label_zh": "伸出食指中指比勝利",
+        "clue_label_en": "Hold up two fingers to make a V sign",
         "evidence_zh": "比勝利代表完成",
         "evidence_ivs": "比勝利代表完成",
+        "evidence_en": "Peace sign to celebrate finishing",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -462,24 +513,28 @@
             "action_code": "victory",
             "label_zh": "比勝利",
             "label_ivs": "比勝利",
+            "label_en": "Peace sign",
             "icon_glyph": "✌️"
           },
           {
             "action_code": "closed_fist",
             "label_zh": "握拳頭",
             "label_ivs": "握拳頭",
+            "label_en": "Make a fist",
             "icon_glyph": "✊"
           },
           {
             "action_code": "look_left",
             "label_zh": "看左邊",
             "label_ivs": "看左邊",
+            "label_en": "Look left",
             "icon_glyph": "👈"
           },
           {
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           }
         ]
@@ -507,12 +562,19 @@
           "救出受傷小動物",
           "握拳大喊加油吧"
         ],
+        "story_lines_en": [
+          "Saved the hurt little animal!",
+          "Make a fist and cheer"
+        ],
         "question_zh": "比出加油手勢！",
         "question_ivs": "比出加油手勢！",
+        "question_en": "Show the cheer-on sign!",
         "scene_item_id": "heart",
         "clue_label_zh": "五指收攏握緊拳頭",
+        "clue_label_en": "Curl all five fingers into a tight fist",
         "evidence_zh": "握拳頭喊加油",
         "evidence_ivs": "握拳頭喊加油",
+        "evidence_en": "Make a fist and cheer",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -558,24 +620,28 @@
             "action_code": "closed_fist",
             "label_zh": "握拳頭",
             "label_ivs": "握拳頭",
+            "label_en": "Make a fist",
             "icon_glyph": "✊"
           },
           {
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "victory",
             "label_zh": "比勝利",
             "label_ivs": "比勝利",
+            "label_en": "Peace sign",
             "icon_glyph": "✌️"
           },
           {
             "action_code": "smile_big",
             "label_zh": "笑一笑",
             "label_ivs": "笑一笑",
+            "label_en": "Big smile",
             "icon_glyph": "😊"
           }
         ]

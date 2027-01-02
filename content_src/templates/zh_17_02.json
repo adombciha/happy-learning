@@ -27,12 +27,19 @@
           "大家排隊買車票",
           "沒有插隊很守序"
         ],
+        "story_lines_en": [
+          "Everyone waits in line for tickets",
+          "No cutting in line, super polite"
+        ],
         "question_zh": "這行為對嗎比讚",
         "question_ivs": "這行為對嗎比讚",
+        "question_en": "Is this good? Give a thumbs up!",
         "scene_item_id": "ticket",
         "clue_label_zh": "判斷守秩序是不是好行為",
+        "clue_label_en": "Decide if waiting in line is good behavior",
         "evidence_zh": "排隊不插隊要比個讚",
         "evidence_ivs": "排隊不插隊要比個讚",
+        "evidence_en": "Waiting neatly in line — thumbs up",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -78,24 +85,28 @@
             "action_code": "thumb_up",
             "label_zh": "比個讚",
             "label_ivs": "比個讚",
+            "label_en": "Thumbs up",
             "icon_glyph": "👍"
           },
           {
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "closed_fist",
             "label_zh": "握拳頭",
             "label_ivs": "握拳頭",
+            "label_en": "Make a fist",
             "icon_glyph": "✊"
           }
         ]
@@ -123,12 +134,19 @@
           "在公車上亂跑跳",
           "司機緊急踩煞車"
         ],
+        "story_lines_en": [
+          "Running and jumping on a moving bus",
+          "The driver hits the brakes fast"
+        ],
         "question_zh": "這樣做對不對？",
         "question_ivs": "這樣做對不對？",
+        "question_en": "Is doing this safe and right?",
         "scene_item_id": "bus",
         "clue_label_zh": "車上跑跳會跌倒非常危險",
+        "clue_label_en": "Running on a bus is unsafe",
         "evidence_zh": "錯！請搖搖頭提醒",
         "evidence_ivs": "錯！請搖搖頭提醒",
+        "evidence_en": "Unsafe! Shake your head",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -174,24 +192,28 @@
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "nod_yes",
             "label_zh": "點點頭",
             "label_ivs": "點點頭",
+            "label_en": "Nod yes",
             "icon_glyph": "🙆"
           },
           {
             "action_code": "thumb_up",
             "label_zh": "比個讚",
             "label_ivs": "比個讚",
+            "label_en": "Thumbs up",
             "icon_glyph": "👍"
           },
           {
             "action_code": "victory",
             "label_zh": "比勝利",
             "label_ivs": "比勝利",
+            "label_en": "Peace sign",
             "icon_glyph": "✌️"
           }
         ]
@@ -219,12 +241,19 @@
           "球滾到大馬路中",
           "先舉手掌叫停下"
         ],
+        "story_lines_en": [
+          "A ball rolls onto the busy road",
+          "Hold up your palm to say stop"
+        ],
         "question_zh": "請做出安全手勢！",
         "question_ivs": "請做出安全手勢！",
+        "question_en": "Show the safety sign!",
         "scene_item_id": "car",
         "clue_label_zh": "不能直接衝去撿，先停下",
+        "clue_label_en": "Do not rush into the road; stop first",
         "evidence_zh": "張開手掌停下來",
         "evidence_ivs": "張開手掌停下來",
+        "evidence_en": "Open palm to stop",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -270,24 +299,28 @@
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "victory",
             "label_zh": "比勝利",
             "label_ivs": "比勝利",
+            "label_en": "Peace sign",
             "icon_glyph": "✌️"
           },
           {
             "action_code": "smile_big",
             "label_zh": "笑一笑",
             "label_ivs": "笑一笑",
+            "label_en": "Big smile",
             "icon_glyph": "😊"
           },
           {
             "action_code": "open_mouth",
             "label_zh": "張大嘴",
             "label_ivs": "張大嘴",
+            "label_en": "Open mouth",
             "icon_glyph": "😮"
           }
         ]
@@ -315,12 +348,19 @@
           "老師說找天上雲",
           "快用手指向上面"
         ],
+        "story_lines_en": [
+          "Teacher says find the sky clouds",
+          "Point your finger up right now"
+        ],
         "question_zh": "你要往哪邊指？",
         "question_ivs": "你要往哪邊指？",
+        "question_en": "Which way should you point?",
         "scene_item_id": "cloud",
         "clue_label_zh": "雲朵飄在我們頭頂天空",
+        "clue_label_en": "Clouds float in the sky above us",
         "evidence_zh": "指上面找到雲朵",
         "evidence_ivs": "指上面找到雲朵",
+        "evidence_en": "Point up to find the clouds",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -366,24 +406,28 @@
             "action_code": "point_up",
             "label_zh": "指上面",
             "label_ivs": "指上面",
+            "label_en": "Point up",
             "icon_glyph": "☝️"
           },
           {
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "closed_fist",
             "label_zh": "握拳頭",
             "label_ivs": "握拳頭",
+            "label_en": "Make a fist",
             "icon_glyph": "✊"
           }
         ]
@@ -411,12 +455,19 @@
           "一起幫黑熊搬果",
           "握手握拳喊加油"
         ],
+        "story_lines_en": [
+          "Let's help Black Bear carry fruit",
+          "Make a fist and shout go team"
+        ],
         "question_zh": "快做出加油動作！",
         "question_ivs": "快做出加油動作！",
+        "question_en": "Make the cheer-on sign!",
         "scene_item_id": "taiwan_black_bear",
         "clue_label_zh": "握緊拳頭為隊伍打氣",
+        "clue_label_en": "Make a fist to cheer on the team",
         "evidence_zh": "握拳頭一起加油",
         "evidence_ivs": "握拳頭一起加油",
+        "evidence_en": "Make a fist to cheer together",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -462,24 +513,28 @@
             "action_code": "closed_fist",
             "label_zh": "握拳頭",
             "label_ivs": "握拳頭",
+            "label_en": "Make a fist",
             "icon_glyph": "✊"
           },
           {
             "action_code": "open_palm",
             "label_zh": "張開手",
             "label_ivs": "張開手",
+            "label_en": "Open palm",
             "icon_glyph": "✋"
           },
           {
             "action_code": "look_left",
             "label_zh": "看左邊",
             "label_ivs": "看左邊",
+            "label_en": "Look left",
             "icon_glyph": "👈"
           },
           {
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           }
         ]
@@ -507,12 +562,19 @@
           "借的書找回來了",
           "大家都安心微笑"
         ],
+        "story_lines_en": [
+          "The lost library book was found",
+          "Everyone smiles with relief"
+        ],
         "question_zh": "請做出對應表情！",
         "question_ivs": "請做出對應表情！",
+        "question_en": "Make the matching face!",
         "scene_item_id": "book",
         "clue_label_zh": "安心又開心會露出微笑",
+        "clue_label_en": "Feeling safe and happy brings a smile",
         "evidence_zh": "開心地笑一笑",
         "evidence_ivs": "開心地󠇡笑一笑",
+        "evidence_en": "Give a happy smile",
         "prompt_cue": {
           "cue_role": "prompt",
           "audio": {
@@ -558,24 +620,28 @@
             "action_code": "smile_big",
             "label_zh": "笑一笑",
             "label_ivs": "笑一笑",
+            "label_en": "Big smile",
             "icon_glyph": "😊"
           },
           {
             "action_code": "shake_no",
             "label_zh": "搖搖頭",
             "label_ivs": "搖搖頭",
+            "label_en": "Shake head",
             "icon_glyph": "🙅"
           },
           {
             "action_code": "open_mouth",
             "label_zh": "張大嘴",
             "label_ivs": "張大嘴",
+            "label_en": "Open mouth",
             "icon_glyph": "😮"
           },
           {
             "action_code": "look_right",
             "label_zh": "看右邊",
             "label_ivs": "看右邊",
+            "label_en": "Look right",
             "icon_glyph": "👉"
           }
         ]
