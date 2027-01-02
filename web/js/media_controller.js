@@ -15,6 +15,7 @@ export class MediaController {
     this.onHealthIssue = onHealthIssue;
     this.audioCtx = null;
     this._stageBuffers = new Map(); // asset_id -> AudioBuffer
+    this._zhBuffers = new Map(); // zh_key -> AudioBuffer
     this._activeSource = null;
     this._activeSubtitleTimer = null;
 
@@ -160,53 +161,67 @@ export class MediaController {
   }
 
   /**
-   * Preload and decode stage .m4a AudioBuffers; clears previous stage cache first.
+   * Preload and decode stage .m4a AudioBuffers (and optional cmn-TW buffers);
+   * clears previous stage cache first.
    */
-  async preloadStageAudio(packVersion, audioManifest, assetIds = []) {
+  async preloadStageAudio(packVersion, audioManifest, assetIds = [], zhKeys = []) {
     this.releaseStageAudio();
-    if (!packVersion || !audioManifest || !Array.isArray(assetIds) || assetIds.length === 0) {
+    if (!packVersion || !audioManifest) {
+      return;
+    }
+    const enList = Array.isArray(assetIds) ? assetIds : [];
+    const zhList = Array.isArray(zhKeys) ? zhKeys : [];
+    if (enList.length === 0 && zhList.length === 0) {
       return;
     }
     await this._ensureAudioContext();
     if (!this.audioCtx) return;
 
     const filesMap = audioManifest.files || audioManifest.assets || audioManifest;
-    const uniqueIds = [...new Set(assetIds.filter(Boolean))];
+    const zhFilesMap = audioManifest.zh_files || {};
+    const uniqueIds = [...new Set(enList.filter(Boolean))];
+    const uniqueZhKeys = [...new Set(zhList.filter((k) => k && zhFilesMap[k]))];
 
-    await Promise.all(
-      uniqueIds.map(async (assetId) => {
-        const entry = filesMap?.[assetId];
-        const relPath =
-          typeof entry === "string"
-            ? entry
-            : entry?.file || entry?.rel_path || entry?.path || `${assetId}.m4a`;
-        const cleanRel = String(relPath).replace(/^\/+/, "");
-        const url = cleanRel.startsWith("assets/")
-          ? `/${cleanRel}`
-          : `/assets/${encodeURIComponent(packVersion)}/${cleanRel}`;
-        try {
-          const resp = await fetch(url, { credentials: "same-origin" });
-          if (!resp.ok) {
-            throw new Error(`Audio fetch HTTP ${resp.status}`);
-          }
-          const arrBuf = await resp.arrayBuffer();
-          const decoded = await this.audioCtx.decodeAudioData(arrBuf);
-          this._stageBuffers.set(assetId, decoded);
-        } catch (err) {
-          // Graceful visual-only fallback
-          this._reportIssue("audio_decode_fallback", {
-            asset_id: assetId,
-            url,
-            message: err?.message || String(err),
-          });
+    const decodeInto = async (targetMap, key, entry) => {
+      const relPath =
+        typeof entry === "string"
+          ? entry
+          : entry?.file || entry?.rel_path || entry?.path || `${key}.m4a`;
+      const cleanRel = String(relPath).replace(/^\/+/, "");
+      const url = cleanRel.startsWith("assets/")
+        ? `/${cleanRel}`
+        : `/assets/${encodeURIComponent(packVersion)}/${cleanRel}`;
+      try {
+        const resp = await fetch(url, { credentials: "same-origin" });
+        if (!resp.ok) {
+          throw new Error(`Audio fetch HTTP ${resp.status}`);
         }
-      })
-    );
+        const arrBuf = await resp.arrayBuffer();
+        const decoded = await this.audioCtx.decodeAudioData(arrBuf);
+        targetMap.set(key, decoded);
+      } catch (err) {
+        this._reportIssue("audio_decode_fallback", {
+          asset_id: key,
+          url,
+          message: err?.message || String(err),
+        });
+      }
+    };
+
+    await Promise.all([
+      ...uniqueIds.map((assetId) => decodeInto(this._stageBuffers, assetId, filesMap?.[assetId])),
+      ...uniqueZhKeys.map((zk) => decodeInto(this._zhBuffers, zk, zhFilesMap[zk])),
+    ]);
+  }
+
+  hasZhAudio(zhKey) {
+    return Boolean(zhKey && this._zhBuffers.has(zhKey));
   }
 
   releaseStageAudio() {
     this.stopCurrentCue();
     this._stageBuffers.clear();
+    this._zhBuffers.clear();
   }
 
   stopCurrentCue() {
@@ -277,6 +292,67 @@ export class MediaController {
         });
       }
     }
+  }
+
+  /**
+   * Play a preloaded cmn-TW Mandarin audio buffer by zhKey.
+   */
+  async playZhCue(zhKey, { onAudioStart = null, onEnded = null } = {}) {
+    const buffer = zhKey ? this._zhBuffers.get(zhKey) : null;
+    if (!buffer || !this.audioCtx) {
+      if (typeof onEnded === "function") onEnded();
+      return false;
+    }
+    this.stopCurrentCue();
+    if (typeof onAudioStart === "function") {
+      onAudioStart();
+    }
+    try {
+      if (this.audioCtx.state === "suspended") {
+        await this.audioCtx.resume();
+      }
+      const source = this.audioCtx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(this.audioCtx.destination);
+      source.onended = () => {
+        if (this._activeSource === source) {
+          this._activeSource = null;
+        }
+        if (typeof onEnded === "function") onEnded();
+      };
+      this._activeSource = source;
+      source.start(0);
+      return true;
+    } catch (err) {
+      this._reportIssue("zh_audio_playback_fallback", {
+        zh_key: zhKey,
+        message: err?.message || String(err),
+      });
+      if (typeof onEnded === "function") onEnded();
+      return false;
+    }
+  }
+
+  /**
+   * Play an English cue and optionally chain the paired cmn-TW Mandarin cue in auto mode.
+   */
+  async playCueWithOptionalZh(
+    assetId,
+    durationMs = 0,
+    { zhKey = null, zhMode = "off", onAudioStart = null, onSubtitleReveal = null } = {}
+  ) {
+    const shouldChainZh = zhMode === "auto" && Boolean(zhKey && this._zhBuffers.has(zhKey));
+    return this.playCue(assetId, durationMs, {
+      onAudioStart,
+      onSubtitleReveal: () => {
+        if (typeof onSubtitleReveal === "function") {
+          onSubtitleReveal();
+        }
+        if (shouldChainZh) {
+          this.playZhCue(zhKey);
+        }
+      },
+    });
   }
 
   _reportIssue(kind, details) {

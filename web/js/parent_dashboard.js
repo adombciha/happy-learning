@@ -311,6 +311,9 @@ class ParentDashboard {
     const certWarn = typeof certDays === "number" && certDays < 30;
     const turnSoftCap = Number(this.settings?.turn_soft_cap_seconds || 600);
     const visionEnabled = Boolean(this.settings?.vision_enabled);
+    const showZhuyin = this.settings?.show_zhuyin !== false;
+    const zhSpeechMode = String(this.settings?.zh_speech_mode || "off");
+    const zhAudioCount = Number(health.zh_audio_assets_count ?? 0);
 
     bodyEl.innerHTML = `
       <!-- Profile Independent Tabs (never side-by-side comparison) -->
@@ -367,7 +370,11 @@ class ParentDashboard {
             字型：${esc(health.font_source || "-")} (IVS=${String(Boolean(health.ivs_verified))})
           </span>
           <span class="mq-pill">
-            內容包：${esc(health.active_pack_version || "-")} · 音檔 ${esc(health.audio_assets_count ?? 0)}
+            內容包：${esc(health.active_pack_version || "-")} · 英文音檔 ${esc(health.audio_assets_count ?? 0)}
+          </span>
+          <span class="mq-pill" data-testid="zh-audio-health-pill">
+            <span class="mq-health-dot ${healthDotClass(true, zhAudioCount === 0)}"></span>
+            中文語音包：${zhAudioCount} 支 (cmn-TW)
           </span>
           <span class="mq-pill">
             備份數：${esc(health.backup_count ?? 0)}
@@ -404,6 +411,37 @@ class ParentDashboard {
             <button type="button" id="btn-gen-pair-code" class="mq-btn mq-btn-primary" data-testid="btn-gen-pair-code">
               產生 6 位數配對碼
             </button>
+          </div>
+
+          <div class="mq-metric-card">
+            <span class="mq-metric-label">注音符號顯示（全域預設）</span>
+            <div style="font-weight:800;" data-testid="zhuyin-global-status">目前：${showZhuyin ? "顯示注音" : "關閉注音（純國字）"}</div>
+            <button type="button" id="btn-toggle-zhuyin" class="mq-btn ${showZhuyin ? "mq-btn-blue" : "mq-btn-secondary"}" data-testid="btn-toggle-zhuyin">
+              切換為 ${showZhuyin ? "純國字（關閉注音）" : "顯示直式注音"}
+            </button>
+          </div>
+
+          <div class="mq-metric-card">
+            <span class="mq-metric-label">中文語音朗讀（全域預設・AOT 台灣國語音檔）</span>
+            <div style="font-weight:800;" data-testid="zh-speech-global-status">
+              目前：${zhSpeechMode === "auto" ? "自動朗讀" : zhSpeechMode === "on_tap" ? "點喇叭才唸" : "關閉"}
+            </div>
+            <div class="mq-row" style="gap:8px;">
+              <button type="button" class="mq-btn ${zhSpeechMode === "off" ? "mq-btn-blue" : "mq-btn-secondary"}" data-zh-speech-mode="off" data-testid="btn-zh-speech-off" style="padding:8px 12px;font-size:0.9rem;">
+                關閉
+              </button>
+              <button type="button" class="mq-btn ${zhSpeechMode === "on_tap" ? "mq-btn-blue" : "mq-btn-secondary"}" data-zh-speech-mode="on_tap" data-testid="btn-zh-speech-on_tap" style="padding:8px 12px;font-size:0.9rem;">
+                點 🔊 才唸
+              </button>
+              <button type="button" class="mq-btn ${zhSpeechMode === "auto" ? "mq-btn-blue" : "mq-btn-secondary"}" data-zh-speech-mode="auto" data-testid="btn-zh-speech-auto" style="padding:8px 12px;font-size:0.9rem;">
+                自動朗讀
+              </button>
+            </div>
+            ${
+              zhAudioCount === 0
+                ? `<div style="font-size:0.8rem;color:var(--ink-muted);">目前內容包尚未包含 cmn-TW 中文音檔，請以 --with-zh-audio 建置新包後生效。</div>`
+                : ""
+            }
           </div>
         </div>
       </section>
@@ -478,6 +516,33 @@ class ParentDashboard {
         this.statusNotice = err?.detail || "產生配對碼失敗";
         this.render();
       }
+    });
+
+    bodyEl.querySelector("#btn-toggle-zhuyin")?.addEventListener("click", async () => {
+      try {
+        await this.api.updateParentSettings({ show_zhuyin: !showZhuyin });
+        this.statusNotice = !showZhuyin ? "已開啟全域直式注音顯示。" : "已關閉全域注音符號（改為純國字）。";
+        await this._loadDashboardData();
+      } catch (err) {
+        this.statusNotice = err?.detail || "切換注音設定失敗";
+        this.render();
+      }
+    });
+
+    bodyEl.querySelectorAll("[data-zh-speech-mode]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const mode = btn.dataset.zhSpeechMode;
+        if (!mode) return;
+        try {
+          await this.api.updateParentSettings({ zh_speech_mode: mode });
+          const label = mode === "auto" ? "自動朗讀" : mode === "on_tap" ? "點 🔊 才唸" : "關閉";
+          this.statusNotice = `已將全域中文語音設為「${label}」。`;
+          await this._loadDashboardData();
+        } catch (err) {
+          this.statusNotice = err?.detail || "切換中文語音設定失敗";
+          this.render();
+        }
+      });
     });
 
     this._bindProfileManagementEvents(bodyEl);
@@ -567,6 +632,27 @@ class ParentDashboard {
                   aria-label="${esc(t.display_name)} 預設夥伴"
                 >
                   ${partnerOptions(t.partner_id || defaultPartnerId)}
+                </select>
+                <select
+                  class="mq-input"
+                  data-edit-zhuyin="${esc(t.profile_id)}"
+                  data-testid="select-zhuyin-${esc(t.profile_id)}"
+                  aria-label="${esc(t.display_name)} 注音覆寫"
+                >
+                  <option value="inherit" ${(t.show_zhuyin_override || "inherit") === "inherit" ? "selected" : ""}>注音：依全域</option>
+                  <option value="on" ${t.show_zhuyin_override === "on" ? "selected" : ""}>注音：開</option>
+                  <option value="off" ${t.show_zhuyin_override === "off" ? "selected" : ""}>注音：關</option>
+                </select>
+                <select
+                  class="mq-input"
+                  data-edit-zhspeech="${esc(t.profile_id)}"
+                  data-testid="select-zhspeech-${esc(t.profile_id)}"
+                  aria-label="${esc(t.display_name)} 中文語音覆寫"
+                >
+                  <option value="inherit" ${(t.zh_speech_mode_override || "inherit") === "inherit" ? "selected" : ""}>語音：依全域</option>
+                  <option value="off" ${t.zh_speech_mode_override === "off" ? "selected" : ""}>語音：關閉</option>
+                  <option value="on_tap" ${t.zh_speech_mode_override === "on_tap" ? "selected" : ""}>語音：點喇叭</option>
+                  <option value="auto" ${t.zh_speech_mode_override === "auto" ? "selected" : ""}>語音：自動</option>
                 </select>
                 <button
                   type="button"
@@ -661,10 +747,16 @@ class ParentDashboard {
           bodyEl.querySelector(`[data-edit-color="${CSS.escape(pid)}"]`)?.value || "#3B82F6";
         const partnerVal =
           bodyEl.querySelector(`[data-edit-partner="${CSS.escape(pid)}"]`)?.value || "patrol_blue";
+        const zhuyinOvr =
+          bodyEl.querySelector(`[data-edit-zhuyin="${CSS.escape(pid)}"]`)?.value || "inherit";
+        const zhSpeechOvr =
+          bodyEl.querySelector(`[data-edit-zhspeech="${CSS.escape(pid)}"]`)?.value || "inherit";
         const patch = {
           display_name: nameVal,
           theme_color: colorVal,
           partner_id: partnerVal,
+          show_zhuyin_override: zhuyinOvr,
+          zh_speech_mode_override: zhSpeechOvr,
         };
         try {
           const updated = await this.api.updateParentProfile(pid, patch);

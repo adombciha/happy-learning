@@ -793,6 +793,8 @@ class ParentSettingsUpdate(BaseModel):
     sface_top1_threshold: float | None = Field(None, ge=0.1, le=0.95)
     sface_margin_threshold: float | None = Field(None, ge=0.0, le=0.5)
     telemetry_ttl_days: int | None = Field(None, ge=7, le=365)
+    show_zhuyin: bool | None = None
+    zh_speech_mode: Literal["off", "on_tap", "auto"] | None = None
 
 
 class StageProgressSummary(BaseModel):

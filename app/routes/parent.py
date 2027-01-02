@@ -250,6 +250,8 @@ def update_parent_settings(
         "sface_top1_threshold",
         "sface_margin_threshold",
         "telemetry_ttl_days",
+        "show_zhuyin",
+        "zh_speech_mode",
     ):
         val = getattr(body, field_name)
         if val is not None:
@@ -373,6 +375,7 @@ def get_parent_overview(
 
     pack = content_loader.active_pack
     audio_files = pack.audio_manifest.get("files", {}) if pack else {}
+    zh_audio_files = pack.audio_manifest.get("zh_files", {}) if pack else {}
 
     system_health = {
         "core_ready": bool(preflight["core_ready"]),
@@ -387,6 +390,7 @@ def get_parent_overview(
         "calibration_mode_active": cal_until > now,
         "calibration_remaining_sec": max(0, cal_until - now),
         "audio_assets_count": len(audio_files) if isinstance(audio_files, dict) else 0,
+        "zh_audio_assets_count": len(zh_audio_files) if isinstance(zh_audio_files, dict) else 0,
     }
 
     return ParentOverviewResponse(

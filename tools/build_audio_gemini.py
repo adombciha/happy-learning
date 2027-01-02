@@ -26,8 +26,17 @@ GCP_TTS_ENDPOINT = "https://texttospeech.googleapis.com/v1/text:synthesize"
 GCP_TTS_SCOPES = ("https://www.googleapis.com/auth/cloud-platform",)
 MIN_AUDIO_SEC = 0.4
 MAX_AUDIO_SEC = 8.0
+MAX_ZH_AUDIO_SEC = 20.0
+EN_ATEMPO = 0.85
+ZH_ATEMPO = 0.92
 MAX_RETRIES = 6
 RETRY_BACKOFF_SECONDS = (2.0, 5.0, 15.0, 30.0, 60.0)
+_IVS_SELECTOR_RE = re.compile(r"[\U000E0100-\U000E01EF\uFE00-\uFE0F]")
+
+
+def strip_ivs_selectors(text: str) -> str:
+    """Strip Unicode variation selectors (BpmfIVS) before sending text to TTS."""
+    return _IVS_SELECTOR_RE.sub("", str(text or "")).strip()
 
 
 class AudioBuildError(RuntimeError):
@@ -46,10 +55,19 @@ def compute_tts_cache_key(
     voice: str,
     prompt_version: str,
     mock_silence: bool = False,
+    locale: str = "en-US",
+    atempo: float = EN_ATEMPO,
 ) -> str:
-    """Compute SHA-256 cache key for AOT TTS audio."""
+    """Compute SHA-256 cache key for AOT TTS audio.
+
+    Preserves the exact historical hash input for default en-US / atempo=0.85 so
+    all existing English cache files remain valid hits.
+    """
     normalized = normalize_en_text(en_text)
-    raw = f"{normalized}|{model}|{voice}|{prompt_version}|atempo=0.85"
+    if locale == "en-US" and abs(atempo - EN_ATEMPO) < 1e-6:
+        raw = f"{normalized}|{model}|{voice}|{prompt_version}|atempo=0.85"
+    else:
+        raw = f"{normalized}|{model}|{voice}|{prompt_version}|locale={locale}|atempo={atempo:.2f}"
     if mock_silence:
         raw += "|mock-silence"
     digest = hashlib.sha256(raw.encode("utf-8")).hexdigest()
@@ -159,6 +177,178 @@ def collect_audio_cues(
     return cues
 
 
+def collect_zh_audio_cues(
+    expanded: dict[str, Any],
+) -> dict[str, dict[str, Any]]:
+    """Collect unique cmn-TW Mandarin audio cues paired to English cues and Chinese stories."""
+    cues: dict[str, dict[str, Any]] = {}
+
+    def _register_text(
+        zh_key: str,
+        raw_text: str,
+        source: str,
+        speaker_id: str = "narrator",
+    ) -> None:
+        clean_text = normalize_en_text(strip_ivs_selectors(raw_text))
+        if not clean_text:
+            return
+        clean_speaker = (speaker_id or "narrator").strip() or "narrator"
+        if zh_key in cues:
+            cues[zh_key]["_speakers"].add(clean_speaker)
+            return
+        cues[zh_key] = {
+            "asset_id": zh_key,
+            "locale": "cmn-TW",
+            "text": clean_text,
+            "source": source,
+            "_speakers": {clean_speaker},
+        }
+
+    def _register_cue(cue: dict[str, Any], source: str, speaker_id: str = "narrator") -> None:
+        audio_ref = cue.get("audio") or {}
+        zh_obj = (cue.get("transcript") or {}).get("zh_tw") or {}
+        plain = str(zh_obj.get("plain") or "").strip()
+        if not plain:
+            return
+        en_asset_id = str(audio_ref.get("asset_id") or "").strip()
+        if not en_asset_id:
+            return
+        _register_text(en_asset_id, plain, source, speaker_id=speaker_id)
+
+    pool_partner_map: dict[str, str] = {}
+    dispatch_map = expanded.get("mission_dispatch", {})
+    for stage in expanded.get("curriculum_graph", {}).get("stages", []):
+        beat = dispatch_map.get(stage.get("dispatch_beat_id"), {})
+        partner_id = str(beat.get("partner_id") or "narrator")
+        for slot in stage.get("slots", []):
+            if slot.get("pool_ref"):
+                pool_partner_map[str(slot["pool_ref"])] = partner_id
+
+    for pool_id, pool in expanded["pools"].items():
+        for variant in pool["variants"]:
+            vid = str(variant["variant_id"])
+            for p_idx, panel in enumerate(variant.get("story_panels", [])):
+                _register_cue(
+                    panel["cue"],
+                    f"{pool_id}.{vid}.story_panels[{p_idx}]",
+                    speaker_id=str(panel.get("partner_id") or "narrator"),
+                )
+            itype = pool["interaction_type"]
+            payload = variant["payload"]
+            if itype == "micro_comic_v1":
+                for p_idx, panel in enumerate(payload.get("panels", [])):
+                    _register_cue(
+                        panel["cue"],
+                        f"{pool_id}.{vid}.payload.panels[{p_idx}]",
+                        speaker_id=str(panel.get("partner_id") or "narrator"),
+                    )
+                _register_cue(payload["question_cue"], f"{pool_id}.{vid}.question_cue", "narrator")
+                _register_cue(payload["closure_cue"], f"{pool_id}.{vid}.closure_cue", "narrator")
+            elif itype == "english_quest_v1":
+                eng_speaker = pool_partner_map.get(pool_id, "narrator")
+                _register_cue(payload["prompt_cue"], f"{pool_id}.{vid}.prompt_cue", eng_speaker)
+                _register_cue(payload["closure_cue"], f"{pool_id}.{vid}.closure_cue", "narrator")
+            elif itype == "chinese_quest_v1":
+                zh_speaker = pool_partner_map.get(pool_id, "narrator")
+                _register_cue(payload["prompt_cue"], f"{pool_id}.{vid}.prompt_cue", zh_speaker)
+                _register_cue(payload["closure_cue"], f"{pool_id}.{vid}.closure_cue", "narrator")
+                story_lines = [
+                    strip_ivs_selectors(str(line))
+                    for line in (payload.get("story_lines_zh") or [])
+                    if str(line).strip()
+                ]
+                q_zh = strip_ivs_selectors(str(payload.get("question_zh") or ""))
+                full_story = "，".join(story_lines)
+                combined = f"{full_story}。{q_zh}" if full_story and q_zh else (full_story or q_zh)
+                _register_text(
+                    f"zh_story_{vid}",
+                    combined,
+                    f"{pool_id}.{vid}.story_question",
+                    speaker_id=zh_speaker,
+                )
+                ev_zh = str(payload.get("evidence_zh") or "")
+                _register_text(
+                    f"zh_evidence_{vid}",
+                    ev_zh,
+                    f"{pool_id}.{vid}.evidence_zh",
+                    speaker_id="narrator",
+                )
+            elif itype in {"tower_hanoi_v1", "rule_grid_v1", "math_path_v1"}:
+                for ob_idx, ob_cue in enumerate(payload.get("onboarding_cues", [])):
+                    _register_cue(
+                        ob_cue,
+                        f"{pool_id}.{vid}.onboarding_cues[{ob_idx}]",
+                        speaker_id="captain_milo",
+                    )
+                for rc_idx, rc in enumerate(payload.get("rule_check_templates", [])):
+                    if isinstance(rc, dict) and isinstance(rc.get("prompt_cue"), dict):
+                        _register_cue(
+                            rc["prompt_cue"],
+                            f"{pool_id}.{vid}.rule_check_templates[{rc_idx}].prompt_cue",
+                            speaker_id="captain_milo",
+                        )
+
+    for rule_id, entry in expanded.get("rule_feedback_catalog", {}).items():
+        if isinstance(entry, dict) and isinstance(entry.get("cue"), dict):
+            _register_cue(entry["cue"], f"rule_feedback_catalog.{rule_id}", speaker_id="narrator")
+
+    for beat_id, beat in expanded["mission_dispatch"].items():
+        _register_cue(
+            beat["dispatch_cue"],
+            f"mission_dispatch.{beat_id}.dispatch_cue",
+            speaker_id="captain_milo",
+        )
+        _register_cue(
+            beat["victory_cue"],
+            f"mission_dispatch.{beat_id}.victory_cue",
+            speaker_id=str(beat.get("partner_id") or "captain_milo"),
+        )
+
+    for cue_obj in cues.values():
+        speakers = sorted(cue_obj.pop("_speakers"))
+        cue_obj["speakers"] = speakers
+        cue_obj["speaker_id"] = speakers[0] if len(speakers) == 1 else "shared"
+
+    return cues
+
+
+def _load_zh_voice_map(voice_map_file: Path | None) -> tuple[str | None, dict[str, str]]:
+    """Load optional zh_tw voice overrides from voice_map_file (never hard-coded)."""
+    if voice_map_file is None:
+        return None, {}
+    path = Path(voice_map_file).expanduser()
+    if not path.is_file():
+        return None, {}
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        return None, {}
+    zh_section = raw.get("zh_tw")
+    if zh_section is None:
+        return None, {}
+    if not isinstance(zh_section, dict):
+        raise AudioBuildError(f"voice_map.zh_tw must be an object: {path}")
+    default_voice_raw = zh_section.get("default_voice")
+    if default_voice_raw is not None and not isinstance(default_voice_raw, str):
+        raise AudioBuildError(f"voice_map.zh_tw.default_voice must be a string: {path}")
+    default_voice = default_voice_raw.strip() if isinstance(default_voice_raw, str) else None
+    if default_voice == "":
+        default_voice = None
+    speakers_raw = zh_section.get("speakers", {})
+    if not isinstance(speakers_raw, dict):
+        raise AudioBuildError(f"voice_map.zh_tw.speakers must be an object: {path}")
+    speaker_voices: dict[str, str] = {}
+    for spk, voice_val in speakers_raw.items():
+        if not isinstance(spk, str) or not isinstance(voice_val, str):
+            raise AudioBuildError(
+                f"voice_map.zh_tw.speakers entries must map string -> string: {path}"
+            )
+        clean_spk = spk.strip()
+        clean_voice = voice_val.strip()
+        if clean_spk and clean_voice:
+            speaker_voices[clean_spk] = clean_voice
+    return default_voice, speaker_voices
+
+
 def _load_voice_map(voice_map_file: Path | None) -> tuple[str | None, dict[str, str]]:
     """Load optional JSON mapping speaker_id -> TTS voice name."""
     if voice_map_file is None:
@@ -211,8 +401,8 @@ def _resolve_cue_voice(
     return narrator_voice, "narrator"
 
 
-def probe_audio_duration_ms(m4a_path: Path) -> int:
-    """Run ffprobe to verify non-empty audio and duration within [0.4s, 8.0s]."""
+def probe_audio_duration_ms(m4a_path: Path, *, max_sec: float = MAX_AUDIO_SEC) -> int:
+    """Run ffprobe to verify non-empty audio and duration within [MIN_AUDIO_SEC, max_sec]."""
     if not m4a_path.is_file() or m4a_path.stat().st_size == 0:
         raise AudioBuildError(f"Audio file is missing or empty: {m4a_path}")
 
@@ -233,18 +423,29 @@ def probe_audio_duration_ms(m4a_path: Path) -> int:
     except ValueError as exc:
         raise AudioBuildError(f"Invalid ffprobe duration output {raw!r} for {m4a_path}") from exc
 
-    if not (MIN_AUDIO_SEC <= duration_sec <= MAX_AUDIO_SEC):
+    if not (MIN_AUDIO_SEC <= duration_sec <= max_sec):
         raise AudioBuildError(
-            f"Audio duration {duration_sec:.3f}s out of bounds [{MIN_AUDIO_SEC}, {MAX_AUDIO_SEC}] "
+            f"Audio duration {duration_sec:.3f}s out of bounds [{MIN_AUDIO_SEC}, {max_sec}] "
             f"for {m4a_path}"
         )
     return int(round(duration_sec * 1000))
 
 
-def synthesize_mock_silence_m4a(en_text: str, out_path: Path) -> int:
+def synthesize_mock_silence_m4a(
+    en_text: str,
+    out_path: Path,
+    *,
+    is_zh: bool = False,
+    max_sec: float = MAX_AUDIO_SEC,
+) -> int:
     """Synthesize a deterministic silent AAC-LC .m4a matching production codec settings."""
-    word_count = max(1, len(normalize_en_text(en_text).split()))
-    target_ms = min(3000, max(600, word_count * 450))
+    normalized = normalize_en_text(en_text)
+    if is_zh:
+        char_count = max(1, len(re.sub(r"\s+", "", normalized)))
+        target_ms = min(3500, max(600, char_count * 180))
+    else:
+        word_count = max(1, len(normalized.split()))
+        target_ms = min(3000, max(600, word_count * 450))
     target_sec = target_ms / 1000.0
     out_path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = out_path.with_name(f".{out_path.name}.tmp.m4a")
@@ -275,7 +476,7 @@ def synthesize_mock_silence_m4a(en_text: str, out_path: Path) -> int:
     ]
     try:
         subprocess.run(cmd, check=True, capture_output=True, text=True)
-        duration_ms = probe_audio_duration_ms(tmp_path)
+        duration_ms = probe_audio_duration_ms(tmp_path, max_sec=max_sec)
         os.replace(tmp_path, out_path)
         return duration_ms
     except Exception:
@@ -283,8 +484,15 @@ def synthesize_mock_silence_m4a(en_text: str, out_path: Path) -> int:
         raise
 
 
-def transcode_tts_to_m4a(raw_audio_bytes: bytes, mime_type: str, out_path: Path) -> int:
-    """Post-process 1.0x Gemini audio with atempo=0.85, silenceremove, and loudnorm."""
+def transcode_tts_to_m4a(
+    raw_audio_bytes: bytes,
+    mime_type: str,
+    out_path: Path,
+    *,
+    atempo: float = EN_ATEMPO,
+    max_sec: float = MAX_AUDIO_SEC,
+) -> int:
+    """Post-process 1.0x TTS audio with configurable atempo, silenceremove, and loudnorm."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
     is_wav = raw_audio_bytes.startswith(b"RIFF") or "wav" in mime_type.lower()
     raw_ext = ".wav" if is_wav else ".pcm"
@@ -307,7 +515,7 @@ def transcode_tts_to_m4a(raw_audio_bytes: bytes, mime_type: str, out_path: Path)
         "-i",
         str(raw_path),
         "-af",
-        "atempo=0.85,silenceremove=start_periods=1:start_threshold=-50dB,loudnorm=I=-16:TP=-1.5:LRA=11",
+        f"atempo={atempo:.2f},silenceremove=start_periods=1:start_threshold=-50dB,loudnorm=I=-16:TP=-1.5:LRA=11",
         "-ar",
         "48000",
         "-ac",
@@ -324,7 +532,7 @@ def transcode_tts_to_m4a(raw_audio_bytes: bytes, mime_type: str, out_path: Path)
     ]
     try:
         subprocess.run(cmd, check=True, capture_output=True, text=True)
-        duration_ms = probe_audio_duration_ms(tmp_m4a)
+        duration_ms = probe_audio_duration_ms(tmp_m4a, max_sec=max_sec)
         os.replace(tmp_m4a, out_path)
         return duration_ms
     except Exception:
@@ -622,6 +830,7 @@ def _resolve_tts_config(
     api_key_file: Path | None = None,
     model: str | None = None,
     voice: str | None = None,
+    zh_voice: str | None = None,
     prompt_version: str | None = None,
     api_version: str | None = None,
     delay_sec: float | None = None,
@@ -654,6 +863,7 @@ def _resolve_tts_config(
     env_key_file = os.environ.get("GEMINI_API_KEY_FILE", "").strip()
     env_model = os.environ.get("GEMINI_TTS_MODEL", "").strip()
     env_voice = os.environ.get("GEMINI_TTS_VOICE", "").strip()
+    env_zh_voice = os.environ.get("GCP_TTS_ZH_VOICE", "").strip()
     env_prompt_ver = os.environ.get("PROMPT_TEMPLATE_VERSION", "v1").strip() or "v1"
     env_api_version = (
         os.environ.get("GEMINI_TTS_API_VERSION", "").strip() or DEFAULT_TTS_API_VERSION
@@ -667,6 +877,7 @@ def _resolve_tts_config(
     resolved_key_file = api_key_file or (Path(env_key_file).expanduser() if env_key_file else None)
     resolved_model = (model if model is not None else env_model).strip()
     resolved_voice = (voice if voice is not None else env_voice).strip()
+    resolved_zh_voice = (zh_voice if zh_voice is not None else env_zh_voice).strip()
     resolved_prompt_ver = (
         prompt_version if prompt_version is not None else env_prompt_ver
     ).strip() or "v1"
@@ -682,6 +893,7 @@ def _resolve_tts_config(
         "api_key_file": resolved_key_file,
         "model": resolved_model,
         "voice": resolved_voice,
+        "zh_voice": resolved_zh_voice,
         "prompt_version": resolved_prompt_ver,
         "api_version": resolved_api_version,
         "delay_sec": resolved_delay,
@@ -742,6 +954,8 @@ def build_audio_assets(
     api_key_file: Path | None = None,
     model: str | None = None,
     voice: str | None = None,
+    zh_voice: str | None = None,
+    include_zh_audio: bool = False,
     prompt_version: str | None = None,
     api_version: str | None = None,
     delay_sec: float | None = None,
@@ -756,6 +970,7 @@ def build_audio_assets(
         api_key_file=api_key_file,
         model=model,
         voice=voice,
+        zh_voice=zh_voice,
         prompt_version=prompt_version,
         api_version=api_version,
         delay_sec=delay_sec,
@@ -771,6 +986,21 @@ def build_audio_assets(
         )
         for asset_id, cue in cues.items()
     }
+    zh_cues: dict[str, dict[str, Any]] = {}
+    resolved_zh_voices: dict[str, tuple[str, str]] = {}
+    if include_zh_audio:
+        zh_vm_default, zh_vm_speakers = _load_zh_voice_map(cfg["voice_map_file"])
+        zh_cues = collect_zh_audio_cues(expanded)
+        resolved_zh_voices = {
+            zk: _resolve_cue_voice(
+                zc,
+                fallback_voice=cfg["zh_voice"],
+                default_voice=zh_vm_default,
+                speaker_voices=zh_vm_speakers,
+            )
+            for zk, zc in zh_cues.items()
+        }
+
     api_key = ""
     gcp_creds: Any | None = None
     if not mock_silence:
@@ -783,6 +1013,14 @@ def build_audio_assets(
                     "Voice name must be set via --voice / --tts-voice, --voice-map-file, "
                     "or GEMINI_TTS_VOICE when using --tts-engine gcp-tts."
                 )
+            if include_zh_audio:
+                missing_zh = [zk for zk, (vn, _sp) in resolved_zh_voices.items() if not vn]
+                if missing_zh:
+                    raise AudioBuildError(
+                        "Taiwan Mandarin voice must be configured via voice_map.zh_tw, "
+                        "--tts-zh-voice / --zh-voice, or GCP_TTS_ZH_VOICE when using "
+                        "--with-zh-audio with --tts-engine gcp-tts."
+                    )
             gcp_creds = _load_gcp_credentials(cfg["credentials_file"])
         else:
             key_path = cfg["api_key_file"]
@@ -916,13 +1154,124 @@ def build_audio_assets(
 
     _update_cue_durations(expanded, manifest_files)
 
+    zh_manifest_files: dict[str, dict[str, Any]] = {}
+    zh_generated_new = 0
+    zh_cached_reused = 0
+    zh_remaining_uncached = 0
+    if include_zh_audio:
+        zh_out_dir = audio_out_dir / "zh"
+        zh_out_dir.mkdir(parents=True, exist_ok=True)
+        total_zh = len(zh_cues)
+        for z_idx, (zh_key, z_cue) in enumerate(sorted(zh_cues.items()), start=1):
+            zh_text = str(z_cue["text"])
+            z_voice, z_speaker = resolved_zh_voices[zh_key]
+            z_cache_key = compute_tts_cache_key(
+                zh_text,
+                model=cache_model,
+                voice=z_voice or "unset",
+                prompt_version=cfg["prompt_version"],
+                mock_silence=mock_silence,
+                locale="cmn-TW",
+                atempo=ZH_ATEMPO,
+            )
+            z_cached_m4a = cache_dir / f"{z_cache_key}.m4a"
+            z_cached_meta = cache_dir / f"{z_cache_key}.json"
+            z_verified = False
+            if z_cached_m4a.is_file():
+                z_duration_ms = probe_audio_duration_ms(z_cached_m4a, max_sec=MAX_ZH_AUDIO_SEC)
+                if z_cached_meta.is_file():
+                    try:
+                        z_meta_obj = json.loads(z_cached_meta.read_text(encoding="utf-8"))
+                        z_verified = bool(z_meta_obj.get("human_verified", False))
+                    except (OSError, ValueError):
+                        z_verified = False
+                zh_cached_reused += 1
+            else:
+                if max_new is not None and (generated_new + zh_generated_new) >= max_new:
+                    zh_remaining_uncached += 1
+                    continue
+                if mock_silence:
+                    z_duration_ms = synthesize_mock_silence_m4a(
+                        zh_text, z_cached_m4a, is_zh=True, max_sec=MAX_ZH_AUDIO_SEC
+                    )
+                else:
+                    if live_requests > 0 and cfg["delay_sec"] > 0.0:
+                        sleep_fn(cfg["delay_sec"])
+                    if cfg["tts_engine"] == "gcp-tts":
+                        z_raw, z_mime = generate_gcp_tts_audio(
+                            zh_text,
+                            voice=z_voice,
+                            locale="cmn-TW",
+                            credentials=gcp_creds,
+                            sleep_fn=sleep_fn,
+                        )
+                    else:
+                        z_raw, z_mime = generate_gemini_tts_audio(
+                            zh_text,
+                            api_key=api_key,
+                            model=cfg["model"],
+                            voice=z_voice,
+                            prompt_version=cfg["prompt_version"],
+                            api_version=cfg["api_version"],
+                            sleep_fn=sleep_fn,
+                        )
+                    live_requests += 1
+                    z_duration_ms = transcode_tts_to_m4a(
+                        z_raw,
+                        z_mime,
+                        z_cached_m4a,
+                        atempo=ZH_ATEMPO,
+                        max_sec=MAX_ZH_AUDIO_SEC,
+                    )
+                zh_generated_new += 1
+                z_cached_meta.write_text(
+                    json.dumps(
+                        {
+                            "asset_id": zh_key,
+                            "locale": "cmn-TW",
+                            "text": zh_text,
+                            "duration_ms": z_duration_ms,
+                            "voice": z_voice,
+                            "speaker_id": z_speaker,
+                            "human_verified": False,
+                            "mock_silence": mock_silence,
+                        },
+                        indent=2,
+                        ensure_ascii=False,
+                    ),
+                    encoding="utf-8",
+                )
+                if not mock_silence:
+                    print(
+                        f"[zh-tts {z_idx}/{total_zh}] generated {zh_key} ({z_duration_ms}ms)",
+                        file=sys.stderr,
+                        flush=True,
+                    )
+
+            z_bytes = z_cached_m4a.read_bytes()
+            z_sha = hashlib.sha256(z_bytes).hexdigest()
+            z_rel = f"audio/zh/{zh_key}.{z_sha[:8]}.m4a"
+            shutil.copy2(z_cached_m4a, output_dir / z_rel)
+            zh_manifest_files[zh_key] = {
+                "file": z_rel,
+                "sha256": z_sha,
+                "duration_ms": z_duration_ms,
+                "locale": "cmn-TW",
+                "text": zh_text,
+                "voice": z_voice,
+                "speaker_id": z_speaker,
+                "human_verified": z_verified,
+            }
+
     audio_manifest = {
         "schema_version": "1.0",
         "mock_silence": mock_silence,
-        "generated_new": generated_new,
-        "cached_reused": cached_reused,
-        "remaining_uncached": remaining_uncached,
+        "generated_new": generated_new + zh_generated_new,
+        "cached_reused": cached_reused + zh_cached_reused,
+        "remaining_uncached": remaining_uncached + zh_remaining_uncached,
         "files": manifest_files,
+        "zh_files": zh_manifest_files,
+        "zh_audio_count": len(zh_manifest_files),
     }
     return audio_manifest
 
@@ -949,6 +1298,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--api-key-file", type=Path, default=None)
     parser.add_argument("--model", type=str, default=None)
     parser.add_argument("--voice", type=str, default=None)
+    parser.add_argument("--zh-voice", type=str, default=None)
+    parser.add_argument("--with-zh-audio", action="store_true")
     parser.add_argument("--prompt-version", type=str, default=None)
     parser.add_argument("--api-version", type=str, default=None)
     parser.add_argument("--delay-sec", type=float, default=None)
@@ -973,6 +1324,8 @@ def main(argv: list[str] | None = None) -> int:
         api_key_file=args.api_key_file,
         model=args.model,
         voice=args.voice,
+        zh_voice=args.zh_voice,
+        include_zh_audio=args.with_zh_audio,
         prompt_version=args.prompt_version,
         api_version=args.api_version,
         delay_sec=args.delay_sec,

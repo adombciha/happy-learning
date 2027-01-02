@@ -15,8 +15,15 @@ function worldImg(path, sha8) {
   return `/world-assets/${clean}${sha8 ? `?v=${encodeURIComponent(sha8)}` : ""}`;
 }
 
+export function stripBpmfIvs(text) {
+  return String(text ?? "").replace(/[\u{E0100}-\u{E01EF}\uFE00-\uFE0F]/gu, "");
+}
+
 export function formatVerticalZhHtml(text) {
-  const trimmed = String(text ?? "").trim();
+  const hideZhuyin =
+    typeof document !== "undefined" && document.body?.dataset?.zhuyin === "off";
+  const raw = hideZhuyin ? stripBpmfIvs(text) : String(text ?? "");
+  const trimmed = raw.trim();
   return esc(trimmed).replace(/\d+/g, (m) =>
     m.length === 2 ? `<span class="zh-tcu">${m}</span>` : m
   );
@@ -30,7 +37,10 @@ export function renderStoryPanels(
     subtitleLit = false,
     activePanelIndex = -1,
     hideCountPill = false,
+    zhSpeechMode = "off",
+    hasZhAudio = null,
     onReplayCue = null,
+    onPlayZhAudio = null,
   } = {}
 ) {
   if (!containerEl) return;
@@ -83,6 +93,14 @@ export function renderStoryPanels(
                     ? `<button type="button" class="mq-btn mq-btn-secondary" style="padding:8px 16px;font-size:0.95rem;" data-replay-panel="${idx}">再聽</button>`
                     : ""
                 }
+                ${
+                  zhSpeechMode !== "off" &&
+                  panel.cue?.audio?.asset_id &&
+                  typeof hasZhAudio === "function" &&
+                  hasZhAudio(panel.cue.audio.asset_id)
+                    ? `<button type="button" class="mq-btn mq-btn-secondary" style="padding:8px 12px;font-size:0.9rem;" data-play-zh-panel="${idx}" data-testid="btn-play-zh-audio">🔊 聽中文</button>`
+                    : ""
+                }
               </div>
               ${
                 showZh
@@ -105,6 +123,16 @@ export function renderStoryPanels(
       const idx = Number(btn.dataset.replayPanel);
       if (Number.isInteger(idx) && panels[idx]) {
         onReplayCue?.(panels[idx].cue);
+      }
+    });
+  });
+
+  containerEl.querySelectorAll("[data-play-zh-panel]").forEach((btn) => {
+    btn.addEventListener("pointerup", () => {
+      const idx = Number(btn.dataset.playZhPanel);
+      const aid = panels[idx]?.cue?.audio?.asset_id;
+      if (aid) {
+        onPlayZhAudio?.(aid);
       }
     });
   });

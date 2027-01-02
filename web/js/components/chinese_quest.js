@@ -71,8 +71,11 @@ export function renderChineseQuest(
     visionReady = false,
     actionLiveState = null,
     showTouchFallback = false,
+    zhSpeechMode = "off",
+    hasZhAudio = null,
     onSubmitAnswer = null,
     onReplayCue = null,
+    onPlayZhAudio = null,
     onRequestTouchFallback = null,
   } = {}
 ) {
@@ -425,14 +428,23 @@ export function renderChineseQuest(
           <span class="mq-pill mq-zh-badge" data-testid="zh-mode-badge">${esc(badgeText)} · Lv${tier}</span>
           ${l2Banner}
         </div>
-        <button
-          type="button"
-          id="btn-zh-replay"
-          class="mq-btn mq-btn-blue"
-          data-testid="btn-zh-replay"
-        >
-          再聽一次 (Space)
-        </button>
+        <div class="mq-row" style="gap:8px;">
+          <button
+            type="button"
+            id="btn-zh-replay"
+            class="mq-btn mq-btn-blue"
+            data-testid="btn-zh-replay"
+          >
+            再聽一次 (Space)
+          </button>
+          ${
+            zhSpeechMode !== "off" &&
+            typeof hasZhAudio === "function" &&
+            hasZhAudio(`zh_story_${variant.variant_id}`)
+              ? `<button type="button" id="btn-zh-play-story" class="mq-btn mq-btn-secondary" data-testid="btn-play-zh-audio">🔊 聽中文</button>`
+              : ""
+          }
+        </div>
       </div>
 
       ${
@@ -451,6 +463,9 @@ export function renderChineseQuest(
   containerEl.querySelector("#btn-zh-replay")?.addEventListener("pointerup", () => {
     onReplayCue?.(promptCue);
   });
+  containerEl.querySelector("#btn-zh-play-story")?.addEventListener("pointerup", () => {
+    onPlayZhAudio?.(`zh_story_${variant.variant_id}`);
+  });
 
   if (isDisabled) return;
 
@@ -467,8 +482,11 @@ export function renderChineseQuest(
       visionReady,
       actionLiveState,
       showTouchFallback,
+      zhSpeechMode,
+      hasZhAudio,
       onSubmitAnswer,
       onReplayCue,
+      onPlayZhAudio,
       onRequestTouchFallback,
     });
 

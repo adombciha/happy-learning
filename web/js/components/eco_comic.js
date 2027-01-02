@@ -82,8 +82,11 @@ export function renderEcoComic(
     subtitleLit = false,
     closureMessage = null,
     inputsDisabled = false,
+    zhSpeechMode = "off",
+    hasZhAudio = null,
     onSelectOption = null,
     onReplayCue = null,
+    onPlayZhAudio = null,
   } = {}
 ) {
   if (!containerEl) return;
@@ -114,9 +117,19 @@ export function renderEcoComic(
     <section class="mq-card mq-lock-section" data-testid="eco-comic">
       <div class="mq-row" style="justify-content:space-between;">
         <span class="mq-pill" style="background:${esc(baseTheme.pillBg)};border-color:${esc(baseTheme.pillBorder)};" data-testid="eco-theme-badge">${esc(badgeText)}</span>
-        <button type="button" id="btn-eco-replay" class="mq-btn mq-btn-secondary" style="padding:8px 16px;font-size:0.95rem;">
-          再聽題目 (Space)
-        </button>
+        <div class="mq-row" style="gap:8px;">
+          <button type="button" id="btn-eco-replay" class="mq-btn mq-btn-secondary" style="padding:8px 16px;font-size:0.95rem;">
+            再聽題目 (Space)
+          </button>
+          ${
+            zhSpeechMode !== "off" &&
+            questionCue?.audio?.asset_id &&
+            typeof hasZhAudio === "function" &&
+            hasZhAudio(questionCue.audio.asset_id)
+              ? `<button type="button" id="btn-eco-zh" class="mq-btn mq-btn-secondary" style="padding:8px 12px;font-size:0.9rem;" data-testid="btn-play-zh-audio">🔊 聽中文</button>`
+              : ""
+          }
+        </div>
       </div>
 
       ${
@@ -162,6 +175,11 @@ export function renderEcoComic(
 
   containerEl.querySelector("#btn-eco-replay")?.addEventListener("pointerup", () => {
     onReplayCue?.(questionCue);
+  });
+  containerEl.querySelector("#btn-eco-zh")?.addEventListener("pointerup", () => {
+    if (questionCue?.audio?.asset_id) {
+      onPlayZhAudio?.(questionCue.audio.asset_id);
+    }
   });
 
   if (!isDisabled) {

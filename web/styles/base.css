@@ -189,6 +189,14 @@ body {
   font-family: var(--font-bpmf);
 }
 
+/* Parent toggle: hide vertical Bopomofo ruby font cleanly without repacking */
+body[data-zhuyin="off"] .zh-vertical,
+body[data-zhuyin="off"] .zh-inline-bpmf {
+  font-family: var(--font-ui);
+  letter-spacing: 0.04em;
+  line-height: 1.55;
+}
+
 /* Temporal audio-subtitle separation: dim during audio, lit on audio ended */
 .zh-subtitle-dim {
   opacity: 0.35;

@@ -106,6 +106,7 @@ class WorkspaceApp {
     this.bossPayoffIsVictory = false;
     this.flipAnimate = false;
     this.nudgeVisible = false;
+    this.zhSpeechMode = "off";
     this.questionReadyTs = performance.now();
     this.pendingResumeStageId = null;
     this.pendingOverwriteStage = null;
@@ -200,7 +201,18 @@ class WorkspaceApp {
     await this._loadProfilesOrPair();
   }
 
+  _applyDisplayPrefs(prefs = null) {
+    const showZhuyin = prefs?.show_zhuyin !== false;
+    if (document.body) {
+      document.body.dataset.zhuyin = showZhuyin ? "on" : "off";
+    }
+    const mode = prefs?.zh_speech_mode;
+    this.zhSpeechMode =
+      mode === "on_tap" || mode === "auto" || mode === "off" ? mode : "off";
+  }
+
   async _loadProfilesOrPair() {
+    this._applyDisplayPrefs({ show_zhuyin: true, zh_speech_mode: "off" });
     try {
       const data = await this.api.getProfiles();
       this.profiles = data.profiles || [];
@@ -368,6 +380,12 @@ class WorkspaceApp {
       this.worldManifest = resp.world_manifest || {};
       this.quota = resp.quota || {};
       this.checkpoint = resp.checkpoint || null;
+      this._applyDisplayPrefs(
+        resp.display_prefs || {
+          show_zhuyin: profile.show_zhuyin,
+          zh_speech_mode: profile.zh_speech_mode,
+        }
+      );
       this.activeChapter = null;
       this.pendingResumeStageId = null;
       this.pendingOverwriteStage = null;
@@ -770,12 +788,24 @@ class WorkspaceApp {
     }
   }
 
+  _collectStageZhAudioKeys(stage, variant = null) {
+    const keys = this._collectStageAudioAssetIds(stage, variant);
+    if (variant?.interaction_type === "chinese_quest_v1" && variant.variant_id) {
+      keys.push(`zh_story_${variant.variant_id}`);
+      keys.push(`zh_evidence_${variant.variant_id}`);
+    }
+    return keys;
+  }
+
   async _preloadVariantAudio(stage, variant) {
     const ids = this._collectStageAudioAssetIds(stage, variant);
+    const zhKeys =
+      this.zhSpeechMode !== "off" ? this._collectStageZhAudioKeys(stage, variant) : [];
     await this.media.preloadStageAudio(
       this.stageManifest?.pack_version,
       this.stageManifest?.audio_manifest,
-      ids
+      ids,
+      zhKeys
     );
   }
 
@@ -792,7 +822,9 @@ class WorkspaceApp {
       scaffoldLevel: this.currentVariant?.scaffold_level || "L0",
     });
 
-    this.media.playCue(cue?.audio?.asset_id, cue?.audio?.duration_ms || 1200, {
+    this.media.playCueWithOptionalZh(cue?.audio?.asset_id, cue?.audio?.duration_ms || 1200, {
+      zhKey: cue?.audio?.asset_id || null,
+      zhMode: this.zhSpeechMode,
       onAudioStart: () => {
         this.subtitleLit = false;
       },
@@ -836,10 +868,18 @@ class WorkspaceApp {
       this.currentVariant?.payload?.question_cue ||
       null;
 
-    this.media.playCue(
+    const primaryZhKey =
+      this.currentVariant?.interaction_type === "chinese_quest_v1" &&
+      this.currentVariant?.variant_id
+        ? `zh_story_${this.currentVariant.variant_id}`
+        : primaryCue?.audio?.asset_id || null;
+
+    this.media.playCueWithOptionalZh(
       primaryCue?.audio?.asset_id,
       primaryCue?.audio?.duration_ms || 1000,
       {
+        zhKey: primaryZhKey,
+        zhMode: this.zhSpeechMode,
         onAudioStart: () => {
           this.subtitleLit = false;
         },
@@ -1045,8 +1085,16 @@ class WorkspaceApp {
         this.currentVariant?.interaction_type === "chinese_quest_v1"
       ) {
         const cCue = this.currentVariant?.payload?.closure_cue;
+        const cZhKey =
+          this.currentVariant?.interaction_type === "chinese_quest_v1" &&
+          this.currentVariant?.variant_id
+            ? `zh_evidence_${this.currentVariant.variant_id}`
+            : cCue?.audio?.asset_id || null;
         if (cCue?.audio?.asset_id) {
-          this.media.playCue(cCue.audio.asset_id, cCue.audio.duration_ms || 1200);
+          this.media.playCueWithOptionalZh(cCue.audio.asset_id, cCue.audio.duration_ms || 1200, {
+            zhKey: cZhKey,
+            zhMode: this.zhSpeechMode,
+          });
         }
       }
 
@@ -1969,7 +2017,10 @@ class WorkspaceApp {
         dispatchBeat: beat,
         worldManifest: this.worldManifest || {},
         subtitleLit: this.subtitleLit,
+        zhSpeechMode: this.zhSpeechMode,
+        hasZhAudio: (k) => this.media.hasZhAudio(k),
         onReplayAudio: () => this._replayActiveCue(beat?.dispatch_cue),
+        onPlayZhAudio: (k) => this.media.playZhCue(k),
         onSkipOrContinue: () => this._enterQuestionPhase({ flip: false }),
       });
       return;
@@ -1986,7 +2037,10 @@ class WorkspaceApp {
           worldManifest: this.worldManifest || {},
           subtitleLit: true,
           stars: this.lastStars,
+          zhSpeechMode: this.zhSpeechMode,
+          hasZhAudio: (k) => this.media.hasZhAudio(k),
           onReplayAudio: () => this._replayActiveCue(beat?.victory_cue),
+          onPlayZhAudio: (k) => this.media.playZhCue(k),
           onSkipOrContinue: () => {
             this._clearEncounterTimers();
             this.media.releaseStageAudio();
@@ -2047,7 +2101,10 @@ class WorkspaceApp {
         worldManifest: this.worldManifest || {},
         subtitleLit: this.subtitleLit,
         hideCountPill: itype === "clock_face_v1" || itype === "fraction_v1",
+        zhSpeechMode: this.zhSpeechMode,
+        hasZhAudio: (k) => this.media.hasZhAudio(k),
         onReplayCue: (cue) => this._replayActiveCue(cue),
+        onPlayZhAudio: (k) => this.media.playZhCue(k),
       });
     }
 
@@ -2067,7 +2124,10 @@ class WorkspaceApp {
         subtitleLit: this.subtitleLit,
         closureMessage: this.closureMessage,
         inputsDisabled,
+        zhSpeechMode: this.zhSpeechMode,
+        hasZhAudio: (k) => this.media.hasZhAudio(k),
         onReplayCue: (cue) => this._replayActiveCue(cue),
+        onPlayZhAudio: (k) => this.media.playZhCue(k),
         onSelectOption: (optId, idx) => this._submitAnswer(null, optId, idx),
       });
     } else if (this.currentVariant?.interaction_type === "english_quest_v1") {
@@ -2080,7 +2140,10 @@ class WorkspaceApp {
         guidedAnswer: this.guidedAnswer,
         flipAnimate: this.flipAnimate,
         inputsDisabled,
+        zhSpeechMode: this.zhSpeechMode,
+        hasZhAudio: (k) => this.media.hasZhAudio(k),
         onReplayCue: (cue) => this._replayActiveCue(cue),
+        onPlayZhAudio: (k) => this.media.playZhCue(k),
         onSelectOption: (optId, idx) => this._submitAnswer(null, optId, idx),
       });
       this.flipAnimate = false;
@@ -2097,7 +2160,10 @@ class WorkspaceApp {
         visionReady: Boolean(this.health?.vision_ready),
         actionLiveState: this._actionLiveState,
         showTouchFallback: this._showActionTouchFallback,
+        zhSpeechMode: this.zhSpeechMode,
+        hasZhAudio: (k) => this.media.hasZhAudio(k),
         onReplayCue: (cue) => this._replayActiveCue(cue),
+        onPlayZhAudio: (k) => this.media.playZhCue(k),
         onRequestTouchFallback: () => {
           this._showActionTouchFallback = true;
           this._stopActionLoops();

@@ -2,6 +2,8 @@
  * Meow Quest V1 — Cat Tree HQ Captain Milo Mission Dispatch & Victory Payoff
  */
 
+import { formatVerticalZhHtml } from "./story_panels.js";
+
 function esc(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -26,7 +28,10 @@ export function renderMissionDispatch(
     worldManifest = {},
     subtitleLit = false,
     stars = 3,
+    zhSpeechMode = "off",
+    hasZhAudio = null,
     onReplayAudio = null,
+    onPlayZhAudio = null,
     onSkipOrContinue = null,
   } = {}
 ) {
@@ -69,7 +74,7 @@ export function renderMissionDispatch(
           style="font-size:1.85rem;min-height:140px;padding:10px 14px;background:#FFF6DF;border-radius:16px;border:2px solid var(--border-warm);"
           data-testid="dispatch-zh"
         >
-          ${esc(zhText)}
+          ${formatVerticalZhHtml(zhText)}
         </div>
         <figure class="mq-dispatch-portrait">
           <img
@@ -90,6 +95,14 @@ export function renderMissionDispatch(
         <button type="button" id="btn-dispatch-replay" class="mq-btn mq-btn-secondary">
           再聽一次 (Space)
         </button>
+        ${
+          zhSpeechMode !== "off" &&
+          cue?.audio?.asset_id &&
+          typeof hasZhAudio === "function" &&
+          hasZhAudio(cue.audio.asset_id)
+            ? `<button type="button" id="btn-dispatch-zh" class="mq-btn mq-btn-secondary" data-testid="btn-play-zh-audio">🔊 聽中文</button>`
+            : ""
+        }
         <button type="button" id="btn-dispatch-continue" class="mq-btn mq-btn-primary" data-testid="btn-dispatch-continue">
           ${mode === "victory" ? "領取救援裝備！" : "準備好出發！"}
         </button>
@@ -99,6 +112,11 @@ export function renderMissionDispatch(
 
   containerEl.querySelector("#btn-dispatch-replay")?.addEventListener("pointerup", () => {
     onReplayAudio?.();
+  });
+  containerEl.querySelector("#btn-dispatch-zh")?.addEventListener("pointerup", () => {
+    if (cue?.audio?.asset_id) {
+      onPlayZhAudio?.(cue.audio.asset_id);
+    }
   });
   containerEl.querySelector("#btn-dispatch-continue")?.addEventListener("pointerup", () => {
     onSkipOrContinue?.();

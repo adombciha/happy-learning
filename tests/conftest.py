@@ -546,11 +546,20 @@ def pair_device(client: TestClient, ua_family: str = "chromium") -> str:
     return str(pair_resp.json()["device_id"])
 
 
-def build_fast_v15_test_pack(packs_root: Path, version: str = "v1.5.0-test") -> Path:
-    """Build a verified V1.5.0 test pack in ~1s using ONE shared silent .m4a file."""
+def build_fast_v15_test_pack(
+    packs_root: Path,
+    version: str = "v1.5.0-test",
+    *,
+    include_zh_audio: bool = False,
+) -> Path:
+    """Build a verified test pack in ~1s using shared silent .m4a file(s)."""
     from datetime import UTC, datetime
 
-    from tools.build_audio_gemini import collect_audio_cues, synthesize_mock_silence_m4a
+    from tools.build_audio_gemini import (
+        collect_audio_cues,
+        collect_zh_audio_cues,
+        synthesize_mock_silence_m4a,
+    )
     from tools.compile_bpmf_font import compile_bpmf_font
     from tools.expand_and_validate import expand_and_validate_all
 
@@ -606,6 +615,27 @@ def build_fast_v15_test_pack(packs_root: Path, version: str = "v1.5.0-test") -> 
         font_meta["font_file"]: font_meta["font_sha256"],
     }
 
+    zh_audio_files: dict[str, Any] = {}
+    if include_zh_audio:
+        zh_dir = pack_dir / "audio" / "zh"
+        zh_dir.mkdir(parents=True, exist_ok=True)
+        zh_mock_rel = "audio/zh/shared_mock_zh.m4a"
+        zh_mock_path = pack_dir / zh_mock_rel
+        zh_dur_ms = synthesize_mock_silence_m4a("你好", zh_mock_path, is_zh=True)
+        zh_mock_sha = _sha256_bytes(zh_mock_path.read_bytes())
+        files_sha[zh_mock_rel] = zh_mock_sha
+        for zk, zc in collect_zh_audio_cues(expanded).items():
+            zh_audio_files[zk] = {
+                "file": zh_mock_rel,
+                "sha256": zh_mock_sha,
+                "duration_ms": zh_dur_ms,
+                "locale": "cmn-TW",
+                "text": zc["text"],
+                "voice": "mock-zh",
+                "speaker_id": zc["speaker_id"],
+                "human_verified": False,
+            }
+
     def _write_json(rel: str, obj: Any) -> None:
         raw = json.dumps(obj, ensure_ascii=False).encode("utf-8")
         dest = pack_dir / rel
@@ -620,10 +650,12 @@ def build_fast_v15_test_pack(packs_root: Path, version: str = "v1.5.0-test") -> 
         {
             "schema_version": "1.0",
             "mock_silence": True,
-            "generated_new": 1,
+            "generated_new": 1 + (1 if include_zh_audio else 0),
             "cached_reused": 0,
             "remaining_uncached": 0,
             "files": audio_files,
+            "zh_files": zh_audio_files,
+            "zh_audio_count": len(zh_audio_files),
         },
     )
     for slot_id, slot_obj in expanded["slots"].items():

@@ -45,8 +45,11 @@ export function renderEnglishQuest(
     guidedAnswer = null,
     flipAnimate = false,
     inputsDisabled = false,
+    zhSpeechMode = "off",
+    hasZhAudio = null,
     onSelectOption = null,
     onReplayCue = null,
+    onPlayZhAudio = null,
   } = {}
 ) {
   if (!containerEl) return;
@@ -116,14 +119,24 @@ export function renderEnglishQuest(
           <span class="mq-pill mq-eng-badge" data-testid="eng-mode-badge">${esc(badgeText)}</span>
           ${l2Banner}
         </div>
-        <button
-          type="button"
-          id="btn-eng-replay"
-          class="mq-btn mq-btn-blue"
-          data-testid="btn-eng-replay"
-        >
-          再聽一次 (Space)
-        </button>
+        <div class="mq-row" style="gap:8px;">
+          <button
+            type="button"
+            id="btn-eng-replay"
+            class="mq-btn mq-btn-blue"
+            data-testid="btn-eng-replay"
+          >
+            再聽一次 (Space)
+          </button>
+          ${
+            zhSpeechMode !== "off" &&
+            promptCue?.audio?.asset_id &&
+            typeof hasZhAudio === "function" &&
+            hasZhAudio(promptCue.audio.asset_id)
+              ? `<button type="button" id="btn-eng-zh" class="mq-btn mq-btn-secondary" data-testid="btn-play-zh-audio">🔊 聽中文</button>`
+              : ""
+          }
+        </div>
       </div>
 
       ${
@@ -196,6 +209,11 @@ export function renderEnglishQuest(
 
   containerEl.querySelector("#btn-eng-replay")?.addEventListener("pointerup", () => {
     onReplayCue?.(promptCue);
+  });
+  containerEl.querySelector("#btn-eng-zh")?.addEventListener("pointerup", () => {
+    if (promptCue?.audio?.asset_id) {
+      onPlayZhAudio?.(promptCue.audio.asset_id);
+    }
   });
 
   if (!isDisabled) {

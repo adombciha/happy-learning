@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.0] - 2027-01-02
+
+### Added
+
+- **Parent Dashboard Zhuyin Display Toggle (Global + Per-Child Override)**:
+  - Zero-repack client toggle via `body[data-zhuyin="off"]` CSS rules (`web/styles/base.css`) and `stripBpmfIvs()` in `web/js/components/story_panels.js` (also wired into `mission_dispatch.js`), switching `.zh-vertical` / `.zh-inline-bpmf` to clean non-ruby rounded typography and stripping `U+E0100..U+E01EF` variation selectors.
+  - Added global `show_zhuyin` toggle in `/parent/status` (`POST /api/v1/parent/settings`) plus per-child `inherit / on / off` override dropdowns inside each active profile card.
+- **AOT Taiwan Mandarin (`cmn-TW`) Speech Pipeline & Playback Toggle (Global + Per-Child Override)**:
+  - Extended `tools/build_audio_gemini.py` and `tools/build_pack.py` with `--with-zh-audio` and `--tts-zh-voice` (plus optional `"zh_tw"` section in `voice_map.json` — zero hard-coded voice names), `MAX_ZH_AUDIO_SEC = 20.0`, `ZH_ATEMPO = 0.92`, `strip_ivs_selectors()`, and `collect_zh_audio_cues()` covering all paired `LocalizedRichCue` items and `chinese_quest_v1` `zh_story_*` / `zh_evidence_*` tracks under `audio/zh/`.
+  - Preserved exact historical `compute_tts_cache_key()` format for default `en-US` / `atempo=0.85` so all existing English TTS cache files remain 100% cache hits.
+  - Extended `web/js/media_controller.js` (`_zhBuffers`, `hasZhAudio`, `playZhCue`, `playCueWithOptionalZh`) and added compact **「🔊 聽中文」** buttons (`data-testid="btn-play-zh-audio"`) across `mission_dispatch.js`, `story_panels.js`, `eco_comic.js`, `english_quest.js`, and `chinese_quest.js` supporting **`off` / `on_tap` / `auto`** modes globally and per child.
+  - Added `zh_audio_assets_count` health pill in `/parent/status`, unit tests `tests/unit/test_zhuyin_and_zh_audio.py`, and Playwright E2E suite `tests/e2e/test_zhuyin_and_zh_audio_playwright.py`.
+
 ## [1.7.0] - 2027-01-02
 
 ### Added

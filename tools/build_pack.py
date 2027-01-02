@@ -122,6 +122,8 @@ def build_content_pack(
     api_key_file: Path | None = None,
     tts_model: str | None = None,
     tts_voice: str | None = None,
+    tts_zh_voice: str | None = None,
+    include_zh_audio: bool = False,
     prompt_version: str | None = None,
     tts_api_version: str | None = None,
     tts_delay_sec: float | None = None,
@@ -161,6 +163,8 @@ def build_content_pack(
             api_key_file=api_key_file,
             model=tts_model,
             voice=tts_voice,
+            zh_voice=tts_zh_voice,
+            include_zh_audio=include_zh_audio,
             prompt_version=prompt_version,
             api_version=tts_api_version,
             delay_sec=tts_delay_sec,
@@ -245,6 +249,7 @@ def build_content_pack(
             "ivs_verified": manifest["ivs_verified"],
             "files_count": len(files_sha256),
             "audio_count": len(audio_manifest["files"]),
+            "zh_audio_count": len(audio_manifest.get("zh_files", {})),
         }
     except Exception:
         if staging_dir.exists():
@@ -286,6 +291,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--api-key-file", type=Path, default=None)
     parser.add_argument("--tts-model", type=str, default=None)
     parser.add_argument("--tts-voice", type=str, default=None)
+    parser.add_argument("--tts-zh-voice", type=str, default=None)
+    parser.add_argument("--with-zh-audio", action="store_true")
     parser.add_argument("--prompt-version", type=str, default=None)
     parser.add_argument("--tts-api-version", type=str, default=None)
     parser.add_argument("--tts-delay-sec", type=float, default=None)
@@ -317,6 +324,8 @@ def main(argv: list[str] | None = None) -> int:
         api_key_file=args.api_key_file,
         tts_model=args.tts_model,
         tts_voice=args.tts_voice,
+        tts_zh_voice=args.tts_zh_voice,
+        include_zh_audio=args.with_zh_audio,
         prompt_version=args.prompt_version,
         tts_api_version=args.tts_api_version,
         tts_delay_sec=args.tts_delay_sec,
