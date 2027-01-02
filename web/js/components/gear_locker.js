@@ -6,6 +6,7 @@
  *   - GEAR_LOCKER: 1 visit per turn, <= 60s visible countdown, auto-returns to STAGE_MAP on expiry.
  */
 
+import { worldAssetUrl } from "../asset_urls.js";
 import { renderPaperDollSvg } from "./paper_doll_svg.js";
 import { renderSecretBase } from "./secret_base.js";
 
@@ -149,9 +150,7 @@ export function renderGearLocker(
 
   const unlockedCount = Object.values(avatarParts).filter((p) => unlockedSet.has(p.part_id)).length;
   const totalCount = Object.values(avatarParts).length;
-  const shaSuffix = worldManifest.world_assets_sha8
-    ? `?v=${encodeURIComponent(worldManifest.world_assets_sha8)}`
-    : "";
+  const sha8 = worldManifest.world_assets_sha8 || "";
   const outfitsBySlot = new Map();
   for (const o of outfits || []) {
     if (o && Number.isInteger(o.slot_index)) {
@@ -270,9 +269,10 @@ export function renderGearLocker(
                   .map((charSpec) => {
                     const cid = charSpec.character_id;
                     const isSel = cid === currentPartnerId;
-                    const cUrl = `/world-assets/${String(
-                      charSpec.asset_path || `characters/${cid}.svg`
-                    ).replace(/^\/+/, "")}${shaSuffix}`;
+                    const cUrl = worldAssetUrl(
+                      charSpec.asset_path || `characters/${cid}.svg`,
+                      sha8
+                    );
                     return `
                     <button
                       type="button"
@@ -322,7 +322,7 @@ export function renderGearLocker(
                   const isUnlocked = unlockedSet.has(part.part_id);
                   const isEq = isUnlocked && equipped[part.layer] === part.part_id;
                   const isNew = isUnlocked && newSet.has(part.part_id);
-                  const imgUrl = `/world-assets/${String(part.asset_path).replace(/^\/+/, "")}${shaSuffix}`;
+                  const imgUrl = worldAssetUrl(part.asset_path, sha8);
                   const hintText = getUnlockHintText(part, rewardsCopy);
 
                   if (!isUnlocked) {

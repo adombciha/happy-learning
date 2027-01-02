@@ -40,10 +40,14 @@ export function renderLoginScanner(
     statusMessage = "對準貓耳小鏡子，準備刷臉登入！",
     visionEnabled = false,
     worldManifest = {},
+    isOffline = false,
+    offlineMode = null,
+    parentHref = "/parent",
     onStartScan = null,
     onConfirmProfile = null,
     onFallbackTap = null,
     onShowFallback = null,
+    onCreateStarterProfile = null,
   } = {}
 ) {
   if (!rootEl) return;
@@ -53,6 +57,41 @@ export function renderLoginScanner(
     p.status === "single_rest" ||
     p.status === "daily_locked" ||
     p.status === "active_other_device";
+
+  if (isOffline && profiles.length === 0 && subPhase !== "CONFIRM") {
+    rootEl.innerHTML = `
+      <section class="mq-login-wrap" data-testid="offline-empty-welcome" data-offline-mode="${esc(offlineMode || "full")}">
+        <div class="mq-card" style="text-align:center;max-width:600px;width:100%;">
+          <div class="mq-pill" style="margin-bottom:10px;">Cat Tree HQ 貓貓救援大冒險</div>
+          <h1 style="margin:6px 0 10px;">歡迎來到喵喵樹屋基地！</h1>
+          <p style="margin:0 0 20px;color:var(--ink-muted);font-weight:700;">
+            目前尚未建立救援隊員角色。您可以前往家長後台設定 PIN 並新增角色，或一鍵建立預設新手角色立即體驗！
+          </p>
+          <div class="mq-row" style="justify-content:center;">
+            <a
+              href="${esc(parentHref)}"
+              class="mq-btn mq-btn-blue"
+              data-testid="btn-welcome-parent"
+            >
+              前往家長後台建立角色
+            </a>
+            <button
+              type="button"
+              id="btn-create-starter-profile"
+              class="mq-btn mq-btn-primary"
+              data-testid="btn-create-starter-profile"
+            >
+              一鍵建立預設新手角色
+            </button>
+          </div>
+        </div>
+      </section>
+    `;
+    rootEl.querySelector("#btn-create-starter-profile")?.addEventListener("pointerup", () => {
+      onCreateStarterProfile?.();
+    });
+    return;
+  }
 
   if (subPhase === "CONFIRM" && matchedProfile) {
     rootEl.innerHTML = `

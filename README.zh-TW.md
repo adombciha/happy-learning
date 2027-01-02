@@ -2,7 +2,7 @@
 
 **語言：** [English](README.md) | 繁體中文
 
-> **專案狀態：** **V0.21.0 已實作完成（Q 版 10 層紙娃娃、每日 3 任務、驚喜禮盒、3 組最愛穿搭與我的秘密基地 ＋ V1.9.0 52 維 Blendshapes 見題表情 ＋ 注音開關 ＋ AOT `cmn-TW` 中文語音 ＋ 動態角色管理 ＋ 20 章 × 160 關）** —— 整合發佈的 pre-1.0 版本，包含 Milestone 1（10 層 Q 版紙娃娃、全新 `red_panda.svg` 與 7 隻許願動物夥伴 `pet_*.svg` ＋ 動物連帽帽 ＋ 38 件可愛獎勵配件、附 4 層靜默弱點瀑布之每日 3 任務、不重複驚喜禮盒、只增不減累積星星里程碑、裝備櫃 V2 分層標籤與粉彩未解鎖剪影、獨立不打斷語音之 Web Audio SFX 通道、家長 `sfx_enabled` 開關與僅家長可見之任務 `reason_code` 診斷）及 Milestone 2（3 格最愛穿搭預設列、共用單一 60 秒 ADHD 護欄計時之「我的秘密基地」5 格純點擊拍照場景、單調遞增 `reward_days_completed` 樹屋裝飾、關卡地圖迷你預覽與離線 Canvas PNG 紀念圖卡匯出）。建置與切換 `v0.21.0` 內容包請執行 `.venv/bin/python -m tools.build_pack --version v0.21.0 ...`（詳見下方說明）。先前版本 V1.9.0 加入僅家長可見之 52 維見題表情追蹤、V1.8.0 加入注音開關與 AOT `cmn-TW` 語音、V1.6.0–V1.7.0 加入 `chinese_quest_v1`（20 關）與動態多童角色管理。完整設計規格請見 [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md) 與 [docs/designs/rule_based_reasoning_puzzles.md](docs/designs/rule_based_reasoning_puzzles.md)，版本異動紀錄請見 [CHANGELOG.md](CHANGELOG.md)。
+> **專案狀態：** **V0.22.0 已實作完成（零伺服器純前端離線 Standalone PWA 與示範建置 ＋ V0.21.0 Q 版 10 層紙娃娃、每日 3 任務、驚喜禮盒、3 組最愛穿搭與我的秘密基地 ＋ V1.9.0 52 維 Blendshapes 見題表情 ＋ 注音開關 ＋ AOT `cmn-TW` 中文語音 ＋ 動態角色管理 ＋ 20 章 × 160 關）** —— 整合發佈的 pre-1.0 版本，新增可部署於根目錄 `/` 與子路徑 `/happy-learning/` 的純靜態 PWA 離線版（`--mode demo` 約 15–25 MB 精選展示版與 `--mode full` 完整 160 關版），由瀏覽器 IndexedDB（`meow_quest_offline_v1`）、純 JS 推理／遭遇戰／獎勵同構引擎、Service Worker 離線快取（`web/sw.js`）及強制隱私稽核閘門（`tools/build_offline.py`）驅動。先前 V0.21.0 包含 Milestone 1（10 層 Q 版紙娃娃、全新 `red_panda.svg` 與 7 隻許願動物夥伴 `pet_*.svg` ＋ 動物連帽帽 ＋ 38 件可愛獎勵配件、附 4 層靜默弱點瀑布之每日 3 任務、不重複驚喜禮盒、只增不減累積星星里程碑、裝備櫃 V2 分層標籤與粉彩未解鎖剪影、獨立不打斷語音之 Web Audio SFX 通道、家長 `sfx_enabled` 開關與僅家長可見之任務 `reason_code` 診斷）及 Milestone 2（3 格最愛穿搭預設列、共用單一 60 秒 ADHD 護欄計時之「我的秘密基地」5 格純點擊拍照場景、單調遞增 `reward_days_completed` 樹屋裝飾、關卡地圖迷你預覽與離線 Canvas PNG 紀念圖卡匯出）。建置伺服器內容包請執行 `.venv/bin/python -m tools.build_pack ...`，匯出純靜態離線版請執行 `.venv/bin/python -m tools.build_offline ...`（詳見下方說明）。先前版本 V1.9.0 加入僅家長可見之 52 維見題表情追蹤、V1.8.0 加入注音開關與 AOT `cmn-TW` 語音、V1.6.0–V1.7.0 加入 `chinese_quest_v1`（20 關）與動態多童角色管理。完整設計規格請見 [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md) 與 [docs/designs/rule_based_reasoning_puzzles.md](docs/designs/rule_based_reasoning_puzzles.md)，版本異動紀錄請見 [CHANGELOG.md](CHANGELOG.md)。
 
 這是一套由家長自建、運行於家庭區域網路的互動學習 RPG 軟體，專為台灣國小二年級、發展遲緩且專注力不足（ADHD）的異卵雙胞胎兄弟設計，並將設計與原始碼公開，希望能幫助其他面臨相似學習與教養情境的家長。
 
@@ -118,6 +118,17 @@
   - **觸控優先覆寫鏡頭**：過去 20 秒內有離散操作（`pointerup`／`keydown`）即判專注；低頭數手指（`THINKING_DOWN`）100% 不扣分。
   - **雙端非對稱呈現**：家長端 `/parent/status`（PIN 保護）以雙胞胎獨立分頁顯示題意判斷率 vs 計算速度、0–100 EMA 專注分數、狀態占比、憑證剩餘天數與一鍵刪除生物特徵；兒童端登入後隱藏鏡頭預覽、答題期間零即時數字與零負面警示，僅於過關點亮正向徽章並在確認離席 ≥22 秒（冷卻 105 秒）時由救援貓溫和喚回。
 
+### 零伺服器純前端離線 Standalone PWA 與展示模式（V0.22.0）
+
+- **相容子路徑之純靜態架構（`web/js/asset_urls.js`、`web/js/offline/`、`web/sw.js`）**：所有前端資源路徑（`worldAssetUrl()`、`packAssetUrl()`、`poolJsonUrl()`、`resolveAvatarUrl()`、`parentPageUrl()`、`childPageUrl()`）皆改依 `#mq-offline-config` 相對解析（預設 `./`，亦可自訂 `--base-path`），同一份靜態產物可無縫部署於根目錄 `/` 或子路徑（如 GitHub Pages `/happy-learning/`）。偵測到離線模式（`#mq-offline-config` 或 `?mode=offline`）時，`createApiClient()` 自動載入 `OfflineApiClient`，全程發出 **0** 個 `/api/v1/*` 網路請求，同時完整保留 FastAPI 伺服器模式。
+- **IndexedDB 持久化與純 JS 同構引擎**：本機資料持久化於瀏覽器 IndexedDB（`meow_quest_offline_v1`，共 11 個 Object Stores，`web/js/offline/storage_idb.js`），搭配純 JS 確定性引擎（`puzzle_engine.js`、`encounter_engine.js`、`reward_engine.js`、`quota_engine.js`、`pack_store.js`），完整支援全部 9 種題型、鷹架提示、每日 3 任務、驚喜禮盒、穿搭與我的秘密基地。
+- **離線無相機能力與家長工具**：
+  - `chinese_quest_v1` 的 `body_action` 題型於離線模式直接顯示純點擊動作選項卡，無需攝影機或 8 秒等待。
+  - 家長後台於離線模式改採 Hash 路由（`#/status`、`#/enroll`），使用 `<canvas>` 將頭像本機裁切為 512×512 去 EXIF 的 WebP `data:` URL，支援 JSON 備份匯出／還原（`mq_offline_backup_v1`）及透過 `Blob` 下載脫敏 JSON／CSV 報表；`tools/build_offline.py` 結尾強制執行隱私稽核閘門，絕不包含 `world_registry/local/`、`data/`、`models/`、`certs/`、`.env`、`backups/`、`build_cache/` 或 `font_audit.html`。
+- **`--mode demo` 與 `--mode full` 差異**：
+  - **展示體驗版（`--mode demo`）**：精選涵蓋全 4 大主題軌道與全 9 種互動題型的 15 關（約 15–25 MB），自動植入 `demo_hero` 與 `demo_rookie` 示範角色，顯示 Demo 橫幅與一鍵 **「重置體驗」** 按鈕，放寬換手／每日冷卻限制（`demoRelaxedQuota`），並預設家長 PIN 為 **`1234`**。
+  - **完整離線版（`--mode full`）**：打包完整 160 關／330 題庫池，空資料庫啟動顯示新手歡迎卡（`前往家長後台建立角色`／`一鍵建立預設新手角色`），首次進入家長後台引導設定自訂 PIN 碼並產出一次性復原碼（`XXXX-XXXX`，採 Web Crypto SHA-256 雜湊），維持標準護眼配額護欄，並於家長後台提供針對 iOS Safari 容量限制設計的章節／語系（`en-US`／`cmn-TW`）**「離線語音預先快取」** 選擇性下載介面。
+
 ---
 
 ## 第三部分：安裝、部署與驗證指南
@@ -148,13 +159,14 @@ happy-learning/
 │   ├── expand_and_validate.py
 │   ├── compile_bpmf_font.py
 │   ├── build_audio_gemini.py
-│   └── build_pack.py
+│   ├── build_pack.py
+│   └── build_offline.py         # 零伺服器靜態 PWA 匯出工具（--mode demo|full ＋隱私稽核閘門）
 ├── scripts/                     # 外部資產下載、LAN HTTPS 簽署、伺服器啟動與 Kiosk 腳本
 │   ├── fetch_assets.py
 │   ├── setup_local_https.sh
 │   ├── run_server.sh
 │   └── launch_kiosk_client.sh
-├── web/                         # 零編譯前端（index.html, parent.html, font_audit.html, js/components/secret_base.js 等）
+├── web/                         # 零編譯前端（index.html, parent.html, manifest.webmanifest, sw.js, js/asset_urls.js, js/offline/ 等）
 ├── tests/                       # 單元測試與 Playwright E2E 測試（M1 與 `vision` 標記）
 │   ├── conftest.py
 │   ├── unit/
@@ -165,7 +177,7 @@ happy-learning/
 └── CHANGELOG.md                 # Keep a Changelog 版本紀錄
 
 # Git 忽略之本機運行與建置目錄：
-# data/ (learning.db, biometrics.db, avatars/), backups/, certs/, content_packs/, build_cache/, models/, world_registry/local/
+# data/ (learning.db, biometrics.db, avatars/), backups/, certs/, content_packs/, build_cache/, models/, world_registry/local/, dist/
 ```
 
 ### 環境與 `.venv` 建置
@@ -250,6 +262,23 @@ happy-learning/
      .venv/bin/python -m tools.build_pack --rollback v1.5.0
      .venv/bin/python -m tools.build_pack --rollback v0.21.0
      ```
+
+### 建置與部署零伺服器離線 Standalone PWA（`tools.build_offline`）
+
+從已建置的內容包（`content_packs/v1.9.0/` 或更新版本）匯出純靜態、免 Python 後端的 PWA 離線版，可直接放上任何靜態網頁伺服器、本機預覽或 GitHub Pages 子路徑（`/happy-learning/`）：
+
+- **展示體驗版（精選 15 關涵蓋全 4 軌道與 9 種題型，約 15–25 MB，預設 PIN `1234`）：**
+  ```bash
+  .venv/bin/python -m tools.build_offline --pack-version v1.9.0 --mode demo --out dist/offline
+  ```
+- **完整離線版（完整 160 關／330 題庫池，首次自訂家長 PIN ＋ `XXXX-XXXX` 復原碼，支援章節／語系選擇性 PWA 語音快取）：**
+  ```bash
+  .venv/bin/python -m tools.build_offline --pack-version v1.9.0 --mode full --out dist/offline_full
+  ```
+- **子路徑部署與 `--base-path` 說明：**
+  `--base-path` 預設為 `.`，產出 `./...` 相對路徑，無論部署於網站根目錄 `/` 或子路徑 `/happy-learning/` 皆可直接運作；若需明確寫入絕對子路徑前綴，可傳入 `--base-path /happy-learning`。
+- **內建強制隱私稽核閘門：**
+  `tools.build_offline` 嚴格以唯讀方式讀取 `content_packs/` 與公開 `world_registry/`，自動略過 `font_audit.html`，並在輸出結束前掃描 `--out` 目錄，若偵測到任何私人路徑或檔案（`world_registry/local/`、`data/`、`models/`、`certs/`、`.env`、`backups/`、`build_cache/`、`biometrics`）或本機覆寫資料，立即以非零狀態碼中止建置。
 
 ### 資料庫初始化與管理 CLI（`app.cli`）
 
@@ -349,6 +378,10 @@ pytest tests/unit --cov=app --cov=tools --cov-fail-under=80
 # M1 Playwright E2E 測試（Chromium 與 WebKit，VISION_ENABLED=false；含可愛獎勵與秘密基地測試）
 pytest tests/e2e -m "not vision"
 pytest tests/e2e/test_cute_rewards_playwright.py tests/e2e/test_secret_base_playwright.py -v
+
+# 零伺服器離線版單元測試與子路徑 Playwright E2E 測試（無 FastAPI 伺服器）
+.venv/bin/pytest tests/unit/test_offline_asset_urls.py tests/unit/test_offline_storage_and_quota.py tests/unit/test_offline_parity.py tests/unit/test_offline_api_client.py tests/unit/test_build_offline.py -v
+.venv/bin/pytest tests/e2e/test_offline_standalone_playwright.py -v
 
 # 完整 Playwright E2E 測試（M1 + M2 模擬相機與專注力流程）
 pytest tests/e2e

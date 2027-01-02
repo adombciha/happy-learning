@@ -14,6 +14,8 @@
  *  10. pet_companion (bounded foreground box beside the doll's feet: x=306, y=312, w=188, h=188)
  */
 
+import { worldAssetUrl } from "../asset_urls.js";
+
 export const PAPER_DOLL_LAYERS = Object.freeze([
   "scene_bg",
   "vehicle_frame",
@@ -33,14 +35,6 @@ function esc(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
-}
-
-function worldAssetUrl(assetPath, worldSha8) {
-  if (!assetPath) return "";
-  const clean = String(assetPath).replace(/^\/+/, "");
-  const suffix = worldSha8 ? `?v=${encodeURIComponent(worldSha8)}` : "";
-  if (clean.startsWith("world-assets/")) return `/${clean}${suffix}`;
-  return `/world-assets/${clean}${suffix}`;
 }
 
 const PARTNER_FUR_PALETTES = Object.freeze({

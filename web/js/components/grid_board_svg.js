@@ -9,6 +9,8 @@
  *   - 3-stage causal conflict highlights (row, col, 2x2 box, cell, rule badge)
  */
 
+import { worldAssetUrl } from "../asset_urls.js";
+
 function esc(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -19,7 +21,7 @@ function esc(str) {
 
 function itemUrl(symbol, sha8) {
   const clean = encodeURIComponent(String(symbol || "star"));
-  return `/world-assets/items/${clean}.svg${sha8 ? `?v=${encodeURIComponent(sha8)}` : ""}`;
+  return worldAssetUrl(`items/${clean}.svg`, sha8);
 }
 
 export const SYMBOL_ZH = Object.freeze({

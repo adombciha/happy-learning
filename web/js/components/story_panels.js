@@ -2,6 +2,8 @@
  * Meow Quest V1 — Story Panels (2-3 Rescue Cat Panels + Dim -> Lit Vertical Bopomofo)
  */
 
+import { worldAssetUrl } from "../asset_urls.js";
+
 function esc(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -11,8 +13,7 @@ function esc(str) {
 }
 
 function worldImg(path, sha8) {
-  const clean = String(path || "").replace(/^\/+/, "");
-  return `/world-assets/${clean}${sha8 ? `?v=${encodeURIComponent(sha8)}` : ""}`;
+  return worldAssetUrl(path, sha8);
 }
 
 export function stripBpmfIvs(text) {

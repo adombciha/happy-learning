@@ -12,7 +12,13 @@
  *   - beforeunload guard during ENCOUNTER
  */
 
-import { ApiClient, ApiError } from "./api_client.js";
+import { ApiClient, ApiError, createApiClient } from "./api_client.js";
+import {
+  getOfflineConfig,
+  isOfflineMode,
+  parentPageUrl,
+  worldAssetUrl,
+} from "./asset_urls.js";
 import { MediaController } from "./media_controller.js";
 import {
   CLOSURE_DEMO_MS,
@@ -210,6 +216,19 @@ class WorkspaceApp {
   }
 
   async init() {
+    this.api = await createApiClient();
+    if (this.puzzleController) {
+      this.puzzleController.api = this.api;
+    }
+
+    if (isOfflineMode() && window.isSecureContext && "serviceWorker" in navigator) {
+      try {
+        await navigator.serviceWorker.register("./sw.js", { scope: "./" });
+      } catch (_) {
+        // Service worker registration is best-effort
+      }
+    }
+
     const videoEl = document.getElementById("vision-capture-video");
     const canvasEl = document.getElementById("vision-capture-canvas");
     this.media.attachElements(videoEl, canvasEl);
@@ -240,7 +259,7 @@ class WorkspaceApp {
     try {
       const data = await this.api.getProfiles();
       this.profiles = data.profiles || [];
-      const visionActive = Boolean(this.health?.vision_ready);
+      const visionActive = !isOfflineMode() && Boolean(this.health?.vision_ready);
       this.sm.setPhase(
         TOP_PHASES.LOGIN,
         visionActive ? SUB_PHASES.SCAN : SUB_PHASES.FALLBACK_TAP
@@ -251,7 +270,7 @@ class WorkspaceApp {
       this._matchedProfile = null;
       this.render();
     } catch (err) {
-      if (err instanceof ApiError && (err.status === 401 || err.status === 403)) {
+      if (!isOfflineMode() && err instanceof ApiError && (err.status === 401 || err.status === 403)) {
         this._renderDevicePairPrompt();
         return;
       }
@@ -318,9 +337,74 @@ class WorkspaceApp {
     this.rootEl.querySelector("#btn-submit-pair")?.addEventListener("pointerup", submitPair);
   }
 
+  async _handleCreateStarterProfile() {
+    if (typeof this.api?.createStarterProfile !== "function") return;
+    try {
+      await this.api.createStarterProfile();
+      await this._loadProfilesOrPair();
+    } catch (err) {
+      this._loginStatusMsg = err?.detail || "建立預設角色失敗";
+      this.render();
+    }
+  }
+
+  async _handleResetDemo() {
+    if (typeof this.api?.resetDemo !== "function") return;
+    try {
+      this._stopSessionLoops();
+      this.media.releaseStageAudio();
+      await this.api.resetDemo();
+      this.sessionId = null;
+      this.activeProfile = null;
+      this.activeChapter = null;
+      this.checkpoint = null;
+      this.currentStage = null;
+      this.currentVariant = null;
+      this.giftUnboxModal = null;
+      await this._loadProfilesOrPair();
+    } catch (err) {
+      this._loginStatusMsg = err?.detail || "重置體驗失敗";
+      this.render();
+    }
+  }
+
+  _renderOfflineBannerHtml(offCfg, { includeCompactLink = true } = {}) {
+    if (!offCfg) return "";
+    if (offCfg.showDemoBanner) {
+      return `
+        <div
+          class="mq-card mq-row"
+          style="justify-content:space-between;padding:12px 18px;background:#FFF3CF;border-color:#C9981B;"
+          data-testid="demo-banner"
+        >
+          <div class="mq-row" style="gap:10px;">
+            <span class="mq-pill" style="background:#FFFFFF;">示範體驗模式</span>
+            <span style="font-weight:800;">免伺服器離線版・資料僅存於本機瀏覽器</span>
+          </div>
+          <div class="mq-row" style="gap:16px;">
+            <button type="button" id="btn-reset-demo" class="mq-btn mq-btn-secondary" data-testid="btn-reset-demo">
+              重置體驗
+            </button>
+            <a href="${esc(parentPageUrl())}" class="mq-btn mq-btn-blue" data-testid="btn-open-parent">
+              家長後台
+            </a>
+          </div>
+        </div>
+      `;
+    }
+    if (!includeCompactLink) return "";
+    return `
+      <div class="mq-row" style="justify-content:flex-end;" data-testid="offline-full-topbar">
+        <a href="${esc(parentPageUrl())}" class="mq-btn mq-btn-secondary" data-testid="btn-open-parent">
+          家長後台
+        </a>
+      </div>
+    `;
+  }
+
   // ---- Login Flows ----
   async _handleStartFaceScan() {
-    const visionActive = Boolean(this.health?.vision_ready);
+    const visionActive = !isOfflineMode() && Boolean(this.health?.vision_ready);
     await this.media.initMedia({ useCamera: visionActive });
     if (!visionActive || !this.media.mediaStream) {
       this.sm.setPhase(TOP_PHASES.LOGIN, SUB_PHASES.FALLBACK_TAP);
@@ -1592,17 +1676,33 @@ class WorkspaceApp {
     this.rootEl.dataset.phase = this.sm.topPhase;
     this.rootEl.dataset.subPhase = this.sm.subPhase || "";
 
+    const offCfg = getOfflineConfig();
     if (this.sm.topPhase === TOP_PHASES.LOGIN) {
-      renderLoginScanner(this.rootEl, {
+      let loginSlot = this.rootEl;
+      if (offCfg) {
+        const bannerHtml = this._renderOfflineBannerHtml(offCfg, {
+          includeCompactLink: this.profiles.length > 0,
+        });
+        this.rootEl.innerHTML = `${bannerHtml}<div id="login-scanner-slot"></div>`;
+        this.rootEl.querySelector("#btn-reset-demo")?.addEventListener("pointerup", () => {
+          this._handleResetDemo();
+        });
+        loginSlot = this.rootEl.querySelector("#login-scanner-slot");
+      }
+      renderLoginScanner(loginSlot, {
         subPhase: this.sm.subPhase,
         profiles: this.profiles,
         matchedProfile: this._matchedProfile,
         statusMessage: this._loginStatusMsg,
-        visionEnabled: Boolean(this.health?.vision_ready),
+        visionEnabled: !offCfg && Boolean(this.health?.vision_ready),
         worldManifest: this.worldManifest,
+        isOffline: Boolean(offCfg),
+        offlineMode: offCfg?.mode || null,
+        parentHref: parentPageUrl(),
         onStartScan: () => this._handleStartFaceScan(),
         onConfirmProfile: (p) => this._startProfileSession(p, "face_scan"),
         onFallbackTap: (p) => this._startProfileSession(p, "fallback_tap"),
+        onCreateStarterProfile: () => this._handleCreateStarterProfile(),
         onShowFallback: () => {
           this._scanAbort = true;
           this.sm.setPhase(TOP_PHASES.LOGIN, SUB_PHASES.FALLBACK_TAP);
@@ -1631,8 +1731,17 @@ class WorkspaceApp {
 
     const turnMins = Math.max(0, Math.ceil((this.quota?.turn_remaining_sec || 0) / 60));
     const dailyMins = Math.max(0, Math.ceil((this.quota?.active_remaining_sec || 0) / 60));
+    const stageMapBannerHtml =
+      offCfg && this.sm.topPhase === TOP_PHASES.STAGE_MAP && offCfg.showDemoBanner
+        ? this._renderOfflineBannerHtml(offCfg, { includeCompactLink: false })
+        : "";
+    const compactParentBtnHtml =
+      offCfg && this.sm.topPhase === TOP_PHASES.STAGE_MAP && !offCfg.showDemoBanner
+        ? `<a href="${esc(parentPageUrl())}" class="mq-btn mq-btn-secondary" data-testid="btn-open-parent">家長後台</a>`
+        : "";
 
     this.rootEl.innerHTML = `
+      ${stageMapBannerHtml}
       <header class="mq-topbar">
         <div class="mq-topbar-left">
           <div class="mq-topbar-avatar" id="topbar-mini-doll"></div>
@@ -1646,6 +1755,7 @@ class WorkspaceApp {
           </div>
         </div>
         <div class="mq-topbar-actions">
+          ${compactParentBtnHtml}
           ${
             this.sm.topPhase === TOP_PHASES.ENCOUNTER
               ? `<button type="button" id="btn-back-map" class="mq-btn mq-btn-secondary">回地圖</button>`
@@ -1657,6 +1767,10 @@ class WorkspaceApp {
       <div id="nudge-bubble-slot"></div>
       <main id="workspace-main" style="display:flex;flex-direction:column;gap:16px;"></main>
     `;
+
+    this.rootEl.querySelector("#btn-reset-demo")?.addEventListener("pointerup", () => {
+      this._handleResetDemo();
+    });
 
     renderPaperDollSvg(this.rootEl.querySelector("#topbar-mini-doll"), {
       profile: this.activeProfile || {},
@@ -1901,11 +2015,8 @@ class WorkspaceApp {
       `;
     } else if (modal.claimedPartId) {
       const part = this.worldManifest?.avatar_parts?.[modal.claimedPartId] || null;
-      const shaSuffix = this.worldManifest?.world_assets_sha8
-        ? `?v=${encodeURIComponent(this.worldManifest.world_assets_sha8)}`
-        : "";
       const imgUrl = part?.asset_path
-        ? `/world-assets/${String(part.asset_path).replace(/^\/+/, "")}${shaSuffix}`
+        ? worldAssetUrl(part.asset_path, this.worldManifest?.world_assets_sha8 || "")
         : "";
       const partName = part?.name_zh || modal.claimedPartId;
       bodyHtml = `
@@ -2765,7 +2876,7 @@ class WorkspaceApp {
         guidedAnswer: this.guidedAnswer,
         flipAnimate: this.flipAnimate,
         inputsDisabled,
-        visionReady: Boolean(this.health?.vision_ready),
+        visionReady: !isOfflineMode() && Boolean(this.health?.vision_ready),
         actionLiveState: this._actionLiveState,
         showTouchFallback: this._showActionTouchFallback,
         zhSpeechMode: this.zhSpeechMode,

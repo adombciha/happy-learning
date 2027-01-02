@@ -6,6 +6,7 @@
  * and zero-network same-origin <canvas> PNG export.
  */
 
+import { worldAssetUrl } from "../asset_urls.js";
 import { renderPaperDollSvg } from "./paper_doll_svg.js";
 
 export const SECRET_BASE_ALLOWED_LAYERS = Object.freeze([
@@ -28,14 +29,6 @@ function esc(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
-}
-
-function worldAssetUrl(assetPath, worldSha8) {
-  if (!assetPath) return "";
-  const clean = String(assetPath).replace(/^\/+/, "");
-  const suffix = worldSha8 ? `?v=${encodeURIComponent(worldSha8)}` : "";
-  if (clean.startsWith("world-assets/")) return `/${clean}${suffix}`;
-  return `/world-assets/${clean}${suffix}`;
 }
 
 function buildDefaultMeadowSvg() {
@@ -695,7 +688,7 @@ export function renderSecretBase(
                     data-locked="true"
                   >
                     <div class="mq-part-thumb mq-thumb-${esc(part.layer)}">
-                      <img class="mq-part-silhouette" src="${esc(`/world-assets/${String(part.asset_path).replace(/^\/+/, "")}${shaSuffix}`)}" alt="${esc(part.name_zh)}" width="72" height="72" loading="lazy" />
+                      <img class="mq-part-silhouette" src="${esc(worldAssetUrl(part.asset_path, sha8))}" alt="${esc(part.name_zh)}" width="72" height="72" loading="lazy" />
                     </div>
                     <span style="font-size:0.95rem;font-weight:800;">${esc(part.name_zh)}</span>
                     <span style="font-size:0.95rem;color:var(--ink-muted);">未解鎖</span>

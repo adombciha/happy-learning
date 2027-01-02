@@ -2,6 +2,7 @@
  * Meow Quest V1.1 — Ethics & Life Micro-Comic (micro_comic_v1: S4, S9, S14, S19)
  */
 
+import { worldAssetUrl } from "../asset_urls.js";
 import { formatVerticalZhHtml } from "./story_panels.js";
 
 function esc(str) {
@@ -13,8 +14,7 @@ function esc(str) {
 }
 
 function worldImg(path, sha8) {
-  const clean = String(path || "").replace(/^\/+/, "");
-  return `/world-assets/${clean}${sha8 ? `?v=${encodeURIComponent(sha8)}` : ""}`;
+  return worldAssetUrl(path, sha8);
 }
 
 const PARTNER_THEMES = {

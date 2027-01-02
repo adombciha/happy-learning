@@ -7,6 +7,7 @@
  *   - sentence_scene: listen to 4-6 word rescue sentence and pick matching picture card.
  */
 
+import { worldAssetUrl } from "../asset_urls.js";
 import { formatVerticalZhHtml } from "./story_panels.js";
 
 function esc(str) {
@@ -18,8 +19,7 @@ function esc(str) {
 }
 
 function worldImg(path, sha8) {
-  const clean = String(path || "").replace(/^\/+/, "");
-  return `/world-assets/${clean}${sha8 ? `?v=${encodeURIComponent(sha8)}` : ""}`;
+  return worldAssetUrl(path, sha8);
 }
 
 function maskFirstLetter(word) {

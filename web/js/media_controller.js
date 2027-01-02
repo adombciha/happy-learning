@@ -9,6 +9,7 @@
  */
 
 import { MAX_BINARY_BYTES } from "./api_client.js";
+import { packAssetUrl, worldAssetUrl } from "./asset_urls.js";
 
 export class MediaController {
   constructor({ onHealthIssue = null } = {}) {
@@ -214,10 +215,7 @@ export class MediaController {
         typeof entry === "string"
           ? entry
           : entry?.file || entry?.rel_path || entry?.path || `${key}.m4a`;
-      const cleanRel = String(relPath).replace(/^\/+/, "");
-      const url = cleanRel.startsWith("assets/")
-        ? `/${cleanRel}`
-        : `/assets/${encodeURIComponent(packVersion)}/${cleanRel}`;
+      const url = packAssetUrl(packVersion, relPath);
       try {
         const resp = await fetch(url, {
           credentials: "same-origin",
@@ -440,8 +438,7 @@ export class MediaController {
     await this._ensureAudioContext();
     if (!this.audioCtx) return;
 
-    const sha8 = worldManifest?.world_assets_sha8;
-    const suffix = sha8 ? `?v=${encodeURIComponent(sha8)}` : "";
+    const sha8 = worldManifest?.world_assets_sha8 || "";
     try {
       this._sfxPreloadAbort?.abort();
     } catch (_) {}
@@ -462,10 +459,7 @@ export class MediaController {
 
         if (this._sfxBuffers.has(sfxId)) return;
 
-        const cleanRel = String(assetPath).replace(/^\/+/, "");
-        const url = cleanRel.startsWith("world-assets/")
-          ? `/${cleanRel}${suffix}`
-          : `/world-assets/${cleanRel}${suffix}`;
+        const url = worldAssetUrl(assetPath, sha8);
         try {
           const resp = await fetch(url, {
             credentials: "same-origin",

@@ -2,7 +2,7 @@
 
 **Language:** English | [繁體中文](README.zh-TW.md)
 
-> **Project Status:** **V0.21.0 Implemented (Cute 10-Layer Paper Doll, Daily 3 Missions, Surprise Gift Box, 3 Favorite Outfits & My Secret Base + V1.9.0 Blendshapes Expression + Zhuyin Toggle + AOT `cmn-TW` Audio + Dynamic Profiles + 20 Chapters / 160 Stages)** — Unified pre-1.0 release delivering Milestone 1 (10-layer Q-version chibi paper-doll rig, `red_panda.svg` & 7 wish-list animal companions + matching hoods + 38 new cute reward items, Daily 3 Missions with silent 4-tier weak-spot helper requests, non-duplicate surprise gift box, cumulative star milestones, Gear Locker V2 layer filter tabs & pastel locked silhouettes, independent non-interrupting Web Audio SFX, and parent `sfx_enabled` + `reason_code` diagnostics) and Milestone 2 (3-slot Favorite Outfits bar, My Secret Base 5-slot pure-tap photo scene sharing the single 60s locker limit, monotonic `reward_days_completed` decorations, Stage Map mini preview, and offline Canvas PNG photo card export). Build and activate the `v0.21.0` pack via `.venv/bin/python -m tools.build_pack --version v0.21.0 ...` (see below). Previous V1.9.0 adds parent-only 52-d Blendshapes expression tracking, V1.8.0 adds Zhuyin toggles & AOT `cmn-TW` audio, and V1.6.0–V1.7.0 add `chinese_quest_v1` (20 stages) and dynamic multi-child profiles. See [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md), [docs/designs/rule_based_reasoning_puzzles.md](docs/designs/rule_based_reasoning_puzzles.md), and [CHANGELOG.md](CHANGELOG.md).
+> **Project Status:** **V0.22.0 Implemented (Zero-Server Offline Standalone PWA & Demo Build + V0.21.0 Cute 10-Layer Paper Doll, Daily 3 Missions, Surprise Gift Box, 3 Favorite Outfits & My Secret Base + V1.9.0 Blendshapes Expression + Zhuyin Toggle + AOT `cmn-TW` Audio + Dynamic Profiles + 20 Chapters / 160 Stages)** — Unified pre-1.0 release adding zero-server subpath-safe static PWA offline builds (`--mode demo` ~15–25 MB showcase and `--mode full` 160-stage bundle) backed by IndexedDB (`meow_quest_offline_v1`), pure-JS reasoning/encounter/reward parity engines, service-worker caching (`web/sw.js`), and a hard privacy audit gate (`tools/build_offline.py`). Previous V0.21.0 delivers Milestone 1 (10-layer Q-version chibi paper-doll rig, `red_panda.svg` & 7 wish-list animal companions + matching hoods + 38 new cute reward items, Daily 3 Missions with silent 4-tier weak-spot helper requests, non-duplicate surprise gift box, cumulative star milestones, Gear Locker V2 layer filter tabs & pastel locked silhouettes, independent non-interrupting Web Audio SFX, and parent `sfx_enabled` + `reason_code` diagnostics) and Milestone 2 (3-slot Favorite Outfits bar, My Secret Base 5-slot pure-tap photo scene sharing the single 60s locker limit, monotonic `reward_days_completed` decorations, Stage Map mini preview, and offline Canvas PNG photo card export). Build and activate the pack via `.venv/bin/python -m tools.build_pack --version v1.9.0 ...` or export a static offline bundle via `.venv/bin/python -m tools.build_offline ...` (see below). Previous V1.9.0 adds parent-only 52-d Blendshapes expression tracking, V1.8.0 adds Zhuyin toggles & AOT `cmn-TW` audio, and V1.6.0–V1.7.0 add `chinese_quest_v1` (20 stages) and dynamic multi-child profiles. See [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md), [docs/designs/rule_based_reasoning_puzzles.md](docs/designs/rule_based_reasoning_puzzles.md), and [CHANGELOG.md](CHANGELOG.md).
 
 A self-hosted, local-network learning RPG built by a parent for fraternal twin brothers in Taiwan Grade 2 who have developmental delay and ADHD—and shared openly for other parents facing similar daily study challenges.
 
@@ -118,6 +118,17 @@ Standard workbooks and mainstream kids' learning apps rarely fit children who ha
   - **Touch Overrides Camera**: Discrete `pointerup`/`keydown` interaction within 20s always counts as engaged; downward head pitch (`THINKING_DOWN`, e.g., finger counting) is never penalized.
   - **Asymmetric Output**: Parents see separate per-twin tabs on PIN-protected `/parent/status` (word-problem comprehension rate vs calculation speed/accuracy, 0–100 EMA attention score, state breakdown, cert expiry alerts, 1-click biometric wipe); children never see camera previews or live numeric meters during math—only positive stage-clear badges and a calm story nudge after ≥22s confirmed absence (105s cooldown).
 
+### Zero-Server Offline Standalone PWA & Demo Mode (V0.22.0)
+
+- **Subpath-Safe Static Architecture (`web/js/asset_urls.js`, `web/js/offline/`, `web/sw.js`)**: All client asset paths (`worldAssetUrl()`, `packAssetUrl()`, `poolJsonUrl()`, `resolveAvatarUrl()`, `parentPageUrl()`, `childPageUrl()`) resolve relative to `#mq-offline-config` (`./` by default, or any custom `--base-path`) so the identical static bundle runs cleanly at root `/` or under subpaths such as GitHub Pages `/happy-learning/`. When offline mode is active (`#mq-offline-config` or `?mode=offline`), `createApiClient()` instantiates `OfflineApiClient`, emitting **zero** `/api/v1/*` network requests while preserving FastAPI Server mode unchanged.
+- **IndexedDB Persistence & Pure-JS Parity Engines**: Browser state persists locally across 11 object stores in IndexedDB (`meow_quest_offline_v1` via `web/js/offline/storage_idb.js`), paired with deterministic pure-JS engines (`puzzle_engine.js`, `encounter_engine.js`, `reward_engine.js`, `quota_engine.js`, `pack_store.js`) covering all 9 interaction types, scaffold escalation, Daily 3 Missions, surprise gift boxes, outfits, and My Secret Base.
+- **Offline Camera-Free Capabilities & Parent Tools**:
+  - `chinese_quest_v1` `body_action` stages render pure-tap action option cards directly without requiring a camera.
+  - Parent dashboard uses hash routing (`#/status`, `#/enroll`), crops uploaded avatars locally to 512×512 EXIF-stripped WebP `<canvas>` data URLs, supports JSON backup export/restore (`mq_offline_backup_v1`) and redacted JSON/CSV report downloads via `Blob`, and includes a hard privacy audit gate in `tools/build_offline.py` ensuring `world_registry/local/`, `data/`, `models/`, `certs/`, `.env`, `backups/`, `build_cache/`, and `font_audit.html` are never bundled.
+- **`--mode demo` vs. `--mode full`**:
+  - **Demo Mode (`--mode demo`)**: Trims the pack to 15 curated stages spanning all 4 tracks and all 9 interaction types (~15–25 MB total), auto-seeds `demo_hero` and `demo_rookie` profiles from `demo_seed.json`, shows the Demo banner with a 1-click **`重置體驗`** reset button, relaxes turn/daily lockout cooldowns (`demoRelaxedQuota`), and uses default parent PIN **`1234`**.
+  - **Full Mode (`--mode full`)**: Ships the complete 160-stage / 330-pool curriculum, shows an empty-DB starter welcome card (`前往家長後台建立角色` / `一鍵建立預設新手角色`), enforces a first-run custom parent PIN setup with a one-time recovery code (`XXXX-XXXX`, hashed via Web Crypto SHA-256), enforces standard quota lockouts, and provides a selective chapter/locale (`en-US` / `cmn-TW`) PWA precache UI (`離線語音預先快取`) tailored for iOS Safari storage limits.
+
 ---
 
 ## Part 3: Setup, Deployment & Verification
@@ -148,13 +159,14 @@ happy-learning/
 │   ├── expand_and_validate.py
 │   ├── compile_bpmf_font.py
 │   ├── build_audio_gemini.py
-│   └── build_pack.py
+│   ├── build_pack.py
+│   └── build_offline.py         # Zero-server static PWA exporter (--mode demo|full + privacy gate)
 ├── scripts/                     # Asset fetcher, LAN TLS setup, server launcher & kiosk launcher
 │   ├── fetch_assets.py
 │   ├── setup_local_https.sh
 │   ├── run_server.sh
 │   └── launch_kiosk_client.sh
-├── web/                         # Zero-build frontend (index.html, parent.html, font_audit.html, js/components/secret_base.js, etc.)
+├── web/                         # Zero-build frontend (index.html, parent.html, manifest.webmanifest, sw.js, js/asset_urls.js, js/offline/, etc.)
 ├── tests/                       # Unit & Playwright E2E tests (M1 vs `vision` marker)
 │   ├── conftest.py
 │   ├── unit/
@@ -165,7 +177,7 @@ happy-learning/
 └── CHANGELOG.md                 # Keep a Changelog release history
 
 # Git-ignored runtime & build directories (created locally):
-# data/ (learning.db, biometrics.db, avatars/), backups/, certs/, content_packs/, build_cache/, models/, world_registry/local/
+# data/ (learning.db, biometrics.db, avatars/), backups/, certs/, content_packs/, build_cache/, models/, world_registry/local/, dist/
 ```
 
 ### Environment & `.venv` Setup
@@ -250,6 +262,23 @@ happy-learning/
      .venv/bin/python -m tools.build_pack --rollback v1.5.0
      .venv/bin/python -m tools.build_pack --rollback v0.21.0
      ```
+
+### Building & Deploying the Zero-Server Offline Standalone PWA (`tools.build_offline`)
+
+Export a static zero-server bundle from a built content pack (`content_packs/v1.9.0/` or newer) for hosting on any static file server, local preview, or subpath deployment such as GitHub Pages (`/happy-learning/`):
+
+- **Demo Build (15 stages across all 4 tracks & 9 interaction types, ~15–25 MB, default PIN `1234`):**
+  ```bash
+  .venv/bin/python -m tools.build_offline --pack-version v1.9.0 --mode demo --out dist/offline
+  ```
+- **Full Offline Build (complete 160 stages / 330 pools, first-run custom PIN + `XXXX-XXXX` recovery code, selective chapter/locale PWA audio precache):**
+  ```bash
+  .venv/bin/python -m tools.build_offline --pack-version v1.9.0 --mode full --out dist/offline_full
+  ```
+- **Subpath-Safe Deployment (`--base-path`):**
+  By default `--base-path` is `.`, producing `./...` relative paths that work identically whether served from root (`/`) or a subpath (`/happy-learning/`). Pass `--base-path /happy-learning` if you explicitly need absolute subpath URLs baked into HTML/config.
+- **Built-in Hard Privacy Audit Gate:**
+  `tools.build_offline` reads `content_packs/` and public `world_registry/` strictly read-only, omits `font_audit.html`, and aborts non-zero if any private path (`world_registry/local/`, `data/`, `models/`, `certs/`, `.env`, `backups/`, `build_cache/`, `biometrics`) or local registry content appears anywhere in `--out`.
 
 ### Database Initialization & Admin CLI (`app.cli`)
 
@@ -349,6 +378,10 @@ pytest tests/unit --cov=app --cov=tools --cov-fail-under=80
 # M1 Playwright E2E suite (Chromium & WebKit, VISION_ENABLED=false; includes cute rewards & secret base suites)
 pytest tests/e2e -m "not vision"
 pytest tests/e2e/test_cute_rewards_playwright.py tests/e2e/test_secret_base_playwright.py -v
+
+# Zero-server offline standalone unit & subpath Playwright E2E suites (no FastAPI server)
+.venv/bin/pytest tests/unit/test_offline_asset_urls.py tests/unit/test_offline_storage_and_quota.py tests/unit/test_offline_parity.py tests/unit/test_offline_api_client.py tests/unit/test_build_offline.py -v
+.venv/bin/pytest tests/e2e/test_offline_standalone_playwright.py -v
 
 # Full Playwright E2E suite (M1 + M2 simulated camera & attention flows)
 pytest tests/e2e

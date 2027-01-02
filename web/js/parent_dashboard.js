@@ -12,7 +12,14 @@
  *   - Redacted CSV / JSON export
  */
 
-import { ApiClient, ApiError, MAX_BINARY_BYTES } from "./api_client.js";
+import { ApiClient, ApiError, createApiClient, MAX_BINARY_BYTES } from "./api_client.js";
+import {
+  childPageUrl,
+  getOfflineConfig,
+  isOfflineMode,
+  resolveAvatarUrl,
+  worldAssetUrl,
+} from "./asset_urls.js";
 import { renderPaperDollSvg } from "./components/paper_doll_svg.js";
 
 function esc(str) {
@@ -77,12 +84,21 @@ function readFileAsImage(file) {
   });
 }
 
-class ParentDashboard {
+export class ParentDashboard {
   constructor(rootEl) {
     this.rootEl = rootEl;
     this.api = new ApiClient();
+    this.offline = isOfflineMode();
+    this.offlineConfig = getOfflineConfig();
+    this.pinConfigured = !this.offline;
+    this.pendingRecoveryCode = null;
+    this.showForgotPin = false;
+    this.precacheGroups = [];
+    this.precacheState = {};
+    this._swMessageBound = false;
+
     this.authenticated = false;
-    this.route = this._resolveRoute(window.location.pathname);
+    this.route = this._resolveRoute(window.location.pathname, window.location.hash);
 
     this.overview = null;
     this.settings = {};
@@ -105,32 +121,100 @@ class ParentDashboard {
     this._calibrationTimer = null;
     this._calibrationDeviceId = "";
 
-    window.addEventListener("popstate", () => {
-      this.route = this._resolveRoute(window.location.pathname);
-      this.render();
-    });
+    if (this.offline) {
+      window.addEventListener("hashchange", () => {
+        if (!this.authenticated) return;
+        const nextRoute = this._resolveRoute(window.location.pathname, window.location.hash);
+        if (nextRoute === this.route) return;
+        this.route = nextRoute;
+        this.render();
+      });
+    } else {
+      window.addEventListener("popstate", () => {
+        this.route = this._resolveRoute(window.location.pathname, window.location.hash);
+        this.render();
+      });
+    }
   }
 
-  _resolveRoute(pathname) {
-    if (pathname.startsWith("/parent/enroll")) return "enroll";
+  _resolveRoute(pathname = window.location.pathname, hash = window.location.hash) {
+    if (this.offline) {
+      return String(hash || "").includes("enroll") ? "enroll" : "status";
+    }
+    if (String(pathname || "").startsWith("/parent/enroll")) return "enroll";
     return "status";
   }
 
   _navigate(subRoute) {
-    const target = subRoute === "enroll" ? "/parent/enroll" : "/parent/status";
+    const nextRoute = subRoute === "enroll" ? "enroll" : "status";
+    if (this.offline) {
+      const targetHash = nextRoute === "enroll" ? "#/enroll" : "#/status";
+      this.route = nextRoute;
+      this.statusNotice = "";
+      if (window.location.hash !== targetHash) {
+        window.location.hash = targetHash;
+      }
+      this.render();
+      return;
+    }
+    const target = nextRoute === "enroll" ? "/parent/enroll" : "/parent/status";
     if (window.location.pathname !== target) {
       history.pushState({}, "", target);
     }
-    this.route = subRoute;
+    this.route = nextRoute;
     this.statusNotice = "";
     this.render();
   }
 
+  _bindServiceWorkerMessages() {
+    if (!this.offline || this._swMessageBound || !("serviceWorker" in navigator)) {
+      return;
+    }
+    this._swMessageBound = true;
+    navigator.serviceWorker.addEventListener("message", (event) => {
+      const data = event?.data;
+      if (!data || typeof data !== "object") return;
+      const gid = String(data.groupId || "");
+      if (!gid) return;
+      if (data.type === "PRECACHE_PROGRESS") {
+        const done = Number(data.done || 0);
+        const total = Number(data.total || 0);
+        this.precacheState[gid] = {
+          status: total > 0 && done >= total ? "done" : "running",
+          done,
+          total,
+          reason: "",
+        };
+        this.render();
+      } else if (data.type === "PRECACHE_ERROR") {
+        this.precacheState[gid] = {
+          status: "error",
+          done: 0,
+          total: 0,
+          reason: String(data.reason || "precache_failed"),
+        };
+        this.statusNotice =
+          data.reason === "quota_exceeded"
+            ? "裝置快取空間不足，無法繼續預先下載語音。"
+            : `語音快取失敗（${data.reason || "unknown"}）`;
+        this.render();
+      }
+    });
+  }
+
   async init() {
+    this.api = await createApiClient();
+    this.pinConfigured = this.offline ? await this.api.isPinConfigured() : true;
+    this._bindServiceWorkerMessages();
     await this._loadDashboardData();
   }
 
   async _loadDashboardData() {
+    if (this.offline) {
+      this.pinConfigured = await this.api.isPinConfigured();
+    } else {
+      this.pinConfigured = true;
+    }
     try {
       const [overview, settingsResp] = await Promise.all([
         this.api.getParentOverview(),
@@ -139,6 +223,9 @@ class ParentDashboard {
       this.authenticated = true;
       this.overview = overview;
       this.settings = settingsResp?.settings || {};
+      if (this.offline && typeof this.api.getPrecacheGroups === "function") {
+        this.precacheGroups = await this.api.getPrecacheGroups().catch(() => []);
+      }
       const partnerIds = Object.keys(this.overview?.available_partners || {});
       const fallbackPartnerId = partnerIds[0] || "patrol_blue";
       if (!this.overview?.twins?.some((t) => t.profile_id === this.selectedTwinId)) {
@@ -151,7 +238,7 @@ class ParentDashboard {
         this.selectedPartnerByTwin[t.profile_id] = t.partner_id || fallbackPartnerId;
         if (t.avatar_url) {
           this.savedAvatarProfiles[t.profile_id] = {
-            avatar_url: `${t.avatar_url}?t=${Date.now()}`,
+            avatar_url: resolveAvatarUrl(t.avatar_url, Date.now()),
             avatar_style: t.avatar_style || "cartoon",
             anchor: t.avatar_anchor || { cx: 0.5, cy: 0.48, scale: 1.0, rot_deg: 0.0 },
           };
@@ -203,20 +290,34 @@ class ParentDashboard {
     const health = this.overview?.system_health || {};
     const twins = this.overview?.twins || [];
 
+    const enrollLabel = this.offline ? "頭像與夥伴設定" : "拍照建檔 (/parent/enroll)";
+    const statusLabel = this.offline ? "診斷與設定" : "診斷與設定 (/parent/status)";
+    const pageHeading =
+      this.route === "enroll"
+        ? this.offline
+          ? "頭像與夥伴設定"
+          : "生物特徵與頭像建檔"
+        : "學習診斷與系統控制";
+
     this.rootEl.innerHTML = `
       <header class="mq-card mq-parent-nav">
         <div>
           <div class="mq-pill">Meow Quest 家長控制台</div>
-          <h1 style="margin:6px 0 0;">${this.route === "enroll" ? "生物特徵與頭像建檔" : "學習診斷與系統控制"}</h1>
+          <h1 style="margin:6px 0 0;">${pageHeading}</h1>
         </div>
         <div class="mq-row">
+          ${
+            this.offline
+              ? `<a href="${esc(childPageUrl())}" class="mq-btn mq-btn-secondary" data-testid="link-back-child">返回冒險</a>`
+              : ""
+          }
           <button
             type="button"
             id="nav-status"
             class="mq-btn ${this.route === "status" ? "mq-btn-blue" : "mq-btn-secondary"}"
             data-testid="nav-parent-status"
           >
-            診斷與設定 (/parent/status)
+            ${statusLabel}
           </button>
           <button
             type="button"
@@ -224,11 +325,13 @@ class ParentDashboard {
             class="mq-btn ${this.route === "enroll" ? "mq-btn-blue" : "mq-btn-secondary"}"
             data-testid="nav-parent-enroll"
           >
-            拍照建檔 (/parent/enroll)
+            ${enrollLabel}
           </button>
-          <a href="/dev/font-audit" class="mq-btn mq-btn-secondary" data-testid="link-font-audit">
-            字型稽核
-          </a>
+          ${
+            this.offline
+              ? ""
+              : `<a href="/dev/font-audit" class="mq-btn mq-btn-secondary" data-testid="link-font-audit">字型稽核</a>`
+          }
           <button type="button" id="btn-parent-logout" class="mq-btn mq-btn-secondary" data-testid="btn-parent-logout">
             登出
           </button>
@@ -249,6 +352,11 @@ class ParentDashboard {
     this.rootEl.querySelector("#btn-parent-logout")?.addEventListener("click", async () => {
       await this.api.parentLogout().catch(() => {});
       this._stopEnrollCamera();
+      if (this.offline) {
+        this.pinConfigured = await this.api.isPinConfigured();
+      }
+      this.pendingRecoveryCode = null;
+      this.showForgotPin = false;
       this.authenticated = false;
       this.render();
     });
@@ -262,13 +370,109 @@ class ParentDashboard {
   }
 
   _renderPinLogin() {
+    const backLinkHtml = this.offline
+      ? `<div style="margin-bottom:12px;"><a href="${esc(childPageUrl())}" class="mq-btn mq-btn-secondary" data-testid="link-back-child">返回冒險</a></div>`
+      : "";
+
+    if (this.offline && this.pendingRecoveryCode) {
+      this.rootEl.innerHTML = `
+        <section class="mq-card" style="max-width:480px;margin:48px auto;">
+          ${backLinkHtml}
+          <div class="mq-pill" style="background:#FFF1B8;border-color:#C9981B;">重要・單次復原碼</div>
+          <h1 style="margin:8px 0;">請妥善抄寫您的家長復原碼</h1>
+          <p style="margin:0 0 14px;color:var(--ink-muted);">
+            若日後忘記家長 PIN 碼，可使用此一次性復原碼重設。離開此畫面後將不再顯示。
+          </p>
+          <div
+            class="mq-card"
+            style="text-align:center;font-size:1.7rem;font-weight:900;letter-spacing:3px;background:#FFFDF7;margin-bottom:16px;"
+            data-testid="recovery-code-display"
+          >
+            ${esc(this.pendingRecoveryCode)}
+          </div>
+          <button
+            type="button"
+            id="btn-ack-recovery-code"
+            class="mq-btn mq-btn-primary"
+            style="width:100%;"
+            data-testid="btn-ack-recovery-code"
+          >
+            我已記下復原碼，進入控制台
+          </button>
+        </section>
+      `;
+      this.rootEl.querySelector("#btn-ack-recovery-code")?.addEventListener("click", async () => {
+        this.pendingRecoveryCode = null;
+        await this._loadDashboardData();
+      });
+      return;
+    }
+
+    if (this.offline && this.offlineConfig?.mode === "full" && !this.pinConfigured) {
+      this.rootEl.innerHTML = `
+        <section class="mq-card" style="max-width:460px;margin:48px auto;">
+          ${backLinkHtml}
+          <div class="mq-pill">首次家長安全設定</div>
+          <h1 style="margin:8px 0;">設定專屬家長 PIN 碼</h1>
+          <p style="margin:0 0 14px;color:var(--ink-muted);">
+            請設定至少 4 碼的家長 PIN，系統會同時產生一組一次性復原碼供忘記密碼時使用。
+          </p>
+          ${
+            this.pinError
+              ? `<div class="mq-pill" style="background:#FFE4E1;border-color:#C44A4A;margin-bottom:12px;" data-testid="pin-error">${esc(this.pinError)}</div>`
+              : ""
+          }
+          <form id="first-run-pin-form" class="mq-form-row" data-testid="first-run-pin-form">
+            <input
+              id="input-setup-pin"
+              class="mq-input"
+              type="password"
+              inputmode="numeric"
+              minlength="4"
+              autocomplete="new-password"
+              placeholder="設定家長 PIN（至少 4 碼）"
+              data-testid="input-setup-pin"
+              required
+            />
+            <button type="submit" class="mq-btn mq-btn-primary" data-testid="btn-setup-pin">
+              建立 PIN 碼並產生復原碼
+            </button>
+          </form>
+        </section>
+      `;
+      this.rootEl.querySelector("#first-run-pin-form")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const pin = this.rootEl.querySelector("#input-setup-pin")?.value || "";
+        try {
+          const res = await this.api.setupInitialPin(pin);
+          this.pinConfigured = true;
+          this.pendingRecoveryCode = res.recovery_code;
+          this.pinError = "";
+          this.render();
+        } catch (err) {
+          this.pinError = err?.detail || "PIN 碼設定失敗（至少需 4 碼）";
+          this.render();
+        }
+      });
+      return;
+    }
+
+    const isDemoOffline = this.offline && this.offlineConfig?.mode === "demo";
+    const isFullOffline = this.offline && this.offlineConfig?.mode === "full";
+
     this.rootEl.innerHTML = `
       <section class="mq-card" style="max-width:440px;margin:48px auto;">
+        ${backLinkHtml}
         <div class="mq-pill">家長安全驗證</div>
         <h1 style="margin:8px 0;">請輸入家長 PIN 碼</h1>
         <p style="margin:0 0 14px;color:var(--ink-muted);">
-          登入後可檢視每位孩子的獨立診斷、管理角色與限時、設定頭像／生物特徵建檔（有效期 15 分鐘）。
+          登入後可檢視每位孩子的獨立診斷、管理角色與限時、設定頭像${this.offline ? "" : "／生物特徵建檔"}（有效期 15 分鐘）。
         </p>
+        ${
+          isDemoOffline
+            ? `<div class="mq-pill" style="background:#FFF3CF;border-color:#C9981B;margin-bottom:12px;" data-testid="demo-pin-hint">示範模式預設 PIN：1234</div>`
+            : ""
+        }
         ${
           this.pinError
             ? `<div class="mq-pill" style="background:#FFE4E1;border-color:#C44A4A;margin-bottom:12px;" data-testid="pin-error">${esc(this.pinError)}</div>`
@@ -289,6 +493,46 @@ class ParentDashboard {
             登入控制台
           </button>
         </form>
+        ${
+          isFullOffline
+            ? `
+          <div style="margin-top:14px;">
+            <button type="button" id="btn-forgot-pin" class="mq-btn mq-btn-secondary" data-testid="btn-forgot-pin">
+              忘記 PIN？使用復原碼重設
+            </button>
+          </div>
+          ${
+            this.showForgotPin
+              ? `
+            <form id="forgot-pin-form" class="mq-form-row" style="margin-top:14px;padding-top:14px;border-top:2px dashed var(--border-warm);" data-testid="forgot-pin-form">
+              <input
+                id="input-recovery-code"
+                class="mq-input"
+                type="text"
+                placeholder="輸入復原碼（例如 XXXX-XXXX）"
+                data-testid="input-recovery-code"
+                required
+              />
+              <input
+                id="input-reset-new-pin"
+                class="mq-input"
+                type="password"
+                inputmode="numeric"
+                minlength="4"
+                placeholder="輸入新 PIN 碼（至少 4 碼）"
+                data-testid="input-reset-new-pin"
+                required
+              />
+              <button type="submit" class="mq-btn mq-btn-blue" data-testid="btn-submit-reset-pin">
+                確認重設 PIN
+              </button>
+            </form>
+          `
+              : ""
+          }
+        `
+            : ""
+        }
       </section>
     `;
 
@@ -300,6 +544,27 @@ class ParentDashboard {
         await this._loadDashboardData();
       } catch (err) {
         this.pinError = err?.detail || "PIN 碼錯誤";
+        this.render();
+      }
+    });
+
+    this.rootEl.querySelector("#btn-forgot-pin")?.addEventListener("click", () => {
+      this.showForgotPin = !this.showForgotPin;
+      this.pinError = "";
+      this.render();
+    });
+
+    this.rootEl.querySelector("#forgot-pin-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const code = this.rootEl.querySelector("#input-recovery-code")?.value || "";
+      const newPin = this.rootEl.querySelector("#input-reset-new-pin")?.value || "";
+      try {
+        await this.api.resetPinWithRecoveryCode(code, newPin);
+        this.showForgotPin = false;
+        this.pinError = "";
+        await this._loadDashboardData();
+      } catch (err) {
+        this.pinError = err?.detail || "復原碼無效或 PIN 格式不符";
         this.render();
       }
     });
@@ -383,6 +648,10 @@ class ParentDashboard {
         </div>
 
         <div class="mq-metrics-grid">
+          ${
+            this.offline
+              ? ""
+              : `
           <div class="mq-metric-card">
             <span class="mq-metric-label">M2 視覺辨識開關 (VISION_ENABLED)</span>
             <div style="font-weight:800;">目前：${visionEnabled ? "開啟 (M2)" : "關閉 (M1 純觸控)"}</div>
@@ -390,6 +659,8 @@ class ParentDashboard {
               切換為 ${visionEnabled ? "關閉 (M1)" : "開啟 (M2)"}
             </button>
           </div>
+          `
+          }
 
           <div class="mq-metric-card">
             <span class="mq-metric-label">單輪護眼上限 (turn_soft_cap_seconds)</span>
@@ -404,6 +675,10 @@ class ParentDashboard {
             </div>
           </div>
 
+          ${
+            this.offline
+              ? ""
+              : `
           <div class="mq-metric-card">
             <span class="mq-metric-label">一次性裝置配對碼 (5 分鐘有效)</span>
             <div style="font-size:1.5rem;font-weight:900;letter-spacing:3px;" data-testid="pair-code-display">
@@ -413,6 +688,8 @@ class ParentDashboard {
               產生 6 位數配對碼
             </button>
           </div>
+          `
+          }
 
           <div class="mq-metric-card">
             <span class="mq-metric-label">注音符號顯示（全域預設）</span>
@@ -456,7 +733,113 @@ class ParentDashboard {
       </section>
 
       ${this._renderProfileManagementSectionHtml(twins)}
+
+      ${this.offline ? this._renderOfflineBackupAndPrecacheHtml() : ""}
     `;
+
+    const downloadBlobText = (filename, mimeType, content) => {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+
+    if (this.offline) {
+      bodyEl.querySelector('[data-testid="btn-export-json"]')?.addEventListener("click", async (e) => {
+        e.preventDefault();
+        try {
+          const res = await this.api.exportReportData("json");
+          downloadBlobText(res.filename, res.mimeType, res.content);
+        } catch (err) {
+          this.statusNotice = err?.detail || "匯出 JSON 報告失敗";
+          this.render();
+        }
+      });
+
+      bodyEl.querySelector('[data-testid="btn-export-csv"]')?.addEventListener("click", async (e) => {
+        e.preventDefault();
+        try {
+          const res = await this.api.exportReportData("csv");
+          downloadBlobText(res.filename, res.mimeType, res.content);
+        } catch (err) {
+          this.statusNotice = err?.detail || "匯出 CSV 報告失敗";
+          this.render();
+        }
+      });
+
+      bodyEl.querySelector("#btn-export-backup")?.addEventListener("click", async () => {
+        try {
+          const backupObj = await this.api.exportBackup();
+          downloadBlobText(
+            "meow_quest_offline_backup.json",
+            "application/json;charset=utf-8",
+            JSON.stringify(backupObj, null, 2)
+          );
+          this.statusNotice = "已匯出本機學習紀錄與頭像備份檔。";
+          this.render();
+        } catch (err) {
+          this.statusNotice = err?.detail || "匯出備份檔失敗";
+          this.render();
+        }
+      });
+
+      bodyEl.querySelector("#input-import-backup")?.addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          await this.api.importBackup(parsed);
+          this.statusNotice = "已成功匯入備份檔並還原資料！";
+          await this._loadDashboardData();
+        } catch (err) {
+          this.statusNotice = err?.detail || err?.message || "備份檔格式錯誤，無法還原。";
+          this.render();
+        }
+      });
+
+      bodyEl.querySelectorAll("[data-precache-group]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const groupId = btn.dataset.precacheGroup;
+          const group = (this.precacheGroups || []).find((g) => g.group_id === groupId);
+          if (!group) return;
+          if (!("serviceWorker" in navigator) || !window.isSecureContext) {
+            this.statusNotice = "此瀏覽環境不支援離線 Service Worker 快取。";
+            this.render();
+            return;
+          }
+          try {
+            const reg = await navigator.serviceWorker.ready.catch(() => null);
+            const sw = navigator.serviceWorker.controller || reg?.active;
+            if (!sw) {
+              this.statusNotice = "離線快取服務尚未啟用，請重新整理後再試。";
+              this.render();
+              return;
+            }
+            this.precacheState[groupId] = {
+              status: "running",
+              done: 0,
+              total: (group.urls || []).length,
+              reason: "",
+            };
+            this.render();
+            sw.postMessage({
+              type: "PRECACHE_GROUP",
+              groupId,
+              urls: group.urls || [],
+            });
+          } catch (err) {
+            this.statusNotice = err?.message || "啟動離線快取失敗";
+            this.render();
+          }
+        });
+      });
+    }
 
     bodyEl.querySelectorAll("[data-twin-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -566,6 +949,89 @@ class ParentDashboard {
     });
 
     this._bindProfileManagementEvents(bodyEl);
+  }
+
+  _renderOfflineBackupAndPrecacheHtml() {
+    const swAvailable =
+      typeof navigator !== "undefined" &&
+      "serviceWorker" in navigator &&
+      Boolean(window.isSecureContext);
+    const groups = Array.isArray(this.precacheGroups) ? this.precacheGroups : [];
+
+    return `
+      <section class="mq-card" data-testid="offline-backup-card">
+        <h2 style="margin-top:0;">本機備份與還原（JSON）</h2>
+        <p style="margin:0 0 14px;color:var(--ink-muted);">
+          可將所有孩子的通關星等、穿搭、秘密基地與紙娃娃頭像匯出為 JSON 備份檔，或匯入還原至本機瀏覽器。
+        </p>
+        <div class="mq-row">
+          <button type="button" id="btn-export-backup" class="mq-btn mq-btn-blue" data-testid="btn-export-backup">
+            匯出備份檔 (JSON)
+          </button>
+          <label class="mq-btn mq-btn-secondary">
+            匯入還原備份
+            <input
+              id="input-import-backup"
+              type="file"
+              accept=".json,application/json"
+              style="display:none;"
+              data-testid="input-import-backup"
+            />
+          </label>
+        </div>
+      </section>
+
+      <section class="mq-card" data-testid="offline-precache-card">
+        <div class="mq-row" style="justify-content:space-between;margin-bottom:12px;">
+          <h2 style="margin:0;">離線語音預先快取</h2>
+          <span class="mq-pill">${swAvailable ? "PWA 快取可用" : "需 HTTPS / localhost"}</span>
+        </div>
+        ${
+          !swAvailable
+            ? `<p style="margin:0;color:var(--ink-muted);">目前環境非 HTTPS 或 localhost，無法啟用 Service Worker 離線語音預先快取。</p>`
+            : groups.length === 0
+            ? `<p style="margin:0;color:var(--ink-muted);">尚無可預先快取的章節語音清單。</p>`
+            : `
+          <div class="mq-metrics-grid">
+            ${groups
+              .map((g) => {
+                const gid = String(g.group_id || "");
+                const st = this.precacheState[gid] || { status: "idle", done: 0, total: 0 };
+                const bytes = Number(g.total_bytes || 0);
+                const sizeLabel =
+                  bytes >= 1024 * 1024
+                    ? `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+                    : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+                const btnLabel =
+                  st.status === "running"
+                    ? `下載中 (${st.done}/${st.total})...`
+                    : st.status === "done"
+                    ? "已離線就緒 ✓"
+                    : "預先下載此組語音";
+                return `
+                  <div class="mq-metric-card" data-testid="precache-group-${esc(gid)}">
+                    <div class="mq-row" style="justify-content:space-between;">
+                      <strong>${esc(g.label_zh || gid)}</strong>
+                      <span class="mq-pill" style="font-size:0.78rem;">${esc(g.locale || "")} · ${esc(sizeLabel)}</span>
+                    </div>
+                    <button
+                      type="button"
+                      class="mq-btn ${st.status === "done" ? "mq-btn-green" : "mq-btn-secondary"}"
+                      data-precache-group="${esc(gid)}"
+                      data-testid="btn-precache-${esc(gid)}"
+                      ${st.status === "running" ? "disabled" : ""}
+                    >
+                      ${esc(btnLabel)}
+                    </button>
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+        `
+        }
+      </section>
+    `;
   }
 
   _renderProfileManagementSectionHtml(twins) {
@@ -1294,6 +1760,18 @@ class ParentDashboard {
 
   // ---- /parent/enroll View ----
   _renderEnrollView(bodyEl, twins, health) {
+    if (this.offline && (!this.enrollTwinId || twins.length === 0)) {
+      bodyEl.innerHTML = `
+        <section class="mq-card" data-testid="enroll-empty-prompt">
+          <h2 style="margin-top:0;">頭像與夥伴設定</h2>
+          <p style="margin:0;color:var(--ink-muted);font-weight:700;">
+            請先於「診斷與設定」新增小隊員角色
+          </p>
+        </section>
+      `;
+      return;
+    }
+
     const activeCal = Boolean(health.calibration_mode_active);
     const calSec = Number(health.calibration_remaining_sec || 0);
 
@@ -1310,12 +1788,16 @@ class ParentDashboard {
                 class="mq-tab-btn"
                 data-enroll-twin="${esc(t.profile_id)}"
               >
-                建檔對象：${esc(t.display_name)}
+                ${this.offline ? "設定對象" : "建檔對象"}：${esc(t.display_name)}
               </button>
             `
               )
               .join("")}
           </div>
+          ${
+            this.offline
+              ? ""
+              : `
           <div class="mq-row">
             <button type="button" id="btn-toggle-cam" class="mq-btn mq-btn-secondary">
               ${this.enrollStream ? "關閉預覽相機" : "開啟相機對位"}
@@ -1324,9 +1806,15 @@ class ParentDashboard {
               ${activeCal ? `關閉 60s 校準 (${calSec}s)` : "開啟 60s 校準預覽"}
             </button>
           </div>
+          `
+          }
         </div>
 
-        <div class="mq-enroll-grid">
+        <div class="${this.offline ? "" : "mq-enroll-grid"}">
+          ${
+            this.offline
+              ? ""
+              : `
           <!-- Left: SVG Helmet/Goggles Alignment Frame & Capture/Upload -->
           <div class="mq-card" style="background:var(--bg-card-soft);">
             <h2 style="margin-top:0;">1. 刷臉特徵註冊（5–10 張）與對位框</h2>
@@ -1375,10 +1863,12 @@ class ParentDashboard {
                 : ""
             }
           </div>
+          `
+          }
 
           <!-- Right: 1-Photo Paper Doll Avatar Upload & Anchor Preview -->
           <div class="mq-card" style="background:var(--bg-card-soft);">
-            <h2 style="margin-top:0;">2. 紙娃娃夥伴頭套與五官融合（最多 1 張）</h2>
+            <h2 style="margin-top:0;">${this.offline ? "紙娃娃夥伴頭套與大頭貼設定" : "2. 紙娃娃夥伴頭套與五官融合（最多 1 張）"}</h2>
             <div id="avatar-doll-preview" style="display:flex;justify-content:center;margin-bottom:12px;"></div>
 
             <div style="margin-bottom:12px;">
@@ -1392,9 +1882,9 @@ class ParentDashboard {
                     const activePartner =
                       this.selectedPartnerByTwin[this.enrollTwinId] || defaultPartner;
                     const isSel = cid === activePartner;
-                    const cUrl = `/world-assets/${String(
+                    const cUrl = worldAssetUrl(
                       charSpec.asset_path || `characters/${cid}.svg`
-                    ).replace(/^\/+/, "")}`;
+                    );
                     return `
                       <button
                         type="button"
@@ -1433,39 +1923,63 @@ class ParentDashboard {
             </div>
 
             <div class="mq-row">
+              ${
+                this.offline
+                  ? ""
+                  : `
               <button type="button" id="btn-capture-avatar" class="mq-btn mq-btn-secondary" ${this.enrollStream ? "" : "disabled"}>
                 從相機擷取頭像
               </button>
+              `
+              }
               <label class="mq-btn mq-btn-secondary">
                 選取 1 張頭像照片
                 <input id="input-avatar-file" type="file" accept="image/*" style="display:none;" data-testid="input-avatar-file" />
               </label>
+              ${
+                this.offline
+                  ? ""
+                  : `
               <button type="button" id="btn-auto-anchor" class="mq-btn mq-btn-blue" data-testid="btn-auto-anchor" ${this.avatarPreviewBlob ? "" : "disabled"}>
                 自動對準五官
               </button>
+              `
+              }
               <button type="button" id="btn-upload-avatar" class="mq-btn mq-btn-primary" data-testid="btn-upload-avatar" ${this.avatarPreviewBlob ? "" : "disabled"}>
-                儲存頭像至伺服器
+                ${this.offline ? "儲存頭像至本機" : "儲存頭像至伺服器"}
               </button>
             </div>
           </div>
         </div>
       </section>
 
-      ${this._renderExpressionCalibrationCardHtml(twins)}
+      ${this.offline ? "" : this._renderExpressionCalibrationCardHtml(twins)}
 
       <!-- Separate Biometrics / Avatar / Combined Wipe -->
       <section class="mq-danger-zone" data-testid="privacy-wipe-zone">
-        <h2 style="margin:0;">隱私資料獨立清除</h2>
+        <h2 style="margin:0;">${this.offline ? "頭像清除" : "隱私資料獨立清除"}</h2>
         <div class="mq-row">
+          ${
+            this.offline
+              ? ""
+              : `
           <button type="button" id="btn-ask-del-bio" class="mq-btn mq-btn-danger" data-testid="btn-del-biometrics">
             DELETE 生物特徵 (biometrics.db)
           </button>
+          `
+          }
           <button type="button" id="btn-ask-del-avatar" class="mq-btn mq-btn-danger" data-testid="btn-del-avatar">
             DELETE 紙娃娃頭像 (${esc(this.enrollTwinId)})
           </button>
+          ${
+            this.offline
+              ? ""
+              : `
           <button type="button" id="btn-ask-del-all" class="mq-btn mq-btn-danger" data-testid="btn-del-all">
             一鍵全部清除（生物特徵＋所有孩子頭像）
           </button>
+          `
+          }
         </div>
 
         ${
@@ -1671,7 +2185,9 @@ class ParentDashboard {
       if (this.avatarPreviewDataUrl) URL.revokeObjectURL(this.avatarPreviewDataUrl);
       this.avatarPreviewDataUrl = URL.createObjectURL(blob);
       this.render();
-      await runAutoAnchor(blob);
+      if (!this.offline) {
+        await runAutoAnchor(blob);
+      }
     };
 
     bodyEl.querySelector("#btn-auto-anchor")?.addEventListener("click", async () => {
@@ -1701,7 +2217,7 @@ class ParentDashboard {
           ...this.avatarAnchor,
         });
         this.savedAvatarProfiles[this.enrollTwinId] = {
-          avatar_url: `${res.avatar_url}?t=${Date.now()}`,
+          avatar_url: resolveAvatarUrl(res.avatar_url, Date.now()),
           avatar_style: res.avatar_style,
           anchor: res.anchor,
         };
@@ -1773,7 +2289,7 @@ class ParentDashboard {
   }
 }
 
-const parentRoot = document.getElementById("parent-root");
+const parentRoot = globalThis.document?.getElementById?.("parent-root");
 if (parentRoot) {
   const dash = new ParentDashboard(parentRoot);
   dash.init();

@@ -8,6 +8,7 @@
  *   - body_action:    Live camera face/head/hand action detection + M1/8s touch fallback
  */
 
+import { isOfflineMode, worldAssetUrl } from "../asset_urls.js";
 import { formatVerticalZhHtml } from "./story_panels.js";
 
 function esc(str) {
@@ -19,8 +20,7 @@ function esc(str) {
 }
 
 function worldImg(path, sha8) {
-  const clean = String(path || "").replace(/^\/+/, "");
-  return `/world-assets/${clean}${sha8 ? `?v=${encodeURIComponent(sha8)}` : ""}`;
+  return worldAssetUrl(path, sha8);
 }
 
 const MODE_LABELS = {
@@ -359,14 +359,15 @@ export function renderChineseQuest(
     const opts = Array.isArray(payload.action_options) ? payload.action_options : [];
     const guidedAct =
       scaffoldLevel === "guided_completion" ? String(guidedAnswer?.action || "") : "";
+    const effectiveVisionReady = Boolean(visionReady) && !isOfflineMode();
     const pct = Math.round(Math.max(0, Math.min(1, Number(actionLiveState?.progress || 0))) * 100);
     const liveMsg = actionLiveState?.feedback_zh || "對著鏡頭做動作，或點下方按鈕回答！";
-    const mustShowButtons = !visionReady || Boolean(showTouchFallback);
+    const mustShowButtons = !effectiveVisionReady || Boolean(showTouchFallback);
 
     workspaceHtml = `
       <div class="mq-zh-action-area">
         ${
-          visionReady
+          effectiveVisionReady
             ? `
           <div class="mq-zh-action-meter" data-testid="zh-action-meter">
             <div class="mq-row" style="justify-content:space-between;width:100%;">

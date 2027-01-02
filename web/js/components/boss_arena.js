@@ -6,6 +6,8 @@
  *   - 2-3s celebratory payoff banner on armor hit or boss clear.
  */
 
+import { worldAssetUrl } from "../asset_urls.js";
+
 function esc(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -34,9 +36,7 @@ export function renderBossArena(
 
   const bossName = bossMeta.name_zh || "亂丟垃圾機械怪";
   const bossAsset = bossMeta.asset_path || "bosses/boss_litter_mech.svg";
-  const bossUrl = `/world-assets/${String(bossAsset).replace(/^\/+/, "")}${
-    worldSha8 ? `?v=${encodeURIComponent(worldSha8)}` : ""
-  }`;
+  const bossUrl = worldAssetUrl(bossAsset, worldSha8);
   const isRecharge = phase === "recharge_subround";
 
   const plates = Array.from({ length: bossHpMax })

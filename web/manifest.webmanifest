@@ -1,0 +1,19 @@
+{
+  "name": "Meow Quest：貓貓救援大冒險",
+  "short_name": "Meow Quest",
+  "description": "Zero-server offline standalone adventure for Meow Quest: Cat Rescue Squad.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#EBF6FF",
+  "theme_color": "#FF8C42",
+  "icons": [
+    {
+      "src": "./world-assets/characters/captain_milo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

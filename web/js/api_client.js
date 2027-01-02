@@ -4,6 +4,8 @@
  * raw application/octet-stream image uploads, and client_health telemetry.
  */
 
+import { getOfflineConfig, isOfflineMode } from "./asset_urls.js";
+
 export const MAX_BINARY_BYTES = 100 * 1024; // 102,400 bytes
 
 export class ApiError extends Error {
@@ -458,4 +460,12 @@ export class ApiClient {
   getExportUrl(format = "json") {
     return `/api/v1/parent/export?format=${encodeURIComponent(format)}`;
   }
+}
+
+export async function createApiClient() {
+  if (isOfflineMode()) {
+    const { OfflineApiClient } = await import("./offline/offline_api_client.js");
+    return new OfflineApiClient(getOfflineConfig());
+  }
+  return new ApiClient();
 }

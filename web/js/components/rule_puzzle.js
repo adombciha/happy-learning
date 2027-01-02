@@ -10,6 +10,7 @@
  *   - Constant >= 64x64px Hint, Undo, Reset, and Audio Replay toolbar
  */
 
+import { worldAssetUrl } from "../asset_urls.js";
 import { SUB_PHASES } from "../state_machine.js";
 import { renderHanoiBoardSvg } from "./hanoi_board_svg.js";
 import { renderGridBoardSvg, SYMBOL_ZH } from "./grid_board_svg.js";
@@ -54,7 +55,7 @@ const RULE_CHECK_DISK_STYLE = {
 
 function ruleCheckItemUrl(sym, sha8) {
   const clean = encodeURIComponent(String(sym || "star"));
-  return `/world-assets/items/${clean}.svg${sha8 ? `?v=${encodeURIComponent(sha8)}` : ""}`;
+  return worldAssetUrl(`items/${clean}.svg`, sha8);
 }
 
 function defaultRuleCheckVisualSvg(opt, sha8 = "") {

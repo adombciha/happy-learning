@@ -2,6 +2,7 @@
  * Meow Quest V1 — Cat Tree HQ Captain Milo Mission Dispatch & Victory Payoff
  */
 
+import { worldAssetUrl } from "../asset_urls.js";
 import { formatVerticalZhHtml } from "./story_panels.js";
 
 function esc(str) {
@@ -13,10 +14,7 @@ function esc(str) {
 }
 
 function resolveWorldImg(assetPath, sha8) {
-  if (!assetPath) return "";
-  const clean = String(assetPath).replace(/^\/+/, "");
-  const suffix = sha8 ? `?v=${encodeURIComponent(sha8)}` : "";
-  return `/world-assets/${clean}${suffix}`;
+  return worldAssetUrl(assetPath, sha8);
 }
 
 export function renderMissionDispatch(
