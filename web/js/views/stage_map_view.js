@@ -186,7 +186,7 @@ export function renderStageMapView(mainEl, snapshot, handlers = {}) {
       <div id="secret-base-mini-slot" class="mq-stage-map-mini-slot"></div>
     </div>
     <section class="mq-card mq-stage-map-card" data-testid="stage-map">
-      <div class="mq-row" style="justify-content:space-between;margin-bottom:8px;">
+      <div class="mq-row mq-stage-map-header">
         <div class="mq-row" style="gap:10px;">
           <span class="mq-pill">${esc(hqName)}</span>
           <h1 style="margin:0;font-size:1.3rem;">${esc(t("stage_map.choose_stage"))}</h1>

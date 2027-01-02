@@ -316,7 +316,6 @@ export class MediaController {
     }
     if (
       unlockAudio &&
-      this._isIosTouchDevice() &&
       this.audioCtx &&
       this.audioCtx.state === "suspended" &&
       typeof this.audioCtx.resume === "function"

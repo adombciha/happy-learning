@@ -36,6 +36,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `app/routes/health.py` vs. `app/services/profile_service.py` legacy `zh_speech_mode == "off"` mapping drift by unifying legacy voice projection in `app/services/locale_service.py`.
 - Fixed `app/services/telemetry_service.py` redacted report export (`export_redacted_report()`) so `pin_failed_attempts` and `pin_locked_until_ts` are redacted alongside `pin_hash_scrypt` via `settings_service.REDACTED_SETTING_KEYS`.
 - Fixed `get_font_audit_data()` (in `app/services/parent_service.py` via `pack_walker.iter_pack_ivs_texts()`) to include `micro_comic_v1` `payload.panels[].cue` and avoid double-iterating `payload.options`.
+- Fixed `MediaController._ensureAudioContext()` (`web/js/media_controller.js`) to unlock `AudioContext.resume()` across desktop and WebKit browsers during `initMedia()` (preserving strict `getUserMedia` -> `AudioContext.resume` -> `audioSession` order) while keeping background preloads non-unlocking.
+- Fixed Stage Map short-viewport layout (`1280x800` and `1024x768`) in `web/styles/workspace.css`, `web/js/ui_workspace.js`, and `web/js/views/stage_map_view.js` to stay within zero vertical scroll while preserving `>= 64px` touch targets and the `6px` row/column gap on `.mq-chapter-tabs` (`>= 5.5px`).
+- Updated `tests/e2e/test_english_quest_playwright.py` paper-doll layer order assertion to match the canonical 10-layer `PAPER_DOLL_LAYERS` Z-order shipped in `v0.21.0`.
 
 ## [0.23.0] - 2027-01-02
 

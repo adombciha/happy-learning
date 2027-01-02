@@ -247,7 +247,7 @@ def test_english_quest_dual_band_scroll_wishlist_and_parent_badge(
         expect(page.locator('[data-testid="partner-btn-red_panda"]')).to_have_attribute(
             "data-selected", "true", timeout=5000
         )
-        # Verify strict 7-layer Z-order and active red_panda partner attribute
+        # Verify strict 10-layer PAPER_DOLL_LAYERS Z-order and active red_panda partner attribute
         doll_check = page.evaluate(
             """() => {
                 const svg = document.querySelector('#locker-doll-canvas svg.mq-paper-doll-svg');
@@ -260,6 +260,7 @@ def test_english_quest_dual_band_scroll_wishlist_and_parent_badge(
         )
         assert doll_check["partner"] == "red_panda"
         assert doll_check["layers"] == [
+            "scene_bg",
             "vehicle_frame",
             "cape_back",
             "uniform_body",
@@ -267,6 +268,8 @@ def test_english_quest_dual_band_scroll_wishlist_and_parent_badge(
             "eyewear",
             "headgear",
             "chest_badge",
+            "hand_prop",
+            "pet_companion",
         ]
 
         # Verify Option A1 feathered_fusion mask + radialGradient and 404 fallback

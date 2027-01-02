@@ -279,3 +279,79 @@ console.log(JSON.stringify({{ ok: true }}));
         check=True,
     )
     assert json.loads(proc.stdout.strip())["ok"] is True
+
+
+def test_init_media_resumes_audiocontext_in_strict_order_on_non_ios() -> None:
+    """initMedia must run getUserMedia -> AudioContext.resume -> audioSession on desktop."""
+    harness = f"""
+import assert from "node:assert/strict";
+
+const order = [];
+class FakeAudioContext {{
+  constructor() {{
+    this.state = "suspended";
+    this.destination = {{}};
+  }}
+  resume() {{
+    order.push("AudioContext.resume");
+    this.state = "running";
+    return Promise.resolve();
+  }}
+  close() {{ return Promise.resolve(); }}
+}}
+
+Object.defineProperty(globalThis, "navigator", {{
+  configurable: true,
+  value: {{
+    userAgent: "Mozilla/5.0 (X11; Linux x86_64)",
+    maxTouchPoints: 0,
+    mediaDevices: {{
+      async getUserMedia() {{
+        order.push("getUserMedia");
+        return {{ getTracks: () => [] }};
+      }},
+    }},
+    audioSession: {{
+      _type: "auto",
+      get type() {{ return this._type; }},
+      set type(v) {{
+        this._type = v;
+        order.push("audioSession");
+      }},
+    }},
+  }},
+}});
+globalThis.AudioContext = FakeAudioContext;
+
+const {{ MediaController }} = await import({json.dumps(MEDIA_JS_URL)});
+
+// preloadStageAudio must NOT call AudioContext.resume (unlockAudio defaults to false)
+const mcPreload = new MediaController();
+globalThis.fetch = async () => ({{
+  ok: true,
+  status: 200,
+  async arrayBuffer() {{ return new ArrayBuffer(8); }},
+}});
+mcPreload.preloadStageAudio(
+  {{ stage_id: "s" }},
+  {{ files: {{ c1: "audio/c1.m4a" }} }},
+  {{ packVersion: "v1", assetIds: ["c1"] }}
+);
+await new Promise((r) => setTimeout(r, 0));
+assert.deepEqual(order, []);
+
+// initMedia must invoke getUserMedia -> AudioContext.resume -> audioSession
+const mc = new MediaController();
+await mc.initMedia({{ useCamera: true }});
+assert.deepEqual(order, ["getUserMedia", "AudioContext.resume", "audioSession"]);
+
+console.log(JSON.stringify({{ ok: true }}));
+"""
+    proc = subprocess.run(
+        ["node", "--input-type=module", "-e", harness],
+        cwd=str(REPO_ROOT),
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert json.loads(proc.stdout.strip())["ok"] is True

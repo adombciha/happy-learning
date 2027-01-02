@@ -46,8 +46,19 @@
   gap: 16px;
 }
 
+.mq-workspace-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 .mq-stage-map-card {
   padding: 8px 14px;
+}
+
+.mq-stage-map-header {
+  justify-content: space-between;
+  margin-bottom: 8px;
 }
 
 .mq-chapter-pager {
@@ -2454,47 +2465,160 @@ svg.mq-paper-doll-svg {
  * preserving >= 64px pure-tap targets while preventing Stage Map vertical scroll. */
 @media (max-height: 820px) {
   .mq-app-shell {
-    padding: 6px 12px;
-    gap: 6px;
+    padding: 4px 12px;
+    gap: 4px;
+  }
+
+  #app-root[data-phase="STAGE_MAP"] {
+    padding: 2px 12px;
+    gap: 4px;
+  }
+
+  #app-root[data-phase="STAGE_MAP"] .mq-workspace-main {
+    gap: 4px;
   }
 
   .mq-topbar {
-    padding: 4px 12px;
+    padding: 2px 12px;
+    border-width: 2px;
+    box-shadow: 0 3px 0 var(--border-shadow);
+  }
+
+  .mq-topbar-avatar {
+    width: 46px;
+    height: 46px;
   }
 
   .mq-stage-map-top-row {
-    margin-bottom: 4px;
-    gap: 10px;
+    margin-bottom: 0;
+    gap: 8px;
   }
 
   .mq-stage-map-mini-slot {
-    flex: 0 1 190px;
+    flex: 0 1 180px;
+  }
+
+  .mq-sb-mini-card {
+    padding: 4px 6px;
+    gap: 3px;
   }
 
   .mq-sb-mini-svg-wrap {
-    max-height: 76px;
+    max-height: 64px;
+  }
+
+  .mq-sb-mini-meta {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .mq-sb-mini-meta span,
+  .mq-sb-mini-meta .mq-pill {
+    font-size: 0.75rem !important;
+    padding: 1px 6px !important;
+    white-space: nowrap;
   }
 
   .mq-mission-bar {
-    padding: 6px 12px;
+    padding: 4px 10px;
     gap: 4px;
+    border-bottom-width: 4px;
+  }
+
+  .mq-mission-bar-header .mq-pill {
+    padding: 2px 8px;
+    font-size: 0.78rem;
+  }
+
+  .mq-mission-chips {
+    gap: 8px;
   }
 
   .mq-mission-chip {
-    padding: 4px 10px;
+    padding: 2px 8px;
+    gap: 6px;
+    min-height: 64px;
+    box-shadow: 0 2px 0 var(--border-shadow);
+  }
+
+  .mq-mission-title {
+    font-size: 0.82rem;
+    line-height: 1.2;
+  }
+
+  .mq-mission-sub {
+    font-size: 0.74rem;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mq-mission-done-pill,
+  .mq-mission-progress-pill {
+    padding: 4px 8px;
+    font-size: 0.78rem;
+  }
+
+  .mq-mission-helper-btn {
+    padding: 6px 12px;
+    font-size: 0.86rem;
   }
 
   .mq-stage-map-card {
-    padding: 6px 12px;
+    padding: 4px 10px;
+    border-bottom-width: 4px;
   }
 
-  .mq-chapter-tabs {
-    gap: 4px;
+  .mq-stage-map-header {
     margin-bottom: 4px;
   }
 
+  .mq-chapter-tabs {
+    margin-bottom: 4px;
+  }
+
+  .mq-stage-grid {
+    gap: 8px;
+  }
+
   .mq-stage-card {
-    padding: 6px 8px;
+    padding: 5px 8px;
+    gap: 3px;
+    box-shadow: 0 3px 0 var(--border-shadow);
+  }
+
+  .mq-stage-card .mq-pill {
+    padding: 1px 8px;
+    font-size: 0.76rem;
+  }
+
+  .mq-stage-card .mq-stars {
+    font-size: 0.95rem;
+  }
+
+  .mq-stage-title-row {
+    margin-top: 2px;
+  }
+
+  .mq-stage-zh {
+    font-size: 0.82rem;
+    line-height: 1.45;
+    letter-spacing: 0.02em;
+    padding: 5px 7px;
+  }
+
+  .mq-logic-stage-band {
+    margin-top: 4px;
     gap: 4px;
+  }
+
+  .mq-logic-card {
+    padding: 4px 10px;
+    box-shadow: 0 3px 0 #9F86CF;
+  }
+
+  .mq-logic-stage-band.has-triple-tracks .mq-logic-card {
+    padding: 4px 8px;
   }
 }

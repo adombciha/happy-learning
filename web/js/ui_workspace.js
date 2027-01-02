@@ -416,7 +416,7 @@ export class WorkspaceApp {
       </header>
       <div id="quota-banner-slot"></div>
       <div id="nudge-bubble-slot"></div>
-      <main id="workspace-main" style="display:flex;flex-direction:column;gap:16px;"></main>
+      <main id="workspace-main" class="mq-workspace-main"></main>
     `;
 
     this.rootEl.querySelector("#btn-reset-demo")?.addEventListener("pointerup", () => {
