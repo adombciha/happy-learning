@@ -308,3 +308,48 @@
   background: #FFF1EB;
   color: #8F3219;
 }
+
+.mq-profile-mgmt-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mq-profile-row-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-warm);
+  background: var(--bg-card-soft);
+}
+
+.mq-profile-row-card input[type="text"],
+.mq-profile-row-card select {
+  min-height: 44px;
+}
+
+.mq-profile-color-input {
+  width: 48px;
+  height: 44px;
+  padding: 2px;
+  border: 2px solid var(--border-warm);
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.mq-archived-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 2px dashed var(--border-warm);
+  background: #F6F1E7;
+  color: var(--ink-muted);
+}

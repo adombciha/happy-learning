@@ -86,9 +86,9 @@ class ParentDashboard {
 
     this.overview = null;
     this.settings = {};
-    this.selectedTwinId = "twin_a";
+    this.selectedTwinId = null;
     this.selectedChapterByTwin = {};
-    this.enrollTwinId = "twin_a";
+    this.enrollTwinId = null;
     this.statusNotice = "";
     this.pairCodeInfo = null;
     this.pinError = "";
@@ -139,15 +139,16 @@ class ParentDashboard {
       this.authenticated = true;
       this.overview = overview;
       this.settings = settingsResp?.settings || {};
+      const partnerIds = Object.keys(this.overview?.available_partners || {});
+      const fallbackPartnerId = partnerIds[0] || "patrol_blue";
       if (!this.overview?.twins?.some((t) => t.profile_id === this.selectedTwinId)) {
-        this.selectedTwinId = this.overview?.twins?.[0]?.profile_id || "twin_a";
+        this.selectedTwinId = this.overview?.twins?.[0]?.profile_id || null;
       }
       if (!this.overview?.twins?.some((t) => t.profile_id === this.enrollTwinId)) {
-        this.enrollTwinId = this.overview?.twins?.[0]?.profile_id || "twin_a";
+        this.enrollTwinId = this.overview?.twins?.[0]?.profile_id || null;
       }
       for (const t of this.overview?.twins || []) {
-        this.selectedPartnerByTwin[t.profile_id] =
-          t.partner_id || (t.profile_id === "twin_b" ? "fire_red" : "patrol_blue");
+        this.selectedPartnerByTwin[t.profile_id] = t.partner_id || fallbackPartnerId;
         if (t.avatar_url) {
           this.savedAvatarProfiles[t.profile_id] = {
             avatar_url: `${t.avatar_url}?t=${Date.now()}`,
@@ -266,7 +267,7 @@ class ParentDashboard {
         <div class="mq-pill">家長安全驗證</div>
         <h1 style="margin:8px 0;">請輸入家長 PIN 碼</h1>
         <p style="margin:0 0 14px;color:var(--ink-muted);">
-          登入後可檢視雙胞胎獨立診斷、管理限時與頭像／生物特徵建檔（有效期 15 分鐘）。
+          登入後可檢視每位孩子的獨立診斷、管理角色與限時、設定頭像／生物特徵建檔（有效期 15 分鐘）。
         </p>
         ${
           this.pinError
@@ -312,10 +313,10 @@ class ParentDashboard {
     const visionEnabled = Boolean(this.settings?.vision_enabled);
 
     bodyEl.innerHTML = `
-      <!-- Twin Independent Tabs (never side-by-side comparison) -->
+      <!-- Profile Independent Tabs (never side-by-side comparison) -->
       <section class="mq-card" data-testid="twin-diagnostics-section">
         <div class="mq-row" style="justify-content:space-between;margin-bottom:16px;">
-          <div class="mq-tab-bar" role="tablist" aria-label="雙胞胎獨立診斷分頁">
+          <div class="mq-tab-bar" role="tablist" aria-label="小隊員獨立診斷分頁">
             ${twins
               .map(
                 (t) => `
@@ -406,6 +407,8 @@ class ParentDashboard {
           </div>
         </div>
       </section>
+
+      ${this._renderProfileManagementSectionHtml(twins)}
     `;
 
     bodyEl.querySelectorAll("[data-twin-tab]").forEach((btn) => {
@@ -475,6 +478,233 @@ class ParentDashboard {
         this.statusNotice = err?.detail || "產生配對碼失敗";
         this.render();
       }
+    });
+
+    this._bindProfileManagementEvents(bodyEl);
+  }
+
+  _renderProfileManagementSectionHtml(twins) {
+    const partners = Object.values(this.overview?.available_partners || {});
+    const partnerOptions = (selectedId) =>
+      partners
+        .map(
+          (ch) =>
+            `<option value="${esc(ch.character_id)}" ${ch.character_id === selectedId ? "selected" : ""}>${esc(ch.display_name || ch.character_id)}</option>`
+        )
+        .join("");
+    const archived = Array.isArray(this.overview?.archived_profiles)
+      ? this.overview.archived_profiles
+      : [];
+    const defaultPartnerId = partners[0]?.character_id || "patrol_blue";
+
+    return `
+      <section class="mq-card" data-testid="parent-profiles-section">
+        <div class="mq-row" style="justify-content:space-between;margin-bottom:12px;">
+          <h2 style="margin:0;">小隊員角色管理（新增／編輯／停用）</h2>
+          <span class="mq-pill">啟用中：${twins.length} 位</span>
+        </div>
+
+        <form id="create-profile-form" class="mq-profile-row-card" style="margin-bottom:14px;background:#FFF6DF;" data-testid="create-profile-form">
+          <strong style="margin-right:4px;">新增角色：</strong>
+          <input
+            type="text"
+            id="input-new-profile-name"
+            class="mq-input"
+            maxlength="24"
+            placeholder="輸入孩子暱稱"
+            data-testid="input-new-profile-name"
+            required
+          />
+          <input
+            type="color"
+            id="input-new-profile-color"
+            class="mq-profile-color-input"
+            value="#10B981"
+            aria-label="選擇代表色"
+            data-testid="input-new-profile-color"
+          />
+          <select
+            id="select-new-profile-partner"
+            class="mq-input"
+            aria-label="選擇預設夥伴"
+            data-testid="select-new-profile-partner"
+          >
+            ${partnerOptions(defaultPartnerId)}
+          </select>
+          <button type="submit" class="mq-btn mq-btn-green" data-testid="btn-create-profile">
+            新增小隊員
+          </button>
+        </form>
+
+        <div class="mq-profile-mgmt-grid" data-testid="active-profiles-list">
+          ${twins
+            .map((t) => {
+              const canArchive = twins.length > 1;
+              return `
+              <div class="mq-profile-row-card" data-profile-row="${esc(t.profile_id)}" data-testid="profile-row-${esc(t.profile_id)}">
+                <span class="mq-pill" style="font-size:0.8rem;">${esc(t.profile_id)}</span>
+                <input
+                  type="text"
+                  class="mq-input"
+                  maxlength="24"
+                  value="${esc(t.display_name)}"
+                  data-edit-name="${esc(t.profile_id)}"
+                  data-testid="input-edit-name-${esc(t.profile_id)}"
+                  aria-label="${esc(t.display_name)} 暱稱"
+                />
+                <input
+                  type="color"
+                  class="mq-profile-color-input"
+                  value="${esc(t.theme_color || "#3B82F6")}"
+                  data-edit-color="${esc(t.profile_id)}"
+                  data-testid="input-edit-color-${esc(t.profile_id)}"
+                  aria-label="${esc(t.display_name)} 代表色"
+                />
+                <select
+                  class="mq-input"
+                  data-edit-partner="${esc(t.profile_id)}"
+                  data-testid="select-edit-partner-${esc(t.profile_id)}"
+                  aria-label="${esc(t.display_name)} 預設夥伴"
+                >
+                  ${partnerOptions(t.partner_id || defaultPartnerId)}
+                </select>
+                <button
+                  type="button"
+                  class="mq-btn mq-btn-blue"
+                  data-save-profile="${esc(t.profile_id)}"
+                  data-testid="btn-save-profile-${esc(t.profile_id)}"
+                >
+                  儲存
+                </button>
+                <button
+                  type="button"
+                  class="mq-btn mq-btn-danger"
+                  data-archive-profile="${esc(t.profile_id)}"
+                  data-testid="btn-archive-profile-${esc(t.profile_id)}"
+                  ${canArchive ? "" : "disabled"}
+                  title="${canArchive ? "停用後會保留歷史學習紀錄" : "至少需保留 1 位啟用角色"}"
+                >
+                  停用
+                </button>
+              </div>
+            `;
+            })
+            .join("")}
+        </div>
+
+        ${
+          archived.length > 0
+            ? `
+          <div style="margin-top:16px;" data-testid="archived-profiles-list">
+            <div class="mq-metric-label" style="margin-bottom:8px;">已停用角色（歷史紀錄已保留，可隨時恢復）</div>
+            <div class="mq-profile-mgmt-grid">
+              ${archived
+                .map(
+                  (ap) => `
+                <div class="mq-archived-row" data-testid="archived-row-${esc(ap.profile_id)}">
+                  <span>
+                    <strong>${esc(ap.display_name)}</strong>
+                    <span class="mq-pill" style="margin-left:8px;font-size:0.78rem;">${esc(ap.profile_id)}</span>
+                  </span>
+                  <button
+                    type="button"
+                    class="mq-btn mq-btn-secondary"
+                    data-restore-profile="${esc(ap.profile_id)}"
+                    data-testid="btn-restore-profile-${esc(ap.profile_id)}"
+                  >
+                    恢復啟用
+                  </button>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          </div>
+        `
+            : ""
+        }
+      </section>
+    `;
+  }
+
+  _bindProfileManagementEvents(bodyEl) {
+    bodyEl.querySelector("#create-profile-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nameEl = bodyEl.querySelector("#input-new-profile-name");
+      const colorEl = bodyEl.querySelector("#input-new-profile-color");
+      const partnerEl = bodyEl.querySelector("#select-new-profile-partner");
+      const displayName = (nameEl?.value || "").trim();
+      if (!displayName) return;
+      try {
+        const created = await this.api.createParentProfile({
+          display_name: displayName,
+          theme_color: colorEl?.value || "#10B981",
+          partner_id: partnerEl?.value || "patrol_blue",
+        });
+        this.selectedTwinId = created.profile_id;
+        this.statusNotice = `已新增小隊員「${created.display_name}」(${created.profile_id})！`;
+        await this._loadDashboardData();
+      } catch (err) {
+        this.statusNotice = err?.detail || "新增角色失敗";
+        this.render();
+      }
+    });
+
+    bodyEl.querySelectorAll("[data-save-profile]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const pid = btn.dataset.saveProfile;
+        if (!pid) return;
+        const nameVal = (
+          bodyEl.querySelector(`[data-edit-name="${CSS.escape(pid)}"]`)?.value || ""
+        ).trim();
+        const colorVal =
+          bodyEl.querySelector(`[data-edit-color="${CSS.escape(pid)}"]`)?.value || "#3B82F6";
+        const partnerVal =
+          bodyEl.querySelector(`[data-edit-partner="${CSS.escape(pid)}"]`)?.value || "patrol_blue";
+        const patch = {
+          display_name: nameVal,
+          theme_color: colorVal,
+          partner_id: partnerVal,
+        };
+        try {
+          const updated = await this.api.updateParentProfile(pid, patch);
+          this.statusNotice = `已儲存「${updated.display_name}」的角色設定。`;
+          await this._loadDashboardData();
+        } catch (err) {
+          this.statusNotice = err?.detail || "儲存角色設定失敗";
+          this.render();
+        }
+      });
+    });
+
+    bodyEl.querySelectorAll("[data-archive-profile]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const pid = btn.dataset.archiveProfile;
+        if (!pid) return;
+        try {
+          const archived = await this.api.archiveParentProfile(pid);
+          this.statusNotice = `已停用「${archived.display_name}」（學習紀錄已保留）。`;
+          await this._loadDashboardData();
+        } catch (err) {
+          this.statusNotice = err?.detail || "停用角色失敗";
+          this.render();
+        }
+      });
+    });
+
+    bodyEl.querySelectorAll("[data-restore-profile]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const pid = btn.dataset.restoreProfile;
+        if (!pid) return;
+        try {
+          const restored = await this.api.updateParentProfile(pid, { is_active: true });
+          this.statusNotice = `已恢復啟用「${restored.display_name}」。`;
+          await this._loadDashboardData();
+        } catch (err) {
+          this.statusNotice = err?.detail || "恢復角色失敗";
+          this.render();
+        }
+      });
     });
   }
 
@@ -823,9 +1053,10 @@ class ParentDashboard {
                 ${Object.values(this.overview?.available_partners || {})
                   .map((charSpec) => {
                     const cid = charSpec.character_id;
+                    const defaultPartner =
+                      Object.keys(this.overview?.available_partners || {})[0] || "patrol_blue";
                     const activePartner =
-                      this.selectedPartnerByTwin[this.enrollTwinId] ||
-                      (this.enrollTwinId === "twin_b" ? "fire_red" : "patrol_blue");
+                      this.selectedPartnerByTwin[this.enrollTwinId] || defaultPartner;
                     const isSel = cid === activePartner;
                     const cUrl = `/world-assets/${String(
                       charSpec.asset_path || `characters/${cid}.svg`
@@ -897,7 +1128,7 @@ class ParentDashboard {
             DELETE 紙娃娃頭像 (${esc(this.enrollTwinId)})
           </button>
           <button type="button" id="btn-ask-del-all" class="mq-btn mq-btn-danger" data-testid="btn-del-all">
-            一鍵全部清除（生物特徵＋雙童頭像）
+            一鍵全部清除（生物特徵＋所有孩子頭像）
           </button>
         </div>
 
@@ -910,7 +1141,7 @@ class ParentDashboard {
                 ? "刪除所有生物特徵"
                 : this.confirmDeleteMode === "avatar"
                 ? `刪除 ${esc(this.enrollTwinId)} 紙娃娃頭像`
-                : "清除所有生物特徵與雙童頭像"
+                : "清除所有生物特徵與所有孩子頭像"
             }」嗎？此動作無法復原。</strong>
             <div class="mq-row" style="margin-top:10px;">
               <button type="button" id="btn-confirm-delete" class="mq-btn mq-btn-danger" data-testid="btn-confirm-delete">確定刪除</button>
@@ -932,9 +1163,9 @@ class ParentDashboard {
       const slot = bodyEl.querySelector("#avatar-doll-preview");
       const saved = this.savedAvatarProfiles[this.enrollTwinId] || null;
       const previewUrl = this.avatarPreviewDataUrl || (saved ? saved.avatar_url : null);
-      const activePartner =
-        this.selectedPartnerByTwin[this.enrollTwinId] ||
-        (this.enrollTwinId === "twin_b" ? "fire_red" : "patrol_blue");
+      const defaultPartner =
+        Object.keys(this.overview?.available_partners || {})[0] || "patrol_blue";
+      const activePartner = this.selectedPartnerByTwin[this.enrollTwinId] || defaultPartner;
       renderPaperDollSvg(slot, {
         profile: {
           profile_id: this.enrollTwinId,
@@ -1182,7 +1413,7 @@ class ParentDashboard {
           this.savedAvatarProfiles = {};
           this.avatarPreviewBlob = null;
           this.avatarPreviewDataUrl = null;
-          this.statusNotice = "已全部清除生物特徵與雙童頭像。";
+          this.statusNotice = "已全部清除生物特徵與所有孩子頭像。";
         }
         await this._loadDashboardData();
       } catch (err) {

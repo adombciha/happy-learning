@@ -37,6 +37,7 @@ from app.services.encounter_service import (
     update_equipment,
     visible_avatar_parts,
 )
+from app.services.profile_service import resolve_effective_display_prefs
 from app.services.quota_service import QuotaError, compute_rest_remaining_sec, ensure_today_ledger
 
 router = APIRouter(prefix="/api/v1/profiles", tags=["profiles"])
@@ -50,11 +51,17 @@ def list_profiles(
     auth_service: AuthServiceDep,
     settings: SettingsDep,
 ) -> ProfilesResponse:
-    """Return both twin profiles with current availability, cooldown, and equipped parts."""
+    """Return active profiles with availability, cooldown, equipped parts, and display prefs."""
     now = int(time.time())
     auth_service.expire_stale_sessions(learning_conn, now_ts=now)
 
-    rows = learning_conn.execute("SELECT * FROM profiles ORDER BY profile_id ASC;").fetchall()
+    rows = learning_conn.execute(
+        """
+        SELECT * FROM profiles
+        WHERE is_active = 1
+        ORDER BY sort_order ASC, created_at ASC, profile_id ASC;
+        """
+    ).fetchall()
     current_device_id = str(device["device_id"])
     visible_parts = visible_avatar_parts(content_loader)
 
@@ -108,6 +115,7 @@ def list_profiles(
             if part_id in visible_parts
         }
 
+        display_prefs = resolve_effective_display_prefs(learning_conn, row)
         summaries.append(
             ProfileSummary(
                 profile_id=pid,
@@ -121,6 +129,8 @@ def list_profiles(
                 rest_remaining_sec=rest_sec,
                 unlocked_parts=filtered_unlocked,
                 equipped_parts=filtered_equipped,
+                show_zhuyin=bool(display_prefs["show_zhuyin"]),
+                zh_speech_mode=display_prefs["zh_speech_mode"],
             )
         )
 

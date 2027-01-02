@@ -21,6 +21,8 @@ from app.schemas import (
     StageProgressSummary,
     TelemetryEventIn,
     TwinDiagnostics,
+    ZhSpeechOverride,
+    ZhuyinOverride,
 )
 from app.services.content_loader import LoadedPack
 
@@ -253,6 +255,11 @@ def compute_twin_diagnostics(
     avatar_style: AvatarStyle = "default_partner",
     avatar_url: str | None = None,
     avatar_anchor: AvatarAnchor | None = None,
+    theme_color: str = "#3B82F6",
+    is_active: bool = True,
+    sort_order: int = 0,
+    show_zhuyin_override: ZhuyinOverride = "inherit",
+    zh_speech_mode_override: ZhSpeechOverride = "inherit",
 ) -> TwinDiagnostics:
     """Compute per-twin diagnostic metrics cleanly isolated from sibling data."""
     rows = conn.execute(
@@ -419,6 +426,11 @@ def compute_twin_diagnostics(
     return TwinDiagnostics(
         profile_id=profile_id,
         display_name=display_name,
+        theme_color=theme_color,
+        is_active=is_active,
+        sort_order=sort_order,
+        show_zhuyin_override=show_zhuyin_override,
+        zh_speech_mode_override=zh_speech_mode_override,
         lock1_first_attempt_rate=lock1_rate,
         lock2_mean_sec=lock2_mean,
         lock2_median_sec=lock2_median,

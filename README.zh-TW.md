@@ -2,7 +2,7 @@
 
 **語言：** [English](README.md) | 繁體中文
 
-> **專案狀態：** **V1.6.0 已實作完成（20 章 × 160 關：主線 S1–S100 ＋ 邏輯挑戰 20 關 ＋ 英文冒險 20 關 ＋ 國語理解 20 關）** —— 新增聚焦「題目理解力」的非阻斷平行軌道 `chinese_quest_v1`（`order: 301..320`，`stg_zh_01` 第 1 天即解鎖並收錄 7 種許願小動物），橫跨 4 階段漸進難度與 4 種互動題型：**空間擺積木（`block_build`）**、**順序排積木（`order_blocks`）**、**條件與否定篩選（`condition_pick`）**，以及**鏡頭表情／頭部／手勢體感理解（`body_action`，透過 `POST /api/v1/vision/action` 與 M1／8 秒自動觸控保底）**。最新原始課綱統計：`chapters: 20`、`stages: 160`、`slots: 364`、`pools: 330`、`variants: 1,890`，已通過 `compile_bpmf_font --strict`（`BpmfGenSenRounded-Regular`、`ivs_verified: true`）。目前啟用內容包維持 `v1.5.0`，待以真實 TTS 建置並切換至 `v1.6.0`。完整設計規格請見 [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md) 與 [docs/designs/rule_based_reasoning_puzzles.md](docs/designs/rule_based_reasoning_puzzles.md)，版本異動紀錄請見 [CHANGELOG.md](CHANGELOG.md)。
+> **專案狀態：** **V1.7.0 已實作完成（家長主控台動態角色管理 ＋ 20 章 × 160 關：主線 S1–S100 ＋ 邏輯挑戰 20 關 ＋ 英文冒險 20 關 ＋ 國語理解 20 關）** —— 移除寫死的哥哥／弟弟假設，新增家長主控台角色 CRUD（`POST/PATCH/DELETE /api/v1/parent/profiles`，軟停用保留完整學習紀錄、資料庫遷移 `003` → `PRAGMA user_version = 3`、自適應多角色登入頭像格網）。前一版 V1.6.0 新增聚焦「題目理解力」的 `chinese_quest_v1`（`order: 301..320`、`stg_zh_01` 第 1 天即解鎖）。最新原始課綱統計：`chapters: 20`、`stages: 160`、`slots: 364`、`pools: 330`、`variants: 1,890`。目前啟用內容包維持 `v1.5.0`，待以真實 TTS 建置並切換。完整設計規格請見 [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md) 與 [docs/designs/rule_based_reasoning_puzzles.md](docs/designs/rule_based_reasoning_puzzles.md)，版本異動紀錄請見 [CHANGELOG.md](CHANGELOG.md)。
 
 這是一套由家長自建、運行於家庭區域網路的互動學習 RPG 軟體，專為台灣國小二年級、發展遲緩且專注力不足（ADHD）的異卵雙胞胎兄弟設計，並將設計與原始碼公開，希望能幫助其他面臨相似學習與教養情境的家長。
 

@@ -319,6 +319,26 @@ export class ApiClient {
     return this._fetchJson("/api/v1/parent/overview", { method: "GET" });
   }
 
+  createParentProfile(payload) {
+    return this._fetchJson("/api/v1/parent/profiles", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  }
+
+  updateParentProfile(profileId, patch) {
+    return this._fetchJson(`/api/v1/parent/profiles/${encodeURIComponent(profileId)}`, {
+      method: "PATCH",
+      body: JSON.stringify(patch),
+    });
+  }
+
+  archiveParentProfile(profileId) {
+    return this._fetchJson(`/api/v1/parent/profiles/${encodeURIComponent(profileId)}`, {
+      method: "DELETE",
+    });
+  }
+
   getFontAuditData() {
     return this._fetchJson("/api/v1/parent/font-audit", { method: "GET" });
   }

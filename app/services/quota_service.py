@@ -243,9 +243,9 @@ def _sibling_can_play_today(
     cfg: dict[str, Any],
     now: int,
 ) -> bool:
-    """Return True if another twin profile exists and still has daily quota remaining."""
+    """Return True if another active profile exists and still has daily quota remaining."""
     siblings = conn.execute(
-        "SELECT profile_id FROM profiles WHERE profile_id != ?;",
+        "SELECT profile_id FROM profiles WHERE profile_id != ? AND is_active = 1;",
         (current_profile_id,),
     ).fetchall()
     for sib in siblings:
@@ -267,17 +267,20 @@ def _maybe_backup_when_all_locked(
     backup_dir: Path | None,
     now: int,
 ) -> None:
-    """Trigger online backup + TTL purge if all profiles are daily_locked today."""
+    """Trigger online backup + TTL purge if all active profiles are daily_locked today."""
     if backup_dir is None:
         return
-    total_profiles = int(conn.execute("SELECT COUNT(*) FROM profiles;").fetchone()[0])
+    total_profiles = int(
+        conn.execute("SELECT COUNT(*) FROM profiles WHERE is_active = 1;").fetchone()[0]
+    )
     if total_profiles == 0:
         return
     locked_today = int(
         conn.execute(
             """
-            SELECT COUNT(*) FROM daily_usage_ledger
-            WHERE local_date = ? AND status = 'daily_locked';
+            SELECT COUNT(*) FROM daily_usage_ledger d
+            INNER JOIN profiles p ON p.profile_id = d.profile_id
+            WHERE d.local_date = ? AND d.status = 'daily_locked' AND p.is_active = 1;
             """,
             (local_date,),
         ).fetchone()[0]

@@ -45,15 +45,21 @@ def _load_sface_thresholds(conn: sqlite3.Connection) -> tuple[float, float]:
     return top1, margin
 
 
-def _load_enrolled_embeddings(biometrics_conn: sqlite3.Connection) -> dict[str, list[bytes]]:
+def _load_enrolled_embeddings(
+    biometrics_conn: sqlite3.Connection,
+    active_profile_ids: set[str] | None = None,
+) -> dict[str, list[bytes]]:
     rows = biometrics_conn.execute(
         "SELECT profile_id, vector_blob_512b FROM face_embeddings;"
     ).fetchall()
     grouped: dict[str, list[bytes]] = {}
     for row in rows:
+        pid = str(row["profile_id"])
+        if active_profile_ids is not None and pid not in active_profile_ids:
+            continue
         blob = row["vector_blob_512b"]
         if isinstance(blob, (bytes, bytearray)) and len(blob) == 512:
-            grouped.setdefault(str(row["profile_id"]), []).append(bytes(blob))
+            grouped.setdefault(pid, []).append(bytes(blob))
     return grouped
 
 
@@ -109,7 +115,11 @@ def face_scan(
         raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
 
     top1_thresh, margin_thresh = _load_sface_thresholds(learning_conn)
-    enrolled = _load_enrolled_embeddings(biometrics_conn)
+    active_rows = learning_conn.execute(
+        "SELECT profile_id FROM profiles WHERE is_active = 1;"
+    ).fetchall()
+    active_ids = {str(r["profile_id"]) for r in active_rows}
+    enrolled = _load_enrolled_embeddings(biometrics_conn, active_profile_ids=active_ids)
 
     return vision_port.scan_face(
         device_id=str(device["device_id"]),

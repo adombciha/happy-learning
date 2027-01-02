@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.0] - 2027-01-02
+
+### Added
+
+- **Dynamic Child Profile Management (No Hardcoded Twins)**:
+  - Added migration `app/db/migrations/003_learning_profile_management.sql` (`PRAGMA user_version = 3`) adding `is_active`, `sort_order`, `show_zhuyin`, and `zh_speech_mode` columns to `profiles` with index `idx_profiles_active_sort`.
+  - Updated `app/db/seed.py` to seed default profiles (`twin_a`/`twin_b`) **only when `profiles` is empty**, so renamed or archived profiles are never resurrected across restarts while existing databases remain intact.
+  - Added `app/services/profile_service.py` and parent CRUD endpoints (`POST /api/v1/parent/profiles`, `PATCH /api/v1/parent/profiles/{profile_id}`, `DELETE /api/v1/parent/profiles/{profile_id}` soft-archive preserving all learning history, plus last-active-profile `409` guard and automatic active-session termination on archive).
+  - Updated `/api/v1/profiles`, `/api/v1/sessions/start`, `/api/v1/auth/face-scan`, and `quota_service.py` (`_sibling_can_play_today()` and daily auto-backup count) to operate strictly on active profiles.
+  - Added **「小隊員角色管理（新增／編輯／停用）」** card in `/parent/status`, removed hardcoded `twin_a`/`twin_b` fallbacks in `web/js/parent_dashboard.js`, and updated `.mq-twin-grid` for responsive 1–6+ child login cards.
+  - Added unit tests `tests/unit/test_profile_management.py`, OpenAPI contract coverage in `tests/unit/test_openapi_contract.py`, and Playwright E2E suite `tests/e2e/test_profile_management_playwright.py`.
+
 ## [1.6.0] - 2027-01-02
 
 ### Added

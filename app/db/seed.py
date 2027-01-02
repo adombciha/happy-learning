@@ -149,33 +149,42 @@ def seed_database(
         "sface_top1_threshold": SFACE_TOP1,
         "sface_margin_threshold": SFACE_MARGIN,
         "telemetry_ttl_days": TELEMETRY_TTL_DAYS,
+        "show_zhuyin": True,
+        "zh_speech_mode": "off",
     }
 
     with transaction(learning_conn):
-        for profile in DEFAULT_PROFILES:
-            learning_conn.execute(
-                """
-                INSERT OR IGNORE INTO profiles (
-                    profile_id,
-                    display_name,
-                    theme_color,
-                    partner_id,
-                    avatar_photo_path,
-                    avatar_style,
-                    avatar_anchor_json,
-                    equipped_parts_json,
-                    unlocked_parts_json,
-                    created_at
-                ) VALUES (?, ?, ?, ?, NULL, 'default_partner', NULL, '{}', '[]', ?);
-                """,
-                (
-                    profile["profile_id"],
-                    profile["display_name"],
-                    profile["theme_color"],
-                    profile["partner_id"],
-                    now,
-                ),
-            )
+        # Seed default profiles only on a fresh empty database so renamed or
+        # archived profiles are never resurrected across server restarts.
+        profile_count = int(learning_conn.execute("SELECT COUNT(*) FROM profiles;").fetchone()[0])
+        if profile_count == 0:
+            for sort_idx, profile in enumerate(DEFAULT_PROFILES):
+                learning_conn.execute(
+                    """
+                    INSERT OR IGNORE INTO profiles (
+                        profile_id,
+                        display_name,
+                        theme_color,
+                        partner_id,
+                        avatar_photo_path,
+                        avatar_style,
+                        avatar_anchor_json,
+                        equipped_parts_json,
+                        unlocked_parts_json,
+                        is_active,
+                        sort_order,
+                        created_at
+                    ) VALUES (?, ?, ?, ?, NULL, 'default_partner', NULL, '{}', '[]', 1, ?, ?);
+                    """,
+                    (
+                        profile["profile_id"],
+                        profile["display_name"],
+                        profile["theme_color"],
+                        profile["partner_id"],
+                        sort_idx,
+                        now,
+                    ),
+                )
 
         for key, value in default_settings.items():
             learning_conn.execute(

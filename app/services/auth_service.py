@@ -172,11 +172,13 @@ class AuthService:
 
         with transaction(conn):
             profile_row = conn.execute(
-                "SELECT profile_id FROM profiles WHERE profile_id = ?;",
+                "SELECT profile_id, is_active FROM profiles WHERE profile_id = ?;",
                 (profile_id,),
             ).fetchone()
             if profile_row is None:
                 raise AuthError(404, f"Profile '{profile_id}' not found.")
+            if int(profile_row["is_active"]) == 0:
+                raise AuthError(409, f"Profile '{profile_id}' is archived.")
 
             conn.execute(
                 """

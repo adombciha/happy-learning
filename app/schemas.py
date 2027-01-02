@@ -583,6 +583,8 @@ class ProfileSummary(BaseModel):
     rest_remaining_sec: int = Field(0, ge=0)
     unlocked_parts: list[str] = Field(default_factory=list)
     equipped_parts: EquippedPartsMap = Field(default_factory=dict)
+    show_zhuyin: bool = True
+    zh_speech_mode: Literal["off", "on_tap", "auto"] = "off"
 
 
 class ProfilesResponse(BaseModel):
@@ -623,6 +625,7 @@ class SessionStartResponse(BaseModel):
     stage_manifest: dict[str, Any]
     world_manifest: dict[str, Any]
     quota: QuotaSnapshot
+    display_prefs: dict[str, Any] = Field(default_factory=dict)
 
 
 class SessionEndResponse(BaseModel):
@@ -823,9 +826,49 @@ class ReasoningDiagnostics(BaseModel):
     dead_end_count: int = 0
 
 
+ZhSpeechMode = Literal["off", "on_tap", "auto"]
+ZhuyinOverride = Literal["inherit", "on", "off"]
+ZhSpeechOverride = Literal["inherit", "off", "on_tap", "auto"]
+
+
+class ProfileCreateRequest(BaseModel):
+    display_name: str = Field(..., min_length=1, max_length=24)
+    theme_color: str = Field("#3B82F6", pattern=r"^#[0-9A-Fa-f]{6}$")
+    partner_id: str = Field(..., min_length=1, max_length=64)
+    profile_id: str | None = Field(None, pattern=r"^[a-z0-9][a-z0-9_-]{1,31}$")
+    show_zhuyin_override: ZhuyinOverride = "inherit"
+    zh_speech_mode_override: ZhSpeechOverride = "inherit"
+
+
+class ProfileUpdateRequest(BaseModel):
+    display_name: str | None = Field(None, min_length=1, max_length=24)
+    theme_color: str | None = Field(None, pattern=r"^#[0-9A-Fa-f]{6}$")
+    partner_id: str | None = Field(None, min_length=1, max_length=64)
+    is_active: bool | None = None
+    sort_order: int | None = Field(None, ge=0, le=999)
+    show_zhuyin_override: ZhuyinOverride | None = None
+    zh_speech_mode_override: ZhSpeechOverride | None = None
+
+
+class ProfileManageResponse(BaseModel):
+    profile_id: str
+    display_name: str
+    theme_color: str
+    partner_id: str
+    is_active: bool = True
+    sort_order: int = 0
+    show_zhuyin_override: ZhuyinOverride = "inherit"
+    zh_speech_mode_override: ZhSpeechOverride = "inherit"
+
+
 class TwinDiagnostics(BaseModel):
     profile_id: str
     display_name: str
+    theme_color: str = "#3B82F6"
+    is_active: bool = True
+    sort_order: int = 0
+    show_zhuyin_override: ZhuyinOverride = "inherit"
+    zh_speech_mode_override: ZhSpeechOverride = "inherit"
     lock1_first_attempt_rate: float
     lock2_mean_sec: float
     lock2_median_sec: float
@@ -847,6 +890,7 @@ class ParentOverviewResponse(BaseModel):
     twins: list[TwinDiagnostics]
     system_health: dict[str, Any]
     available_partners: dict[str, Any] = Field(default_factory=dict)
+    archived_profiles: list[ProfileManageResponse] = Field(default_factory=list)
 
 
 class PartnerUpdateRequest(BaseModel):

@@ -40,6 +40,9 @@ from app.schemas import (
     ParentSettingsUpdate,
     PartnerUpdateRequest,
     PartnerUpdateResponse,
+    ProfileCreateRequest,
+    ProfileManageResponse,
+    ProfileUpdateRequest,
 )
 from app.services.auth_service import AuthError
 from app.services.avatar_service import (
@@ -52,6 +55,14 @@ from app.services.avatar_service import (
 )
 from app.services.content_loader import validate_ivs_text_against_manifest
 from app.services.preflight import check_vision_availability, evaluate_preflight
+from app.services.profile_service import (
+    ProfileError,
+    archive_profile,
+    create_profile,
+    decode_override_columns,
+    list_archived_profiles,
+    update_profile,
+)
 from app.services.quota_service import (
     QuotaError,
     apply_unlock_today,
@@ -266,14 +277,16 @@ def get_parent_overview(
     vision_port: VisionPortDep,
     settings: SettingsDep,
 ) -> ParentOverviewResponse:
-    """Return per-twin isolated diagnostic metrics and system health status."""
+    """Return per-child isolated diagnostic metrics, archived profiles, and system health."""
     now = int(time.time())
     profiles = learning_conn.execute(
         """
-        SELECT profile_id, display_name, partner_id, avatar_photo_path,
-               avatar_style, avatar_anchor_json
+        SELECT profile_id, display_name, theme_color, partner_id,
+               avatar_photo_path, avatar_style, avatar_anchor_json,
+               is_active, sort_order, show_zhuyin, zh_speech_mode
         FROM profiles
-        ORDER BY profile_id ASC;
+        WHERE is_active = 1
+        ORDER BY sort_order ASC, created_at ASC, profile_id ASC;
         """
     ).fetchall()
 
@@ -326,6 +339,7 @@ def get_parent_overview(
             except Exception:
                 avatar_anchor = None
 
+        zhuyin_ovr, speech_ovr = decode_override_columns(prof)
         twins.append(
             compute_twin_diagnostics(
                 learning_conn,
@@ -340,6 +354,11 @@ def get_parent_overview(
                 avatar_style=prof["avatar_style"] or "default_partner",
                 avatar_url=f"/api/v1/profiles/{pid}/avatar" if has_avatar else None,
                 avatar_anchor=avatar_anchor,
+                theme_color=str(prof["theme_color"] or "#3B82F6"),
+                is_active=bool(int(prof["is_active"])),
+                sort_order=int(prof["sort_order"]),
+                show_zhuyin_override=zhuyin_ovr,
+                zh_speech_mode_override=speech_ovr,
             )
         )
 
@@ -374,7 +393,54 @@ def get_parent_overview(
         twins=twins,
         system_health=system_health,
         available_partners=normalize_characters_map(content_loader.world.characters),
+        archived_profiles=list_archived_profiles(learning_conn),
     )
+
+
+@router.post("/profiles", response_model=ProfileManageResponse, status_code=201)
+def parent_create_profile(
+    body: ProfileCreateRequest,
+    _: ParentAuthDep,
+    learning_conn: LearningConnDep,
+    content_loader: ContentLoaderDep,
+) -> ProfileManageResponse:
+    """Create a new dynamic child profile from the parent dashboard."""
+    valid_ids = set(normalize_characters_map(content_loader.world.characters).keys())
+    try:
+        return create_profile(learning_conn, body, valid_partner_ids=valid_ids)
+    except ProfileError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+
+
+@router.patch("/profiles/{profile_id}", response_model=ProfileManageResponse)
+def parent_update_profile(
+    profile_id: str,
+    body: ProfileUpdateRequest,
+    _: ParentAuthDep,
+    learning_conn: LearningConnDep,
+    content_loader: ContentLoaderDep,
+) -> ProfileManageResponse:
+    """Update child profile name, color, partner, active flag, sort order, or display overrides."""
+    valid_ids = set(normalize_characters_map(content_loader.world.characters).keys())
+    try:
+        return update_profile(learning_conn, profile_id, body, valid_partner_ids=valid_ids)
+    except ProfileError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+
+
+@router.delete("/profiles/{profile_id}", response_model=ProfileManageResponse)
+def parent_archive_profile(
+    profile_id: str,
+    _: ParentAuthDep,
+    learning_conn: LearningConnDep,
+    content_loader: ContentLoaderDep,
+) -> ProfileManageResponse:
+    """Soft-archive a child profile while preserving all learning history."""
+    valid_ids = set(normalize_characters_map(content_loader.world.characters).keys())
+    try:
+        return archive_profile(learning_conn, profile_id, valid_partner_ids=valid_ids)
+    except ProfileError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
 
 
 @router.get("/font-audit")

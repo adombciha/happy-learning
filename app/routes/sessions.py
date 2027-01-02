@@ -30,6 +30,7 @@ from app.schemas import (
 )
 from app.services.auth_service import AuthError
 from app.services.encounter_service import build_stage_manifest, load_checkpoint_with_fallback
+from app.services.profile_service import resolve_effective_display_prefs
 from app.services.quota_service import (
     QuotaError,
     build_quota_snapshot,
@@ -65,6 +66,18 @@ def start_session(
     now = int(time.time())
     if content_loader.active_pack is None:
         raise HTTPException(status_code=503, detail="No active content pack loaded.")
+
+    profile_row = learning_conn.execute(
+        """
+        SELECT profile_id, is_active, show_zhuyin, zh_speech_mode
+        FROM profiles WHERE profile_id = ?;
+        """,
+        (body.profile_id,),
+    ).fetchone()
+    if profile_row is None:
+        raise HTTPException(status_code=404, detail=f"Profile '{body.profile_id}' not found.")
+    if int(profile_row["is_active"]) == 0:
+        raise HTTPException(status_code=409, detail=f"Profile '{body.profile_id}' is archived.")
 
     try:
         ledger, cfg = prepare_ledger_for_session_start(learning_conn, body.profile_id, now_ts=now)
@@ -132,6 +145,7 @@ def start_session(
     stage_manifest = build_stage_manifest(learning_conn, pinned_pack, body.profile_id)
     world_manifest = content_loader.world.to_manifest_dict()
     quota = build_quota_snapshot(ledger, cfg, now_ts=now)
+    display_prefs = resolve_effective_display_prefs(learning_conn, profile_row)
 
     return SessionStartResponse(
         session_id=session_id,
@@ -140,6 +154,7 @@ def start_session(
         stage_manifest=stage_manifest,
         world_manifest=world_manifest,
         quota=quota,
+        display_prefs=display_prefs,
     )
 
 
