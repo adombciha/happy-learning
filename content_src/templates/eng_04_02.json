@@ -1,0 +1,531 @@
+{
+  "template_id": "eng_04_02",
+  "pool_id": "pool_eng_04_02",
+  "concept_id": "eng_c04_phonics_letter",
+  "interaction_type": "english_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_eng_04_02_001",
+      "pool_id": "pool_eng_04_02",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "apple",
+          "A"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "apple",
+        "target_phonics": "A — apple",
+        "target_item_id": "apple",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_b66205dba231",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts apple?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "蘋果開頭是 A",
+        "options": [
+          {
+            "option_id": "opt_letter_n",
+            "label_en": "N",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "N"
+          },
+          {
+            "option_id": "opt_letter_m",
+            "label_en": "M",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "M"
+          },
+          {
+            "option_id": "opt_letter_a",
+            "label_en": "A",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "A"
+          },
+          {
+            "option_id": "opt_letter_d",
+            "label_en": "D",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "D"
+          }
+        ],
+        "correct_option_id": "opt_letter_a",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_cb7e6d98429c",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! A starts apple!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_04_02_002",
+      "pool_id": "pool_eng_04_02",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "orange",
+          "O"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "orange",
+        "target_phonics": "O — orange",
+        "target_item_id": "orange",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_f7e3af971ccd",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts orange?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "橘子開頭是 O",
+        "options": [
+          {
+            "option_id": "opt_letter_o",
+            "label_en": "O",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "O"
+          },
+          {
+            "option_id": "opt_letter_e",
+            "label_en": "E",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "E"
+          },
+          {
+            "option_id": "opt_letter_c",
+            "label_en": "C",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "C"
+          },
+          {
+            "option_id": "opt_letter_t",
+            "label_en": "T",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "T"
+          }
+        ],
+        "correct_option_id": "opt_letter_o",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_e4f8fcbf66a8",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! O starts orange!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_04_02_003",
+      "pool_id": "pool_eng_04_02",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "banana",
+          "B"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "banana",
+        "target_phonics": "B — banana",
+        "target_item_id": "banana",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_471502137a75",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts banana?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "香蕉開頭是 B",
+        "options": [
+          {
+            "option_id": "opt_letter_a",
+            "label_en": "A",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "A"
+          },
+          {
+            "option_id": "opt_letter_b",
+            "label_en": "B",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "B"
+          },
+          {
+            "option_id": "opt_letter_n",
+            "label_en": "N",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "N"
+          },
+          {
+            "option_id": "opt_letter_t",
+            "label_en": "T",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "T"
+          }
+        ],
+        "correct_option_id": "opt_letter_b",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_8c70d10ff94f",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! B starts banana!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_04_02_004",
+      "pool_id": "pool_eng_04_02",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "berry",
+          "B"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "berry",
+        "target_phonics": "B — berry",
+        "target_item_id": "berry",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_3370ba705e87",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts berry?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "莓果開頭是 B",
+        "options": [
+          {
+            "option_id": "opt_letter_k",
+            "label_en": "K",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "K"
+          },
+          {
+            "option_id": "opt_letter_b",
+            "label_en": "B",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "B"
+          },
+          {
+            "option_id": "opt_letter_r",
+            "label_en": "R",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "R"
+          },
+          {
+            "option_id": "opt_letter_t",
+            "label_en": "T",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "T"
+          }
+        ],
+        "correct_option_id": "opt_letter_b",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_5f28f937be69",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! B starts berry!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_04_02_005",
+      "pool_id": "pool_eng_04_02",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "cake",
+          "C"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "cake",
+        "target_phonics": "C — cake",
+        "target_item_id": "cake",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_cc54357e6514",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts cake?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "蛋糕開頭是 C",
+        "options": [
+          {
+            "option_id": "opt_letter_d",
+            "label_en": "D",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "D"
+          },
+          {
+            "option_id": "opt_letter_b",
+            "label_en": "B",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "B"
+          },
+          {
+            "option_id": "opt_letter_w",
+            "label_en": "W",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "W"
+          },
+          {
+            "option_id": "opt_letter_c",
+            "label_en": "C",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "C"
+          }
+        ],
+        "correct_option_id": "opt_letter_c",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_f26c5b7699f1",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! C starts cake!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_04_02_006",
+      "pool_id": "pool_eng_04_02",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "cookie",
+          "C"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "cookie",
+        "target_phonics": "C — cookie",
+        "target_item_id": "cookie",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_0ff42ebd8504",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts cookie?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "餅乾開頭是 C",
+        "options": [
+          {
+            "option_id": "opt_letter_c",
+            "label_en": "C",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "C"
+          },
+          {
+            "option_id": "opt_letter_r",
+            "label_en": "R",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "R"
+          },
+          {
+            "option_id": "opt_letter_k",
+            "label_en": "K",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "K"
+          },
+          {
+            "option_id": "opt_letter_n",
+            "label_en": "N",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "N"
+          }
+        ],
+        "correct_option_id": "opt_letter_c",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_b2e99a1b11a7",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! C starts cookie!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

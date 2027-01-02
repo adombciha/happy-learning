@@ -12,12 +12,12 @@
   "panel_templates": [
     {
       "en": "Patrol Cat sees the half hour.",
-      "zh_plain": "現在是{hour}點半喔！",
-      "zh_ivs": "現在是{hour}點半喔！"
+      "zh_plain": "看一看時鐘長短針。",
+      "zh_ivs": "看一看時鐘長短針。"
     }
   ],
-  "payload_en_template": "Look at the clock: {time_en}.",
-  "payload_zh_template": "現在是{time_zh}，時鐘是幾點幾分？",
+  "payload_en_template": "Look at the clock hands. What time is it?",
+  "payload_zh_template": "看一看時鐘，現在是幾點幾分？",
   "cases": [
     {"hour": 2, "minute": 30, "elapsed_minutes": 0},
     {"hour": 4, "minute": 30, "elapsed_minutes": 0},

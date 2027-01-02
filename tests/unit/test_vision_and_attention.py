@@ -41,6 +41,7 @@ from app.vision.attention_engine import (
 )
 from app.vision.enroll_helper import (
     cartoonize_avatar,
+    detect_avatar_anchor,
     detect_image_format,
     extract_embedding,
     validate_and_decode_image,
@@ -1130,3 +1131,83 @@ def test_delete_parent_biometrics_wipes_db_ram_and_scrubs_telemetry(
 
     # Static paper-doll avatar preserved independently of biometric wipe
     assert avatar_file.is_file()
+
+
+def test_detect_avatar_anchor_yunet_alignment_and_fallbacks(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import cv2
+
+    models_dir = tmp_path / "models"
+    models_dir.mkdir()
+    yunet_file = models_dir / "yunet_test.onnx"
+    yunet_file.write_bytes(b"FAKE_YUNET")
+
+    settings = Settings(
+        data_dir=tmp_path / "data",
+        models_dir=models_dir,
+        yunet_model_file="yunet_test.onnx",
+    )
+    raw_jpeg = _make_jpeg_bytes(256, 256, color=(200, 180, 160))
+
+    # Missing model -> graceful None
+    missing_settings = Settings(
+        data_dir=tmp_path / "data2",
+        models_dir=tmp_path / "empty_models",
+        yunet_model_file="missing.onnx",
+    )
+    assert detect_avatar_anchor(raw_jpeg, settings=missing_settings) is None
+
+    # Synthetic tilted face inside 512x512 crop: eyes slightly tilted down-right (+10 deg)
+    class _StubDetector:
+        def __init__(self, faces: np.ndarray | None) -> None:
+            self._faces = faces
+
+        def detect(self, bgr: np.ndarray) -> tuple[int, np.ndarray | None]:
+            _ = bgr
+            return (1, self._faces)
+
+    # Zero faces -> None
+    monkeypatch.setattr(
+        cv2.FaceDetectorYN,
+        "create",
+        lambda *args, **kwargs: _StubDetector(None),
+    )
+    assert detect_avatar_anchor(raw_jpeg, settings=settings) is None
+
+    # One face slightly off-center (bw=240, bh=260, tilted eyes, nose around (280, 260))
+    row = np.array(
+        [
+            [140.0, 120.0, 240.0, 260.0, 220.0, 210.0, 320.0, 227.6, 275.0, 262.0, 0, 0, 0, 0, 0.96]
+        ],
+        dtype=np.float32,
+    )
+    monkeypatch.setattr(
+        cv2.FaceDetectorYN,
+        "create",
+        lambda *args, **kwargs: _StubDetector(row),
+    )
+    anchor = detect_avatar_anchor(raw_jpeg, settings=settings)
+    assert anchor is not None
+    # Tilted down-right eyes yield negative rot_deg to level horizontally
+    assert -20.0 <= anchor.rot_deg < -5.0
+    assert 0.25 <= anchor.cx <= 0.75
+    assert 0.25 <= anchor.cy <= 0.75
+    assert 0.70 <= anchor.scale <= 1.45
+
+    # Extreme tilt & tiny face get clamped safely
+    extreme_row = np.array(
+        [[10.0, 10.0, 30.0, 30.0, 10.0, 10.0, 20.0, 40.0, 15.0, 25.0, 0, 0, 0, 0, 0.9]],
+        dtype=np.float32,
+    )
+    monkeypatch.setattr(
+        cv2.FaceDetectorYN,
+        "create",
+        lambda *args, **kwargs: _StubDetector(extreme_row),
+    )
+    clamped = detect_avatar_anchor(raw_jpeg, settings=settings)
+    assert clamped is not None
+    assert clamped.rot_deg == -20.0
+    assert clamped.cx == 0.25
+    assert clamped.cy == 0.25
+    assert clamped.scale == 1.45

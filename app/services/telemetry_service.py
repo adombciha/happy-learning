@@ -14,6 +14,8 @@ from typing import Any
 from app.config import LOCK2_LATENCY_CAP_SEC, TELEMETRY_TTL_DAYS
 from app.db.connection import purge_expired_records, transaction
 from app.schemas import (
+    AvatarAnchor,
+    AvatarStyle,
     ChapterDiagnostics,
     ReasoningDiagnostics,
     StageProgressSummary,
@@ -247,6 +249,10 @@ def compute_twin_diagnostics(
     quota_dict: dict[str, Any],
     live_attention: dict[str, Any] | None = None,
     chapter_progress: list[ChapterDiagnostics] | None = None,
+    partner_id: str = "patrol_blue",
+    avatar_style: AvatarStyle = "default_partner",
+    avatar_url: str | None = None,
+    avatar_anchor: AvatarAnchor | None = None,
 ) -> TwinDiagnostics:
     """Compute per-twin diagnostic metrics cleanly isolated from sibling data."""
     rows = conn.execute(
@@ -424,6 +430,10 @@ def compute_twin_diagnostics(
         quota=quota_dict,
         chapter_progress=chapter_progress if chapter_progress is not None else [],
         reasoning_diagnostics=reasoning_diag,
+        partner_id=partner_id,
+        avatar_style=avatar_style,
+        avatar_url=avatar_url,
+        avatar_anchor=avatar_anchor,
     )
 
 

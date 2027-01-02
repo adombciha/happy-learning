@@ -3654,3 +3654,249 @@ def test_reasoning_telemetry_emission_and_parent_overview(
         assert rd["rule_check_first_try_correct"] == 1
         assert rd["rule_check_accuracy"] == pytest.approx(1.0)
 
+
+def test_english_quest_v15_lifecycle_and_parent_audit(tmp_path: Path) -> None:
+    """Full V1.5 english_quest_v1 lifecycle using a fast isolated tmp_path pack."""
+    from tests.conftest import build_fast_v15_test_pack
+
+    repo_root = Path(__file__).resolve().parents[2]
+    packs_root = tmp_path / "packs"
+    active_pack_path = build_fast_v15_test_pack(packs_root, version="v1.5.0-test")
+
+    settings = Settings(
+        app_host="127.0.0.1",
+        app_port=8000,
+        vision_enabled=False,
+        learning_db_path=tmp_path / "learning.db",
+        biometrics_db_path=tmp_path / "biometrics.db",
+        backup_dir=tmp_path / "backups",
+        avatar_dir=tmp_path / "avatars",
+        models_dir=tmp_path / "models",
+        active_pack_path=active_pack_path,
+        world_registry_dir=repo_root / "world_registry",
+        world_registry_local_dir=tmp_path / "local_world",
+        assets_manifest_path=repo_root / "content_src" / "assets_manifest.json",
+        tls_cert_file=None,
+        tls_key_file=None,
+        parent_pin_initial="2468",
+    )
+    app = create_app(settings)
+    with TestClient(app) as client:
+        # Pair & start session directly (no math stage cleared yet!)
+        pair_device(client)
+        sess = client.post(
+            "/api/v1/sessions/start",
+            json={"profile_id": "twin_a", "login_method": "fallback_tap"},
+        )
+        assert sess.status_code == 200
+        stages = {s["stage_id"]: s for s in sess.json()["stage_manifest"]["stages"]}
+        assert stages["stg_eng_01"]["progress"]["status"] == "available"
+        assert stages["stg_eng_02"]["progress"]["status"] == "locked"
+
+        # Start Day-1 unlocked English Stage 1 (7 wish-list animals)
+        enc = client.post("/api/v1/encounters/start", json={"stage_id": "stg_eng_01"})
+        assert enc.status_code == 200
+        v1 = enc.json()["variant"]
+        assert v1["interaction_type"] == "english_quest_v1"
+        assert v1["payload"]["mode"] == "listen_picture"
+        assert len(v1["payload"]["options"]) == 4
+
+        # Wrong answer -> closure_spec.mode == english_demo + isomorphic swap
+        wrong_opt = next(
+            o["option_id"]
+            for o in v1["payload"]["options"]
+            if o["option_id"] != v1["payload"]["correct_option_id"]
+        )
+        r_wrong1 = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "eng-w1",
+                "turn_seq": 1,
+                "stage_id": "stg_eng_01",
+                "slot_id": v1["slot_id"],
+                "variant_id": v1["variant_id"],
+                "lock_step": None,
+                "answer_payload": {"option_id": wrong_opt},
+                "latency_ms": 400,
+            },
+        )
+        assert r_wrong1.status_code == 200
+        j1 = r_wrong1.json()
+        assert j1["is_correct"] is False
+        assert j1["closure_spec"]["mode"] == "english_demo"
+        assert j1["next_variant"]["variant_id"] != v1["variant_id"]
+
+        # 2nd wrong answer escalates scaffold to L2
+        v1b = j1["next_variant"]
+        wrong_opt2 = next(
+            o["option_id"]
+            for o in v1b["payload"]["options"]
+            if o["option_id"] != v1b["payload"]["correct_option_id"]
+        )
+        r_wrong2 = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "eng-w2",
+                "turn_seq": 2,
+                "stage_id": "stg_eng_01",
+                "slot_id": v1b["slot_id"],
+                "variant_id": v1b["variant_id"],
+                "lock_step": None,
+                "answer_payload": {"option_id": wrong_opt2},
+                "latency_ms": 400,
+            },
+        )
+        assert r_wrong2.status_code == 200
+        assert r_wrong2.json()["scaffold_level"] == "L2"
+
+        # Solve slot 1 (assisted) -> advances to slot 2 (phonics_letter)
+        v1c = r_wrong2.json()["next_variant"]
+        r_ok1 = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "eng-ok1",
+                "turn_seq": 3,
+                "stage_id": "stg_eng_01",
+                "slot_id": v1c["slot_id"],
+                "variant_id": v1c["variant_id"],
+                "lock_step": None,
+                "answer_payload": {"option_id": v1c["payload"]["correct_option_id"]},
+                "latency_ms": 600,
+            },
+        )
+        assert r_ok1.status_code == 200
+        v2 = r_ok1.json()["next_variant"]
+        assert v2["payload"]["mode"] == "phonics_letter"
+
+        # Solve slot 2 (independent) -> 2 stars (1/2 = 0.50), badge_eng_01 & stg_eng_02 unlocked
+        r_ok2 = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "eng-ok2",
+                "turn_seq": 4,
+                "stage_id": "stg_eng_01",
+                "slot_id": v2["slot_id"],
+                "variant_id": v2["variant_id"],
+                "lock_step": None,
+                "answer_payload": {"option_id": v2["payload"]["correct_option_id"]},
+                "latency_ms": 600,
+            },
+        )
+        assert r_ok2.status_code == 200
+        j_clear = r_ok2.json()
+        assert j_clear["stage_cleared"] is True
+        assert j_clear["ui_phase"] == "REWARD_EQUIP"
+        assert j_clear["stars"] == 2
+        assert "badge_eng_01" in j_clear["newly_unlocked_parts"]
+
+        # Parent overview surfaces english_quest stage_track & font-audit passes ivs_ok
+        login_parent(client)
+        ov = client.get("/api/v1/parent/overview").json()
+        twin_a = next(t for t in ov["twins"] if t["profile_id"] == "twin_a")
+        ch1 = next(c for c in twin_a["chapter_progress"] if c["chapter_index"] == 1)
+        eng_row = next(s for s in ch1["stages"] if s["stage_id"] == "stg_eng_01")
+        assert eng_row["stage_track"] == "english_quest"
+        assert eng_row["status"] == "cleared"
+
+        fa = client.get("/api/v1/parent/font-audit").json()
+        eng_entries = [
+            s
+            for s in fa["strings"]
+            if "stg_eng_01" in s["source"] or "pool_eng_01" in s["source"]
+        ]
+        assert eng_entries
+        assert all(s["ivs_ok"] for s in eng_entries)
+
+
+def test_partner_switch_idor_and_auto_anchor_endpoints(tmp_path: Path) -> None:
+    """Validate child/parent partner switching to red_panda, IDOR 403, and auto-anchor API."""
+    from tests.conftest import build_fast_v15_test_pack
+
+    repo_root = Path(__file__).resolve().parents[2]
+    active_pack_path = build_fast_v15_test_pack(
+        tmp_path / "packs_partner", version="v1.5.0-partner"
+    )
+    settings = Settings(
+        app_host="127.0.0.1",
+        app_port=8000,
+        vision_enabled=False,
+        learning_db_path=tmp_path / "learning.db",
+        biometrics_db_path=tmp_path / "biometrics.db",
+        backup_dir=tmp_path / "backups",
+        avatar_dir=tmp_path / "avatars",
+        models_dir=tmp_path / "models",
+        active_pack_path=active_pack_path,
+        world_registry_dir=repo_root / "world_registry",
+        world_registry_local_dir=tmp_path / "local_world",
+        assets_manifest_path=repo_root / "content_src" / "assets_manifest.json",
+        tls_cert_file=None,
+        tls_key_file=None,
+        parent_pin_initial="2468",
+    )
+    app = create_app(settings)
+    with TestClient(app) as client:
+        pair_device(client)
+        sess = client.post(
+            "/api/v1/sessions/start",
+            json={"profile_id": "twin_a", "login_method": "fallback_tap"},
+        )
+        assert sess.status_code == 200
+
+        # Child can switch own partner to red_panda
+        r_ok = client.put(
+            "/api/v1/profiles/twin_a/partner",
+            json={"partner_id": "red_panda"},
+        )
+        assert r_ok.status_code == 200
+        assert r_ok.json()["partner_id"] == "red_panda"
+        assert r_ok.json()["theme_color"] == "#3B82F6"
+
+        # IDOR: twin_a cannot mutate twin_b's partner
+        r_idor = client.put(
+            "/api/v1/profiles/twin_b/partner",
+            json={"partner_id": "red_panda"},
+        )
+        assert r_idor.status_code == 403
+
+        # Unknown partner rejected with 422
+        r_bad = client.put(
+            "/api/v1/profiles/twin_a/partner",
+            json={"partner_id": "unknown_dragon"},
+        )
+        assert r_bad.status_code == 422
+
+        # Parent dashboard can switch twin_b to red_panda and sees available_partners
+        login_parent(client)
+        r_parent_sw = client.put(
+            "/api/v1/parent/profiles/twin_b/partner",
+            json={"partner_id": "red_panda"},
+        )
+        assert r_parent_sw.status_code == 200
+        assert r_parent_sw.json()["partner_id"] == "red_panda"
+
+        ov = client.get("/api/v1/parent/overview").json()
+        assert "red_panda" in ov["available_partners"]
+        t_a = next(t for t in ov["twins"] if t["profile_id"] == "twin_a")
+        t_b = next(t for t in ov["twins"] if t["profile_id"] == "twin_b")
+        assert t_a["partner_id"] == "red_panda"
+        assert t_b["partner_id"] == "red_panda"
+
+        # Auto-anchor returns detected=False gracefully under M1 NullVisionPort
+        r_auto = client.post(
+            "/api/v1/parent/avatar/auto-anchor",
+            content=make_jpeg_bytes(),
+            headers={"Content-Type": "application/octet-stream"},
+        )
+        assert r_auto.status_code == 200
+        auto_json = r_auto.json()
+        assert auto_json["detected"] is False
+        assert auto_json["anchor"]["cx"] == 0.5
+
+        # Invalid image payload rejected with 400
+        r_bad_img = client.post(
+            "/api/v1/parent/avatar/auto-anchor",
+            content=b"NOT_AN_IMAGE",
+            headers={"Content-Type": "application/octet-stream"},
+        )
+        assert r_bad_img.status_code == 400
+

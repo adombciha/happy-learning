@@ -1,0 +1,525 @@
+{
+  "template_id": "eng_05_01",
+  "pool_id": "pool_eng_05_01",
+  "concept_id": "eng_c05_listen_picture",
+  "interaction_type": "english_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_eng_05_01_001",
+      "pool_id": "pool_eng_05_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "apple"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "red apple",
+        "target_phonics": "r-e-d-a-p-p-l-e",
+        "target_item_id": "apple",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_81cd460af818",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the red apple!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "紅蘋果",
+        "options": [
+          {
+            "option_id": "opt_sticker",
+            "label_en": "purple sticker",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "sticker",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_leaf",
+            "label_en": "green leaf",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "leaf",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_apple",
+            "label_en": "red apple",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "apple",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_banana",
+            "label_en": "yellow banana",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "banana",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_apple",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_8e21291f451d",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Red apple!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_05_01_002",
+      "pool_id": "pool_eng_05_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "orange"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "orange",
+        "target_phonics": "o-r-a-n-g-e",
+        "target_item_id": "orange",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_b5d631d85da6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the orange!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "橘子",
+        "options": [
+          {
+            "option_id": "opt_leaf",
+            "label_en": "green leaf",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "leaf",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_waterdrop",
+            "label_en": "blue drop",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "waterdrop",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_orange",
+            "label_en": "orange",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "orange",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_banana",
+            "label_en": "yellow banana",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "banana",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_orange",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_95e7cd2d289f",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Orange!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_05_01_003",
+      "pool_id": "pool_eng_05_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "banana"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "yellow banana",
+        "target_phonics": "y-e-l-l-o-w-b-a-n-a-n-a",
+        "target_item_id": "banana",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_e37d878b42f2",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the yellow banana!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "黃香蕉",
+        "options": [
+          {
+            "option_id": "opt_banana",
+            "label_en": "yellow banana",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "banana",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_sticker",
+            "label_en": "purple sticker",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "sticker",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_leaf",
+            "label_en": "green leaf",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "leaf",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_apple",
+            "label_en": "red apple",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "apple",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_banana",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_57217a647172",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Yellow banana!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_05_01_004",
+      "pool_id": "pool_eng_05_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "leaf"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "green leaf",
+        "target_phonics": "g-r-e-e-n-l-e-a-f",
+        "target_item_id": "leaf",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_334b0e2305f6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the green leaf!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "綠葉子",
+        "options": [
+          {
+            "option_id": "opt_leaf",
+            "label_en": "green leaf",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "leaf",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_orange",
+            "label_en": "orange",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "orange",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_apple",
+            "label_en": "red apple",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "apple",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_banana",
+            "label_en": "yellow banana",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "banana",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_leaf",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_ab4c405b46e5",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Green leaf!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_05_01_005",
+      "pool_id": "pool_eng_05_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "waterdrop"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "blue drop",
+        "target_phonics": "b-l-u-e-d-r-o-p",
+        "target_item_id": "waterdrop",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_940b293096ab",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the blue drop!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "藍水滴",
+        "options": [
+          {
+            "option_id": "opt_orange",
+            "label_en": "orange",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "orange",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_banana",
+            "label_en": "yellow banana",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "banana",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_waterdrop",
+            "label_en": "blue drop",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "waterdrop",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_apple",
+            "label_en": "red apple",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "apple",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_waterdrop",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_ddfdd46ce810",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Blue drop!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_05_01_006",
+      "pool_id": "pool_eng_05_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "sticker"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "purple sticker",
+        "target_phonics": "p-u-r-p-l-e-s-t-i-c-k-e-r",
+        "target_item_id": "sticker",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_ff80b5df2210",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the purple sticker!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "紫貼紙",
+        "options": [
+          {
+            "option_id": "opt_orange",
+            "label_en": "orange",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "orange",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_sticker",
+            "label_en": "purple sticker",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "sticker",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_apple",
+            "label_en": "red apple",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "apple",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_banana",
+            "label_en": "yellow banana",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "banana",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_sticker",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_6c298cfb82d6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Purple sticker!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

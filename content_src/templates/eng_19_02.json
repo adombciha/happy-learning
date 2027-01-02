@@ -1,0 +1,531 @@
+{
+  "template_id": "eng_19_02",
+  "pool_id": "pool_eng_19_02",
+  "concept_id": "eng_c19_sentence_scene",
+  "interaction_type": "english_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_eng_19_02_001",
+      "pool_id": "pool_eng_19_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "park",
+          "play safely in the sunny park."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Play safely in the sunny park.",
+        "target_phonics": "park",
+        "target_item_id": "park",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_920a5e648b97",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Play safely in the sunny park.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "在公園安全玩",
+        "options": [
+          {
+            "option_id": "opt_shop",
+            "label_en": "shop",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "shop",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_library",
+            "label_en": "library",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "library",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_park",
+            "label_en": "park",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "park",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_bridge",
+            "label_en": "bridge",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bridge",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_park",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_a233ef7a8c41",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Park!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_19_02_002",
+      "pool_id": "pool_eng_19_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "school",
+          "meet friends at school today."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Meet friends at school today.",
+        "target_phonics": "school",
+        "target_item_id": "school",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_d0777d0786de",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Meet friends at school today.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "去學校見朋友",
+        "options": [
+          {
+            "option_id": "opt_school",
+            "label_en": "school",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "school",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_shop",
+            "label_en": "shop",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "shop",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_station",
+            "label_en": "station",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "station",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_bridge",
+            "label_en": "bridge",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bridge",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_school",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_a9e1319fc58e",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! School!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_19_02_003",
+      "pool_id": "pool_eng_19_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "library",
+          "be quiet in the library."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Be quiet in the library.",
+        "target_phonics": "library",
+        "target_item_id": "library",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_51f608ead176",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Be quiet in the library.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "在圖書館輕聲細語",
+        "options": [
+          {
+            "option_id": "opt_station",
+            "label_en": "station",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "station",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_library",
+            "label_en": "library",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "library",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_shop",
+            "label_en": "shop",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "shop",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_park",
+            "label_en": "park",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "park",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_library",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_85236045d099",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Library!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_19_02_004",
+      "pool_id": "pool_eng_19_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "shop",
+          "pay politely at the shop."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Pay politely at the shop.",
+        "target_phonics": "shop",
+        "target_item_id": "shop",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_87342908d56c",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pay politely at the shop.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "在商店禮貌付款",
+        "options": [
+          {
+            "option_id": "opt_bridge",
+            "label_en": "bridge",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bridge",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_park",
+            "label_en": "park",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "park",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_shop",
+            "label_en": "shop",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "shop",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_station",
+            "label_en": "station",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "station",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_shop",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_c420e9925dec",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Shop!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_19_02_005",
+      "pool_id": "pool_eng_19_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "bridge",
+          "walk carefully on the bridge."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Walk carefully on the bridge.",
+        "target_phonics": "bridge",
+        "target_item_id": "bridge",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_e4bf20da634d",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Walk carefully on the bridge.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "走過小橋要小心",
+        "options": [
+          {
+            "option_id": "opt_library",
+            "label_en": "library",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "library",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_shop",
+            "label_en": "shop",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "shop",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_school",
+            "label_en": "school",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "school",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_bridge",
+            "label_en": "bridge",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bridge",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_bridge",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_4d4aade7560f",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Bridge!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_19_02_006",
+      "pool_id": "pool_eng_19_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "station",
+          "line up at the station."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Line up at the station.",
+        "target_phonics": "station",
+        "target_item_id": "station",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_4de1779eca59",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Line up at the station.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "在車站排好隊",
+        "options": [
+          {
+            "option_id": "opt_station",
+            "label_en": "station",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "station",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_school",
+            "label_en": "school",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "school",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_shop",
+            "label_en": "shop",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "shop",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_park",
+            "label_en": "park",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "park",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_station",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_8cebbbf6dac0",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Station!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

@@ -11,13 +11,13 @@
   "item_id": "clock",
   "panel_templates": [
     {
-      "en": "Patrol Cat counts five-minute ticks.",
+      "en": "Patrol Cat counts the minute ticks.",
       "zh_plain": "長針一格是五分鐘。",
       "zh_ivs": "長針一格是五分鐘。"
     }
   ],
-  "payload_en_template": "The clock shows {time_en}.",
-  "payload_zh_template": "時鐘現在指著{time_zh}，是幾點幾分？",
+  "payload_en_template": "Look at the clock hands. What time is it?",
+  "payload_zh_template": "看一看時鐘長短針，現在是幾點幾分？",
   "cases": [
     {"hour": 1, "minute": 15, "elapsed_minutes": 0},
     {"hour": 3, "minute": 45, "elapsed_minutes": 0},

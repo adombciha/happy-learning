@@ -6881,6 +6881,787 @@
           "boss_damage_weight": 0
         }
       ]
+    },
+    {
+      "stage_id": "stg_eng_01",
+      "order": 201,
+      "chapter": 1,
+      "stage_track": "english_quest",
+      "boss_id": null,
+      "title_zh": "英文冒險：許願小動物",
+      "title_ivs": "許願小動物英文",
+      "biome_id": "biome_sunny_park",
+      "dispatch_beat_id": "beat_eng_01",
+      "unlock_after_stage_id": null,
+      "reward_part_ids": [
+        "badge_eng_01"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_eng_01_01",
+          "stage_id": "stg_eng_01",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c01_listen_picture",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_01_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_eng_01_02",
+          "stage_id": "stg_eng_01",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c01_phonics_letter",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_01_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_eng_02",
+      "order": 202,
+      "chapter": 2,
+      "stage_track": "english_quest",
+      "boss_id": null,
+      "title_zh": "英文冒險：書包與文具",
+      "title_ivs": "書包文具英文戰",
+      "biome_id": "biome_builder_yard",
+      "dispatch_beat_id": "beat_eng_02",
+      "unlock_after_stage_id": "stg_eng_01",
+      "reward_part_ids": [
+        "goggles_eng_02"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_eng_02_01",
+          "stage_id": "stg_eng_02",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c02_listen_picture",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_02_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_eng_02_02",
+          "stage_id": "stg_eng_02",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c02_phonics_letter",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_02_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_eng_03",
+      "order": 203,
+      "chapter": 3,
+      "stage_track": "english_quest",
+      "boss_id": null,
+      "title_zh": "英文冒險：救援小裝備",
+      "title_ivs": "救援裝備英文戰",
+      "biome_id": "biome_sky_meadow",
+      "dispatch_beat_id": "beat_eng_03",
+      "unlock_after_stage_id": "stg_eng_02",
+      "reward_part_ids": [
+        "hat_eng_03"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_eng_03_01",
+          "stage_id": "stg_eng_03",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c03_listen_picture",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_03_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_eng_03_02",
+          "stage_id": "stg_eng_03",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c03_phonics_letter",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_03_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_eng_04",
+      "order": 204,
+      "chapter": 4,
+      "stage_track": "english_quest",
+      "boss_id": null,
+      "title_zh": "英文冒險：水果與點心",
+      "title_ivs": "水果點心英文戰",
+      "biome_id": "biome_clock_tower",
+      "dispatch_beat_id": "beat_eng_04",
+      "unlock_after_stage_id": "stg_eng_03",
+      "reward_part_ids": [
+        "vest_eng_04"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_eng_04_01",
+          "stage_id": "stg_eng_04",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c04_listen_picture",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_04_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_eng_04_02",
+          "stage_id": "stg_eng_04",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c04_phonics_letter",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_04_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_eng_05",
+      "order": 205,
+      "chapter": 5,
+      "stage_track": "english_quest",
+      "boss_id": null,
+      "title_zh": "英文冒險：顏色與小物",
+      "title_ivs": "顏色小物英文戰",
+      "biome_id": "biome_hydro_dam",
+      "dispatch_beat_id": "beat_eng_05",
+      "unlock_after_stage_id": "stg_eng_04",
+      "reward_part_ids": [
+        "cape_eng_05"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_eng_05_01",
+          "stage_id": "stg_eng_05",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c05_listen_picture",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_05_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_eng_05_02",
+          "stage_id": "stg_eng_05",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c05_sentence_scene",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_05_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_eng_06",
+      "order": 206,
+      "chapter": 6,
+      "stage_track": "english_quest",
+      "boss_id": null,
+      "title_zh": "英文冒險：數量一起數",
+      "title_ivs": "數量一起數󠇡英文",
+      "biome_id": "biome_market_square",
+      "dispatch_beat_id": "beat_eng_06",
+      "unlock_after_stage_id": "stg_eng_05",
+      "reward_part_ids": [
+        "frame_eng_06"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_eng_06_01",
+          "stage_id": "stg_eng_06",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c06_listen_picture",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_06_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_eng_06_02",
+          "stage_id": "stg_eng_06",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c06_sentence_scene",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_06_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_eng_07",
+      "order": 207,
+      "chapter": 7,
+      "stage_track": "english_quest",
+      "boss_id": null,
+      "title_zh": "英文冒險：動物救難隊",
+      "title_ivs": "動物救難隊英文",
+      "biome_id": "biome_measure_park",
+      "dispatch_beat_id": "beat_eng_07",
+      "unlock_after_stage_id": "stg_eng_06",
+      "reward_part_ids": [
+        "badge_eng_07"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_eng_07_01",
+          "stage_id": "stg_eng_07",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c07_listen_picture",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_07_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_eng_07_02",
+          "stage_id": "stg_eng_07",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c07_sentence_scene",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_07_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_eng_08",
+      "order": 208,
+      "chapter": 8,
+      "stage_track": "english_quest",
+      "boss_id": null,
+      "title_zh": "英文冒險：美味點心餐",
+      "title_ivs": "美味點心餐英文",
+      "biome_id": "biome_breeze_valley",
+      "dispatch_beat_id": "beat_eng_08",
+      "unlock_after_stage_id": "stg_eng_07",
+      "reward_part_ids": [
+        "goggles_eng_08"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_eng_08_01",
+          "stage_id": "stg_eng_08",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c08_listen_picture",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_08_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_eng_08_02",
+          "stage_id": "stg_eng_08",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c08_sentence_scene",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_08_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_eng_09",
+      "order": 209,
+      "chapter": 9,
+      "stage_track": "english_quest",
+      "boss_id": null,
+      "title_zh": "英文冒險：天氣與天空",
+      "title_ivs": "天氣天空英文戰",
+      "biome_id": "biome_cyber_lighthouse",
+      "dispatch_beat_id": "beat_eng_09",
+      "unlock_after_stage_id": "stg_eng_08",
+      "reward_part_ids": [
+        "hat_eng_09"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_eng_09_01",
+          "stage_id": "stg_eng_09",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c09_listen_picture",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_09_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_eng_09_02",
+          "stage_id": "stg_eng_09",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c09_sentence_scene",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_09_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_eng_10",
+      "order": 210,
+      "chapter": 10,
+      "stage_track": "english_quest",
+      "boss_id": null,
+      "title_zh": "英文冒險：初階總複習",
+      "title_ivs": "初階英文總挑戰",
+      "biome_id": "biome_prism_garden",
+      "dispatch_beat_id": "beat_eng_10",
+      "unlock_after_stage_id": "stg_eng_09",
+      "reward_part_ids": [
+        "vest_eng_10"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_eng_10_01",
+          "stage_id": "stg_eng_10",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c10_phonics_letter",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_10_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_eng_10_02",
+          "stage_id": "stg_eng_10",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c10_sentence_scene",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_10_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_eng_11",
+      "order": 211,
+      "chapter": 11,
+      "stage_track": "english_quest",
+      "boss_id": null,
+      "title_zh": "英文冒險：居家生活物",
+      "title_ivs": "居家小物英文戰",
+      "biome_id": "biome_builder_yard",
+      "dispatch_beat_id": "beat_eng_11",
+      "unlock_after_stage_id": "stg_eng_10",
+      "reward_part_ids": [
+        "cape_eng_11"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_eng_11_01",
+          "stage_id": "stg_eng_11",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c11_listen_picture",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_11_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_eng_11_02",
+          "stage_id": "stg_eng_11",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c11_phonics_letter",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_11_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_eng_12",
+      "order": 212,
+      "chapter": 12,
+      "stage_track": "english_quest",
+      "boss_id": null,
+      "title_zh": "英文冒險：救援好動作",
+      "title_ivs": "救援動作英文戰",
+      "biome_id": "biome_sharing_orchard",
+      "dispatch_beat_id": "beat_eng_12",
+      "unlock_after_stage_id": "stg_eng_11",
+      "reward_part_ids": [
+        "frame_eng_12"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_eng_12_01",
+          "stage_id": "stg_eng_12",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c12_sentence_scene",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_12_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_eng_12_02",
+          "stage_id": "stg_eng_12",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c12_phonics_letter",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_12_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_eng_13",
+      "order": 213,
+      "chapter": 13,
+      "stage_track": "english_quest",
+      "boss_id": null,
+      "title_zh": "英文冒險：圖形大發現",
+      "title_ivs": "圖形發現英文戰",
+      "biome_id": "biome_sky_meadow",
+      "dispatch_beat_id": "beat_eng_13",
+      "unlock_after_stage_id": "stg_eng_12",
+      "reward_part_ids": [
+        "badge_eng_13"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_eng_13_01",
+          "stage_id": "stg_eng_13",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c13_listen_picture",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_13_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_eng_13_02",
+          "stage_id": "stg_eng_13",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c13_sentence_scene",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_13_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_eng_14",
+      "order": 214,
+      "chapter": 14,
+      "stage_track": "english_quest",
+      "boss_id": null,
+      "title_zh": "英文冒險：每日好穿搭",
+      "title_ivs": "每日穿搭英文戰",
+      "biome_id": "biome_breeze_valley",
+      "dispatch_beat_id": "beat_eng_14",
+      "unlock_after_stage_id": "stg_eng_13",
+      "reward_part_ids": [
+        "goggles_eng_14"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_eng_14_01",
+          "stage_id": "stg_eng_14",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c14_listen_picture",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_14_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_eng_14_02",
+          "stage_id": "stg_eng_14",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c14_sentence_scene",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_14_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_eng_15",
+      "order": 215,
+      "chapter": 15,
+      "stage_track": "english_quest",
+      "boss_id": null,
+      "title_zh": "英文冒險：交通小工具",
+      "title_ivs": "交通工具英文戰",
+      "biome_id": "biome_measure_park",
+      "dispatch_beat_id": "beat_eng_15",
+      "unlock_after_stage_id": "stg_eng_14",
+      "reward_part_ids": [
+        "hat_eng_15"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_eng_15_01",
+          "stage_id": "stg_eng_15",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c15_listen_picture",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_15_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_eng_15_02",
+          "stage_id": "stg_eng_15",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c15_phonics_letter",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_15_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_eng_16",
+      "order": 216,
+      "chapter": 16,
+      "stage_track": "english_quest",
+      "boss_id": null,
+      "title_zh": "英文冒險：身體小感官",
+      "title_ivs": "身體感官英文戰",
+      "biome_id": "biome_market_square",
+      "dispatch_beat_id": "beat_eng_16",
+      "unlock_after_stage_id": "stg_eng_15",
+      "reward_part_ids": [
+        "vest_eng_16"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_eng_16_01",
+          "stage_id": "stg_eng_16",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c16_listen_picture",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_16_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_eng_16_02",
+          "stage_id": "stg_eng_16",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c16_sentence_scene",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_16_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_eng_17",
+      "order": 217,
+      "chapter": 17,
+      "stage_track": "english_quest",
+      "boss_id": null,
+      "title_zh": "英文冒險：每天好作息",
+      "title_ivs": "每天作息英文戰",
+      "biome_id": "biome_clock_tower",
+      "dispatch_beat_id": "beat_eng_17",
+      "unlock_after_stage_id": "stg_eng_16",
+      "reward_part_ids": [
+        "cape_eng_17"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_eng_17_01",
+          "stage_id": "stg_eng_17",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c17_sentence_scene",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_17_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_eng_17_02",
+          "stage_id": "stg_eng_17",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c17_phonics_letter",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_17_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_eng_18",
+      "order": 218,
+      "chapter": 18,
+      "stage_track": "english_quest",
+      "boss_id": null,
+      "title_zh": "英文冒險：溫柔好禮貌",
+      "title_ivs": "溫柔禮貌英文戰",
+      "biome_id": "biome_hydro_dam",
+      "dispatch_beat_id": "beat_eng_18",
+      "unlock_after_stage_id": "stg_eng_17",
+      "reward_part_ids": [
+        "frame_eng_18"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_eng_18_01",
+          "stage_id": "stg_eng_18",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c18_sentence_scene",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_18_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_eng_18_02",
+          "stage_id": "stg_eng_18",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c18_phonics_letter",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_18_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_eng_19",
+      "order": 219,
+      "chapter": 19,
+      "stage_track": "english_quest",
+      "boss_id": null,
+      "title_zh": "英文冒險：社區好地方",
+      "title_ivs": "社區地方英文戰",
+      "biome_id": "biome_prism_garden",
+      "dispatch_beat_id": "beat_eng_19",
+      "unlock_after_stage_id": "stg_eng_18",
+      "reward_part_ids": [
+        "hat_eng_19"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_eng_19_01",
+          "stage_id": "stg_eng_19",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c19_listen_picture",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_19_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_eng_19_02",
+          "stage_id": "stg_eng_19",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c19_sentence_scene",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_19_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_eng_20",
+      "order": 220,
+      "chapter": 20,
+      "stage_track": "english_quest",
+      "boss_id": null,
+      "title_zh": "英文冒險：終極英文戰",
+      "title_ivs": "終極雙語英文戰",
+      "biome_id": "biome_grand_citadel",
+      "dispatch_beat_id": "beat_eng_20",
+      "unlock_after_stage_id": "stg_eng_19",
+      "reward_part_ids": [
+        "badge_eng_master_20",
+        "frame_eng_master_20"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_eng_20_01",
+          "stage_id": "stg_eng_20",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c20_phonics_letter",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_20_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_eng_20_02",
+          "stage_id": "stg_eng_20",
+          "slot_kind": "english_quest",
+          "subject_id": "english",
+          "concept_id": "eng_c20_sentence_scene",
+          "interaction_type": "english_quest_v1",
+          "pool_ref": "pool_eng_20_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="chair">
+  <rect x="34" y="24" width="12" height="48" rx="4" fill="#D97706" stroke="#78350F" stroke-width="4"/><rect x="34" y="64" width="60" height="14" rx="4" fill="#F59E0B" stroke="#78350F" stroke-width="4"/><path d="M40 78 L40 104 M88 78 L88 104" stroke="#78350F" stroke-width="7" stroke-linecap="round"/>
+</svg>

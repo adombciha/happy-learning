@@ -1118,5 +1118,173 @@
     "name_ivs": "極光飛翔號",
     "asset_path": "parts/frame_logic_master_20.svg",
     "unlock_stage_id": "stg_logic_master_20"
+  },
+  "badge_eng_01": {
+    "part_id": "badge_eng_01",
+    "layer": "chest_badge",
+    "name_zh": "黑熊探險徽",
+    "name_ivs": "黑熊探險徽",
+    "asset_path": "parts/badge_eng_01.svg",
+    "unlock_stage_id": "stg_eng_01"
+  },
+  "goggles_eng_02": {
+    "part_id": "goggles_eng_02",
+    "layer": "eyewear",
+    "name_zh": "英文探險鏡",
+    "name_ivs": "英文探險鏡",
+    "asset_path": "parts/goggles_eng_02.svg",
+    "unlock_stage_id": "stg_eng_02"
+  },
+  "hat_eng_03": {
+    "part_id": "hat_eng_03",
+    "layer": "headgear",
+    "name_zh": "英文探索帽",
+    "name_ivs": "英文探索帽",
+    "asset_path": "parts/hat_eng_03.svg",
+    "unlock_stage_id": "stg_eng_03"
+  },
+  "vest_eng_04": {
+    "part_id": "vest_eng_04",
+    "layer": "uniform_body",
+    "name_zh": "英文探索衣",
+    "name_ivs": "英文探索衣",
+    "asset_path": "parts/vest_eng_04.svg",
+    "unlock_stage_id": "stg_eng_04"
+  },
+  "cape_eng_05": {
+    "part_id": "cape_eng_05",
+    "layer": "cape_back",
+    "name_zh": "英文彩虹披",
+    "name_ivs": "英文彩虹披",
+    "asset_path": "parts/cape_eng_05.svg",
+    "unlock_stage_id": "stg_eng_05"
+  },
+  "frame_eng_06": {
+    "part_id": "frame_eng_06",
+    "layer": "vehicle_frame",
+    "name_zh": "英文小飛船",
+    "name_ivs": "英文小飛船",
+    "asset_path": "parts/frame_eng_06.svg",
+    "unlock_stage_id": "stg_eng_06"
+  },
+  "badge_eng_07": {
+    "part_id": "badge_eng_07",
+    "layer": "chest_badge",
+    "name_zh": "企鵝冒險徽",
+    "name_ivs": "企鵝冒險徽",
+    "asset_path": "parts/badge_eng_07.svg",
+    "unlock_stage_id": "stg_eng_07"
+  },
+  "goggles_eng_08": {
+    "part_id": "goggles_eng_08",
+    "layer": "eyewear",
+    "name_zh": "點心觀察鏡",
+    "name_ivs": "點心觀察鏡",
+    "asset_path": "parts/goggles_eng_08.svg",
+    "unlock_stage_id": "stg_eng_08"
+  },
+  "hat_eng_09": {
+    "part_id": "hat_eng_09",
+    "layer": "headgear",
+    "name_zh": "天空探險帽",
+    "name_ivs": "天空探險帽",
+    "asset_path": "parts/hat_eng_09.svg",
+    "unlock_stage_id": "stg_eng_09"
+  },
+  "vest_eng_10": {
+    "part_id": "vest_eng_10",
+    "layer": "uniform_body",
+    "name_zh": "初階英文衣",
+    "name_ivs": "初階英文衣",
+    "asset_path": "parts/vest_eng_10.svg",
+    "unlock_stage_id": "stg_eng_10"
+  },
+  "cape_eng_11": {
+    "part_id": "cape_eng_11",
+    "layer": "cape_back",
+    "name_zh": "居家探索披",
+    "name_ivs": "居家探索披",
+    "asset_path": "parts/cape_eng_11.svg",
+    "unlock_stage_id": "stg_eng_11"
+  },
+  "frame_eng_12": {
+    "part_id": "frame_eng_12",
+    "layer": "vehicle_frame",
+    "name_zh": "單字小跑車",
+    "name_ivs": "單字小跑車",
+    "asset_path": "parts/frame_eng_12.svg",
+    "unlock_stage_id": "stg_eng_12"
+  },
+  "badge_eng_13": {
+    "part_id": "badge_eng_13",
+    "layer": "chest_badge",
+    "name_zh": "圖形英文徽",
+    "name_ivs": "圖形英文徽",
+    "asset_path": "parts/badge_eng_13.svg",
+    "unlock_stage_id": "stg_eng_13"
+  },
+  "goggles_eng_14": {
+    "part_id": "goggles_eng_14",
+    "layer": "eyewear",
+    "name_zh": "亮眼英文鏡",
+    "name_ivs": "亮眼英文鏡",
+    "asset_path": "parts/goggles_eng_14.svg",
+    "unlock_stage_id": "stg_eng_14"
+  },
+  "hat_eng_15": {
+    "part_id": "hat_eng_15",
+    "layer": "headgear",
+    "name_zh": "交通探索帽",
+    "name_ivs": "交通探索帽",
+    "asset_path": "parts/hat_eng_15.svg",
+    "unlock_stage_id": "stg_eng_15"
+  },
+  "vest_eng_16": {
+    "part_id": "vest_eng_16",
+    "layer": "uniform_body",
+    "name_zh": "感官探索衣",
+    "name_ivs": "感官探索衣",
+    "asset_path": "parts/vest_eng_16.svg",
+    "unlock_stage_id": "stg_eng_16"
+  },
+  "cape_eng_17": {
+    "part_id": "cape_eng_17",
+    "layer": "cape_back",
+    "name_zh": "作息英文披",
+    "name_ivs": "作息英文披",
+    "asset_path": "parts/cape_eng_17.svg",
+    "unlock_stage_id": "stg_eng_17"
+  },
+  "frame_eng_18": {
+    "part_id": "frame_eng_18",
+    "layer": "vehicle_frame",
+    "name_zh": "禮貌小飛車",
+    "name_ivs": "禮貌小飛車",
+    "asset_path": "parts/frame_eng_18.svg",
+    "unlock_stage_id": "stg_eng_18"
+  },
+  "hat_eng_19": {
+    "part_id": "hat_eng_19",
+    "layer": "headgear",
+    "name_zh": "雙語領航帽",
+    "name_ivs": "雙語領航帽",
+    "asset_path": "parts/hat_eng_19.svg",
+    "unlock_stage_id": "stg_eng_19"
+  },
+  "badge_eng_master_20": {
+    "part_id": "badge_eng_master_20",
+    "layer": "chest_badge",
+    "name_zh": "雙語大師徽",
+    "name_ivs": "雙語大師徽",
+    "asset_path": "parts/badge_eng_master_20.svg",
+    "unlock_stage_id": "stg_eng_20"
+  },
+  "frame_eng_master_20": {
+    "part_id": "frame_eng_master_20",
+    "layer": "vehicle_frame",
+    "name_zh": "雙語極光號",
+    "name_ivs": "雙語極光號",
+    "asset_path": "parts/frame_eng_master_20.svg",
+    "unlock_stage_id": "stg_eng_20"
   }
 }

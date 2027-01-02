@@ -34,12 +34,16 @@ export function renderGearLocker(
     newlyUnlockedParts = [],
     lockerRemainingSec = 60,
     onEquipChange = null,
+    onPartnerChange = null,
     onDone = null,
   } = {}
 ) {
   if (!containerEl) return;
 
   const avatarParts = worldManifest.avatar_parts || {};
+  const characters = worldManifest.characters || {};
+  const characterList = Object.values(characters);
+  const currentPartnerId = profile.partner_id || "patrol_blue";
   const unlockedSet = new Set(profile.unlocked_parts || []);
   for (const p of newlyUnlockedParts || []) {
     unlockedSet.add(p);
@@ -81,6 +85,42 @@ export function renderGearLocker(
         </div>
 
         <div>
+          ${
+            characterList.length > 0
+              ? `
+            <div class="mq-partner-picker" data-testid="partner-picker">
+              <div style="font-weight:800;font-size:0.95rem;margin-bottom:8px;">選擇救援夥伴頭套</div>
+              <div class="mq-partner-grid">
+                ${characterList
+                  .map((charSpec) => {
+                    const cid = charSpec.character_id;
+                    const isSel = cid === currentPartnerId;
+                    const cUrl = `/world-assets/${String(
+                      charSpec.asset_path || `characters/${cid}.svg`
+                    ).replace(/^\/+/, "")}${
+                      worldManifest.world_assets_sha8
+                        ? `?v=${encodeURIComponent(worldManifest.world_assets_sha8)}`
+                        : ""
+                    }`;
+                    return `
+                    <button
+                      type="button"
+                      class="mq-btn mq-btn-secondary mq-partner-btn"
+                      data-partner-id="${esc(cid)}"
+                      data-selected="${isSel ? "true" : "false"}"
+                      data-testid="partner-btn-${esc(cid)}"
+                    >
+                      <img src="${esc(cUrl)}" alt="${esc(charSpec.display_name || cid)}" width="44" height="44" />
+                      <span style="font-size:0.9rem;font-weight:800;">${esc(charSpec.display_name || cid)}</span>
+                    </button>
+                  `;
+                  })
+                  .join("")}
+              </div>
+            </div>
+          `
+              : ""
+          }
           ${
             visibleParts.length === 0
               ? `<div class="mq-card" style="text-align:center;">完成關卡就能解鎖帥氣救援裝備喔！</div>`
@@ -128,6 +168,14 @@ export function renderGearLocker(
     charactersCatalog: worldManifest.characters || {},
     worldSha8: worldManifest.world_assets_sha8 || "",
     size: 270,
+  });
+
+  containerEl.querySelectorAll(".mq-partner-btn").forEach((btn) => {
+    btn.addEventListener("pointerup", () => {
+      const nextPartnerId = btn.dataset.partnerId;
+      if (!nextPartnerId || nextPartnerId === currentPartnerId) return;
+      onPartnerChange?.(nextPartnerId);
+    });
   });
 
   containerEl.querySelectorAll(".mq-part-btn").forEach((btn) => {

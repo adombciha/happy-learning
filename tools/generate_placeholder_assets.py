@@ -74,6 +74,85 @@ def _cat_svg(
     )
 
 
+def _red_panda_svg(
+    *,
+    name: str,
+    accent_color: str = "#D95D39",
+) -> str:
+    """Return a 512x512 cute Q-version storybook red panda SVG."""
+    fur = "#D95D39"
+    ear_outer = "#C85A32"
+    dark_choc = "#5C2818"
+    cream = "#FFF5E6"
+    brow = "#FFFDF9"
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" '
+        f'width="512" height="512" role="img" aria-label="{name}">\n'
+        '  <rect width="512" height="512" rx="48" fill="#FFF9EE"/>\n'
+        f'  <circle cx="256" cy="272" r="184" fill="{accent_color}" opacity="0.14"/>\n'
+        "  <!-- Fluffy ringed tail -->\n"
+        f'  <path d="M326 410 Q432 386 446 286 Q456 226 412 222 Q376 220 374 274 '
+        f'Q370 332 316 356 Z" fill="{fur}" stroke="#334155" stroke-width="8" '
+        'stroke-linejoin="round"/>\n'
+        f'  <path d="M372 328 Q402 320 426 334 Q420 356 396 368 Q372 356 362 346 Z" '
+        f'fill="{cream}" opacity="0.92"/>\n'
+        f'  <path d="M378 278 Q408 266 442 280 Q440 302 414 314 Q388 302 376 294 Z" '
+        f'fill="{cream}" opacity="0.92"/>\n'
+        f'  <path d="M388 232 Q414 218 438 236 Q430 256 408 262 Q388 252 382 246 Z" '
+        f'fill="{dark_choc}" opacity="0.88"/>\n'
+        "  <!-- Round ears with cream rims -->\n"
+        f'  <circle cx="164" cy="148" r="46" fill="{dark_choc}" '
+        'stroke="#334155" stroke-width="8"/>\n'
+        f'  <circle cx="166" cy="150" r="34" fill="{ear_outer}"/>\n'
+        f'  <circle cx="168" cy="154" r="24" fill="{cream}"/>\n'
+        f'  <circle cx="348" cy="148" r="46" fill="{dark_choc}" '
+        'stroke="#334155" stroke-width="8"/>\n'
+        f'  <circle cx="346" cy="150" r="34" fill="{ear_outer}"/>\n'
+        f'  <circle cx="344" cy="154" r="24" fill="{cream}"/>\n'
+        "  <!-- Body / collar -->\n"
+        f'  <path d="M154 446 Q168 352 256 352 Q344 352 358 446 Z" fill="{accent_color}" '
+        'stroke="#334155" stroke-width="8" stroke-linejoin="round"/>\n'
+        '  <circle cx="256" cy="396" r="26" fill="#FEF08A" stroke="#334155" stroke-width="5"/>\n'
+        '  <polygon points="256,378 262,390 275,392 265,401 268,414 256,407 '
+        '244,414 247,401 237,392 250,390" fill="#F59E0B" stroke="#334155" stroke-width="2.5"/>\n'
+        "  <!-- Fluffy head -->\n"
+        f'  <ellipse cx="256" cy="248" rx="126" ry="104" fill="{fur}" '
+        'stroke="#334155" stroke-width="8"/>\n'
+        "  <!-- Fluffy cheek tufts -->\n"
+        f'  <path d="M132 238 L108 260 L138 274 L120 296 L158 300 Z" fill="{cream}" '
+        'stroke="#334155" stroke-width="6" stroke-linejoin="round"/>\n'
+        f'  <path d="M380 238 L404 260 L374 274 L392 296 L354 300 Z" fill="{cream}" '
+        'stroke="#334155" stroke-width="6" stroke-linejoin="round"/>\n'
+        "  <!-- Creamy lower cheeks & muzzle -->\n"
+        f'  <ellipse cx="186" cy="284" rx="46" ry="34" fill="{cream}"/>\n'
+        f'  <ellipse cx="326" cy="284" rx="46" ry="34" fill="{cream}"/>\n'
+        f'  <ellipse cx="256" cy="292" rx="58" ry="40" fill="{cream}"/>\n'
+        "  <!-- Signature dark eye tear stripes -->\n"
+        f'  <path d="M196 254 Q182 282 198 308 Q214 316 226 296 Q220 274 214 254 Z" '
+        f'fill="{dark_choc}" opacity="0.88"/>\n'
+        f'  <path d="M316 254 Q330 282 314 308 Q298 316 286 296 Q292 274 298 254 Z" '
+        f'fill="{dark_choc}" opacity="0.88"/>\n'
+        "  <!-- White eyebrow spots -->\n"
+        f'  <ellipse cx="212" cy="198" rx="18" ry="10" transform="rotate(-14 212 198)" '
+        f'fill="{brow}"/>\n'
+        f'  <ellipse cx="300" cy="198" rx="18" ry="10" transform="rotate(14 300 198)" '
+        f'fill="{brow}"/>\n'
+        "  <!-- Sparkly eyes & rosy cheeks -->\n"
+        '  <circle cx="210" cy="236" r="16" fill="#1E293B"/>\n'
+        '  <circle cx="205" cy="230" r="5" fill="#FFFFFF"/>\n'
+        '  <circle cx="302" cy="236" r="16" fill="#1E293B"/>\n'
+        '  <circle cx="297" cy="230" r="5" fill="#FFFFFF"/>\n'
+        '  <ellipse cx="166" cy="272" rx="16" ry="9" fill="#FDA4AF" opacity="0.65"/>\n'
+        '  <ellipse cx="346" cy="272" rx="16" ry="9" fill="#FDA4AF" opacity="0.65"/>\n'
+        "  <!-- Nose & warm smile -->\n"
+        f'  <ellipse cx="256" cy="264" rx="13" ry="9" fill="{dark_choc}"/>\n'
+        '  <ellipse cx="252" cy="261" rx="4" ry="2.2" fill="#FFFFFF" opacity="0.7"/>\n'
+        '  <path d="M236 284 Q246 296 256 282 Q266 296 276 284" fill="none" '
+        'stroke="#334155" stroke-width="5" stroke-linecap="round"/>\n'
+        "</svg>\n"
+    )
+
+
 def _boss_svg(name: str, boss_id: str = "boss_litter_mech") -> str:
     palettes: dict[str, tuple[str, str, str, str]] = {
         "boss_litter_mech": ("#EEF2FF", "#C7D2FE", "#94A3B8", "#38BDF8"),
@@ -859,16 +938,26 @@ def _part_svg(part_id: str, layer: str | None = None) -> str:
     if part_id in layers:
         body = layers[part_id]
     else:
-        palette = [
-            ("#3B82F6", "#93C5FD", "#FEF08A"),
-            ("#EC4899", "#F9A8D4", "#FEF08A"),
-            ("#10B981", "#6EE7B7", "#FDE047"),
-            ("#8B5CF6", "#C4B5FD", "#FBCFE8"),
-            ("#F59E0B", "#FDE68A", "#BAE6FD"),
-            ("#06B6D4", "#67E8F9", "#FDE047"),
-            ("#EF4444", "#FCA5A5", "#FEF08A"),
-            ("#0D9488", "#5EEAD4", "#FEF08A"),
-        ]
+        if "_eng_" in part_id:
+            palette = [
+                ("#0D9488", "#99F6E4", "#FDE047"),
+                ("#14B8A6", "#CCFBF1", "#FB7185"),
+                ("#0284C7", "#BAE6FD", "#FACC15"),
+                ("#F97316", "#FED7AA", "#5EEAD4"),
+                ("#0F766E", "#5EEAD4", "#FEF08A"),
+                ("#EC4899", "#FBCFE8", "#5EEAD4"),
+            ]
+        else:
+            palette = [
+                ("#3B82F6", "#93C5FD", "#FEF08A"),
+                ("#EC4899", "#F9A8D4", "#FEF08A"),
+                ("#10B981", "#6EE7B7", "#FDE047"),
+                ("#8B5CF6", "#C4B5FD", "#FBCFE8"),
+                ("#F59E0B", "#FDE68A", "#BAE6FD"),
+                ("#06B6D4", "#67E8F9", "#FDE047"),
+                ("#EF4444", "#FCA5A5", "#FEF08A"),
+                ("#0D9488", "#5EEAD4", "#FEF08A"),
+            ]
         digest = hashlib.sha256(part_id.encode("utf-8")).digest()
         primary, secondary, accent = palette[digest[0] % len(palette)]
         eff_layer = (layer or "").strip()
@@ -1127,6 +1216,468 @@ def _item_svg(item_id: str) -> str:
             '<rect x="24" y="42" width="30" height="44" rx="6" fill="#60A5FA" '
             'stroke="#1E3A8A" stroke-width="4"/>'
         ),
+        # ---- 7 Wish-List Animals (expressive storybook icons) ----
+        "eagle": (
+            '<path d="M12 58 Q30 30 56 48 L72 48 Q98 30 116 58 Q96 74 78 66 L70 96 '
+            'Q64 104 58 96 L50 66 Q32 74 12 58 Z" fill="#92400E" stroke="#451A03" '
+            'stroke-width="4" stroke-linejoin="round"/>'
+            '<circle cx="64" cy="44" r="22" fill="#FFFDF7" stroke="#451A03" stroke-width="4"/>'
+            '<path d="M54 46 L74 46 L64 62 Z" fill="#FACC15" stroke="#854D0E" '
+            'stroke-width="3" stroke-linejoin="round"/>'
+            '<circle cx="55" cy="39" r="4" fill="#1E293B"/>'
+            '<circle cx="73" cy="39" r="4" fill="#1E293B"/>'
+            '<circle cx="54" cy="38" r="1.4" fill="#FFFFFF"/>'
+            '<circle cx="72" cy="38" r="1.4" fill="#FFFFFF"/>'
+        ),
+        "panda": (
+            '<circle cx="34" cy="34" r="15" fill="#1E293B" stroke="#0F172A" stroke-width="3"/>'
+            '<circle cx="94" cy="34" r="15" fill="#1E293B" stroke="#0F172A" stroke-width="3"/>'
+            '<ellipse cx="64" cy="68" rx="40" ry="36" fill="#FFFFFF" stroke="#1E293B" '
+            'stroke-width="5"/>'
+            '<ellipse cx="47" cy="64" rx="12" ry="10" transform="rotate(-18 47 64)" '
+            'fill="#1E293B"/>'
+            '<ellipse cx="81" cy="64" rx="12" ry="10" transform="rotate(18 81 64)" '
+            'fill="#1E293B"/>'
+            '<circle cx="48" cy="63" r="4" fill="#FFFFFF"/>'
+            '<circle cx="80" cy="63" r="4" fill="#FFFFFF"/>'
+            '<ellipse cx="64" cy="77" rx="7" ry="5" fill="#1E293B"/>'
+            '<path d="M56 85 Q64 92 72 85" fill="none" stroke="#1E293B" stroke-width="3.5" '
+            'stroke-linecap="round"/>'
+            '<path d="M90 98 L108 76 Q116 88 98 96 Z" fill="#22C55E" stroke="#14532D" '
+            'stroke-width="2.5"/>'
+        ),
+        "sheep": (
+            '<circle cx="40" cy="40" r="18" fill="#FFFDF7" stroke="#64748B" stroke-width="3.5"/>'
+            '<circle cx="64" cy="30" r="20" fill="#FFFDF7" stroke="#64748B" stroke-width="3.5"/>'
+            '<circle cx="88" cy="40" r="18" fill="#FFFDF7" stroke="#64748B" stroke-width="3.5"/>'
+            '<circle cx="30" cy="64" r="18" fill="#FFFDF7" stroke="#64748B" stroke-width="3.5"/>'
+            '<circle cx="98" cy="64" r="18" fill="#FFFDF7" stroke="#64748B" stroke-width="3.5"/>'
+            '<circle cx="44" cy="92" r="17" fill="#FFFDF7" stroke="#64748B" stroke-width="3.5"/>'
+            '<circle cx="84" cy="92" r="17" fill="#FFFDF7" stroke="#64748B" stroke-width="3.5"/>'
+            '<circle cx="64" cy="96" r="16" fill="#FFFDF7" stroke="#64748B" stroke-width="3.5"/>'
+            '<ellipse cx="26" cy="58" rx="14" ry="8" transform="rotate(24 26 58)" '
+            'fill="#334155"/>'
+            '<ellipse cx="102" cy="58" rx="14" ry="8" transform="rotate(-24 102 58)" '
+            'fill="#334155"/>'
+            '<ellipse cx="64" cy="66" rx="28" ry="26" fill="#334155" stroke="#1E293B" '
+            'stroke-width="4"/>'
+            '<circle cx="53" cy="60" r="5" fill="#FFFFFF"/>'
+            '<circle cx="75" cy="60" r="5" fill="#FFFFFF"/>'
+            '<circle cx="54" cy="60" r="2.2" fill="#0F172A"/>'
+            '<circle cx="74" cy="60" r="2.2" fill="#0F172A"/>'
+            '<ellipse cx="44" cy="70" rx="6" ry="3.5" fill="#FDA4AF" opacity="0.8"/>'
+            '<ellipse cx="84" cy="70" rx="6" ry="3.5" fill="#FDA4AF" opacity="0.8"/>'
+            '<path d="M51 74 Q64 88 77 74" fill="#FFFFFF" stroke="#FFFFFF" '
+            'stroke-width="2" stroke-linecap="round"/>'
+        ),
+        "polar_bear": (
+            '<circle cx="64" cy="64" r="54" fill="#E0F2FE"/>'
+            '<circle cx="36" cy="36" r="13" fill="#FFFFFF" stroke="#64748B" stroke-width="4"/>'
+            '<circle cx="92" cy="36" r="13" fill="#FFFFFF" stroke="#64748B" stroke-width="4"/>'
+            '<circle cx="36" cy="36" r="6" fill="#BAE6FD"/>'
+            '<circle cx="92" cy="36" r="6" fill="#BAE6FD"/>'
+            '<ellipse cx="64" cy="68" rx="40" ry="34" fill="#FFFFFF" stroke="#64748B" '
+            'stroke-width="5"/>'
+            '<ellipse cx="64" cy="76" rx="16" ry="12" fill="#F0F9FF"/>'
+            '<circle cx="48" cy="60" r="5" fill="#1E293B"/>'
+            '<circle cx="80" cy="60" r="5" fill="#1E293B"/>'
+            '<ellipse cx="64" cy="73" rx="7" ry="5" fill="#1E293B"/>'
+            '<path d="M56 82 Q64 88 72 82" fill="none" stroke="#334155" stroke-width="3.5" '
+            'stroke-linecap="round"/>'
+            '<ellipse cx="39" cy="71" rx="7" ry="4" fill="#FBCFE8" opacity="0.8"/>'
+            '<ellipse cx="89" cy="71" rx="7" ry="4" fill="#FBCFE8" opacity="0.8"/>'
+        ),
+        "penguin": (
+            '<ellipse cx="50" cy="106" rx="12" ry="6" fill="#FB923C" stroke="#9A3412" '
+            'stroke-width="3"/>'
+            '<ellipse cx="78" cy="106" rx="12" ry="6" fill="#FB923C" stroke="#9A3412" '
+            'stroke-width="3"/>'
+            '<ellipse cx="26" cy="70" rx="10" ry="22" transform="rotate(20 26 70)" '
+            'fill="#1E293B"/>'
+            '<ellipse cx="102" cy="70" rx="10" ry="22" transform="rotate(-20 102 70)" '
+            'fill="#1E293B"/>'
+            '<ellipse cx="64" cy="64" rx="36" ry="42" fill="#1E293B" stroke="#0F172A" '
+            'stroke-width="4"/>'
+            '<ellipse cx="64" cy="74" rx="24" ry="28" fill="#FFFFFF"/>'
+            '<circle cx="51" cy="46" r="8" fill="#FFFFFF"/>'
+            '<circle cx="77" cy="46" r="8" fill="#FFFFFF"/>'
+            '<circle cx="52" cy="46" r="4" fill="#0F172A"/>'
+            '<circle cx="76" cy="46" r="4" fill="#0F172A"/>'
+            '<polygon points="55,55 73,55 64,67" fill="#FB923C" stroke="#9A3412" '
+            'stroke-width="2.5" stroke-linejoin="round"/>'
+        ),
+        "taiwan_black_bear": (
+            '<circle cx="36" cy="30" r="12" fill="#1F2937" stroke="#0F172A" stroke-width="4"/>'
+            '<circle cx="92" cy="30" r="12" fill="#1F2937" stroke="#0F172A" stroke-width="4"/>'
+            '<ellipse cx="64" cy="96" rx="34" ry="22" fill="#1F2937" stroke="#0F172A" '
+            'stroke-width="4"/>'
+            '<path d="M44 82 L64 106 L84 82" fill="none" stroke="#FFFFFF" '
+            'stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'
+            '<ellipse cx="64" cy="56" rx="34" ry="28" fill="#1F2937" stroke="#0F172A" '
+            'stroke-width="4"/>'
+            '<ellipse cx="64" cy="65" rx="14" ry="10" fill="#92400E" opacity="0.85"/>'
+            '<circle cx="50" cy="50" r="4.5" fill="#FFFFFF"/>'
+            '<circle cx="78" cy="50" r="4.5" fill="#FFFFFF"/>'
+            '<circle cx="50" cy="50" r="2.2" fill="#0F172A"/>'
+            '<circle cx="78" cy="50" r="2.2" fill="#0F172A"/>'
+            '<ellipse cx="64" cy="62" rx="6" ry="4" fill="#0F172A"/>'
+            '<path d="M57 69 Q64 74 71 69" fill="none" stroke="#FFFBEB" stroke-width="3" '
+            'stroke-linecap="round"/>'
+        ),
+        "reindeer": (
+            '<path d="M44 42 L34 14 M38 26 L24 22 M40 32 L46 18" stroke="#78350F" '
+            'stroke-width="5" stroke-linecap="round"/>'
+            '<path d="M84 42 L94 14 M90 26 L104 22 M88 32 L82 18" stroke="#78350F" '
+            'stroke-width="5" stroke-linecap="round"/>'
+            '<ellipse cx="28" cy="52" rx="13" ry="7" transform="rotate(-16 28 52)" '
+            'fill="#B45309" stroke="#78350F" stroke-width="3"/>'
+            '<ellipse cx="100" cy="52" rx="13" ry="7" transform="rotate(16 100 52)" '
+            'fill="#B45309" stroke="#78350F" stroke-width="3"/>'
+            '<ellipse cx="64" cy="70" rx="36" ry="34" fill="#D97706" stroke="#78350F" '
+            'stroke-width="4.5"/>'
+            '<ellipse cx="64" cy="82" rx="20" ry="15" fill="#FDE68A"/>'
+            '<circle cx="49" cy="62" r="5" fill="#1E293B"/>'
+            '<circle cx="79" cy="62" r="5" fill="#1E293B"/>'
+            '<circle cx="48" cy="61" r="1.8" fill="#FFFFFF"/>'
+            '<circle cx="78" cy="61" r="1.8" fill="#FFFFFF"/>'
+            '<circle cx="64" cy="79" r="9" fill="#EF4444" stroke="#991B1B" stroke-width="3"/>'
+            '<circle cx="61" cy="76" r="2.8" fill="#FECACA"/>'
+            '<path d="M55 90 Q64 96 73 90" fill="none" stroke="#78350F" stroke-width="3.2" '
+            'stroke-linecap="round"/>'
+        ),
+        # ---- Additional English Vocabulary Items ----
+        "cat": (
+            '<path d="M32 52 L28 22 L54 38 Z" fill="#FB923C" stroke="#7C2D12" stroke-width="4"/>'
+            '<path d="M96 52 L100 22 L74 38 Z" fill="#FB923C" stroke="#7C2D12" stroke-width="4"/>'
+            '<ellipse cx="64" cy="70" rx="38" ry="32" fill="#FDBA74" stroke="#7C2D12" '
+            'stroke-width="4.5"/>'
+            '<circle cx="50" cy="64" r="5" fill="#1E293B"/>'
+            '<circle cx="78" cy="64" r="5" fill="#1E293B"/>'
+            '<polygon points="59,74 69,74 64,80" fill="#FB7185"/>'
+            '<path d="M22 68 L40 70 M22 78 L40 76 M106 68 L88 70 M106 78 L88 76" '
+            'stroke="#7C2D12" stroke-width="3" stroke-linecap="round"/>'
+        ),
+        "dog": (
+            '<ellipse cx="26" cy="68" rx="12" ry="24" fill="#92400E" stroke="#451A03" '
+            'stroke-width="4"/>'
+            '<ellipse cx="102" cy="68" rx="12" ry="24" fill="#92400E" stroke="#451A03" '
+            'stroke-width="4"/>'
+            '<ellipse cx="64" cy="66" rx="36" ry="34" fill="#F59E0B" stroke="#78350F" '
+            'stroke-width="4.5"/>'
+            '<ellipse cx="64" cy="78" rx="18" ry="13" fill="#FEF3C7"/>'
+            '<circle cx="50" cy="58" r="5" fill="#1E293B"/>'
+            '<circle cx="78" cy="58" r="5" fill="#1E293B"/>'
+            '<ellipse cx="64" cy="74" rx="7" ry="5" fill="#1E293B"/>'
+            '<path d="M56 84 Q64 90 72 84" fill="none" stroke="#78350F" stroke-width="3"/>'
+        ),
+        "bird": (
+            '<ellipse cx="62" cy="68" rx="34" ry="28" fill="#38BDF8" stroke="#0369A1" '
+            'stroke-width="4.5"/>'
+            '<path d="M94 60 L114 66 L94 74 Z" fill="#FACC15" stroke="#854D0E" stroke-width="3"/>'
+            '<path d="M36 66 Q58 50 76 68 Q56 84 36 66 Z" fill="#0284C7"/>'
+            '<circle cx="76" cy="56" r="5" fill="#1E293B"/>'
+            '<circle cx="77" cy="55" r="1.6" fill="#FFFFFF"/>'
+        ),
+        "duck": (
+            '<ellipse cx="60" cy="78" rx="36" ry="24" fill="#FACC15" stroke="#854D0E" '
+            'stroke-width="4.5"/>'
+            '<circle cx="78" cy="48" r="22" fill="#FDE047" stroke="#854D0E" stroke-width="4.5"/>'
+            '<ellipse cx="102" cy="52" rx="13" ry="7" fill="#FB923C" stroke="#9A3412" '
+            'stroke-width="3"/>'
+            '<circle cx="82" cy="43" r="4.5" fill="#1E293B"/>'
+        ),
+        "bear": (
+            '<circle cx="36" cy="36" r="14" fill="#B45309" stroke="#78350F" stroke-width="4"/>'
+            '<circle cx="92" cy="36" r="14" fill="#B45309" stroke="#78350F" stroke-width="4"/>'
+            '<ellipse cx="64" cy="68" rx="38" ry="34" fill="#B45309" stroke="#451A03" '
+            'stroke-width="4.5"/>'
+            '<ellipse cx="64" cy="78" rx="16" ry="12" fill="#FDE68A"/>'
+            '<circle cx="49" cy="60" r="5" fill="#1E293B"/>'
+            '<circle cx="79" cy="60" r="5" fill="#1E293B"/>'
+            '<ellipse cx="64" cy="74" rx="6" ry="4.5" fill="#1E293B"/>'
+        ),
+        "frog": (
+            '<circle cx="42" cy="40" r="15" fill="#4ADE80" stroke="#166534" stroke-width="4"/>'
+            '<circle cx="86" cy="40" r="15" fill="#4ADE80" stroke="#166534" stroke-width="4"/>'
+            '<ellipse cx="64" cy="70" rx="42" ry="30" fill="#22C55E" stroke="#166534" '
+            'stroke-width="4.5"/>'
+            '<circle cx="42" cy="40" r="6" fill="#FFFFFF"/>'
+            '<circle cx="86" cy="40" r="6" fill="#FFFFFF"/>'
+            '<circle cx="42" cy="40" r="3" fill="#0F172A"/>'
+            '<circle cx="86" cy="40" r="3" fill="#0F172A"/>'
+            '<path d="M44 74 Q64 90 84 74" fill="none" stroke="#166534" stroke-width="4" '
+            'stroke-linecap="round"/>'
+        ),
+        "milk": (
+            '<polygon points="40,36 64,20 88,36 88,104 40,104" fill="#FFFFFF" stroke="#0284C7" '
+            'stroke-width="5" stroke-linejoin="round"/>'
+            '<rect x="40" y="60" width="48" height="24" fill="#BAE6FD"/>'
+            '<rect x="48" y="66" width="32" height="12" rx="4" fill="#0284C7"/>'
+        ),
+        "bread": (
+            '<path d="M24 60 Q24 28 64 28 Q104 28 104 60 L98 98 Q98 104 88 104 L40 104 '
+            'Q30 104 30 98 Z" fill="#F59E0B" stroke="#78350F" stroke-width="5"/>'
+            '<path d="M36 62 Q36 40 64 40 Q92 40 92 62 L88 94 L40 94 Z" fill="#FEF3C7"/>'
+        ),
+        "egg": (
+            '<path d="M64 22 C88 22 98 56 98 76 C98 96 82 106 64 106 C46 106 30 96 30 76 '
+            'C30 56 40 22 64 22 Z" fill="#FFFDF7" stroke="#A16207" stroke-width="5"/>'
+            '<ellipse cx="52" cy="58" rx="8" ry="14" fill="#FEF3C7" opacity="0.8"/>'
+        ),
+        "soup": (
+            '<path d="M20 62 L108 62 Q100 102 64 102 Q28 102 20 62 Z" fill="#FB923C" '
+            'stroke="#7C2D12" stroke-width="5"/>'
+            '<ellipse cx="64" cy="62" rx="44" ry="10" fill="#FDE68A" stroke="#7C2D12" '
+            'stroke-width="4"/>'
+            '<path d="M46 42 Q40 30 48 20 M64 42 Q58 30 66 20 M82 42 Q76 30 84 20" '
+            'fill="none" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>'
+        ),
+        "banana": (
+            '<path d="M32 30 Q26 84 96 96 Q84 74 64 62 Q48 52 44 26 Z" fill="#FACC15" '
+            'stroke="#854D0E" stroke-width="5" stroke-linejoin="round"/>'
+        ),
+        "sun": (
+            '<circle cx="64" cy="64" r="28" fill="#FACC15" stroke="#B45309" stroke-width="5"/>'
+            '<path d="M64 14 L64 26 M64 102 L64 114 M14 64 L26 64 M102 64 L114 64 '
+            'M28 28 L37 37 M91 91 L100 100 M100 28 L91 37 M37 91 L28 100" '
+            'stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>'
+        ),
+        "rain": (
+            '<path d="M28 62 Q22 40 44 38 Q52 20 76 26 Q98 28 98 52 Q112 58 100 70 L32 70 Z" '
+            'fill="#CBD5E1" stroke="#475569" stroke-width="4"/>'
+            '<path d="M44 82 L38 98 M64 82 L58 98 M84 82 L78 98" stroke="#38BDF8" '
+            'stroke-width="6" stroke-linecap="round"/>'
+        ),
+        "cloud": (
+            '<path d="M26 78 Q16 54 40 50 Q50 26 78 34 Q102 36 102 60 Q116 68 102 82 '
+            'L32 82 Z" fill="#FFFFFF" stroke="#60A5FA" stroke-width="5" stroke-linejoin="round"/>'
+        ),
+        "wind": (
+            '<path d="M18 46 L82 46 Q96 46 96 34 Q96 24 84 24" fill="none" stroke="#38BDF8" '
+            'stroke-width="7" stroke-linecap="round"/>'
+            '<path d="M24 68 L96 68 Q110 68 110 80 Q110 90 98 90" fill="none" stroke="#0284C7" '
+            'stroke-width="7" stroke-linecap="round"/>'
+            '<path d="M18 88 L64 88" fill="none" stroke="#7DD3FC" stroke-width="7" '
+            'stroke-linecap="round"/>'
+        ),
+        "rainbow": (
+            '<path d="M16 94 A48 48 0 0 1 112 94" fill="none" stroke="#EF4444" stroke-width="10"/>'
+            '<path d="M26 94 A38 38 0 0 1 102 94" fill="none" stroke="#FACC15" stroke-width="10"/>'
+            '<path d="M36 94 A28 28 0 0 1 92 94" fill="none" stroke="#22C55E" stroke-width="10"/>'
+            '<path d="M46 94 A18 18 0 0 1 82 94" fill="none" stroke="#3B82F6" stroke-width="10"/>'
+        ),
+        "moon": (
+            '<path d="M78 24 A42 42 0 1 0 100 84 A32 32 0 1 1 78 24 Z" fill="#FDE047" '
+            'stroke="#B45309" stroke-width="5" stroke-linejoin="round"/>'
+        ),
+        "bed": (
+            '<rect x="16" y="64" width="96" height="28" rx="6" fill="#60A5FA" '
+            'stroke="#1E3A8A" stroke-width="4.5"/>'
+            '<rect x="20" y="48" width="26" height="18" rx="6" fill="#FFFFFF" '
+            'stroke="#1E3A8A" stroke-width="4"/>'
+            '<path d="M16 40 L16 102 M112 58 L112 102" stroke="#92400E" stroke-width="7" '
+            'stroke-linecap="round"/>'
+        ),
+        "chair": (
+            '<rect x="34" y="24" width="12" height="48" rx="4" fill="#D97706" '
+            'stroke="#78350F" stroke-width="4"/>'
+            '<rect x="34" y="64" width="60" height="14" rx="4" fill="#F59E0B" '
+            'stroke="#78350F" stroke-width="4"/>'
+            '<path d="M40 78 L40 104 M88 78 L88 104" stroke="#78350F" stroke-width="7" '
+            'stroke-linecap="round"/>'
+        ),
+        "cup": (
+            '<rect x="28" y="38" width="58" height="58" rx="10" fill="#93C5FD" '
+            'stroke="#1E3A8A" stroke-width="5"/>'
+            '<path d="M86 50 Q108 50 108 66 Q108 82 86 82" fill="none" stroke="#1E3A8A" '
+            'stroke-width="6"/>'
+        ),
+        "lamp": (
+            '<polygon points="36,56 50,24 78,24 92,56" fill="#FDE047" stroke="#854D0E" '
+            'stroke-width="4.5" stroke-linejoin="round"/>'
+            '<line x1="64" y1="56" x2="64" y2="96" stroke="#78350F" stroke-width="7"/>'
+            '<rect x="40" y="94" width="48" height="12" rx="6" fill="#92400E"/>'
+        ),
+        "key": (
+            '<circle cx="42" cy="64" r="22" fill="none" stroke="#FACC15" stroke-width="10"/>'
+            '<circle cx="42" cy="64" r="22" fill="none" stroke="#854D0E" stroke-width="3"/>'
+            '<path d="M64 64 L108 64 M92 64 L92 80 M104 64 L104 80" stroke="#FACC15" '
+            'stroke-width="8" stroke-linecap="round"/>'
+        ),
+        "bag": (
+            '<path d="M44 46 Q44 22 64 22 Q84 22 84 46" fill="none" stroke="#0F766E" '
+            'stroke-width="7"/>'
+            '<rect x="24" y="44" width="80" height="60" rx="16" fill="#14B8A6" '
+            'stroke="#0F766E" stroke-width="5"/>'
+            '<rect x="42" y="64" width="44" height="22" rx="6" fill="#99F6E4"/>'
+        ),
+        "circle": (
+            '<circle cx="64" cy="64" r="42" fill="#60A5FA" stroke="#1E3A8A" stroke-width="6"/>'
+        ),
+        "square": (
+            '<rect x="24" y="24" width="80" height="80" rx="8" fill="#4ADE80" '
+            'stroke="#166534" stroke-width="6"/>'
+        ),
+        "triangle": (
+            '<polygon points="64,20 108,100 20,100" fill="#FACC15" stroke="#854D0E" '
+            'stroke-width="6" stroke-linejoin="round"/>'
+        ),
+        "heart": (
+            '<path d="M64 104 C20 76 18 38 42 28 C54 22 64 36 64 40 C64 36 74 22 86 28 '
+            'C110 38 108 76 64 104 Z" fill="#F43F5E" stroke="#881337" stroke-width="5"/>'
+        ),
+        "hat": (
+            '<path d="M26 78 Q34 32 64 32 Q94 32 102 78 Z" fill="#3B82F6" stroke="#1E3A8A" '
+            'stroke-width="5"/>'
+            '<ellipse cx="64" cy="80" rx="48" ry="12" fill="#1D4ED8" stroke="#1E3A8A" '
+            'stroke-width="4"/>'
+        ),
+        "coat": (
+            '<path d="M40 28 L20 58 L36 68 L36 102 L92 102 L92 68 L108 58 L88 28 Z" '
+            'fill="#FB7185" stroke="#881337" stroke-width="5" stroke-linejoin="round"/>'
+            '<line x1="64" y1="36" x2="64" y2="102" stroke="#881337" stroke-width="4"/>'
+        ),
+        "shoe": (
+            '<path d="M26 42 L56 42 L64 74 L106 78 Q112 96 98 98 L24 98 Z" fill="#38BDF8" '
+            'stroke="#0369A1" stroke-width="5" stroke-linejoin="round"/>'
+            '<rect x="24" y="88" width="82" height="10" rx="4" fill="#FFFFFF"/>'
+        ),
+        "sock": (
+            '<path d="M46 22 L76 22 L76 74 L100 84 Q104 102 84 104 L52 94 Q44 88 46 74 Z" '
+            'fill="#FDE047" stroke="#854D0E" stroke-width="5" stroke-linejoin="round"/>'
+            '<rect x="46" y="28" width="30" height="12" fill="#EF4444"/>'
+        ),
+        "glasses": (
+            '<rect x="14" y="46" width="42" height="32" rx="12" fill="#BAE6FD" '
+            'stroke="#1E293B" stroke-width="6"/>'
+            '<rect x="72" y="46" width="42" height="32" rx="12" fill="#BAE6FD" '
+            'stroke="#1E293B" stroke-width="6"/>'
+            '<line x1="56" y1="62" x2="72" y2="62" stroke="#1E293B" stroke-width="6"/>'
+        ),
+        "scarf": (
+            '<rect x="24" y="40" width="80" height="24" rx="12" fill="#EF4444" '
+            'stroke="#7F1D1D" stroke-width="4.5"/>'
+            '<rect x="66" y="54" width="24" height="52" rx="8" fill="#EF4444" '
+            'stroke="#7F1D1D" stroke-width="4.5"/>'
+            '<line x1="66" y1="78" x2="90" y2="78" stroke="#FDE047" stroke-width="5"/>'
+        ),
+        "bus": (
+            '<rect x="16" y="34" width="96" height="58" rx="12" fill="#FACC15" '
+            'stroke="#854D0E" stroke-width="5"/>'
+            '<rect x="26" y="44" width="24" height="20" rx="4" fill="#BAE6FD"/>'
+            '<rect x="56" y="44" width="24" height="20" rx="4" fill="#BAE6FD"/>'
+            '<rect x="86" y="44" width="18" height="20" rx="4" fill="#BAE6FD"/>'
+            '<circle cx="38" cy="94" r="11" fill="#1E293B"/>'
+            '<circle cx="90" cy="94" r="11" fill="#1E293B"/>'
+        ),
+        "train": (
+            '<rect x="28" y="24" width="72" height="72" rx="16" fill="#3B82F6" '
+            'stroke="#1E3A8A" stroke-width="5"/>'
+            '<rect x="40" y="38" width="48" height="26" rx="6" fill="#BAE6FD"/>'
+            '<circle cx="44" cy="80" r="6" fill="#FDE047"/>'
+            '<circle cx="84" cy="80" r="6" fill="#FDE047"/>'
+            '<line x1="22" y1="104" x2="106" y2="104" stroke="#475569" stroke-width="6"/>'
+        ),
+        "bike": (
+            '<circle cx="32" cy="82" r="20" fill="none" stroke="#1E293B" stroke-width="6"/>'
+            '<circle cx="96" cy="82" r="20" fill="none" stroke="#1E293B" stroke-width="6"/>'
+            '<path d="M32 82 L56 54 L84 54 L96 82 M56 54 L64 82 L32 82 M84 54 L80 38" '
+            'fill="none" stroke="#EF4444" stroke-width="5" stroke-linecap="round" '
+            'stroke-linejoin="round"/>'
+        ),
+        "boat": (
+            '<polygon points="64,22 64,68 96,68" fill="#FFFFFF" stroke="#0369A1" '
+            'stroke-width="4" stroke-linejoin="round"/>'
+            '<path d="M18 74 L110 74 L94 98 L34 98 Z" fill="#FB923C" stroke="#7C2D12" '
+            'stroke-width="5" stroke-linejoin="round"/>'
+            '<line x1="64" y1="22" x2="64" y2="74" stroke="#7C2D12" stroke-width="5"/>'
+        ),
+        "plane": (
+            '<path d="M18 64 L54 56 L72 20 L86 24 L76 56 L108 58 L114 66 L76 74 L86 104 '
+            'L72 108 L54 72 L18 70 Z" fill="#38BDF8" stroke="#0369A1" stroke-width="4.5" '
+            'stroke-linejoin="round"/>'
+        ),
+        "car": (
+            '<path d="M22 64 L34 40 L90 40 L104 64 L110 66 L110 88 L18 88 L18 66 Z" '
+            'fill="#EF4444" stroke="#7F1D1D" stroke-width="5" stroke-linejoin="round"/>'
+            '<rect x="40" y="46" width="44" height="18" rx="4" fill="#BAE6FD"/>'
+            '<circle cx="38" cy="90" r="12" fill="#1E293B"/>'
+            '<circle cx="90" cy="90" r="12" fill="#1E293B"/>'
+        ),
+        "eye": (
+            '<path d="M14 64 Q64 20 114 64 Q64 108 14 64 Z" fill="#FFFFFF" stroke="#1E293B" '
+            'stroke-width="5"/>'
+            '<circle cx="64" cy="64" r="18" fill="#3B82F6"/>'
+            '<circle cx="64" cy="64" r="8" fill="#0F172A"/>'
+            '<circle cx="58" cy="58" r="4" fill="#FFFFFF"/>'
+        ),
+        "ear": (
+            '<path d="M44 26 Q86 20 88 60 Q88 94 58 102 Q42 104 42 88 Q54 88 54 72 '
+            'Q54 58 68 58" fill="#FED7AA" stroke="#9A3412" stroke-width="5" '
+            'stroke-linecap="round"/>'
+        ),
+        "hand": (
+            '<path d="M44 96 L44 52 Q44 40 52 40 L52 62 M52 40 L52 28 Q52 18 62 18 L62 60 '
+            'M62 24 Q62 14 72 14 L72 60 M72 30 Q72 22 82 22 L82 66 Q94 64 96 76 '
+            'L84 96 Q64 108 44 96 Z" fill="#FED7AA" stroke="#9A3412" stroke-width="4.5" '
+            'stroke-linejoin="round"/>'
+        ),
+        "foot": (
+            '<path d="M48 22 L76 22 L78 70 Q106 78 102 96 Q96 106 60 100 Q42 96 42 74 Z" '
+            'fill="#FED7AA" stroke="#9A3412" stroke-width="5" stroke-linejoin="round"/>'
+        ),
+        "nose": (
+            '<path d="M64 26 L56 76 Q42 88 56 96 Q64 100 72 96 Q86 88 72 76 Z" '
+            'fill="#FED7AA" stroke="#9A3412" stroke-width="5" stroke-linejoin="round"/>'
+        ),
+        "mouth": (
+            '<path d="M22 60 Q64 46 106 60 Q90 96 64 96 Q38 96 22 60 Z" fill="#FB7185" '
+            'stroke="#881337" stroke-width="5"/>'
+            '<path d="M36 62 Q64 56 92 62" fill="none" stroke="#FFFFFF" stroke-width="7"/>'
+        ),
+        "park": (
+            '<rect x="56" y="66" width="16" height="36" rx="4" fill="#92400E"/>'
+            '<circle cx="64" cy="48" r="28" fill="#4ADE80" stroke="#166534" stroke-width="5"/>'
+            '<rect x="18" y="96" width="92" height="12" rx="6" fill="#22C55E"/>'
+        ),
+        "school": (
+            '<polygon points="64,18 110,48 18,48" fill="#EF4444" stroke="#7F1D1D" '
+            'stroke-width="4.5" stroke-linejoin="round"/>'
+            '<rect x="24" y="48" width="80" height="56" rx="6" fill="#FEF3C7" '
+            'stroke="#78350F" stroke-width="4.5"/>'
+            '<rect x="52" y="74" width="24" height="30" rx="4" fill="#92400E"/>'
+            '<circle cx="64" cy="36" r="6" fill="#FDE047"/>'
+        ),
+        "library": (
+            '<rect x="22" y="34" width="84" height="70" rx="8" fill="#C4B5FD" '
+            'stroke="#4C1D95" stroke-width="5"/>'
+            '<rect x="34" y="50" width="14" height="40" rx="3" fill="#EF4444"/>'
+            '<rect x="54" y="50" width="14" height="40" rx="3" fill="#3B82F6"/>'
+            '<rect x="74" y="50" width="18" height="40" rx="3" fill="#FACC15"/>'
+        ),
+        "shop": (
+            '<rect x="22" y="50" width="84" height="54" rx="6" fill="#FFFBEB" '
+            'stroke="#9A3412" stroke-width="5"/>'
+            '<path d="M16 50 L24 26 L104 26 L112 50 Z" fill="#FB7185" stroke="#881337" '
+            'stroke-width="4.5" stroke-linejoin="round"/>'
+            '<rect x="36" y="64" width="32" height="24" rx="4" fill="#BAE6FD"/>'
+            '<rect x="76" y="64" width="18" height="40" rx="3" fill="#F59E0B"/>'
+        ),
+        "bridge": (
+            '<rect x="14" y="56" width="100" height="14" rx="4" fill="#92400E" '
+            'stroke="#451A03" stroke-width="4"/>'
+            '<path d="M22 70 A22 22 0 0 1 62 70 M66 70 A22 22 0 0 1 106 70" '
+            'fill="none" stroke="#92400E" stroke-width="7"/>'
+            '<path d="M14 96 Q64 84 114 96" fill="none" stroke="#38BDF8" stroke-width="8"/>'
+        ),
+        "station": (
+            '<rect x="20" y="42" width="88" height="60" rx="8" fill="#E0F2FE" '
+            'stroke="#0369A1" stroke-width="5"/>'
+            '<rect x="16" y="28" width="96" height="18" rx="6" fill="#0284C7"/>'
+            '<circle cx="64" cy="64" r="14" fill="#FFFFFF" stroke="#0369A1" stroke-width="4"/>'
+            '<line x1="64" y1="64" x2="64" y2="55" stroke="#0369A1" stroke-width="3"/>'
+            '<line x1="64" y1="64" x2="72" y2="64" stroke="#0369A1" stroke-width="3"/>'
+        ),
     }
     shape = items.get(item_id, items["treat"])
     return (
@@ -1171,19 +1722,23 @@ def generate_all_placeholders(world_dir: Path = DEFAULT_WORLD_DIR) -> list[Path]
         (world_dir / "characters.json").read_text(encoding="utf-8")
     )
     for char_id, char_obj in chars_data.items():
-        fur, accent, hat, badge = char_palette.get(char_id, ("#FDE68A", "#3B82F6", None, "★"))
         out = assets_dir / str(char_obj["asset_path"])
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(
-            _cat_svg(
+        if char_id == "red_panda":
+            svg_text = _red_panda_svg(
+                name=str(char_obj.get("display_name", char_id)),
+                accent_color=str(char_obj.get("theme_color", "#D95D39")),
+            )
+        else:
+            fur, accent, hat, badge = char_palette.get(char_id, ("#FDE68A", "#3B82F6", None, "★"))
+            svg_text = _cat_svg(
                 name=str(char_obj.get("display_name", char_id)),
                 fur_color=fur,
                 accent_color=accent,
                 hat_color=hat,
                 badge_text=badge,
-            ),
-            encoding="utf-8",
-        )
+            )
+        out.write_text(svg_text, encoding="utf-8")
         written.append(out)
 
     bosses_data: dict[str, Any] = json.loads(
@@ -1277,6 +1832,66 @@ def generate_all_placeholders(world_dir: Path = DEFAULT_WORLD_DIR) -> list[Path]
         "sticker",
         "notebook",
         "eraser",
+        # 7 wish-list animals
+        "eagle",
+        "panda",
+        "sheep",
+        "polar_bear",
+        "penguin",
+        "taiwan_black_bear",
+        "reindeer",
+        # Additional English vocab items
+        "cat",
+        "dog",
+        "bird",
+        "duck",
+        "bear",
+        "frog",
+        "milk",
+        "bread",
+        "egg",
+        "soup",
+        "banana",
+        "sun",
+        "rain",
+        "cloud",
+        "wind",
+        "rainbow",
+        "moon",
+        "bed",
+        "chair",
+        "cup",
+        "lamp",
+        "key",
+        "bag",
+        "circle",
+        "square",
+        "triangle",
+        "heart",
+        "hat",
+        "coat",
+        "shoe",
+        "sock",
+        "glasses",
+        "scarf",
+        "bus",
+        "train",
+        "bike",
+        "boat",
+        "plane",
+        "car",
+        "eye",
+        "ear",
+        "hand",
+        "foot",
+        "nose",
+        "mouth",
+        "park",
+        "school",
+        "library",
+        "shop",
+        "bridge",
+        "station",
     ):
         out = assets_dir / "items" / f"{item_id}.svg"
         out.parent.mkdir(parents=True, exist_ok=True)

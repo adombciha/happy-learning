@@ -1,0 +1,531 @@
+{
+  "template_id": "eng_17_02",
+  "pool_id": "pool_eng_17_02",
+  "concept_id": "eng_c17_phonics_letter",
+  "interaction_type": "english_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_eng_17_02_001",
+      "pool_id": "pool_eng_17_02",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "bed",
+          "B"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "bed",
+        "target_phonics": "B — bed",
+        "target_item_id": "bed",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_2523078a3b7c",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts bed?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "床開頭是 B",
+        "options": [
+          {
+            "option_id": "opt_letter_d",
+            "label_en": "D",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "D"
+          },
+          {
+            "option_id": "opt_letter_a",
+            "label_en": "A",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "A"
+          },
+          {
+            "option_id": "opt_letter_b",
+            "label_en": "B",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "B"
+          },
+          {
+            "option_id": "opt_letter_k",
+            "label_en": "K",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "K"
+          }
+        ],
+        "correct_option_id": "opt_letter_b",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_377b6ccf47d5",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! B starts bed!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_17_02_002",
+      "pool_id": "pool_eng_17_02",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "chair",
+          "C"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "chair",
+        "target_phonics": "C — chair",
+        "target_item_id": "chair",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_b07afae8bdb7",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts chair?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "椅子開頭是 C",
+        "options": [
+          {
+            "option_id": "opt_letter_e",
+            "label_en": "E",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "E"
+          },
+          {
+            "option_id": "opt_letter_n",
+            "label_en": "N",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "N"
+          },
+          {
+            "option_id": "opt_letter_p",
+            "label_en": "P",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "P"
+          },
+          {
+            "option_id": "opt_letter_c",
+            "label_en": "C",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "C"
+          }
+        ],
+        "correct_option_id": "opt_letter_c",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_4d56a90e334a",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! C starts chair!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_17_02_003",
+      "pool_id": "pool_eng_17_02",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "cup",
+          "C"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "cup",
+        "target_phonics": "C — cup",
+        "target_item_id": "cup",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_a6c25d155d7f",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts cup?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "杯子開頭是 C",
+        "options": [
+          {
+            "option_id": "opt_letter_c",
+            "label_en": "C",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "C"
+          },
+          {
+            "option_id": "opt_letter_r",
+            "label_en": "R",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "R"
+          },
+          {
+            "option_id": "opt_letter_p",
+            "label_en": "P",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "P"
+          },
+          {
+            "option_id": "opt_letter_w",
+            "label_en": "W",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "W"
+          }
+        ],
+        "correct_option_id": "opt_letter_c",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_3d9cb94e1377",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! C starts cup!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_17_02_004",
+      "pool_id": "pool_eng_17_02",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "lamp",
+          "L"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "lamp",
+        "target_phonics": "L — lamp",
+        "target_item_id": "lamp",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_03628643bf3f",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts lamp?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "檯燈開頭是 L",
+        "options": [
+          {
+            "option_id": "opt_letter_p",
+            "label_en": "P",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "P"
+          },
+          {
+            "option_id": "opt_letter_l",
+            "label_en": "L",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "L"
+          },
+          {
+            "option_id": "opt_letter_g",
+            "label_en": "G",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "G"
+          },
+          {
+            "option_id": "opt_letter_b",
+            "label_en": "B",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "B"
+          }
+        ],
+        "correct_option_id": "opt_letter_l",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_447ee5bc945b",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! L starts lamp!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_17_02_005",
+      "pool_id": "pool_eng_17_02",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "key",
+          "K"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "key",
+        "target_phonics": "K — key",
+        "target_item_id": "key",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_e075b9395a39",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts key?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "鑰匙開頭是 K",
+        "options": [
+          {
+            "option_id": "opt_letter_l",
+            "label_en": "L",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "L"
+          },
+          {
+            "option_id": "opt_letter_k",
+            "label_en": "K",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "K"
+          },
+          {
+            "option_id": "opt_letter_c",
+            "label_en": "C",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "C"
+          },
+          {
+            "option_id": "opt_letter_a",
+            "label_en": "A",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "A"
+          }
+        ],
+        "correct_option_id": "opt_letter_k",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_8ae23e1195e0",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! K starts key!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_17_02_006",
+      "pool_id": "pool_eng_17_02",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "bag",
+          "B"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "bag",
+        "target_phonics": "B — bag",
+        "target_item_id": "bag",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_22498fdfad20",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts bag?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "包包開頭是 B",
+        "options": [
+          {
+            "option_id": "opt_letter_b",
+            "label_en": "B",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "B"
+          },
+          {
+            "option_id": "opt_letter_k",
+            "label_en": "K",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "K"
+          },
+          {
+            "option_id": "opt_letter_n",
+            "label_en": "N",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "N"
+          },
+          {
+            "option_id": "opt_letter_o",
+            "label_en": "O",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "O"
+          }
+        ],
+        "correct_option_id": "opt_letter_b",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_6e14bf873eca",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! B starts bag!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,618 @@
+{
+  "template_id": "eng_07_02",
+  "pool_id": "pool_eng_07_02",
+  "concept_id": "eng_c07_sentence_scene",
+  "interaction_type": "english_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_eng_07_02_001",
+      "pool_id": "pool_eng_07_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "eagle",
+          "eagle flies high in the sky."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Eagle flies high in the sky.",
+        "target_phonics": "eagle",
+        "target_item_id": "eagle",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_f7497e5c2437",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Eagle flies high in the sky.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "老鷹",
+        "options": [
+          {
+            "option_id": "opt_panda",
+            "label_en": "panda",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "panda",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_taiwan_black_bear",
+            "label_en": "black bear",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "taiwan_black_bear",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_reindeer",
+            "label_en": "reindeer",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "reindeer",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_eagle",
+            "label_en": "eagle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "eagle",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_eagle",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_3f1994114bbe",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Eagle!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_07_02_002",
+      "pool_id": "pool_eng_07_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "panda",
+          "panda eats green bamboo."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Panda eats green bamboo.",
+        "target_phonics": "panda",
+        "target_item_id": "panda",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_1c963516a888",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Panda eats green bamboo.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "熊貓",
+        "options": [
+          {
+            "option_id": "opt_sheep",
+            "label_en": "sheep",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "sheep",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_polar_bear",
+            "label_en": "polar bear",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "polar_bear",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_panda",
+            "label_en": "panda",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "panda",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_eagle",
+            "label_en": "eagle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "eagle",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_panda",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_ed1874fab3fa",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Panda!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_07_02_003",
+      "pool_id": "pool_eng_07_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "sheep",
+          "sheep smiles on the grass."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Sheep smiles on the grass.",
+        "target_phonics": "sheep",
+        "target_item_id": "sheep",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_d38870bf0bea",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Sheep smiles on the grass.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "笑笑羊",
+        "options": [
+          {
+            "option_id": "opt_reindeer",
+            "label_en": "reindeer",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "reindeer",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_sheep",
+            "label_en": "sheep",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "sheep",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_panda",
+            "label_en": "panda",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "panda",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_eagle",
+            "label_en": "eagle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "eagle",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_sheep",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_be5fefdb692a",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Sheep!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_07_02_004",
+      "pool_id": "pool_eng_07_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "polar_bear",
+          "polar bear walks on snow."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Polar bear walks on snow.",
+        "target_phonics": "polar bear",
+        "target_item_id": "polar_bear",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_58452422aed6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Polar bear walks on snow.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "北極熊",
+        "options": [
+          {
+            "option_id": "opt_taiwan_black_bear",
+            "label_en": "black bear",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "taiwan_black_bear",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_penguin",
+            "label_en": "penguin",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "penguin",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_sheep",
+            "label_en": "sheep",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "sheep",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_polar_bear",
+            "label_en": "polar bear",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "polar_bear",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_polar_bear",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_d3217edbf3d6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Polar bear!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_07_02_005",
+      "pool_id": "pool_eng_07_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "penguin",
+          "penguin slides on the ice."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Penguin slides on the ice.",
+        "target_phonics": "penguin",
+        "target_item_id": "penguin",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_41a686dd21d1",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Penguin slides on the ice.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "企鵝",
+        "options": [
+          {
+            "option_id": "opt_eagle",
+            "label_en": "eagle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "eagle",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_penguin",
+            "label_en": "penguin",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "penguin",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_sheep",
+            "label_en": "sheep",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "sheep",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_reindeer",
+            "label_en": "reindeer",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "reindeer",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_penguin",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_d108e4620908",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Penguin!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_07_02_006",
+      "pool_id": "pool_eng_07_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "taiwan_black_bear",
+          "black bear loves the forest."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Black bear loves the forest.",
+        "target_phonics": "black bear",
+        "target_item_id": "taiwan_black_bear",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_bc2a0e05521f",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Black bear loves the forest.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "台灣黑熊",
+        "options": [
+          {
+            "option_id": "opt_polar_bear",
+            "label_en": "polar bear",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "polar_bear",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_taiwan_black_bear",
+            "label_en": "black bear",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "taiwan_black_bear",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_panda",
+            "label_en": "panda",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "panda",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_eagle",
+            "label_en": "eagle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "eagle",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_taiwan_black_bear",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_cc21315660b4",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Black bear!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_07_02_007",
+      "pool_id": "pool_eng_07_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "reindeer",
+          "reindeer runs in the snow."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Reindeer runs in the snow.",
+        "target_phonics": "reindeer",
+        "target_item_id": "reindeer",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_5a1780d446db",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Reindeer runs in the snow.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "馴鹿",
+        "options": [
+          {
+            "option_id": "opt_penguin",
+            "label_en": "penguin",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "penguin",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_polar_bear",
+            "label_en": "polar bear",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "polar_bear",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_reindeer",
+            "label_en": "reindeer",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "reindeer",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_sheep",
+            "label_en": "sheep",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "sheep",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_reindeer",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_6333db0dbf83",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Reindeer!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

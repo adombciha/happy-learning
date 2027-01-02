@@ -12,6 +12,7 @@ Performs strict upload guards:
 from __future__ import annotations
 
 import io
+import math
 import os
 from typing import Any
 
@@ -111,14 +112,92 @@ def cartoonize_avatar(
             cv2.setNumThreads(1)
             rgb_arr = np.asarray(cropped, dtype=np.uint8)
             bgr_arr = cv2.cvtColor(rgb_arr, cv2.COLOR_RGB2BGR)
-            filtered_bgr = cv2.bilateralFilter(bgr_arr, d=7, sigmaColor=50, sigmaSpace=50)
-            filtered_rgb = cv2.cvtColor(filtered_bgr, cv2.COLOR_BGR2RGB)
+            # Gentle two-pass bilateral smoothing keeps eyes/smile crisp for feathered fusion
+            filtered_bgr = cv2.bilateralFilter(bgr_arr, d=7, sigmaColor=42, sigmaSpace=42)
+            filtered_bgr = cv2.bilateralFilter(filtered_bgr, d=7, sigmaColor=42, sigmaSpace=42)
+            # Mild warm storybook tone harmonization without harsh cartoon outlines
+            hsv_arr = cv2.cvtColor(filtered_bgr, cv2.COLOR_BGR2HSV).astype(np.float32)
+            hsv_arr[:, :, 1] = np.clip(hsv_arr[:, :, 1] * 1.08, 0.0, 255.0)
+            hsv_arr[:, :, 2] = np.clip(hsv_arr[:, :, 2] * 1.03 + 4.0, 0.0, 255.0)
+            harmonized_bgr = cv2.cvtColor(hsv_arr.astype(np.uint8), cv2.COLOR_HSV2BGR)
+            filtered_rgb = cv2.cvtColor(harmonized_bgr, cv2.COLOR_BGR2RGB)
             cropped = Image.fromarray(filtered_rgb, mode="RGB")
         except ImportError:
             # Graceful M1 fallback if [vision] packages are unavailable
             pass
 
     return _encode_stripped_webp(cropped)
+
+
+def detect_avatar_anchor(
+    raw_bytes: bytes,
+    settings: Settings | None = None,
+    target_size: int = 512,
+) -> AvatarAnchor | None:
+    """Detect primary face landmarks via local YuNet and compute paper-doll anchor coords."""
+    rgb_img = validate_and_decode_image(raw_bytes)
+    cropped = _center_square_crop(rgb_img, target_size=target_size)
+
+    resolved = settings if settings is not None else get_settings()
+    yunet_path = resolved.resolve_vision_model_path("yunet")
+    if yunet_path is None or not yunet_path.is_file():
+        return None
+
+    os.environ["OMP_NUM_THREADS"] = "1"
+    os.environ["OPENBLAS_NUM_THREADS"] = "1"
+    os.environ["MKL_NUM_THREADS"] = "1"
+    try:
+        import cv2  # noqa: PLC0415
+        import numpy as np  # noqa: PLC0415
+    except ImportError:
+        return None
+
+    cv2.setNumThreads(1)
+    rgb_arr = np.asarray(cropped, dtype=np.uint8)
+    bgr_arr = cv2.cvtColor(rgb_arr, cv2.COLOR_RGB2BGR)
+    height, width = bgr_arr.shape[:2]
+    if width <= 0 or height <= 0:
+        return None
+
+    detector = cv2.FaceDetectorYN.create(
+        str(yunet_path),
+        "",
+        (width, height),
+        score_threshold=0.5,
+        nms_threshold=0.3,
+        top_k=5,
+    )
+    _, faces = detector.detect(bgr_arr)
+    if faces is None or int(faces.shape[0]) == 0:
+        return None
+
+    # Pick largest face area; tie-break by detection confidence score (col 14)
+    best = max(
+        (faces[i] for i in range(int(faces.shape[0]))),
+        key=lambda f: (float(f[2]) * float(f[3]), float(f[14]) if len(f) > 14 else 0.0),
+    )
+    bw, bh = float(best[2]), float(best[3])
+    rx, ry = float(best[4]), float(best[5])
+    lx, ly = float(best[6]), float(best[7])
+    nx, ny = float(best[8]), float(best[9])
+
+    eye_mid_x = (rx + lx) / 2.0
+    eye_mid_y = (ry + ly) / 2.0
+    fcx = (0.5 * eye_mid_x + 0.5 * nx) / float(width)
+    fcy = (0.45 * eye_mid_y + 0.55 * ny) / float(height)
+
+    dx = lx - rx
+    dy = ly - ry
+    rot_deg = -math.degrees(math.atan2(dy, dx)) if abs(dx) > 1e-3 else 0.0
+
+    face_span = max(max(bw, bh) / float(width), 0.25)
+    raw_scale = 0.68 / face_span
+
+    cx = round(max(0.25, min(0.75, fcx)), 2)
+    cy = round(max(0.25, min(0.75, fcy)), 2)
+    scale = round(max(0.70, min(1.45, raw_scale)), 2)
+    clamped_rot = round(max(-20.0, min(20.0, rot_deg)), 1)
+    return AvatarAnchor(cx=cx, cy=cy, scale=scale, rot_deg=clamped_rot)
 
 
 def extract_embedding(

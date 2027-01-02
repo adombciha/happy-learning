@@ -511,6 +511,8 @@ def app_settings(test_workspace: Path) -> Settings:
         world_registry_dir=test_workspace / "world_registry",
         world_registry_local_dir=test_workspace / "world_registry" / "local",
         assets_manifest_path=test_workspace / "assets_manifest.json",
+        tls_cert_file=None,
+        tls_key_file=None,
         parent_pin_initial="2468",
     )
 
@@ -542,3 +544,118 @@ def pair_device(client: TestClient, ua_family: str = "chromium") -> str:
     )
     assert pair_resp.status_code == 200, pair_resp.text
     return str(pair_resp.json()["device_id"])
+
+
+def build_fast_v15_test_pack(packs_root: Path, version: str = "v1.5.0-test") -> Path:
+    """Build a verified V1.5.0 test pack in ~1s using ONE shared silent .m4a file."""
+    from datetime import UTC, datetime
+
+    from tools.build_audio_gemini import collect_audio_cues, synthesize_mock_silence_m4a
+    from tools.compile_bpmf_font import compile_bpmf_font
+    from tools.expand_and_validate import expand_and_validate_all
+
+    repo_root = Path(__file__).resolve().parents[1]
+    content_src_dir = repo_root / "content_src"
+    world_dir = repo_root / "world_registry"
+
+    expanded = expand_and_validate_all(content_src_dir, world_dir)
+    pack_dir = packs_root / version
+    (pack_dir / "audio").mkdir(parents=True, exist_ok=True)
+    (pack_dir / "pools").mkdir(parents=True, exist_ok=True)
+    (pack_dir / "slots").mkdir(parents=True, exist_ok=True)
+
+    font_meta = compile_bpmf_font(
+        content_src_dir=content_src_dir,
+        world_dir=world_dir,
+        output_dir=pack_dir,
+        strict=True,
+        expanded=expanded,
+    )
+
+    mock_rel = "audio/shared_mock.m4a"
+    mock_path = pack_dir / mock_rel
+    dur_ms = synthesize_mock_silence_m4a("hello", mock_path)
+    mock_sha = _sha256_bytes(mock_path.read_bytes())
+
+    cues = collect_audio_cues(expanded)
+    audio_files: dict[str, Any] = {}
+    for asset_id, cue in cues.items():
+        audio_files[asset_id] = {
+            "file": mock_rel,
+            "sha256": mock_sha,
+            "duration_ms": dur_ms,
+            "locale": cue["locale"],
+            "text": cue["text"],
+            "voice": "mock",
+            "speaker_id": cue["speaker_id"],
+            "human_verified": False,
+        }
+
+    # Patch duration_ms inside expanded cues
+    for pool in expanded["pools"].values():
+        for var in pool["variants"]:
+            for panel in var.get("story_panels", []):
+                panel["cue"]["audio"]["duration_ms"] = dur_ms
+            pay = var.get("payload", {})
+            for k in ("prompt_cue", "question_cue", "closure_cue"):
+                if isinstance(pay.get(k), dict):
+                    pay[k]["audio"]["duration_ms"] = dur_ms
+
+    files_sha: dict[str, str] = {
+        mock_rel: mock_sha,
+        font_meta["font_file"]: font_meta["font_sha256"],
+    }
+
+    def _write_json(rel: str, obj: Any) -> None:
+        raw = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        dest = pack_dir / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(raw)
+        files_sha[rel] = _sha256_bytes(raw)
+
+    _write_json("curriculum_graph.json", expanded["curriculum_graph"])
+    _write_json("rule_feedback_catalog.json", expanded.get("rule_feedback_catalog", {}))
+    _write_json(
+        "audio_manifest.json",
+        {
+            "schema_version": "1.0",
+            "mock_silence": True,
+            "generated_new": 1,
+            "cached_reused": 0,
+            "remaining_uncached": 0,
+            "files": audio_files,
+        },
+    )
+    for slot_id, slot_obj in expanded["slots"].items():
+        _write_json(f"slots/{slot_id}.json", slot_obj)
+    for pool_id, pool_obj in expanded["pools"].items():
+        _write_json(f"pools/{pool_id}.json", pool_obj)
+
+    manifest = {
+        "content_schema_version": "1.0",
+        "pack_version": version,
+        "font_file": font_meta["font_file"],
+        "font_sha256": font_meta["font_sha256"],
+        "font_source": font_meta["font_source"],
+        "ivs_verified": font_meta["ivs_verified"],
+        "base_codepoints": font_meta["base_codepoints"],
+        "ivs_pairs": font_meta["ivs_pairs"],
+        "files_sha256": files_sha,
+        "created_at": datetime.now(UTC).isoformat(),
+    }
+    manifest_raw = json.dumps(manifest, ensure_ascii=False).encode("utf-8")
+    (pack_dir / "manifest.json").write_bytes(manifest_raw)
+
+    active_pack_path = packs_root / "active_pack.json"
+    active_pack_path.write_text(
+        json.dumps(
+            {
+                "active_version": version,
+                "manifest_sha256": _sha256_bytes(manifest_raw),
+                "updated_at": datetime.now(UTC).isoformat(),
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    return active_pack_path

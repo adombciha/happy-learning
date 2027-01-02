@@ -23,8 +23,8 @@
             "transcript": {
               "en": "Classmate drops all books.",
               "zh_tw": {
-                "plain": "同學的書本掉滿地上。",
-                "ivs": "同學的書本掉滿地上。"
+                "plain": "同學書本掉滿地上。",
+                "ivs": "同學書本掉滿地上。"
               }
             },
             "zh_display_mode": "ivs_required"
@@ -44,8 +44,8 @@
             "transcript": {
               "en": "Others walk past fast.",
               "zh_tw": {
-                "plain": "大家急忙走過去沒停。",
-                "ivs": "大家急忙走過去沒停。"
+                "plain": "大家急忙走過沒停。",
+                "ivs": "大家急忙走過沒停。"
               }
             },
             "zh_display_mode": "ivs_required"
@@ -65,8 +65,8 @@
             "transcript": {
               "en": "What should Eco Cat do?",
               "zh_tw": {
-                "plain": "這時我們該怎麼做呢？",
-                "ivs": "這時我們該怎麼做呢？"
+                "plain": "這時我們該怎麼做？",
+                "ivs": "這時我們該怎麼做？"
               }
             },
             "zh_display_mode": "ivs_required"
@@ -89,8 +89,8 @@
               "transcript": {
                 "en": "Classmate drops all books.",
                 "zh_tw": {
-                  "plain": "同學的書本掉滿地上。",
-                  "ivs": "同學的書本掉滿地上。"
+                  "plain": "同學書本掉滿地上。",
+                  "ivs": "同學書本掉滿地上。"
                 }
               },
               "zh_display_mode": "ivs_required"
@@ -110,8 +110,8 @@
               "transcript": {
                 "en": "Others walk past fast.",
                 "zh_tw": {
-                  "plain": "大家急忙走過去沒停。",
-                  "ivs": "大家急忙走過去沒停。"
+                  "plain": "大家急忙走過沒停。",
+                  "ivs": "大家急忙走過沒停。"
                 }
               },
               "zh_display_mode": "ivs_required"
@@ -131,8 +131,8 @@
               "transcript": {
                 "en": "What should Eco Cat do?",
                 "zh_tw": {
-                  "plain": "這時我們該怎麼做呢？",
-                  "ivs": "這時我們該怎麼做呢？"
+                  "plain": "這時我們該怎麼做？",
+                  "ivs": "這時我們該怎麼做？"
                 }
               },
               "zh_display_mode": "ivs_required"
@@ -149,8 +149,8 @@
           "transcript": {
             "en": "Pick the kind helper action.",
             "zh_tw": {
-              "plain": "選哪個是友善的幫忙？",
-              "ivs": "選哪個是友善的幫忙？"
+              "plain": "選哪個是友善幫忙？",
+              "ivs": "選哪個是友善幫忙？"
             }
           },
           "zh_display_mode": "ivs_required"
@@ -159,15 +159,15 @@
           {
             "option_id": "opt_help_pick",
             "label_en": "Help pick up the books",
-            "label_zh": "一起來一起幫忙撿書",
-            "label_ivs": "一起來一起幫忙撿書",
+            "label_zh": "蹲下來一起幫忙撿",
+            "label_ivs": "蹲下來一起幫忙撿",
             "icon_item_id": "book"
           },
           {
             "option_id": "opt_ignore_walk",
             "label_en": "Step over and walk away",
-            "label_zh": "假裝沒看見快步走開",
-            "label_ivs": "假裝沒看見快步走開",
+            "label_zh": "假裝沒看見快走開",
+            "label_ivs": "假裝沒看見快走開",
             "icon_item_id": "cone"
           }
         ],
@@ -182,8 +182,8 @@
           "transcript": {
             "en": "Kindness helps the whole team!",
             "zh_tw": {
-              "plain": "主動幫忙讓大家暖亮！",
-              "ivs": "主動幫忙讓大家暖亮！"
+              "plain": "主動幫忙大家最溫暖！",
+              "ivs": "主動幫忙大家最溫暖！"
             }
           },
           "zh_display_mode": "ivs_required"

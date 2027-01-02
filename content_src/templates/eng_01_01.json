@@ -1,0 +1,611 @@
+{
+  "template_id": "eng_01_01",
+  "pool_id": "pool_eng_01_01",
+  "concept_id": "eng_c01_listen_picture",
+  "interaction_type": "english_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_eng_01_01_001",
+      "pool_id": "pool_eng_01_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "eagle"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "eagle",
+        "target_phonics": "e-a-g-l-e",
+        "target_item_id": "eagle",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_2e066fbb8e00",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the eagle!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "老鷹",
+        "options": [
+          {
+            "option_id": "opt_eagle",
+            "label_en": "eagle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "eagle",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_reindeer",
+            "label_en": "reindeer",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "reindeer",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_polar_bear",
+            "label_en": "polar bear",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "polar_bear",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_penguin",
+            "label_en": "penguin",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "penguin",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_eagle",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_eaae017ae2f7",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Eagle!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_01_01_002",
+      "pool_id": "pool_eng_01_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "panda"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "panda",
+        "target_phonics": "p-a-n-d-a",
+        "target_item_id": "panda",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_f4686381dcb5",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the panda!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "熊貓",
+        "options": [
+          {
+            "option_id": "opt_sheep",
+            "label_en": "sheep",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "sheep",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_reindeer",
+            "label_en": "reindeer",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "reindeer",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_taiwan_black_bear",
+            "label_en": "black bear",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "taiwan_black_bear",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_panda",
+            "label_en": "panda",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "panda",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_panda",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_7f25822798ac",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Panda!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_01_01_003",
+      "pool_id": "pool_eng_01_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "sheep"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "sheep",
+        "target_phonics": "s-h-e-e-p",
+        "target_item_id": "sheep",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_8ba455e05048",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the sheep!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "笑笑羊",
+        "options": [
+          {
+            "option_id": "opt_penguin",
+            "label_en": "penguin",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "penguin",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_reindeer",
+            "label_en": "reindeer",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "reindeer",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_sheep",
+            "label_en": "sheep",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "sheep",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_panda",
+            "label_en": "panda",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "panda",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_sheep",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_f176629ec008",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Sheep!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_01_01_004",
+      "pool_id": "pool_eng_01_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "polar_bear"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "polar bear",
+        "target_phonics": "p-o-l-a-r-b-e-a-r",
+        "target_item_id": "polar_bear",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_b7c75d280b75",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the polar bear!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "北極熊",
+        "options": [
+          {
+            "option_id": "opt_panda",
+            "label_en": "panda",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "panda",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_taiwan_black_bear",
+            "label_en": "black bear",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "taiwan_black_bear",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_penguin",
+            "label_en": "penguin",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "penguin",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_polar_bear",
+            "label_en": "polar bear",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "polar_bear",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_polar_bear",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_599ac050124e",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Polar bear!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_01_01_005",
+      "pool_id": "pool_eng_01_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "penguin"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "penguin",
+        "target_phonics": "p-e-n-g-u-i-n",
+        "target_item_id": "penguin",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_4a55ad2bc79c",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the penguin!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "企鵝",
+        "options": [
+          {
+            "option_id": "opt_penguin",
+            "label_en": "penguin",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "penguin",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_polar_bear",
+            "label_en": "polar bear",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "polar_bear",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_taiwan_black_bear",
+            "label_en": "black bear",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "taiwan_black_bear",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_reindeer",
+            "label_en": "reindeer",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "reindeer",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_penguin",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_a395b83e6004",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Penguin!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_01_01_006",
+      "pool_id": "pool_eng_01_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "taiwan_black_bear"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "black bear",
+        "target_phonics": "b-l-a-c-k-b-e-a-r",
+        "target_item_id": "taiwan_black_bear",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_e8140afad331",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the black bear!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "台灣黑熊",
+        "options": [
+          {
+            "option_id": "opt_penguin",
+            "label_en": "penguin",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "penguin",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_taiwan_black_bear",
+            "label_en": "black bear",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "taiwan_black_bear",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_panda",
+            "label_en": "panda",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "panda",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_eagle",
+            "label_en": "eagle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "eagle",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_taiwan_black_bear",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_8967f191a659",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Black bear!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_01_01_007",
+      "pool_id": "pool_eng_01_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "reindeer"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "reindeer",
+        "target_phonics": "r-e-i-n-d-e-e-r",
+        "target_item_id": "reindeer",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_9b729fecaa75",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the reindeer!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "馴鹿",
+        "options": [
+          {
+            "option_id": "opt_sheep",
+            "label_en": "sheep",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "sheep",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_penguin",
+            "label_en": "penguin",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "penguin",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_taiwan_black_bear",
+            "label_en": "black bear",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "taiwan_black_bear",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_reindeer",
+            "label_en": "reindeer",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "reindeer",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_reindeer",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_379a12897ca5",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Reindeer!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

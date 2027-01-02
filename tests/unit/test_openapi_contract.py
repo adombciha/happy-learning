@@ -40,6 +40,7 @@ def test_openapi_contract_exports_and_validates_m1_responses(client: TestClient)
         "/api/v1/profiles",
         "/api/v1/profiles/{profile_id}/avatar",
         "/api/v1/profiles/{profile_id}/equipment",
+        "/api/v1/profiles/{profile_id}/partner",
         "/api/v1/sessions/start",
         "/api/v1/sessions/{session_id}/end",
         "/api/v1/sessions/{session_id}/heartbeat",
@@ -55,7 +56,9 @@ def test_openapi_contract_exports_and_validates_m1_responses(client: TestClient)
         "/api/v1/parent/settings",
         "/api/v1/parent/overview",
         "/api/v1/parent/enroll/{profile_id}",
+        "/api/v1/parent/avatar/auto-anchor",
         "/api/v1/parent/avatar/{profile_id}",
+        "/api/v1/parent/profiles/{profile_id}/partner",
         "/api/v1/parent/biometrics",
         "/api/v1/parent/calibration-frame/{device_id}",
         "/api/v1/parent/export",
@@ -380,6 +383,14 @@ def test_openapi_contract_exports_and_validates_m1_responses(client: TestClient)
         }
     )
     assert mp_p.boss_target == 20
+
+    # Verify V1.5 english_quest_v1 extensions in OpenAPI schema
+    stg_schema_all = json.dumps(StageSpec.model_json_schema())
+    assert "english_quest_v1" in stg_schema_all
+    assert "english_quest" in stg_schema_all
+    assert "english_quest" in json.dumps(
+        schemas["StageProgressSummary"]["properties"]["stage_track"]
+    )
 
     # Verify solution_grid never appears in serialized session/encounter payloads
     for resp_obj in (sess, enc, att):

@@ -12,12 +12,12 @@
   "panel_templates": [
     {
       "en": "Patrol Cat checks daily schedule.",
-      "zh_plain": "作息時間到{hour}點喔！",
-      "zh_ivs": "作息時間到{hour}點喔！"
+      "zh_plain": "看一看作息表時鐘。",
+      "zh_ivs": "看一看作息表時鐘。"
     }
   ],
-  "payload_en_template": "Daily routine at {time_en}.",
-  "payload_zh_template": "作息表時間是{time_zh}，時鐘是幾點幾分？",
+  "payload_en_template": "Look at the schedule clock. What time is it?",
+  "payload_zh_template": "看一看作息表時鐘，現在是幾點幾分？",
   "cases": [
     {"hour": 7, "minute": 30, "elapsed_minutes": 0},
     {"hour": 8, "minute": 0, "elapsed_minutes": 0},

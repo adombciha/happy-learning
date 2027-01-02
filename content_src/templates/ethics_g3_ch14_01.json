@@ -23,8 +23,8 @@
             "transcript": {
               "en": "Sky Cat makes a small error.",
               "zh_tw": {
-                "plain": "算題時不小心算掉啦。",
-                "ivs": "算題時不小心算掉啦。"
+                "plain": "算題不小心算錯啦。",
+                "ivs": "算題不小心算錯啦。"
               }
             },
             "zh_display_mode": "ivs_required"
@@ -44,8 +44,8 @@
             "transcript": {
               "en": "Feels a little frustrated.",
               "zh_tw": {
-                "plain": "心裡有點急急忙忙的。",
-                "ivs": "心裡有點急急忙忙的。"
+                "plain": "心裡開始急急忙忙。",
+                "ivs": "心裡開始急急忙忙。"
               }
             },
             "zh_display_mode": "ivs_required"
@@ -65,8 +65,8 @@
             "transcript": {
               "en": "What helps calm down?",
               "zh_tw": {
-                "plain": "怎麼樣可以靜下心呢？",
-                "ivs": "怎麼樣可以靜下心呢？"
+                "plain": "怎麼樣能靜下心呢？",
+                "ivs": "怎麼樣能靜下心呢？"
               }
             },
             "zh_display_mode": "ivs_required"
@@ -89,8 +89,8 @@
               "transcript": {
                 "en": "Sky Cat makes a small error.",
                 "zh_tw": {
-                  "plain": "算題時不小心算掉啦。",
-                  "ivs": "算題時不小心算掉啦。"
+                  "plain": "算題不小心算錯啦。",
+                  "ivs": "算題不小心算錯啦。"
                 }
               },
               "zh_display_mode": "ivs_required"
@@ -110,8 +110,8 @@
               "transcript": {
                 "en": "Feels a little frustrated.",
                 "zh_tw": {
-                  "plain": "心裡有點急急忙忙的。",
-                  "ivs": "心裡有點急急忙忙的。"
+                  "plain": "心裡開始急急忙忙。",
+                  "ivs": "心裡開始急急忙忙。"
                 }
               },
               "zh_display_mode": "ivs_required"
@@ -131,8 +131,8 @@
               "transcript": {
                 "en": "What helps calm down?",
                 "zh_tw": {
-                  "plain": "怎麼樣可以靜下心呢？",
-                  "ivs": "怎麼樣可以靜下心呢？"
+                  "plain": "怎麼樣能靜下心呢？",
+                  "ivs": "怎麼樣能靜下心呢？"
                 }
               },
               "zh_display_mode": "ivs_required"
@@ -149,8 +149,8 @@
           "transcript": {
             "en": "Pick the calm recovery way.",
             "zh_tw": {
-              "plain": "選哪個方法能冷靜呢？",
-              "ivs": "選哪個方法能冷靜呢？"
+              "plain": "選哪個方法能冷靜？",
+              "ivs": "選哪個方法能冷靜？"
             }
           },
           "zh_display_mode": "ivs_required"
@@ -159,15 +159,15 @@
           {
             "option_id": "opt_breathe_retry",
             "label_en": "Breathe deeply and check",
-            "label_zh": "深呼吸慢慢再算一次",
-            "label_ivs": "深呼吸慢慢再算一次",
+            "label_zh": "深呼吸再慢慢算算",
+            "label_ivs": "深呼吸再慢慢算算",
             "icon_item_id": "clock"
           },
           {
             "option_id": "opt_shout_quit",
             "label_en": "Get angry and stop trying",
-            "label_zh": "生氣丟開不再試一次",
-            "label_ivs": "生氣丟開不再試一次",
+            "label_zh": "生氣丟筆不再嘗試",
+            "label_ivs": "生氣丟筆不再嘗試",
             "icon_item_id": "cone"
           }
         ],
@@ -182,8 +182,8 @@
           "transcript": {
             "en": "Calm minds find smart answers!",
             "zh_tw": {
-              "plain": "冷靜思考就能找出來！",
-              "ivs": "冷靜思考就能找出來！"
+              "plain": "冷靜思考就能算對！",
+              "ivs": "冷靜思考就能算對！"
             }
           },
           "zh_display_mode": "ivs_required"

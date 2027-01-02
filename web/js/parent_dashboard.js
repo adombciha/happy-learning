@@ -100,6 +100,7 @@ class ParentDashboard {
     this.avatarPreviewBlob = null;
     this.avatarPreviewDataUrl = null;
     this.savedAvatarProfiles = {};
+    this.selectedPartnerByTwin = {};
     this.confirmDeleteMode = null; // null | "biometrics" | "avatar" | "all"
     this._calibrationTimer = null;
     this._calibrationDeviceId = "";
@@ -144,6 +145,20 @@ class ParentDashboard {
       if (!this.overview?.twins?.some((t) => t.profile_id === this.enrollTwinId)) {
         this.enrollTwinId = this.overview?.twins?.[0]?.profile_id || "twin_a";
       }
+      for (const t of this.overview?.twins || []) {
+        this.selectedPartnerByTwin[t.profile_id] =
+          t.partner_id || (t.profile_id === "twin_b" ? "fire_red" : "patrol_blue");
+        if (t.avatar_url) {
+          this.savedAvatarProfiles[t.profile_id] = {
+            avatar_url: `${t.avatar_url}?t=${Date.now()}`,
+            avatar_style: t.avatar_style || "cartoon",
+            anchor: t.avatar_anchor || { cx: 0.5, cy: 0.48, scale: 1.0, rot_deg: 0.0 },
+          };
+        } else {
+          delete this.savedAvatarProfiles[t.profile_id];
+        }
+      }
+      this._syncEnrollStateFromTwin(this.enrollTwinId);
       this.pinError = "";
     } catch (err) {
       if (err instanceof ApiError && (err.status === 401 || err.status === 403)) {
@@ -153,6 +168,29 @@ class ParentDashboard {
       }
     }
     this.render();
+  }
+
+  _syncEnrollStateFromTwin(twinId) {
+    const saved = this.savedAvatarProfiles[twinId];
+    if (saved) {
+      this.avatarStyle =
+        saved.avatar_style && saved.avatar_style !== "default_partner"
+          ? saved.avatar_style
+          : "cartoon";
+      if (saved.anchor) {
+        this.avatarAnchor = {
+          cx: Number.isFinite(Number(saved.anchor.cx)) ? Number(saved.anchor.cx) : 0.5,
+          cy: Number.isFinite(Number(saved.anchor.cy)) ? Number(saved.anchor.cy) : 0.48,
+          scale: Number.isFinite(Number(saved.anchor.scale)) ? Number(saved.anchor.scale) : 1.0,
+          rot_deg: Number.isFinite(Number(saved.anchor.rot_deg)) ? Number(saved.anchor.rot_deg) : 0.0,
+        };
+      } else {
+        this.avatarAnchor = { cx: 0.5, cy: 0.48, scale: 1.0, rot_deg: 0.0 };
+      }
+    } else {
+      this.avatarStyle = "cartoon";
+      this.avatarAnchor = { cx: 0.5, cy: 0.48, scale: 1.0, rot_deg: 0.0 };
+    }
   }
 
   render() {
@@ -549,6 +587,7 @@ class ParentDashboard {
                     const ratePct = Math.round(Number(stg.independent_rate || 0) * 100);
                     const st = stg.status || "locked";
                     const isLogic = stg.stage_track === "logic_challenge";
+                    const isEnglish = stg.stage_track === "english_quest";
                     return `
                       <tr data-testid="parent-stage-row-${esc(stg.stage_id)}" data-stage-status="${esc(st)}" data-stage-track="${esc(stg.stage_track || "core")}">
                         <td>
@@ -556,6 +595,8 @@ class ParentDashboard {
                           ${
                             isLogic
                               ? `<span class="mq-logic-badge" data-testid="logic-badge-${esc(stg.stage_id)}">邏輯挑戰</span>`
+                              : isEnglish
+                              ? `<span class="mq-english-badge" data-testid="english-badge-${esc(stg.stage_id)}">英文冒險</span>`
                               : ""
                           }
                         </td>
@@ -770,15 +811,45 @@ class ParentDashboard {
 
           <!-- Right: 1-Photo Paper Doll Avatar Upload & Anchor Preview -->
           <div class="mq-card" style="background:var(--bg-card-soft);">
-            <h2 style="margin-top:0;">2. 紙娃娃靜態頭像（最多 1 張）</h2>
+            <h2 style="margin-top:0;">2. 紙娃娃夥伴頭套與五官融合（最多 1 張）</h2>
             <div id="avatar-doll-preview" style="display:flex;justify-content:center;margin-bottom:12px;"></div>
+
+            <div style="margin-bottom:12px;">
+              <div style="font-size:0.9rem;font-weight:800;margin-bottom:6px;">夥伴頭套</div>
+              <div class="mq-parent-partner-grid" data-testid="parent-partner-picker">
+                ${Object.values(this.overview?.available_partners || {})
+                  .map((charSpec) => {
+                    const cid = charSpec.character_id;
+                    const activePartner =
+                      this.selectedPartnerByTwin[this.enrollTwinId] ||
+                      (this.enrollTwinId === "twin_b" ? "fire_red" : "patrol_blue");
+                    const isSel = cid === activePartner;
+                    const cUrl = `/world-assets/${String(
+                      charSpec.asset_path || `characters/${cid}.svg`
+                    ).replace(/^\/+/, "")}`;
+                    return `
+                      <button
+                        type="button"
+                        class="mq-btn mq-btn-secondary mq-parent-partner-btn"
+                        data-parent-partner="${esc(cid)}"
+                        data-selected="${isSel ? "true" : "false"}"
+                        data-testid="parent-partner-btn-${esc(cid)}"
+                      >
+                        <img src="${esc(cUrl)}" alt="${esc(charSpec.display_name || cid)}" width="36" height="36" />
+                        <span>${esc(charSpec.display_name || cid)}</span>
+                      </button>
+                    `;
+                  })
+                  .join("")}
+              </div>
+            </div>
 
             <div class="mq-row" style="margin-bottom:12px;">
               <label class="mq-pill">
-                <input type="radio" name="avatar-style" value="cartoon" ${this.avatarStyle === "cartoon" ? "checked" : ""} /> 卡通風格 (cartoon)
+                <input type="radio" name="avatar-style" value="cartoon" ${this.avatarStyle === "cartoon" ? "checked" : ""} /> 羽化五官融合（方案 A1・繪本動物頭套）
               </label>
               <label class="mq-pill">
-                <input type="radio" name="avatar-style" value="original" ${this.avatarStyle === "original" ? "checked" : ""} /> 原圖風格 (original)
+                <input type="radio" name="avatar-style" value="original" ${this.avatarStyle === "original" ? "checked" : ""} /> 圓框原圖（保留動物頭耳）
               </label>
             </div>
 
@@ -801,6 +872,9 @@ class ParentDashboard {
                 選取 1 張頭像照片
                 <input id="input-avatar-file" type="file" accept="image/*" style="display:none;" data-testid="input-avatar-file" />
               </label>
+              <button type="button" id="btn-auto-anchor" class="mq-btn mq-btn-blue" data-testid="btn-auto-anchor" ${this.avatarPreviewBlob ? "" : "disabled"}>
+                自動對準五官
+              </button>
               <button type="button" id="btn-upload-avatar" class="mq-btn mq-btn-primary" data-testid="btn-upload-avatar" ${this.avatarPreviewBlob ? "" : "disabled"}>
                 儲存頭像至伺服器
               </button>
@@ -855,14 +929,18 @@ class ParentDashboard {
       const slot = bodyEl.querySelector("#avatar-doll-preview");
       const saved = this.savedAvatarProfiles[this.enrollTwinId] || null;
       const previewUrl = this.avatarPreviewDataUrl || (saved ? saved.avatar_url : null);
+      const activePartner =
+        this.selectedPartnerByTwin[this.enrollTwinId] ||
+        (this.enrollTwinId === "twin_b" ? "fire_red" : "patrol_blue");
       renderPaperDollSvg(slot, {
         profile: {
           profile_id: this.enrollTwinId,
           display_name: this.enrollTwinId,
-          partner_id: this.enrollTwinId === "twin_b" ? "fire_red" : "patrol_blue",
+          partner_id: activePartner,
           avatar_style: previewUrl ? this.avatarStyle : "default_partner",
           avatar_url: previewUrl,
         },
+        charactersCatalog: this.overview?.available_partners || {},
         anchorOverride: this.avatarAnchor,
         styleOverride: previewUrl ? this.avatarStyle : "default_partner",
         forcePhotoUrl: previewUrl,
@@ -874,6 +952,31 @@ class ParentDashboard {
     bodyEl.querySelectorAll("[data-enroll-twin]").forEach((btn) => {
       btn.addEventListener("click", () => {
         this.enrollTwinId = btn.dataset.enrollTwin;
+        this.avatarPreviewBlob = null;
+        if (this.avatarPreviewDataUrl) {
+          URL.revokeObjectURL(this.avatarPreviewDataUrl);
+          this.avatarPreviewDataUrl = null;
+        }
+        this._syncEnrollStateFromTwin(this.enrollTwinId);
+        this.render();
+      });
+    });
+
+    bodyEl.querySelectorAll("[data-parent-partner]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const nextPartnerId = btn.dataset.parentPartner;
+        if (!nextPartnerId) return;
+        try {
+          await this.api.parentUpdateProfilePartner(this.enrollTwinId, nextPartnerId);
+          this.selectedPartnerByTwin[this.enrollTwinId] = nextPartnerId;
+          const twinObj = this.overview?.twins?.find((t) => t.profile_id === this.enrollTwinId);
+          if (twinObj) twinObj.partner_id = nextPartnerId;
+          const charName =
+            this.overview?.available_partners?.[nextPartnerId]?.display_name || nextPartnerId;
+          this.statusNotice = `已將 ${this.enrollTwinId} 的夥伴頭套切換為「${charName}」！`;
+        } catch (err) {
+          this.statusNotice = err?.detail || "切換夥伴頭套失敗";
+        }
         this.render();
       });
     });
@@ -972,12 +1075,39 @@ class ParentDashboard {
     bindSlider("#slider-scale", "scale");
     bindSlider("#slider-rot", "rot_deg");
 
-    const setPreviewBlob = (blob) => {
+    const runAutoAnchor = async (blob) => {
+      if (!blob) return;
+      try {
+        const res = await this.api.autoAnchorAvatar(blob);
+        if (res?.detected && res.anchor) {
+          this.avatarAnchor = {
+            cx: Number(res.anchor.cx),
+            cy: Number(res.anchor.cy),
+            scale: Number(res.anchor.scale),
+            rot_deg: Number(res.anchor.rot_deg),
+          };
+          this.statusNotice = "已自動對準五官！可再用滑桿微調";
+        } else {
+          this.statusNotice = "未偵測到正臉（或未啟用 M2），請用滑桿手動微調";
+        }
+      } catch (err) {
+        this.statusNotice = err?.detail || "自動對位失敗，請用滑桿手動微調";
+      }
+      this.render();
+    };
+
+    const setPreviewBlob = async (blob) => {
       this.avatarPreviewBlob = blob;
       if (this.avatarPreviewDataUrl) URL.revokeObjectURL(this.avatarPreviewDataUrl);
       this.avatarPreviewDataUrl = URL.createObjectURL(blob);
       this.render();
+      await runAutoAnchor(blob);
     };
+
+    bodyEl.querySelector("#btn-auto-anchor")?.addEventListener("click", async () => {
+      if (!this.avatarPreviewBlob) return;
+      await runAutoAnchor(this.avatarPreviewBlob);
+    });
 
     bodyEl.querySelector("#btn-capture-avatar")?.addEventListener("click", async () => {
       if (!videoEl || !this.enrollStream) return;

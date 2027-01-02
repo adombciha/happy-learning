@@ -1,0 +1,525 @@
+{
+  "template_id": "eng_11_01",
+  "pool_id": "pool_eng_11_01",
+  "concept_id": "eng_c11_listen_picture",
+  "interaction_type": "english_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_eng_11_01_001",
+      "pool_id": "pool_eng_11_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "bed"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "bed",
+        "target_phonics": "b-e-d",
+        "target_item_id": "bed",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_3ae270057585",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the bed!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "床",
+        "options": [
+          {
+            "option_id": "opt_bag",
+            "label_en": "bag",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bag",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_key",
+            "label_en": "key",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "key",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_bed",
+            "label_en": "bed",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bed",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_cup",
+            "label_en": "cup",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cup",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_bed",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_e05ebe05e0b9",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Bed!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_11_01_002",
+      "pool_id": "pool_eng_11_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "chair"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "chair",
+        "target_phonics": "c-h-a-i-r",
+        "target_item_id": "chair",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_9a02b5f0f515",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the chair!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "椅子",
+        "options": [
+          {
+            "option_id": "opt_key",
+            "label_en": "key",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "key",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_lamp",
+            "label_en": "lamp",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "lamp",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_bag",
+            "label_en": "bag",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bag",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_chair",
+            "label_en": "chair",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "chair",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_chair",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_6b3915c8cff1",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Chair!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_11_01_003",
+      "pool_id": "pool_eng_11_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "cup"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "cup",
+        "target_phonics": "c-u-p",
+        "target_item_id": "cup",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_44ce9cd3eb7c",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the cup!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "杯子",
+        "options": [
+          {
+            "option_id": "opt_bed",
+            "label_en": "bed",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bed",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_bag",
+            "label_en": "bag",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bag",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_lamp",
+            "label_en": "lamp",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "lamp",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_cup",
+            "label_en": "cup",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cup",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_cup",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_901d5fd9aef2",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Cup!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_11_01_004",
+      "pool_id": "pool_eng_11_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "lamp"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "lamp",
+        "target_phonics": "l-a-m-p",
+        "target_item_id": "lamp",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_5e36290a9a91",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the lamp!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "檯燈",
+        "options": [
+          {
+            "option_id": "opt_key",
+            "label_en": "key",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "key",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_chair",
+            "label_en": "chair",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "chair",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_lamp",
+            "label_en": "lamp",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "lamp",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_bed",
+            "label_en": "bed",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bed",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_lamp",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_ea183de67014",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Lamp!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_11_01_005",
+      "pool_id": "pool_eng_11_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "key"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "key",
+        "target_phonics": "k-e-y",
+        "target_item_id": "key",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_87921e2e1d20",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the key!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "鑰匙",
+        "options": [
+          {
+            "option_id": "opt_key",
+            "label_en": "key",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "key",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_cup",
+            "label_en": "cup",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cup",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_bed",
+            "label_en": "bed",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bed",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_lamp",
+            "label_en": "lamp",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "lamp",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_key",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_ad1a81601565",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Key!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_11_01_006",
+      "pool_id": "pool_eng_11_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "bag"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "bag",
+        "target_phonics": "b-a-g",
+        "target_item_id": "bag",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_55498d93cda8",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the bag!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "包包",
+        "options": [
+          {
+            "option_id": "opt_lamp",
+            "label_en": "lamp",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "lamp",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_bag",
+            "label_en": "bag",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bag",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_chair",
+            "label_en": "chair",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "chair",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_bed",
+            "label_en": "bed",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bed",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_bag",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_80b6d97bc5b8",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Bag!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

@@ -33,7 +33,7 @@
     }
   ],
   "payload_en_template": "Total {a} {item_a}, {b} {item_b} in each group.",
-  "payload_zh_template": "共有{a}顆橘子，每組放{b}顆，要要幾組？",
+  "payload_zh_template": "共有{a}顆橘子，每組放{b}顆，需要幾組？",
   "cases": [
     {
       "a": 27,

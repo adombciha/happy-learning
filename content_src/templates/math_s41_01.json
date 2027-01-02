@@ -13,12 +13,12 @@
   "panel_templates": [
     {
       "en": "Patrol Cat reads the clock.",
-      "zh_plain": "燈塔鐘面是{hour}點多。",
-      "zh_ivs": "燈塔鐘面是{hour}點多。"
+      "zh_plain": "看一看燈塔大時鐘。",
+      "zh_ivs": "看一看燈塔大時鐘。"
     }
   ],
-  "payload_en_template": "The clock shows {time_en}.",
-  "payload_zh_template": "時鐘指著{time_zh}，現在是幾點幾分？",
+  "payload_en_template": "Look at the lighthouse clock. What time is it?",
+  "payload_zh_template": "看一看燈塔時鐘，現在是幾點幾分？",
   "cases": [
     {"hour": 1, "minute": 15, "elapsed_minutes": 0},
     {"hour": 2, "minute": 45, "elapsed_minutes": 0},

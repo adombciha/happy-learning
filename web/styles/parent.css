@@ -241,6 +241,19 @@
   color: #4B2E83;
 }
 
+.mq-english-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  font-weight: 800;
+  font-size: 0.78rem;
+  background: #D7F5EE;
+  border: 2px solid #4BB09F;
+  color: #135E53;
+}
+
 .mq-reasoning-diag-card {
   margin-top: 16px;
   padding: 14px 16px;
@@ -254,4 +267,31 @@
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 10px;
+}
+
+.mq-parent-partner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 8px;
+}
+
+.mq-parent-partner-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 6px;
+  font-size: 0.82rem;
+  min-height: 70px;
+}
+
+.mq-parent-partner-btn img {
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.mq-parent-partner-btn[data-selected="true"] {
+  border-color: #D95D39;
+  background: #FFF1EB;
+  color: #8F3219;
 }

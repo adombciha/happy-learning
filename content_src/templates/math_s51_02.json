@@ -22,17 +22,17 @@
   "panel_templates": [
     {
       "en": "Builder Cat packs {a} {item_a}.",
-      "zh_plain": "先放{a}本書本。",
-      "zh_ivs": "先放{a}本書本。"
+      "zh_plain": "先放{a}本書。",
+      "zh_ivs": "先放{a}本書。"
     },
     {
       "en": "Adds {b} more {item_b}.",
-      "zh_plain": "又加{b}本書本。",
-      "zh_ivs": "又加{b}本書本。"
+      "zh_plain": "又加{b}本書。",
+      "zh_ivs": "又加{b}本書。"
     }
   ],
   "payload_en_template": "{a} {item_a} and {b} {item_b} altogether.",
-  "payload_zh_template": "{a}本書本和{b}本書本，一共有幾本？",
+  "payload_zh_template": "{a}本書和{b}本書，一共有幾本？",
   "cases": [
     {
       "a": 162,

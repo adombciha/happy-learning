@@ -1,0 +1,531 @@
+{
+  "template_id": "eng_18_01",
+  "pool_id": "pool_eng_18_01",
+  "concept_id": "eng_c18_sentence_scene",
+  "interaction_type": "english_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_eng_18_01_001",
+      "pool_id": "pool_eng_18_01",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "heart",
+          "say thank you from your heart."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Say thank you from your heart.",
+        "target_phonics": "heart",
+        "target_item_id": "heart",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_48c99fd81376",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Say thank you from your heart.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "真誠說聲謝謝",
+        "options": [
+          {
+            "option_id": "opt_heart",
+            "label_en": "heart",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "heart",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_star",
+            "label_en": "star",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "star",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_sheep",
+            "label_en": "sheep",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "sheep",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_apple",
+            "label_en": "apple",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "apple",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_heart",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_b286747134e9",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Heart!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_18_01_002",
+      "pool_id": "pool_eng_18_01",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "hand",
+          "wave your hand and say hello."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Wave your hand and say hello.",
+        "target_phonics": "hand",
+        "target_item_id": "hand",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_2e724dcd3543",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Wave your hand and say hello.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "揮揮手說哈囉",
+        "options": [
+          {
+            "option_id": "opt_star",
+            "label_en": "star",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "star",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_apple",
+            "label_en": "apple",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "apple",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_hand",
+            "label_en": "hand",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "hand",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_heart",
+            "label_en": "heart",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "heart",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_hand",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_18c56736d29c",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Hand!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_18_01_003",
+      "pool_id": "pool_eng_18_01",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "ear",
+          "listen kindly to your friend."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Listen kindly to your friend.",
+        "target_phonics": "ear",
+        "target_item_id": "ear",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_5bdd04206430",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Listen kindly to your friend.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "溫柔聽朋友說",
+        "options": [
+          {
+            "option_id": "opt_heart",
+            "label_en": "heart",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "heart",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_ear",
+            "label_en": "ear",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "ear",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_apple",
+            "label_en": "apple",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "apple",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_sheep",
+            "label_en": "sheep",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "sheep",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_ear",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_9afff9b41753",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Ear!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_18_01_004",
+      "pool_id": "pool_eng_18_01",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "apple",
+          "please share one sweet apple."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Please share one sweet apple.",
+        "target_phonics": "apple",
+        "target_item_id": "apple",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_11e5b10dd06c",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Please share one sweet apple.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "請分享一顆蘋果",
+        "options": [
+          {
+            "option_id": "opt_ear",
+            "label_en": "ear",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "ear",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_apple",
+            "label_en": "apple",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "apple",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_hand",
+            "label_en": "hand",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "hand",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_sheep",
+            "label_en": "sheep",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "sheep",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_apple",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_84a6d284ba45",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Apple!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_18_01_005",
+      "pool_id": "pool_eng_18_01",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "star",
+          "good manners shine like stars."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Good manners shine like stars.",
+        "target_phonics": "star",
+        "target_item_id": "star",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_2f7d201ae0b0",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Good manners shine like stars.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "好禮貌像星星",
+        "options": [
+          {
+            "option_id": "opt_hand",
+            "label_en": "hand",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "hand",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_ear",
+            "label_en": "ear",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "ear",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_sheep",
+            "label_en": "sheep",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "sheep",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_star",
+            "label_en": "star",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "star",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_star",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_318f0f897f64",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Star!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_18_01_006",
+      "pool_id": "pool_eng_18_01",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "sheep",
+          "the happy sheep says hello."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "The happy sheep says hello.",
+        "target_phonics": "sheep",
+        "target_item_id": "sheep",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_032f4b60d946",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "The happy sheep says hello.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "笑笑羊說哈囉",
+        "options": [
+          {
+            "option_id": "opt_ear",
+            "label_en": "ear",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "ear",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_sheep",
+            "label_en": "sheep",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "sheep",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_hand",
+            "label_en": "hand",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "hand",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_heart",
+            "label_en": "heart",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "heart",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_sheep",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_be5fefdb692a",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Sheep!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

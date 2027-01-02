@@ -23,8 +23,8 @@
             "transcript": {
               "en": "The rescue team finishes ninety.",
               "zh_tw": {
-                "plain": "救援小隊走過九十關。",
-                "ivs": "救援小隊走過九十關。"
+                "plain": "救援小隊闖過百關。",
+                "ivs": "救援小隊闖過百關。"
               }
             },
             "zh_display_mode": "ivs_required"
@@ -44,8 +44,8 @@
             "transcript": {
               "en": "Every cat helped each other.",
               "zh_tw": {
-                "plain": "每位夥伴都互相幫忙。",
-                "ivs": "每位夥伴都互相幫忙。"
+                "plain": "每位夥伴互相幫忙。",
+                "ivs": "每位夥伴互相幫忙。"
               }
             },
             "zh_display_mode": "ivs_required"
@@ -65,8 +65,8 @@
             "transcript": {
               "en": "What makes our team strong?",
               "zh_tw": {
-                "plain": "團隊最大的力量是誰？",
-                "ivs": "團隊最大的力量是誰？"
+                "plain": "團隊合作靠什麼呢？",
+                "ivs": "團隊合作靠什麼呢？"
               }
             },
             "zh_display_mode": "ivs_required"
@@ -89,8 +89,8 @@
               "transcript": {
                 "en": "The rescue team finishes ninety.",
                 "zh_tw": {
-                  "plain": "救援小隊走過九十關。",
-                  "ivs": "救援小隊走過九十關。"
+                  "plain": "救援小隊闖過百關。",
+                  "ivs": "救援小隊闖過百關。"
                 }
               },
               "zh_display_mode": "ivs_required"
@@ -110,8 +110,8 @@
               "transcript": {
                 "en": "Every cat helped each other.",
                 "zh_tw": {
-                  "plain": "每位夥伴都互相幫忙。",
-                  "ivs": "每位夥伴都互相幫忙。"
+                  "plain": "每位夥伴互相幫忙。",
+                  "ivs": "每位夥伴互相幫忙。"
                 }
               },
               "zh_display_mode": "ivs_required"
@@ -131,8 +131,8 @@
               "transcript": {
                 "en": "What makes our team strong?",
                 "zh_tw": {
-                  "plain": "團隊最大的力量是誰？",
-                  "ivs": "團隊最大的力量是誰？"
+                  "plain": "團隊合作靠什麼呢？",
+                  "ivs": "團隊合作靠什麼呢？"
                 }
               },
               "zh_display_mode": "ivs_required"
@@ -149,8 +149,8 @@
           "transcript": {
             "en": "Pick our true team spirit.",
             "zh_tw": {
-              "plain": "選哪個是團隊真神呢？",
-              "ivs": "選哪個是團隊真神呢？"
+              "plain": "選哪個是團隊精神？",
+              "ivs": "選哪個是團隊精神？"
             }
           },
           "zh_display_mode": "ivs_required"
@@ -159,15 +159,15 @@
           {
             "option_id": "opt_team_love",
             "label_en": "Care, learn and help all",
-            "label_zh": "互助學律一起向前衝",
-            "label_ivs": "互助學律一起向前衝",
+            "label_zh": "彼此互助一起向前",
+            "label_ivs": "彼此互助一起向前",
             "icon_item_id": "star"
           },
           {
             "option_id": "opt_boss_alone",
             "label_en": "Show off alone and brag",
-            "label_zh": "不聽朋友自己大聲喊",
-            "label_ivs": "不聽朋友自己大聲喊",
+            "label_zh": "不聽夥伴自己大喊",
+            "label_ivs": "不聽夥伴自己大喊",
             "icon_item_id": "cone"
           }
         ],
@@ -182,8 +182,8 @@
           "transcript": {
             "en": "Together we shine brightest!",
             "zh_tw": {
-              "plain": "齊心互助就能發光亮！",
-              "ivs": "齊心互助就能發光亮！"
+              "plain": "齊心互助閃閃發亮！",
+              "ivs": "齊心互助閃閃發亮！"
             }
           },
           "zh_display_mode": "ivs_required"

@@ -61,6 +61,7 @@ from tools.expand_and_validate import (
     lint_singular_plural,
     validate_boss_convergence,
     validate_clock_variant,
+    validate_english_quest_pool,
     validate_fraction_variant,
     validate_math_variant,
     validate_mission_dispatch_cues,
@@ -82,11 +83,27 @@ def test_expand_and_validate_all_s1_s50_and_boss_convergence() -> None:
 
     core_stages = [s for s in stages if s.get("stage_track", "core") == "core"]
     logic_stages = [s for s in stages if s.get("stage_track") == "logic_challenge"]
-    assert len(stages) == 120
+    english_stages = [s for s in stages if s.get("stage_track") == "english_quest"]
+    assert len(stages) == 140
     assert len(core_stages) == 100
     assert len(logic_stages) == 20
-    assert len(expanded["pools"]) == 250
-    assert len(expanded["slots"]) == 284
+    assert len(english_stages) == 20
+    assert len(expanded["pools"]) == 290
+    assert len(expanded["slots"]) == 324
+
+    # All 20 english_quest stages span order 201..220, chapters 1..20, non-boss, Day-1 S1 unlocked
+    assert [int(s["order"]) for s in english_stages] == list(range(201, 221))
+    assert [int(s["chapter"]) for s in english_stages] == list(range(1, 21))
+    assert english_stages[0]["stage_id"] == "stg_eng_01"
+    assert english_stages[0]["unlock_after_stage_id"] is None
+    for idx, estg in enumerate(english_stages, start=1):
+        assert estg["boss_id"] is None
+        assert f"beat_eng_{idx:02d}" in expanded["mission_dispatch"]
+        for slot in estg["slots"]:
+            assert slot["slot_kind"] == "english_quest"
+            assert slot["subject_id"] == "english"
+            assert slot["interaction_type"] == "english_quest_v1"
+            assert slot["boss_damage_weight"] == 0
 
     # S1-S5 must have explicit chapter == 1 while preserving core invariants
     for order_idx in range(1, 6):
@@ -277,19 +294,31 @@ def test_mul_div_clock_expansion_and_four_way_errors() -> None:
     with pytest.raises(ContentValidationError, match="4-way mismatch zh_tw"):
         validate_math_variant(bad_div_zh)
 
-    # Clock read (elapsed == 0 and elapsed > 0) 4-way checks
+    # Clock read (elapsed == 0 anti-spoiler and elapsed > 0 4-way + target anti-spoiler)
     clock_read = copy.deepcopy(expanded["pools"]["pool_s16_02"]["variants"][0])
     validate_clock_variant(clock_read)
     assert clock_read["canonical_signature"] == ["clock_read", [2, 30, 0]]
     bad_clock_zh = copy.deepcopy(clock_read)
     bad_clock_zh["payload"]["zh_tw"] = "現在是9點00分，時鐘是幾點幾分？"
-    with pytest.raises(ContentValidationError, match="4-way mismatch zh_tw"):
+    with pytest.raises(ContentValidationError, match="must not reveal time answer"):
         validate_clock_variant(bad_clock_zh)
+    bad_clock_en = copy.deepcopy(clock_read)
+    bad_clock_en["payload"]["en_text"] = "The clock shows 2:30."
+    with pytest.raises(ContentValidationError, match="must not reveal time answer"):
+        validate_clock_variant(bad_clock_en)
+    bad_clock_panel = copy.deepcopy(clock_read)
+    bad_clock_panel["story_panels"][0]["cue"]["transcript"]["zh_tw"]["plain"] = "現在是2點半喔！"
+    with pytest.raises(ContentValidationError, match="must not reveal time answer"):
+        validate_clock_variant(bad_clock_panel)
 
     clock_elapsed = copy.deepcopy(expanded["pools"]["pool_s17_02"]["variants"][0])
     validate_clock_variant(clock_elapsed)
     assert clock_elapsed["payload"]["elapsed_minutes"] == 20
     assert clock_elapsed["payload"]["lock2_answer"] == "2:35"
+    bad_elapsed_spoiler = copy.deepcopy(clock_elapsed)
+    bad_elapsed_spoiler["payload"]["zh_tw"] = "從2點15分開始，過了20分鐘到2點35分？"
+    with pytest.raises(ContentValidationError, match="must not reveal target time"):
+        validate_clock_variant(bad_elapsed_spoiler)
     bad_target = copy.deepcopy(clock_elapsed)
     bad_target["payload"]["target_minute"] = 55
     with pytest.raises(ContentValidationError, match="target time"):
@@ -1529,4 +1558,90 @@ def test_build_audio_voice_map_per_speaker(
             tts_engine="gcp-tts",
             voice_map_file=bad_vm,
         )
+
+
+def test_v15_english_quest_validation_wishlist_animals_and_typo_regressions() -> None:
+    expanded = expand_and_validate_all(CONTENT_SRC, WORLD_DIR)
+    expected_animals = {
+        "eagle",
+        "panda",
+        "sheep",
+        "polar_bear",
+        "penguin",
+        "taiwan_black_bear",
+        "reindeer",
+    }
+
+    # All 7 wish-list animal SVGs exist and appear in Stage 1 & Stage 7 rescue stories
+    items_dir = WORLD_DIR / "assets" / "items"
+    for animal in expected_animals:
+        assert (items_dir / f"{animal}.svg").is_file(), f"Missing {animal}.svg"
+
+    p1_targets = {
+        v["payload"]["target_item_id"]
+        for v in expanded["pools"]["pool_eng_01_01"]["variants"]
+    }
+    p7_targets = {
+        v["payload"]["target_item_id"]
+        for v in expanded["pools"]["pool_eng_07_02"]["variants"]
+    }
+    assert expected_animals.issubset(p1_targets)
+    assert expected_animals.issubset(p7_targets)
+
+    # Every english_quest_v1 pool has >= 6 valid variants
+    eng_pools = [
+        p for p in expanded["pools"].values() if p["interaction_type"] == "english_quest_v1"
+    ]
+    assert len(eng_pools) == 40
+    for pool in eng_pools:
+        validate_english_quest_pool(pool["pool_id"], pool["variants"], min_k=6)
+
+    # Negative: phonics anti-spoiler blocks revealing the starting letter
+    bad_phonics = copy.deepcopy(expanded["pools"]["pool_eng_01_02"]["variants"])
+    bad_phonics[0]["payload"]["prompt_cue"]["transcript"]["en"] = "E is for eagle!"
+    with pytest.raises(ContentValidationError, match="must not reveal answer letter"):
+        validate_english_quest_pool("pool_eng_01_02", bad_phonics, min_k=6)
+
+    # Negative: duplicate option icon_item_id rejected for listen_picture
+    bad_listen = copy.deepcopy(expanded["pools"]["pool_eng_01_01"]["variants"])
+    bad_listen[0]["payload"]["options"][1]["icon_item_id"] = (
+        bad_listen[0]["payload"]["options"][0]["icon_item_id"]
+    )
+    with pytest.raises(ContentValidationError, match="unique icon_item_id required"):
+        validate_english_quest_pool("pool_eng_01_01", bad_listen, min_k=6)
+
+    # Regression: fixed typos in Ch11-Ch20 ethics, math templates & mission_dispatch stay gone
+    banned_typos = [
+        "要要幾組",
+        "本書本",
+        "瓶水瓶",
+        "一起來一起幫忙",
+        "處聽",
+        "整聽",
+        "回算",
+        "真神",
+        "學律",
+        "起起啦",
+        "六六八九",
+        "合合兩步驟",
+        "Shaun",
+    ]
+    for path in list((CONTENT_SRC / "templates").glob("*.json")) + [
+        WORLD_DIR / "mission_dispatch.json"
+    ]:
+        txt = path.read_text(encoding="utf-8")
+        for typo in banned_typos:
+            assert typo not in txt, f"Found regressed typo {typo!r} in {path.name}"
+
+    # Verify 7th squad member Red Panda (小貓熊) registration, SVG asset & Day-1 dispatch
+    chars = json.loads((WORLD_DIR / "characters.json").read_text(encoding="utf-8"))
+    assert "red_panda" in chars
+    assert chars["red_panda"]["display_name"] == "小貓熊"
+    assert chars["red_panda"]["asset_path"] == "characters/red_panda.svg"
+    rp_svg = WORLD_DIR / "assets" / "characters" / "red_panda.svg"
+    assert rp_svg.is_file()
+    assert "<svg" in rp_svg.read_text(encoding="utf-8")
+    dispatch = json.loads((WORLD_DIR / "mission_dispatch.json").read_text(encoding="utf-8"))
+    assert dispatch["beat_eng_01"]["partner_id"] == "red_panda"
+    assert dispatch["beat_eng_07"]["partner_id"] == "red_panda"
 

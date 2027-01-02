@@ -244,13 +244,22 @@ def _draw_variant_from_pool(
         (profile_id, pool_id, chosen_vid, current_cycle, next_seq),
     )
 
-    # Shuffle lock2_options deterministically per draw/attempt seed
+    # Shuffle lock2_options (or english_quest_v1 options) deterministically per draw/attempt seed
     payload = chosen.get("payload")
     if isinstance(payload, dict) and isinstance(payload.get("lock2_options"), list):
         opt_rng = _seeded_rng(f"{profile_id}|{chosen_vid}|{next_seq}|{shuffle_seed_extra}")
         opts = list(payload["lock2_options"])
         opt_rng.shuffle(opts)
         payload["lock2_options"] = opts
+    elif (
+        pool.interaction_type == "english_quest_v1"
+        and isinstance(payload, dict)
+        and isinstance(payload.get("options"), list)
+    ):
+        opt_rng = _seeded_rng(f"{profile_id}|{chosen_vid}|{next_seq}|{shuffle_seed_extra}")
+        opts = list(payload["options"])
+        opt_rng.shuffle(opts)
+        payload["options"] = opts
 
     return chosen
 
@@ -721,6 +730,12 @@ def _build_closure_spec(variant: dict[str, Any], interaction_type: str) -> Closu
         return ClosureSpec(
             mode="fraction_demo",
             highlight_groups=groups,
+            duration_ms=CLOSURE_DEMO_DURATION_MS,
+        )
+    if interaction_type == "english_quest_v1":
+        return ClosureSpec(
+            mode="english_demo",
+            highlight_groups=[],
             duration_ms=CLOSURE_DEMO_DURATION_MS,
         )
     return ClosureSpec(
@@ -1393,6 +1408,10 @@ def submit_attempt(
                     0.0,
                     min(1.0, sum(float(v) for v in slot_scores_map.values()) / total_slots),
                 )
+                stars = 3 if indep_rate >= 0.85 else (2 if indep_rate >= 0.50 else 1)
+            elif stage.stage_track == "english_quest":
+                indep_count = len(boss_frame["independent_slot_ids"])
+                indep_rate = max(0.0, min(1.0, indep_count / total_slots))
                 stars = 3 if indep_rate >= 0.85 else (2 if indep_rate >= 0.50 else 1)
             else:
                 indep_count = len(boss_frame["independent_slot_ids"])

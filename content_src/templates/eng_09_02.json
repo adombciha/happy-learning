@@ -1,0 +1,531 @@
+{
+  "template_id": "eng_09_02",
+  "pool_id": "pool_eng_09_02",
+  "concept_id": "eng_c09_sentence_scene",
+  "interaction_type": "english_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_eng_09_02_001",
+      "pool_id": "pool_eng_09_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "sun",
+          "the warm sun shines bright."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "The warm sun shines bright.",
+        "target_phonics": "sun",
+        "target_item_id": "sun",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_61d24a840078",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "The warm sun shines bright.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "溫暖的太陽",
+        "options": [
+          {
+            "option_id": "opt_rainbow",
+            "label_en": "rainbow",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "rainbow",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_cloud",
+            "label_en": "cloud",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cloud",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_wind",
+            "label_en": "wind",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "wind",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_sun",
+            "label_en": "sun",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "sun",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_sun",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_42617b0d66f6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Sun!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_09_02_002",
+      "pool_id": "pool_eng_09_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "rain",
+          "bring a coat in the rain."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Bring a coat in the rain.",
+        "target_phonics": "rain",
+        "target_item_id": "rain",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_c2e69558d170",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Bring a coat in the rain.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "下雨穿外套",
+        "options": [
+          {
+            "option_id": "opt_moon",
+            "label_en": "moon",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "moon",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_rain",
+            "label_en": "rain",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "rain",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_rainbow",
+            "label_en": "rainbow",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "rainbow",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_cloud",
+            "label_en": "cloud",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cloud",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_rain",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_de6a2b2f32cd",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Rain!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_09_02_003",
+      "pool_id": "pool_eng_09_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "cloud",
+          "a white cloud floats high."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "A white cloud floats high.",
+        "target_phonics": "cloud",
+        "target_item_id": "cloud",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_6173413c2091",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "A white cloud floats high.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "白雲在天空飄",
+        "options": [
+          {
+            "option_id": "opt_moon",
+            "label_en": "moon",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "moon",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_rain",
+            "label_en": "rain",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "rain",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_wind",
+            "label_en": "wind",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "wind",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_cloud",
+            "label_en": "cloud",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cloud",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_cloud",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_9f0db5f7f60f",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Cloud!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_09_02_004",
+      "pool_id": "pool_eng_09_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "wind",
+          "cool wind blows the leaf."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Cool wind blows the leaf.",
+        "target_phonics": "wind",
+        "target_item_id": "wind",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_afbef4daa89f",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Cool wind blows the leaf.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "涼涼的風吹過",
+        "options": [
+          {
+            "option_id": "opt_rainbow",
+            "label_en": "rainbow",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "rainbow",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_rain",
+            "label_en": "rain",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "rain",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_cloud",
+            "label_en": "cloud",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cloud",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_wind",
+            "label_en": "wind",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "wind",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_wind",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_ded72ba5ce55",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Wind!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_09_02_005",
+      "pool_id": "pool_eng_09_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "rainbow",
+          "look up at the rainbow."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Look up at the rainbow.",
+        "target_phonics": "rainbow",
+        "target_item_id": "rainbow",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_40765db6ccc6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Look up at the rainbow.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "抬頭看彩虹",
+        "options": [
+          {
+            "option_id": "opt_cloud",
+            "label_en": "cloud",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cloud",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_rain",
+            "label_en": "rain",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "rain",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_sun",
+            "label_en": "sun",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "sun",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_rainbow",
+            "label_en": "rainbow",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "rainbow",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_rainbow",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_9e1f01d7ab19",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Rainbow!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_09_02_006",
+      "pool_id": "pool_eng_09_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "moon",
+          "the bright moon shines tonight."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "The bright moon shines tonight.",
+        "target_phonics": "moon",
+        "target_item_id": "moon",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_ad028cc838ee",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "The bright moon shines tonight.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "今晚月亮很亮",
+        "options": [
+          {
+            "option_id": "opt_sun",
+            "label_en": "sun",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "sun",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_moon",
+            "label_en": "moon",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "moon",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_wind",
+            "label_en": "wind",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "wind",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_cloud",
+            "label_en": "cloud",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cloud",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_moon",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_1ee06399d1b1",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Moon!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,531 @@
+{
+  "template_id": "eng_16_02",
+  "pool_id": "pool_eng_16_02",
+  "concept_id": "eng_c16_sentence_scene",
+  "interaction_type": "english_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_eng_16_02_001",
+      "pool_id": "pool_eng_16_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "eye",
+          "open your eyes and look."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Open your eyes and look.",
+        "target_phonics": "eye",
+        "target_item_id": "eye",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_47be16acafbb",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Open your eyes and look.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "張開眼睛看一看",
+        "options": [
+          {
+            "option_id": "opt_hand",
+            "label_en": "hand",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "hand",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_ear",
+            "label_en": "ear",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "ear",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_eye",
+            "label_en": "eye",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "eye",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_nose",
+            "label_en": "nose",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "nose",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_eye",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_ef04b0a3cec3",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Eye!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_16_02_002",
+      "pool_id": "pool_eng_16_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "ear",
+          "use both ears to listen."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Use both ears to listen.",
+        "target_phonics": "ear",
+        "target_item_id": "ear",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_260a3fe2ddf6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Use both ears to listen.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "用耳朵專心聽",
+        "options": [
+          {
+            "option_id": "opt_foot",
+            "label_en": "foot",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "foot",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_eye",
+            "label_en": "eye",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "eye",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_nose",
+            "label_en": "nose",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "nose",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_ear",
+            "label_en": "ear",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "ear",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_ear",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_9afff9b41753",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Ear!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_16_02_003",
+      "pool_id": "pool_eng_16_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "hand",
+          "wash your hands with soap."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Wash your hands with soap.",
+        "target_phonics": "hand",
+        "target_item_id": "hand",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_164e3782036f",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Wash your hands with soap.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "用肥皂洗洗手",
+        "options": [
+          {
+            "option_id": "opt_hand",
+            "label_en": "hand",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "hand",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_foot",
+            "label_en": "foot",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "foot",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_mouth",
+            "label_en": "mouth",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "mouth",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_nose",
+            "label_en": "nose",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "nose",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_hand",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_18c56736d29c",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Hand!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_16_02_004",
+      "pool_id": "pool_eng_16_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "foot",
+          "jump forward on one foot."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Jump forward on one foot.",
+        "target_phonics": "foot",
+        "target_item_id": "foot",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_eecf5c32d9dc",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Jump forward on one foot.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "單腳向前跳",
+        "options": [
+          {
+            "option_id": "opt_foot",
+            "label_en": "foot",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "foot",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_nose",
+            "label_en": "nose",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "nose",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_mouth",
+            "label_en": "mouth",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "mouth",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_hand",
+            "label_en": "hand",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "hand",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_foot",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_fde0e01c70bd",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Foot!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_16_02_005",
+      "pool_id": "pool_eng_16_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "nose",
+          "smell the sweet red apple."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Smell the sweet red apple.",
+        "target_phonics": "nose",
+        "target_item_id": "nose",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_4ccbc24ef249",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Smell the sweet red apple.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "用鼻子聞蘋果",
+        "options": [
+          {
+            "option_id": "opt_ear",
+            "label_en": "ear",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "ear",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_nose",
+            "label_en": "nose",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "nose",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_hand",
+            "label_en": "hand",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "hand",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_eye",
+            "label_en": "eye",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "eye",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_nose",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_553904c5cfb0",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Nose!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_16_02_006",
+      "pool_id": "pool_eng_16_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "mouth",
+          "smile wide with your mouth."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Smile wide with your mouth.",
+        "target_phonics": "mouth",
+        "target_item_id": "mouth",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_406cfc82f9ab",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Smile wide with your mouth.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "張開嘴巴微笑",
+        "options": [
+          {
+            "option_id": "opt_ear",
+            "label_en": "ear",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "ear",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_foot",
+            "label_en": "foot",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "foot",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_mouth",
+            "label_en": "mouth",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "mouth",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_nose",
+            "label_en": "nose",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "nose",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_mouth",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_ebd0ff1b7b04",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Mouth!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

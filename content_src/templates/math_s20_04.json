@@ -12,8 +12,8 @@
   "panel_templates": [
     {
       "en": "Patrol Cat reads the dragon clock.",
-      "zh_plain": "飛龍機時鐘{hour}點喔！",
-      "zh_ivs": "飛龍機時鐘{hour}點喔！"
+      "zh_plain": "看一看飛龍機時鐘！",
+      "zh_ivs": "看一看飛龍機時鐘！"
     }
   ],
   "panel_templates_elapsed": [
@@ -28,8 +28,8 @@
       "zh_ivs": "過了{elapsed}分鐘到幾點？"
     }
   ],
-  "payload_en_template": "Dragon clock shows {time_en}.",
-  "payload_zh_template": "飛龍機時鐘是{time_zh}，現在幾點幾分？",
+  "payload_en_template": "Look at the dragon clock. What time is it?",
+  "payload_zh_template": "看一看飛龍機時鐘，現在是幾點幾分？",
   "payload_en_template_elapsed": "From {time_en}, wait {elapsed} minutes.",
   "payload_zh_template_elapsed": "從{time_zh}開始，過了{elapsed}分鐘是幾點幾分？",
   "cases": [

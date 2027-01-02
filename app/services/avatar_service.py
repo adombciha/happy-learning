@@ -7,12 +7,13 @@ import os
 import sqlite3
 import stat
 from pathlib import Path
+from typing import Any
 
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 from app.config import MAX_IMAGE_PIXELS
 from app.db.connection import transaction
-from app.schemas import AvatarAnchor, AvatarStyle, AvatarUploadResponse
+from app.schemas import AvatarAnchor, AvatarStyle, AvatarUploadResponse, PartnerUpdateResponse
 from app.services.vision_port import NullVisionPort, VisionPort
 
 
@@ -80,6 +81,7 @@ def process_and_save_avatar(
     raw_bytes: bytes,
     style: AvatarStyle,
     anchor: AvatarAnchor,
+    auto_align: bool = False,
 ) -> AvatarUploadResponse:
     """Validate, transpose, square-crop, optionally cartoonize, strip EXIF, and save WebP."""
     row = conn.execute(
@@ -95,6 +97,14 @@ def process_and_save_avatar(
     # Always validate magic bytes, <= 4 MP, and exif_transpose first
     rgb_img = decode_and_validate_image(raw_bytes)
     cropped = _center_square_crop(rgb_img, target_size=512)
+
+    if auto_align and not isinstance(vision_port, NullVisionPort):
+        try:
+            detected = vision_port.detect_avatar_anchor(raw_bytes)
+            if detected is not None:
+                anchor = detected
+        except Exception:
+            pass
 
     webp_bytes: bytes | None = None
     if style == "cartoon" and not isinstance(vision_port, NullVisionPort):
@@ -138,6 +148,50 @@ def process_and_save_avatar(
         avatar_style=style,
         avatar_url=f"/api/v1/profiles/{profile_id}/avatar",
         anchor=anchor,
+    )
+
+
+def normalize_characters_map(characters: Any) -> dict[str, Any]:
+    """Normalize WorldRegistry.characters (dict or list) into a character_id dict."""
+    if isinstance(characters, dict):
+        return dict(characters)
+    out: dict[str, Any] = {}
+    if isinstance(characters, list):
+        for entry in characters:
+            if isinstance(entry, dict):
+                cid = entry.get("character_id") or entry.get("partner_id") or entry.get("id")
+                if isinstance(cid, str) and cid:
+                    out[cid] = entry
+    return out
+
+
+def update_profile_partner(
+    conn: sqlite3.Connection,
+    *,
+    profile_id: str,
+    partner_id: str,
+    valid_partner_ids: set[str],
+) -> PartnerUpdateResponse:
+    """Update a twin's animal rescue head-suit partner without altering theme_color."""
+    row = conn.execute(
+        "SELECT profile_id, theme_color FROM profiles WHERE profile_id = ?;",
+        (profile_id,),
+    ).fetchone()
+    if row is None:
+        raise AvatarError(404, f"Profile '{profile_id}' not found.")
+    if partner_id not in valid_partner_ids:
+        raise AvatarError(422, f"Unknown partner_id '{partner_id}'.")
+
+    with transaction(conn):
+        conn.execute(
+            "UPDATE profiles SET partner_id = ? WHERE profile_id = ?;",
+            (partner_id, profile_id),
+        )
+
+    return PartnerUpdateResponse(
+        profile_id=profile_id,
+        partner_id=partner_id,
+        theme_color=str(row["theme_color"]),
     )
 
 

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="小貓熊">
+  <rect width="512" height="512" rx="48" fill="#FFF9EE"/>
+  <circle cx="256" cy="272" r="184" fill="#D95D39" opacity="0.14"/>
+  <!-- Fluffy ringed tail -->
+  <path d="M326 410 Q432 386 446 286 Q456 226 412 222 Q376 220 374 274 Q370 332 316 356 Z" fill="#D95D39" stroke="#334155" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M372 328 Q402 320 426 334 Q420 356 396 368 Q372 356 362 346 Z" fill="#FFF5E6" opacity="0.92"/>
+  <path d="M378 278 Q408 266 442 280 Q440 302 414 314 Q388 302 376 294 Z" fill="#FFF5E6" opacity="0.92"/>
+  <path d="M388 232 Q414 218 438 236 Q430 256 408 262 Q388 252 382 246 Z" fill="#5C2818" opacity="0.88"/>
+  <!-- Round ears with cream rims -->
+  <circle cx="164" cy="148" r="46" fill="#5C2818" stroke="#334155" stroke-width="8"/>
+  <circle cx="166" cy="150" r="34" fill="#C85A32"/>
+  <circle cx="168" cy="154" r="24" fill="#FFF5E6"/>
+  <circle cx="348" cy="148" r="46" fill="#5C2818" stroke="#334155" stroke-width="8"/>
+  <circle cx="346" cy="150" r="34" fill="#C85A32"/>
+  <circle cx="344" cy="154" r="24" fill="#FFF5E6"/>
+  <!-- Body / collar -->
+  <path d="M154 446 Q168 352 256 352 Q344 352 358 446 Z" fill="#D95D39" stroke="#334155" stroke-width="8" stroke-linejoin="round"/>
+  <circle cx="256" cy="396" r="26" fill="#FEF08A" stroke="#334155" stroke-width="5"/>
+  <polygon points="256,378 262,390 275,392 265,401 268,414 256,407 244,414 247,401 237,392 250,390" fill="#F59E0B" stroke="#334155" stroke-width="2.5"/>
+  <!-- Fluffy head -->
+  <ellipse cx="256" cy="248" rx="126" ry="104" fill="#D95D39" stroke="#334155" stroke-width="8"/>
+  <!-- Fluffy cheek tufts -->
+  <path d="M132 238 L108 260 L138 274 L120 296 L158 300 Z" fill="#FFF5E6" stroke="#334155" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M380 238 L404 260 L374 274 L392 296 L354 300 Z" fill="#FFF5E6" stroke="#334155" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Creamy lower cheeks & muzzle -->
+  <ellipse cx="186" cy="284" rx="46" ry="34" fill="#FFF5E6"/>
+  <ellipse cx="326" cy="284" rx="46" ry="34" fill="#FFF5E6"/>
+  <ellipse cx="256" cy="292" rx="58" ry="40" fill="#FFF5E6"/>
+  <!-- Signature dark eye tear stripes -->
+  <path d="M196 254 Q182 282 198 308 Q214 316 226 296 Q220 274 214 254 Z" fill="#5C2818" opacity="0.88"/>
+  <path d="M316 254 Q330 282 314 308 Q298 316 286 296 Q292 274 298 254 Z" fill="#5C2818" opacity="0.88"/>
+  <!-- White eyebrow spots -->
+  <ellipse cx="212" cy="198" rx="18" ry="10" transform="rotate(-14 212 198)" fill="#FFFDF9"/>
+  <ellipse cx="300" cy="198" rx="18" ry="10" transform="rotate(14 300 198)" fill="#FFFDF9"/>
+  <!-- Sparkly eyes & rosy cheeks -->
+  <circle cx="210" cy="236" r="16" fill="#1E293B"/>
+  <circle cx="205" cy="230" r="5" fill="#FFFFFF"/>
+  <circle cx="302" cy="236" r="16" fill="#1E293B"/>
+  <circle cx="297" cy="230" r="5" fill="#FFFFFF"/>
+  <ellipse cx="166" cy="272" rx="16" ry="9" fill="#FDA4AF" opacity="0.65"/>
+  <ellipse cx="346" cy="272" rx="16" ry="9" fill="#FDA4AF" opacity="0.65"/>
+  <!-- Nose & warm smile -->
+  <ellipse cx="256" cy="264" rx="13" ry="9" fill="#5C2818"/>
+  <ellipse cx="252" cy="261" rx="4" ry="2.2" fill="#FFFFFF" opacity="0.7"/>
+  <path d="M236 284 Q246 296 256 282 Q266 296 276 284" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+</svg>

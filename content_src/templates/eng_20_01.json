@@ -1,0 +1,618 @@
+{
+  "template_id": "eng_20_01",
+  "pool_id": "pool_eng_20_01",
+  "concept_id": "eng_c20_phonics_letter",
+  "interaction_type": "english_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_eng_20_01_001",
+      "pool_id": "pool_eng_20_01",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "eagle",
+          "E"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "eagle",
+        "target_phonics": "E — eagle",
+        "target_item_id": "eagle",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_a5af87e07375",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts eagle?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "老鷹開頭是 E",
+        "options": [
+          {
+            "option_id": "opt_letter_j",
+            "label_en": "J",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "J"
+          },
+          {
+            "option_id": "opt_letter_n",
+            "label_en": "N",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "N"
+          },
+          {
+            "option_id": "opt_letter_d",
+            "label_en": "D",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "D"
+          },
+          {
+            "option_id": "opt_letter_e",
+            "label_en": "E",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "E"
+          }
+        ],
+        "correct_option_id": "opt_letter_e",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_c0882660c370",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! E starts eagle!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_20_01_002",
+      "pool_id": "pool_eng_20_01",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "panda",
+          "P"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "panda",
+        "target_phonics": "P — panda",
+        "target_item_id": "panda",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_830e2e70d34f",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts panda?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "熊貓開頭是 P",
+        "options": [
+          {
+            "option_id": "opt_letter_g",
+            "label_en": "G",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "G"
+          },
+          {
+            "option_id": "opt_letter_r",
+            "label_en": "R",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "R"
+          },
+          {
+            "option_id": "opt_letter_a",
+            "label_en": "A",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "A"
+          },
+          {
+            "option_id": "opt_letter_p",
+            "label_en": "P",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "P"
+          }
+        ],
+        "correct_option_id": "opt_letter_p",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_edc0544c7474",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! P starts panda!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_20_01_003",
+      "pool_id": "pool_eng_20_01",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "sheep",
+          "S"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "sheep",
+        "target_phonics": "S — sheep",
+        "target_item_id": "sheep",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_a9ac68e99d47",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts sheep?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "笑笑羊開頭是 S",
+        "options": [
+          {
+            "option_id": "opt_letter_j",
+            "label_en": "J",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "J"
+          },
+          {
+            "option_id": "opt_letter_s",
+            "label_en": "S",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "S"
+          },
+          {
+            "option_id": "opt_letter_h",
+            "label_en": "H",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "H"
+          },
+          {
+            "option_id": "opt_letter_e",
+            "label_en": "E",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "E"
+          }
+        ],
+        "correct_option_id": "opt_letter_s",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_70cbd5478be7",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! S starts sheep!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_20_01_004",
+      "pool_id": "pool_eng_20_01",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "polar_bear",
+          "P"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "polar bear",
+        "target_phonics": "P — polar bear",
+        "target_item_id": "polar_bear",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_59d4f90e84db",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts polar bear?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "北極熊開頭是 P",
+        "options": [
+          {
+            "option_id": "opt_letter_g",
+            "label_en": "G",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "G"
+          },
+          {
+            "option_id": "opt_letter_p",
+            "label_en": "P",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "P"
+          },
+          {
+            "option_id": "opt_letter_a",
+            "label_en": "A",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "A"
+          },
+          {
+            "option_id": "opt_letter_h",
+            "label_en": "H",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "H"
+          }
+        ],
+        "correct_option_id": "opt_letter_p",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_862ec5f97767",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! P starts polar bear!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_20_01_005",
+      "pool_id": "pool_eng_20_01",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "penguin",
+          "P"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "penguin",
+        "target_phonics": "P — penguin",
+        "target_item_id": "penguin",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_e55d24859f46",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts penguin?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "企鵝開頭是 P",
+        "options": [
+          {
+            "option_id": "opt_letter_p",
+            "label_en": "P",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "P"
+          },
+          {
+            "option_id": "opt_letter_o",
+            "label_en": "O",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "O"
+          },
+          {
+            "option_id": "opt_letter_h",
+            "label_en": "H",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "H"
+          },
+          {
+            "option_id": "opt_letter_k",
+            "label_en": "K",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "K"
+          }
+        ],
+        "correct_option_id": "opt_letter_p",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_6a75e826009a",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! P starts penguin!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_20_01_006",
+      "pool_id": "pool_eng_20_01",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "taiwan_black_bear",
+          "B"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "black bear",
+        "target_phonics": "B — black bear",
+        "target_item_id": "taiwan_black_bear",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_dde4a7c65984",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts black bear?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "台灣黑熊開頭是 B",
+        "options": [
+          {
+            "option_id": "opt_letter_s",
+            "label_en": "S",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "S"
+          },
+          {
+            "option_id": "opt_letter_b",
+            "label_en": "B",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "B"
+          },
+          {
+            "option_id": "opt_letter_w",
+            "label_en": "W",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "W"
+          },
+          {
+            "option_id": "opt_letter_e",
+            "label_en": "E",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "E"
+          }
+        ],
+        "correct_option_id": "opt_letter_b",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_8e7cb5ef2f02",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! B starts black bear!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_20_01_007",
+      "pool_id": "pool_eng_20_01",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "reindeer",
+          "R"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "reindeer",
+        "target_phonics": "R — reindeer",
+        "target_item_id": "reindeer",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_ac67ab1d887b",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts reindeer?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "馴鹿開頭是 R",
+        "options": [
+          {
+            "option_id": "opt_letter_a",
+            "label_en": "A",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "A"
+          },
+          {
+            "option_id": "opt_letter_s",
+            "label_en": "S",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "S"
+          },
+          {
+            "option_id": "opt_letter_l",
+            "label_en": "L",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "L"
+          },
+          {
+            "option_id": "opt_letter_r",
+            "label_en": "R",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "R"
+          }
+        ],
+        "correct_option_id": "opt_letter_r",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_07f4b9aa52cb",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! R starts reindeer!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

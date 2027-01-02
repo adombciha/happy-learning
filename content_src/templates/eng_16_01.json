@@ -1,0 +1,525 @@
+{
+  "template_id": "eng_16_01",
+  "pool_id": "pool_eng_16_01",
+  "concept_id": "eng_c16_listen_picture",
+  "interaction_type": "english_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_eng_16_01_001",
+      "pool_id": "pool_eng_16_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "eye"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "eye",
+        "target_phonics": "e-y-e",
+        "target_item_id": "eye",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_4fcc34e69149",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the eye!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "眼睛",
+        "options": [
+          {
+            "option_id": "opt_foot",
+            "label_en": "foot",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "foot",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_ear",
+            "label_en": "ear",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "ear",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_mouth",
+            "label_en": "mouth",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "mouth",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_eye",
+            "label_en": "eye",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "eye",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_eye",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_0998920fac95",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Eye!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_16_01_002",
+      "pool_id": "pool_eng_16_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "ear"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "ear",
+        "target_phonics": "e-a-r",
+        "target_item_id": "ear",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_b1b1ec2bcbf3",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the ear!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "耳朵",
+        "options": [
+          {
+            "option_id": "opt_eye",
+            "label_en": "eye",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "eye",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_nose",
+            "label_en": "nose",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "nose",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_hand",
+            "label_en": "hand",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "hand",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_ear",
+            "label_en": "ear",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "ear",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_ear",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_b9a1c8924d13",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Ear!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_16_01_003",
+      "pool_id": "pool_eng_16_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "hand"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "hand",
+        "target_phonics": "h-a-n-d",
+        "target_item_id": "hand",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_e052c968b100",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the hand!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "手",
+        "options": [
+          {
+            "option_id": "opt_mouth",
+            "label_en": "mouth",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "mouth",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_hand",
+            "label_en": "hand",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "hand",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_eye",
+            "label_en": "eye",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "eye",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_foot",
+            "label_en": "foot",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "foot",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_hand",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_f9d43269eb1b",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Hand!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_16_01_004",
+      "pool_id": "pool_eng_16_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "foot"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "foot",
+        "target_phonics": "f-o-o-t",
+        "target_item_id": "foot",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_d0f84d5ed1b9",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the foot!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "腳",
+        "options": [
+          {
+            "option_id": "opt_hand",
+            "label_en": "hand",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "hand",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_foot",
+            "label_en": "foot",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "foot",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_mouth",
+            "label_en": "mouth",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "mouth",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_nose",
+            "label_en": "nose",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "nose",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_foot",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_78430fc10c50",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Foot!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_16_01_005",
+      "pool_id": "pool_eng_16_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "nose"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "nose",
+        "target_phonics": "n-o-s-e",
+        "target_item_id": "nose",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_6ac57146f751",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the nose!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "鼻子",
+        "options": [
+          {
+            "option_id": "opt_ear",
+            "label_en": "ear",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "ear",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_nose",
+            "label_en": "nose",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "nose",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_mouth",
+            "label_en": "mouth",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "mouth",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_foot",
+            "label_en": "foot",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "foot",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_nose",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_6308a8ad839b",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Nose!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_16_01_006",
+      "pool_id": "pool_eng_16_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "mouth"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "mouth",
+        "target_phonics": "m-o-u-t-h",
+        "target_item_id": "mouth",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_582b9edb9300",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the mouth!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "嘴巴",
+        "options": [
+          {
+            "option_id": "opt_mouth",
+            "label_en": "mouth",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "mouth",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_ear",
+            "label_en": "ear",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "ear",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_hand",
+            "label_en": "hand",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "hand",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_foot",
+            "label_en": "foot",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "foot",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_mouth",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_120ac03a0160",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Mouth!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

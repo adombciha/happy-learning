@@ -1,0 +1,531 @@
+{
+  "template_id": "eng_03_02",
+  "pool_id": "pool_eng_03_02",
+  "concept_id": "eng_c03_phonics_letter",
+  "interaction_type": "english_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_eng_03_02_001",
+      "pool_id": "pool_eng_03_02",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "helmet",
+          "H"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "helmet",
+        "target_phonics": "H — helmet",
+        "target_item_id": "helmet",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_b13d16d4ce55",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts helmet?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "頭盔開頭是 H",
+        "options": [
+          {
+            "option_id": "opt_letter_h",
+            "label_en": "H",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "H"
+          },
+          {
+            "option_id": "opt_letter_b",
+            "label_en": "B",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "B"
+          },
+          {
+            "option_id": "opt_letter_c",
+            "label_en": "C",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "C"
+          },
+          {
+            "option_id": "opt_letter_m",
+            "label_en": "M",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "M"
+          }
+        ],
+        "correct_option_id": "opt_letter_h",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_ca932f9682c8",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! H starts helmet!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_03_02_002",
+      "pool_id": "pool_eng_03_02",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "bell",
+          "B"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "bell",
+        "target_phonics": "B — bell",
+        "target_item_id": "bell",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_223b022ac5ba",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts bell?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "鈴鐺開頭是 B",
+        "options": [
+          {
+            "option_id": "opt_letter_m",
+            "label_en": "M",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "M"
+          },
+          {
+            "option_id": "opt_letter_j",
+            "label_en": "J",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "J"
+          },
+          {
+            "option_id": "opt_letter_b",
+            "label_en": "B",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "B"
+          },
+          {
+            "option_id": "opt_letter_n",
+            "label_en": "N",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "N"
+          }
+        ],
+        "correct_option_id": "opt_letter_b",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_a45b3bd3f57e",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! B starts bell!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_03_02_003",
+      "pool_id": "pool_eng_03_02",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "cone",
+          "C"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "cone",
+        "target_phonics": "C — cone",
+        "target_item_id": "cone",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_b868a23d0e87",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts cone?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "三角錐開頭是 C",
+        "options": [
+          {
+            "option_id": "opt_letter_m",
+            "label_en": "M",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "M"
+          },
+          {
+            "option_id": "opt_letter_c",
+            "label_en": "C",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "C"
+          },
+          {
+            "option_id": "opt_letter_j",
+            "label_en": "J",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "J"
+          },
+          {
+            "option_id": "opt_letter_k",
+            "label_en": "K",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "K"
+          }
+        ],
+        "correct_option_id": "opt_letter_c",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_3afff9853dce",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! C starts cone!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_03_02_004",
+      "pool_id": "pool_eng_03_02",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "clock",
+          "C"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "clock",
+        "target_phonics": "C — clock",
+        "target_item_id": "clock",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_3a8023e28ab0",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts clock?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "時鐘開頭是 C",
+        "options": [
+          {
+            "option_id": "opt_letter_f",
+            "label_en": "F",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "F"
+          },
+          {
+            "option_id": "opt_letter_a",
+            "label_en": "A",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "A"
+          },
+          {
+            "option_id": "opt_letter_n",
+            "label_en": "N",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "N"
+          },
+          {
+            "option_id": "opt_letter_c",
+            "label_en": "C",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "C"
+          }
+        ],
+        "correct_option_id": "opt_letter_c",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_d84b0f5d2b00",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! C starts clock!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_03_02_005",
+      "pool_id": "pool_eng_03_02",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "coin",
+          "C"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "coin",
+        "target_phonics": "C — coin",
+        "target_item_id": "coin",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_a68cdd478499",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts coin?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "硬幣開頭是 C",
+        "options": [
+          {
+            "option_id": "opt_letter_f",
+            "label_en": "F",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "F"
+          },
+          {
+            "option_id": "opt_letter_d",
+            "label_en": "D",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "D"
+          },
+          {
+            "option_id": "opt_letter_r",
+            "label_en": "R",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "R"
+          },
+          {
+            "option_id": "opt_letter_c",
+            "label_en": "C",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "C"
+          }
+        ],
+        "correct_option_id": "opt_letter_c",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_06c0c6ba0f27",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! C starts coin!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_03_02_006",
+      "pool_id": "pool_eng_03_02",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "ticket",
+          "T"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "ticket",
+        "target_phonics": "T — ticket",
+        "target_item_id": "ticket",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_07ef11926507",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts ticket?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "車票開頭是 T",
+        "options": [
+          {
+            "option_id": "opt_letter_s",
+            "label_en": "S",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "S"
+          },
+          {
+            "option_id": "opt_letter_t",
+            "label_en": "T",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "T"
+          },
+          {
+            "option_id": "opt_letter_k",
+            "label_en": "K",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "K"
+          },
+          {
+            "option_id": "opt_letter_e",
+            "label_en": "E",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "E"
+          }
+        ],
+        "correct_option_id": "opt_letter_t",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_dd99441b8f35",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! T starts ticket!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

@@ -547,6 +547,10 @@ class VisionManager:
             vision_enabled=True,
         )
 
+    def detect_avatar_anchor(self, raw_bytes: bytes) -> AvatarAnchor | None:
+        """Detect primary face anchor locally via YuNet inside enroll_helper."""
+        return enroll_helper.detect_avatar_anchor(raw_bytes, self._settings)
+
     def store_calibration_frame(
         self, device_id: str, jpeg_bytes: bytes, now: float | None = None
     ) -> None:

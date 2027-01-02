@@ -1,0 +1,531 @@
+{
+  "template_id": "eng_14_02",
+  "pool_id": "pool_eng_14_02",
+  "concept_id": "eng_c14_sentence_scene",
+  "interaction_type": "english_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_eng_14_02_001",
+      "pool_id": "pool_eng_14_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "hat",
+          "put on your sun hat."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Put on your sun hat.",
+        "target_phonics": "hat",
+        "target_item_id": "hat",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_6ee0bf590adf",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Put on your sun hat.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "戴上遮陽帽",
+        "options": [
+          {
+            "option_id": "opt_glasses",
+            "label_en": "glasses",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "glasses",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_shoe",
+            "label_en": "shoe",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "shoe",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_hat",
+            "label_en": "hat",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "hat",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_sock",
+            "label_en": "sock",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "sock",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_hat",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_de47afb56790",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Hat!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_14_02_002",
+      "pool_id": "pool_eng_14_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "coat",
+          "zip up your warm coat."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Zip up your warm coat.",
+        "target_phonics": "coat",
+        "target_item_id": "coat",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_a290d9215216",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Zip up your warm coat.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "拉上保暖外套",
+        "options": [
+          {
+            "option_id": "opt_glasses",
+            "label_en": "glasses",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "glasses",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_scarf",
+            "label_en": "scarf",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "scarf",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_sock",
+            "label_en": "sock",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "sock",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_coat",
+            "label_en": "coat",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "coat",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_coat",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_432a97fa736c",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Coat!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_14_02_003",
+      "pool_id": "pool_eng_14_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "shoe",
+          "tie both running shoes well."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Tie both running shoes well.",
+        "target_phonics": "shoe",
+        "target_item_id": "shoe",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_12f8b1b27a53",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Tie both running shoes well.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "綁好運動鞋",
+        "options": [
+          {
+            "option_id": "opt_sock",
+            "label_en": "sock",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "sock",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_shoe",
+            "label_en": "shoe",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "shoe",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_hat",
+            "label_en": "hat",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "hat",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_coat",
+            "label_en": "coat",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "coat",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_shoe",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_ec53b0050ee4",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Shoe!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_14_02_004",
+      "pool_id": "pool_eng_14_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "sock",
+          "wear clean socks every day."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Wear clean socks every day.",
+        "target_phonics": "sock",
+        "target_item_id": "sock",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_b27056c8598b",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Wear clean socks every day.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "每天穿乾淨襪子",
+        "options": [
+          {
+            "option_id": "opt_sock",
+            "label_en": "sock",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "sock",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_hat",
+            "label_en": "hat",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "hat",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_shoe",
+            "label_en": "shoe",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "shoe",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_scarf",
+            "label_en": "scarf",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "scarf",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_sock",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_f5fd13b7ed55",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Sock!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_14_02_005",
+      "pool_id": "pool_eng_14_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "glasses",
+          "clean your glasses to see well."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Clean your glasses to see well.",
+        "target_phonics": "glasses",
+        "target_item_id": "glasses",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_80181e4f6956",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Clean your glasses to see well.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "擦乾淨眼鏡",
+        "options": [
+          {
+            "option_id": "opt_coat",
+            "label_en": "coat",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "coat",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_glasses",
+            "label_en": "glasses",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "glasses",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_hat",
+            "label_en": "hat",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "hat",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_sock",
+            "label_en": "sock",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "sock",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_glasses",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_cccbd193d9aa",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Glasses!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_14_02_006",
+      "pool_id": "pool_eng_14_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "scarf",
+          "wrap a cozy scarf around."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Wrap a cozy scarf around.",
+        "target_phonics": "scarf",
+        "target_item_id": "scarf",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_7ebdec8ec806",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Wrap a cozy scarf around.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "圍上暖暖圍巾",
+        "options": [
+          {
+            "option_id": "opt_scarf",
+            "label_en": "scarf",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "scarf",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_sock",
+            "label_en": "sock",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "sock",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_coat",
+            "label_en": "coat",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "coat",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_hat",
+            "label_en": "hat",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "hat",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_scarf",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_902e845e0c6b",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Scarf!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

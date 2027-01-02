@@ -23,8 +23,8 @@
             "transcript": {
               "en": "One extra apple is left over.",
               "zh_tw": {
-                "plain": "平分蘋果還有多一顆。",
-                "ivs": "平分蘋果還有多一顆。"
+                "plain": "平分蘋果還多一顆。",
+                "ivs": "平分蘋果還多一顆。"
               }
             },
             "zh_display_mode": "ivs_required"
@@ -44,8 +44,8 @@
             "transcript": {
               "en": "Both cats look at it.",
               "zh_tw": {
-                "plain": "兩隻小貓看見大蘋果。",
-                "ivs": "兩隻小貓看見大蘋果。"
+                "plain": "兩隻小貓都想吃喔。",
+                "ivs": "兩隻小貓都想吃喔。"
               }
             },
             "zh_display_mode": "ivs_required"
@@ -65,8 +65,8 @@
             "transcript": {
               "en": "What is the kindest plan?",
               "zh_tw": {
-                "plain": "怎麼處聽最友善公平？",
-                "ivs": "怎麼處聽最友善公平？"
+                "plain": "怎麼切開才公平呢？",
+                "ivs": "怎麼切開才公平呢？"
               }
             },
             "zh_display_mode": "ivs_required"
@@ -89,8 +89,8 @@
               "transcript": {
                 "en": "One extra apple is left over.",
                 "zh_tw": {
-                  "plain": "平分蘋果還有多一顆。",
-                  "ivs": "平分蘋果還有多一顆。"
+                  "plain": "平分蘋果還多一顆。",
+                  "ivs": "平分蘋果還多一顆。"
                 }
               },
               "zh_display_mode": "ivs_required"
@@ -110,8 +110,8 @@
               "transcript": {
                 "en": "Both cats look at it.",
                 "zh_tw": {
-                  "plain": "兩隻小貓看見大蘋果。",
-                  "ivs": "兩隻小貓看見大蘋果。"
+                  "plain": "兩隻小貓都想吃喔。",
+                  "ivs": "兩隻小貓都想吃喔。"
                 }
               },
               "zh_display_mode": "ivs_required"
@@ -131,8 +131,8 @@
               "transcript": {
                 "en": "What is the kindest plan?",
                 "zh_tw": {
-                  "plain": "怎麼處聽最友善公平？",
-                  "ivs": "怎麼處聽最友善公平？"
+                  "plain": "怎麼切開才公平呢？",
+                  "ivs": "怎麼切開才公平呢？"
                 }
               },
               "zh_display_mode": "ivs_required"
@@ -149,8 +149,8 @@
           "transcript": {
             "en": "Choose the generous way.",
             "zh_tw": {
-              "plain": "選哪個方法最友善呢？",
-              "ivs": "選哪個方法最友善呢？"
+              "plain": "選哪個做法最友善？",
+              "ivs": "選哪個做法最友善？"
             }
           },
           "zh_display_mode": "ivs_required"
@@ -159,15 +159,15 @@
           {
             "option_id": "opt_cut_share",
             "label_en": "Slice it to share equally",
-            "label_zh": "一起平分開平分享用",
-            "label_ivs": "一起平分開平分享用",
+            "label_zh": "切開一起平分分享",
+            "label_ivs": "切開一起平分分享",
             "icon_item_id": "apple"
           },
           {
             "option_id": "opt_hide_eat",
             "label_en": "Hide it and eat alone",
-            "label_zh": "藏起來自己偷偷吃掉",
-            "label_ivs": "藏起來自己偷偷吃掉",
+            "label_zh": "藏起來自己偷偷吃",
+            "label_ivs": "藏起來自己偷偷吃",
             "icon_item_id": "orange"
           }
         ],
@@ -182,8 +182,8 @@
           "transcript": {
             "en": "Sharing makes treats sweeter!",
             "zh_tw": {
-              "plain": "一起分享點心更快樂！",
-              "ivs": "一起分享點心更快樂！"
+              "plain": "一起分享點心真棒！",
+              "ivs": "一起分享點心真棒！"
             }
           },
           "zh_display_mode": "ivs_required"

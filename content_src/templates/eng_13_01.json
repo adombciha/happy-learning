@@ -1,0 +1,525 @@
+{
+  "template_id": "eng_13_01",
+  "pool_id": "pool_eng_13_01",
+  "concept_id": "eng_c13_listen_picture",
+  "interaction_type": "english_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_eng_13_01_001",
+      "pool_id": "pool_eng_13_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "circle"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "circle",
+        "target_phonics": "c-i-r-c-l-e",
+        "target_item_id": "circle",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_d5879b9eb9c6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the circle!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "圓形",
+        "options": [
+          {
+            "option_id": "opt_circle",
+            "label_en": "circle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "circle",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_block",
+            "label_en": "cube",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "block",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_square",
+            "label_en": "square",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "square",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_triangle",
+            "label_en": "triangle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "triangle",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_circle",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_087bdfe2f4bd",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Circle!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_13_01_002",
+      "pool_id": "pool_eng_13_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "square"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "square",
+        "target_phonics": "s-q-u-a-r-e",
+        "target_item_id": "square",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_c3fd0467960c",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the square!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "正方形",
+        "options": [
+          {
+            "option_id": "opt_circle",
+            "label_en": "circle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "circle",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_square",
+            "label_en": "square",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "square",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_heart",
+            "label_en": "heart",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "heart",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_triangle",
+            "label_en": "triangle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "triangle",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_square",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_392309ee49f0",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Square!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_13_01_003",
+      "pool_id": "pool_eng_13_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "triangle"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "triangle",
+        "target_phonics": "t-r-i-a-n-g-l-e",
+        "target_item_id": "triangle",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_bf460e9291d5",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the triangle!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "三角形",
+        "options": [
+          {
+            "option_id": "opt_star",
+            "label_en": "star",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "star",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_triangle",
+            "label_en": "triangle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "triangle",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_circle",
+            "label_en": "circle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "circle",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_block",
+            "label_en": "cube",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "block",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_triangle",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_036e28266f0f",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Triangle!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_13_01_004",
+      "pool_id": "pool_eng_13_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "heart"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "heart",
+        "target_phonics": "h-e-a-r-t",
+        "target_item_id": "heart",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_5f3498c2d540",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the heart!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "愛心",
+        "options": [
+          {
+            "option_id": "opt_heart",
+            "label_en": "heart",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "heart",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_block",
+            "label_en": "cube",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "block",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_star",
+            "label_en": "star",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "star",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_circle",
+            "label_en": "circle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "circle",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_heart",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_778f18dad95a",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Heart!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_13_01_005",
+      "pool_id": "pool_eng_13_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "star"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "star",
+        "target_phonics": "s-t-a-r",
+        "target_item_id": "star",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_f7d227e6b78d",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the star!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "星形",
+        "options": [
+          {
+            "option_id": "opt_square",
+            "label_en": "square",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "square",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_circle",
+            "label_en": "circle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "circle",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_block",
+            "label_en": "cube",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "block",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_star",
+            "label_en": "star",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "star",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_star",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_e876b721b279",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Star!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_13_01_006",
+      "pool_id": "pool_eng_13_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "block"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "cube",
+        "target_phonics": "c-u-b-e",
+        "target_item_id": "block",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_73b63d67f4a3",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the cube!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "方塊",
+        "options": [
+          {
+            "option_id": "opt_triangle",
+            "label_en": "triangle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "triangle",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_block",
+            "label_en": "cube",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "block",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_square",
+            "label_en": "square",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "square",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_heart",
+            "label_en": "heart",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "heart",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_block",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_0d0799f27135",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Cube!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

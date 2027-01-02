@@ -54,6 +54,15 @@ const PARTNER_THEMES = {
     textColor: "var(--accent-blue-dark)",
     btnClass: "mq-btn-blue",
   },
+  red_panda: {
+    badge: "小貓熊 · 溫暖守護夥伴",
+    pillBg: "#FDECE6",
+    pillBorder: "#B84727",
+    boxBg: "#FFF5F1",
+    boxBorder: "#D95D39",
+    textColor: "#8F3219",
+    btnClass: "mq-btn-primary",
+  },
 };
 
 const ACCENT_PRESETS = {
@@ -62,6 +71,7 @@ const ACCENT_PRESETS = {
   yellow: PARTNER_THEMES.builder_yellow,
   pink: PARTNER_THEMES.sky_pink,
   blue: PARTNER_THEMES.patrol_blue,
+  cinnamon: PARTNER_THEMES.red_panda,
 };
 
 export function renderEcoComic(

@@ -23,8 +23,8 @@
             "transcript": {
               "en": "Two friends want to fly kites.",
               "zh_tw": {
-                "plain": "兩位朋友都念先放飛。",
-                "ivs": "兩位朋友都念先放飛。"
+                "plain": "兩位朋友都想先玩。",
+                "ivs": "兩位朋友都想先玩。"
               }
             },
             "zh_display_mode": "ivs_required"
@@ -44,8 +44,8 @@
             "transcript": {
               "en": "There is only one line.",
               "zh_tw": {
-                "plain": "現場只有一條大線喔。",
-                "ivs": "現場只有一條大線喔。"
+                "plain": "現場只有一個玩具。",
+                "ivs": "現場只有一個玩具。"
               }
             },
             "zh_display_mode": "ivs_required"
@@ -65,8 +65,8 @@
             "transcript": {
               "en": "How can Sky Cat solve it?",
               "zh_tw": {
-                "plain": "怎麼樣交換才公平呢？",
-                "ivs": "怎麼樣交換才公平呢？"
+                "plain": "怎麼輪流才公平呢？",
+                "ivs": "怎麼輪流才公平呢？"
               }
             },
             "zh_display_mode": "ivs_required"
@@ -89,8 +89,8 @@
               "transcript": {
                 "en": "Two friends want to fly kites.",
                 "zh_tw": {
-                  "plain": "兩位朋友都念先放飛。",
-                  "ivs": "兩位朋友都念先放飛。"
+                  "plain": "兩位朋友都想先玩。",
+                  "ivs": "兩位朋友都想先玩。"
                 }
               },
               "zh_display_mode": "ivs_required"
@@ -110,8 +110,8 @@
               "transcript": {
                 "en": "There is only one line.",
                 "zh_tw": {
-                  "plain": "現場只有一條大線喔。",
-                  "ivs": "現場只有一條大線喔。"
+                  "plain": "現場只有一個玩具。",
+                  "ivs": "現場只有一個玩具。"
                 }
               },
               "zh_display_mode": "ivs_required"
@@ -131,8 +131,8 @@
               "transcript": {
                 "en": "How can Sky Cat solve it?",
                 "zh_tw": {
-                  "plain": "怎麼樣交換才公平呢？",
-                  "ivs": "怎麼樣交換才公平呢？"
+                  "plain": "怎麼輪流才公平呢？",
+                  "ivs": "怎麼輪流才公平呢？"
                 }
               },
               "zh_display_mode": "ivs_required"
@@ -149,8 +149,8 @@
           "transcript": {
             "en": "Pick the fair team plan.",
             "zh_tw": {
-              "plain": "選哪個方法最公平呢？",
-              "ivs": "選哪個方法最公平呢？"
+              "plain": "選哪個方法最公平？",
+              "ivs": "選哪個方法最公平？"
             }
           },
           "zh_display_mode": "ivs_required"
@@ -159,15 +159,15 @@
           {
             "option_id": "opt_take_turns",
             "label_en": "Take turns by timer",
-            "label_zh": "說準時間大家交換玩",
-            "label_ivs": "說準時間大家交換玩",
+            "label_zh": "約好時間大家輪流",
+            "label_ivs": "約好時間大家輪流",
             "icon_item_id": "clock"
           },
           {
             "option_id": "opt_grab_first",
             "label_en": "Grab it and run fast",
-            "label_zh": "先多拿走不給別人玩",
-            "label_ivs": "先多拿走不給別人玩",
+            "label_zh": "搶走不讓別人來玩",
+            "label_ivs": "搶走不讓別人來玩",
             "icon_item_id": "cone"
           }
         ],
@@ -182,8 +182,8 @@
           "transcript": {
             "en": "Taking turns keeps games fun!",
             "zh_tw": {
-              "plain": "交換玩大家都開心喔！",
-              "ivs": "交換玩大家都開心喔！"
+              "plain": "輪流玩大家都開心！",
+              "ivs": "輪流玩大家都開心！"
             }
           },
           "zh_display_mode": "ivs_required"

@@ -1,0 +1,531 @@
+{
+  "template_id": "eng_13_02",
+  "pool_id": "pool_eng_13_02",
+  "concept_id": "eng_c13_sentence_scene",
+  "interaction_type": "english_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_eng_13_02_001",
+      "pool_id": "pool_eng_13_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "circle",
+          "the ball looks like a circle."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "The ball looks like a circle.",
+        "target_phonics": "circle",
+        "target_item_id": "circle",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_d925839c41db",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "The ball looks like a circle.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "球像圓形",
+        "options": [
+          {
+            "option_id": "opt_square",
+            "label_en": "square",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "square",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_triangle",
+            "label_en": "triangle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "triangle",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_block",
+            "label_en": "cube",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "block",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_circle",
+            "label_en": "circle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "circle",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_circle",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_8a2e3efdb1bd",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Circle!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_13_02_002",
+      "pool_id": "pool_eng_13_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "square",
+          "a window is a big square."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "A window is a big square.",
+        "target_phonics": "square",
+        "target_item_id": "square",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_840b423e0418",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "A window is a big square.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "窗戶像正方形",
+        "options": [
+          {
+            "option_id": "opt_square",
+            "label_en": "square",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "square",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_triangle",
+            "label_en": "triangle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "triangle",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_heart",
+            "label_en": "heart",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "heart",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_block",
+            "label_en": "cube",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "block",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_square",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_709dbd46e64a",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Square!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_13_02_003",
+      "pool_id": "pool_eng_13_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "triangle",
+          "the roof makes a triangle."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "The roof makes a triangle.",
+        "target_phonics": "triangle",
+        "target_item_id": "triangle",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_d6125277e1bd",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "The roof makes a triangle.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "屋頂是三角形",
+        "options": [
+          {
+            "option_id": "opt_heart",
+            "label_en": "heart",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "heart",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_circle",
+            "label_en": "circle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "circle",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_block",
+            "label_en": "cube",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "block",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_triangle",
+            "label_en": "triangle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "triangle",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_triangle",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_64cdebde77e8",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Triangle!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_13_02_004",
+      "pool_id": "pool_eng_13_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "heart",
+          "draw a bright red heart."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Draw a bright red heart.",
+        "target_phonics": "heart",
+        "target_item_id": "heart",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_71baecdb090c",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Draw a bright red heart.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "畫一顆紅愛心",
+        "options": [
+          {
+            "option_id": "opt_block",
+            "label_en": "cube",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "block",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_circle",
+            "label_en": "circle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "circle",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_triangle",
+            "label_en": "triangle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "triangle",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_heart",
+            "label_en": "heart",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "heart",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_heart",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_b286747134e9",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Heart!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_13_02_005",
+      "pool_id": "pool_eng_13_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "star",
+          "a gold star shines brightly."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "A gold star shines brightly.",
+        "target_phonics": "star",
+        "target_item_id": "star",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_33208b4989ad",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "A gold star shines brightly.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "金星星閃閃亮",
+        "options": [
+          {
+            "option_id": "opt_star",
+            "label_en": "star",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "star",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_triangle",
+            "label_en": "triangle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "triangle",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_circle",
+            "label_en": "circle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "circle",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_heart",
+            "label_en": "heart",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "heart",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_star",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_318f0f897f64",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Star!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_13_02_006",
+      "pool_id": "pool_eng_13_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "block",
+          "this toy is a wooden cube."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "This toy is a wooden cube.",
+        "target_phonics": "cube",
+        "target_item_id": "block",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_206419e28537",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "This toy is a wooden cube.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "木頭方塊積木",
+        "options": [
+          {
+            "option_id": "opt_triangle",
+            "label_en": "triangle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "triangle",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_square",
+            "label_en": "square",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "square",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_circle",
+            "label_en": "circle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "circle",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_block",
+            "label_en": "cube",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "block",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_block",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_e342d9a55c5f",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Cube!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

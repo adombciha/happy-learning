@@ -1,0 +1,531 @@
+{
+  "template_id": "eng_18_02",
+  "pool_id": "pool_eng_18_02",
+  "concept_id": "eng_c18_phonics_letter",
+  "interaction_type": "english_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_eng_18_02_001",
+      "pool_id": "pool_eng_18_02",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "cat",
+          "C"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "cat",
+        "target_phonics": "C — cat",
+        "target_item_id": "cat",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_b6d0dd76d485",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts cat?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "小貓開頭是 C",
+        "options": [
+          {
+            "option_id": "opt_letter_t",
+            "label_en": "T",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "T"
+          },
+          {
+            "option_id": "opt_letter_n",
+            "label_en": "N",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "N"
+          },
+          {
+            "option_id": "opt_letter_o",
+            "label_en": "O",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "O"
+          },
+          {
+            "option_id": "opt_letter_c",
+            "label_en": "C",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "C"
+          }
+        ],
+        "correct_option_id": "opt_letter_c",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_56faadcbc7df",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! C starts cat!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_18_02_002",
+      "pool_id": "pool_eng_18_02",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "dog",
+          "D"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "dog",
+        "target_phonics": "D — dog",
+        "target_item_id": "dog",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_9dc4e2e614bb",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts dog?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "小狗開頭是 D",
+        "options": [
+          {
+            "option_id": "opt_letter_d",
+            "label_en": "D",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "D"
+          },
+          {
+            "option_id": "opt_letter_f",
+            "label_en": "F",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "F"
+          },
+          {
+            "option_id": "opt_letter_g",
+            "label_en": "G",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "G"
+          },
+          {
+            "option_id": "opt_letter_o",
+            "label_en": "O",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "O"
+          }
+        ],
+        "correct_option_id": "opt_letter_d",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_2294cbc79bd2",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! D starts dog!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_18_02_003",
+      "pool_id": "pool_eng_18_02",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "bird",
+          "B"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "bird",
+        "target_phonics": "B — bird",
+        "target_item_id": "bird",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_2f6e815b28fd",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts bird?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "小鳥開頭是 B",
+        "options": [
+          {
+            "option_id": "opt_letter_r",
+            "label_en": "R",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "R"
+          },
+          {
+            "option_id": "opt_letter_a",
+            "label_en": "A",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "A"
+          },
+          {
+            "option_id": "opt_letter_d",
+            "label_en": "D",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "D"
+          },
+          {
+            "option_id": "opt_letter_b",
+            "label_en": "B",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "B"
+          }
+        ],
+        "correct_option_id": "opt_letter_b",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_ac718d472868",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! B starts bird!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_18_02_004",
+      "pool_id": "pool_eng_18_02",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "duck",
+          "D"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "duck",
+        "target_phonics": "D — duck",
+        "target_item_id": "duck",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_14207d672b58",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts duck?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "小鴨開頭是 D",
+        "options": [
+          {
+            "option_id": "opt_letter_g",
+            "label_en": "G",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "G"
+          },
+          {
+            "option_id": "opt_letter_d",
+            "label_en": "D",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "D"
+          },
+          {
+            "option_id": "opt_letter_f",
+            "label_en": "F",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "F"
+          },
+          {
+            "option_id": "opt_letter_o",
+            "label_en": "O",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "O"
+          }
+        ],
+        "correct_option_id": "opt_letter_d",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_31f8db249ec8",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! D starts duck!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_18_02_005",
+      "pool_id": "pool_eng_18_02",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "bear",
+          "B"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "bear",
+        "target_phonics": "B — bear",
+        "target_item_id": "bear",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_3f52eed208c6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts bear?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "小熊開頭是 B",
+        "options": [
+          {
+            "option_id": "opt_letter_f",
+            "label_en": "F",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "F"
+          },
+          {
+            "option_id": "opt_letter_b",
+            "label_en": "B",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "B"
+          },
+          {
+            "option_id": "opt_letter_j",
+            "label_en": "J",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "J"
+          },
+          {
+            "option_id": "opt_letter_n",
+            "label_en": "N",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "N"
+          }
+        ],
+        "correct_option_id": "opt_letter_b",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_e79100e484d2",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! B starts bear!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_18_02_006",
+      "pool_id": "pool_eng_18_02",
+      "active": true,
+      "canonical_signature": [
+        "phonics_letter",
+        [
+          "frog",
+          "F"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "phonics_letter",
+        "target_en": "frog",
+        "target_phonics": "F — frog",
+        "target_item_id": "frog",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_13c0f8bd1013",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Which letter starts frog?",
+            "zh_tw": {
+              "plain": "聽發音找開頭的字母！",
+              "ivs": "聽發音找開頭的字母！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "青蛙開頭是 F",
+        "options": [
+          {
+            "option_id": "opt_letter_f",
+            "label_en": "F",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "F"
+          },
+          {
+            "option_id": "opt_letter_s",
+            "label_en": "S",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "S"
+          },
+          {
+            "option_id": "opt_letter_k",
+            "label_en": "K",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "K"
+          },
+          {
+            "option_id": "opt_letter_m",
+            "label_en": "M",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": null,
+            "letter_badge": "M"
+          }
+        ],
+        "correct_option_id": "opt_letter_f",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_16ebb4521aff",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Yes! F starts frog!",
+            "zh_tw": {
+              "plain": "字母發音記起來真棒！",
+              "ivs": "字母發音記起來真棒！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

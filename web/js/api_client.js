@@ -206,6 +206,15 @@ export class ApiClient {
     });
   }
 
+  updateProfilePartner(profileId, partnerId) {
+    return this._fetchJson(`/api/v1/profiles/${encodeURIComponent(profileId)}/partner`, {
+      method: "PUT",
+      body: JSON.stringify({
+        partner_id: String(partnerId),
+      }),
+    });
+  }
+
   // ---- Vision & Telemetry ----
   sendVisionFrame(jpegBlob, gamePhase, lastTouchAgeSec) {
     const params = new URLSearchParams({
@@ -318,18 +327,36 @@ export class ApiClient {
     );
   }
 
-  uploadAvatar(profileId, imageBlob, { style = "cartoon", cx = 0.5, cy = 0.48, scale = 1.0, rot_deg = 0.0 } = {}) {
+  uploadAvatar(
+    profileId,
+    imageBlob,
+    { style = "cartoon", cx = 0.5, cy = 0.48, scale = 1.0, rot_deg = 0.0, auto_align = false } = {}
+  ) {
     const params = new URLSearchParams({
       style: String(style),
       cx: String(cx),
       cy: String(cy),
       scale: String(scale),
       rot_deg: String(rot_deg),
+      auto_align: auto_align ? "true" : "false",
     });
     return this._postBinary(
       `/api/v1/parent/avatar/${encodeURIComponent(profileId)}?${params.toString()}`,
       imageBlob
     );
+  }
+
+  autoAnchorAvatar(imageBlob) {
+    return this._postBinary("/api/v1/parent/avatar/auto-anchor", imageBlob);
+  }
+
+  parentUpdateProfilePartner(profileId, partnerId) {
+    return this._fetchJson(`/api/v1/parent/profiles/${encodeURIComponent(profileId)}/partner`, {
+      method: "PUT",
+      body: JSON.stringify({
+        partner_id: String(partnerId),
+      }),
+    });
   }
 
   deleteAvatar(profileId) {

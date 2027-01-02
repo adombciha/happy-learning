@@ -28,6 +28,7 @@ import { renderStoryPanels, formatVerticalZhHtml } from "./components/story_pane
 import { renderTwoLockMath, normalizeLock2Value } from "./components/two_lock_math.js";
 import { renderBossArena } from "./components/boss_arena.js";
 import { renderEcoComic } from "./components/eco_comic.js";
+import { renderEnglishQuest } from "./components/english_quest.js";
 import { RulePuzzleController } from "./components/rule_puzzle.js";
 import {
   renderLockedOverlay,
@@ -564,6 +565,20 @@ class WorkspaceApp {
     }
   }
 
+  async _handlePartnerChange(nextPartnerId) {
+    if (!this.activeProfile || !nextPartnerId) return;
+    try {
+      const res = await this.api.updateProfilePartner(
+        this.activeProfile.profile_id,
+        nextPartnerId
+      );
+      this.activeProfile.partner_id = res.partner_id || nextPartnerId;
+      this.render();
+    } catch (_) {
+      // Non-fatal; keep previous partner visible
+    }
+  }
+
   // ---- Encounter Lifecycle ----
   _collectStageAudioAssetIds(stage, variant = null) {
     const ids = [];
@@ -576,6 +591,7 @@ class WorkspaceApp {
       for (const p of v.story_panels || []) {
         if (p?.cue?.audio?.asset_id) ids.push(p.cue.audio.asset_id);
       }
+      if (v.payload?.prompt_cue?.audio?.asset_id) ids.push(v.payload.prompt_cue.audio.asset_id);
       if (v.payload?.question_cue?.audio?.asset_id) ids.push(v.payload.question_cue.audio.asset_id);
       if (v.payload?.closure_cue?.audio?.asset_id) ids.push(v.payload.closure_cue.audio.asset_id);
       for (const ob of v.payload?.onboarding_cues || []) {
@@ -728,7 +744,10 @@ class WorkspaceApp {
 
     const panels = this.currentVariant?.story_panels || [];
     const primaryCue =
-      panels[0]?.cue || this.currentVariant?.payload?.question_cue || null;
+      panels[0]?.cue ||
+      this.currentVariant?.payload?.prompt_cue ||
+      this.currentVariant?.payload?.question_cue ||
+      null;
 
     this.media.playCue(
       primaryCue?.audio?.asset_id,
@@ -757,6 +776,8 @@ class WorkspaceApp {
     }
     if (v.interaction_type === "micro_comic_v1") {
       this.sm.setSubPhase(SUB_PHASES.ECO_COMIC);
+    } else if (v.interaction_type === "english_quest_v1") {
+      this.sm.setSubPhase(SUB_PHASES.ENGLISH_QUEST);
     } else if (v.lock1_passed || Number(v.current_lock_step) === 2) {
       this.sm.setSubPhase(SUB_PHASES.LOCK2_TENFRAME);
     } else {
@@ -786,6 +807,7 @@ class WorkspaceApp {
       (this.sm.subPhase === SUB_PHASES.DISPATCH
         ? this.worldManifest?.mission_dispatch?.[this.currentStage?.dispatch_beat_id]?.dispatch_cue
         : this.currentVariant?.story_panels?.[0]?.cue ||
+          this.currentVariant?.payload?.prompt_cue ||
           this.currentVariant?.payload?.question_cue);
 
     if (!cue?.audio?.asset_id) return;
@@ -927,6 +949,12 @@ class WorkspaceApp {
         "沒關係，我們一起看看怎麼分組，再換一題試試！";
       this.sm.setSubPhase(SUB_PHASES.CLOSURE_DEMO);
       this.render();
+      if (this.currentVariant?.interaction_type === "english_quest_v1") {
+        const cCue = this.currentVariant?.payload?.closure_cue;
+        if (cCue?.audio?.asset_id) {
+          this.media.playCue(cCue.audio.asset_id, cCue.audio.duration_ms || 1200);
+        }
+      }
 
       const duration = Math.max(1200, Number(this.closureSpec?.duration_ms || CLOSURE_DEMO_MS));
       this._closureTimer = setTimeout(() => {
@@ -937,10 +965,14 @@ class WorkspaceApp {
           this.currentVariant = res.next_variant;
           if (res.next_variant.scaffold_level === "guided_completion") {
             const p = res.next_variant.payload || {};
-            this.guidedAnswer =
-              res.next_variant.lock1_passed || Number(res.next_variant.current_lock_step) === 2
-                ? p.lock2_answer
-                : p.lock1_answer;
+            if (res.next_variant.interaction_type === "english_quest_v1") {
+              this.guidedAnswer = p.correct_option_id ?? null;
+            } else {
+              this.guidedAnswer =
+                res.next_variant.lock1_passed || Number(res.next_variant.current_lock_step) === 2
+                  ? p.lock2_answer
+                  : p.lock1_answer;
+            }
           } else {
             this.guidedAnswer = null;
           }
@@ -1094,7 +1126,10 @@ class WorkspaceApp {
           e.preventDefault();
           this._submitAnswer(2, normalizeLock2Value(opts[idx]), idx);
         }
-      } else if (this.sm.subPhase === SUB_PHASES.ECO_COMIC) {
+      } else if (
+        this.sm.subPhase === SUB_PHASES.ECO_COMIC ||
+        this.sm.subPhase === SUB_PHASES.ENGLISH_QUEST
+      ) {
         const opts = v.payload?.options || [];
         if (opts[idx]) {
           e.preventDefault();
@@ -1226,6 +1261,7 @@ class WorkspaceApp {
         worldManifest: this.worldManifest || {},
         lockerRemainingSec: this._lockerRemainingSec,
         onEquipChange: (nextEq, src) => this._handleEquipChange(nextEq, src),
+        onPartnerChange: (nextPartnerId) => this._handlePartnerChange(nextPartnerId),
         onDone: () => this._exitGearLocker(),
       });
     } else if (this.sm.topPhase === TOP_PHASES.REWARD_EQUIP) {
@@ -1235,6 +1271,7 @@ class WorkspaceApp {
         worldManifest: this.worldManifest || {},
         newlyUnlockedParts: this.newlyUnlockedParts,
         onEquipChange: (nextEq, src) => this._handleEquipChange(nextEq, src),
+        onPartnerChange: (nextPartnerId) => this._handlePartnerChange(nextPartnerId),
         onDone: () => {
           this.sm.setPhase(TOP_PHASES.STAGE_MAP, null);
           this.render();
@@ -1304,11 +1341,13 @@ class WorkspaceApp {
 
     const sortedChapterIndices = [...chaptersByIdx.keys()].sort((a, b) => a - b);
 
+    const isCoreTrack = (s) => !s.stage_track || s.stage_track === "core";
+
     if (this.activeChapter === null) {
       const cpStage = this.checkpoint
         ? stages.find((s) => s.stage_id === this.checkpoint.stage_id)
         : null;
-      const coreStagesAll = stages.filter((s) => s.stage_track !== "logic_challenge");
+      const coreStagesAll = stages.filter(isCoreTrack);
       const frontierCore = coreStagesAll.find((s) => {
         const st = s.progress?.status || "available";
         return st === "available" || st === "in_progress";
@@ -1362,8 +1401,9 @@ class WorkspaceApp {
         : "";
 
     const visibleStages = chaptersByIdx.get(this.activeChapter) || [];
-    const coreStages = visibleStages.filter((s) => s.stage_track !== "logic_challenge");
+    const coreStages = visibleStages.filter(isCoreTrack);
     const logicStages = visibleStages.filter((s) => s.stage_track === "logic_challenge");
+    const englishStages = visibleStages.filter((s) => s.stage_track === "english_quest");
 
     const lockerUsed = Number(this.quota?.locker_visits_this_turn || 0) >= 1;
     const isTwilightOrGrace =
@@ -1393,7 +1433,7 @@ class WorkspaceApp {
           ${pageChapterIndices
             .map((ch) => {
               const chStages = chaptersByIdx.get(ch) || [];
-              const chCoreStages = chStages.filter((s) => s.stage_track !== "logic_challenge");
+              const chCoreStages = chStages.filter(isCoreTrack);
               const clearedCount = chCoreStages.filter(
                 (s) => s.progress?.status === "cleared"
               ).length;
@@ -1469,9 +1509,9 @@ class WorkspaceApp {
         </div>
 
         ${
-          logicStages.length > 0
+          logicStages.length > 0 || englishStages.length > 0
             ? `
-          <div class="mq-logic-stage-band" data-testid="logic-stage-band">
+          <div class="mq-logic-stage-band ${logicStages.length > 0 && englishStages.length > 0 ? "has-dual-tracks" : ""}" data-testid="logic-stage-band">
             ${logicStages
               .map((stg) => {
                 const status = stg.progress?.status || "available";
@@ -1561,6 +1601,67 @@ class WorkspaceApp {
                       </button>
                     `
                     }
+                  </article>
+                `;
+              })
+              .join("")}
+            ${englishStages
+              .map((stg) => {
+                const status = stg.progress?.status || "available";
+                const stars = Number(stg.progress?.stars || 0);
+                const locked = status === "locked";
+                const isParked = parkedStageId === stg.stage_id;
+                const disabled = locked || (isTwilightOrGrace && !isParked);
+                const starText = "★".repeat(stars) + "☆".repeat(Math.max(0, 3 - stars));
+                const prereqStage = stg.unlock_after_stage_id
+                  ? stages.find((s) => s.stage_id === stg.unlock_after_stage_id)
+                  : null;
+                const lockedLabel = prereqStage
+                  ? `完成前一關英文解鎖`
+                  : "尚未解鎖";
+
+                return `
+                  <article
+                    class="mq-logic-card mq-english-card ${isParked ? "is-parked" : ""}"
+                    data-status="${esc(status)}"
+                    data-has-checkpoint="${isParked ? "true" : "false"}"
+                    data-stage-id="${esc(stg.stage_id)}"
+                    data-testid="stage-card-${esc(stg.stage_id)}"
+                  >
+                    <div class="mq-logic-card-info">
+                      <span class="mq-pill mq-eng-badge">
+                        英文冒險
+                      </span>
+                      <div style="min-width:0;">
+                        <div style="font-weight:900;font-size:1.05rem;">${esc(stg.title_zh)}</div>
+                        <div style="font-size:0.85rem;color:var(--ink-muted);font-weight:700;">
+                          聽力發音挑戰 · ${esc(starText)}
+                        </div>
+                      </div>
+                      <div class="mq-logic-zh zh-vertical" data-testid="stage-zh-${esc(stg.stage_id)}">
+                        ${formatVerticalZhHtml(stg.title_ivs || stg.title_zh)}
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      class="mq-btn ${locked ? "mq-btn-secondary" : "mq-btn-green"}"
+                      data-start-stage="${esc(stg.stage_id)}"
+                      data-testid="btn-start-${esc(stg.stage_id)}"
+                      ${disabled ? "disabled" : ""}
+                    >
+                      ${
+                        locked
+                          ? esc(lockedLabel)
+                          : isTwilightOrGrace && !isParked
+                          ? "黃昏時間禁止開新關"
+                          : isParked
+                          ? "繼續上次挑戰"
+                          : status === "cleared"
+                          ? "再挑戰一次"
+                          : "開始英文冒險"
+                      }
+                    </button>
                   </article>
                 `;
               })
@@ -1786,6 +1887,7 @@ class WorkspaceApp {
       SUB_PHASES.LOCK1_RELATION,
       SUB_PHASES.LOCK2_TENFRAME,
       SUB_PHASES.ECO_COMIC,
+      SUB_PHASES.ENGLISH_QUEST,
     ].includes(this.sm.subPhase);
 
     if (this.currentVariant?.interaction_type === "micro_comic_v1") {
@@ -1798,6 +1900,20 @@ class WorkspaceApp {
         onReplayCue: (cue) => this._replayActiveCue(cue),
         onSelectOption: (optId, idx) => this._submitAnswer(null, optId, idx),
       });
+    } else if (this.currentVariant?.interaction_type === "english_quest_v1") {
+      renderEnglishQuest(interactionSlot, {
+        variant: this.currentVariant,
+        worldManifest: this.worldManifest || {},
+        subPhase: this.sm.subPhase,
+        subtitleLit: this.subtitleLit,
+        closureMessage: this.closureMessage,
+        guidedAnswer: this.guidedAnswer,
+        flipAnimate: this.flipAnimate,
+        inputsDisabled,
+        onReplayCue: (cue) => this._replayActiveCue(cue),
+        onSelectOption: (optId, idx) => this._submitAnswer(null, optId, idx),
+      });
+      this.flipAnimate = false;
     } else {
       renderTwoLockMath(interactionSlot, {
         variant: this.currentVariant || {},

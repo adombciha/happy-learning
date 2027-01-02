@@ -1,0 +1,531 @@
+{
+  "template_id": "eng_12_01",
+  "pool_id": "pool_eng_12_01",
+  "concept_id": "eng_c12_sentence_scene",
+  "interaction_type": "english_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_eng_12_01_001",
+      "pool_id": "pool_eng_12_01",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "helmet",
+          "fire cat puts on a helmet."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Fire Cat puts on a helmet.",
+        "target_phonics": "helmet",
+        "target_item_id": "helmet",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_547771488ffd",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Fire Cat puts on a helmet.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "戴上安全頭盔",
+        "options": [
+          {
+            "option_id": "opt_bottle",
+            "label_en": "bottle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bottle",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_key",
+            "label_en": "key",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "key",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_ruler",
+            "label_en": "ruler",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "ruler",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_helmet",
+            "label_en": "helmet",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "helmet",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_helmet",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_4a6328bf756b",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Helmet!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_12_01_002",
+      "pool_id": "pool_eng_12_01",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "book",
+          "read quietly inside the library."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Read quietly inside the library.",
+        "target_phonics": "book",
+        "target_item_id": "book",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_ed17c544d03a",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read quietly inside the library.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "在圖書館輕聲看書",
+        "options": [
+          {
+            "option_id": "opt_clock",
+            "label_en": "clock",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "clock",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_bottle",
+            "label_en": "bottle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bottle",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_book",
+            "label_en": "book",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "book",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_helmet",
+            "label_en": "helmet",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "helmet",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_book",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_005cd7a19311",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Book!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_12_01_003",
+      "pool_id": "pool_eng_12_01",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "bottle",
+          "recycle the clean plastic bottle."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Recycle the clean plastic bottle.",
+        "target_phonics": "bottle",
+        "target_item_id": "bottle",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_ed653520ea33",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Recycle the clean plastic bottle.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "回收寶特瓶",
+        "options": [
+          {
+            "option_id": "opt_bottle",
+            "label_en": "bottle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bottle",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_key",
+            "label_en": "key",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "key",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_book",
+            "label_en": "book",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "book",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_helmet",
+            "label_en": "helmet",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "helmet",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_bottle",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_570d10e8dd03",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Bottle!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_12_01_004",
+      "pool_id": "pool_eng_12_01",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "clock",
+          "check the clock before leaving."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Check the clock before leaving.",
+        "target_phonics": "clock",
+        "target_item_id": "clock",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_19d34a90bcdb",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check the clock before leaving.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "出門前看時鐘",
+        "options": [
+          {
+            "option_id": "opt_bottle",
+            "label_en": "bottle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bottle",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_ruler",
+            "label_en": "ruler",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "ruler",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_clock",
+            "label_en": "clock",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "clock",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_helmet",
+            "label_en": "helmet",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "helmet",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_clock",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_f3ae3b28ec55",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Clock!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_12_01_005",
+      "pool_id": "pool_eng_12_01",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "ruler",
+          "measure carefully with a ruler."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Measure carefully with a ruler.",
+        "target_phonics": "ruler",
+        "target_item_id": "ruler",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_1e19034e8ff1",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Measure carefully with a ruler.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "用尺細心量",
+        "options": [
+          {
+            "option_id": "opt_book",
+            "label_en": "book",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "book",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_clock",
+            "label_en": "clock",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "clock",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_key",
+            "label_en": "key",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "key",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_ruler",
+            "label_en": "ruler",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "ruler",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_ruler",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_0b363af1fa2e",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Ruler!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_12_01_006",
+      "pool_id": "pool_eng_12_01",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "key",
+          "hold your house key safely."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Hold your house key safely.",
+        "target_phonics": "key",
+        "target_item_id": "key",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_2dc5e620c872",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Hold your house key safely.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "收好家裡鑰匙",
+        "options": [
+          {
+            "option_id": "opt_key",
+            "label_en": "key",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "key",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_book",
+            "label_en": "book",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "book",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_ruler",
+            "label_en": "ruler",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "ruler",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_clock",
+            "label_en": "clock",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "clock",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_key",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_817d49ed510d",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Key!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

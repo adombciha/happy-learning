@@ -1,0 +1,531 @@
+{
+  "template_id": "eng_06_02",
+  "pool_id": "pool_eng_06_02",
+  "concept_id": "eng_c06_sentence_scene",
+  "interaction_type": "english_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_eng_06_02_001",
+      "pool_id": "pool_eng_06_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "star",
+          "sky cat counts three stars."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Sky Cat counts three stars.",
+        "target_phonics": "star",
+        "target_item_id": "star",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_f91f1279b0cc",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Sky Cat counts three stars.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "數一數星星",
+        "options": [
+          {
+            "option_id": "opt_block",
+            "label_en": "block",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "block",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_coin",
+            "label_en": "coin",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "coin",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_pizza",
+            "label_en": "pizza",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "pizza",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_star",
+            "label_en": "star",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "star",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_star",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_318f0f897f64",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Star!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_06_02_002",
+      "pool_id": "pool_eng_06_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "cookie",
+          "builder cat shares two cookies."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Builder Cat shares two cookies.",
+        "target_phonics": "cookie",
+        "target_item_id": "cookie",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_e06b4f84b105",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Builder Cat shares two cookies.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "分享餅乾",
+        "options": [
+          {
+            "option_id": "opt_cookie",
+            "label_en": "cookie",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cookie",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_pizza",
+            "label_en": "pizza",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "pizza",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_carrot",
+            "label_en": "carrot",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "carrot",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_block",
+            "label_en": "block",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "block",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_cookie",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_8a7ef5510cb5",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Cookie!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_06_02_003",
+      "pool_id": "pool_eng_06_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "block",
+          "we stack five fun blocks."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "We stack five fun blocks.",
+        "target_phonics": "block",
+        "target_item_id": "block",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_b64f9d96e93c",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "We stack five fun blocks.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "疊起積木",
+        "options": [
+          {
+            "option_id": "opt_block",
+            "label_en": "block",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "block",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_cookie",
+            "label_en": "cookie",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cookie",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_pizza",
+            "label_en": "pizza",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "pizza",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_star",
+            "label_en": "star",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "star",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_block",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_81455f72c97c",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Block!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_06_02_004",
+      "pool_id": "pool_eng_06_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "carrot",
+          "eco cat packs four carrots."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Eco Cat packs four carrots.",
+        "target_phonics": "carrot",
+        "target_item_id": "carrot",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_d4e3b4daa145",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Eco Cat packs four carrots.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "裝好胡蘿蔔",
+        "options": [
+          {
+            "option_id": "opt_block",
+            "label_en": "block",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "block",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_coin",
+            "label_en": "coin",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "coin",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_carrot",
+            "label_en": "carrot",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "carrot",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_star",
+            "label_en": "star",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "star",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_carrot",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_1e1983df2ffe",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Carrot!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_06_02_005",
+      "pool_id": "pool_eng_06_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "pizza",
+          "we cut one round pizza."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "We cut one round pizza.",
+        "target_phonics": "pizza",
+        "target_item_id": "pizza",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_feb8efd8093a",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "We cut one round pizza.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "切開披薩",
+        "options": [
+          {
+            "option_id": "opt_coin",
+            "label_en": "coin",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "coin",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_star",
+            "label_en": "star",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "star",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_block",
+            "label_en": "block",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "block",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_pizza",
+            "label_en": "pizza",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "pizza",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_pizza",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_5f119e3c1a92",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Pizza!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_06_02_006",
+      "pool_id": "pool_eng_06_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "coin",
+          "save a shiny gold coin."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Save a shiny gold coin.",
+        "target_phonics": "coin",
+        "target_item_id": "coin",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_5998baa7a5f0",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Save a shiny gold coin.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "存下金色硬幣",
+        "options": [
+          {
+            "option_id": "opt_pizza",
+            "label_en": "pizza",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "pizza",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_coin",
+            "label_en": "coin",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "coin",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_cookie",
+            "label_en": "cookie",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cookie",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_block",
+            "label_en": "block",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "block",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_coin",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_ba6fa52709b7",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Coin!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

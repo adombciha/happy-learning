@@ -1,0 +1,531 @@
+{
+  "template_id": "eng_08_02",
+  "pool_id": "pool_eng_08_02",
+  "concept_id": "eng_c08_sentence_scene",
+  "interaction_type": "english_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_eng_08_02_001",
+      "pool_id": "pool_eng_08_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "milk",
+          "drink a cup of warm milk."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Drink a cup of warm milk.",
+        "target_phonics": "milk",
+        "target_item_id": "milk",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_23c50e21f96b",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Drink a cup of warm milk.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "喝一杯溫牛奶",
+        "options": [
+          {
+            "option_id": "opt_cake",
+            "label_en": "cake",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cake",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_milk",
+            "label_en": "milk",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "milk",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_egg",
+            "label_en": "egg",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "egg",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_soup",
+            "label_en": "soup",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "soup",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_milk",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_01d27557fdf4",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Milk!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_08_02_002",
+      "pool_id": "pool_eng_08_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "bread",
+          "eat soft bread for breakfast."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Eat soft bread for breakfast.",
+        "target_phonics": "bread",
+        "target_item_id": "bread",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_e130dfd22ace",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Eat soft bread for breakfast.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "早餐吃軟麵包",
+        "options": [
+          {
+            "option_id": "opt_cake",
+            "label_en": "cake",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cake",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_soup",
+            "label_en": "soup",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "soup",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_cupcake",
+            "label_en": "cupcake",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cupcake",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_bread",
+            "label_en": "bread",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bread",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_bread",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_532935477256",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Bread!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_08_02_003",
+      "pool_id": "pool_eng_08_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "egg",
+          "patrol cat cooks one egg."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Patrol Cat cooks one egg.",
+        "target_phonics": "egg",
+        "target_item_id": "egg",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_4676d2ae8bc6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Patrol Cat cooks one egg.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "煮一顆雞蛋",
+        "options": [
+          {
+            "option_id": "opt_egg",
+            "label_en": "egg",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "egg",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_bread",
+            "label_en": "bread",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bread",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_soup",
+            "label_en": "soup",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "soup",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_milk",
+            "label_en": "milk",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "milk",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_egg",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_cbf094e49549",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Egg!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_08_02_004",
+      "pool_id": "pool_eng_08_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "soup",
+          "hot soup feels very nice."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Hot soup feels very nice.",
+        "target_phonics": "soup",
+        "target_item_id": "soup",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_8f2ab175c91a",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Hot soup feels very nice.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "熱湯真溫暖",
+        "options": [
+          {
+            "option_id": "opt_egg",
+            "label_en": "egg",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "egg",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_soup",
+            "label_en": "soup",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "soup",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_milk",
+            "label_en": "milk",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "milk",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_cake",
+            "label_en": "cake",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cake",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_soup",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_41f2c4582bb2",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Soup!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_08_02_005",
+      "pool_id": "pool_eng_08_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "cake",
+          "share a yummy birthday cake."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Share a yummy birthday cake.",
+        "target_phonics": "cake",
+        "target_item_id": "cake",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_b033e0f2506d",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Share a yummy birthday cake.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "分享生日蛋糕",
+        "options": [
+          {
+            "option_id": "opt_cupcake",
+            "label_en": "cupcake",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cupcake",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_milk",
+            "label_en": "milk",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "milk",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_soup",
+            "label_en": "soup",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "soup",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_cake",
+            "label_en": "cake",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cake",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_cake",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_345e3f2d351a",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Cake!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_08_02_006",
+      "pool_id": "pool_eng_08_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "cupcake",
+          "fire cat makes a sweet cupcake."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Fire Cat makes a sweet cupcake.",
+        "target_phonics": "cupcake",
+        "target_item_id": "cupcake",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_25b1c92178a1",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Fire Cat makes a sweet cupcake.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "做杯子蛋糕",
+        "options": [
+          {
+            "option_id": "opt_egg",
+            "label_en": "egg",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "egg",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_cupcake",
+            "label_en": "cupcake",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cupcake",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_cake",
+            "label_en": "cake",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cake",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_milk",
+            "label_en": "milk",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "milk",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_cupcake",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_e064dfec7881",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Cupcake!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

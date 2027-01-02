@@ -1,0 +1,531 @@
+{
+  "template_id": "eng_05_02",
+  "pool_id": "pool_eng_05_02",
+  "concept_id": "eng_c05_sentence_scene",
+  "interaction_type": "english_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_eng_05_02_001",
+      "pool_id": "pool_eng_05_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "apple",
+          "see the bright red apple."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "See the bright red apple.",
+        "target_phonics": "red apple",
+        "target_item_id": "apple",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_aafc3c6cda22",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "See the bright red apple.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "亮紅色的蘋果",
+        "options": [
+          {
+            "option_id": "opt_leaf",
+            "label_en": "green leaf",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "leaf",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_banana",
+            "label_en": "yellow banana",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "banana",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_apple",
+            "label_en": "red apple",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "apple",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_ribbon",
+            "label_en": "pink ribbon",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "ribbon",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_apple",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_38fcf594331a",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Red apple!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_05_02_002",
+      "pool_id": "pool_eng_05_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "banana",
+          "tap the sweet yellow banana."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Tap the sweet yellow banana.",
+        "target_phonics": "yellow banana",
+        "target_item_id": "banana",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_b3c3642a7acb",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Tap the sweet yellow banana.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "黃黃香香的香蕉",
+        "options": [
+          {
+            "option_id": "opt_waterdrop",
+            "label_en": "blue drop",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "waterdrop",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_ribbon",
+            "label_en": "pink ribbon",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "ribbon",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_banana",
+            "label_en": "yellow banana",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "banana",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_leaf",
+            "label_en": "green leaf",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "leaf",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_banana",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_35b22c801f76",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Yellow banana!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_05_02_003",
+      "pool_id": "pool_eng_05_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "leaf",
+          "eco cat finds a green leaf."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Eco Cat finds a green leaf.",
+        "target_phonics": "green leaf",
+        "target_item_id": "leaf",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_4758e5c014f6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Eco Cat finds a green leaf.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "綠色的葉子",
+        "options": [
+          {
+            "option_id": "opt_apple",
+            "label_en": "red apple",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "apple",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_leaf",
+            "label_en": "green leaf",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "leaf",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_orange",
+            "label_en": "orange",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "orange",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_ribbon",
+            "label_en": "pink ribbon",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "ribbon",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_leaf",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_53432569ccef",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Green leaf!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_05_02_004",
+      "pool_id": "pool_eng_05_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "waterdrop",
+          "a clean blue water drop."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "A clean blue water drop.",
+        "target_phonics": "blue drop",
+        "target_item_id": "waterdrop",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_8e5ae87adba7",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "A clean blue water drop.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "藍色乾淨水滴",
+        "options": [
+          {
+            "option_id": "opt_banana",
+            "label_en": "yellow banana",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "banana",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_ribbon",
+            "label_en": "pink ribbon",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "ribbon",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_waterdrop",
+            "label_en": "blue drop",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "waterdrop",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_orange",
+            "label_en": "orange",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "orange",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_waterdrop",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_9ab19d43ace3",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Blue drop!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_05_02_005",
+      "pool_id": "pool_eng_05_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "orange",
+          "patrol cat has an orange."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Patrol Cat has an orange.",
+        "target_phonics": "orange",
+        "target_item_id": "orange",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_283d957bade8",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Patrol Cat has an orange.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "橘色的橘子",
+        "options": [
+          {
+            "option_id": "opt_banana",
+            "label_en": "yellow banana",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "banana",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_ribbon",
+            "label_en": "pink ribbon",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "ribbon",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_apple",
+            "label_en": "red apple",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "apple",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_orange",
+            "label_en": "orange",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "orange",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_orange",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_7ad7497304fd",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Orange!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_05_02_006",
+      "pool_id": "pool_eng_05_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "ribbon",
+          "sky cat wears a pink ribbon."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Sky Cat wears a pink ribbon.",
+        "target_phonics": "pink ribbon",
+        "target_item_id": "ribbon",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_2bdd3507655f",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Sky Cat wears a pink ribbon.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "粉紅色的緞帶",
+        "options": [
+          {
+            "option_id": "opt_apple",
+            "label_en": "red apple",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "apple",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_waterdrop",
+            "label_en": "blue drop",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "waterdrop",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_orange",
+            "label_en": "orange",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "orange",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_ribbon",
+            "label_en": "pink ribbon",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "ribbon",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_ribbon",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_791ec831edbc",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Pink ribbon!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

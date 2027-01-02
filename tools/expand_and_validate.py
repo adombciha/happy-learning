@@ -891,14 +891,56 @@ def validate_clock_variant(variant: dict[str, Any]) -> None:
 
     en_nums = extract_numbers_from_english(en_text)
     zh_nums = extract_numbers_from_zh(zh_tw)
-    if en_nums != expected_nums:
-        raise ContentValidationError(
-            f"{variant_id}: 4-way mismatch en_text nums {en_nums} != {expected_nums}"
-        )
-    if zh_nums != expected_nums:
-        raise ContentValidationError(
-            f"{variant_id}: 4-way mismatch zh_tw nums {zh_nums} != {expected_nums}"
-        )
+    if elapsed_minutes == 0:
+        if en_nums or zh_nums:
+            raise ContentValidationError(
+                f"{variant_id}: clock read prompt must not reveal time answer "
+                f"(en_nums={en_nums}, zh_nums={zh_nums})"
+            )
+        if f"{hour}:{minute:02d}" in en_text or f"{hour}點" in zh_tw:
+            raise ContentValidationError(
+                f"{variant_id}: clock read prompt must not reveal time answer "
+                f"({hour}:{minute:02d})"
+            )
+        for p_idx, panel in enumerate(panels):
+            p_en = str(panel["cue"]["transcript"]["en"])
+            p_zh = str(panel["cue"]["transcript"]["zh_tw"]["plain"])
+            p_en_nums = extract_numbers_from_english(p_en)
+            p_zh_nums = extract_numbers_from_zh(p_zh)
+            if (
+                p_en_nums
+                or p_zh_nums
+                or f"{hour}:{minute:02d}" in p_en
+                or f"{hour}點" in p_zh
+            ):
+                raise ContentValidationError(
+                    f"{variant_id}.story_panels[{p_idx}]: clock read prompt must not reveal "
+                    f"time answer (en_nums={p_en_nums}, zh_nums={p_zh_nums})"
+                )
+    else:
+        target_en = f"{target_hour}:{target_minute:02d}"
+        target_zh = f"{target_hour}點{target_minute:02d}分"
+        if target_en in en_text or target_zh in zh_tw:
+            raise ContentValidationError(
+                f"{variant_id}: elapsed clock prompt must not reveal target time "
+                f"({target_en} / {target_zh})"
+            )
+        for p_idx, panel in enumerate(panels):
+            p_en = str(panel["cue"]["transcript"]["en"])
+            p_zh = str(panel["cue"]["transcript"]["zh_tw"]["plain"])
+            if target_en in p_en or target_zh in p_zh:
+                raise ContentValidationError(
+                    f"{variant_id}.story_panels[{p_idx}]: elapsed clock prompt must not reveal "
+                    f"target time ({target_en} / {target_zh})"
+                )
+        if en_nums != expected_nums:
+            raise ContentValidationError(
+                f"{variant_id}: 4-way mismatch en_text nums {en_nums} != {expected_nums}"
+            )
+        if zh_nums != expected_nums:
+            raise ContentValidationError(
+                f"{variant_id}: 4-way mismatch zh_tw nums {zh_nums} != {expected_nums}"
+            )
     if visual_groups != expected_nums:
         raise ContentValidationError(
             f"{variant_id}: 4-way mismatch visual_groups {visual_groups} != {expected_nums}"
@@ -1486,6 +1528,22 @@ def validate_world_asset_references(
                         raise ContentValidationError(
                             f"{pool_id}.{vid} rule_grid symbol_set missing SVG {sym_str!r}"
                         )
+            elif pool["interaction_type"] == "english_quest_v1":
+                payload = variant.get("payload", {})
+                target_item_id = payload.get("target_item_id")
+                if target_item_id:
+                    tid_str = str(target_item_id)
+                    if not (items_dir / f"{tid_str}.svg").is_file():
+                        raise ContentValidationError(
+                            f"{pool_id}.{vid} english_quest target_item_id missing SVG "
+                            f"{tid_str!r}"
+                        )
+                for opt in payload.get("options", []):
+                    icon_id = opt.get("icon_item_id")
+                    if icon_id and not (items_dir / f"{icon_id}.svg").is_file():
+                        raise ContentValidationError(
+                            f"{pool_id}.{vid} english_quest option missing item SVG {icon_id!r}"
+                        )
 
 
 def _lint_logic_cues(payload: dict[str, Any], ctx: str) -> None:
@@ -1745,6 +1803,137 @@ def validate_chapters_and_frozen_s1_s50(curriculum: dict[str, Any]) -> None:
                     f"Logic slot {sl['slot_id']} must have boss_damage_weight=0"
                 )
 
+    english_stages = [s for s in stages if s.get("stage_track") == "english_quest"]
+    max_eng_order = 200 + max(10, len(chapters))
+    seen_eng_orders: set[int] = set()
+    for stg in english_stages:
+        if stg.get("boss_id") is not None:
+            raise ContentValidationError(
+                f"English stage {stg['stage_id']} must have boss_id=null"
+            )
+        eng_order = int(stg["order"])
+        if not (201 <= eng_order <= max_eng_order):
+            raise ContentValidationError(
+                f"English stage {stg['stage_id']} order {eng_order} outside 201..{max_eng_order}"
+            )
+        if eng_order in seen_eng_orders:
+            raise ContentValidationError(
+                f"Duplicate english stage order {eng_order} on {stg['stage_id']}"
+            )
+        seen_eng_orders.add(eng_order)
+        for sl in stg["slots"]:
+            if int(sl.get("boss_damage_weight", 0)) != 0:
+                raise ContentValidationError(
+                    f"English slot {sl['slot_id']} must have boss_damage_weight=0"
+                )
+            if sl.get("subject_id") != "english":
+                raise ContentValidationError(
+                    f"English slot {sl['slot_id']} must have subject_id='english'"
+                )
+            if sl.get("interaction_type") != "english_quest_v1":
+                raise ContentValidationError(
+                    f"English slot {sl['slot_id']} must have interaction_type='english_quest_v1'"
+                )
+
+
+def validate_english_quest_pool(
+    pool_id: str,
+    variants: list[dict[str, Any]],
+    *,
+    min_k: int = 6,
+) -> None:
+    """Validate english_quest_v1 pool size, uniqueness, options, callsigns, and anti-spoiler."""
+    if len(variants) < min_k:
+        raise ContentValidationError(
+            f"English pool {pool_id} has {len(variants)} variants, requires >= {min_k}"
+        )
+    seen_sigs: set[tuple[str, tuple[str, ...]]] = set()
+    for v_idx, var in enumerate(variants):
+        vid = str(var.get("variant_id", f"idx_{v_idx}"))
+        sig = var.get("canonical_signature")
+        if not isinstance(sig, (list, tuple)) or len(sig) != 2:
+            raise ContentValidationError(f"{pool_id}.{vid}: invalid canonical_signature")
+        sig_key = (str(sig[0]), tuple(str(x) for x in sig[1]))
+        if sig_key in seen_sigs:
+            raise ContentValidationError(f"Duplicate canonical_signature {sig_key} in {pool_id}")
+        seen_sigs.add(sig_key)
+
+        payload = var.get("payload", {})
+        mode = str(payload.get("mode", ""))
+        if mode not in {"listen_picture", "phonics_letter", "sentence_scene"}:
+            raise ContentValidationError(f"{pool_id}.{vid}: invalid english mode {mode!r}")
+
+        target_en = str(payload.get("target_en", "")).strip()
+        if not target_en:
+            raise ContentValidationError(f"{pool_id}.{vid}: target_en is required")
+        lint_role_callsign(target_en, context=f"{pool_id}.{vid}.target_en")
+
+        prompt_cue = payload.get("prompt_cue", {})
+        prompt_en = str(prompt_cue.get("transcript", {}).get("en", "")).strip()
+        closure_cue = payload.get("closure_cue", {})
+        closure_en = str(closure_cue.get("transcript", {}).get("en", "")).strip()
+        lint_role_callsign(prompt_en, context=f"{pool_id}.{vid}.prompt_cue")
+        lint_role_callsign(closure_en, context=f"{pool_id}.{vid}.closure_cue")
+
+        options = payload.get("options", [])
+        if not (3 <= len(options) <= 4):
+            raise ContentValidationError(
+                f"{pool_id}.{vid}: english options count {len(options)} must be 3 or 4"
+            )
+        opt_ids: set[str] = set()
+        icon_ids: set[str] = set()
+        correct_opt: dict[str, Any] | None = None
+        correct_id = str(payload.get("correct_option_id", ""))
+        for o_idx, opt in enumerate(options):
+            oid = str(opt.get("option_id", ""))
+            if not oid or oid in opt_ids:
+                raise ContentValidationError(
+                    f"{pool_id}.{vid}.options[{o_idx}]: duplicate or empty option_id {oid!r}"
+                )
+            opt_ids.add(oid)
+            lint_role_callsign(
+                str(opt.get("label_en", "")),
+                context=f"{pool_id}.{vid}.options[{o_idx}]",
+            )
+            if oid == correct_id:
+                correct_opt = opt
+            if mode in {"listen_picture", "sentence_scene"}:
+                icon_id = str(opt.get("icon_item_id") or "").strip()
+                if not icon_id or icon_id in icon_ids:
+                    raise ContentValidationError(
+                        f"{pool_id}.{vid}.options[{o_idx}]: unique icon_item_id required"
+                    )
+                icon_ids.add(icon_id)
+
+        if correct_opt is None:
+            raise ContentValidationError(
+                f"{pool_id}.{vid}: correct_option_id {correct_id!r} missing from options"
+            )
+
+        if mode == "phonics_letter":
+            if not str(payload.get("target_item_id") or "").strip():
+                raise ContentValidationError(
+                    f"{pool_id}.{vid}: phonics_letter requires target_item_id"
+                )
+            badge = str(correct_opt.get("letter_badge") or "").strip().upper()
+            if len(badge) != 1 or not badge.isalpha():
+                raise ContentValidationError(
+                    f"{pool_id}.{vid}: phonics correct option needs single-letter badge"
+                )
+            if not target_en[0].upper() == badge:
+                raise ContentValidationError(
+                    f"{pool_id}.{vid}: target_en {target_en!r} does not start with {badge!r}"
+                )
+            low_prompt = prompt_en.lower()
+            bl = badge.lower()
+            if (
+                re.search(rf"\b{re.escape(bl)}\s+is\s+for\b", low_prompt)
+                or re.search(rf"\bletter\s+{re.escape(bl)}\b", low_prompt)
+            ):
+                raise ContentValidationError(
+                    f"{pool_id}.{vid}: phonics prompt must not reveal answer letter {badge!r}"
+                )
+
 
 def _validate_with_pydantic(
     curriculum: dict[str, Any],
@@ -1758,6 +1947,7 @@ def _validate_with_pydantic(
             ClockVariant,
             CurriculumGraph,
             EcoVariant,
+            EnglishVariant,
             FractionVariant,
             MathPathPayload,
             MathVariant,
@@ -1794,6 +1984,8 @@ def _validate_with_pydantic(
                 RuleGridPayload.model_validate(variant["payload"])
             elif pool["interaction_type"] == "math_path_v1":
                 MathPathPayload.model_validate(variant["payload"])
+            elif pool["interaction_type"] == "english_quest_v1":
+                EnglishVariant.model_validate(variant)
     for beat in dispatch_data.values():
         MissionDispatchBeat.model_validate(beat)
     if rule_catalog:
@@ -2000,6 +2192,21 @@ def expand_and_validate_all(
             )
             min_k = max(4, min_k)
             validate_math_path_pool(pool_id, variants, min_k=min_k)
+            pools[pool_id] = {
+                "pool_id": pool_id,
+                "interaction_type": interaction_type,
+                "concept_id": concept_id,
+                "variants": variants,
+            }
+        elif interaction_type == "english_quest_v1":
+            variants = tpl["variants"]
+            min_k = (
+                int(concept_contract["min_pool_k"])
+                if concept_contract
+                else int(tpl.get("min_pool_k", 6))
+            )
+            min_k = max(6, min_k)
+            validate_english_quest_pool(pool_id, variants, min_k=min_k)
             pools[pool_id] = {
                 "pool_id": pool_id,
                 "interaction_type": interaction_type,

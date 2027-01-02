@@ -23,8 +23,8 @@
             "transcript": {
               "en": "Patrol Cat gets pocket coins.",
               "zh_tw": {
-                "plain": "拿到這天存下來的錢。",
-                "ivs": "拿到這天存下來的錢。"
+                "plain": "拿到自己存下的錢。",
+                "ivs": "拿到自己存下的錢。"
               }
             },
             "zh_display_mode": "ivs_required"
@@ -44,8 +44,8 @@
             "transcript": {
               "en": "Sees a toy and a notebook.",
               "zh_tw": {
-                "plain": "看見積木還有筆記本。",
-                "ivs": "看見積木還有筆記本。"
+                "plain": "看見積木和筆記本。",
+                "ivs": "看見積木和筆記本。"
               }
             },
             "zh_display_mode": "ivs_required"
@@ -65,8 +65,8 @@
             "transcript": {
               "en": "What is the wise habit?",
               "zh_tw": {
-                "plain": "先怎麼安排才聰明呢？",
-                "ivs": "先怎麼安排才聰明呢？"
+                "plain": "怎麼規劃才聰明呢？",
+                "ivs": "怎麼規劃才聰明呢？"
               }
             },
             "zh_display_mode": "ivs_required"
@@ -89,8 +89,8 @@
               "transcript": {
                 "en": "Patrol Cat gets pocket coins.",
                 "zh_tw": {
-                  "plain": "拿到這天存下來的錢。",
-                  "ivs": "拿到這天存下來的錢。"
+                  "plain": "拿到自己存下的錢。",
+                  "ivs": "拿到自己存下的錢。"
                 }
               },
               "zh_display_mode": "ivs_required"
@@ -110,8 +110,8 @@
               "transcript": {
                 "en": "Sees a toy and a notebook.",
                 "zh_tw": {
-                  "plain": "看見積木還有筆記本。",
-                  "ivs": "看見積木還有筆記本。"
+                  "plain": "看見積木和筆記本。",
+                  "ivs": "看見積木和筆記本。"
                 }
               },
               "zh_display_mode": "ivs_required"
@@ -131,8 +131,8 @@
               "transcript": {
                 "en": "What is the wise habit?",
                 "zh_tw": {
-                  "plain": "先怎麼安排才聰明呢？",
-                  "ivs": "先怎麼安排才聰明呢？"
+                  "plain": "怎麼規劃才聰明呢？",
+                  "ivs": "怎麼規劃才聰明呢？"
                 }
               },
               "zh_display_mode": "ivs_required"
@@ -149,8 +149,8 @@
           "transcript": {
             "en": "Pick the wise budget habit.",
             "zh_tw": {
-              "plain": "選哪個用錢真規律呢？",
-              "ivs": "選哪個用錢真規律呢？"
+              "plain": "選哪個用錢好習慣？",
+              "ivs": "選哪個用錢好習慣？"
             }
           },
           "zh_display_mode": "ivs_required"
@@ -159,15 +159,15 @@
           {
             "option_id": "opt_need_save",
             "label_en": "Buy needed items and save",
-            "label_zh": "先買要要的再存起來",
-            "label_ivs": "先買要要的再存起來",
+            "label_zh": "先買需要的再存錢",
+            "label_ivs": "先買需要的再存錢",
             "icon_item_id": "notebook"
           },
           {
             "option_id": "opt_spend_all",
             "label_en": "Spend all coins right away",
-            "label_zh": "一次全部花光不存錢",
-            "label_ivs": "一次全部花光不存錢",
+            "label_zh": "一次花光完全不存",
+            "label_ivs": "一次花光完全不存",
             "icon_item_id": "coin"
           }
         ],
@@ -182,8 +182,8 @@
           "transcript": {
             "en": "Saving helps future plans!",
             "zh_tw": {
-              "plain": "懂得存錢真是真規律！",
-              "ivs": "懂得存錢真是真規律！"
+              "plain": "懂得存錢習慣真棒！",
+              "ivs": "懂得存錢習慣真棒！"
             }
           },
           "zh_display_mode": "ivs_required"

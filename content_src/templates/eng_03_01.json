@@ -1,0 +1,525 @@
+{
+  "template_id": "eng_03_01",
+  "pool_id": "pool_eng_03_01",
+  "concept_id": "eng_c03_listen_picture",
+  "interaction_type": "english_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_eng_03_01_001",
+      "pool_id": "pool_eng_03_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "helmet"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "helmet",
+        "target_phonics": "h-e-l-m-e-t",
+        "target_item_id": "helmet",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_0a272c86b117",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the helmet!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "頭盔",
+        "options": [
+          {
+            "option_id": "opt_clock",
+            "label_en": "clock",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "clock",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_ticket",
+            "label_en": "ticket",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "ticket",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_helmet",
+            "label_en": "helmet",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "helmet",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_coin",
+            "label_en": "coin",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "coin",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_helmet",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_cab11c777f4e",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Helmet!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_03_01_002",
+      "pool_id": "pool_eng_03_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "bell"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "bell",
+        "target_phonics": "b-e-l-l",
+        "target_item_id": "bell",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_c689fa495f42",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the bell!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "鈴鐺",
+        "options": [
+          {
+            "option_id": "opt_cone",
+            "label_en": "cone",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cone",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_bell",
+            "label_en": "bell",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bell",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_helmet",
+            "label_en": "helmet",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "helmet",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_clock",
+            "label_en": "clock",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "clock",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_bell",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_8acbf1b6e4ea",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Bell!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_03_01_003",
+      "pool_id": "pool_eng_03_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "cone"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "cone",
+        "target_phonics": "c-o-n-e",
+        "target_item_id": "cone",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_d30c622fec56",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the cone!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "三角錐",
+        "options": [
+          {
+            "option_id": "opt_clock",
+            "label_en": "clock",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "clock",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_cone",
+            "label_en": "cone",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cone",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_coin",
+            "label_en": "coin",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "coin",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_bell",
+            "label_en": "bell",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bell",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_cone",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_ca228d0107e7",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Cone!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_03_01_004",
+      "pool_id": "pool_eng_03_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "clock"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "clock",
+        "target_phonics": "c-l-o-c-k",
+        "target_item_id": "clock",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_3427cc46e9d3",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the clock!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "時鐘",
+        "options": [
+          {
+            "option_id": "opt_coin",
+            "label_en": "coin",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "coin",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_cone",
+            "label_en": "cone",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cone",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_ticket",
+            "label_en": "ticket",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "ticket",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_clock",
+            "label_en": "clock",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "clock",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_clock",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_e96d3ff6b8d3",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Clock!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_03_01_005",
+      "pool_id": "pool_eng_03_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "coin"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "coin",
+        "target_phonics": "c-o-i-n",
+        "target_item_id": "coin",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_76c15976187f",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the coin!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "硬幣",
+        "options": [
+          {
+            "option_id": "opt_helmet",
+            "label_en": "helmet",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "helmet",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_clock",
+            "label_en": "clock",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "clock",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_cone",
+            "label_en": "cone",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cone",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_coin",
+            "label_en": "coin",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "coin",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_coin",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_989e31c5f084",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Coin!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_03_01_006",
+      "pool_id": "pool_eng_03_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "ticket"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "ticket",
+        "target_phonics": "t-i-c-k-e-t",
+        "target_item_id": "ticket",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_28e373b900ef",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the ticket!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "車票",
+        "options": [
+          {
+            "option_id": "opt_ticket",
+            "label_en": "ticket",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "ticket",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_cone",
+            "label_en": "cone",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cone",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_helmet",
+            "label_en": "helmet",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "helmet",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_bell",
+            "label_en": "bell",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bell",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_ticket",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_c12c5dab190b",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Ticket!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

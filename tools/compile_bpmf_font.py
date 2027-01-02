@@ -313,6 +313,30 @@ def collect_and_validate_pack_texts(
                                 f"{pool_id}.{vid}.rule_check_templates[{rc_idx}].options[{o_idx}]",
                                 enforce_len=True,
                             )
+            elif pool["interaction_type"] == "english_quest_v1":
+                payload = variant["payload"]
+                p_cue = payload["prompt_cue"]
+                _check(
+                    str(p_cue["transcript"]["zh_tw"]["ivs"]),
+                    f"{pool_id}.{vid}.prompt_cue",
+                    enforce_len=True,
+                    mode=str(p_cue.get("zh_display_mode", "ivs_required")),
+                )
+                c_cue = payload["closure_cue"]
+                _check(
+                    str(c_cue["transcript"]["zh_tw"]["ivs"]),
+                    f"{pool_id}.{vid}.closure_cue",
+                    enforce_len=True,
+                    mode=str(c_cue.get("zh_display_mode", "ivs_required")),
+                )
+                for o_idx, opt in enumerate(payload.get("options", [])):
+                    opt_ivs = opt.get("label_ivs")
+                    if opt_ivs:
+                        _check(
+                            str(opt_ivs),
+                            f"{pool_id}.{vid}.options[{o_idx}]",
+                            enforce_len=True,
+                        )
 
     # 2b. Rule feedback catalog
     rule_catalog = expanded.get("rule_feedback_catalog", {})

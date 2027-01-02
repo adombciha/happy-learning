@@ -53,12 +53,21 @@ InteractionType = Literal[
     "tower_hanoi_v1",
     "rule_grid_v1",
     "math_path_v1",
+    "english_quest_v1",
 ]
 STATEFUL_PUZZLE_INTERACTION_TYPES = frozenset(
     {"tower_hanoi_v1", "rule_grid_v1", "math_path_v1"}
 )
-SlotKind = Literal["drill", "boss_armor", "story_beat", "diagnostic_recharge", "logic_challenge"]
-StageTrack = Literal["core", "logic_challenge"]
+SlotKind = Literal[
+    "drill",
+    "boss_armor",
+    "story_beat",
+    "diagnostic_recharge",
+    "logic_challenge",
+    "english_quest",
+]
+StageTrack = Literal["core", "logic_challenge", "english_quest"]
+EnglishMode = Literal["listen_picture", "phonics_letter", "sentence_scene"]
 PuzzleStepStatus = Literal[
     "applied",
     "illegal_reverted",
@@ -261,6 +270,36 @@ class EcoVariant(BaseModel):
     active: bool = True
     story_panels: list[StoryPanel] = Field(default_factory=list)
     payload: EcoComicPayload
+
+
+class EnglishOption(BaseModel):
+    option_id: str
+    label_en: str
+    label_zh: str = ""
+    label_ivs: str = ""
+    icon_item_id: str | None = None
+    letter_badge: str | None = None
+
+
+class EnglishQuestPayload(BaseModel):
+    mode: EnglishMode
+    target_en: str
+    target_phonics: str | None = None
+    target_item_id: str | None = None
+    prompt_cue: LocalizedRichCue
+    hint_zh: str = ""
+    options: list[EnglishOption]
+    correct_option_id: str
+    closure_cue: LocalizedRichCue
+
+
+class EnglishVariant(BaseModel):
+    variant_id: str
+    pool_id: str
+    active: bool = True
+    canonical_signature: tuple[str, list[str]]
+    story_panels: list[StoryPanel] = Field(default_factory=list)
+    payload: EnglishQuestPayload
 
 
 class RuleFeedbackCue(BaseModel):
@@ -550,6 +589,7 @@ class ClosureSpec(BaseModel):
         "coin_demo",
         "ruler_demo",
         "fraction_demo",
+        "english_demo",
     ]
     highlight_groups: list[int]
     duration_ms: int = Field(2000, ge=0)
@@ -712,11 +752,31 @@ class TwinDiagnostics(BaseModel):
     quota: dict[str, Any]
     chapter_progress: list[ChapterDiagnostics] = Field(default_factory=list)
     reasoning_diagnostics: ReasoningDiagnostics = Field(default_factory=ReasoningDiagnostics)
+    partner_id: str = "patrol_blue"
+    avatar_style: AvatarStyle = "default_partner"
+    avatar_url: str | None = None
+    avatar_anchor: AvatarAnchor | None = None
 
 
 class ParentOverviewResponse(BaseModel):
     twins: list[TwinDiagnostics]
     system_health: dict[str, Any]
+    available_partners: dict[str, Any] = Field(default_factory=dict)
+
+
+class PartnerUpdateRequest(BaseModel):
+    partner_id: str = Field(..., min_length=1, max_length=64)
+
+
+class PartnerUpdateResponse(BaseModel):
+    profile_id: str
+    partner_id: str
+    theme_color: str
+
+
+class AvatarAutoAnchorResponse(BaseModel):
+    detected: bool
+    anchor: AvatarAnchor
 
 
 class EnrollResponse(BaseModel):

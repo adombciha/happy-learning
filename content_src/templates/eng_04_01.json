@@ -1,0 +1,525 @@
+{
+  "template_id": "eng_04_01",
+  "pool_id": "pool_eng_04_01",
+  "concept_id": "eng_c04_listen_picture",
+  "interaction_type": "english_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_eng_04_01_001",
+      "pool_id": "pool_eng_04_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "apple"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "apple",
+        "target_phonics": "a-p-p-l-e",
+        "target_item_id": "apple",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_68085392d02e",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the apple!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "蘋果",
+        "options": [
+          {
+            "option_id": "opt_orange",
+            "label_en": "orange",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "orange",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_cake",
+            "label_en": "cake",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cake",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_apple",
+            "label_en": "apple",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "apple",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_cookie",
+            "label_en": "cookie",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cookie",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_apple",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_16a923d03a94",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Apple!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_04_01_002",
+      "pool_id": "pool_eng_04_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "orange"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "orange",
+        "target_phonics": "o-r-a-n-g-e",
+        "target_item_id": "orange",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_b5d631d85da6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the orange!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "橘子",
+        "options": [
+          {
+            "option_id": "opt_cake",
+            "label_en": "cake",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cake",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_banana",
+            "label_en": "banana",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "banana",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_berry",
+            "label_en": "berry",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "berry",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_orange",
+            "label_en": "orange",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "orange",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_orange",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_95e7cd2d289f",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Orange!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_04_01_003",
+      "pool_id": "pool_eng_04_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "banana"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "banana",
+        "target_phonics": "b-a-n-a-n-a",
+        "target_item_id": "banana",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_5c65c045b502",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the banana!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "香蕉",
+        "options": [
+          {
+            "option_id": "opt_cookie",
+            "label_en": "cookie",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cookie",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_banana",
+            "label_en": "banana",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "banana",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_apple",
+            "label_en": "apple",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "apple",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_orange",
+            "label_en": "orange",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "orange",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_banana",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_e53be20efeab",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Banana!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_04_01_004",
+      "pool_id": "pool_eng_04_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "berry"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "berry",
+        "target_phonics": "b-e-r-r-y",
+        "target_item_id": "berry",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_63d55e114c2a",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the berry!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "莓果",
+        "options": [
+          {
+            "option_id": "opt_banana",
+            "label_en": "banana",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "banana",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_cake",
+            "label_en": "cake",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cake",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_berry",
+            "label_en": "berry",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "berry",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_apple",
+            "label_en": "apple",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "apple",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_berry",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_8dc515fdbbec",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Berry!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_04_01_005",
+      "pool_id": "pool_eng_04_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "cake"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "cake",
+        "target_phonics": "c-a-k-e",
+        "target_item_id": "cake",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_9bc2b0560a68",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the cake!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "蛋糕",
+        "options": [
+          {
+            "option_id": "opt_cookie",
+            "label_en": "cookie",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cookie",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_apple",
+            "label_en": "apple",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "apple",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_berry",
+            "label_en": "berry",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "berry",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_cake",
+            "label_en": "cake",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cake",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_cake",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_a2ece5be3e92",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Cake!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_04_01_006",
+      "pool_id": "pool_eng_04_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "cookie"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "cookie",
+        "target_phonics": "c-o-o-k-i-e",
+        "target_item_id": "cookie",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_b0211716b628",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the cookie!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "餅乾",
+        "options": [
+          {
+            "option_id": "opt_berry",
+            "label_en": "berry",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "berry",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_banana",
+            "label_en": "banana",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "banana",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_cookie",
+            "label_en": "cookie",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "cookie",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_apple",
+            "label_en": "apple",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "apple",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_cookie",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_c44d5c494b42",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Cookie!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

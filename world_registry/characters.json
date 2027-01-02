@@ -46,5 +46,13 @@
     "zh_ivs": "芽芽",
     "theme_color": "#22C55E",
     "asset_path": "characters/eco_green.svg"
+  },
+  "red_panda": {
+    "character_id": "red_panda",
+    "role_callsign": "Red Panda",
+    "display_name": "小貓熊",
+    "zh_ivs": "小貓熊",
+    "theme_color": "#D95D39",
+    "asset_path": "characters/red_panda.svg"
   }
 }

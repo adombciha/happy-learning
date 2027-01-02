@@ -23,8 +23,8 @@
             "transcript": {
               "en": "Builder Cat borrows a ruler.",
               "zh_tw": {
-                "plain": "隊友跟同學借一把尺。",
-                "ivs": "隊友跟同學借一把尺。"
+                "plain": "隊友向同學借把尺。",
+                "ivs": "隊友向同學借把尺。"
               }
             },
             "zh_display_mode": "ivs_required"
@@ -44,8 +44,8 @@
             "transcript": {
               "en": "The project is now finished.",
               "zh_tw": {
-                "plain": "作品全部都快做完啦。",
-                "ivs": "作品全部都快做完啦。"
+                "plain": "作品全部都完成啦。",
+                "ivs": "作品全部都完成啦。"
               }
             },
             "zh_display_mode": "ivs_required"
@@ -65,8 +65,8 @@
             "transcript": {
               "en": "What should we do next?",
               "zh_tw": {
-                "plain": "這時候應該怎麼做呢？",
-                "ivs": "這時候應該怎麼做呢？"
+                "plain": "這時候該怎麼做呢？",
+                "ivs": "這時候該怎麼做呢？"
               }
             },
             "zh_display_mode": "ivs_required"
@@ -89,8 +89,8 @@
               "transcript": {
                 "en": "Builder Cat borrows a ruler.",
                 "zh_tw": {
-                  "plain": "隊友跟同學借一把尺。",
-                  "ivs": "隊友跟同學借一把尺。"
+                  "plain": "隊友向同學借把尺。",
+                  "ivs": "隊友向同學借把尺。"
                 }
               },
               "zh_display_mode": "ivs_required"
@@ -110,8 +110,8 @@
               "transcript": {
                 "en": "The project is now finished.",
                 "zh_tw": {
-                  "plain": "作品全部都快做完啦。",
-                  "ivs": "作品全部都快做完啦。"
+                  "plain": "作品全部都完成啦。",
+                  "ivs": "作品全部都完成啦。"
                 }
               },
               "zh_display_mode": "ivs_required"
@@ -131,8 +131,8 @@
               "transcript": {
                 "en": "What should we do next?",
                 "zh_tw": {
-                  "plain": "這時候應該怎麼做呢？",
-                  "ivs": "這時候應該怎麼做呢？"
+                  "plain": "這時候該怎麼做呢？",
+                  "ivs": "這時候該怎麼做呢？"
                 }
               },
               "zh_display_mode": "ivs_required"
@@ -149,8 +149,8 @@
           "transcript": {
             "en": "Choose the responsible action.",
             "zh_tw": {
-              "plain": "選哪個是友善真行動？",
-              "ivs": "選哪個是友善真行動？"
+              "plain": "選哪個才是守信用？",
+              "ivs": "選哪個才是守信用？"
             }
           },
           "zh_display_mode": "ivs_required"
@@ -159,15 +159,15 @@
           {
             "option_id": "opt_return_thanks",
             "label_en": "Return it and say thanks",
-            "label_zh": "主動送回並道聲好棒",
-            "label_ivs": "主動送回並道聲好棒",
+            "label_zh": "主動歸還並說謝謝",
+            "label_ivs": "主動歸還󠇡並說謝謝",
             "icon_item_id": "ruler"
           },
           {
             "option_id": "opt_keep_secret",
             "label_en": "Hide it inside my bag",
-            "label_zh": "偷偷收進自己的袋子",
-            "label_ivs": "偷偷收進自己的袋子",
+            "label_zh": "偷偷收進自己袋子",
+            "label_ivs": "偷偷收進自己袋子",
             "icon_item_id": "block"
           }
         ],
@@ -182,8 +182,8 @@
           "transcript": {
             "en": "Returning tools builds trust!",
             "zh_tw": {
-              "plain": "借東西送回真懂誠實！",
-              "ivs": "借東西送回真懂誠實！"
+              "plain": "借物歸還誠實最棒！",
+              "ivs": "借物歸還󠇡誠實最棒！"
             }
           },
           "zh_display_mode": "ivs_required"

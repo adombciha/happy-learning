@@ -1,0 +1,531 @@
+{
+  "template_id": "eng_17_01",
+  "pool_id": "pool_eng_17_01",
+  "concept_id": "eng_c17_sentence_scene",
+  "interaction_type": "english_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_eng_17_01_001",
+      "pool_id": "pool_eng_17_01",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "clock",
+          "wake up when the clock rings."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Wake up when the clock rings.",
+        "target_phonics": "clock",
+        "target_item_id": "clock",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_698a9ac0dc71",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Wake up when the clock rings.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "鬧鐘響就起床",
+        "options": [
+          {
+            "option_id": "opt_bag",
+            "label_en": "bag",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bag",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_clock",
+            "label_en": "clock",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "clock",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_book",
+            "label_en": "book",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "book",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_milk",
+            "label_en": "milk",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "milk",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_clock",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_f3ae3b28ec55",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Clock!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_17_01_002",
+      "pool_id": "pool_eng_17_01",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "bed",
+          "sleep early in your bed."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Sleep early in your bed.",
+        "target_phonics": "bed",
+        "target_item_id": "bed",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_fbba8bb30bac",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Sleep early in your bed.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "早早在床睡覺",
+        "options": [
+          {
+            "option_id": "opt_bus",
+            "label_en": "bus",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bus",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_book",
+            "label_en": "book",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "book",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_bed",
+            "label_en": "bed",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bed",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_clock",
+            "label_en": "clock",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "clock",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_bed",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_e5c18361706c",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Bed!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_17_01_003",
+      "pool_id": "pool_eng_17_01",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "bag",
+          "pack your school bag neatly."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Pack your school bag neatly.",
+        "target_phonics": "bag",
+        "target_item_id": "bag",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_41d80dcc4798",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pack your school bag neatly.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "把書包收整齊",
+        "options": [
+          {
+            "option_id": "opt_bag",
+            "label_en": "bag",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bag",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_bus",
+            "label_en": "bus",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bus",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_book",
+            "label_en": "book",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "book",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_milk",
+            "label_en": "milk",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "milk",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_bag",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_b53f702abfde",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Bag!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_17_01_004",
+      "pool_id": "pool_eng_17_01",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "milk",
+          "drink milk before school starts."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Drink milk before school starts.",
+        "target_phonics": "milk",
+        "target_item_id": "milk",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_f767fad72578",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Drink milk before school starts.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "上學前喝牛奶",
+        "options": [
+          {
+            "option_id": "opt_milk",
+            "label_en": "milk",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "milk",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_book",
+            "label_en": "book",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "book",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_bus",
+            "label_en": "bus",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bus",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_bed",
+            "label_en": "bed",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bed",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_milk",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_01d27557fdf4",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Milk!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_17_01_005",
+      "pool_id": "pool_eng_17_01",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "book",
+          "put the book back nicely."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Put the book back nicely.",
+        "target_phonics": "book",
+        "target_item_id": "book",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_ec39476adde2",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Put the book back nicely.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "把書本放整齊",
+        "options": [
+          {
+            "option_id": "opt_clock",
+            "label_en": "clock",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "clock",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_bag",
+            "label_en": "bag",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bag",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_bus",
+            "label_en": "bus",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bus",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_book",
+            "label_en": "book",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "book",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_book",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_005cd7a19311",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Book!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_17_01_006",
+      "pool_id": "pool_eng_17_01",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "bus",
+          "wait calmly for the bus."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Wait calmly for the bus.",
+        "target_phonics": "bus",
+        "target_item_id": "bus",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_cf26534fa5b0",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Wait calmly for the bus.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "排隊等公車",
+        "options": [
+          {
+            "option_id": "opt_bag",
+            "label_en": "bag",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bag",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_bus",
+            "label_en": "bus",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bus",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_clock",
+            "label_en": "clock",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "clock",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_book",
+            "label_en": "book",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "book",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_bus",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_37f6a0dd61fe",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Bus!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

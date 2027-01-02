@@ -17,13 +17,13 @@
       "zh_ivs": "看一看時鐘長短針。"
     },
     {
-      "en": "Read {time_en} carefully now.",
-      "zh_plain": "現在是{hour}點{minute_pad}分鐘。",
-      "zh_ivs": "現在是{hour}點{minute_pad}分鐘。"
+      "en": "Look at both hands carefully.",
+      "zh_plain": "看一看短針和長針。",
+      "zh_ivs": "看一看短針和長針。"
     }
   ],
-  "payload_en_template": "The clock shows {time_en}.",
-  "payload_zh_template": "現在是{time_zh}，快選出正確時間？",
+  "payload_en_template": "Look at the clock hands. What time is it?",
+  "payload_zh_template": "看一看時鐘長短針，現在是幾點幾分？",
   "cases": [
     {
       "hour": 1,

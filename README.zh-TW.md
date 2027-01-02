@@ -2,7 +2,7 @@
 
 **語言：** [English](README.md) | 繁體中文
 
-> **專案狀態：** **V1.4.0 已實作完成（第 1–100 關 20 章主線 ＋ 20 關平行邏輯挑戰 ＋ Phase 2 Track A/B/C 全數就緒）** —— 保留凍結 `S1–S50` 並擴充 `S51–S100` 三年級銜接課程（Ch11–Ch20，含 10 篇品德微漫畫與 `S100` 極光傳奇 6 件套），並新增 10 關 Phase 2 平行挑戰關（`order: 111..120`：交替 `math_path_v1` 2–3 層加減乘平分路線對決魔王目標與 `5×5`/`6×6` `rule_grid_v1` `zone_zoom` 桌機雙欄／平板分區放大＋縮略定位格）；新增 `002_learning_reasoning_telemetry.sql`（`PRAGMA user_version = 2`）與 `/parent/status`「規則推理診斷」面板、20 章冊數切換分頁器（`.mq-chapter-pager`，維持 `1280×800` 與 `1024×768` 零垂直捲動）、強化可續跑之 Gemini TTS 批次建置器（`--max-new`、`--delay-sec`、`--tts-api-version`），以及 `v1.4.0` 內容包（`chapters: 20`、`stages: 120`、`slots: 284`、`pools: 250`、`variants: 1,404`、`files_count: 2,647`、`audio_count: 2,109`、`ivs_verified: true`、`v1.4.0 <-> v1.3.0` 回滾演練通過）。完整設計規格請見 [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md) 與 [docs/designs/rule_based_reasoning_puzzles.md](docs/designs/rule_based_reasoning_puzzles.md)，版本異動紀錄請見 [CHANGELOG.md](CHANGELOG.md)。
+> **專案狀態：** **V1.5.0 已實作完成（第 1–100 關 20 章主線 ＋ 20 關平行邏輯挑戰 ＋ 20 關平行英文冒險）** —— 保留凍結 `S1–S50` 並擴充 `S51–S100` 三年級銜接課程（Ch11–Ch20 品德微漫畫潤飾、錯字修復與時鐘反劇透驗證）、20 關非阻斷 Model B-Branch `logic_challenge`（`order: 101..120`：河內塔、`3×3`–`6×6` 規則網格含 `zone_zoom`、`math_path_v1` 算術路徑），以及 **20 關平行 `english_quest`（`order: 201..220`：`listen_picture` 聽音辨圖、`phonics_letter` 首字母遮罩自然發音防劇透、`sentence_scene` 生活短句；首關 `stg_eng_01` 第 1 天即解鎖並收錄孩子許願的 7 種小動物：老鷹、熊貓、笑笑羊、北極熊、企鵝、台灣黑熊、馴鹿）**。最新原始課綱統計：`chapters: 20`、`stages: 140`、`slots: 324`、`pools: 290`、`variants: 1,648`，已通過 `compile_bpmf_font --strict`（`BpmfGenSenRounded-Regular`、`ivs_verified: true`）。目前啟用內容包維持 `v1.4.2`，待以真實 TTS 建置並切換至 `v1.5.0`。完整設計規格請見 [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md) 與 [docs/designs/rule_based_reasoning_puzzles.md](docs/designs/rule_based_reasoning_puzzles.md)，版本異動紀錄請見 [CHANGELOG.md](CHANGELOG.md)。
 
 這是一套由家長自建、運行於家庭區域網路的互動學習 RPG 軟體，專為台灣國小二年級、發展遲緩且專注力不足（ADHD）的異卵雙胞胎兄弟設計，並將設計與原始碼公開，希望能幫助其他面臨相似學習與教養情境的家長。
 
@@ -28,7 +28,7 @@
 - **ADHD 低干擾章節分頁與非阻斷平行分支**：關卡地圖改依 `chapters[]` 單一事實來源動態收納章節分頁（桌機採 5×2 整齊格線排列），每頁嚴格只呈現當章的 5 張主線卡片（桌機單列 5 欄對齊），並將各章 1 關非阻斷「邏輯挑戰帶（`.mq-logic-stage-band`）」配置於主線下方。
 - **純家庭區網、零雲端費用、重視兒童隱私**：伺服器跑在家長筆電上且不對外網開放，零外部訂閱費。課中 0.5 FPS 專注影格與登入掃描快照僅在記憶體即時推論後丟棄（0 原始影格落盤）；唯一選配落地影像為家長主動確認之每童至多 1 張靜態紙娃娃頭像，僅存於 `.gitignore` 排除之 `data/avatars/`（`chmod 600`）並支援一鍵同步刪除。
 
-### 學習藍圖（V1.4.0：第 1–100 關 20 章主線 ＋ 20 關平行邏輯挑戰全數實作）
+### 學習藍圖（V1.5.0：第 1–100 關 20 章主線 ＋ 20 關邏輯挑戰 ＋ 20 關英文冒險）
 
 - **第 1 章（S1–S5）—— 20 以內加減比較暖身 ＋ 環保行動**：
   - 10–20 以內加減與十格框（`ten_frame_svg.js`）、誰比誰多／少條狀圖（`bar_compare_svg.js`）、「芽芽」資源回收微漫畫（`ethics_eco_01`，S4），以及第 1 章 4 面護甲魔王戰（`boss_litter_mech`，S5）。
@@ -57,6 +57,7 @@
   - **11 件挑戰關限定紙娃娃裝備**：`badge_logic_bronze`、`goggles_logic_lens`、`hat_logic_beret`、`cape_logic_compass`、`vest_logic_grid`、`frame_logic_rover`、`badge_logic_silver`、`hat_logic_crown`、`cape_logic_aurora`、`badge_logic_grandmaster`、`frame_logic_airship`。
 - **第 11–20 章（`S51–S100`，V1.4.0 三年級銜接課程）**：保留凍結 `S1–S50` 並擴充 50 關主線（三位數連續進位加、連續退位減與比較、高階 `6–9` 乘法與未知數、兩步驟 `mul_add`/`mul_sub`、整除與餘數除法、百元錢幣與找零、公尺公分換算與長尺加減、`45–120` 分鐘跨整點時鐘、分數辨識與比較綜合、10 篇品德微漫畫，以及 `S100` 極光總決戰魔王解鎖極光傳奇 6 件套）。關卡地圖透過冊數分頁器（`.mq-chapter-pager`：`第 1–10 章`／`第 11–20 章`）維持 `1280×800` 與 `1024×768` 零垂直捲動。
 - **Phase 2 平行邏輯挑戰帶（`order: 111..120`，V1.4.0）**：於第 11–20 章各新增 1 關非阻斷挑戰關，交替 **`math_path_v1`**（2–3 層加減乘平分算式路線對決魔王目標，零 Game Over 可 Undo/Reset 重試）與 **`rule_grid_v1` `5×5`/`6×6` `focus_mode: "zone_zoom"`**（桌機雙欄＋平板兩段式分區放大與縮略定位格），並於第 20 章以雙槽 `stg_logic_master_20` 收尾。
+- **英文科平行冒險（`order: 201..220`，V1.5.0 — `english_quest_v1`）**：於第 1–20 章各新增 1 關非阻斷英文關卡（`stg_eng_01` 第 1 天即解鎖，桌機版於 `.mq-logic-stage-band.has-dual-tracks` 與邏輯挑戰雙欄並列，維持 `1280×800` 與 `1024×768` 零垂直捲動）。支援 3 種純點擊模式（`listen_picture` 聽音辨圖、`phonics_letter` 首字母遮罩自然發音防劇透、`sentence_scene` 生活短句），共 40 題庫 / 244 變體；於 `stg_eng_01` 與 `stg_eng_07` 特別收錄孩子許願的 **7 種小動物**（老鷹、熊貓、笑笑羊、北極熊、企鵝、台灣黑熊、馴鹿），並新增 51 個生活單字 SVG 圖示、21 件英文探險紙娃娃裝備（`badge_eng_01`–`frame_eng_master_20`）以及 `/parent/status` 青綠色 `英文冒險` 標籤。
 
 ---
 
@@ -86,8 +87,8 @@
 ### 題庫結構、重試換題與存檔一致性
 
 - **三層正規化 Schema 與本機世界覆寫**：拆分 `curriculum_graph`（`chapters[]` SSOT ＋ `stages[]`）→ `challenge_slot` → `variant_pool`（保留 S1–S50 不可變語意 ID 確保既有 `learning.db` 無縫升級，為 `S1–S5` 補齊 `"chapter": 1`，並預留 `51..100` 給未來主線後於 `order: 101..110` 配置平行挑戰關、`active: false` 軟下架），搭配外部宣告式 `world_registry`（原創喵喵樹屋基地 6 位角色：米樂隊長＋波波／赤丸／橘寶／桃桃／芽芽、S1–S50 派任務過場節拍 `beat_s1_01`–`beat_s50_01` 與 `beat_logic_01`–`beat_logic_10`、10 位章節魔王、10 個新場景與含 11 件挑戰限定裝備在內之分層 SVG 裝備；家長可於 `.gitignore` 排除之 `world_registry/local/` 零改碼覆寫圖檔與 `names.json` 顯示名稱，英文音檔採職能代號不需重錄）與語系資料化 `LocalizedRichCue`。
-- **真人頭像紙娃娃穿戴系統**：家長可於 `/parent/enroll` 主動建檔每童至多 1 張靜態正面頭像（附 SVG 頭盔／護目鏡對位框，可選本機 OpenCV 卡通化濾鏡或原臉裁切，轉正並剝除 EXIF 存於 `data/avatars/`、`chmod 600`、排除於 DB 備份、`Cache-Control: private, no-store`，支援獨立刪除與一鍵全清）。通關 S1–S50 與 10 關邏輯挑戰依序解鎖純點擊分層 SVG 裝備（`vehicle_frame`、`cape_back`、`uniform_body`、`eyewear`、`headgear`、`chest_badge`），包含 S20 終極裝備（`hat_ultimate_hero`、`frame_ultimate_skyship`）、S50 通關解鎖的**傳奇 6 件套紙娃娃裝備**（`hat_legend_prism`、`goggles_legend_prism`、`vest_legend_prism`、`cape_legend_prism`、`badge_legend_prism`、`frame_legend_prism`），以及 **11 件邏輯挑戰裝備**（`badge_logic_bronze` 至 `frame_logic_airship`）；過關當下提供單鍵立即穿戴，地圖上的裝備櫃則受「每輪 10 分鐘內限進 1 次、單次 ≤ 60 秒」護欄約束（解題期間零換裝）。
-- **參數化模板自動展開**：家長僅需維護 127 份參數化模板（`content_src/templates/` 涵蓋 S1–S50、10 篇品德微漫畫與 11 份邏輯謎題池，展開為 143 個格位與 716 個不重複變體），建置腳本（`tools/expand_and_validate.py`）於完全不使用 `eval()` 下確定性展開同構變體池並執行二／三位數進退位邊界、`mul`/`div`/`div_rem`/`missing_mul`/`mul_add`/`mul_sub`/`m_to_cm` 算術邊界、12 小時制 `clock_read` 跨整點經過時間算術、中文「X分之Y」與英文「Y/X」分數四向驗證、河內塔 6 組排列與規則網格唯一解／無猜排除、`chapters[]` 涵蓋率、S1–S50 凍結檢查、`rule_feedback_catalog.json` 規則語料檢查、單複數文法、職能代號檢查（Role-Callsign Linter）、世界資產引用交叉檢查，以及 S5–S50 全 10 位魔王戰收斂性驗證。
+- **真人頭像紙娃娃穿戴系統（方案 A1 本機羽化五官融合＋小貓熊）**：家長可於 `/parent/enroll` 主動建檔每童至多 1 張靜態正面頭像（附 SVG 頭盔／護目鏡對位框與**本機 YuNet 自動五官對位** `POST /api/v1/parent/avatar/auto-anchor`，可選本機 OpenCV 柔化＋SVG `<radialGradient>`／`<mask>` 羽化五官融合進動物頭套，或保留動物頭耳之圓框原圖，轉正並剝除 EXIF 存於 `data/avatars/`、`chmod 600`、排除於 DB 備份、`Cache-Control: private, no-store`，支援獨立刪除與一鍵全清）。雙寶與家長皆可於裝備櫃／過關試穿或 `/parent/enroll` 動態切換 7 位救援夥伴頭套——包含新加入的**小貓熊（`red_panda` / Red Panda）**（API：`PUT /api/v1/profiles/{profile_id}/partner` 含 IDOR 防護、`PUT /api/v1/parent/profiles/{profile_id}/partner`）。通關 S1–S100、20 關邏輯挑戰與 20 關英文冒險可依序解鎖純點擊分層 SVG 裝備（`vehicle_frame`、`cape_back`、`uniform_body`、`eyewear`、`headgear`、`chest_badge`），包含 S20 終極裝備、S50 傳奇 6 件套、S100 極光 6 件套、邏輯挑戰裝備與 21 件英文探險裝備；過關當下提供單鍵立即穿戴，地圖上的裝備櫃則受「每輪 10 分鐘內限進 1 次、單次 ≤ 60 秒」護欄約束（解題期間零換裝）。
+- **參數化模板自動展開**：家長僅需維護 290 份參數化模板（`content_src/templates/` 涵蓋 S1–S100、20 篇品德微漫畫、22 份邏輯謎題池與 40 份英文冒險題庫，展開為 324 個格位與 1,648 個不重複變體），建置腳本（`tools/expand_and_validate.py`）於完全不使用 `eval()` 下確定性展開同構變體池並執行二／三位數進退位邊界、`mul`/`div`/`div_rem`/`missing_mul`/`mul_add`/`mul_sub`/`m_to_cm` 算術邊界、12 小時制 `clock_read` 跨整點經過時間算術與**反劇透檢查**、中文「X分之Y」與英文「Y/X」分數四向與反劇透驗證、`english_quest_v1` 自然發音反劇透與唯一圖示驗證、河內塔 6 組排列與規則網格唯一解／無猜排除、`math_path_v1` 可達性、`chapters[]` 涵蓋率、S1–S50 凍結檢查、`rule_feedback_catalog.json` 規則語料檢查、單複數文法、職能代號檢查（Role-Callsign Linter）、世界資產引用交叉檢查，以及 S5–S100 全 20 位魔王戰收斂性驗證。
 - **伺服器權威狀態、活躍計時與 10 分鐘護眼輪流制**：
   - SQLite WAL 依 `profile_id` 隔離三表（`variant_exposure`、具 `boss_frame`＋`recharge_frame` 雙框架之 `active_encounter_checkpoint`、`daily_usage_ledger`）。
   - 後端確定性 Shuffle-Bag（依雙胞胎帳號 `SHA-256` 種子錯開首題與選項順序）防互抄並確保重試永不重複上一題。
@@ -127,10 +128,10 @@ happy-learning/
 │   └── vision/                  # 僅 M2 載入之隔離監督器、spawn worker、enroll_helper、AttentionEngine
 ├── content_src/                 # 題庫源檔、課程圖、規則回饋目錄、BpmfIVS 字典與資產清單
 │   ├── assets_manifest.json     # 外部字型、字典與視覺模型之宣告式 URL 與校驗碼
-│   ├── curriculum_v1.json       # chapters[] SSOT、S1–S50 主線＋10 關邏輯挑戰拓樸、格位與獎勵 ID
+│   ├── curriculum_v1.json       # chapters[] SSOT、S1–S100 主線＋20 關邏輯＋20 關英文拓樸、格位與獎勵 ID
 │   ├── rule_feedback_catalog.json # 8 句閉集無座標規則回饋 BpmfIVS＋0.85× 英文語音目錄
 │   ├── dict/                    # base_charset_tw_g2.txt, bpmfvs_map.json, polyphone_watchlist.json
-│   └── templates/               # 參數化數學／時鐘／分數、10 篇品德漫畫與 11 份邏輯謎題模板（共 127 份）
+│   └── templates/               # 參數化數學／時鐘／分數、20 篇品德漫畫、22 份邏輯與 40 份英文模板（共 290 份）
 ├── world_registry/              # 原創喵喵樹屋角色、派任務過場、裝備與佔位 SVG/WAV 資產
 │   └── assets/                  # 統一規格 SVG（512x512 角色/場景/裝備 與 128x128 道具）及佔位 WAV 音效
 ├── tools/                       # 離線內容建置管線
@@ -220,25 +221,25 @@ happy-learning/
    ```
    *（支援 `--dry-run` 預覽下載清單或 `--force` 強制重新下載。）*
 
-3. **建置並切換不可變內容包（`content_packs/v1.3.0/` 與 `content_packs/active_pack.json`，統計：`chapters: 10`、`stages: 60`〔`50` 主線＋`10` 邏輯挑戰〕、`slots: 143`、`pools: 127`、`variants: 716`）：**
+3. **建置並切換不可變內容包（`content_packs/v1.5.0/` 與 `content_packs/active_pack.json`，統計：`chapters: 20`、`stages: 140`〔`100` 主線＋`20` 邏輯＋`20` 英文〕、`slots: 324`、`pools: 290`、`variants: 1,648`）：**
 
    - **離線／無金鑰開發建置（`--mock-silence`）：**
      ```bash
-     python -m tools.build_pack --version v1.3.0 --mock-silence
+     python -m tools.build_pack --version v1.5.0 --mock-silence
      ```
-     確定性展開並驗證 S1–S50 主線與邏輯挑戰關卡模板（含 `puzzle_engine.py`、`chapters[]` SSOT 與 `rule_feedback_catalog.json`）、編譯與校驗 WOFF2 字型（若本機已有 `content_src/fonts/BpmfGenSenRounded-Regular.ttf` 則產出 `font_source: "BpmfGenSenRounded-Regular"` 且 `ivs_verified: true`，否則產生經 `cmap` 驗證的 `fallback_stub` WOFF2）、透過 `ffmpeg` 合成規格一致的靜音 AAC-LC `.m4a` 音檔，並原子切換 `content_packs/active_pack.json`。
+     確定性展開並驗證 S1–S100 主線、邏輯挑戰與英文冒險關卡模板（含 `puzzle_engine.py`、`chapters[]` SSOT、`rule_feedback_catalog.json` 與時鐘／分數／自然發音反劇透規則）、編譯與校驗 WOFF2 字型（若本機已有 `content_src/fonts/BpmfGenSenRounded-Regular.ttf` 則產出 `font_source: "BpmfGenSenRounded-Regular"` 且 `ivs_verified: true`，否則產生經 `cmap` 驗證的 `fallback_stub` WOFF2）、透過 `ffmpeg` 合成規格一致的靜音 AAC-LC `.m4a` 音檔，並原子切換 `content_packs/active_pack.json`。
    - **嚴格直式注音字型驗證（搭配本機 `BpmfGenSenRounded-Regular.ttf`）：**
      ```bash
      python -m tools.compile_bpmf_font --strict
      ```
-   - **嚴格正式建置（須已下載真實 `BpmfGenSenRounded-Regular.ttf` 並設定 Gemini TTS 環境變數）：**
+   - **嚴格正式建置（須已下載真實 `BpmfGenSenRounded-Regular.ttf` 並設定 TTS 環境變數）：**
      ```bash
-     python -m tools.build_pack --version v1.3.0 --strict
+     python -m tools.build_pack --version v1.5.0 --strict
      ```
-   - **秒級回滾至既有已驗證版本（例如切回 `v1.2.0` 與切回 `v1.3.0`）：**
+   - **秒級回滾至既有已驗證版本（例如切回 `v1.4.2` 與切回 `v1.5.0`）：**
      ```bash
-     python -m tools.build_pack --rollback v1.2.0
-     python -m tools.build_pack --rollback v1.3.0
+     python -m tools.build_pack --rollback v1.4.2
+     python -m tools.build_pack --rollback v1.5.0
      ```
 
 ### 資料庫初始化與管理 CLI（`app.cli`）

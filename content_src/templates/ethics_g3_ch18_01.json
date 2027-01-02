@@ -23,8 +23,8 @@
             "transcript": {
               "en": "Alarm rings for morning time.",
               "zh_tw": {
-                "plain": "鬧鐘響了該起起啦。",
-                "ivs": "鬧鐘響了該起起啦。"
+                "plain": "鬧鐘響了該起床啦。",
+                "ivs": "鬧鐘響了該起床啦。"
               }
             },
             "zh_display_mode": "ivs_required"
@@ -44,8 +44,8 @@
             "transcript": {
               "en": "Team meets at the park.",
               "zh_tw": {
-                "plain": "大家說準準時集合。",
-                "ivs": "大家說準準時集合。"
+                "plain": "大家約好準時集合。",
+                "ivs": "大家約好準時集合。"
               }
             },
             "zh_display_mode": "ivs_required"
@@ -65,8 +65,8 @@
             "transcript": {
               "en": "What should Patrol Cat do?",
               "zh_tw": {
-                "plain": "守時的小貓怎麼做呢？",
-                "ivs": "守時的小貓怎麼做呢？"
+                "plain": "守時小貓怎麼做呢？",
+                "ivs": "守時小貓怎麼做呢？"
               }
             },
             "zh_display_mode": "ivs_required"
@@ -89,8 +89,8 @@
               "transcript": {
                 "en": "Alarm rings for morning time.",
                 "zh_tw": {
-                  "plain": "鬧鐘響了該起起啦。",
-                  "ivs": "鬧鐘響了該起起啦。"
+                  "plain": "鬧鐘響了該起床啦。",
+                  "ivs": "鬧鐘響了該起床啦。"
                 }
               },
               "zh_display_mode": "ivs_required"
@@ -110,8 +110,8 @@
               "transcript": {
                 "en": "Team meets at the park.",
                 "zh_tw": {
-                  "plain": "大家說準準時集合。",
-                  "ivs": "大家說準準時集合。"
+                  "plain": "大家約好準時集合。",
+                  "ivs": "大家約好準時集合。"
                 }
               },
               "zh_display_mode": "ivs_required"
@@ -131,8 +131,8 @@
               "transcript": {
                 "en": "What should Patrol Cat do?",
                 "zh_tw": {
-                  "plain": "守時的小貓怎麼做呢？",
-                  "ivs": "守時的小貓怎麼做呢？"
+                  "plain": "守時小貓怎麼做呢？",
+                  "ivs": "守時小貓怎麼做呢？"
                 }
               },
               "zh_display_mode": "ivs_required"
@@ -149,8 +149,8 @@
           "transcript": {
             "en": "Pick the punctual choice.",
             "zh_tw": {
-              "plain": "選哪個才是守時行動？",
-              "ivs": "選哪個才是守時行動？"
+              "plain": "選哪個是守時行動？",
+              "ivs": "選哪個是守時行動？"
             }
           },
           "zh_display_mode": "ivs_required"
@@ -159,15 +159,15 @@
           {
             "option_id": "opt_on_time",
             "label_en": "Get ready and arrive early",
-            "label_zh": "整聽書包準時到集合",
-            "label_ivs": "整聽書包準時到集合",
+            "label_zh": "收好書包準時集合",
+            "label_ivs": "收好書包準時集合",
             "icon_item_id": "clock"
           },
           {
             "option_id": "opt_stay_bed",
             "label_en": "Keep sleeping very late",
-            "label_zh": "一直慢慢讓大家等慢",
-            "label_ivs": "一直慢慢讓大家等慢",
+            "label_zh": "拖拖拉拉讓大家等",
+            "label_ivs": "拖拖拉拉讓大家等",
             "icon_item_id": "cone"
           }
         ],
@@ -182,8 +182,8 @@
           "transcript": {
             "en": "Being on time shows respect!",
             "zh_tw": {
-              "plain": "準時出發最尊重朋友！",
-              "ivs": "準時出發最尊重朋友！"
+              "plain": "準時出發尊重朋友！",
+              "ivs": "準時出發尊重朋友！"
             }
           },
           "zh_display_mode": "ivs_required"

@@ -28,6 +28,7 @@ from app.routes.deps import (
 )
 from app.schemas import (
     AvatarAnchor,
+    AvatarAutoAnchorResponse,
     AvatarStyle,
     AvatarUploadResponse,
     EnrollResponse,
@@ -37,13 +38,17 @@ from app.schemas import (
     ParentOverviewResponse,
     ParentSettingsResponse,
     ParentSettingsUpdate,
+    PartnerUpdateRequest,
+    PartnerUpdateResponse,
 )
 from app.services.auth_service import AuthError
 from app.services.avatar_service import (
     AvatarError,
     decode_and_validate_image,
     delete_avatar,
+    normalize_characters_map,
     process_and_save_avatar,
+    update_profile_partner,
 )
 from app.services.content_loader import validate_ivs_text_against_manifest
 from app.services.preflight import check_vision_availability, evaluate_preflight
@@ -264,7 +269,12 @@ def get_parent_overview(
     """Return per-twin isolated diagnostic metrics and system health status."""
     now = int(time.time())
     profiles = learning_conn.execute(
-        "SELECT profile_id, display_name FROM profiles ORDER BY profile_id ASC;"
+        """
+        SELECT profile_id, display_name, partner_id, avatar_photo_path,
+               avatar_style, avatar_anchor_json
+        FROM profiles
+        ORDER BY profile_id ASC;
+        """
     ).fetchall()
 
     engine = getattr(vision_port, "engine", None)
@@ -307,6 +317,15 @@ def get_parent_overview(
                 "state_counts": summary.get("breakdown", {}),
             }
 
+        avatar_file = settings.avatar_dir / f"{pid}.webp"
+        has_avatar = bool(prof["avatar_photo_path"]) and avatar_file.is_file()
+        avatar_anchor: AvatarAnchor | None = None
+        if prof["avatar_anchor_json"]:
+            try:
+                avatar_anchor = AvatarAnchor.model_validate_json(str(prof["avatar_anchor_json"]))
+            except Exception:
+                avatar_anchor = None
+
         twins.append(
             compute_twin_diagnostics(
                 learning_conn,
@@ -317,6 +336,10 @@ def get_parent_overview(
                 chapter_progress=compute_chapter_progress(
                     learning_conn, content_loader.active_pack, pid
                 ),
+                partner_id=str(prof["partner_id"] or "patrol_blue"),
+                avatar_style=prof["avatar_style"] or "default_partner",
+                avatar_url=f"/api/v1/profiles/{pid}/avatar" if has_avatar else None,
+                avatar_anchor=avatar_anchor,
             )
         )
 
@@ -347,7 +370,11 @@ def get_parent_overview(
         "audio_assets_count": len(audio_files) if isinstance(audio_files, dict) else 0,
     }
 
-    return ParentOverviewResponse(twins=twins, system_health=system_health)
+    return ParentOverviewResponse(
+        twins=twins,
+        system_health=system_health,
+        available_partners=normalize_characters_map(content_loader.world.characters),
+    )
 
 
 @router.get("/font-audit")
@@ -432,6 +459,11 @@ def get_font_audit_data(
                     payload = v.get("payload")
                     if isinstance(payload, dict):
                         _append_cue_zh(
+                            f"{vid}:prompt_cue",
+                            f"{slot.slot_id} prompt",
+                            payload.get("prompt_cue"),
+                        )
+                        _append_cue_zh(
                             f"{vid}:question_cue",
                             f"{slot.slot_id} question",
                             payload.get("question_cue"),
@@ -441,6 +473,14 @@ def get_font_audit_data(
                             f"{slot.slot_id} closure",
                             payload.get("closure_cue"),
                         )
+                        for o_idx, opt in enumerate(payload.get("options", [])):
+                            if isinstance(opt, dict) and opt.get("label_ivs"):
+                                _add_string(
+                                    f"{vid}:opt_{o_idx}",
+                                    f"{slot.slot_id} option",
+                                    str(opt.get("label_zh", "")),
+                                    str(opt.get("label_ivs", "")),
+                                )
                         for ob_idx, ob_cue in enumerate(payload.get("onboarding_cues", [])):
                             _append_cue_zh(
                                 f"{vid}:onboarding_{ob_idx}",
@@ -599,6 +639,55 @@ def enroll_face_embedding(
     )
 
 
+@router.post("/avatar/auto-anchor", response_model=AvatarAutoAnchorResponse)
+def auto_anchor_avatar(
+    _: ParentAuthDep,
+    raw_bytes: BinaryBodyDep,
+    vision_port: VisionPortDep,
+) -> AvatarAutoAnchorResponse:
+    """Detect face landmarks locally via YuNet and return suggested paper-doll anchor."""
+    try:
+        decode_and_validate_image(raw_bytes)
+    except AvatarError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+
+    detected: AvatarAnchor | None = None
+    try:
+        detected = vision_port.detect_avatar_anchor(raw_bytes)
+    except Exception:
+        detected = None
+
+    return AvatarAutoAnchorResponse(
+        detected=detected is not None,
+        anchor=(
+            detected
+            if detected is not None
+            else AvatarAnchor(cx=0.50, cy=0.48, scale=1.0, rot_deg=0.0)
+        ),
+    )
+
+
+@router.put("/profiles/{profile_id}/partner", response_model=PartnerUpdateResponse)
+def parent_update_profile_partner(
+    profile_id: str,
+    body: PartnerUpdateRequest,
+    _: ParentAuthDep,
+    learning_conn: LearningConnDep,
+    content_loader: ContentLoaderDep,
+) -> PartnerUpdateResponse:
+    """Allow parent dashboard to update either twin's paper-doll animal partner."""
+    valid_ids = set(normalize_characters_map(content_loader.world.characters).keys())
+    try:
+        return update_profile_partner(
+            learning_conn,
+            profile_id=profile_id,
+            partner_id=body.partner_id,
+            valid_partner_ids=valid_ids,
+        )
+    except AvatarError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+
+
 @router.post("/avatar/{profile_id}", response_model=AvatarUploadResponse)
 def upload_profile_avatar(
     profile_id: str,
@@ -612,6 +701,7 @@ def upload_profile_avatar(
     cy: Annotated[float, Query()] = 0.48,
     scale: Annotated[float, Query()] = 1.0,
     rot_deg: Annotated[float, Query()] = 0.0,
+    auto_align: Annotated[bool, Query()] = False,
 ) -> AvatarUploadResponse:
     """Validate, transpose EXIF, crop, strip EXIF, and store single-twin WebP portrait."""
     try:
@@ -628,6 +718,7 @@ def upload_profile_avatar(
             raw_bytes=raw_bytes,
             style=style,
             anchor=anchor,
+            auto_align=auto_align,
         )
     except AvatarError as exc:
         raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc

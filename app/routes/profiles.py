@@ -21,9 +21,16 @@ from app.schemas import (
     AvatarAnchor,
     EquipmentUpdateRequest,
     EquipmentUpdateResponse,
+    PartnerUpdateRequest,
+    PartnerUpdateResponse,
     ProfilesResponse,
     ProfileStatus,
     ProfileSummary,
+)
+from app.services.avatar_service import (
+    AvatarError,
+    normalize_characters_map,
+    update_profile_partner,
 )
 from app.services.encounter_service import (
     EncounterError,
@@ -164,4 +171,27 @@ def put_profile_equipment(
             req=body,
         )
     except (EncounterError, QuotaError) as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+
+
+@router.put("/{profile_id}/partner", response_model=PartnerUpdateResponse)
+def put_profile_partner(
+    profile_id: str,
+    body: PartnerUpdateRequest,
+    session: SessionDep,
+    learning_conn: LearningConnDep,
+    content_loader: ContentLoaderDep,
+) -> PartnerUpdateResponse:
+    """Switch the active twin's paper-doll animal partner with strict IDOR enforcement."""
+    if str(session["profile_id"]) != profile_id:
+        raise HTTPException(status_code=403, detail="Cannot modify another twin's partner.")
+    valid_ids = set(normalize_characters_map(content_loader.world.characters).keys())
+    try:
+        return update_profile_partner(
+            learning_conn,
+            profile_id=profile_id,
+            partner_id=body.partner_id,
+            valid_partner_ids=valid_ids,
+        )
+    except AvatarError as exc:
         raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc

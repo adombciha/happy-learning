@@ -1,0 +1,525 @@
+{
+  "template_id": "eng_15_01",
+  "pool_id": "pool_eng_15_01",
+  "concept_id": "eng_c15_listen_picture",
+  "interaction_type": "english_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_eng_15_01_001",
+      "pool_id": "pool_eng_15_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "bus"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "bus",
+        "target_phonics": "b-u-s",
+        "target_item_id": "bus",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_212f9e19209b",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the bus!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "公車",
+        "options": [
+          {
+            "option_id": "opt_bus",
+            "label_en": "bus",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bus",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_train",
+            "label_en": "train",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "train",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_car",
+            "label_en": "car",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "car",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_bike",
+            "label_en": "bike",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bike",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_bus",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_83e4a61cf715",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Bus!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_15_01_002",
+      "pool_id": "pool_eng_15_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "train"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "train",
+        "target_phonics": "t-r-a-i-n",
+        "target_item_id": "train",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_7c5c2efe9d66",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the train!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "火車",
+        "options": [
+          {
+            "option_id": "opt_car",
+            "label_en": "car",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "car",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_bus",
+            "label_en": "bus",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bus",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_train",
+            "label_en": "train",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "train",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_boat",
+            "label_en": "boat",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "boat",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_train",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_5ba86e9a6a43",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Train!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_15_01_003",
+      "pool_id": "pool_eng_15_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "bike"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "bike",
+        "target_phonics": "b-i-k-e",
+        "target_item_id": "bike",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_3a2b8f64e2a0",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the bike!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "腳踏車",
+        "options": [
+          {
+            "option_id": "opt_plane",
+            "label_en": "plane",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "plane",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_boat",
+            "label_en": "boat",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "boat",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_train",
+            "label_en": "train",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "train",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_bike",
+            "label_en": "bike",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bike",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_bike",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_2e0fda91259b",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Bike!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_15_01_004",
+      "pool_id": "pool_eng_15_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "boat"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "boat",
+        "target_phonics": "b-o-a-t",
+        "target_item_id": "boat",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_0f39bb67ad54",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the boat!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "小船",
+        "options": [
+          {
+            "option_id": "opt_car",
+            "label_en": "car",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "car",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_train",
+            "label_en": "train",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "train",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_boat",
+            "label_en": "boat",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "boat",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_bus",
+            "label_en": "bus",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bus",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_boat",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_73ef7849a23f",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Boat!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_15_01_005",
+      "pool_id": "pool_eng_15_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "plane"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "plane",
+        "target_phonics": "p-l-a-n-e",
+        "target_item_id": "plane",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_6b8764943c1e",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the plane!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "飛機",
+        "options": [
+          {
+            "option_id": "opt_bus",
+            "label_en": "bus",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bus",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_plane",
+            "label_en": "plane",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "plane",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_car",
+            "label_en": "car",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "car",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_boat",
+            "label_en": "boat",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "boat",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_plane",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_9b305ee93303",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Plane!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_15_01_006",
+      "pool_id": "pool_eng_15_01",
+      "active": true,
+      "canonical_signature": [
+        "listen_picture",
+        [
+          "car"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "listen_picture",
+        "target_en": "car",
+        "target_phonics": "c-a-r",
+        "target_item_id": "car",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_ebc876ae297f",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Find the car!",
+            "zh_tw": {
+              "plain": "聽英文找出正確圖卡！",
+              "ivs": "聽英文找出正確圖卡！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "汽車",
+        "options": [
+          {
+            "option_id": "opt_train",
+            "label_en": "train",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "train",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_boat",
+            "label_en": "boat",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "boat",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_car",
+            "label_en": "car",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "car",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_bus",
+            "label_en": "bus",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "bus",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_car",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_db35f9e5ba9e",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great job! Car!",
+            "zh_tw": {
+              "plain": "答對了記住這個單字！",
+              "ivs": "答對了記住這個單字！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

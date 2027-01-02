@@ -85,6 +85,16 @@ def collect_audio_cues(
             "_speakers": {clean_speaker},
         }
 
+    # Map pool_id -> stage dispatch partner_id so english_quest_v1 cues use consistent speakers
+    pool_partner_map: dict[str, str] = {}
+    dispatch_map = expanded.get("mission_dispatch", {})
+    for stage in expanded.get("curriculum_graph", {}).get("stages", []):
+        beat = dispatch_map.get(stage.get("dispatch_beat_id"), {})
+        partner_id = str(beat.get("partner_id") or "narrator")
+        for slot in stage.get("slots", []):
+            if slot.get("pool_ref"):
+                pool_partner_map[str(slot["pool_ref"])] = partner_id
+
     for pool_id, pool in expanded["pools"].items():
         for variant in pool["variants"]:
             vid = str(variant["variant_id"])
@@ -103,6 +113,11 @@ def collect_audio_cues(
                         speaker_id=str(panel.get("partner_id") or "narrator"),
                     )
                 _register(payload["question_cue"], f"{pool_id}.{vid}.question_cue", "narrator")
+                _register(payload["closure_cue"], f"{pool_id}.{vid}.closure_cue", "narrator")
+            elif pool["interaction_type"] == "english_quest_v1":
+                payload = variant["payload"]
+                eng_speaker = pool_partner_map.get(pool_id, "narrator")
+                _register(payload["prompt_cue"], f"{pool_id}.{vid}.prompt_cue", eng_speaker)
                 _register(payload["closure_cue"], f"{pool_id}.{vid}.closure_cue", "narrator")
             elif pool["interaction_type"] in {"tower_hanoi_v1", "rule_grid_v1", "math_path_v1"}:
                 payload = variant["payload"]

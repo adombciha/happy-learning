@@ -1,0 +1,531 @@
+{
+  "template_id": "eng_10_02",
+  "pool_id": "pool_eng_10_02",
+  "concept_id": "eng_c10_sentence_scene",
+  "interaction_type": "english_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_eng_10_02_001",
+      "pool_id": "pool_eng_10_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "panda",
+          "the panda eats green bamboo."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "The panda eats green bamboo.",
+        "target_phonics": "panda",
+        "target_item_id": "panda",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_d0afcd877c85",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "The panda eats green bamboo.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "熊貓愛吃竹子",
+        "options": [
+          {
+            "option_id": "opt_eagle",
+            "label_en": "eagle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "eagle",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_rainbow",
+            "label_en": "rainbow",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "rainbow",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_book",
+            "label_en": "book",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "book",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_panda",
+            "label_en": "panda",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "panda",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_panda",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_ed1874fab3fa",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Panda!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_10_02_002",
+      "pool_id": "pool_eng_10_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "penguin",
+          "the penguin swims in cold water."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "The penguin swims in cold water.",
+        "target_phonics": "penguin",
+        "target_item_id": "penguin",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_8a0659fca656",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "The penguin swims in cold water.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "企鵝在水裡游泳",
+        "options": [
+          {
+            "option_id": "opt_panda",
+            "label_en": "panda",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "panda",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_penguin",
+            "label_en": "penguin",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "penguin",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_eagle",
+            "label_en": "eagle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "eagle",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_book",
+            "label_en": "book",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "book",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_penguin",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_d108e4620908",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Penguin!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_10_02_003",
+      "pool_id": "pool_eng_10_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "eagle",
+          "the eagle flies over the park."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "The eagle flies over the park.",
+        "target_phonics": "eagle",
+        "target_item_id": "eagle",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_db0cad7ea761",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "The eagle flies over the park.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "老鷹飛過公園",
+        "options": [
+          {
+            "option_id": "opt_book",
+            "label_en": "book",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "book",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_eagle",
+            "label_en": "eagle",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "eagle",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_panda",
+            "label_en": "panda",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "panda",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_rainbow",
+            "label_en": "rainbow",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "rainbow",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_eagle",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_3f1994114bbe",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Eagle!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_10_02_004",
+      "pool_id": "pool_eng_10_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "book",
+          "read a story book together."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Read a story book together.",
+        "target_phonics": "book",
+        "target_item_id": "book",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_7d69b04a934e",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read a story book together.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "一起看故事書",
+        "options": [
+          {
+            "option_id": "opt_helmet",
+            "label_en": "helmet",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "helmet",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_book",
+            "label_en": "book",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "book",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_penguin",
+            "label_en": "penguin",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "penguin",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_rainbow",
+            "label_en": "rainbow",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "rainbow",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_book",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_005cd7a19311",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Book!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_10_02_005",
+      "pool_id": "pool_eng_10_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "rainbow",
+          "we see a big rainbow."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "We see a big rainbow.",
+        "target_phonics": "rainbow",
+        "target_item_id": "rainbow",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_4f4aaad9f358",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "We see a big rainbow.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "看見大彩虹",
+        "options": [
+          {
+            "option_id": "opt_rainbow",
+            "label_en": "rainbow",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "rainbow",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_helmet",
+            "label_en": "helmet",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "helmet",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_penguin",
+            "label_en": "penguin",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "penguin",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_book",
+            "label_en": "book",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "book",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_rainbow",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_9e1f01d7ab19",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Rainbow!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    },
+    {
+      "variant_id": "v_pool_eng_10_02_006",
+      "pool_id": "pool_eng_10_02",
+      "active": true,
+      "canonical_signature": [
+        "sentence_scene",
+        [
+          "helmet",
+          "always wear your safety helmet."
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "sentence_scene",
+        "target_en": "Always wear your safety helmet.",
+        "target_phonics": "helmet",
+        "target_item_id": "helmet",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_6415a4271026",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Always wear your safety helmet.",
+            "zh_tw": {
+              "plain": "聽英文選出正確圖片！",
+              "ivs": "聽英文選出正確圖片！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "hint_zh": "戴好安全頭盔",
+        "options": [
+          {
+            "option_id": "opt_rainbow",
+            "label_en": "rainbow",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "rainbow",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_penguin",
+            "label_en": "penguin",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "penguin",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_panda",
+            "label_en": "panda",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "panda",
+            "letter_badge": null
+          },
+          {
+            "option_id": "opt_helmet",
+            "label_en": "helmet",
+            "label_zh": "",
+            "label_ivs": "",
+            "icon_item_id": "helmet",
+            "letter_badge": null
+          }
+        ],
+        "correct_option_id": "opt_helmet",
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_4a6328bf756b",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great listening! Helmet!",
+            "zh_tw": {
+              "plain": "聽懂句子意思真厲害！",
+              "ivs": "聽懂句子意思真厲害！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        }
+      }
+    }
+  ]
+}

@@ -22,17 +22,17 @@
   "panel_templates": [
     {
       "en": "Eco Cat packs {a} {item_a}.",
-      "zh_plain": "先放{a}瓶水瓶。",
-      "zh_ivs": "先放{a}瓶水瓶。"
+      "zh_plain": "先放{a}瓶水。",
+      "zh_ivs": "先放{a}瓶水。"
     },
     {
       "en": "Adds {b} more {item_b}.",
-      "zh_plain": "又加{b}瓶水瓶。",
-      "zh_ivs": "又加{b}瓶水瓶。"
+      "zh_plain": "又加{b}瓶水。",
+      "zh_ivs": "又加{b}瓶水。"
     }
   ],
   "payload_en_template": "{a} {item_a} and {b} {item_b} altogether.",
-  "payload_zh_template": "{a}瓶水瓶和{b}瓶水瓶，一共有幾瓶？",
+  "payload_zh_template": "{a}瓶水和{b}瓶水，一共有幾瓶？",
   "cases": [
     {
       "a": 349,

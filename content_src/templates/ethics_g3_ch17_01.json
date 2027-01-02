@@ -23,8 +23,8 @@
             "transcript": {
               "en": "Team builds a bridge model.",
               "zh_tw": {
-                "plain": "大家一起做小橋高塔。",
-                "ivs": "大家一起做小橋高塔。"
+                "plain": "大家一起蓋小木橋。",
+                "ivs": "大家一起蓋小木橋。"
               }
             },
             "zh_display_mode": "ivs_required"
@@ -44,8 +44,8 @@
             "transcript": {
               "en": "One board looks too short.",
               "zh_tw": {
-                "plain": "有一塊板子有點太短。",
-                "ivs": "有一塊板子有點太短。"
+                "plain": "有塊木板好像太短。",
+                "ivs": "有塊木板好像太短。"
               }
             },
             "zh_display_mode": "ivs_required"
@@ -65,8 +65,8 @@
             "transcript": {
               "en": "What should Builder Cat do?",
               "zh_tw": {
-                "plain": "動手前先做哪步更棒？",
-                "ivs": "動手前先做哪步更棒？"
+                "plain": "動手前先做哪一步？",
+                "ivs": "動手前先做哪一步？"
               }
             },
             "zh_display_mode": "ivs_required"
@@ -89,8 +89,8 @@
               "transcript": {
                 "en": "Team builds a bridge model.",
                 "zh_tw": {
-                  "plain": "大家一起做小橋高塔。",
-                  "ivs": "大家一起做小橋高塔。"
+                  "plain": "大家一起蓋小木橋。",
+                  "ivs": "大家一起蓋小木橋。"
                 }
               },
               "zh_display_mode": "ivs_required"
@@ -110,8 +110,8 @@
               "transcript": {
                 "en": "One board looks too short.",
                 "zh_tw": {
-                  "plain": "有一塊板子有點太短。",
-                  "ivs": "有一塊板子有點太短。"
+                  "plain": "有塊木板好像太短。",
+                  "ivs": "有塊木板好像太短。"
                 }
               },
               "zh_display_mode": "ivs_required"
@@ -131,8 +131,8 @@
               "transcript": {
                 "en": "What should Builder Cat do?",
                 "zh_tw": {
-                  "plain": "動手前先做哪步更棒？",
-                  "ivs": "動手前先做哪步更棒？"
+                  "plain": "動手前先做哪一步？",
+                  "ivs": "動手前先做哪一步？"
                 }
               },
               "zh_display_mode": "ivs_required"
@@ -149,8 +149,8 @@
           "transcript": {
             "en": "Pick the careful builder way.",
             "zh_tw": {
-              "plain": "選哪個方法最細心呢？",
-              "ivs": "選哪個方法最細心呢？"
+              "plain": "選哪個做法最細心？",
+              "ivs": "選哪個做法最細心？"
             }
           },
           "zh_display_mode": "ivs_required"
@@ -159,15 +159,15 @@
           {
             "option_id": "opt_measure_first",
             "label_en": "Measure carefully first",
-            "label_zh": "先用尺量清楚再動手",
-            "label_ivs": "先用尺量清楚再動手",
+            "label_zh": "先用尺量清楚再做",
+            "label_ivs": "先用尺量清楚再做",
             "icon_item_id": "ruler"
           },
           {
             "option_id": "opt_guess_cut",
             "label_en": "Cut quickly by guessing",
-            "label_zh": "隨快亂選一馬上收好",
-            "label_ivs": "隨快亂選一馬上收好",
+            "label_zh": "隨便亂拼直接收工",
+            "label_ivs": "隨便亂拼直接收工",
             "icon_item_id": "block"
           }
         ],
@@ -182,8 +182,8 @@
           "transcript": {
             "en": "Careful checks keep us safe!",
             "zh_tw": {
-              "plain": "細心量測作品更安全！",
-              "ivs": "細心量測作品更安全！"
+              "plain": "細心量測安全又穩！",
+              "ivs": "細心量測安全又穩！"
             }
           },
           "zh_display_mode": "ivs_required"
