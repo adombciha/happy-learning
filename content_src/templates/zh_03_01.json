@@ -1,0 +1,579 @@
+{
+  "template_id": "zh_03_01",
+  "pool_id": "pool_zh_03_01",
+  "concept_id": "zh_c03_scene_place",
+  "interaction_type": "chinese_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_zh_03_01_001",
+      "pool_id": "pool_zh_03_01",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "cat",
+          "left_chair"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "小貓來到房間",
+          "坐在椅子左邊"
+        ],
+        "story_lines_ivs": [
+          "小貓來到房間",
+          "坐在椅子左邊"
+        ],
+        "question_zh": "小貓要坐哪格？",
+        "question_ivs": "小貓要坐哪格？",
+        "scene_item_id": null,
+        "clue_label_zh": "看椅子在哪，往左放一格",
+        "evidence_zh": "椅子左邊才是對的",
+        "evidence_ivs": "椅子左邊才是對的",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "chair",
+            "label_zh": "椅子",
+            "label_ivs": "椅子",
+            "row": 1,
+            "col": 1,
+            "icon_item_id": "chair",
+            "color": null
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "cat",
+            "label_zh": "小貓",
+            "label_ivs": "小貓",
+            "icon_item_id": "cat",
+            "color": null
+          }
+        ],
+        "expected_placements": {
+          "cat": [
+            1,
+            0
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_03_01_002",
+      "pool_id": "pool_zh_03_01",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "dog",
+          "right_park"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "小狗愛去散步",
+          "站到公園右邊"
+        ],
+        "story_lines_ivs": [
+          "小狗愛去散步",
+          "站到公園右邊"
+        ],
+        "question_zh": "小狗站哪一格？",
+        "question_ivs": "小狗站哪一格？",
+        "scene_item_id": null,
+        "clue_label_zh": "先找到公園，再往右放",
+        "evidence_zh": "公園右邊是小狗的位置",
+        "evidence_ivs": "公園右邊是小狗的位置",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "park",
+            "label_zh": "公園",
+            "label_ivs": "公園",
+            "row": 0,
+            "col": 1,
+            "icon_item_id": "park",
+            "color": null
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "dog",
+            "label_zh": "小狗",
+            "label_ivs": "小狗",
+            "icon_item_id": "dog",
+            "color": null
+          }
+        ],
+        "expected_placements": {
+          "dog": [
+            0,
+            2
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_03_01_003",
+      "pool_id": "pool_zh_03_01",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "bird",
+          "above_school"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "小鳥在天空飛",
+          "飛在學校上面"
+        ],
+        "story_lines_ivs": [
+          "小鳥在天空飛",
+          "飛在學校上面"
+        ],
+        "question_zh": "小鳥飛在哪格？",
+        "question_ivs": "小鳥飛在哪格？",
+        "scene_item_id": null,
+        "clue_label_zh": "天空在建築物「上面」",
+        "evidence_zh": "學校正上方是天空",
+        "evidence_ivs": "學校正上方是天空",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "sch",
+            "label_zh": "學校",
+            "label_ivs": "學校",
+            "row": 1,
+            "col": 2,
+            "icon_item_id": "school",
+            "color": null
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "bird",
+            "label_zh": "小鳥",
+            "label_ivs": "小鳥",
+            "icon_item_id": "bird",
+            "color": null
+          }
+        ],
+        "expected_placements": {
+          "bird": [
+            0,
+            2
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_03_01_004",
+      "pool_id": "pool_zh_03_01",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "frog",
+          "below_bridge"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "青蛙愛玩清水",
+          "躲在小橋下面"
+        ],
+        "story_lines_ivs": [
+          "青蛙愛玩清水",
+          "躲在小橋下面"
+        ],
+        "question_zh": "青蛙躲在哪格？",
+        "question_ivs": "青蛙躲在哪格？",
+        "scene_item_id": null,
+        "clue_label_zh": "找小橋「下面」那一格",
+        "evidence_zh": "小橋下方才是青蛙的家",
+        "evidence_ivs": "小橋下方才是青蛙的家",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "br",
+            "label_zh": "小橋",
+            "label_ivs": "小橋",
+            "row": 0,
+            "col": 0,
+            "icon_item_id": "bridge",
+            "color": null
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "frog",
+            "label_zh": "青蛙",
+            "label_ivs": "青蛙",
+            "icon_item_id": "frog",
+            "color": null
+          }
+        ],
+        "expected_placements": {
+          "frog": [
+            1,
+            0
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_03_01_005",
+      "pool_id": "pool_zh_03_01",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "duck",
+          "right_boat"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "鴨子游過河面",
+          "跟著小船右邊"
+        ],
+        "story_lines_ivs": [
+          "鴨子游過河面",
+          "跟著小船右邊"
+        ],
+        "question_zh": "鴨子放哪一格？",
+        "question_ivs": "鴨子放哪一格？",
+        "scene_item_id": null,
+        "clue_label_zh": "找小船的「右邊」",
+        "evidence_zh": "小船右邊是鴨子的位子",
+        "evidence_ivs": "小船右邊是鴨子的位子",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "boat",
+            "label_zh": "小船",
+            "label_ivs": "小船",
+            "row": 1,
+            "col": 0,
+            "icon_item_id": "boat",
+            "color": null
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "duck",
+            "label_zh": "鴨子",
+            "label_ivs": "鴨子",
+            "icon_item_id": "duck",
+            "color": null
+          }
+        ],
+        "expected_placements": {
+          "duck": [
+            1,
+            1
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_03_01_006",
+      "pool_id": "pool_zh_03_01",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "moon",
+          "above_bed"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "夜晚來了真安靜",
+          "月亮掛在床上面"
+        ],
+        "story_lines_ivs": [
+          "夜晚來了真安靜",
+          "月亮掛在床上面"
+        ],
+        "question_zh": "月亮掛在哪格？",
+        "question_ivs": "月亮掛在哪格？",
+        "scene_item_id": null,
+        "clue_label_zh": "找床的「上面」那一格",
+        "evidence_zh": "床的正上方掛著月亮",
+        "evidence_ivs": "床的正上方掛著月亮",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "bed",
+            "label_zh": "小床",
+            "label_ivs": "小床",
+            "row": 1,
+            "col": 0,
+            "icon_item_id": "bed",
+            "color": null
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "moon",
+            "label_zh": "月亮",
+            "label_ivs": "月亮",
+            "icon_item_id": "moon",
+            "color": null
+          }
+        ],
+        "expected_placements": {
+          "moon": [
+            0,
+            0
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    }
+  ]
+}

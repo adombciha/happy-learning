@@ -473,6 +473,53 @@ def get_font_audit_data(
                             f"{slot.slot_id} closure",
                             payload.get("closure_cue"),
                         )
+                        for sl_idx, sl_ivs in enumerate(payload.get("story_lines_ivs", [])):
+                            sl_zh_list = payload.get("story_lines_zh", [])
+                            if sl_ivs:
+                                _add_string(
+                                    f"{vid}:story_{sl_idx}",
+                                    f"{slot.slot_id} story",
+                                    str(sl_zh_list[sl_idx]) if sl_idx < len(sl_zh_list) else "",
+                                    str(sl_ivs),
+                                )
+                        if payload.get("question_ivs"):
+                            _add_string(
+                                f"{vid}:question_ivs",
+                                f"{slot.slot_id} question",
+                                str(payload.get("question_zh", "")),
+                                str(payload.get("question_ivs", "")),
+                            )
+                        if payload.get("evidence_ivs"):
+                            _add_string(
+                                f"{vid}:evidence_ivs",
+                                f"{slot.slot_id} evidence",
+                                str(payload.get("evidence_zh", "")),
+                                str(payload.get("evidence_ivs", "")),
+                            )
+                        for b_idx, blk in enumerate(payload.get("blocks", [])):
+                            if isinstance(blk, dict) and blk.get("label_ivs"):
+                                _add_string(
+                                    f"{vid}:blk_{b_idx}",
+                                    f"{slot.slot_id} block",
+                                    str(blk.get("label_zh", "")),
+                                    str(blk.get("label_ivs", "")),
+                                )
+                        for ab_idx, ablk in enumerate(payload.get("anchor_blocks", [])):
+                            if isinstance(ablk, dict) and ablk.get("label_ivs"):
+                                _add_string(
+                                    f"{vid}:ablk_{ab_idx}",
+                                    f"{slot.slot_id} anchor",
+                                    str(ablk.get("label_zh", "")),
+                                    str(ablk.get("label_ivs", "")),
+                                )
+                        for a_idx, aopt in enumerate(payload.get("action_options", [])):
+                            if isinstance(aopt, dict) and aopt.get("label_ivs"):
+                                _add_string(
+                                    f"{vid}:act_{a_idx}",
+                                    f"{slot.slot_id} action",
+                                    str(aopt.get("label_zh", "")),
+                                    str(aopt.get("label_ivs", "")),
+                                )
                         for o_idx, opt in enumerate(payload.get("options", [])):
                             if isinstance(opt, dict) and opt.get("label_ivs"):
                                 _add_string(

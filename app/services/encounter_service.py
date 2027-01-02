@@ -260,6 +260,16 @@ def _draw_variant_from_pool(
         opts = list(payload["options"])
         opt_rng.shuffle(opts)
         payload["options"] = opts
+    elif pool.interaction_type == "chinese_quest_v1" and isinstance(payload, dict):
+        opt_rng = _seeded_rng(f"{profile_id}|{chosen_vid}|{next_seq}|{shuffle_seed_extra}")
+        if isinstance(payload.get("blocks"), list) and len(payload["blocks"]) > 1:
+            blks = list(payload["blocks"])
+            opt_rng.shuffle(blks)
+            payload["blocks"] = blks
+        if isinstance(payload.get("action_options"), list) and len(payload["action_options"]) > 1:
+            aopts = list(payload["action_options"])
+            opt_rng.shuffle(aopts)
+            payload["action_options"] = aopts
 
     return chosen
 
@@ -738,11 +748,72 @@ def _build_closure_spec(variant: dict[str, Any], interaction_type: str) -> Closu
             highlight_groups=[],
             duration_ms=CLOSURE_DEMO_DURATION_MS,
         )
+    if interaction_type == "chinese_quest_v1":
+        return ClosureSpec(
+            mode="chinese_demo",
+            highlight_groups=[],
+            duration_ms=CLOSURE_DEMO_DURATION_MS,
+        )
     return ClosureSpec(
         mode="compare_demo",
         highlight_groups=[],
         duration_ms=CLOSURE_DEMO_DURATION_MS,
     )
+
+
+def _evaluate_chinese_quest_answer(
+    payload: dict[str, Any],
+    answer_payload: dict[str, Any] | str | int,
+) -> bool:
+    """Strictly verify block_build, order_blocks, condition_pick, and body_action answers."""
+    mode = str(payload.get("mode", ""))
+    if mode == "block_build":
+        if not isinstance(answer_payload, dict):
+            return False
+        placements = answer_payload.get("placements")
+        expected = payload.get("expected_placements")
+        if not isinstance(placements, dict) or not isinstance(expected, dict) or not expected:
+            return False
+        if len(placements) != len(expected):
+            return False
+        for bid, exp_pos in expected.items():
+            got = placements.get(bid)
+            if not isinstance(got, (list, tuple)) or len(got) != 2:
+                return False
+            try:
+                if int(got[0]) != int(exp_pos[0]) or int(got[1]) != int(exp_pos[1]):
+                    return False
+            except (ValueError, TypeError):
+                return False
+        return True
+    if mode == "order_blocks":
+        if not isinstance(answer_payload, dict):
+            return False
+        got_order = answer_payload.get("order")
+        exp_order = payload.get("expected_order")
+        if not isinstance(got_order, list) or not isinstance(exp_order, list) or not exp_order:
+            return False
+        return [str(x) for x in got_order] == [str(x) for x in exp_order]
+    if mode == "condition_pick":
+        if not isinstance(answer_payload, dict):
+            return False
+        got_ids = answer_payload.get("selected_ids")
+        exp_ids = payload.get("expected_ids")
+        if not isinstance(got_ids, list) or not isinstance(exp_ids, list) or not exp_ids:
+            return False
+        got_strs = [str(x) for x in got_ids]
+        exp_strs = [str(x) for x in exp_ids]
+        return len(got_strs) == len(exp_strs) and set(got_strs) == set(exp_strs)
+    if mode == "body_action":
+        exp_act = str(payload.get("expected_action") or "")
+        if not exp_act:
+            return False
+        if isinstance(answer_payload, dict):
+            got_act = answer_payload.get("action")
+        else:
+            got_act = answer_payload
+        return got_act is not None and str(got_act) == exp_act
+    return False
 
 
 def submit_attempt(
@@ -1109,9 +1180,12 @@ def submit_attempt(
             else:
                 if req.lock_step is not None:
                     raise EncounterError(400, f"{interaction_type} requires lock_step=null.")
-                val = _extract_answer_value(req.answer_payload, interaction_type, None)
                 payload = current_variant["payload"]
-                is_correct = str(val) == str(payload["correct_option_id"])
+                if interaction_type == "chinese_quest_v1":
+                    is_correct = _evaluate_chinese_quest_answer(payload, req.answer_payload)
+                else:
+                    val = _extract_answer_value(req.answer_payload, interaction_type, None)
+                    is_correct = str(val) == str(payload["correct_option_id"])
 
             # Update variant_exposure outcome
             is_two_lock_l1 = (
@@ -1409,7 +1483,7 @@ def submit_attempt(
                     min(1.0, sum(float(v) for v in slot_scores_map.values()) / total_slots),
                 )
                 stars = 3 if indep_rate >= 0.85 else (2 if indep_rate >= 0.50 else 1)
-            elif stage.stage_track == "english_quest":
+            elif stage.stage_track in {"english_quest", "chinese_quest"}:
                 indep_count = len(boss_frame["independent_slot_ids"])
                 indep_rate = max(0.0, min(1.0, indep_count / total_slots))
                 stars = 3 if indep_rate >= 0.85 else (2 if indep_rate >= 0.50 else 1)

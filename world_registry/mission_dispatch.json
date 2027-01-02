@@ -5178,5 +5178,745 @@
       },
       "zh_display_mode": "ivs_required"
     }
+  },
+  "beat_zh_01": {
+    "beat_id": "beat_zh_01",
+    "stage_id": "stg_zh_01",
+    "partner_id": "red_panda",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_zh_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Red Panda, guide our reading mission!",
+        "zh_tw": {
+          "plain": "小貓熊領隊出發！",
+          "ivs": "小貓熊領隊出發！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_zh_01",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Reading blocks all done!",
+        "zh_tw": {
+          "plain": "動物積木全過關！",
+          "ivs": "動物積木全過關！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_zh_02": {
+    "beat_id": "beat_zh_02",
+    "stage_id": "stg_zh_02",
+    "partner_id": "builder_yellow",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_zh_02",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Builder Cat, order the story blocks!",
+        "zh_tw": {
+          "plain": "橘寶排順序任務！",
+          "ivs": "橘寶排順序任務！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_zh_02",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Great ordering today!",
+        "zh_tw": {
+          "plain": "順序積木排好囉！",
+          "ivs": "順序積木排好囉！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_zh_03": {
+    "beat_id": "beat_zh_03",
+    "stage_id": "stg_zh_03",
+    "partner_id": "patrol_blue",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_zh_03",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Patrol Cat, solve the picture clues!",
+        "zh_tw": {
+          "plain": "波波線索大任務！",
+          "ivs": "波波線索大任務！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_zh_03",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Clues solved neatly!",
+        "zh_tw": {
+          "plain": "線索全都找出來！",
+          "ivs": "線索全都找出來！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_zh_04": {
+    "beat_id": "beat_zh_04",
+    "stage_id": "stg_zh_04",
+    "partner_id": "sky_pink",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_zh_04",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Sky Cat, read and move your face!",
+        "zh_tw": {
+          "plain": "桃桃表情動作題！",
+          "ivs": "桃桃表情動作題！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_zh_04",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Awesome face actions!",
+        "zh_tw": {
+          "plain": "表情動作全答對！",
+          "ivs": "表情動作全答對！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_zh_05": {
+    "beat_id": "beat_zh_05",
+    "stage_id": "stg_zh_05",
+    "partner_id": "eco_green",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_zh_05",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Eco Cat, nod yes or shake no!",
+        "zh_tw": {
+          "plain": "芽芽是非判斷題！",
+          "ivs": "芽芽是非判斷題！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_zh_05",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Smart judgment done!",
+        "zh_tw": {
+          "plain": "是非判斷超厲害！",
+          "ivs": "是非判斷超厲害！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_zh_06": {
+    "beat_id": "beat_zh_06",
+    "stage_id": "stg_zh_06",
+    "partner_id": "fire_red",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_zh_06",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Fire Cat, show your hand signs!",
+        "zh_tw": {
+          "plain": "赤丸手勢大挑戰！",
+          "ivs": "赤丸手勢大挑戰！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_zh_06",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Hand signs all clear!",
+        "zh_tw": {
+          "plain": "手勢積木雙成功！",
+          "ivs": "手勢積木雙成功！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_zh_07": {
+    "beat_id": "beat_zh_07",
+    "stage_id": "stg_zh_07",
+    "partner_id": "eco_green",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_zh_07",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Eco Cat, check three steps carefully!",
+        "zh_tw": {
+          "plain": "看清不要與三步驟",
+          "ivs": "看清不要與三步驟"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_zh_07",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Careful reading win!",
+        "zh_tw": {
+          "plain": "細心讀題大勝利！",
+          "ivs": "細心讀題大勝利！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_zh_08": {
+    "beat_id": "beat_zh_08",
+    "stage_id": "stg_zh_08",
+    "partner_id": "patrol_blue",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_zh_08",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Patrol Cat, place blocks and act!",
+        "zh_tw": {
+          "plain": "方位動作混合戰！",
+          "ivs": "方位動作混合戰！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_zh_08",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Mixed quest cleared!",
+        "zh_tw": {
+          "plain": "方位動作全過關！",
+          "ivs": "方位動作全過關！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_zh_09": {
+    "beat_id": "beat_zh_09",
+    "stage_id": "stg_zh_09",
+    "partner_id": "builder_yellow",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_zh_09",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Builder Cat, read cause and effect!",
+        "zh_tw": {
+          "plain": "因果篩選大挑戰！",
+          "ivs": "因果篩選大挑戰！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_zh_09",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Story flow mastered!",
+        "zh_tw": {
+          "plain": "因果故事全都懂！",
+          "ivs": "因果故事全都懂！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_zh_10": {
+    "beat_id": "beat_zh_10",
+    "stage_id": "stg_zh_10",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_zh_10",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Team, clear the halfway reading quest!",
+        "zh_tw": {
+          "plain": "上冊閱讀總驗收！",
+          "ivs": "上冊閱讀總驗收！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_zh_10",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Halfway reading win!",
+        "zh_tw": {
+          "plain": "上冊閱讀大成功！",
+          "ivs": "上冊閱讀大成功！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_zh_11": {
+    "beat_id": "beat_zh_11",
+    "stage_id": "stg_zh_11",
+    "partner_id": "fire_red",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_zh_11",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Fire Cat, watch the clue words!",
+        "zh_tw": {
+          "plain": "不是與條件判斷！",
+          "ivs": "不是與條件判斷！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_zh_11",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Logic reading clear!",
+        "zh_tw": {
+          "plain": "條件判斷難不倒！",
+          "ivs": "條件判斷難不倒！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_zh_12": {
+    "beat_id": "beat_zh_12",
+    "stage_id": "stg_zh_12",
+    "partner_id": "patrol_blue",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_zh_12",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Patrol Cat, check what comes first!",
+        "zh_tw": {
+          "plain": "之前要先大推理！",
+          "ivs": "之前要先大推理！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_zh_12",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Order twisted solved!",
+        "zh_tw": {
+          "plain": "倒敘順序全排對！",
+          "ivs": "倒敘順序全排對！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_zh_13": {
+    "beat_id": "beat_zh_13",
+    "stage_id": "stg_zh_13",
+    "partner_id": "sky_pink",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_zh_13",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Sky Cat, compare and show your sign!",
+        "zh_tw": {
+          "plain": "最長最便宜條件題",
+          "ivs": "最長最便宜條件題"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_zh_13",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Smart compare clear!",
+        "zh_tw": {
+          "plain": "比較手勢全都對！",
+          "ivs": "比較手勢全都對！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_zh_14": {
+    "beat_id": "beat_zh_14",
+    "stage_id": "stg_zh_14",
+    "partner_id": "builder_yellow",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_zh_14",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Builder Cat, avoid the wrong spot!",
+        "zh_tw": {
+          "plain": "別放與因為所以！",
+          "ivs": "別放與因為所以！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_zh_14",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Careful clues done!",
+        "zh_tw": {
+          "plain": "否定因果全過關！",
+          "ivs": "否定因果全過關！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_zh_15": {
+    "beat_id": "beat_zh_15",
+    "stage_id": "stg_zh_15",
+    "partner_id": "eco_green",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_zh_15",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Eco Cat, check both story clues!",
+        "zh_tw": {
+          "plain": "雙線索推理關卡！",
+          "ivs": "雙線索推理關卡！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_zh_15",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Both clues matched!",
+        "zh_tw": {
+          "plain": "雙重線索全解開！",
+          "ivs": "雙重󠇡線索全解開！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_zh_16": {
+    "beat_id": "beat_zh_16",
+    "stage_id": "stg_zh_16",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_zh_16",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Team, check what happens last!",
+        "zh_tw": {
+          "plain": "最後才與空間謎題",
+          "ivs": "最後才與空間謎題"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_zh_16",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Spatial story win!",
+        "zh_tw": {
+          "plain": "空間順序大成功！",
+          "ivs": "空間順序大成功！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_zh_17": {
+    "beat_id": "beat_zh_17",
+    "stage_id": "stg_zh_17",
+    "partner_id": "fire_red",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_zh_17",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Fire Cat, verify every detail!",
+        "zh_tw": {
+          "plain": "細節核對是非題！",
+          "ivs": "細節核對是非題！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_zh_17",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Details all checked!",
+        "zh_tw": {
+          "plain": "每個細節都看懂！",
+          "ivs": "每個細節都看懂！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_zh_18": {
+    "beat_id": "beat_zh_18",
+    "stage_id": "stg_zh_18",
+    "partner_id": "sky_pink",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_zh_18",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Sky Cat, solve both constraints!",
+        "zh_tw": {
+          "plain": "進階條件積木戰！",
+          "ivs": "進階條件積木戰！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_zh_18",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Hard clues cleared!",
+        "zh_tw": {
+          "plain": "進階條件難不倒！",
+          "ivs": "進階條件難不倒！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_zh_19": {
+    "beat_id": "beat_zh_19",
+    "stage_id": "stg_zh_19",
+    "partner_id": "red_panda",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_zh_19",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Red Panda, test all animal facts!",
+        "zh_tw": {
+          "plain": "小貓熊動物總複習",
+          "ivs": "小貓熊動物總複習"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_zh_19",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Animal facts cleared!",
+        "zh_tw": {
+          "plain": "動物故事全精通！",
+          "ivs": "動物故事全精通！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
+  },
+  "beat_zh_20": {
+    "beat_id": "beat_zh_20",
+    "stage_id": "stg_zh_20",
+    "partner_id": "captain_milo",
+    "dispatch_cue": {
+      "cue_role": "dispatch",
+      "audio": {
+        "asset_id": "aud_dispatch_zh_20",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Rescue squad, finish the reading finale!",
+        "zh_tw": {
+          "plain": "終極閱讀大師挑戰",
+          "ivs": "終極閱讀大師挑戰"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    },
+    "victory_cue": {
+      "cue_role": "feedback",
+      "audio": {
+        "asset_id": "aud_victory_zh_20",
+        "locale": "en-US",
+        "duration_ms": 0
+      },
+      "transcript": {
+        "en": "Reading master clear!",
+        "zh_tw": {
+          "plain": "終極閱讀大師誕生！",
+          "ivs": "終極閱讀大師誕生！"
+        }
+      },
+      "zh_display_mode": "ivs_required"
+    }
   }
 }

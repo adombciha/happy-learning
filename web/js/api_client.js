@@ -224,6 +224,13 @@ export class ApiClient {
     return this._postBinary(`/api/v1/vision/frame?${params.toString()}`, jpegBlob);
   }
 
+  sendVisionAction(jpegBlob, expectedAction) {
+    const params = new URLSearchParams({
+      expected_action: String(expectedAction || ""),
+    });
+    return this._postBinary(`/api/v1/vision/action?${params.toString()}`, jpegBlob);
+  }
+
   sendTelemetryBatch(events) {
     if (!Array.isArray(events) || events.length === 0) {
       return Promise.resolve({ accepted: 0 });

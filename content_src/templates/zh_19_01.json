@@ -1,0 +1,639 @@
+{
+  "template_id": "zh_19_01",
+  "pool_id": "pool_zh_19_01",
+  "concept_id": "zh_c19_animal_synthesis_blocks",
+  "interaction_type": "chinese_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_zh_19_01_001",
+      "pool_id": "pool_zh_19_01",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "s19_eag_tbb"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 4,
+        "story_lines_zh": [
+          "老鷹飛在公園上",
+          "台灣黑熊站左邊"
+        ],
+        "story_lines_ivs": [
+          "老鷹飛在公園上",
+          "台灣黑熊站左邊"
+        ],
+        "question_zh": "擺好兩隻山林動物",
+        "question_ivs": "擺好兩隻山林動物",
+        "scene_item_id": null,
+        "clue_label_zh": "老鷹在天上，黑熊在地上左",
+        "evidence_zh": "上老鷹左台灣黑熊",
+        "evidence_ivs": "上老鷹左台灣黑熊",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "pk",
+            "label_zh": "森林",
+            "label_ivs": "森林",
+            "row": 1,
+            "col": 1,
+            "icon_item_id": "park",
+            "color": null
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "eg",
+            "label_zh": "老鷹",
+            "label_ivs": "老鷹",
+            "icon_item_id": "eagle",
+            "color": null
+          },
+          {
+            "block_id": "tb",
+            "label_zh": "台灣黑熊",
+            "label_ivs": "台灣黑熊",
+            "icon_item_id": "taiwan_black_bear",
+            "color": null
+          }
+        ],
+        "expected_placements": {
+          "eg": [
+            0,
+            1
+          ],
+          "tb": [
+            1,
+            0
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_19_01_002",
+      "pool_id": "pool_zh_19_01",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "s19_pb_pg"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 4,
+        "story_lines_zh": [
+          "企鵝別放北極熊左",
+          "放右邊，馴鹿放下"
+        ],
+        "story_lines_ivs": [
+          "企鵝別放北極熊左",
+          "放右邊，馴鹿放下"
+        ],
+        "question_zh": "排好極地好夥伴！",
+        "question_ivs": "排好極地好夥伴！",
+        "scene_item_id": null,
+        "clue_label_zh": "企鵝右邊，馴鹿下面",
+        "evidence_zh": "右邊企鵝下面馴鹿",
+        "evidence_ivs": "右邊企鵝下面馴鹿",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "pb",
+            "label_zh": "北極熊",
+            "label_ivs": "北極熊",
+            "row": 0,
+            "col": 1,
+            "icon_item_id": "polar_bear",
+            "color": null
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "pg",
+            "label_zh": "企鵝",
+            "label_ivs": "企鵝",
+            "icon_item_id": "penguin",
+            "color": null
+          },
+          {
+            "block_id": "rd",
+            "label_zh": "馴鹿",
+            "label_ivs": "馴鹿",
+            "icon_item_id": "reindeer",
+            "color": null
+          }
+        ],
+        "expected_placements": {
+          "pg": [
+            0,
+            2
+          ],
+          "rd": [
+            1,
+            1
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_19_01_003",
+      "pool_id": "pool_zh_19_01",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "s19_pd_sp"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 4,
+        "story_lines_zh": [
+          "熊貓坐在草地左",
+          "笑笑羊站草地右"
+        ],
+        "story_lines_ivs": [
+          "熊貓坐在草地左",
+          "笑笑羊站草地右"
+        ],
+        "question_zh": "擺好兩隻草地朋友",
+        "question_ivs": "擺好兩隻草地朋友",
+        "scene_item_id": null,
+        "clue_label_zh": "草地夾在熊貓和羊中間",
+        "evidence_zh": "左熊貓中草地右笑笑羊",
+        "evidence_ivs": "左熊貓中草地右笑笑羊",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "pk",
+            "label_zh": "草地",
+            "label_ivs": "草地",
+            "row": 1,
+            "col": 1,
+            "icon_item_id": "park",
+            "color": null
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "pd",
+            "label_zh": "熊貓",
+            "label_ivs": "熊貓",
+            "icon_item_id": "panda",
+            "color": null
+          },
+          {
+            "block_id": "sp",
+            "label_zh": "笑笑羊",
+            "label_ivs": "笑笑羊",
+            "icon_item_id": "sheep",
+            "color": null
+          }
+        ],
+        "expected_placements": {
+          "pd": [
+            1,
+            0
+          ],
+          "sp": [
+            1,
+            2
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_19_01_004",
+      "pool_id": "pool_zh_19_01",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "s19_rd_eg"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 4,
+        "story_lines_zh": [
+          "老鷹不放小船下",
+          "飛船上面，鹿放右"
+        ],
+        "story_lines_ivs": [
+          "老鷹不放小船下",
+          "飛船上面，鹿放右"
+        ],
+        "question_zh": "排好老鷹和馴鹿！",
+        "question_ivs": "排好老鷹和馴鹿！",
+        "scene_item_id": null,
+        "clue_label_zh": "老鷹上方，馴鹿右邊",
+        "evidence_zh": "上方老鷹右邊馴鹿",
+        "evidence_ivs": "上方老鷹右邊馴鹿",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "bt",
+            "label_zh": "小船",
+            "label_ivs": "小船",
+            "row": 1,
+            "col": 1,
+            "icon_item_id": "boat",
+            "color": null
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "eg",
+            "label_zh": "老鷹",
+            "label_ivs": "老鷹",
+            "icon_item_id": "eagle",
+            "color": null
+          },
+          {
+            "block_id": "rd",
+            "label_zh": "馴鹿",
+            "label_ivs": "馴鹿",
+            "icon_item_id": "reindeer",
+            "color": null
+          }
+        ],
+        "expected_placements": {
+          "eg": [
+            0,
+            1
+          ],
+          "rd": [
+            1,
+            2
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_19_01_005",
+      "pool_id": "pool_zh_19_01",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "s19_tbb_pd"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 4,
+        "story_lines_zh": [
+          "熊貓不放公園上",
+          "放左邊，黑熊放右"
+        ],
+        "story_lines_ivs": [
+          "熊貓不放公園上",
+          "放左邊，黑熊放右"
+        ],
+        "question_zh": "幫兩隻熊排位子！",
+        "question_ivs": "幫兩隻熊排位子！",
+        "scene_item_id": null,
+        "clue_label_zh": "熊貓在左，台灣黑熊在右",
+        "evidence_zh": "左熊貓中公園右黑熊",
+        "evidence_ivs": "左熊貓中公園右黑熊",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "pk",
+            "label_zh": "公園",
+            "label_ivs": "公園",
+            "row": 0,
+            "col": 1,
+            "icon_item_id": "park",
+            "color": null
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "pd",
+            "label_zh": "熊貓",
+            "label_ivs": "熊貓",
+            "icon_item_id": "panda",
+            "color": null
+          },
+          {
+            "block_id": "tb",
+            "label_zh": "台灣黑熊",
+            "label_ivs": "台灣黑熊",
+            "icon_item_id": "taiwan_black_bear",
+            "color": null
+          }
+        ],
+        "expected_placements": {
+          "pd": [
+            0,
+            0
+          ],
+          "tb": [
+            0,
+            2
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_19_01_006",
+      "pool_id": "pool_zh_19_01",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "s19_sp_pg"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 4,
+        "story_lines_zh": [
+          "笑笑羊站小橋左",
+          "企鵝站小橋下面"
+        ],
+        "story_lines_ivs": [
+          "笑笑羊站小橋左",
+          "企鵝站小橋下面"
+        ],
+        "question_zh": "擺好兩隻小動物！",
+        "question_ivs": "擺好兩隻小動物！",
+        "scene_item_id": null,
+        "clue_label_zh": "左邊笑笑羊，下面企鵝",
+        "evidence_zh": "左笑笑羊下企鵝",
+        "evidence_ivs": "左笑笑羊下企鵝",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "br",
+            "label_zh": "小橋",
+            "label_ivs": "小橋",
+            "row": 0,
+            "col": 1,
+            "icon_item_id": "bridge",
+            "color": null
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "sp",
+            "label_zh": "笑笑羊",
+            "label_ivs": "笑笑羊",
+            "icon_item_id": "sheep",
+            "color": null
+          },
+          {
+            "block_id": "pg",
+            "label_zh": "企鵝",
+            "label_ivs": "企鵝",
+            "icon_item_id": "penguin",
+            "color": null
+          }
+        ],
+        "expected_placements": {
+          "sp": [
+            0,
+            0
+          ],
+          "pg": [
+            1,
+            1
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    }
+  ]
+}

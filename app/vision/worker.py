@@ -146,6 +146,7 @@ def run_worker_loop(conn: Connection, init_config: dict[str, Any]) -> None:
     yunet_path = str(init_config.get("yunet_path", "")).strip()
     sface_path = str(init_config.get("sface_path", "")).strip()
     landmarker_path = str(init_config.get("landmarker_path", "")).strip()
+    gesture_path = str(init_config.get("gesture_path", "")).strip()
 
     if not yunet_path or not sface_path or not landmarker_path:
         conn.send({"ready": False, "error": "Missing vision model paths in init_config."})
@@ -167,9 +168,19 @@ def run_worker_loop(conn: Connection, init_config: dict[str, Any]) -> None:
         running_mode=mp.tasks.vision.RunningMode.IMAGE,
         num_faces=2,
         output_facial_transformation_matrixes=True,
-        output_face_blendshapes=False,
+        output_face_blendshapes=True,
     )
     landmarker = mp.tasks.vision.FaceLandmarker.create_from_options(landmarker_options)
+
+    gesture_recognizer: Any = None
+    if gesture_path and os.path.isfile(gesture_path):
+        with contextlib.suppress(Exception):
+            g_opts = mp.tasks.vision.GestureRecognizerOptions(
+                base_options=mp.tasks.BaseOptions(model_asset_path=gesture_path),
+                running_mode=mp.tasks.vision.RunningMode.IMAGE,
+                num_hands=2,
+            )
+            gesture_recognizer = mp.tasks.vision.GestureRecognizer.create_from_options(g_opts)
 
     conn.send({"ready": True})
 
@@ -298,6 +309,63 @@ def run_worker_loop(conn: Connection, init_config: dict[str, Any]) -> None:
                         }
                     )
 
+                elif cmd == "detect_action":
+                    rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+                    mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
+                    lm_result = landmarker.detect(mp_image)
+
+                    faces_count = (
+                        len(lm_result.face_landmarks) if lm_result.face_landmarks else 0
+                    )
+                    yaw = None
+                    pitch = None
+                    if faces_count >= 1 and lm_result.facial_transformation_matrixes:
+                        yaw, pitch = extract_yaw_pitch_from_matrix(
+                            lm_result.facial_transformation_matrixes[0]
+                        )
+
+                    blendshapes: dict[str, float] = {}
+                    key_bs = {
+                        "jawOpen",
+                        "mouthSmileLeft",
+                        "mouthSmileRight",
+                        "eyeBlinkLeft",
+                        "eyeBlinkRight",
+                        "cheekPuff",
+                    }
+                    if faces_count >= 1 and lm_result.face_blendshapes:
+                        for cat in lm_result.face_blendshapes[0]:
+                            name = str(getattr(cat, "category_name", ""))
+                            if name in key_bs:
+                                blendshapes[name] = float(getattr(cat, "score", 0.0))
+
+                    hand_gesture: str | None = None
+                    hand_score = 0.0
+                    if gesture_recognizer is not None:
+                        g_res = gesture_recognizer.recognize(mp_image)
+                        for hand_list in getattr(g_res, "gestures", None) or []:
+                            for cand in hand_list:
+                                cname = str(getattr(cand, "category_name", "") or "")
+                                cscore = float(getattr(cand, "score", 0.0))
+                                if cname and cname != "None" and cscore > hand_score:
+                                    hand_gesture = cname
+                                    hand_score = cscore
+
+                    conn.send(
+                        {
+                            "req_id": req_id,
+                            "ok": True,
+                            "faces_count": faces_count,
+                            "luma": luma,
+                            "yaw": yaw,
+                            "pitch": pitch,
+                            "blendshapes": blendshapes,
+                            "hand_gesture": hand_gesture,
+                            "hand_score": hand_score,
+                            "gesture_available": gesture_recognizer is not None,
+                        }
+                    )
+
                 else:
                     conn.send(
                         {
@@ -311,5 +379,8 @@ def run_worker_loop(conn: Connection, init_config: dict[str, Any]) -> None:
     finally:
         with contextlib.suppress(Exception):
             landmarker.close()
+        if gesture_recognizer is not None:
+            with contextlib.suppress(Exception):
+                gesture_recognizer.close()
         with contextlib.suppress(Exception):
             conn.close()

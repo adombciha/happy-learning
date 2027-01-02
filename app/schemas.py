@@ -54,6 +54,7 @@ InteractionType = Literal[
     "rule_grid_v1",
     "math_path_v1",
     "english_quest_v1",
+    "chinese_quest_v1",
 ]
 STATEFUL_PUZZLE_INTERACTION_TYPES = frozenset(
     {"tower_hanoi_v1", "rule_grid_v1", "math_path_v1"}
@@ -65,9 +66,25 @@ SlotKind = Literal[
     "diagnostic_recharge",
     "logic_challenge",
     "english_quest",
+    "chinese_quest",
 ]
-StageTrack = Literal["core", "logic_challenge", "english_quest"]
+StageTrack = Literal["core", "logic_challenge", "english_quest", "chinese_quest"]
 EnglishMode = Literal["listen_picture", "phonics_letter", "sentence_scene"]
+ChineseMode = Literal["block_build", "order_blocks", "condition_pick", "body_action"]
+BodyActionCode = Literal[
+    "nod_yes",
+    "shake_no",
+    "look_left",
+    "look_right",
+    "look_up",
+    "open_mouth",
+    "smile_big",
+    "thumb_up",
+    "open_palm",
+    "victory",
+    "point_up",
+    "closed_fist",
+]
 PuzzleStepStatus = Literal[
     "applied",
     "illegal_reverted",
@@ -300,6 +317,73 @@ class EnglishVariant(BaseModel):
     canonical_signature: tuple[str, list[str]]
     story_panels: list[StoryPanel] = Field(default_factory=list)
     payload: EnglishQuestPayload
+
+
+class ChineseBlockItem(BaseModel):
+    block_id: str
+    label_zh: str
+    label_ivs: str
+    icon_item_id: str | None = None
+    color: str | None = None
+
+
+class ChineseAnchorBlock(BaseModel):
+    block_id: str
+    label_zh: str
+    label_ivs: str
+    row: int = Field(..., ge=0, le=3)
+    col: int = Field(..., ge=0, le=3)
+    icon_item_id: str | None = None
+    color: str | None = None
+
+
+class ChineseActionOption(BaseModel):
+    action_code: BodyActionCode
+    label_zh: str
+    label_ivs: str
+    icon_glyph: str = ""
+
+
+class ChineseQuestPayload(BaseModel):
+    mode: ChineseMode
+    difficulty_tier: Literal[1, 2, 3, 4] = 1
+    story_lines_zh: list[str]
+    story_lines_ivs: list[str]
+    question_zh: str
+    question_ivs: str
+    scene_item_id: str | None = None
+    clue_label_zh: str = ""
+    evidence_zh: str = ""
+    evidence_ivs: str = ""
+    prompt_cue: LocalizedRichCue
+    closure_cue: LocalizedRichCue
+    grid_rows: int = Field(2, ge=1, le=3)
+    grid_cols: int = Field(3, ge=2, le=3)
+    anchor_blocks: list[ChineseAnchorBlock] = Field(default_factory=list)
+    blocks: list[ChineseBlockItem] = Field(default_factory=list)
+    expected_placements: dict[str, list[int]] = Field(default_factory=dict)
+    expected_order: list[str] = Field(default_factory=list)
+    expected_ids: list[str] = Field(default_factory=list)
+    expected_action: BodyActionCode | None = None
+    action_options: list[ChineseActionOption] = Field(default_factory=list)
+
+
+class ChineseVariant(BaseModel):
+    variant_id: str
+    pool_id: str
+    active: bool = True
+    canonical_signature: tuple[str, list[str]]
+    story_panels: list[StoryPanel] = Field(default_factory=list)
+    payload: ChineseQuestPayload
+
+
+class VisionActionResponse(BaseModel):
+    ml_available: bool = False
+    gesture_available: bool = False
+    detected_action: BodyActionCode | None = None
+    matched: bool = False
+    progress: float = Field(0.0, ge=0.0, le=1.0)
+    feedback_zh: str = ""
 
 
 class RuleFeedbackCue(BaseModel):
@@ -590,6 +674,7 @@ class ClosureSpec(BaseModel):
         "ruler_demo",
         "fraction_demo",
         "english_demo",
+        "chinese_demo",
     ]
     highlight_groups: list[int]
     duration_ms: int = Field(2000, ge=0)

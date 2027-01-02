@@ -26,7 +26,13 @@ from app.config import (
     Settings,
     get_settings,
 )
-from app.schemas import AvatarAnchor, FaceScanResponse, VisionFrameResponse
+from app.schemas import (
+    AvatarAnchor,
+    BodyActionCode,
+    FaceScanResponse,
+    VisionActionResponse,
+    VisionFrameResponse,
+)
 from app.vision import enroll_helper
 from app.vision.attention_engine import AttentionEngine
 from app.vision.worker import run_worker_loop
@@ -145,11 +151,15 @@ class VisionManager:
         for pkg in ("cv2", "mediapipe", "numpy"):
             if importlib.util.find_spec(pkg) is None:
                 return None
-        return {
+        cfg = {
             "yunet_path": str(yunet),
             "sface_path": str(sface),
             "landmarker_path": str(landmarker),
         }
+        gesture = self._settings.resolve_vision_model_path("gesture")
+        if gesture is not None and gesture.is_file():
+            cfg["gesture_path"] = str(gesture)
+        return cfg
 
     def _kill_worker_locked(self) -> None:
         """Terminate, join(2.0), and force-kill the worker process if unresponsive."""
@@ -516,6 +526,48 @@ class VisionManager:
             ml_available=True,
             attention_state=attention_state,
             retry_after_sec=None,
+        )
+
+    def detect_body_action(
+        self,
+        session_id: str,
+        device_id: str,
+        raw_bytes: bytes,
+        *,
+        expected_action: BodyActionCode,
+        baseline_yaw: float | None = None,
+        baseline_pitch: float | None = None,
+        now: float | None = None,
+    ) -> VisionActionResponse:
+        """Evaluate face/head/hand comprehension action via worker and AttentionEngine."""
+        res, _ = self._enqueue_job(
+            device_id,
+            "attention_frame",
+            "detect_action",
+            {"raw_bytes": raw_bytes},
+        )
+        if res is None or res.get("dropped") or not res.get("ok", False):
+            return VisionActionResponse(
+                ml_available=False,
+                gesture_available=False,
+                matched=False,
+                progress=0.0,
+                feedback_zh="偵測忙碌中，也可以點下方按鈕喔！",
+            )
+        return self._engine.evaluate_body_action(
+            session_id,
+            expected_action,
+            faces_count=int(res.get("faces_count", 0)),
+            luma=float(res.get("luma", 0.0)),
+            yaw=res.get("yaw"),
+            pitch=res.get("pitch"),
+            blendshapes=res.get("blendshapes"),
+            hand_gesture=res.get("hand_gesture"),
+            hand_score=float(res.get("hand_score", 0.0)),
+            gesture_available=bool(res.get("gesture_available", False)),
+            baseline_yaw=baseline_yaw,
+            baseline_pitch=baseline_pitch,
+            now=now,
         )
 
     def consume_nudge(self, session_id: str) -> bool:

@@ -1,0 +1,585 @@
+{
+  "template_id": "zh_10_02",
+  "pool_id": "pool_zh_10_02",
+  "concept_id": "zh_c10_mid_action_review",
+  "interaction_type": "chinese_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_zh_10_02_001",
+      "pool_id": "pool_zh_10_02",
+      "active": true,
+      "canonical_signature": [
+        "body_action",
+        [
+          "r10_act_panda"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "body_action",
+        "difficulty_tier": 2,
+        "story_lines_zh": [
+          "熊貓最愛吃竹子",
+          "對點頭錯搖頭"
+        ],
+        "story_lines_ivs": [
+          "熊貓最愛吃竹子",
+          "對點頭錯搖頭"
+        ],
+        "question_zh": "這句話是真的嗎？",
+        "question_ivs": "這句話是真的嗎？",
+        "scene_item_id": "panda",
+        "clue_label_zh": "回想熊貓喜歡的食物",
+        "evidence_zh": "沒錯，點點頭回答",
+        "evidence_ivs": "沒錯，點點頭回答",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_596f7412e9",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read carefully and act it out!",
+            "zh_tw": {
+              "plain": "想清楚再做動作回答！",
+              "ivs": "想清楚再做動作回答！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_248ebb092d",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great try! Check the story clue!",
+            "zh_tw": {
+              "plain": "沒關係！再看一次句子！",
+              "ivs": "沒關係！再看一次句子！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": "nod_yes",
+        "action_options": [
+          {
+            "action_code": "nod_yes",
+            "label_zh": "點點頭",
+            "label_ivs": "點點頭",
+            "icon_glyph": "🙆"
+          },
+          {
+            "action_code": "shake_no",
+            "label_zh": "搖搖頭",
+            "label_ivs": "搖搖頭",
+            "icon_glyph": "🙅"
+          },
+          {
+            "action_code": "open_palm",
+            "label_zh": "張開手",
+            "label_ivs": "張開手",
+            "icon_glyph": "✋"
+          },
+          {
+            "action_code": "closed_fist",
+            "label_zh": "握拳頭",
+            "label_ivs": "握拳頭",
+            "icon_glyph": "✊"
+          }
+        ]
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_10_02_002",
+      "pool_id": "pool_zh_10_02",
+      "active": true,
+      "canonical_signature": [
+        "body_action",
+        [
+          "r10_act_polar"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "body_action",
+        "difficulty_tier": 2,
+        "story_lines_zh": [
+          "北極熊住沙漠嗎",
+          "對點頭錯搖頭"
+        ],
+        "story_lines_ivs": [
+          "北極熊住沙漠嗎",
+          "對點頭錯搖頭"
+        ],
+        "question_zh": "用動作回答吧！",
+        "question_ivs": "用動作回答吧！",
+        "scene_item_id": "polar_bear",
+        "clue_label_zh": "北極熊厚毛是為了保暖",
+        "evidence_zh": "錯，牠住雪地要搖頭",
+        "evidence_ivs": "錯，牠住雪地要搖頭",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_596f7412e9",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read carefully and act it out!",
+            "zh_tw": {
+              "plain": "想清楚再做動作回答！",
+              "ivs": "想清楚再做動作回答！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_248ebb092d",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great try! Check the story clue!",
+            "zh_tw": {
+              "plain": "沒關係！再看一次句子！",
+              "ivs": "沒關係！再看一次句子！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": "shake_no",
+        "action_options": [
+          {
+            "action_code": "shake_no",
+            "label_zh": "搖搖頭",
+            "label_ivs": "搖搖頭",
+            "icon_glyph": "🙅"
+          },
+          {
+            "action_code": "nod_yes",
+            "label_zh": "點點頭",
+            "label_ivs": "點點頭",
+            "icon_glyph": "🙆"
+          },
+          {
+            "action_code": "victory",
+            "label_zh": "比勝利",
+            "label_ivs": "比勝利",
+            "icon_glyph": "✌️"
+          },
+          {
+            "action_code": "thumb_up",
+            "label_zh": "比個讚",
+            "label_ivs": "比個讚",
+            "icon_glyph": "👍"
+          }
+        ]
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_10_02_003",
+      "pool_id": "pool_zh_10_02",
+      "active": true,
+      "canonical_signature": [
+        "body_action",
+        [
+          "r10_act_help"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "body_action",
+        "difficulty_tier": 2,
+        "story_lines_zh": [
+          "看到朋友跌倒了",
+          "扶他起來比個讚"
+        ],
+        "story_lines_ivs": [
+          "看到朋友跌倒了",
+          "扶他起來比個讚"
+        ],
+        "question_zh": "這好行為比什麼？",
+        "question_ivs": "這好行為比什麼？",
+        "scene_item_id": "heart",
+        "clue_label_zh": "誇獎樂於助人的舉動",
+        "evidence_zh": "比個讚稱讚好行為",
+        "evidence_ivs": "比個讚稱讚好行為",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_596f7412e9",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read carefully and act it out!",
+            "zh_tw": {
+              "plain": "想清楚再做動作回答！",
+              "ivs": "想清楚再做動作回答！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_248ebb092d",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great try! Check the story clue!",
+            "zh_tw": {
+              "plain": "沒關係！再看一次句子！",
+              "ivs": "沒關係！再看一次句子！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": "thumb_up",
+        "action_options": [
+          {
+            "action_code": "thumb_up",
+            "label_zh": "比個讚",
+            "label_ivs": "比個讚",
+            "icon_glyph": "👍"
+          },
+          {
+            "action_code": "shake_no",
+            "label_zh": "搖搖頭",
+            "label_ivs": "搖搖頭",
+            "icon_glyph": "🙅"
+          },
+          {
+            "action_code": "look_left",
+            "label_zh": "看左邊",
+            "label_ivs": "看左邊",
+            "icon_glyph": "👈"
+          },
+          {
+            "action_code": "open_mouth",
+            "label_zh": "張大嘴",
+            "label_ivs": "張大嘴",
+            "icon_glyph": "😮"
+          }
+        ]
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_10_02_004",
+      "pool_id": "pool_zh_10_02",
+      "active": true,
+      "canonical_signature": [
+        "body_action",
+        [
+          "r10_act_stop"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "body_action",
+        "difficulty_tier": 2,
+        "story_lines_zh": [
+          "馬路上有車衝過",
+          "舉手掌停下來等"
+        ],
+        "story_lines_ivs": [
+          "馬路上有車衝過",
+          "舉手掌停下來等"
+        ],
+        "question_zh": "請做出安全手勢！",
+        "question_ivs": "請做出安全手勢！",
+        "scene_item_id": "car",
+        "clue_label_zh": "停下來保護自己",
+        "evidence_zh": "張開手掌代表停下",
+        "evidence_ivs": "張開手掌代表停下",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_596f7412e9",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read carefully and act it out!",
+            "zh_tw": {
+              "plain": "想清楚再做動作回答！",
+              "ivs": "想清楚再做動作回答！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_248ebb092d",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great try! Check the story clue!",
+            "zh_tw": {
+              "plain": "沒關係！再看一次句子！",
+              "ivs": "沒關係！再看一次句子！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": "open_palm",
+        "action_options": [
+          {
+            "action_code": "open_palm",
+            "label_zh": "張開手",
+            "label_ivs": "張開手",
+            "icon_glyph": "✋"
+          },
+          {
+            "action_code": "victory",
+            "label_zh": "比勝利",
+            "label_ivs": "比勝利",
+            "icon_glyph": "✌️"
+          },
+          {
+            "action_code": "thumb_up",
+            "label_zh": "比個讚",
+            "label_ivs": "比個讚",
+            "icon_glyph": "👍"
+          },
+          {
+            "action_code": "smile_big",
+            "label_zh": "笑一笑",
+            "label_ivs": "笑一笑",
+            "icon_glyph": "😊"
+          }
+        ]
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_10_02_005",
+      "pool_id": "pool_zh_10_02",
+      "active": true,
+      "canonical_signature": [
+        "body_action",
+        [
+          "r10_act_yay"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "body_action",
+        "difficulty_tier": 2,
+        "story_lines_zh": [
+          "完成前十章任務",
+          "一起比勝利合影"
+        ],
+        "story_lines_ivs": [
+          "完成前十章任務",
+          "一起比勝利合影"
+        ],
+        "question_zh": "比出慶祝手勢！",
+        "question_ivs": "比出慶祝手勢！",
+        "scene_item_id": "star",
+        "clue_label_zh": "兩根手指比出勝利符號",
+        "evidence_zh": "比勝利慶祝通關",
+        "evidence_ivs": "比勝利慶祝通關",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_596f7412e9",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read carefully and act it out!",
+            "zh_tw": {
+              "plain": "想清楚再做動作回答！",
+              "ivs": "想清楚再做動作回答！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_248ebb092d",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great try! Check the story clue!",
+            "zh_tw": {
+              "plain": "沒關係！再看一次句子！",
+              "ivs": "沒關係！再看一次句子！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": "victory",
+        "action_options": [
+          {
+            "action_code": "victory",
+            "label_zh": "比勝利",
+            "label_ivs": "比勝利",
+            "icon_glyph": "✌️"
+          },
+          {
+            "action_code": "closed_fist",
+            "label_zh": "握拳頭",
+            "label_ivs": "握拳頭",
+            "icon_glyph": "✊"
+          },
+          {
+            "action_code": "open_palm",
+            "label_zh": "張開手",
+            "label_ivs": "張開手",
+            "icon_glyph": "✋"
+          },
+          {
+            "action_code": "look_up",
+            "label_zh": "看上面",
+            "label_ivs": "看上面",
+            "icon_glyph": "👆"
+          }
+        ]
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_10_02_006",
+      "pool_id": "pool_zh_10_02",
+      "active": true,
+      "canonical_signature": [
+        "body_action",
+        [
+          "r10_act_smile"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "body_action",
+        "difficulty_tier": 2,
+        "story_lines_zh": [
+          "收到生日大蛋糕",
+          "開心對大家笑吧"
+        ],
+        "story_lines_ivs": [
+          "收到生日大蛋糕",
+          "開心對大家笑吧"
+        ],
+        "question_zh": "做出開心的表情！",
+        "question_ivs": "做出開心的表情！",
+        "scene_item_id": "cake",
+        "clue_label_zh": "嘴角往上彎笑一個",
+        "evidence_zh": "開心笑一笑",
+        "evidence_ivs": "開心笑一笑",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_596f7412e9",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read carefully and act it out!",
+            "zh_tw": {
+              "plain": "想清楚再做動作回答！",
+              "ivs": "想清楚再做動作回答！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_248ebb092d",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Great try! Check the story clue!",
+            "zh_tw": {
+              "plain": "沒關係！再看一次句子！",
+              "ivs": "沒關係！再看一次句子！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": "smile_big",
+        "action_options": [
+          {
+            "action_code": "smile_big",
+            "label_zh": "笑一笑",
+            "label_ivs": "笑一笑",
+            "icon_glyph": "😊"
+          },
+          {
+            "action_code": "open_mouth",
+            "label_zh": "張大嘴",
+            "label_ivs": "張大嘴",
+            "icon_glyph": "😮"
+          },
+          {
+            "action_code": "look_right",
+            "label_zh": "看右邊",
+            "label_ivs": "看右邊",
+            "icon_glyph": "👉"
+          },
+          {
+            "action_code": "shake_no",
+            "label_zh": "搖搖頭",
+            "label_ivs": "搖搖頭",
+            "icon_glyph": "🙅"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -29,6 +29,7 @@ import { renderTwoLockMath, normalizeLock2Value } from "./components/two_lock_ma
 import { renderBossArena } from "./components/boss_arena.js";
 import { renderEcoComic } from "./components/eco_comic.js";
 import { renderEnglishQuest } from "./components/english_quest.js";
+import { clearChineseDraft, renderChineseQuest } from "./components/chinese_quest.js";
 import { RulePuzzleController } from "./components/rule_puzzle.js";
 import {
   renderLockedOverlay,
@@ -151,6 +152,11 @@ class WorkspaceApp {
     this._dispatchTimer = null;
     this._closureTimer = null;
     this._handDemoTimer = null;
+    this._actionPollTimer = null;
+    this._actionFallbackTimer = null;
+    this._actionLiveState = null;
+    this._showActionTouchFallback = false;
+    this._actionPollInFlight = false;
     this._scanAbort = false;
 
     this._bindGlobalInputGuards();
@@ -471,7 +477,88 @@ class WorkspaceApp {
       clearTimeout(this._handDemoTimer);
       this._handDemoTimer = null;
     }
+    this._stopActionLoops();
     this.puzzleController?.disposeTimers();
+  }
+
+  _stopActionLoops() {
+    if (this._actionPollTimer) {
+      clearInterval(this._actionPollTimer);
+      this._actionPollTimer = null;
+    }
+    if (this._actionFallbackTimer) {
+      clearTimeout(this._actionFallbackTimer);
+      this._actionFallbackTimer = null;
+    }
+    this._actionPollInFlight = false;
+  }
+
+  _startActionLoopsIfNeeded() {
+    this._stopActionLoops();
+    const v = this.currentVariant;
+    if (
+      this.sm.topPhase !== TOP_PHASES.ENCOUNTER ||
+      this.sm.subPhase !== SUB_PHASES.CHINESE_QUEST ||
+      v?.interaction_type !== "chinese_quest_v1" ||
+      v?.payload?.mode !== "body_action"
+    ) {
+      return;
+    }
+    this._actionLiveState = null;
+    this._showActionTouchFallback = !this.health?.vision_ready;
+    if (!this.health?.vision_ready) {
+      return;
+    }
+    const expectedAction = v.payload.expected_action;
+    this._actionFallbackTimer = setTimeout(() => {
+      if (this.sm.subPhase === SUB_PHASES.CHINESE_QUEST && !this._showActionTouchFallback) {
+        this._showActionTouchFallback = true;
+        this.render();
+      }
+    }, 8000);
+
+    const ensureAndPoll = async () => {
+      if (this._actionPollInFlight || this.sm.subPhase !== SUB_PHASES.CHINESE_QUEST) return;
+      if (!this.media.mediaStream) {
+        await this.media.initMedia({ useCamera: true }).catch(() => {});
+      }
+      if (!this.media.mediaStream) {
+        this._showActionTouchFallback = true;
+        this._stopActionLoops();
+        this.render();
+        return;
+      }
+      this._actionPollInFlight = true;
+      try {
+        const blob = await this.media.captureJpegFrame();
+        if (!blob) return;
+        const res = await this.api.sendVisionAction(blob, expectedAction);
+        if (this.sm.subPhase !== SUB_PHASES.CHINESE_QUEST) return;
+        this._actionLiveState = res;
+        if (res && res.gesture_available === false) {
+          const isHand = [
+            "thumb_up",
+            "open_palm",
+            "victory",
+            "point_up",
+            "closed_fist",
+          ].includes(expectedAction);
+          if (isHand) this._showActionTouchFallback = true;
+        }
+        if (res?.matched) {
+          this._stopActionLoops();
+          this._submitAnswer(null, { action: expectedAction, via: "camera" }, 0);
+          return;
+        }
+        this.render();
+      } catch (_) {
+        this._showActionTouchFallback = true;
+        this.render();
+      } finally {
+        this._actionPollInFlight = false;
+      }
+    };
+    this._actionPollTimer = setInterval(ensureAndPoll, 550);
   }
 
   _transitionToLocked(ledgerStatus, restRemainingSec = 0) {
@@ -778,6 +865,10 @@ class WorkspaceApp {
       this.sm.setSubPhase(SUB_PHASES.ECO_COMIC);
     } else if (v.interaction_type === "english_quest_v1") {
       this.sm.setSubPhase(SUB_PHASES.ENGLISH_QUEST);
+    } else if (v.interaction_type === "chinese_quest_v1") {
+      clearChineseDraft(v.variant_id);
+      this.sm.setSubPhase(SUB_PHASES.CHINESE_QUEST);
+      this._startActionLoopsIfNeeded();
     } else if (v.lock1_passed || Number(v.current_lock_step) === 2) {
       this.sm.setSubPhase(SUB_PHASES.LOCK2_TENFRAME);
     } else {
@@ -949,7 +1040,10 @@ class WorkspaceApp {
         "沒關係，我們一起看看怎麼分組，再換一題試試！";
       this.sm.setSubPhase(SUB_PHASES.CLOSURE_DEMO);
       this.render();
-      if (this.currentVariant?.interaction_type === "english_quest_v1") {
+      if (
+        this.currentVariant?.interaction_type === "english_quest_v1" ||
+        this.currentVariant?.interaction_type === "chinese_quest_v1"
+      ) {
         const cCue = this.currentVariant?.payload?.closure_cue;
         if (cCue?.audio?.asset_id) {
           this.media.playCue(cCue.audio.asset_id, cCue.audio.duration_ms || 1200);
@@ -967,6 +1061,13 @@ class WorkspaceApp {
             const p = res.next_variant.payload || {};
             if (res.next_variant.interaction_type === "english_quest_v1") {
               this.guidedAnswer = p.correct_option_id ?? null;
+            } else if (res.next_variant.interaction_type === "chinese_quest_v1") {
+              this.guidedAnswer = {
+                placements: p.expected_placements || {},
+                order: p.expected_order || [],
+                selected_ids: p.expected_ids || [],
+                action: p.expected_action || null,
+              };
             } else {
               this.guidedAnswer =
                 res.next_variant.lock1_passed || Number(res.next_variant.current_lock_step) === 2
@@ -1404,6 +1505,17 @@ class WorkspaceApp {
     const coreStages = visibleStages.filter(isCoreTrack);
     const logicStages = visibleStages.filter((s) => s.stage_track === "logic_challenge");
     const englishStages = visibleStages.filter((s) => s.stage_track === "english_quest");
+    const chineseStages = visibleStages.filter((s) => s.stage_track === "chinese_quest");
+    const parallelTrackCount =
+      (logicStages.length > 0 ? 1 : 0) +
+      (englishStages.length > 0 ? 1 : 0) +
+      (chineseStages.length > 0 ? 1 : 0);
+    const bandTrackClasses = [
+      parallelTrackCount >= 2 ? "has-dual-tracks" : "",
+      parallelTrackCount >= 3 ? "has-triple-tracks" : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
 
     const lockerUsed = Number(this.quota?.locker_visits_this_turn || 0) >= 1;
     const isTwilightOrGrace =
@@ -1509,9 +1621,9 @@ class WorkspaceApp {
         </div>
 
         ${
-          logicStages.length > 0 || englishStages.length > 0
+          parallelTrackCount > 0
             ? `
-          <div class="mq-logic-stage-band ${logicStages.length > 0 && englishStages.length > 0 ? "has-dual-tracks" : ""}" data-testid="logic-stage-band">
+          <div class="mq-logic-stage-band ${bandTrackClasses}" data-testid="logic-stage-band">
             ${logicStages
               .map((stg) => {
                 const status = stg.progress?.status || "available";
@@ -1660,6 +1772,63 @@ class WorkspaceApp {
                           : status === "cleared"
                           ? "再挑戰一次"
                           : "開始英文冒險"
+                      }
+                    </button>
+                  </article>
+                `;
+              })
+              .join("")}
+            ${chineseStages
+              .map((stg) => {
+                const status = stg.progress?.status || "available";
+                const stars = Number(stg.progress?.stars || 0);
+                const locked = status === "locked";
+                const isParked = parkedStageId === stg.stage_id;
+                const disabled = locked || (isTwilightOrGrace && !isParked);
+                const starText = "★".repeat(stars) + "☆".repeat(Math.max(0, 3 - stars));
+                const prereqStage = stg.unlock_after_stage_id
+                  ? stages.find((s) => s.stage_id === stg.unlock_after_stage_id)
+                  : null;
+                const lockedLabel = prereqStage ? "完成前關解鎖" : "尚未解鎖";
+
+                return `
+                  <article
+                    class="mq-logic-card mq-chinese-card ${isParked ? "is-parked" : ""}"
+                    data-status="${esc(status)}"
+                    data-has-checkpoint="${isParked ? "true" : "false"}"
+                    data-stage-id="${esc(stg.stage_id)}"
+                    data-testid="stage-card-${esc(stg.stage_id)}"
+                  >
+                    <div class="mq-logic-card-info">
+                      <span class="mq-pill mq-zh-badge">國語理解</span>
+                      <div style="min-width:0;">
+                        <div style="font-weight:900;font-size:0.95rem;">${esc(stg.title_zh)}</div>
+                        <div style="font-size:0.8rem;color:var(--ink-muted);font-weight:700;">
+                          積木動作挑戰 · ${esc(starText)}
+                        </div>
+                      </div>
+                      <div class="mq-logic-zh zh-vertical" data-testid="stage-zh-${esc(stg.stage_id)}">
+                        ${formatVerticalZhHtml(stg.title_ivs || stg.title_zh)}
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      class="mq-btn ${locked ? "mq-btn-secondary" : "mq-btn-primary"}"
+                      data-start-stage="${esc(stg.stage_id)}"
+                      data-testid="btn-start-${esc(stg.stage_id)}"
+                      ${disabled ? "disabled" : ""}
+                    >
+                      ${
+                        locked
+                          ? esc(lockedLabel)
+                          : isTwilightOrGrace && !isParked
+                          ? "黃昏時間禁開"
+                          : isParked
+                          ? "繼續上次挑戰"
+                          : status === "cleared"
+                          ? "再玩一次"
+                          : "開始國語"
                       }
                     </button>
                   </article>
@@ -1888,6 +2057,7 @@ class WorkspaceApp {
       SUB_PHASES.LOCK2_TENFRAME,
       SUB_PHASES.ECO_COMIC,
       SUB_PHASES.ENGLISH_QUEST,
+      SUB_PHASES.CHINESE_QUEST,
     ].includes(this.sm.subPhase);
 
     if (this.currentVariant?.interaction_type === "micro_comic_v1") {
@@ -1912,6 +2082,32 @@ class WorkspaceApp {
         inputsDisabled,
         onReplayCue: (cue) => this._replayActiveCue(cue),
         onSelectOption: (optId, idx) => this._submitAnswer(null, optId, idx),
+      });
+      this.flipAnimate = false;
+    } else if (this.currentVariant?.interaction_type === "chinese_quest_v1") {
+      renderChineseQuest(interactionSlot, {
+        variant: this.currentVariant,
+        worldManifest: this.worldManifest || {},
+        subPhase: this.sm.subPhase,
+        subtitleLit: this.subtitleLit,
+        closureMessage: this.closureMessage,
+        guidedAnswer: this.guidedAnswer,
+        flipAnimate: this.flipAnimate,
+        inputsDisabled,
+        visionReady: Boolean(this.health?.vision_ready),
+        actionLiveState: this._actionLiveState,
+        showTouchFallback: this._showActionTouchFallback,
+        onReplayCue: (cue) => this._replayActiveCue(cue),
+        onRequestTouchFallback: () => {
+          this._showActionTouchFallback = true;
+          this._stopActionLoops();
+          this.render();
+        },
+        onSubmitAnswer: (payloadObj) => {
+          this._stopActionLoops();
+          clearChineseDraft(this.currentVariant?.variant_id);
+          this._submitAnswer(null, payloadObj, 0);
+        },
       });
       this.flipAnimate = false;
     } else {

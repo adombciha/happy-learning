@@ -125,6 +125,7 @@ class Settings(BaseSettings):
     yunet_model_file: str = ""
     sface_model_file: str = ""
     landmarker_model_file: str = ""
+    gesture_model_file: str = ""
 
     @field_validator("tls_cert_file", "tls_key_file", "gemini_api_key_file", mode="before")
     @classmethod
@@ -143,6 +144,7 @@ class Settings(BaseSettings):
             "yunet": self.yunet_model_file,
             "sface": self.sface_model_file,
             "landmarker": self.landmarker_model_file,
+            "gesture": self.gesture_model_file,
         }
         filename = env_filename_map.get(model_role, "").strip()
         if not filename and self.assets_manifest_path.is_file():

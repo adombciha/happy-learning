@@ -1,0 +1,627 @@
+{
+  "template_id": "zh_09_02",
+  "pool_id": "pool_zh_09_02",
+  "concept_id": "zh_c09_habit_negation_filter",
+  "interaction_type": "chinese_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_zh_09_02_001",
+      "pool_id": "pool_zh_09_02",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "fly_animals"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 2,
+        "story_lines_zh": [
+          "找會飛的動物",
+          "不要挑會游的魚"
+        ],
+        "story_lines_ivs": [
+          "找會飛的動物",
+          "不要挑會游的魚"
+        ],
+        "question_zh": "挑兩隻會飛的！",
+        "question_ivs": "挑兩隻會飛的！",
+        "scene_item_id": null,
+        "clue_label_zh": "只有長翅膀飛高的才算",
+        "evidence_zh": "老鷹和小鳥會飛翔",
+        "evidence_ivs": "老鷹和小鳥會飛翔",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "eg",
+            "label_zh": "老鷹",
+            "label_ivs": "老鷹",
+            "icon_item_id": "eagle",
+            "color": null
+          },
+          {
+            "block_id": "bd",
+            "label_zh": "小鳥",
+            "label_ivs": "小鳥",
+            "icon_item_id": "bird",
+            "color": null
+          },
+          {
+            "block_id": "fs",
+            "label_zh": "小魚",
+            "label_ivs": "小魚",
+            "icon_item_id": "fish",
+            "color": null
+          },
+          {
+            "block_id": "fr",
+            "label_zh": "青蛙",
+            "label_ivs": "青蛙",
+            "icon_item_id": "frog",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "eg",
+          "bd"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_09_02_002",
+      "pool_id": "pool_zh_09_02",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "sweet_snacks"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 2,
+        "story_lines_zh": [
+          "野餐帶兩樣甜點",
+          "不要帶生紅蘿蔔"
+        ],
+        "story_lines_ivs": [
+          "野餐帶兩樣甜點",
+          "不要帶生紅蘿蔔"
+        ],
+        "question_zh": "哪兩樣是甜點？",
+        "question_ivs": "哪兩樣是甜點？",
+        "scene_item_id": null,
+        "clue_label_zh": "挑甜甜的點心類",
+        "evidence_zh": "蛋糕和餅乾都是甜點",
+        "evidence_ivs": "蛋糕和餅乾都是甜點",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "ck",
+            "label_zh": "蛋糕",
+            "label_ivs": "蛋糕",
+            "icon_item_id": "cake",
+            "color": null
+          },
+          {
+            "block_id": "co",
+            "label_zh": "餅乾",
+            "label_ivs": "餅乾",
+            "icon_item_id": "cookie",
+            "color": null
+          },
+          {
+            "block_id": "cr",
+            "label_zh": "紅蘿蔔",
+            "label_ivs": "紅蘿蔔",
+            "icon_item_id": "carrot",
+            "color": null
+          },
+          {
+            "block_id": "bk",
+            "label_zh": "書本",
+            "label_ivs": "書本",
+            "icon_item_id": "book",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "ck",
+          "co"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_09_02_003",
+      "pool_id": "pool_zh_09_02",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "see_and_smell"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 2,
+        "story_lines_zh": [
+          "找臉上兩個部位",
+          "不要選腳和耳朵"
+        ],
+        "story_lines_ivs": [
+          "找臉上兩個部位",
+          "不要選腳和耳朵"
+        ],
+        "question_zh": "挑出眼睛和鼻子！",
+        "question_ivs": "挑出眼睛和鼻子！",
+        "scene_item_id": null,
+        "clue_label_zh": "排除耳朵與腳丫",
+        "evidence_zh": "眼睛和鼻子符合條件",
+        "evidence_ivs": "眼睛和鼻子符合條件",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "ey",
+            "label_zh": "眼睛",
+            "label_ivs": "眼睛",
+            "icon_item_id": "eye",
+            "color": null
+          },
+          {
+            "block_id": "ns",
+            "label_zh": "鼻子",
+            "label_ivs": "鼻子",
+            "icon_item_id": "nose",
+            "color": null
+          },
+          {
+            "block_id": "ft",
+            "label_zh": "腳掌",
+            "label_ivs": "腳掌",
+            "icon_item_id": "foot",
+            "color": null
+          },
+          {
+            "block_id": "er",
+            "label_zh": "耳朵",
+            "label_ivs": "耳朵",
+            "icon_item_id": "ear",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "ey",
+          "ns"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_09_02_004",
+      "pool_id": "pool_zh_09_02",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "round_shapes"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 2,
+        "story_lines_zh": [
+          "只挑有角的圖形",
+          "不要選圓圓圖形"
+        ],
+        "story_lines_ivs": [
+          "只挑有角的圖形",
+          "不要選圓圓圖形"
+        ],
+        "question_zh": "哪兩個有尖角？",
+        "question_ivs": "哪兩個有尖角？",
+        "scene_item_id": null,
+        "clue_label_zh": "數一數哪個沒有直直邊角",
+        "evidence_zh": "正方形三角形都有角",
+        "evidence_ivs": "正方形三角形都有角",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "sq",
+            "label_zh": "正方形",
+            "label_ivs": "正方形",
+            "icon_item_id": "square",
+            "color": null
+          },
+          {
+            "block_id": "tr",
+            "label_zh": "三角形",
+            "label_ivs": "三角形",
+            "icon_item_id": "triangle",
+            "color": null
+          },
+          {
+            "block_id": "cr",
+            "label_zh": "圓形",
+            "label_ivs": "圓形",
+            "icon_item_id": "circle",
+            "color": null
+          },
+          {
+            "block_id": "ht",
+            "label_zh": "愛心",
+            "label_ivs": "愛心",
+            "icon_item_id": "heart",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "sq",
+          "tr"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_09_02_005",
+      "pool_id": "pool_zh_09_02",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "time_items"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 2,
+        "story_lines_zh": [
+          "找計時與量長物",
+          "不要挑食物水果"
+        ],
+        "story_lines_ivs": [
+          "找計時與量長物",
+          "不要挑食物水果"
+        ],
+        "question_zh": "哪兩樣是工具？",
+        "question_ivs": "哪兩樣是工具？",
+        "scene_item_id": null,
+        "clue_label_zh": "排除蘋果和麵包",
+        "evidence_zh": "時鐘和直尺都是工具",
+        "evidence_ivs": "時鐘和直尺都是工具",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "cl",
+            "label_zh": "時鐘",
+            "label_ivs": "時鐘",
+            "icon_item_id": "clock",
+            "color": null
+          },
+          {
+            "block_id": "rl",
+            "label_zh": "直尺",
+            "label_ivs": "直尺",
+            "icon_item_id": "ruler",
+            "color": null
+          },
+          {
+            "block_id": "ap",
+            "label_zh": "蘋果",
+            "label_ivs": "蘋果",
+            "icon_item_id": "apple",
+            "color": null
+          },
+          {
+            "block_id": "br",
+            "label_zh": "麵包",
+            "label_ivs": "麵包",
+            "icon_item_id": "bread",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "cl",
+          "rl"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_09_02_006",
+      "pool_id": "pool_zh_09_02",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "weather_wet"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 2,
+        "story_lines_zh": [
+          "挑兩樣雨天常見",
+          "不要大熱天太陽"
+        ],
+        "story_lines_ivs": [
+          "挑兩樣雨天常見",
+          "不要大熱天太陽"
+        ],
+        "question_zh": "雨天常見哪兩樣？",
+        "question_ivs": "雨天常見哪兩樣？",
+        "scene_item_id": null,
+        "clue_label_zh": "排除太陽與月亮",
+        "evidence_zh": "烏雲和雨滴在雨天出現",
+        "evidence_ivs": "烏雲和雨滴在雨天出現",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "cd",
+            "label_zh": "烏雲",
+            "label_ivs": "烏雲",
+            "icon_item_id": "cloud",
+            "color": null
+          },
+          {
+            "block_id": "rn",
+            "label_zh": "雨滴",
+            "label_ivs": "雨滴",
+            "icon_item_id": "rain",
+            "color": null
+          },
+          {
+            "block_id": "sn",
+            "label_zh": "太陽",
+            "label_ivs": "太陽",
+            "icon_item_id": "sun",
+            "color": null
+          },
+          {
+            "block_id": "mn",
+            "label_zh": "月亮",
+            "label_ivs": "月亮",
+            "icon_item_id": "moon",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "cd",
+          "rn"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    }
+  ]
+}

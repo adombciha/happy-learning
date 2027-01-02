@@ -337,6 +337,61 @@ def collect_and_validate_pack_texts(
                             f"{pool_id}.{vid}.options[{o_idx}]",
                             enforce_len=True,
                         )
+            elif pool["interaction_type"] == "chinese_quest_v1":
+                payload = variant["payload"]
+                for s_idx, s_ivs in enumerate(payload.get("story_lines_ivs", [])):
+                    _check(
+                        str(s_ivs),
+                        f"{pool_id}.{vid}.story_lines[{s_idx}]",
+                        enforce_len=True,
+                    )
+                if payload.get("question_ivs"):
+                    _check(
+                        str(payload["question_ivs"]),
+                        f"{pool_id}.{vid}.question_ivs",
+                        enforce_len=True,
+                    )
+                if payload.get("evidence_ivs"):
+                    _check(
+                        str(payload["evidence_ivs"]),
+                        f"{pool_id}.{vid}.evidence_ivs",
+                        enforce_len=False,
+                    )
+                p_cue = payload["prompt_cue"]
+                _check(
+                    str(p_cue["transcript"]["zh_tw"]["ivs"]),
+                    f"{pool_id}.{vid}.prompt_cue",
+                    enforce_len=True,
+                    mode=str(p_cue.get("zh_display_mode", "ivs_required")),
+                )
+                c_cue = payload["closure_cue"]
+                _check(
+                    str(c_cue["transcript"]["zh_tw"]["ivs"]),
+                    f"{pool_id}.{vid}.closure_cue",
+                    enforce_len=True,
+                    mode=str(c_cue.get("zh_display_mode", "ivs_required")),
+                )
+                for b_idx, blk in enumerate(payload.get("blocks", [])):
+                    if blk.get("label_ivs"):
+                        _check(
+                            str(blk["label_ivs"]),
+                            f"{pool_id}.{vid}.blocks[{b_idx}]",
+                            enforce_len=False,
+                        )
+                for ab_idx, ablk in enumerate(payload.get("anchor_blocks", [])):
+                    if ablk.get("label_ivs"):
+                        _check(
+                            str(ablk["label_ivs"]),
+                            f"{pool_id}.{vid}.anchor_blocks[{ab_idx}]",
+                            enforce_len=False,
+                        )
+                for a_idx, aopt in enumerate(payload.get("action_options", [])):
+                    if aopt.get("label_ivs"):
+                        _check(
+                            str(aopt["label_ivs"]),
+                            f"{pool_id}.{vid}.action_options[{a_idx}]",
+                            enforce_len=False,
+                        )
 
     # 2b. Rule feedback catalog
     rule_catalog = expanded.get("rule_feedback_catalog", {})

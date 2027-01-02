@@ -10,7 +10,7 @@ from typing import Annotated
 from fastapi import APIRouter, HTTPException, Query
 
 from app.routes.deps import BinaryBodyDep, LearningConnDep, SessionDep, VisionPortDep
-from app.schemas import VisionFrameResponse
+from app.schemas import BodyActionCode, VisionActionResponse, VisionFrameResponse
 from app.services.avatar_service import AvatarError, decode_and_validate_image
 
 router = APIRouter(prefix="/api/v1/vision", tags=["vision"])
@@ -56,4 +56,27 @@ def post_vision_frame(
         baseline_yaw=session.get("baseline_yaw"),
         baseline_pitch=session.get("baseline_pitch"),
         calibration_active=cal_active,
+    )
+
+
+@router.post("/action", response_model=VisionActionResponse)
+def post_vision_action(
+    session: SessionDep,
+    raw_bytes: BinaryBodyDep,
+    vision_port: VisionPortDep,
+    expected_action: Annotated[BodyActionCode, Query()],
+) -> VisionActionResponse:
+    """Evaluate a <= 100 KB frame for face/head/hand comprehension actions."""
+    try:
+        decode_and_validate_image(raw_bytes)
+    except AvatarError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+
+    return vision_port.detect_body_action(
+        session_id=str(session["session_id"]),
+        device_id=str(session["device_id"]),
+        raw_bytes=raw_bytes,
+        expected_action=expected_action,
+        baseline_yaw=session.get("baseline_yaw"),
+        baseline_pitch=session.get("baseline_pitch"),
     )

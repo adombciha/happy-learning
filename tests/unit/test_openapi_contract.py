@@ -49,6 +49,7 @@ def test_openapi_contract_exports_and_validates_m1_responses(client: TestClient)
         "/api/v1/encounters/start",
         "/api/v1/encounters/attempt",
         "/api/v1/vision/frame",
+        "/api/v1/vision/action",
         "/api/v1/telemetry/batch",
         "/api/v1/parent/login",
         "/api/v1/parent/logout",
@@ -384,11 +385,17 @@ def test_openapi_contract_exports_and_validates_m1_responses(client: TestClient)
     )
     assert mp_p.boss_target == 20
 
-    # Verify V1.5 english_quest_v1 extensions in OpenAPI schema
+    # Verify V1.5 english_quest_v1 & V1.6 chinese_quest_v1 extensions in OpenAPI schema
     stg_schema_all = json.dumps(StageSpec.model_json_schema())
     assert "english_quest_v1" in stg_schema_all
     assert "english_quest" in stg_schema_all
+    assert "chinese_quest_v1" in stg_schema_all
+    assert "chinese_quest" in stg_schema_all
+    assert "chinese_demo" in closure_modes
     assert "english_quest" in json.dumps(
+        schemas["StageProgressSummary"]["properties"]["stage_track"]
+    )
+    assert "chinese_quest" in json.dumps(
         schemas["StageProgressSummary"]["properties"]["stage_track"]
     )
 

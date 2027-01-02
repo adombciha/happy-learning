@@ -1,0 +1,617 @@
+{
+  "template_id": "zh_14_01",
+  "pool_id": "pool_zh_14_01",
+  "concept_id": "zh_c14_negation_blocks",
+  "interaction_type": "chinese_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_zh_14_01_001",
+      "pool_id": "pool_zh_14_01",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "n14_not_left"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 3,
+        "story_lines_zh": [
+          "蘋果不要放左邊",
+          "請放在杯子下面"
+        ],
+        "story_lines_ivs": [
+          "蘋果不要放左邊",
+          "請放在杯子下面"
+        ],
+        "question_zh": "蘋果要放哪一格？",
+        "question_ivs": "蘋果要放哪一格？",
+        "scene_item_id": null,
+        "clue_label_zh": "排除左邊，照第二句位置放",
+        "evidence_zh": "蘋果放在杯子下方",
+        "evidence_ivs": "蘋果放在杯子下方",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "cp",
+            "label_zh": "水杯",
+            "label_ivs": "水杯",
+            "row": 0,
+            "col": 1,
+            "icon_item_id": "cup",
+            "color": null
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "ap",
+            "label_zh": "蘋果",
+            "label_ivs": "蘋果",
+            "icon_item_id": "apple",
+            "color": null
+          }
+        ],
+        "expected_placements": {
+          "ap": [
+            1,
+            1
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_14_01_002",
+      "pool_id": "pool_zh_14_01",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "n14_not_right"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 3,
+        "story_lines_zh": [
+          "小狗別放貓右邊",
+          "請放在小貓左邊"
+        ],
+        "story_lines_ivs": [
+          "小狗別放貓右邊",
+          "請放在小貓左邊"
+        ],
+        "question_zh": "小狗該站哪一格？",
+        "question_ivs": "小狗該站哪一格？",
+        "scene_item_id": null,
+        "clue_label_zh": "看到「別放」就不要放那邊",
+        "evidence_zh": "小狗放在小貓左邊",
+        "evidence_ivs": "小狗放在小貓左邊",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "ct",
+            "label_zh": "小貓",
+            "label_ivs": "小貓",
+            "row": 1,
+            "col": 1,
+            "icon_item_id": "cat",
+            "color": null
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "dg",
+            "label_zh": "小狗",
+            "label_ivs": "小狗",
+            "icon_item_id": "dog",
+            "color": null
+          }
+        ],
+        "expected_placements": {
+          "dg": [
+            1,
+            0
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_14_01_003",
+      "pool_id": "pool_zh_14_01",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "n14_two_neg"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 3,
+        "story_lines_zh": [
+          "帽子不放椅下面",
+          "放在椅右，鞋放左"
+        ],
+        "story_lines_ivs": [
+          "帽子不放椅下面",
+          "放在椅右，鞋放左"
+        ],
+        "question_zh": "擺好帽子和鞋子！",
+        "question_ivs": "擺好帽子和鞋子！",
+        "scene_item_id": null,
+        "clue_label_zh": "帽子放右邊，鞋子放左邊",
+        "evidence_zh": "左鞋中椅右帽子",
+        "evidence_ivs": "左鞋中椅右帽子",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "ch",
+            "label_zh": "椅子",
+            "label_ivs": "椅子",
+            "row": 1,
+            "col": 1,
+            "icon_item_id": "chair",
+            "color": null
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "ht",
+            "label_zh": "帽子",
+            "label_ivs": "帽子",
+            "icon_item_id": "hat",
+            "color": null
+          },
+          {
+            "block_id": "sh",
+            "label_zh": "鞋子",
+            "label_ivs": "鞋子",
+            "icon_item_id": "shoe",
+            "color": null
+          }
+        ],
+        "expected_placements": {
+          "ht": [
+            1,
+            2
+          ],
+          "sh": [
+            1,
+            0
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_14_01_004",
+      "pool_id": "pool_zh_14_01",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "n14_plane_up"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 3,
+        "story_lines_zh": [
+          "飛機不要停下面",
+          "飛在雲右，船放下"
+        ],
+        "story_lines_ivs": [
+          "飛機不要停下面",
+          "飛在雲右，船放下"
+        ],
+        "question_zh": "飛機和小船放哪？",
+        "question_ivs": "飛機和小船放哪？",
+        "scene_item_id": null,
+        "clue_label_zh": "分別讀兩件交通工具的位置",
+        "evidence_zh": "飛機在雲右，船在雲下",
+        "evidence_ivs": "飛機在雲右，船在雲下",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "cd",
+            "label_zh": "雲朵",
+            "label_ivs": "雲朵",
+            "row": 0,
+            "col": 1,
+            "icon_item_id": "cloud",
+            "color": null
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "pl",
+            "label_zh": "飛機",
+            "label_ivs": "飛機",
+            "icon_item_id": "plane",
+            "color": null
+          },
+          {
+            "block_id": "bt",
+            "label_zh": "小船",
+            "label_ivs": "小船",
+            "icon_item_id": "boat",
+            "color": null
+          }
+        ],
+        "expected_placements": {
+          "pl": [
+            0,
+            2
+          ],
+          "bt": [
+            1,
+            1
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_14_01_005",
+      "pool_id": "pool_zh_14_01",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "n14_bear_top"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 3,
+        "story_lines_zh": [
+          "黑熊別放公園右",
+          "放公園左，鷹放上"
+        ],
+        "story_lines_ivs": [
+          "黑熊別放公園右",
+          "放公園左，鷹放上"
+        ],
+        "question_zh": "擺好黑熊和老鷹！",
+        "question_ivs": "擺好黑熊和老鷹！",
+        "scene_item_id": null,
+        "clue_label_zh": "看清誰在左邊誰在上面",
+        "evidence_zh": "左黑熊上老鷹",
+        "evidence_ivs": "左黑熊上老鷹",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "pk",
+            "label_zh": "公園",
+            "label_ivs": "公園",
+            "row": 1,
+            "col": 1,
+            "icon_item_id": "park",
+            "color": null
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "tb",
+            "label_zh": "台灣黑熊",
+            "label_ivs": "台灣黑熊",
+            "icon_item_id": "taiwan_black_bear",
+            "color": null
+          },
+          {
+            "block_id": "eg",
+            "label_zh": "老鷹",
+            "label_ivs": "老鷹",
+            "icon_item_id": "eagle",
+            "color": null
+          }
+        ],
+        "expected_placements": {
+          "tb": [
+            1,
+            0
+          ],
+          "eg": [
+            0,
+            1
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_14_01_006",
+      "pool_id": "pool_zh_14_01",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "n14_key_not_up"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 3,
+        "story_lines_zh": [
+          "鑰匙別放書包上",
+          "放書包右，筆放左"
+        ],
+        "story_lines_ivs": [
+          "鑰匙別放書包上",
+          "放書包右，筆放左"
+        ],
+        "question_zh": "擺好鑰匙和鉛筆！",
+        "question_ivs": "擺好鑰匙和鉛筆！",
+        "scene_item_id": null,
+        "clue_label_zh": "鑰匙放右邊，鉛筆放左邊",
+        "evidence_zh": "左鉛筆中書包右鑰匙",
+        "evidence_ivs": "左鉛筆中書包右鑰匙",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "bg",
+            "label_zh": "書包",
+            "label_ivs": "書包",
+            "row": 0,
+            "col": 1,
+            "icon_item_id": "bag",
+            "color": null
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "ky",
+            "label_zh": "鑰匙",
+            "label_ivs": "鑰匙",
+            "icon_item_id": "key",
+            "color": null
+          },
+          {
+            "block_id": "pn",
+            "label_zh": "鉛筆",
+            "label_ivs": "鉛筆",
+            "icon_item_id": "pencil",
+            "color": null
+          }
+        ],
+        "expected_placements": {
+          "ky": [
+            0,
+            2
+          ],
+          "pn": [
+            0,
+            0
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    }
+  ]
+}

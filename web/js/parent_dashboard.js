@@ -588,6 +588,7 @@ class ParentDashboard {
                     const st = stg.status || "locked";
                     const isLogic = stg.stage_track === "logic_challenge";
                     const isEnglish = stg.stage_track === "english_quest";
+                    const isChinese = stg.stage_track === "chinese_quest";
                     return `
                       <tr data-testid="parent-stage-row-${esc(stg.stage_id)}" data-stage-status="${esc(st)}" data-stage-track="${esc(stg.stage_track || "core")}">
                         <td>
@@ -597,6 +598,8 @@ class ParentDashboard {
                               ? `<span class="mq-logic-badge" data-testid="logic-badge-${esc(stg.stage_id)}">邏輯挑戰</span>`
                               : isEnglish
                               ? `<span class="mq-english-badge" data-testid="english-badge-${esc(stg.stage_id)}">英文冒險</span>`
+                              : isChinese
+                              ? `<span class="mq-chinese-badge" data-testid="chinese-badge-${esc(stg.stage_id)}">國語理解</span>`
                               : ""
                           }
                         </td>

@@ -7662,6 +7662,787 @@
           "boss_damage_weight": 0
         }
       ]
+    },
+    {
+      "stage_id": "stg_zh_01",
+      "order": 301,
+      "chapter": 1,
+      "stage_track": "chinese_quest",
+      "boss_id": null,
+      "title_zh": "國語理解：許願動物擺積木",
+      "title_ivs": "許願動物擺積木",
+      "biome_id": "biome_sunny_park",
+      "dispatch_beat_id": "beat_zh_01",
+      "unlock_after_stage_id": null,
+      "reward_part_ids": [
+        "badge_zh_01"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_zh_01_01",
+          "stage_id": "stg_zh_01",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c01_block_animals",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_01_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_zh_01_02",
+          "stage_id": "stg_zh_01",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c01_clue_animals",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_01_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_zh_02",
+      "order": 302,
+      "chapter": 2,
+      "stage_track": "chinese_quest",
+      "boss_id": null,
+      "title_zh": "國語理解：先後順序與方位",
+      "title_ivs": "先後順序與方位",
+      "biome_id": "biome_builder_yard",
+      "dispatch_beat_id": "beat_zh_02",
+      "unlock_after_stage_id": "stg_zh_01",
+      "reward_part_ids": [
+        "goggles_zh_02"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_zh_02_01",
+          "stage_id": "stg_zh_02",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c02_order_2step",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_02_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_zh_02_02",
+          "stage_id": "stg_zh_02",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c02_color_dir_blocks",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_02_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_zh_03",
+      "order": 303,
+      "chapter": 3,
+      "stage_track": "chinese_quest",
+      "boss_id": null,
+      "title_zh": "國語理解：場景位置與猜謎",
+      "title_ivs": "場景位置猜謎題",
+      "biome_id": "biome_market_square",
+      "dispatch_beat_id": "beat_zh_03",
+      "unlock_after_stage_id": "stg_zh_02",
+      "reward_part_ids": [
+        "hat_zh_03"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_zh_03_01",
+          "stage_id": "stg_zh_03",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c03_scene_place",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_03_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_zh_03_02",
+          "stage_id": "stg_zh_03",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c03_item_riddles",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_03_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_zh_04",
+      "order": 304,
+      "chapter": 4,
+      "stage_track": "chinese_quest",
+      "boss_id": null,
+      "title_zh": "國語理解：抬頭看與表情題",
+      "title_ivs": "抬頭看與表情題",
+      "biome_id": "biome_sky_meadow",
+      "dispatch_beat_id": "beat_zh_04",
+      "unlock_after_stage_id": "stg_zh_03",
+      "reward_part_ids": [
+        "vest_zh_04"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_zh_04_01",
+          "stage_id": "stg_zh_04",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c04_face_actions_intro",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_04_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_zh_04_02",
+          "stage_id": "stg_zh_04",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c04_order_morning",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_04_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_zh_05",
+      "order": 305,
+      "chapter": 5,
+      "stage_track": "chinese_quest",
+      "boss_id": null,
+      "title_zh": "國語理解：點頭搖頭辨對錯",
+      "title_ivs": "點頭搖頭辨對錯",
+      "biome_id": "biome_green_forest",
+      "dispatch_beat_id": "beat_zh_05",
+      "unlock_after_stage_id": "stg_zh_04",
+      "reward_part_ids": [
+        "cape_zh_05"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_zh_05_01",
+          "stage_id": "stg_zh_05",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c05_pick_two_simple",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_05_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_zh_05_02",
+          "stage_id": "stg_zh_05",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c05_nod_shake_tf",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_05_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_zh_06",
+      "order": 306,
+      "chapter": 6,
+      "stage_track": "chinese_quest",
+      "boss_id": null,
+      "title_zh": "國語理解：手勢挑戰與雙積木",
+      "title_ivs": "手勢挑戰雙積木",
+      "biome_id": "biome_fire_station",
+      "dispatch_beat_id": "beat_zh_06",
+      "unlock_after_stage_id": "stg_zh_05",
+      "reward_part_ids": [
+        "frame_zh_06"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_zh_06_01",
+          "stage_id": "stg_zh_06",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c06_hand_gestures_intro",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_06_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_zh_06_02",
+          "stage_id": "stg_zh_06",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c06_two_blocks_grid",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_06_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_zh_07",
+      "order": 307,
+      "chapter": 7,
+      "stage_track": "chinese_quest",
+      "boss_id": null,
+      "title_zh": "國語理解：三步驟與否定詞",
+      "title_ivs": "三步驟與否定詞",
+      "biome_id": "biome_sharing_orchard",
+      "dispatch_beat_id": "beat_zh_07",
+      "unlock_after_stage_id": "stg_zh_06",
+      "reward_part_ids": [
+        "badge_zh_07"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_zh_07_01",
+          "stage_id": "stg_zh_07",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c07_order_3step",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_07_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_zh_07_02",
+          "stage_id": "stg_zh_07",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c07_negation_pick",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_07_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_zh_08",
+      "order": 308,
+      "chapter": 8,
+      "stage_track": "chinese_quest",
+      "boss_id": null,
+      "title_zh": "國語理解：中間兩邊與混合動作",
+      "title_ivs": "中間兩邊混動作",
+      "biome_id": "biome_measure_park",
+      "dispatch_beat_id": "beat_zh_08",
+      "unlock_after_stage_id": "stg_zh_07",
+      "reward_part_ids": [
+        "goggles_zh_08"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_zh_08_01",
+          "stage_id": "stg_zh_08",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c08_middle_and_edges",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_08_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_zh_08_02",
+          "stage_id": "stg_zh_08",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c08_mixed_actions",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_08_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_zh_09",
+      "order": 309,
+      "chapter": 9,
+      "stage_track": "chinese_quest",
+      "boss_id": null,
+      "title_zh": "國語理解：因果順序與篩選",
+      "title_ivs": "因果順序與篩選",
+      "biome_id": "biome_quiet_library",
+      "dispatch_beat_id": "beat_zh_09",
+      "unlock_after_stage_id": "stg_zh_08",
+      "reward_part_ids": [
+        "hat_zh_09"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_zh_09_01",
+          "stage_id": "stg_zh_09",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c09_order_causal_3step",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_09_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_zh_09_02",
+          "stage_id": "stg_zh_09",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c09_habit_negation_filter",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_09_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_zh_10",
+      "order": 310,
+      "chapter": 10,
+      "stage_track": "chinese_quest",
+      "boss_id": null,
+      "title_zh": "國語理解：上冊綜合理解王",
+      "title_ivs": "上冊綜合理解王",
+      "biome_id": "biome_star_observatory",
+      "dispatch_beat_id": "beat_zh_10",
+      "unlock_after_stage_id": "stg_zh_09",
+      "reward_part_ids": [
+        "vest_zh_10"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_zh_10_01",
+          "stage_id": "stg_zh_10",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c10_mid_block_review",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_10_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_zh_10_02",
+          "stage_id": "stg_zh_10",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c10_mid_action_review",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_10_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_zh_11",
+      "order": 311,
+      "chapter": 11,
+      "stage_track": "chinese_quest",
+      "boss_id": null,
+      "title_zh": "國語理解：不是什麼與條件題",
+      "title_ivs": "不是什麼條件題",
+      "biome_id": "biome_safety_plaza",
+      "dispatch_beat_id": "beat_zh_11",
+      "unlock_after_stage_id": "stg_zh_10",
+      "reward_part_ids": [
+        "cape_zh_11"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_zh_11_01",
+          "stage_id": "stg_zh_11",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c11_negation_not",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_11_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_zh_11_02",
+          "stage_id": "stg_zh_11",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c11_conditional_action",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_11_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_zh_12",
+      "order": 312,
+      "chapter": 12,
+      "stage_track": "chinese_quest",
+      "boss_id": null,
+      "title_zh": "國語理解：倒敘之前要先做",
+      "title_ivs": "倒敘之前要先做",
+      "biome_id": "biome_clock_tower",
+      "dispatch_beat_id": "beat_zh_12",
+      "unlock_after_stage_id": "stg_zh_11",
+      "reward_part_ids": [
+        "frame_zh_12"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_zh_12_01",
+          "stage_id": "stg_zh_12",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c12_reversed_order",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_12_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_zh_12_02",
+          "stage_id": "stg_zh_12",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c12_corner_blocks",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_12_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_zh_13",
+      "order": 313,
+      "chapter": 13,
+      "stage_track": "chinese_quest",
+      "boss_id": null,
+      "title_zh": "國語理解：比較詞與條件手勢",
+      "title_ivs": "比較詞條件手勢",
+      "biome_id": "biome_hydro_dam",
+      "dispatch_beat_id": "beat_zh_13",
+      "unlock_after_stage_id": "stg_zh_12",
+      "reward_part_ids": [
+        "badge_zh_13"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_zh_13_01",
+          "stage_id": "stg_zh_13",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c13_math_bridge_cmp",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_13_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_zh_13_02",
+          "stage_id": "stg_zh_13",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c13_cond_hand_action",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_13_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_zh_14",
+      "order": 314,
+      "chapter": 14,
+      "stage_track": "chinese_quest",
+      "boss_id": null,
+      "title_zh": "國語理解：別放那裡與因果鏈",
+      "title_ivs": "別放那裡因果鏈",
+      "biome_id": "biome_breeze_valley",
+      "dispatch_beat_id": "beat_zh_14",
+      "unlock_after_stage_id": "stg_zh_13",
+      "reward_part_ids": [
+        "goggles_zh_14"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_zh_14_01",
+          "stage_id": "stg_zh_14",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c14_negation_blocks",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_14_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_zh_14_02",
+          "stage_id": "stg_zh_14",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c14_because_so_order",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_14_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_zh_15",
+      "order": 315,
+      "chapter": 15,
+      "stage_track": "chinese_quest",
+      "boss_id": null,
+      "title_zh": "國語理解：雙重條件與推理",
+      "title_ivs": "雙重󠇡條件與推理",
+      "biome_id": "biome_prism_garden",
+      "dispatch_beat_id": "beat_zh_15",
+      "unlock_after_stage_id": "stg_zh_14",
+      "reward_part_ids": [
+        "hat_zh_15"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_zh_15_01",
+          "stage_id": "stg_zh_15",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c15_dual_condition_pick",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_15_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_zh_15_02",
+          "stage_id": "stg_zh_15",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c15_story_inference_action",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_15_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_zh_16",
+      "order": 316,
+      "chapter": 16,
+      "stage_track": "chinese_quest",
+      "boss_id": null,
+      "title_zh": "國語理解：最後才做與空間謎",
+      "title_ivs": "最後才做空間謎",
+      "biome_id": "biome_treehouse",
+      "dispatch_beat_id": "beat_zh_16",
+      "unlock_after_stage_id": "stg_zh_15",
+      "reward_part_ids": [
+        "vest_zh_16"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_zh_16_01",
+          "stage_id": "stg_zh_16",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c16_finally_order",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_16_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_zh_16_02",
+          "stage_id": "stg_zh_16",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c16_spatial_puzzle",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_16_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_zh_17",
+      "order": 317,
+      "chapter": 17,
+      "stage_track": "chinese_quest",
+      "boss_id": null,
+      "title_zh": "國語理解：細節核對與是非",
+      "title_ivs": "細節核對與是非",
+      "biome_id": "biome_cyber_lighthouse",
+      "dispatch_beat_id": "beat_zh_17",
+      "unlock_after_stage_id": "stg_zh_16",
+      "reward_part_ids": [
+        "cape_zh_17"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_zh_17_01",
+          "stage_id": "stg_zh_17",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c17_detail_verify",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_17_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_zh_17_02",
+          "stage_id": "stg_zh_17",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c17_story_judge_action",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_17_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_zh_18",
+      "order": 318,
+      "chapter": 18,
+      "stage_track": "chinese_quest",
+      "boss_id": null,
+      "title_zh": "國語理解：進階雙條件積木",
+      "title_ivs": "進階雙條件積木",
+      "biome_id": "biome_storm_peak",
+      "dispatch_beat_id": "beat_zh_18",
+      "unlock_after_stage_id": "stg_zh_17",
+      "reward_part_ids": [
+        "frame_zh_18"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_zh_18_01",
+          "stage_id": "stg_zh_18",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c18_adv_blocks",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_18_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_zh_18_02",
+          "stage_id": "stg_zh_18",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c18_adv_reversed_order",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_18_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_zh_19",
+      "order": 319,
+      "chapter": 19,
+      "stage_track": "chinese_quest",
+      "boss_id": null,
+      "title_zh": "國語理解：動物王國大綜合",
+      "title_ivs": "動物王國大綜合",
+      "biome_id": "biome_cloud_fortress",
+      "dispatch_beat_id": "beat_zh_19",
+      "unlock_after_stage_id": "stg_zh_18",
+      "reward_part_ids": [
+        "hat_zh_19"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_zh_19_01",
+          "stage_id": "stg_zh_19",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c19_animal_synthesis_blocks",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_19_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_zh_19_02",
+          "stage_id": "stg_zh_19",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c19_animal_fact_actions",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_19_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
+    },
+    {
+      "stage_id": "stg_zh_20",
+      "order": 320,
+      "chapter": 20,
+      "stage_track": "chinese_quest",
+      "boss_id": null,
+      "title_zh": "國語理解：終極閱讀大師戰",
+      "title_ivs": "終極閱讀大師戰",
+      "biome_id": "biome_grand_citadel",
+      "dispatch_beat_id": "beat_zh_20",
+      "unlock_after_stage_id": "stg_zh_19",
+      "reward_part_ids": [
+        "badge_zh_master_20",
+        "frame_zh_master_20"
+      ],
+      "slots": [
+        {
+          "slot_id": "slot_zh_20_01",
+          "stage_id": "stg_zh_20",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c20_grand_condition",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_20_01",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        },
+        {
+          "slot_id": "slot_zh_20_02",
+          "stage_id": "stg_zh_20",
+          "slot_kind": "chinese_quest",
+          "subject_id": "chinese",
+          "concept_id": "zh_c20_grand_action",
+          "interaction_type": "chinese_quest_v1",
+          "pool_ref": "pool_zh_20_02",
+          "recharge_pool_ref": null,
+          "boss_damage_weight": 0
+        }
+      ]
     }
   ]
 }

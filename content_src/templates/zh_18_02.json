@@ -1,0 +1,591 @@
+{
+  "template_id": "zh_18_02",
+  "pool_id": "pool_zh_18_02",
+  "concept_id": "zh_c18_adv_reversed_order",
+  "interaction_type": "chinese_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_zh_18_02_001",
+      "pool_id": "pool_zh_18_02",
+      "active": true,
+      "canonical_signature": [
+        "order_blocks",
+        [
+          "ar18_swim"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "order_blocks",
+        "difficulty_tier": 4,
+        "story_lines_zh": [
+          "吃蛋糕之前洗手",
+          "最後才喝甜牛奶"
+        ],
+        "story_lines_ivs": [
+          "吃蛋糕之前洗手",
+          "最後才喝甜牛奶"
+        ],
+        "question_zh": "排好真正順序！",
+        "question_ivs": "排好真正順序！",
+        "scene_item_id": null,
+        "clue_label_zh": "「之前」放最前，「最後才」放最後",
+        "evidence_zh": "洗手、吃蛋糕、喝牛奶",
+        "evidence_ivs": "洗手、吃蛋糕、喝牛奶",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_1dc0021607",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Put the story blocks in order!",
+            "zh_tw": {
+              "plain": "照故事順序排好積木！",
+              "ivs": "照故事順序排好積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_190add35d9",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check what happens first!",
+            "zh_tw": {
+              "plain": "看清楚先後順序再試！",
+              "ivs": "看清楚先後順序再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "a",
+            "label_zh": "洗雙手",
+            "label_ivs": "洗雙手",
+            "icon_item_id": "waterdrop",
+            "color": null
+          },
+          {
+            "block_id": "b",
+            "label_zh": "吃蛋糕",
+            "label_ivs": "吃蛋糕",
+            "icon_item_id": "cake",
+            "color": null
+          },
+          {
+            "block_id": "c",
+            "label_zh": "喝牛奶",
+            "label_ivs": "喝牛奶",
+            "icon_item_id": "milk",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [
+          "a",
+          "b",
+          "c"
+        ],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_18_02_002",
+      "pool_id": "pool_zh_18_02",
+      "active": true,
+      "canonical_signature": [
+        "order_blocks",
+        [
+          "ar18_park"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "order_blocks",
+        "difficulty_tier": 4,
+        "story_lines_zh": [
+          "去公園前先戴帽",
+          "最後才脫鞋回家"
+        ],
+        "story_lines_ivs": [
+          "去公園前先戴帽",
+          "最後才脫鞋回家"
+        ],
+        "question_zh": "出門到回家順序？",
+        "question_ivs": "出門到回家順序？",
+        "scene_item_id": null,
+        "clue_label_zh": "先準備帽子、玩、最後回家",
+        "evidence_zh": "戴帽子、去公園、回床上",
+        "evidence_ivs": "戴帽子、去公園、回床上",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_1dc0021607",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Put the story blocks in order!",
+            "zh_tw": {
+              "plain": "照故事順序排好積木！",
+              "ivs": "照故事順序排好積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_190add35d9",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check what happens first!",
+            "zh_tw": {
+              "plain": "看清楚先後順序再試！",
+              "ivs": "看清楚先後順序再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "a",
+            "label_zh": "戴帽子",
+            "label_ivs": "戴帽子",
+            "icon_item_id": "hat",
+            "color": null
+          },
+          {
+            "block_id": "b",
+            "label_zh": "去公園",
+            "label_ivs": "去公園",
+            "icon_item_id": "park",
+            "color": null
+          },
+          {
+            "block_id": "c",
+            "label_zh": "回小床",
+            "label_ivs": "回小床",
+            "icon_item_id": "bed",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [
+          "a",
+          "b",
+          "c"
+        ],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_18_02_003",
+      "pool_id": "pool_zh_18_02",
+      "active": true,
+      "canonical_signature": [
+        "order_blocks",
+        [
+          "ar18_train"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "order_blocks",
+        "difficulty_tier": 4,
+        "story_lines_zh": [
+          "上火車前先買票",
+          "最後才到達學校"
+        ],
+        "story_lines_ivs": [
+          "上火車前先買票",
+          "最後才到達學校"
+        ],
+        "question_zh": "照真正順序排好！",
+        "question_ivs": "照真正順序排好！",
+        "scene_item_id": null,
+        "clue_label_zh": "買票最先，到學校最後",
+        "evidence_zh": "買車票、搭火車、到學校",
+        "evidence_ivs": "買車票、搭火車、到學校",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_1dc0021607",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Put the story blocks in order!",
+            "zh_tw": {
+              "plain": "照故事順序排好積木！",
+              "ivs": "照故事順序排好積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_190add35d9",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check what happens first!",
+            "zh_tw": {
+              "plain": "看清楚先後順序再試！",
+              "ivs": "看清楚先後順序再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "a",
+            "label_zh": "買車票",
+            "label_ivs": "買車票",
+            "icon_item_id": "ticket",
+            "color": null
+          },
+          {
+            "block_id": "b",
+            "label_zh": "搭火車",
+            "label_ivs": "搭火車",
+            "icon_item_id": "train",
+            "color": null
+          },
+          {
+            "block_id": "c",
+            "label_zh": "到學校",
+            "label_ivs": "到學校",
+            "icon_item_id": "school",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [
+          "a",
+          "b",
+          "c"
+        ],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_18_02_004",
+      "pool_id": "pool_zh_18_02",
+      "active": true,
+      "canonical_signature": [
+        "order_blocks",
+        [
+          "ar18_borrow"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "order_blocks",
+        "difficulty_tier": 4,
+        "story_lines_zh": [
+          "歸還之前先讀完",
+          "最後才背起書包"
+        ],
+        "story_lines_ivs": [
+          "歸還󠇡之前先讀完",
+          "最後才背起書包"
+        ],
+        "question_zh": "照時間先後排列！",
+        "question_ivs": "照時間先後排列！",
+        "scene_item_id": null,
+        "clue_label_zh": "先看書、去還書、最後回家",
+        "evidence_zh": "看繪本、去還書、背書包",
+        "evidence_ivs": "看繪本、去還󠇡書、背書包",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_1dc0021607",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Put the story blocks in order!",
+            "zh_tw": {
+              "plain": "照故事順序排好積木！",
+              "ivs": "照故事順序排好積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_190add35d9",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check what happens first!",
+            "zh_tw": {
+              "plain": "看清楚先後順序再試！",
+              "ivs": "看清楚先後順序再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "a",
+            "label_zh": "看繪本",
+            "label_ivs": "看繪本",
+            "icon_item_id": "book",
+            "color": null
+          },
+          {
+            "block_id": "b",
+            "label_zh": "圖書館",
+            "label_ivs": "圖書館",
+            "icon_item_id": "library",
+            "color": null
+          },
+          {
+            "block_id": "c",
+            "label_zh": "背書包",
+            "label_ivs": "背書包",
+            "icon_item_id": "bag",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [
+          "a",
+          "b",
+          "c"
+        ],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_18_02_005",
+      "pool_id": "pool_zh_18_02",
+      "active": true,
+      "canonical_signature": [
+        "order_blocks",
+        [
+          "ar18_coat"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "order_blocks",
+        "difficulty_tier": 4,
+        "story_lines_zh": [
+          "出門前先穿外套",
+          "最後才進到商店"
+        ],
+        "story_lines_ivs": [
+          "出門前先穿外套",
+          "最後才進到商店"
+        ],
+        "question_zh": "把三塊排對順序！",
+        "question_ivs": "把三塊排對順序！",
+        "scene_item_id": null,
+        "clue_label_zh": "穿外套在最前面，商店在最後",
+        "evidence_zh": "穿外套、拿鑰匙、進商店",
+        "evidence_ivs": "穿外套、拿鑰匙、進商店",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_1dc0021607",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Put the story blocks in order!",
+            "zh_tw": {
+              "plain": "照故事順序排好積木！",
+              "ivs": "照故事順序排好積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_190add35d9",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check what happens first!",
+            "zh_tw": {
+              "plain": "看清楚先後順序再試！",
+              "ivs": "看清楚先後順序再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "a",
+            "label_zh": "穿外套",
+            "label_ivs": "穿外套",
+            "icon_item_id": "coat",
+            "color": null
+          },
+          {
+            "block_id": "b",
+            "label_zh": "拿鑰匙",
+            "label_ivs": "拿鑰匙",
+            "icon_item_id": "key",
+            "color": null
+          },
+          {
+            "block_id": "c",
+            "label_zh": "進商店",
+            "label_ivs": "進商店",
+            "icon_item_id": "shop",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [
+          "a",
+          "b",
+          "c"
+        ],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_18_02_006",
+      "pool_id": "pool_zh_18_02",
+      "active": true,
+      "canonical_signature": [
+        "order_blocks",
+        [
+          "ar18_rain"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "order_blocks",
+        "difficulty_tier": 4,
+        "story_lines_zh": [
+          "下雨前先飄烏雲",
+          "最後才出現彩虹"
+        ],
+        "story_lines_ivs": [
+          "下雨前先飄烏雲",
+          "最後才出現彩虹"
+        ],
+        "question_zh": "自然順序怎麼排？",
+        "question_ivs": "自然順序怎麼排？",
+        "scene_item_id": null,
+        "clue_label_zh": "烏雲最先，彩虹最後",
+        "evidence_zh": "飄烏雲、落大雨、出彩虹",
+        "evidence_ivs": "飄烏雲、落大雨、出彩虹",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_1dc0021607",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Put the story blocks in order!",
+            "zh_tw": {
+              "plain": "照故事順序排好積木！",
+              "ivs": "照故事順序排好積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_190add35d9",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check what happens first!",
+            "zh_tw": {
+              "plain": "看清楚先後順序再試！",
+              "ivs": "看清楚先後順序再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "a",
+            "label_zh": "飄烏雲",
+            "label_ivs": "飄烏雲",
+            "icon_item_id": "cloud",
+            "color": null
+          },
+          {
+            "block_id": "b",
+            "label_zh": "下大雨",
+            "label_ivs": "下大雨",
+            "icon_item_id": "rain",
+            "color": null
+          },
+          {
+            "block_id": "c",
+            "label_zh": "出彩虹",
+            "label_ivs": "出彩虹",
+            "icon_item_id": "rainbow",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [
+          "a",
+          "b",
+          "c"
+        ],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    }
+  ]
+}

@@ -8,7 +8,13 @@ from __future__ import annotations
 from typing import Any, Protocol, runtime_checkable
 
 from app.config import ATTENTION_SCORE_INIT, SFACE_MARGIN, SFACE_TOP1
-from app.schemas import AvatarAnchor, FaceScanResponse, VisionFrameResponse
+from app.schemas import (
+    AvatarAnchor,
+    BodyActionCode,
+    FaceScanResponse,
+    VisionActionResponse,
+    VisionFrameResponse,
+)
 
 
 @runtime_checkable
@@ -42,6 +48,20 @@ class VisionPort(Protocol):
         now: float | None = None,
     ) -> VisionFrameResponse:
         """Evaluate attention state for a single JPEG frame."""
+        ...
+
+    def detect_body_action(
+        self,
+        session_id: str,
+        device_id: str,
+        raw_bytes: bytes,
+        *,
+        expected_action: BodyActionCode,
+        baseline_yaw: float | None = None,
+        baseline_pitch: float | None = None,
+        now: float | None = None,
+    ) -> VisionActionResponse:
+        """Evaluate face/head/hand comprehension action for a single JPEG frame."""
         ...
 
     def consume_nudge(self, session_id: str) -> bool:
@@ -170,6 +190,26 @@ class NullVisionPort:
             ml_available=False,
             attention_state="SIGNAL_LOST",
             retry_after_sec=None,
+        )
+
+    def detect_body_action(
+        self,
+        session_id: str,
+        device_id: str,
+        raw_bytes: bytes,
+        *,
+        expected_action: BodyActionCode,
+        baseline_yaw: float | None = None,
+        baseline_pitch: float | None = None,
+        now: float | None = None,
+    ) -> VisionActionResponse:
+        _ = (session_id, device_id, raw_bytes, expected_action, baseline_yaw, baseline_pitch, now)
+        return VisionActionResponse(
+            ml_available=False,
+            gesture_available=False,
+            matched=False,
+            progress=0.0,
+            feedback_zh="目前為純觸控模式，請點下方動作按鈕！",
         )
 
     def consume_nudge(self, session_id: str) -> bool:

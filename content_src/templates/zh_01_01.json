@@ -1,0 +1,674 @@
+{
+  "template_id": "zh_01_01",
+  "pool_id": "pool_zh_01_01",
+  "concept_id": "zh_c01_block_animals",
+  "interaction_type": "chinese_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_zh_01_01_001",
+      "pool_id": "pool_zh_01_01",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "eagle",
+          "上面"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "老鷹想找星星",
+          "請放星星的上面"
+        ],
+        "story_lines_ivs": [
+          "老鷹想找星星",
+          "請放星星的上面"
+        ],
+        "question_zh": "把老鷹放哪格？",
+        "question_ivs": "把老鷹放哪格？",
+        "scene_item_id": null,
+        "clue_label_zh": "先找到星星，再看「上面」那一格",
+        "evidence_zh": "星星的上面就是答案",
+        "evidence_ivs": "星星的上面就是答案",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "star",
+            "label_zh": "星星",
+            "label_ivs": "星星",
+            "row": 1,
+            "col": 1,
+            "icon_item_id": "star",
+            "color": "#FDE68A"
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "eagle",
+            "label_zh": "老鷹",
+            "label_ivs": "老鷹",
+            "icon_item_id": "eagle",
+            "color": "#FFE8DE"
+          }
+        ],
+        "expected_placements": {
+          "eagle": [
+            0,
+            1
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_01_01_002",
+      "pool_id": "pool_zh_01_01",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "panda",
+          "下面"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "熊貓想找星星",
+          "請放星星的下面"
+        ],
+        "story_lines_ivs": [
+          "熊貓想找星星",
+          "請放星星的下面"
+        ],
+        "question_zh": "把熊貓放哪格？",
+        "question_ivs": "把熊貓放哪格？",
+        "scene_item_id": null,
+        "clue_label_zh": "先找到星星，再看「下面」那一格",
+        "evidence_zh": "星星的下面就是答案",
+        "evidence_ivs": "星星的下面就是答案",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "star",
+            "label_zh": "星星",
+            "label_ivs": "星星",
+            "row": 0,
+            "col": 1,
+            "icon_item_id": "star",
+            "color": "#FDE68A"
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "panda",
+            "label_zh": "熊貓",
+            "label_ivs": "熊貓",
+            "icon_item_id": "panda",
+            "color": "#FFE8DE"
+          }
+        ],
+        "expected_placements": {
+          "panda": [
+            1,
+            1
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_01_01_003",
+      "pool_id": "pool_zh_01_01",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "sheep",
+          "左邊"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "笑笑羊想找星星",
+          "請放星星的左邊"
+        ],
+        "story_lines_ivs": [
+          "笑笑羊想找星星",
+          "請放星星的左邊"
+        ],
+        "question_zh": "把笑笑羊放哪格？",
+        "question_ivs": "把笑笑羊放哪格？",
+        "scene_item_id": null,
+        "clue_label_zh": "先找到星星，再看「左邊」那一格",
+        "evidence_zh": "星星的左邊就是答案",
+        "evidence_ivs": "星星的左邊就是答案",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "star",
+            "label_zh": "星星",
+            "label_ivs": "星星",
+            "row": 0,
+            "col": 1,
+            "icon_item_id": "star",
+            "color": "#FDE68A"
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "sheep",
+            "label_zh": "笑笑羊",
+            "label_ivs": "笑笑羊",
+            "icon_item_id": "sheep",
+            "color": "#FFE8DE"
+          }
+        ],
+        "expected_placements": {
+          "sheep": [
+            0,
+            0
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_01_01_004",
+      "pool_id": "pool_zh_01_01",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "polar_bear",
+          "右邊"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "北極熊想找星星",
+          "請放星星的右邊"
+        ],
+        "story_lines_ivs": [
+          "北極熊想找星星",
+          "請放星星的右邊"
+        ],
+        "question_zh": "把北極熊放哪格？",
+        "question_ivs": "把北極熊放哪格？",
+        "scene_item_id": null,
+        "clue_label_zh": "先找到星星，再看「右邊」那一格",
+        "evidence_zh": "星星的右邊就是答案",
+        "evidence_ivs": "星星的右邊就是答案",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "star",
+            "label_zh": "星星",
+            "label_ivs": "星星",
+            "row": 0,
+            "col": 1,
+            "icon_item_id": "star",
+            "color": "#FDE68A"
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "polar_bear",
+            "label_zh": "北極熊",
+            "label_ivs": "北極熊",
+            "icon_item_id": "polar_bear",
+            "color": "#FFE8DE"
+          }
+        ],
+        "expected_placements": {
+          "polar_bear": [
+            0,
+            2
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_01_01_005",
+      "pool_id": "pool_zh_01_01",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "penguin",
+          "上面"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "企鵝想找星星",
+          "請放星星的上面"
+        ],
+        "story_lines_ivs": [
+          "企鵝想找星星",
+          "請放星星的上面"
+        ],
+        "question_zh": "把企鵝放哪格？",
+        "question_ivs": "把企鵝放哪格？",
+        "scene_item_id": null,
+        "clue_label_zh": "先找到星星，再看「上面」那一格",
+        "evidence_zh": "星星的上面就是答案",
+        "evidence_ivs": "星星的上面就是答案",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "star",
+            "label_zh": "星星",
+            "label_ivs": "星星",
+            "row": 1,
+            "col": 2,
+            "icon_item_id": "star",
+            "color": "#FDE68A"
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "penguin",
+            "label_zh": "企鵝",
+            "label_ivs": "企鵝",
+            "icon_item_id": "penguin",
+            "color": "#FFE8DE"
+          }
+        ],
+        "expected_placements": {
+          "penguin": [
+            0,
+            2
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_01_01_006",
+      "pool_id": "pool_zh_01_01",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "taiwan_black_bear",
+          "左邊"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "台灣黑熊想找星星",
+          "請放星星的左邊"
+        ],
+        "story_lines_ivs": [
+          "台灣黑熊想找星星",
+          "請放星星的左邊"
+        ],
+        "question_zh": "把台灣黑熊放哪格？",
+        "question_ivs": "把台灣黑熊放哪格？",
+        "scene_item_id": null,
+        "clue_label_zh": "先找到星星，再看「左邊」那一格",
+        "evidence_zh": "星星的左邊就是答案",
+        "evidence_ivs": "星星的左邊就是答案",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "star",
+            "label_zh": "星星",
+            "label_ivs": "星星",
+            "row": 1,
+            "col": 1,
+            "icon_item_id": "star",
+            "color": "#FDE68A"
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "taiwan_black_bear",
+            "label_zh": "台灣黑熊",
+            "label_ivs": "台灣黑熊",
+            "icon_item_id": "taiwan_black_bear",
+            "color": "#FFE8DE"
+          }
+        ],
+        "expected_placements": {
+          "taiwan_black_bear": [
+            1,
+            0
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_01_01_007",
+      "pool_id": "pool_zh_01_01",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "reindeer",
+          "右邊"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "馴鹿想找星星",
+          "請放星星的右邊"
+        ],
+        "story_lines_ivs": [
+          "馴鹿想找星星",
+          "請放星星的右邊"
+        ],
+        "question_zh": "把馴鹿放哪格？",
+        "question_ivs": "把馴鹿放哪格？",
+        "scene_item_id": null,
+        "clue_label_zh": "先找到星星，再看「右邊」那一格",
+        "evidence_zh": "星星的右邊就是答案",
+        "evidence_ivs": "星星的右邊就是答案",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "star",
+            "label_zh": "星星",
+            "label_ivs": "星星",
+            "row": 1,
+            "col": 1,
+            "icon_item_id": "star",
+            "color": "#FDE68A"
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "reindeer",
+            "label_zh": "馴鹿",
+            "label_ivs": "馴鹿",
+            "icon_item_id": "reindeer",
+            "color": "#FFE8DE"
+          }
+        ],
+        "expected_placements": {
+          "reindeer": [
+            1,
+            2
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    }
+  ]
+}

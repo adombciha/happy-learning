@@ -3900,3 +3900,150 @@ def test_partner_switch_idor_and_auto_anchor_endpoints(tmp_path: Path) -> None:
         )
         assert r_bad_img.status_code == 400
 
+
+def test_chinese_quest_v16_all_modes_lifecycle_and_parent_audit(tmp_path: Path) -> None:
+    """Validate V1.6 chinese_quest_v1 Day-1 stg_zh_01, stg_zh_02, vision/action & audit."""
+    from tests.conftest import build_fast_v15_test_pack
+
+    repo_root = Path(__file__).resolve().parents[2]
+    active_pack_path = build_fast_v15_test_pack(
+        tmp_path / "packs_zh", version="v1.6.0-zh-test"
+    )
+    settings = Settings(
+        app_host="127.0.0.1",
+        app_port=8000,
+        vision_enabled=False,
+        learning_db_path=tmp_path / "learning.db",
+        biometrics_db_path=tmp_path / "biometrics.db",
+        backup_dir=tmp_path / "backups",
+        avatar_dir=tmp_path / "avatars",
+        models_dir=tmp_path / "models",
+        active_pack_path=active_pack_path,
+        world_registry_dir=repo_root / "world_registry",
+        world_registry_local_dir=tmp_path / "local_world",
+        assets_manifest_path=repo_root / "content_src" / "assets_manifest.json",
+        tls_cert_file=None,
+        tls_key_file=None,
+        parent_pin_initial="2468",
+    )
+    app = create_app(settings)
+    with TestClient(app) as client:
+        pair_device(client)
+        sess = client.post(
+            "/api/v1/sessions/start",
+            json={"profile_id": "twin_a", "login_method": "fallback_tap"},
+        )
+        assert sess.status_code == 200
+        stages = {s["stage_id"]: s for s in sess.json()["stage_manifest"]["stages"]}
+        assert stages["stg_zh_01"]["progress"]["status"] == "available"
+        assert stages["stg_zh_02"]["progress"]["status"] == "locked"
+
+        # M1 POST /api/v1/vision/action returns graceful touch-fallback response
+        r_va = client.post(
+            "/api/v1/vision/action?expected_action=nod_yes",
+            content=make_jpeg_bytes(),
+            headers={"Content-Type": "application/octet-stream"},
+        )
+        assert r_va.status_code == 200
+        assert r_va.json()["ml_available"] is False
+
+        # Start Day-1 stg_zh_01 (slot 1: block_build, slot 2: condition_pick)
+        enc = client.post("/api/v1/encounters/start", json={"stage_id": "stg_zh_01"})
+        assert enc.status_code == 200
+        v1 = enc.json()["variant"]
+        assert v1["interaction_type"] == "chinese_quest_v1"
+        assert v1["payload"]["mode"] == "block_build"
+
+        # Wrong placement -> chinese_demo + isomorphic swap
+        r_w1 = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "zh-w1",
+                "turn_seq": 1,
+                "stage_id": "stg_zh_01",
+                "slot_id": v1["slot_id"],
+                "variant_id": v1["variant_id"],
+                "lock_step": None,
+                "answer_payload": {"placements": {"wrong": [0, 0]}},
+                "latency_ms": 400,
+            },
+        )
+        assert r_w1.status_code == 200
+        assert r_w1.json()["is_correct"] is False
+        assert r_w1.json()["closure_spec"]["mode"] == "chinese_demo"
+
+        v1b = r_w1.json()["next_variant"]
+        assert v1b["variant_id"] != v1["variant_id"]
+
+        # Correct block_build -> advances to slot 2 (condition_pick)
+        r_ok1 = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "zh-ok1",
+                "turn_seq": 2,
+                "stage_id": "stg_zh_01",
+                "slot_id": v1b["slot_id"],
+                "variant_id": v1b["variant_id"],
+                "lock_step": None,
+                "answer_payload": {"placements": v1b["payload"]["expected_placements"]},
+                "latency_ms": 600,
+            },
+        )
+        assert r_ok1.status_code == 200 and r_ok1.json()["is_correct"] is True
+        v2 = r_ok1.json()["next_variant"]
+        assert v2["payload"]["mode"] == "condition_pick"
+
+        # Correct condition_pick -> clears stg_zh_01, awards badge_zh_01
+        r_ok2 = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "zh-ok2",
+                "turn_seq": 3,
+                "stage_id": "stg_zh_01",
+                "slot_id": v2["slot_id"],
+                "variant_id": v2["variant_id"],
+                "lock_step": None,
+                "answer_payload": {"selected_ids": v2["payload"]["expected_ids"]},
+                "latency_ms": 600,
+            },
+        )
+        assert r_ok2.status_code == 200
+        assert r_ok2.json()["stage_cleared"] is True
+        assert "badge_zh_01" in r_ok2.json()["newly_unlocked_parts"]
+
+        # Start stg_zh_02 (order_blocks) and verify exact sequence checking
+        enc2 = client.post("/api/v1/encounters/start", json={"stage_id": "stg_zh_02"})
+        assert enc2.status_code == 200
+        vz2 = enc2.json()["variant"]
+        assert vz2["payload"]["mode"] == "order_blocks"
+        r_ord_ok = client.post(
+            "/api/v1/encounters/attempt",
+            json={
+                "attempt_id": "zh2-ok1",
+                "turn_seq": 4,
+                "stage_id": "stg_zh_02",
+                "slot_id": vz2["slot_id"],
+                "variant_id": vz2["variant_id"],
+                "lock_step": None,
+                "answer_payload": {"order": vz2["payload"]["expected_order"]},
+                "latency_ms": 500,
+            },
+        )
+        assert r_ord_ok.status_code == 200 and r_ord_ok.json()["is_correct"] is True
+
+        # Check parent overview & font-audit include chinese_quest
+        login_parent(client)
+        ov = client.get("/api/v1/parent/overview").json()
+        ta = next(t for t in ov["twins"] if t["profile_id"] == "twin_a")
+        ch1 = next(c for c in ta["chapter_progress"] if c["chapter_index"] == 1)
+        zh_row = next(s for s in ch1["stages"] if s["stage_id"] == "stg_zh_01")
+        assert zh_row["stage_track"] == "chinese_quest"
+        assert zh_row["status"] == "cleared"
+
+        fa = client.get("/api/v1/parent/font-audit").json()
+        zh_entries = [
+            s for s in fa["strings"] if "stg_zh_01" in s["source"] or "pool_zh_01" in s["source"]
+        ]
+        assert zh_entries
+        assert all(s["ivs_ok"] for s in zh_entries)
+

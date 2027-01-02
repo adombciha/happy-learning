@@ -1,0 +1,622 @@
+{
+  "template_id": "zh_11_01",
+  "pool_id": "pool_zh_11_01",
+  "concept_id": "zh_c11_negation_not",
+  "interaction_type": "chinese_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_zh_11_01_001",
+      "pool_id": "pool_zh_11_01",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "not_red_not_round"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 3,
+        "story_lines_zh": [
+          "我找一種甜水果",
+          "它不是圓形紅色"
+        ],
+        "story_lines_ivs": [
+          "我找一種甜水果",
+          "它不是圓形紅色"
+        ],
+        "question_zh": "該挑哪一種水果？",
+        "question_ivs": "該挑哪一種水果？",
+        "scene_item_id": null,
+        "clue_label_zh": "把圓形又是紅色的排除掉",
+        "evidence_zh": "香蕉長長黃黃不是紅圓",
+        "evidence_ivs": "香蕉長長黃黃不是紅圓",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "bn",
+            "label_zh": "香蕉",
+            "label_ivs": "香蕉",
+            "icon_item_id": "banana",
+            "color": null
+          },
+          {
+            "block_id": "ap",
+            "label_zh": "蘋果",
+            "label_ivs": "蘋果",
+            "icon_item_id": "apple",
+            "color": null
+          },
+          {
+            "block_id": "br",
+            "label_zh": "麵包",
+            "label_ivs": "麵包",
+            "icon_item_id": "bread",
+            "color": null
+          },
+          {
+            "block_id": "eg",
+            "label_zh": "雞蛋",
+            "label_ivs": "雞蛋",
+            "icon_item_id": "egg",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "bn"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_11_01_002",
+      "pool_id": "pool_zh_11_01",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "not_land_not_air"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 3,
+        "story_lines_zh": [
+          "我想搭交通工具",
+          "不在路上也不飛"
+        ],
+        "story_lines_ivs": [
+          "我想搭交通工具",
+          "不在路上也不飛"
+        ],
+        "question_zh": "要搭哪一種呢？",
+        "question_ivs": "要搭哪一種呢？",
+        "scene_item_id": null,
+        "clue_label_zh": "不在陸地也不在天空，剩哪裡？",
+        "evidence_zh": "小船開在水面上",
+        "evidence_ivs": "小船開在水面上",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "bt",
+            "label_zh": "小船",
+            "label_ivs": "小船",
+            "icon_item_id": "boat",
+            "color": null
+          },
+          {
+            "block_id": "bs",
+            "label_zh": "公車",
+            "label_ivs": "公車",
+            "icon_item_id": "bus",
+            "color": null
+          },
+          {
+            "block_id": "pl",
+            "label_zh": "飛機",
+            "label_ivs": "飛機",
+            "icon_item_id": "plane",
+            "color": null
+          },
+          {
+            "block_id": "cr",
+            "label_zh": "汽車",
+            "label_ivs": "汽車",
+            "icon_item_id": "car",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "bt"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_11_01_003",
+      "pool_id": "pool_zh_11_01",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "not_white_bear"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 3,
+        "story_lines_zh": [
+          "這隻熊有黑毛",
+          "不是全身白呼呼"
+        ],
+        "story_lines_ivs": [
+          "這隻熊有黑毛",
+          "不是全身白呼呼"
+        ],
+        "question_zh": "挑兩隻符合的熊！",
+        "question_ivs": "挑兩隻符合的熊！",
+        "scene_item_id": null,
+        "clue_label_zh": "排除全身白色的北極熊",
+        "evidence_zh": "熊貓與台灣黑熊有黑毛",
+        "evidence_ivs": "熊貓與台灣黑熊有黑毛",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "pd",
+            "label_zh": "熊貓",
+            "label_ivs": "熊貓",
+            "icon_item_id": "panda",
+            "color": null
+          },
+          {
+            "block_id": "tb",
+            "label_zh": "台灣黑熊",
+            "label_ivs": "台灣黑熊",
+            "icon_item_id": "taiwan_black_bear",
+            "color": null
+          },
+          {
+            "block_id": "pb",
+            "label_zh": "北極熊",
+            "label_ivs": "北極熊",
+            "icon_item_id": "polar_bear",
+            "color": null
+          },
+          {
+            "block_id": "sp",
+            "label_zh": "笑笑羊",
+            "label_ivs": "笑笑羊",
+            "icon_item_id": "sheep",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "pd",
+          "tb"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_11_01_004",
+      "pool_id": "pool_zh_11_01",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "not_write_tool"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 3,
+        "story_lines_zh": [
+          "挑能量的文具",
+          "不是用來寫字的"
+        ],
+        "story_lines_ivs": [
+          "挑能量的文具",
+          "不是用來寫字的"
+        ],
+        "question_zh": "要拿哪一樣工具？",
+        "question_ivs": "要拿哪一樣工具？",
+        "scene_item_id": null,
+        "clue_label_zh": "排除鉛筆，找能測量長短的",
+        "evidence_zh": "直尺不是寫字的筆",
+        "evidence_ivs": "直尺不是寫字的筆",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "rl",
+            "label_zh": "直尺",
+            "label_ivs": "直尺",
+            "icon_item_id": "ruler",
+            "color": null
+          },
+          {
+            "block_id": "pn",
+            "label_zh": "鉛筆",
+            "label_ivs": "鉛筆",
+            "icon_item_id": "pencil",
+            "color": null
+          },
+          {
+            "block_id": "er",
+            "label_zh": "橡皮擦",
+            "label_ivs": "橡皮擦",
+            "icon_item_id": "eraser",
+            "color": null
+          },
+          {
+            "block_id": "bk",
+            "label_zh": "筆記本",
+            "label_ivs": "筆記本",
+            "icon_item_id": "notebook",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "rl"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_11_01_005",
+      "pool_id": "pool_zh_11_01",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "not_day_sky"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 3,
+        "story_lines_zh": [
+          "這東西掛在夜空",
+          "不是白天的太陽"
+        ],
+        "story_lines_ivs": [
+          "這東西掛在夜空",
+          "不是白天的太陽"
+        ],
+        "question_zh": "是哪一樣東西呢？",
+        "question_ivs": "是哪一樣東西呢？",
+        "scene_item_id": null,
+        "clue_label_zh": "晚上發光又不是太陽",
+        "evidence_zh": "月亮掛在夜晚天空",
+        "evidence_ivs": "月亮掛在夜晚天空",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "mn",
+            "label_zh": "月亮",
+            "label_ivs": "月亮",
+            "icon_item_id": "moon",
+            "color": null
+          },
+          {
+            "block_id": "sn",
+            "label_zh": "太陽",
+            "label_ivs": "太陽",
+            "icon_item_id": "sun",
+            "color": null
+          },
+          {
+            "block_id": "cd",
+            "label_zh": "雲朵",
+            "label_ivs": "雲朵",
+            "icon_item_id": "cloud",
+            "color": null
+          },
+          {
+            "block_id": "rb",
+            "label_zh": "彩虹",
+            "label_ivs": "彩虹",
+            "icon_item_id": "rainbow",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "mn"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_11_01_006",
+      "pool_id": "pool_zh_11_01",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "not_sweet_drink"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 3,
+        "story_lines_zh": [
+          "我口渴想喝東西",
+          "不要買蛋糕麵包"
+        ],
+        "story_lines_ivs": [
+          "我口渴想喝東西",
+          "不要買蛋糕麵包"
+        ],
+        "question_zh": "可以選哪一種？",
+        "question_ivs": "可以選哪一種？",
+        "scene_item_id": null,
+        "clue_label_zh": "挑能直接喝的飲料",
+        "evidence_zh": "牛奶可以解渴",
+        "evidence_ivs": "牛奶可以解渴",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "mk",
+            "label_zh": "牛奶",
+            "label_ivs": "牛奶",
+            "icon_item_id": "milk",
+            "color": null
+          },
+          {
+            "block_id": "ck",
+            "label_zh": "蛋糕",
+            "label_ivs": "蛋糕",
+            "icon_item_id": "cake",
+            "color": null
+          },
+          {
+            "block_id": "br",
+            "label_zh": "麵包",
+            "label_ivs": "麵包",
+            "icon_item_id": "bread",
+            "color": null
+          },
+          {
+            "block_id": "co",
+            "label_zh": "餅乾",
+            "label_ivs": "餅乾",
+            "icon_item_id": "cookie",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "mk"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    }
+  ]
+}

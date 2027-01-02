@@ -114,7 +114,7 @@ def collect_audio_cues(
                     )
                 _register(payload["question_cue"], f"{pool_id}.{vid}.question_cue", "narrator")
                 _register(payload["closure_cue"], f"{pool_id}.{vid}.closure_cue", "narrator")
-            elif pool["interaction_type"] == "english_quest_v1":
+            elif pool["interaction_type"] in {"english_quest_v1", "chinese_quest_v1"}:
                 payload = variant["payload"]
                 eng_speaker = pool_partner_map.get(pool_id, "narrator")
                 _register(payload["prompt_cue"], f"{pool_id}.{vid}.prompt_cue", eng_speaker)
@@ -708,7 +708,7 @@ def _update_cue_durations(
                     _apply(panel["cue"])
                 _apply(payload["question_cue"])
                 _apply(payload["closure_cue"])
-            elif pool["interaction_type"] == "english_quest_v1":
+            elif pool["interaction_type"] in {"english_quest_v1", "chinese_quest_v1"}:
                 payload = variant["payload"]
                 _apply(payload["prompt_cue"])
                 _apply(payload["closure_cue"])

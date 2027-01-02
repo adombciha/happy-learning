@@ -1,0 +1,730 @@
+{
+  "template_id": "zh_01_02",
+  "pool_id": "pool_zh_01_02",
+  "concept_id": "zh_c01_clue_animals",
+  "interaction_type": "chinese_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_zh_01_02_001",
+      "pool_id": "pool_zh_01_02",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "eagle",
+          "riddle"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "有翅膀會飛翔",
+          "住在天空雲端裡"
+        ],
+        "story_lines_ivs": [
+          "有翅膀會飛翔",
+          "住在天空雲端裡"
+        ],
+        "question_zh": "這是哪隻小動物？",
+        "question_ivs": "這是哪隻小動物？",
+        "scene_item_id": null,
+        "clue_label_zh": "把兩句線索合起來想一想",
+        "evidence_zh": "有翅膀會飛翔又住在天空雲端裡",
+        "evidence_ivs": "有翅膀會飛翔又住在天空雲端裡",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "eagle",
+            "label_zh": "老鷹",
+            "label_ivs": "老鷹",
+            "icon_item_id": "eagle",
+            "color": null
+          },
+          {
+            "block_id": "panda",
+            "label_zh": "熊貓",
+            "label_ivs": "熊貓",
+            "icon_item_id": "panda",
+            "color": null
+          },
+          {
+            "block_id": "sheep",
+            "label_zh": "笑笑羊",
+            "label_ivs": "笑笑羊",
+            "icon_item_id": "sheep",
+            "color": null
+          },
+          {
+            "block_id": "polar_bear",
+            "label_zh": "北極熊",
+            "label_ivs": "北極熊",
+            "icon_item_id": "polar_bear",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "eagle"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_01_02_002",
+      "pool_id": "pool_zh_01_02",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "panda",
+          "riddle"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "黑白毛圓耳朵",
+          "最愛吃綠竹子葉"
+        ],
+        "story_lines_ivs": [
+          "黑白毛圓耳朵",
+          "最愛吃綠竹子葉"
+        ],
+        "question_zh": "這是哪隻小動物？",
+        "question_ivs": "這是哪隻小動物？",
+        "scene_item_id": null,
+        "clue_label_zh": "把兩句線索合起來想一想",
+        "evidence_zh": "黑白毛圓耳朵又最愛吃綠竹子葉",
+        "evidence_ivs": "黑白毛圓耳朵又最愛吃綠竹子葉",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "panda",
+            "label_zh": "熊貓",
+            "label_ivs": "熊貓",
+            "icon_item_id": "panda",
+            "color": null
+          },
+          {
+            "block_id": "sheep",
+            "label_zh": "笑笑羊",
+            "label_ivs": "笑笑羊",
+            "icon_item_id": "sheep",
+            "color": null
+          },
+          {
+            "block_id": "polar_bear",
+            "label_zh": "北極熊",
+            "label_ivs": "北極熊",
+            "icon_item_id": "polar_bear",
+            "color": null
+          },
+          {
+            "block_id": "penguin",
+            "label_zh": "企鵝",
+            "label_ivs": "企鵝",
+            "icon_item_id": "penguin",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "panda"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_01_02_003",
+      "pool_id": "pool_zh_01_02",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "sheep",
+          "riddle"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "毛絨絨會微笑",
+          "在綠草地散步"
+        ],
+        "story_lines_ivs": [
+          "毛絨絨會微笑",
+          "在綠草地散步"
+        ],
+        "question_zh": "這是哪隻小動物？",
+        "question_ivs": "這是哪隻小動物？",
+        "scene_item_id": null,
+        "clue_label_zh": "把兩句線索合起來想一想",
+        "evidence_zh": "毛絨絨會微笑又在綠草地散步",
+        "evidence_ivs": "毛絨絨會微笑又在綠草地散步",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "sheep",
+            "label_zh": "笑笑羊",
+            "label_ivs": "笑笑羊",
+            "icon_item_id": "sheep",
+            "color": null
+          },
+          {
+            "block_id": "polar_bear",
+            "label_zh": "北極熊",
+            "label_ivs": "北極熊",
+            "icon_item_id": "polar_bear",
+            "color": null
+          },
+          {
+            "block_id": "penguin",
+            "label_zh": "企鵝",
+            "label_ivs": "企鵝",
+            "icon_item_id": "penguin",
+            "color": null
+          },
+          {
+            "block_id": "taiwan_black_bear",
+            "label_zh": "台灣黑熊",
+            "label_ivs": "台灣黑熊",
+            "icon_item_id": "taiwan_black_bear",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "sheep"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_01_02_004",
+      "pool_id": "pool_zh_01_02",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "polar_bear",
+          "riddle"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "全身白呼呼的",
+          "住在冰冷雪地裡"
+        ],
+        "story_lines_ivs": [
+          "全身白呼呼的",
+          "住在冰冷雪地裡"
+        ],
+        "question_zh": "這是哪隻小動物？",
+        "question_ivs": "這是哪隻小動物？",
+        "scene_item_id": null,
+        "clue_label_zh": "把兩句線索合起來想一想",
+        "evidence_zh": "全身白呼呼的又住在冰冷雪地裡",
+        "evidence_ivs": "全身白呼呼的又住在冰冷雪地裡",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "polar_bear",
+            "label_zh": "北極熊",
+            "label_ivs": "北極熊",
+            "icon_item_id": "polar_bear",
+            "color": null
+          },
+          {
+            "block_id": "penguin",
+            "label_zh": "企鵝",
+            "label_ivs": "企鵝",
+            "icon_item_id": "penguin",
+            "color": null
+          },
+          {
+            "block_id": "taiwan_black_bear",
+            "label_zh": "台灣黑熊",
+            "label_ivs": "台灣黑熊",
+            "icon_item_id": "taiwan_black_bear",
+            "color": null
+          },
+          {
+            "block_id": "reindeer",
+            "label_zh": "馴鹿",
+            "label_ivs": "馴鹿",
+            "icon_item_id": "reindeer",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "polar_bear"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_01_02_005",
+      "pool_id": "pool_zh_01_02",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "penguin",
+          "riddle"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "有翅膀不會飛",
+          "很會游泳又怕熱"
+        ],
+        "story_lines_ivs": [
+          "有翅膀不會飛",
+          "很會游泳又怕熱"
+        ],
+        "question_zh": "這是哪隻小動物？",
+        "question_ivs": "這是哪隻小動物？",
+        "scene_item_id": null,
+        "clue_label_zh": "把兩句線索合起來想一想",
+        "evidence_zh": "有翅膀不會飛又很會游泳又怕熱",
+        "evidence_ivs": "有翅膀不會飛又很會游泳又怕熱",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "penguin",
+            "label_zh": "企鵝",
+            "label_ivs": "企鵝",
+            "icon_item_id": "penguin",
+            "color": null
+          },
+          {
+            "block_id": "taiwan_black_bear",
+            "label_zh": "台灣黑熊",
+            "label_ivs": "台灣黑熊",
+            "icon_item_id": "taiwan_black_bear",
+            "color": null
+          },
+          {
+            "block_id": "reindeer",
+            "label_zh": "馴鹿",
+            "label_ivs": "馴鹿",
+            "icon_item_id": "reindeer",
+            "color": null
+          },
+          {
+            "block_id": "eagle",
+            "label_zh": "老鷹",
+            "label_ivs": "老鷹",
+            "icon_item_id": "eagle",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "penguin"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_01_02_006",
+      "pool_id": "pool_zh_01_02",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "taiwan_black_bear",
+          "riddle"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "胸前有白色月牙",
+          "住在台灣高山裡"
+        ],
+        "story_lines_ivs": [
+          "胸前有白色月牙",
+          "住在台灣高山裡"
+        ],
+        "question_zh": "這是哪隻小動物？",
+        "question_ivs": "這是哪隻小動物？",
+        "scene_item_id": null,
+        "clue_label_zh": "把兩句線索合起來想一想",
+        "evidence_zh": "胸前有白色月牙又住在台灣高山裡",
+        "evidence_ivs": "胸前有白色月牙又住在台灣高山裡",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "taiwan_black_bear",
+            "label_zh": "台灣黑熊",
+            "label_ivs": "台灣黑熊",
+            "icon_item_id": "taiwan_black_bear",
+            "color": null
+          },
+          {
+            "block_id": "reindeer",
+            "label_zh": "馴鹿",
+            "label_ivs": "馴鹿",
+            "icon_item_id": "reindeer",
+            "color": null
+          },
+          {
+            "block_id": "eagle",
+            "label_zh": "老鷹",
+            "label_ivs": "老鷹",
+            "icon_item_id": "eagle",
+            "color": null
+          },
+          {
+            "block_id": "panda",
+            "label_zh": "熊貓",
+            "label_ivs": "熊貓",
+            "icon_item_id": "panda",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "taiwan_black_bear"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_01_02_007",
+      "pool_id": "pool_zh_01_02",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "reindeer",
+          "riddle"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "頭上有大鹿角",
+          "冬天幫忙拉雪橇"
+        ],
+        "story_lines_ivs": [
+          "頭上有大鹿角",
+          "冬天幫忙拉雪橇"
+        ],
+        "question_zh": "這是哪隻小動物？",
+        "question_ivs": "這是哪隻小動物？",
+        "scene_item_id": null,
+        "clue_label_zh": "把兩句線索合起來想一想",
+        "evidence_zh": "頭上有大鹿角又冬天幫忙拉雪橇",
+        "evidence_ivs": "頭上有大鹿角又冬天幫忙拉雪橇",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "reindeer",
+            "label_zh": "馴鹿",
+            "label_ivs": "馴鹿",
+            "icon_item_id": "reindeer",
+            "color": null
+          },
+          {
+            "block_id": "eagle",
+            "label_zh": "老鷹",
+            "label_ivs": "老鷹",
+            "icon_item_id": "eagle",
+            "color": null
+          },
+          {
+            "block_id": "panda",
+            "label_zh": "熊貓",
+            "label_ivs": "熊貓",
+            "icon_item_id": "panda",
+            "color": null
+          },
+          {
+            "block_id": "sheep",
+            "label_zh": "笑笑羊",
+            "label_ivs": "笑笑羊",
+            "icon_item_id": "sheep",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "reindeer"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    }
+  ]
+}

@@ -1544,6 +1544,26 @@ def validate_world_asset_references(
                         raise ContentValidationError(
                             f"{pool_id}.{vid} english_quest option missing item SVG {icon_id!r}"
                         )
+            elif pool["interaction_type"] == "chinese_quest_v1":
+                payload = variant.get("payload", {})
+                scene_item_id = payload.get("scene_item_id")
+                if scene_item_id and not (items_dir / f"{scene_item_id}.svg").is_file():
+                    raise ContentValidationError(
+                        f"{pool_id}.{vid} chinese_quest scene_item_id missing SVG "
+                        f"{scene_item_id!r}"
+                    )
+                for blk in payload.get("blocks", []):
+                    icon_id = blk.get("icon_item_id")
+                    if icon_id and not (items_dir / f"{icon_id}.svg").is_file():
+                        raise ContentValidationError(
+                            f"{pool_id}.{vid} chinese_quest block missing item SVG {icon_id!r}"
+                        )
+                for ablk in payload.get("anchor_blocks", []):
+                    icon_id = ablk.get("icon_item_id")
+                    if icon_id and not (items_dir / f"{icon_id}.svg").is_file():
+                        raise ContentValidationError(
+                            f"{pool_id}.{vid} chinese_quest anchor missing item SVG {icon_id!r}"
+                        )
 
 
 def _lint_logic_cues(payload: dict[str, Any], ctx: str) -> None:
@@ -1835,6 +1855,38 @@ def validate_chapters_and_frozen_s1_s50(curriculum: dict[str, Any]) -> None:
                     f"English slot {sl['slot_id']} must have interaction_type='english_quest_v1'"
                 )
 
+    chinese_stages = [s for s in stages if s.get("stage_track") == "chinese_quest"]
+    max_zh_order = 300 + max(10, len(chapters))
+    seen_zh_orders: set[int] = set()
+    for stg in chinese_stages:
+        if stg.get("boss_id") is not None:
+            raise ContentValidationError(
+                f"Chinese stage {stg['stage_id']} must have boss_id=null"
+            )
+        zh_order = int(stg["order"])
+        if not (301 <= zh_order <= max_zh_order):
+            raise ContentValidationError(
+                f"Chinese stage {stg['stage_id']} order {zh_order} outside 301..{max_zh_order}"
+            )
+        if zh_order in seen_zh_orders:
+            raise ContentValidationError(
+                f"Duplicate chinese stage order {zh_order} on {stg['stage_id']}"
+            )
+        seen_zh_orders.add(zh_order)
+        for sl in stg["slots"]:
+            if int(sl.get("boss_damage_weight", 0)) != 0:
+                raise ContentValidationError(
+                    f"Chinese slot {sl['slot_id']} must have boss_damage_weight=0"
+                )
+            if sl.get("subject_id") != "chinese":
+                raise ContentValidationError(
+                    f"Chinese slot {sl['slot_id']} must have subject_id='chinese'"
+                )
+            if sl.get("interaction_type") != "chinese_quest_v1":
+                raise ContentValidationError(
+                    f"Chinese slot {sl['slot_id']} must have interaction_type='chinese_quest_v1'"
+                )
+
 
 def validate_english_quest_pool(
     pool_id: str,
@@ -1935,6 +1987,131 @@ def validate_english_quest_pool(
                 )
 
 
+VALID_CHINESE_ACTION_CODES = frozenset(
+    {
+        "nod_yes",
+        "shake_no",
+        "look_left",
+        "look_right",
+        "look_up",
+        "open_mouth",
+        "smile_big",
+        "thumb_up",
+        "open_palm",
+        "victory",
+        "point_up",
+        "closed_fist",
+    }
+)
+
+
+def validate_chinese_quest_pool(
+    pool_id: str,
+    variants: list[dict[str, Any]],
+    *,
+    min_k: int = 6,
+) -> None:
+    """Validate chinese_quest_v1 pool size, uniqueness, mode invariants, and callsigns."""
+    if len(variants) < min_k:
+        raise ContentValidationError(
+            f"Chinese pool {pool_id} has {len(variants)} variants, requires >= {min_k}"
+        )
+    seen_sigs: set[tuple[str, tuple[str, ...]]] = set()
+    for v_idx, var in enumerate(variants):
+        vid = str(var.get("variant_id", f"idx_{v_idx}"))
+        sig = var.get("canonical_signature")
+        if not isinstance(sig, (list, tuple)) or len(sig) != 2:
+            raise ContentValidationError(f"{pool_id}.{vid}: invalid canonical_signature")
+        sig_key = (str(sig[0]), tuple(str(x) for x in sig[1]))
+        if sig_key in seen_sigs:
+            raise ContentValidationError(f"Duplicate canonical_signature {sig_key} in {pool_id}")
+        seen_sigs.add(sig_key)
+
+        payload = var.get("payload", {})
+        mode = str(payload.get("mode", ""))
+        if mode not in {"block_build", "order_blocks", "condition_pick", "body_action"}:
+            raise ContentValidationError(f"{pool_id}.{vid}: invalid chinese mode {mode!r}")
+
+        story_lines = payload.get("story_lines_ivs", [])
+        if not (1 <= len(story_lines) <= 3):
+            raise ContentValidationError(f"{pool_id}.{vid}: story_lines_ivs must have 1..3 lines")
+        if len(payload.get("story_lines_zh", [])) != len(story_lines):
+            raise ContentValidationError(f"{pool_id}.{vid}: story_lines_zh/ivs length mismatch")
+        if not str(payload.get("question_ivs", "")).strip():
+            raise ContentValidationError(f"{pool_id}.{vid}: question_ivs required")
+
+        prompt_cue = payload.get("prompt_cue", {})
+        closure_cue = payload.get("closure_cue", {})
+        lint_role_callsign(
+            str(prompt_cue.get("transcript", {}).get("en", "")),
+            context=f"{pool_id}.{vid}.prompt_cue",
+        )
+        lint_role_callsign(
+            str(closure_cue.get("transcript", {}).get("en", "")),
+            context=f"{pool_id}.{vid}.closure_cue",
+        )
+
+        blocks = payload.get("blocks", [])
+        block_ids = [str(b.get("block_id", "")) for b in blocks]
+        if len(block_ids) != len(set(block_ids)):
+            raise ContentValidationError(f"{pool_id}.{vid}: duplicate block_id")
+
+        if mode == "block_build":
+            rows = int(payload.get("grid_rows", 2))
+            cols = int(payload.get("grid_cols", 3))
+            anchors = payload.get("anchor_blocks", [])
+            occupied: set[tuple[int, int]] = set()
+            for ab in anchors:
+                ar, ac = int(ab["row"]), int(ab["col"])
+                if not (0 <= ar < rows and 0 <= ac < cols):
+                    raise ContentValidationError(f"{pool_id}.{vid}: anchor out of bounds")
+                occupied.add((ar, ac))
+            exp_place = payload.get("expected_placements", {})
+            if len(blocks) < 1 or set(exp_place.keys()) != set(block_ids):
+                raise ContentValidationError(
+                    f"{pool_id}.{vid}: expected_placements keys must match blocks"
+                )
+            for bid, pos in exp_place.items():
+                if not isinstance(pos, list) or len(pos) != 2:
+                    raise ContentValidationError(f"{pool_id}.{vid}: invalid placement for {bid}")
+                rr, cc = int(pos[0]), int(pos[1])
+                if not (0 <= rr < rows and 0 <= cc < cols):
+                    raise ContentValidationError(f"{pool_id}.{vid}: placement out of bounds")
+                if (rr, cc) in occupied:
+                    raise ContentValidationError(
+                        f"{pool_id}.{vid}: placement {(rr, cc)} collides with anchor/block"
+                    )
+                occupied.add((rr, cc))
+        elif mode == "order_blocks":
+            exp_order = [str(x) for x in payload.get("expected_order", [])]
+            if not (2 <= len(exp_order) <= 3):
+                raise ContentValidationError(f"{pool_id}.{vid}: expected_order must be 2..3 items")
+            if len(exp_order) != len(set(exp_order)) or not set(exp_order).issubset(set(block_ids)):
+                raise ContentValidationError(
+                    f"{pool_id}.{vid}: invalid expected_order references"
+                )
+        elif mode == "condition_pick":
+            exp_ids = [str(x) for x in payload.get("expected_ids", [])]
+            if len(blocks) < 3 or not (1 <= len(exp_ids) <= 3):
+                raise ContentValidationError(f"{pool_id}.{vid}: invalid condition_pick counts")
+            if not set(exp_ids).issubset(set(block_ids)):
+                raise ContentValidationError(f"{pool_id}.{vid}: expected_ids missing from blocks")
+        elif mode == "body_action":
+            exp_act = str(payload.get("expected_action") or "")
+            if exp_act not in VALID_CHINESE_ACTION_CODES:
+                raise ContentValidationError(
+                    f"{pool_id}.{vid}: invalid expected_action {exp_act!r}"
+                )
+            aopts = payload.get("action_options", [])
+            if not (3 <= len(aopts) <= 4):
+                raise ContentValidationError(f"{pool_id}.{vid}: action_options must be 3..4")
+            codes = [str(o.get("action_code", "")) for o in aopts]
+            if len(codes) != len(set(codes)) or exp_act not in codes:
+                raise ContentValidationError(
+                    f"{pool_id}.{vid}: action_options must uniquely contain expected_action"
+                )
+
+
 def _validate_with_pydantic(
     curriculum: dict[str, Any],
     pools: dict[str, dict[str, Any]],
@@ -1944,6 +2121,7 @@ def _validate_with_pydantic(
     """Run app.schemas Pydantic v2 validation when pydantic is installed in the environment."""
     try:
         from app.schemas import (
+            ChineseVariant,
             ClockVariant,
             CurriculumGraph,
             EcoVariant,
@@ -1986,6 +2164,8 @@ def _validate_with_pydantic(
                 MathPathPayload.model_validate(variant["payload"])
             elif pool["interaction_type"] == "english_quest_v1":
                 EnglishVariant.model_validate(variant)
+            elif pool["interaction_type"] == "chinese_quest_v1":
+                ChineseVariant.model_validate(variant)
     for beat in dispatch_data.values():
         MissionDispatchBeat.model_validate(beat)
     if rule_catalog:
@@ -2207,6 +2387,21 @@ def expand_and_validate_all(
             )
             min_k = max(6, min_k)
             validate_english_quest_pool(pool_id, variants, min_k=min_k)
+            pools[pool_id] = {
+                "pool_id": pool_id,
+                "interaction_type": interaction_type,
+                "concept_id": concept_id,
+                "variants": variants,
+            }
+        elif interaction_type == "chinese_quest_v1":
+            variants = tpl["variants"]
+            min_k = (
+                int(concept_contract["min_pool_k"])
+                if concept_contract
+                else int(tpl.get("min_pool_k", 6))
+            )
+            min_k = max(6, min_k)
+            validate_chinese_quest_pool(pool_id, variants, min_k=min_k)
             pools[pool_id] = {
                 "pool_id": pool_id,
                 "interaction_type": interaction_type,

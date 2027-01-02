@@ -84,12 +84,14 @@ def test_expand_and_validate_all_s1_s50_and_boss_convergence() -> None:
     core_stages = [s for s in stages if s.get("stage_track", "core") == "core"]
     logic_stages = [s for s in stages if s.get("stage_track") == "logic_challenge"]
     english_stages = [s for s in stages if s.get("stage_track") == "english_quest"]
-    assert len(stages) == 140
+    chinese_stages = [s for s in stages if s.get("stage_track") == "chinese_quest"]
+    assert len(stages) == 160
     assert len(core_stages) == 100
     assert len(logic_stages) == 20
     assert len(english_stages) == 20
-    assert len(expanded["pools"]) == 290
-    assert len(expanded["slots"]) == 324
+    assert len(chinese_stages) == 20
+    assert len(expanded["pools"]) == 330
+    assert len(expanded["slots"]) == 364
 
     # All 20 english_quest stages span order 201..220, chapters 1..20, non-boss, Day-1 S1 unlocked
     assert [int(s["order"]) for s in english_stages] == list(range(201, 221))
@@ -1644,4 +1646,57 @@ def test_v15_english_quest_validation_wishlist_animals_and_typo_regressions() ->
     dispatch = json.loads((WORLD_DIR / "mission_dispatch.json").read_text(encoding="utf-8"))
     assert dispatch["beat_eng_01"]["partner_id"] == "red_panda"
     assert dispatch["beat_eng_07"]["partner_id"] == "red_panda"
+
+
+def test_v16_chinese_quest_validation_all_four_modes_and_tiers() -> None:
+    """Validate V1.6.0 chinese_quest_v1 pools, all 4 modes, 4 difficulty tiers & negatives."""
+    from tools.expand_and_validate import validate_chinese_quest_pool
+
+    expanded = expand_and_validate_all(CONTENT_SRC, WORLD_DIR)
+    stages = expanded["curriculum_graph"]["stages"]
+    zh_stages = [s for s in stages if s.get("stage_track") == "chinese_quest"]
+    assert len(zh_stages) == 20
+    assert [int(s["order"]) for s in zh_stages] == list(range(301, 321))
+    assert zh_stages[0]["stage_id"] == "stg_zh_01"
+    assert zh_stages[0]["unlock_after_stage_id"] is None
+
+    modes_seen: set[str] = set()
+    tiers_seen: set[int] = set()
+    total_variants = 0
+    for ch_idx in range(1, 21):
+        assert f"beat_zh_{ch_idx:02d}" in expanded["mission_dispatch"]
+        for slot_idx in (1, 2):
+            pid = f"pool_zh_{ch_idx:02d}_{slot_idx:02d}"
+            pool = expanded["pools"][pid]
+            assert pool["interaction_type"] == "chinese_quest_v1"
+            assert len(pool["variants"]) >= 6
+            total_variants += len(pool["variants"])
+            for v in pool["variants"]:
+                modes_seen.add(v["payload"]["mode"])
+                tiers_seen.add(int(v["payload"]["difficulty_tier"]))
+    assert total_variants >= 240
+    assert modes_seen == {"block_build", "order_blocks", "condition_pick", "body_action"}
+    assert tiers_seen == {1, 2, 3, 4}
+
+    # Day-1 stg_zh_01 includes all 7 wish-list animals
+    wishlist = {"eagle", "panda", "sheep", "polar_bear", "penguin", "taiwan_black_bear", "reindeer"}
+    z1_items = {
+        v["payload"]["blocks"][0]["icon_item_id"]
+        for v in expanded["pools"]["pool_zh_01_01"]["variants"]
+    }
+    assert wishlist.issubset(z1_items)
+
+    # Negative: block_build placement colliding with anchor rejected
+    bad_block = copy.deepcopy(expanded["pools"]["pool_zh_01_01"]["variants"])
+    ab = bad_block[0]["payload"]["anchor_blocks"][0]
+    bid = bad_block[0]["payload"]["blocks"][0]["block_id"]
+    bad_block[0]["payload"]["expected_placements"][bid] = [ab["row"], ab["col"]]
+    with pytest.raises(ContentValidationError, match="collides"):
+        validate_chinese_quest_pool("pool_zh_01_01", bad_block, min_k=6)
+
+    # Negative: body_action missing expected_action in options rejected
+    bad_action = copy.deepcopy(expanded["pools"]["pool_zh_04_01"]["variants"])
+    bad_action[0]["payload"]["expected_action"] = "closed_fist"
+    with pytest.raises(ContentValidationError, match="expected_action"):
+        validate_chinese_quest_pool("pool_zh_04_01", bad_action, min_k=6)
 

@@ -1211,3 +1211,179 @@ def test_detect_avatar_anchor_yunet_alignment_and_fallbacks(
     assert clamped.cx == 0.25
     assert clamped.cy == 0.25
     assert clamped.scale == 1.45
+
+
+def test_evaluate_body_action_face_head_and_hand_gestures() -> None:
+    """Validate pure-Python face/head/hand action detection in AttentionEngine."""
+    engine = AttentionEngine()
+
+    # 1. Multi-frame nod_yes: dip down then recover
+    r1 = engine.evaluate_body_action(
+        "s1",
+        "nod_yes",
+        faces_count=1,
+        luma=120.0,
+        yaw=0.0,
+        pitch=-14.0,
+        blendshapes={},
+        hand_gesture=None,
+        hand_score=0.0,
+        gesture_available=False,
+        baseline_yaw=0.0,
+        baseline_pitch=0.0,
+        now=1.0,
+    )
+    assert r1.matched is False and r1.progress == 0.5
+    r2 = engine.evaluate_body_action(
+        "s1",
+        "nod_yes",
+        faces_count=1,
+        luma=120.0,
+        yaw=0.0,
+        pitch=-1.0,
+        blendshapes={},
+        hand_gesture=None,
+        hand_score=0.0,
+        gesture_available=False,
+        baseline_yaw=0.0,
+        baseline_pitch=0.0,
+        now=1.5,
+    )
+    assert r2.matched is True and r2.detected_action == "nod_yes" and r2.progress == 1.0
+
+    # 2. Multi-frame shake_no: swing left then right
+    engine.evaluate_body_action(
+        "s2",
+        "shake_no",
+        faces_count=1,
+        luma=120.0,
+        yaw=-20.0,
+        pitch=0.0,
+        blendshapes={},
+        hand_gesture=None,
+        hand_score=0.0,
+        gesture_available=False,
+        baseline_yaw=0.0,
+        baseline_pitch=0.0,
+        now=2.0,
+    )
+    rs2 = engine.evaluate_body_action(
+        "s2",
+        "shake_no",
+        faces_count=1,
+        luma=120.0,
+        yaw=22.0,
+        pitch=0.0,
+        blendshapes={},
+        hand_gesture=None,
+        hand_score=0.0,
+        gesture_available=False,
+        baseline_yaw=0.0,
+        baseline_pitch=0.0,
+        now=2.6,
+    )
+    assert rs2.matched is True and rs2.detected_action == "shake_no"
+
+    # 3. Blendshape smile_big requires 2 confirming frames
+    bs_smile = {"mouthSmileLeft": 0.65, "mouthSmileRight": 0.62}
+    sm1 = engine.evaluate_body_action(
+        "s3",
+        "smile_big",
+        faces_count=1,
+        luma=120.0,
+        yaw=0.0,
+        pitch=0.0,
+        blendshapes=bs_smile,
+        hand_gesture=None,
+        hand_score=0.0,
+        gesture_available=False,
+        baseline_yaw=0.0,
+        baseline_pitch=0.0,
+        now=3.0,
+    )
+    assert sm1.matched is False and sm1.progress == 0.5
+    sm2 = engine.evaluate_body_action(
+        "s3",
+        "smile_big",
+        faces_count=1,
+        luma=120.0,
+        yaw=0.0,
+        pitch=0.0,
+        blendshapes=bs_smile,
+        hand_gesture=None,
+        hand_score=0.0,
+        gesture_available=False,
+        baseline_yaw=0.0,
+        baseline_pitch=0.0,
+        now=3.5,
+    )
+    assert sm2.matched is True and sm2.detected_action == "smile_big"
+
+    # 4. Hand gesture without model reports gesture_available=False gracefully
+    gh_off = engine.evaluate_body_action(
+        "s4",
+        "thumb_up",
+        faces_count=1,
+        luma=120.0,
+        yaw=0.0,
+        pitch=0.0,
+        blendshapes={},
+        hand_gesture=None,
+        hand_score=0.0,
+        gesture_available=False,
+        baseline_yaw=0.0,
+        baseline_pitch=0.0,
+        now=4.0,
+    )
+    assert gh_off.matched is False and gh_off.gesture_available is False
+
+    # 5. Hand gesture with model requires 2 confirming frames
+    engine.evaluate_body_action(
+        "s4",
+        "thumb_up",
+        faces_count=1,
+        luma=120.0,
+        yaw=0.0,
+        pitch=0.0,
+        blendshapes={},
+        hand_gesture="Thumb_Up",
+        hand_score=0.88,
+        gesture_available=True,
+        baseline_yaw=0.0,
+        baseline_pitch=0.0,
+        now=4.5,
+    )
+    gh_ok = engine.evaluate_body_action(
+        "s4",
+        "thumb_up",
+        faces_count=1,
+        luma=120.0,
+        yaw=0.0,
+        pitch=0.0,
+        blendshapes={},
+        hand_gesture="Thumb_Up",
+        hand_score=0.91,
+        gesture_available=True,
+        baseline_yaw=0.0,
+        baseline_pitch=0.0,
+        now=5.0,
+    )
+    assert gh_ok.matched is True and gh_ok.detected_action == "thumb_up"
+
+    # 6. Low luma fails softly
+    dark = engine.evaluate_body_action(
+        "s5",
+        "open_mouth",
+        faces_count=1,
+        luma=10.0,
+        yaw=0.0,
+        pitch=0.0,
+        blendshapes={"jawOpen": 0.8},
+        hand_gesture=None,
+        hand_score=0.0,
+        gesture_available=False,
+        baseline_yaw=0.0,
+        baseline_pitch=0.0,
+        now=6.0,
+    )
+    assert dark.matched is False and "暗" in dark.feedback_zh

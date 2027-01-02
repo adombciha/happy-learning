@@ -1,0 +1,625 @@
+{
+  "template_id": "zh_17_01",
+  "pool_id": "pool_zh_17_01",
+  "concept_id": "zh_c17_detail_verify",
+  "interaction_type": "chinese_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_zh_17_01_001",
+      "pool_id": "pool_zh_17_01",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "v17_sheep_grass"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 4,
+        "story_lines_zh": [
+          "有白白蓬鬆捲毛",
+          "不在冰地住草地"
+        ],
+        "story_lines_ivs": [
+          "有白白蓬鬆捲毛",
+          "不在冰地住草地"
+        ],
+        "question_zh": "這是哪隻小動物？",
+        "question_ivs": "這是哪隻小動物？",
+        "scene_item_id": null,
+        "clue_label_zh": "雖然白白但住草地不是雪地",
+        "evidence_zh": "笑笑羊住草地有捲毛",
+        "evidence_ivs": "笑笑羊住草地有捲毛",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "sp",
+            "label_zh": "笑笑羊",
+            "label_ivs": "笑笑羊",
+            "icon_item_id": "sheep",
+            "color": null
+          },
+          {
+            "block_id": "pb",
+            "label_zh": "北極熊",
+            "label_ivs": "北極熊",
+            "icon_item_id": "polar_bear",
+            "color": null
+          },
+          {
+            "block_id": "pg",
+            "label_zh": "企鵝",
+            "label_ivs": "企鵝",
+            "icon_item_id": "penguin",
+            "color": null
+          },
+          {
+            "block_id": "rd",
+            "label_zh": "馴鹿",
+            "label_ivs": "馴鹿",
+            "icon_item_id": "reindeer",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "sp"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_17_01_002",
+      "pool_id": "pool_zh_17_01",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "v17_tbb_vmark"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 4,
+        "story_lines_zh": [
+          "不是黑白的熊貓",
+          "胸前白色月牙紋"
+        ],
+        "story_lines_ivs": [
+          "不是黑白的熊貓",
+          "胸前白色月牙紋"
+        ],
+        "question_zh": "選出正確的熊！",
+        "question_ivs": "選出正確的熊！",
+        "scene_item_id": null,
+        "clue_label_zh": "排除熊貓和白色北極熊",
+        "evidence_zh": "台灣黑熊胸前有月牙",
+        "evidence_ivs": "台灣黑熊胸前有月牙",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "tb",
+            "label_zh": "台灣黑熊",
+            "label_ivs": "台灣黑熊",
+            "icon_item_id": "taiwan_black_bear",
+            "color": null
+          },
+          {
+            "block_id": "pd",
+            "label_zh": "熊貓",
+            "label_ivs": "熊貓",
+            "icon_item_id": "panda",
+            "color": null
+          },
+          {
+            "block_id": "pb",
+            "label_zh": "北極熊",
+            "label_ivs": "北極熊",
+            "icon_item_id": "polar_bear",
+            "color": null
+          },
+          {
+            "block_id": "eg",
+            "label_zh": "老鷹",
+            "label_ivs": "老鷹",
+            "icon_item_id": "eagle",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "tb"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_17_01_003",
+      "pool_id": "pool_zh_17_01",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "v17_two_cold_land"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 4,
+        "story_lines_zh": [
+          "住在冰冷的雪地",
+          "有白熊也有大角"
+        ],
+        "story_lines_ivs": [
+          "住在冰冷的雪地",
+          "有白熊也有大角"
+        ],
+        "question_zh": "挑這兩隻雪地熊鹿",
+        "question_ivs": "挑這兩隻雪地熊鹿",
+        "scene_item_id": null,
+        "clue_label_zh": "找出白色熊和有大角的鹿",
+        "evidence_zh": "北極熊和馴鹿都在雪地",
+        "evidence_ivs": "北極熊和馴鹿都在雪地",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "pb",
+            "label_zh": "北極熊",
+            "label_ivs": "北極熊",
+            "icon_item_id": "polar_bear",
+            "color": null
+          },
+          {
+            "block_id": "rd",
+            "label_zh": "馴鹿",
+            "label_ivs": "馴鹿",
+            "icon_item_id": "reindeer",
+            "color": null
+          },
+          {
+            "block_id": "pd",
+            "label_zh": "熊貓",
+            "label_ivs": "熊貓",
+            "icon_item_id": "panda",
+            "color": null
+          },
+          {
+            "block_id": "fr",
+            "label_zh": "青蛙",
+            "label_ivs": "青蛙",
+            "icon_item_id": "frog",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "pb",
+          "rd"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_17_01_004",
+      "pool_id": "pool_zh_17_01",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "v17_library_rule"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 4,
+        "story_lines_zh": [
+          "安靜讀書借繪本",
+          "還要準備兩樣物"
+        ],
+        "story_lines_ivs": [
+          "安靜讀書借繪本",
+          "還要準備兩樣物"
+        ],
+        "question_zh": "挑借書和書包！",
+        "question_ivs": "挑借書和書包！",
+        "scene_item_id": null,
+        "clue_label_zh": "找裝書的包包和要借的書",
+        "evidence_zh": "帶書本和書包去圖書館",
+        "evidence_ivs": "帶書本和書包去圖書館",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "bk",
+            "label_zh": "書本",
+            "label_ivs": "書本",
+            "icon_item_id": "book",
+            "color": null
+          },
+          {
+            "block_id": "bg",
+            "label_zh": "書包",
+            "label_ivs": "書包",
+            "icon_item_id": "bag",
+            "color": null
+          },
+          {
+            "block_id": "bl",
+            "label_zh": "鈴鐺",
+            "label_ivs": "鈴鐺",
+            "icon_item_id": "bell",
+            "color": null
+          },
+          {
+            "block_id": "bt",
+            "label_zh": "小船",
+            "label_ivs": "小船",
+            "icon_item_id": "boat",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "bk",
+          "bg"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_17_01_005",
+      "pool_id": "pool_zh_17_01",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "v17_morning_rain"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 4,
+        "story_lines_zh": [
+          "雨天路上濕漉漉",
+          "帶外套穿好球鞋"
+        ],
+        "story_lines_ivs": [
+          "雨天路上濕漉漉",
+          "帶外套穿好球鞋"
+        ],
+        "question_zh": "挑出雨天兩裝備！",
+        "question_ivs": "挑出雨天兩裝備！",
+        "scene_item_id": null,
+        "clue_label_zh": "找出外套與保護雙腳的鞋",
+        "evidence_zh": "穿外套和球鞋防雨防滑",
+        "evidence_ivs": "穿外套和球鞋防雨防滑",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "ct",
+            "label_zh": "外套",
+            "label_ivs": "外套",
+            "icon_item_id": "coat",
+            "color": null
+          },
+          {
+            "block_id": "sh",
+            "label_zh": "球鞋",
+            "label_ivs": "球鞋",
+            "icon_item_id": "shoe",
+            "color": null
+          },
+          {
+            "block_id": "sn",
+            "label_zh": "太陽",
+            "label_ivs": "太陽",
+            "icon_item_id": "sun",
+            "color": null
+          },
+          {
+            "block_id": "ck",
+            "label_zh": "蛋糕",
+            "label_ivs": "蛋糕",
+            "icon_item_id": "cake",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "ct",
+          "sh"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_17_01_006",
+      "pool_id": "pool_zh_17_01",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "v17_station_travel"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 4,
+        "story_lines_zh": [
+          "沒有買票不能上",
+          "還要看準幾點開"
+        ],
+        "story_lines_ivs": [
+          "沒有買票不能上",
+          "還要看準幾點開"
+        ],
+        "question_zh": "挑車票和時鐘！",
+        "question_ivs": "挑車票和時鐘！",
+        "scene_item_id": null,
+        "clue_label_zh": "搭車需要票也要看時間",
+        "evidence_zh": "車票和時鐘不可少",
+        "evidence_ivs": "車票和時鐘不可少",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "tk",
+            "label_zh": "車票",
+            "label_ivs": "車票",
+            "icon_item_id": "ticket",
+            "color": null
+          },
+          {
+            "block_id": "cl",
+            "label_zh": "時鐘",
+            "label_ivs": "時鐘",
+            "icon_item_id": "clock",
+            "color": null
+          },
+          {
+            "block_id": "ap",
+            "label_zh": "蘋果",
+            "label_ivs": "蘋果",
+            "icon_item_id": "apple",
+            "color": null
+          },
+          {
+            "block_id": "cr",
+            "label_zh": "紅蘿蔔",
+            "label_ivs": "紅蘿蔔",
+            "icon_item_id": "carrot",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "tk",
+          "cl"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    }
+  ]
+}

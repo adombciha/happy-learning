@@ -1,0 +1,621 @@
+{
+  "template_id": "zh_03_02",
+  "pool_id": "pool_zh_03_02",
+  "concept_id": "zh_c03_item_riddles",
+  "interaction_type": "chinese_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_zh_03_02_001",
+      "pool_id": "pool_zh_03_02",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "umbrella_rain"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "天空下起大雨",
+          "穿它不怕淋濕"
+        ],
+        "story_lines_ivs": [
+          "天空下起大雨",
+          "穿它不怕淋濕"
+        ],
+        "question_zh": "要帶哪樣東西？",
+        "question_ivs": "要帶哪樣東西？",
+        "scene_item_id": null,
+        "clue_label_zh": "想一想哪一樣能防雨保暖",
+        "evidence_zh": "下雨天要穿外套",
+        "evidence_ivs": "下雨天要穿外套",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "coat",
+            "label_zh": "外套",
+            "label_ivs": "外套",
+            "icon_item_id": "coat",
+            "color": null
+          },
+          {
+            "block_id": "sock",
+            "label_zh": "襪子",
+            "label_ivs": "襪子",
+            "icon_item_id": "sock",
+            "color": null
+          },
+          {
+            "block_id": "cup",
+            "label_zh": "水杯",
+            "label_ivs": "水杯",
+            "icon_item_id": "cup",
+            "color": null
+          },
+          {
+            "block_id": "bell",
+            "label_zh": "鈴鐺",
+            "label_ivs": "鈴鐺",
+            "icon_item_id": "bell",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "coat"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_03_02_002",
+      "pool_id": "pool_zh_03_02",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "read_place"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "我想安靜看書",
+          "那裡有很多書"
+        ],
+        "story_lines_ivs": [
+          "我想安靜看書",
+          "那裡有很多書"
+        ],
+        "question_zh": "要去哪個地方？",
+        "question_ivs": "要去哪個地方？",
+        "scene_item_id": null,
+        "clue_label_zh": "哪個地方專門借書看書？",
+        "evidence_zh": "圖書館有好多書",
+        "evidence_ivs": "圖書館有好多書",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "lib",
+            "label_zh": "圖書館",
+            "label_ivs": "圖書館",
+            "icon_item_id": "library",
+            "color": null
+          },
+          {
+            "block_id": "park",
+            "label_zh": "公園",
+            "label_ivs": "公園",
+            "icon_item_id": "park",
+            "color": null
+          },
+          {
+            "block_id": "shop",
+            "label_zh": "商店",
+            "label_ivs": "商店",
+            "icon_item_id": "shop",
+            "color": null
+          },
+          {
+            "block_id": "stn",
+            "label_zh": "車站",
+            "label_ivs": "車站",
+            "icon_item_id": "station",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "lib"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_03_02_003",
+      "pool_id": "pool_zh_03_02",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "measure_tool"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "我想量桌子長短",
+          "上面有公分刻度"
+        ],
+        "story_lines_ivs": [
+          "我想量桌子長短",
+          "上面有公分刻度"
+        ],
+        "question_zh": "要拿什麼工具？",
+        "question_ivs": "要拿什麼工具？",
+        "scene_item_id": null,
+        "clue_label_zh": "找有刻度可以量長度的",
+        "evidence_zh": "尺可以量長短",
+        "evidence_ivs": "尺可以量長短",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "ruler",
+            "label_zh": "直尺",
+            "label_ivs": "直尺",
+            "icon_item_id": "ruler",
+            "color": null
+          },
+          {
+            "block_id": "eraser",
+            "label_zh": "橡皮擦",
+            "label_ivs": "橡皮擦",
+            "icon_item_id": "eraser",
+            "color": null
+          },
+          {
+            "block_id": "hat",
+            "label_zh": "帽子",
+            "label_ivs": "帽子",
+            "icon_item_id": "hat",
+            "color": null
+          },
+          {
+            "block_id": "key",
+            "label_zh": "鑰匙",
+            "label_ivs": "鑰匙",
+            "icon_item_id": "key",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "ruler"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_03_02_004",
+      "pool_id": "pool_zh_03_02",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "sky_vehicle"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "有翅膀飛高空",
+          "能載人去旅行"
+        ],
+        "story_lines_ivs": [
+          "有翅膀飛高空",
+          "能載人去旅行"
+        ],
+        "question_zh": "這是哪個載具？",
+        "question_ivs": "這是哪個載具？",
+        "scene_item_id": null,
+        "clue_label_zh": "找出能在天上飛的交通工具",
+        "evidence_zh": "飛機有翅膀會飛",
+        "evidence_ivs": "飛機有翅膀會飛",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "plane",
+            "label_zh": "飛機",
+            "label_ivs": "飛機",
+            "icon_item_id": "plane",
+            "color": null
+          },
+          {
+            "block_id": "bus",
+            "label_zh": "公車",
+            "label_ivs": "公車",
+            "icon_item_id": "bus",
+            "color": null
+          },
+          {
+            "block_id": "boat",
+            "label_zh": "小船",
+            "label_ivs": "小船",
+            "icon_item_id": "boat",
+            "color": null
+          },
+          {
+            "block_id": "bike",
+            "label_zh": "腳踏車",
+            "label_ivs": "腳踏車",
+            "icon_item_id": "bike",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "plane"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_03_02_005",
+      "pool_id": "pool_zh_03_02",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "drink_breakfast"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "白白的好營養",
+          "早上倒進杯子喝"
+        ],
+        "story_lines_ivs": [
+          "白白的好營養",
+          "早上倒進杯子喝"
+        ],
+        "question_zh": "這是什麼食物？",
+        "question_ivs": "這是什麼食物？",
+        "scene_item_id": null,
+        "clue_label_zh": "找出白色的液體飲料",
+        "evidence_zh": "牛奶白白的很好喝",
+        "evidence_ivs": "牛奶白白的很好喝",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "milk",
+            "label_zh": "牛奶",
+            "label_ivs": "牛奶",
+            "icon_item_id": "milk",
+            "color": null
+          },
+          {
+            "block_id": "bread",
+            "label_zh": "麵包",
+            "label_ivs": "麵包",
+            "icon_item_id": "bread",
+            "color": null
+          },
+          {
+            "block_id": "apple",
+            "label_zh": "蘋果",
+            "label_ivs": "蘋果",
+            "icon_item_id": "apple",
+            "color": null
+          },
+          {
+            "block_id": "egg",
+            "label_zh": "雞蛋",
+            "label_ivs": "雞蛋",
+            "icon_item_id": "egg",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "milk"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_03_02_006",
+      "pool_id": "pool_zh_03_02",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "body_listen"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "長在頭的兩旁",
+          "幫我聽見聲音"
+        ],
+        "story_lines_ivs": [
+          "長󠇡在頭的兩旁",
+          "幫我聽見聲音"
+        ],
+        "question_zh": "這是哪個部位？",
+        "question_ivs": "這是哪個部位？",
+        "scene_item_id": null,
+        "clue_label_zh": "用哪裡聽老師說話呢？",
+        "evidence_zh": "耳朵幫我們聽聲音",
+        "evidence_ivs": "耳朵幫我們聽聲音",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "ear",
+            "label_zh": "耳朵",
+            "label_ivs": "耳朵",
+            "icon_item_id": "ear",
+            "color": null
+          },
+          {
+            "block_id": "eye",
+            "label_zh": "眼睛",
+            "label_ivs": "眼睛",
+            "icon_item_id": "eye",
+            "color": null
+          },
+          {
+            "block_id": "nose",
+            "label_zh": "鼻子",
+            "label_ivs": "鼻子",
+            "icon_item_id": "nose",
+            "color": null
+          },
+          {
+            "block_id": "foot",
+            "label_zh": "腳掌",
+            "label_ivs": "腳掌",
+            "icon_item_id": "foot",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "ear"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    }
+  ]
+}

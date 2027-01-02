@@ -1,0 +1,579 @@
+{
+  "template_id": "zh_02_02",
+  "pool_id": "pool_zh_02_02",
+  "concept_id": "zh_c02_color_dir_blocks",
+  "interaction_type": "chinese_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_zh_02_02_001",
+      "pool_id": "pool_zh_02_02",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "red",
+          "top_blue"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "藍積木在底下",
+          "紅積木放它上面"
+        ],
+        "story_lines_ivs": [
+          "藍積木在底下",
+          "紅積木放它上面"
+        ],
+        "question_zh": "紅積木要放哪？",
+        "question_ivs": "紅積木要放哪？",
+        "scene_item_id": null,
+        "clue_label_zh": "「上面」就是正上方那一格",
+        "evidence_zh": "紅積木在藍積木上方",
+        "evidence_ivs": "紅積木在藍積木上方",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 2,
+        "anchor_blocks": [
+          {
+            "block_id": "blue",
+            "label_zh": "藍積木",
+            "label_ivs": "藍積木",
+            "row": 1,
+            "col": 0,
+            "icon_item_id": "block",
+            "color": "#BFDBFE"
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "red",
+            "label_zh": "紅積木",
+            "label_ivs": "紅積木",
+            "icon_item_id": "block",
+            "color": "#FECACA"
+          }
+        ],
+        "expected_placements": {
+          "red": [
+            0,
+            0
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_02_02_002",
+      "pool_id": "pool_zh_02_02",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "yellow",
+          "right_blue"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "藍積木在左邊",
+          "黃積木放它右邊"
+        ],
+        "story_lines_ivs": [
+          "藍積木在左邊",
+          "黃積木放它右邊"
+        ],
+        "question_zh": "黃積木放哪格？",
+        "question_ivs": "黃積木放哪格？",
+        "scene_item_id": null,
+        "clue_label_zh": "面向螢幕，找「右邊」隔壁格",
+        "evidence_zh": "黃積木在藍積木右邊",
+        "evidence_ivs": "黃積木在藍積木右邊",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 2,
+        "anchor_blocks": [
+          {
+            "block_id": "blue",
+            "label_zh": "藍積木",
+            "label_ivs": "藍積木",
+            "row": 0,
+            "col": 0,
+            "icon_item_id": "block",
+            "color": "#BFDBFE"
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "yel",
+            "label_zh": "黃積木",
+            "label_ivs": "黃積木",
+            "icon_item_id": "block",
+            "color": "#FEF08A"
+          }
+        ],
+        "expected_placements": {
+          "yel": [
+            0,
+            1
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_02_02_003",
+      "pool_id": "pool_zh_02_02",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "green",
+          "left_red"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "紅積木在右邊",
+          "綠積木放它左邊"
+        ],
+        "story_lines_ivs": [
+          "紅積木在右邊",
+          "綠積木放它左邊"
+        ],
+        "question_zh": "綠積木放哪格？",
+        "question_ivs": "綠積木放哪格？",
+        "scene_item_id": null,
+        "clue_label_zh": "找到基準積木再往左移一格",
+        "evidence_zh": "綠積木在紅積木左邊",
+        "evidence_ivs": "綠積木在紅積木左邊",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 2,
+        "anchor_blocks": [
+          {
+            "block_id": "red",
+            "label_zh": "紅積木",
+            "label_ivs": "紅積木",
+            "row": 1,
+            "col": 1,
+            "icon_item_id": "block",
+            "color": "#FECACA"
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "grn",
+            "label_zh": "綠積木",
+            "label_ivs": "綠積木",
+            "icon_item_id": "block",
+            "color": "#BBF7D0"
+          }
+        ],
+        "expected_placements": {
+          "grn": [
+            1,
+            0
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_02_02_004",
+      "pool_id": "pool_zh_02_02",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "blue",
+          "below_yel"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "黃積木在上面",
+          "藍積木放它下面"
+        ],
+        "story_lines_ivs": [
+          "黃積木在上面",
+          "藍積木放它下面"
+        ],
+        "question_zh": "藍積木放哪格？",
+        "question_ivs": "藍積木放哪格？",
+        "scene_item_id": null,
+        "clue_label_zh": "往下看「下面」那一格",
+        "evidence_zh": "藍積木在黃積木下方",
+        "evidence_ivs": "藍積木在黃積木下方",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 2,
+        "anchor_blocks": [
+          {
+            "block_id": "yel",
+            "label_zh": "黃積木",
+            "label_ivs": "黃積木",
+            "row": 0,
+            "col": 1,
+            "icon_item_id": "block",
+            "color": "#FEF08A"
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "blu",
+            "label_zh": "藍積木",
+            "label_ivs": "藍積木",
+            "icon_item_id": "block",
+            "color": "#BFDBFE"
+          }
+        ],
+        "expected_placements": {
+          "blu": [
+            1,
+            1
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_02_02_005",
+      "pool_id": "pool_zh_02_02",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "apple",
+          "above_cup"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "水杯放在下面",
+          "蘋果放水杯上面"
+        ],
+        "story_lines_ivs": [
+          "水杯放在下面",
+          "蘋果放水杯上面"
+        ],
+        "question_zh": "蘋果要放哪裡？",
+        "question_ivs": "蘋果要放哪裡？",
+        "scene_item_id": null,
+        "clue_label_zh": "找基準物「上面」那一格",
+        "evidence_zh": "蘋果在水杯正上方",
+        "evidence_ivs": "蘋果在水杯正上方",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 2,
+        "anchor_blocks": [
+          {
+            "block_id": "cup",
+            "label_zh": "水杯",
+            "label_ivs": "水杯",
+            "row": 1,
+            "col": 1,
+            "icon_item_id": "cup",
+            "color": "#E0F2FE"
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "app",
+            "label_zh": "蘋果",
+            "label_ivs": "蘋果",
+            "icon_item_id": "apple",
+            "color": "#FEE2E2"
+          }
+        ],
+        "expected_placements": {
+          "app": [
+            0,
+            1
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_02_02_006",
+      "pool_id": "pool_zh_02_02",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "book",
+          "left_lamp"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 1,
+        "story_lines_zh": [
+          "檯燈放在右邊",
+          "書本放檯燈左邊"
+        ],
+        "story_lines_ivs": [
+          "檯燈放在右邊",
+          "書本放檯燈左邊"
+        ],
+        "question_zh": "書本放哪一格？",
+        "question_ivs": "書本放哪一格？",
+        "scene_item_id": null,
+        "clue_label_zh": "找檯燈「左邊」隔壁格",
+        "evidence_zh": "書本在檯燈左邊",
+        "evidence_ivs": "書本在檯燈左邊",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 2,
+        "anchor_blocks": [
+          {
+            "block_id": "lamp",
+            "label_zh": "檯燈",
+            "label_ivs": "檯燈",
+            "row": 0,
+            "col": 1,
+            "icon_item_id": "lamp",
+            "color": "#FEF3C7"
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "bk",
+            "label_zh": "書本",
+            "label_ivs": "書本",
+            "icon_item_id": "book",
+            "color": "#DBEAFE"
+          }
+        ],
+        "expected_placements": {
+          "bk": [
+            0,
+            0
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    }
+  ]
+}

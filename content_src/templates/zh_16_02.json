@@ -1,0 +1,639 @@
+{
+  "template_id": "zh_16_02",
+  "pool_id": "pool_zh_16_02",
+  "concept_id": "zh_c16_spatial_puzzle",
+  "interaction_type": "chinese_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_zh_16_02_001",
+      "pool_id": "pool_zh_16_02",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "p16_triangle_square"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 4,
+        "story_lines_zh": [
+          "圓形不放最左邊",
+          "放星星右，角放左"
+        ],
+        "story_lines_ivs": [
+          "圓形不放最左邊",
+          "放星星右，角放左"
+        ],
+        "question_zh": "擺好圓形和三角！",
+        "question_ivs": "擺好圓形和三角！",
+        "scene_item_id": null,
+        "clue_label_zh": "圓形放右邊，三角形放左邊",
+        "evidence_zh": "左三角中星星右圓形",
+        "evidence_ivs": "左三角中星星右圓形",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "st",
+            "label_zh": "星星",
+            "label_ivs": "星星",
+            "row": 1,
+            "col": 1,
+            "icon_item_id": "star",
+            "color": null
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "cr",
+            "label_zh": "圓形",
+            "label_ivs": "圓形",
+            "icon_item_id": "circle",
+            "color": null
+          },
+          {
+            "block_id": "tr",
+            "label_zh": "三角形",
+            "label_ivs": "三角形",
+            "icon_item_id": "triangle",
+            "color": null
+          }
+        ],
+        "expected_placements": {
+          "cr": [
+            1,
+            2
+          ],
+          "tr": [
+            1,
+            0
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_16_02_002",
+      "pool_id": "pool_zh_16_02",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "p16_three_row"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 4,
+        "story_lines_zh": [
+          "牛奶放麵包左邊",
+          "蘋果放麵包下面"
+        ],
+        "story_lines_ivs": [
+          "牛奶放麵包左邊",
+          "蘋果放麵包下面"
+        ],
+        "question_zh": "排好早餐拼圖！",
+        "question_ivs": "排好早餐拼圖！",
+        "scene_item_id": null,
+        "clue_label_zh": "先找到麵包，再看左與下",
+        "evidence_zh": "左牛奶中麵包下蘋果",
+        "evidence_ivs": "左牛奶中麵包下蘋果",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "br",
+            "label_zh": "麵包",
+            "label_ivs": "麵包",
+            "row": 0,
+            "col": 1,
+            "icon_item_id": "bread",
+            "color": null
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "mk",
+            "label_zh": "牛奶",
+            "label_ivs": "牛奶",
+            "icon_item_id": "milk",
+            "color": null
+          },
+          {
+            "block_id": "ap",
+            "label_zh": "蘋果",
+            "label_ivs": "蘋果",
+            "icon_item_id": "apple",
+            "color": null
+          }
+        ],
+        "expected_placements": {
+          "mk": [
+            0,
+            0
+          ],
+          "ap": [
+            1,
+            1
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_16_02_003",
+      "pool_id": "pool_zh_16_02",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "p16_bus_bike"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 4,
+        "story_lines_zh": [
+          "單車別停橋上面",
+          "停橋右邊，船放下"
+        ],
+        "story_lines_ivs": [
+          "單車別停橋上面",
+          "停橋右邊，船放下"
+        ],
+        "question_zh": "排好單車和小船！",
+        "question_ivs": "排好單車和小船！",
+        "scene_item_id": null,
+        "clue_label_zh": "單車放右邊，小船放橋下",
+        "evidence_zh": "右邊單車下面小船",
+        "evidence_ivs": "右邊單車下面小船",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "br",
+            "label_zh": "小橋",
+            "label_ivs": "小橋",
+            "row": 0,
+            "col": 1,
+            "icon_item_id": "bridge",
+            "color": null
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "bk",
+            "label_zh": "單車",
+            "label_ivs": "單車",
+            "icon_item_id": "bike",
+            "color": null
+          },
+          {
+            "block_id": "bt",
+            "label_zh": "小船",
+            "label_ivs": "小船",
+            "icon_item_id": "boat",
+            "color": null
+          }
+        ],
+        "expected_placements": {
+          "bk": [
+            0,
+            2
+          ],
+          "bt": [
+            1,
+            1
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_16_02_004",
+      "pool_id": "pool_zh_16_02",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "p16_lamp_clock"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 4,
+        "story_lines_zh": [
+          "檯燈不放床下面",
+          "放床左邊，鐘放上"
+        ],
+        "story_lines_ivs": [
+          "檯燈不放床下面",
+          "放床左邊，鐘放上"
+        ],
+        "question_zh": "擺好檯燈和時鐘！",
+        "question_ivs": "擺好檯燈和時鐘！",
+        "scene_item_id": null,
+        "clue_label_zh": "看準小床的左邊和上面",
+        "evidence_zh": "左邊檯燈上面時鐘",
+        "evidence_ivs": "左邊檯燈上面時鐘",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "bd",
+            "label_zh": "小床",
+            "label_ivs": "小床",
+            "row": 1,
+            "col": 2,
+            "icon_item_id": "bed",
+            "color": null
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "lp",
+            "label_zh": "檯燈",
+            "label_ivs": "檯燈",
+            "icon_item_id": "lamp",
+            "color": null
+          },
+          {
+            "block_id": "cl",
+            "label_zh": "時鐘",
+            "label_ivs": "時鐘",
+            "icon_item_id": "clock",
+            "color": null
+          }
+        ],
+        "expected_placements": {
+          "lp": [
+            1,
+            1
+          ],
+          "cl": [
+            0,
+            2
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_16_02_005",
+      "pool_id": "pool_zh_16_02",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "p16_duck_frog"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 4,
+        "story_lines_zh": [
+          "青蛙跳到魚下面",
+          "鴨子游到魚右邊"
+        ],
+        "story_lines_ivs": [
+          "青蛙跳到魚下面",
+          "鴨子游到魚右邊"
+        ],
+        "question_zh": "放對青蛙和鴨子！",
+        "question_ivs": "放對青蛙和鴨子！",
+        "scene_item_id": null,
+        "clue_label_zh": "以小魚位置為基準放兩格",
+        "evidence_zh": "下面青蛙右邊鴨子",
+        "evidence_ivs": "下面青蛙右邊鴨子",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "fs",
+            "label_zh": "小魚",
+            "label_ivs": "小魚",
+            "row": 0,
+            "col": 0,
+            "icon_item_id": "fish",
+            "color": null
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "fr",
+            "label_zh": "青蛙",
+            "label_ivs": "青蛙",
+            "icon_item_id": "frog",
+            "color": null
+          },
+          {
+            "block_id": "dk",
+            "label_zh": "鴨子",
+            "label_ivs": "鴨子",
+            "icon_item_id": "duck",
+            "color": null
+          }
+        ],
+        "expected_placements": {
+          "fr": [
+            1,
+            0
+          ],
+          "dk": [
+            0,
+            1
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_16_02_006",
+      "pool_id": "pool_zh_16_02",
+      "active": true,
+      "canonical_signature": [
+        "block_build",
+        [
+          "p16_coin_ticket"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "block_build",
+        "difficulty_tier": 4,
+        "story_lines_zh": [
+          "車票放錢幣左邊",
+          "錢包放錢幣上面"
+        ],
+        "story_lines_ivs": [
+          "車票放錢幣左邊",
+          "錢包放錢幣上面"
+        ],
+        "question_zh": "擺好買票東西！",
+        "question_ivs": "擺好買票東西！",
+        "scene_item_id": null,
+        "clue_label_zh": "找錢幣的左邊與上面",
+        "evidence_zh": "左車票上錢包",
+        "evidence_ivs": "左車票上錢包",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_71741bebb6",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Read the clue and place blocks!",
+            "zh_tw": {
+              "plain": "讀懂提示擺好積木吧！",
+              "ivs": "讀懂提示擺好積木吧！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_2251e58699",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Let us check the position clue!",
+            "zh_tw": {
+              "plain": "一起看位置線索再試！",
+              "ivs": "一起看位置線索再試！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [
+          {
+            "block_id": "cn",
+            "label_zh": "錢幣",
+            "label_ivs": "錢幣",
+            "row": 1,
+            "col": 1,
+            "icon_item_id": "coin",
+            "color": null
+          }
+        ],
+        "blocks": [
+          {
+            "block_id": "tk",
+            "label_zh": "車票",
+            "label_ivs": "車票",
+            "icon_item_id": "ticket",
+            "color": null
+          },
+          {
+            "block_id": "bg",
+            "label_zh": "錢包",
+            "label_ivs": "錢包",
+            "icon_item_id": "bag",
+            "color": null
+          }
+        ],
+        "expected_placements": {
+          "tk": [
+            1,
+            0
+          ],
+          "bg": [
+            0,
+            1
+          ]
+        },
+        "expected_order": [],
+        "expected_ids": [],
+        "expected_action": null,
+        "action_options": []
+      }
+    }
+  ]
+}

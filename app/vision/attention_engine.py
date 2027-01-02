@@ -33,7 +33,17 @@ from app.config import (
     TOUCH_OVERRIDE_SEC,
     YAW_OFF_AXIS_DEG,
 )
-from app.schemas import AttentionState, FaceScanResponse
+from app.schemas import AttentionState, BodyActionCode, FaceScanResponse, VisionActionResponse
+
+_GESTURE_LABEL_MAP: dict[str, BodyActionCode] = {
+    "Thumb_Up": "thumb_up",
+    "Open_Palm": "open_palm",
+    "Victory": "victory",
+    "Pointing_Up": "point_up",
+    "Closed_Fist": "closed_fist",
+}
+_HAND_ACTION_CODES = frozenset(_GESTURE_LABEL_MAP.values())
+_ACTION_WINDOW_SEC = 2.5
 
 
 def unpack_embedding_512b(blob: bytes) -> tuple[float, ...]:
@@ -129,6 +139,14 @@ class SessionAttentionState:
 
 
 @dataclass
+class _ActionSample:
+    ts: float
+    rel_yaw: float | None
+    rel_pitch: float | None
+    instant_action: BodyActionCode | None
+
+
+@dataclass
 class _CalibrationEntry:
     jpeg_bytes: bytes
     expires_at: float
@@ -141,6 +159,7 @@ class AttentionEngine:
         self._lock = threading.Lock()
         self._scan_votes: dict[str, deque[_VoteSample]] = {}
         self._sessions: dict[str, SessionAttentionState] = {}
+        self._action_samples: dict[str, deque[_ActionSample]] = {}
         self._calibration_frames: dict[str, _CalibrationEntry] = {}
 
     def evaluate_face_scan(
@@ -406,9 +425,206 @@ class AttentionEngine:
             }
 
     def clear_session(self, session_id: str) -> None:
-        """Remove attention state for an ended session."""
+        """Remove attention and action state for an ended session."""
         with self._lock:
             self._sessions.pop(session_id, None)
+            self._action_samples.pop(session_id, None)
+
+    def evaluate_body_action(
+        self,
+        session_id: str,
+        expected_action: BodyActionCode,
+        *,
+        faces_count: int,
+        luma: float,
+        yaw: float | None,
+        pitch: float | None,
+        blendshapes: dict[str, float] | None,
+        hand_gesture: str | None,
+        hand_score: float,
+        gesture_available: bool,
+        baseline_yaw: float | None,
+        baseline_pitch: float | None,
+        now: float | None = None,
+    ) -> VisionActionResponse:
+        """Evaluate one frame of face/head/hand action against expected_action."""
+        ts = float(now if now is not None else time.monotonic())
+        if expected_action in _HAND_ACTION_CODES and not gesture_available:
+            return VisionActionResponse(
+                ml_available=True,
+                gesture_available=False,
+                matched=False,
+                progress=0.0,
+                feedback_zh="尚未下載手勢模型，請直接點下方動作按鈕！",
+            )
+
+        if luma < LUMA_MIN:
+            return VisionActionResponse(
+                ml_available=True,
+                gesture_available=gesture_available,
+                matched=False,
+                progress=0.0,
+                feedback_zh="光線有點暗，也可以點下方按鈕喔！",
+            )
+
+        if expected_action not in _HAND_ACTION_CODES and faces_count == 0:
+            return VisionActionResponse(
+                ml_available=True,
+                gesture_available=gesture_available,
+                matched=False,
+                progress=0.0,
+                feedback_zh="請把臉或手放進鏡頭前，或點下方按鈕",
+            )
+
+        rel_yaw: float | None = None
+        if yaw is not None:
+            rel_yaw = _angle_diff_deg(yaw, baseline_yaw) if baseline_yaw is not None else yaw
+        rel_pitch: float | None = None
+        if pitch is not None:
+            rel_pitch = (
+                _angle_diff_deg(pitch, baseline_pitch) if baseline_pitch is not None else pitch
+            )
+
+        bs = blendshapes or {}
+        detected: BodyActionCode | None = None
+        if hand_gesture and hand_score >= 0.55 and hand_gesture in _GESTURE_LABEL_MAP:
+            detected = _GESTURE_LABEL_MAP[hand_gesture]
+        elif expected_action == "open_mouth" and float(bs.get("jawOpen", 0.0)) >= 0.42:
+            detected = "open_mouth"
+        elif expected_action == "smile_big":
+            smile_avg = 0.5 * (
+                float(bs.get("mouthSmileLeft", 0.0)) + float(bs.get("mouthSmileRight", 0.0))
+            )
+            if smile_avg >= 0.45:
+                detected = "smile_big"
+        elif faces_count >= 1:
+            if float(bs.get("jawOpen", 0.0)) >= 0.42:
+                detected = "open_mouth"
+            elif (
+                0.5
+                * (
+                    float(bs.get("mouthSmileLeft", 0.0))
+                    + float(bs.get("mouthSmileRight", 0.0))
+                )
+                >= 0.45
+            ):
+                detected = "smile_big"
+            elif rel_yaw is not None and rel_yaw <= -16.0:
+                detected = "look_left"
+            elif rel_yaw is not None and rel_yaw >= 16.0:
+                detected = "look_right"
+            elif rel_pitch is not None and rel_pitch >= 12.0:
+                detected = "look_up"
+
+        with self._lock:
+            buf = self._action_samples.setdefault(session_id, deque(maxlen=12))
+            buf.append(
+                _ActionSample(
+                    ts=ts,
+                    rel_yaw=rel_yaw,
+                    rel_pitch=rel_pitch,
+                    instant_action=detected,
+                )
+            )
+            while buf and (ts - buf[0].ts) > _ACTION_WINDOW_SEC:
+                buf.popleft()
+            samples = list(buf)
+
+            if expected_action == "nod_yes":
+                pitches = [s.rel_pitch for s in samples if s.rel_pitch is not None]
+                dipped_idx = next((i for i, p in enumerate(pitches) if p <= -10.0), None)
+                recovered = dipped_idx is not None and any(
+                    p >= -4.0 for p in pitches[dipped_idx + 1 :]
+                )
+                deep_count = sum(1 for p in pitches if p <= -12.0)
+                if recovered or deep_count >= 2:
+                    buf.clear()
+                    return VisionActionResponse(
+                        ml_available=True,
+                        gesture_available=gesture_available,
+                        detected_action="nod_yes",
+                        matched=True,
+                        progress=1.0,
+                        feedback_zh="太棒了！動作完成！",
+                    )
+                if dipped_idx is not None:
+                    return VisionActionResponse(
+                        ml_available=True,
+                        gesture_available=gesture_available,
+                        detected_action=detected,
+                        matched=False,
+                        progress=0.5,
+                        feedback_zh="快到了！再點一下頭！",
+                    )
+                return VisionActionResponse(
+                    ml_available=True,
+                    gesture_available=gesture_available,
+                    detected_action=detected,
+                    matched=False,
+                    progress=0.0,
+                    feedback_zh="試著點點頭回答喔！",
+                )
+
+            if expected_action == "shake_no":
+                yaws = [s.rel_yaw for s in samples if s.rel_yaw is not None]
+                has_left = any(y <= -14.0 for y in yaws)
+                has_right = any(y >= 14.0 for y in yaws)
+                if has_left and has_right:
+                    buf.clear()
+                    return VisionActionResponse(
+                        ml_available=True,
+                        gesture_available=gesture_available,
+                        detected_action="shake_no",
+                        matched=True,
+                        progress=1.0,
+                        feedback_zh="太棒了！動作完成！",
+                    )
+                if has_left or has_right:
+                    return VisionActionResponse(
+                        ml_available=True,
+                        gesture_available=gesture_available,
+                        detected_action=detected,
+                        matched=False,
+                        progress=0.5,
+                        feedback_zh="快到了！換另一邊搖一搖！",
+                    )
+                return VisionActionResponse(
+                    ml_available=True,
+                    gesture_available=gesture_available,
+                    detected_action=detected,
+                    matched=False,
+                    progress=0.0,
+                    feedback_zh="試著左右搖搖頭回答喔！",
+                )
+
+            hits = sum(1 for s in samples if s.instant_action == expected_action)
+            if hits >= 2:
+                buf.clear()
+                return VisionActionResponse(
+                    ml_available=True,
+                    gesture_available=gesture_available,
+                    detected_action=expected_action,
+                    matched=True,
+                    progress=1.0,
+                    feedback_zh="太棒了！動作完成！",
+                )
+            if hits == 1:
+                return VisionActionResponse(
+                    ml_available=True,
+                    gesture_available=gesture_available,
+                    detected_action=detected,
+                    matched=False,
+                    progress=0.5,
+                    feedback_zh="快到了！再保持一下下！",
+                )
+            return VisionActionResponse(
+                ml_available=True,
+                gesture_available=gesture_available,
+                detected_action=detected,
+                matched=False,
+                progress=0.0,
+                feedback_zh="照著句子做做看，或點下方按鈕喔！",
+            )
 
     def store_calibration_frame(
         self,

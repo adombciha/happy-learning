@@ -1,0 +1,621 @@
+{
+  "template_id": "zh_13_01",
+  "pool_id": "pool_zh_13_01",
+  "concept_id": "zh_c13_math_bridge_cmp",
+  "interaction_type": "chinese_quest_v1",
+  "min_pool_k": 6,
+  "variants": [
+    {
+      "variant_id": "v_pool_zh_13_01_001",
+      "pool_id": "pool_zh_13_01",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "cmp_cheapest"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 3,
+        "story_lines_zh": [
+          "麵包賣十元便宜",
+          "蛋糕五十元較貴"
+        ],
+        "story_lines_ivs": [
+          "麵包賣十元便宜",
+          "蛋糕五十元較貴"
+        ],
+        "question_zh": "買最便宜的點心！",
+        "question_ivs": "買最便宜的點心！",
+        "scene_item_id": null,
+        "clue_label_zh": "比較十元和五十元哪個更小",
+        "evidence_zh": "十元麵包最便宜",
+        "evidence_ivs": "十元麵包最便宜",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "br",
+            "label_zh": "麵包",
+            "label_ivs": "麵包",
+            "icon_item_id": "bread",
+            "color": null
+          },
+          {
+            "block_id": "ck",
+            "label_zh": "蛋糕",
+            "label_ivs": "蛋糕",
+            "icon_item_id": "cake",
+            "color": null
+          },
+          {
+            "block_id": "pl",
+            "label_zh": "飛機",
+            "label_ivs": "飛機",
+            "icon_item_id": "plane",
+            "color": null
+          },
+          {
+            "block_id": "bt",
+            "label_zh": "小船",
+            "label_ivs": "小船",
+            "icon_item_id": "boat",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "br"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_13_01_002",
+      "pool_id": "pool_zh_13_01",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "cmp_tallest_animal"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 3,
+        "story_lines_zh": [
+          "老鷹飛得比貓高",
+          "小貓跳得比魚高"
+        ],
+        "story_lines_ivs": [
+          "老鷹飛得比貓高",
+          "小貓跳得比魚高"
+        ],
+        "question_zh": "誰的位置最高呢？",
+        "question_ivs": "誰的位置最高呢？",
+        "scene_item_id": null,
+        "clue_label_zh": "照順序比一比誰排最前面",
+        "evidence_zh": "最大到小：老鷹、小貓、小魚",
+        "evidence_ivs": "最大到小：老鷹、小貓、小魚",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "eg",
+            "label_zh": "老鷹",
+            "label_ivs": "老鷹",
+            "icon_item_id": "eagle",
+            "color": null
+          },
+          {
+            "block_id": "ct",
+            "label_zh": "小貓",
+            "label_ivs": "小貓",
+            "icon_item_id": "cat",
+            "color": null
+          },
+          {
+            "block_id": "fs",
+            "label_zh": "小魚",
+            "label_ivs": "小魚",
+            "icon_item_id": "fish",
+            "color": null
+          },
+          {
+            "block_id": "fr",
+            "label_zh": "青蛙",
+            "label_ivs": "青蛙",
+            "icon_item_id": "frog",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "eg"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_13_01_003",
+      "pool_id": "pool_zh_13_01",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "cmp_only_two"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 3,
+        "story_lines_zh": [
+          "我有兩塊小餅乾",
+          "分給弟弟剩一塊"
+        ],
+        "story_lines_ivs": [
+          "我有兩塊小餅乾",
+          "分給弟弟剩一塊"
+        ],
+        "question_zh": "我比弟弟多嗎？挑餅乾",
+        "question_ivs": "我比弟弟多嗎？挑餅乾",
+        "scene_item_id": null,
+        "clue_label_zh": "我剩一塊，弟弟拿一塊一樣多",
+        "evidence_zh": "兩個人只剩餅乾一樣",
+        "evidence_ivs": "兩個人只剩餅乾一樣",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "co",
+            "label_zh": "餅乾",
+            "label_ivs": "餅乾",
+            "icon_item_id": "cookie",
+            "color": null
+          },
+          {
+            "block_id": "ap",
+            "label_zh": "蘋果",
+            "label_ivs": "蘋果",
+            "icon_item_id": "apple",
+            "color": null
+          },
+          {
+            "block_id": "bn",
+            "label_zh": "香蕉",
+            "label_ivs": "香蕉",
+            "icon_item_id": "banana",
+            "color": null
+          },
+          {
+            "block_id": "mk",
+            "label_zh": "牛奶",
+            "label_ivs": "牛奶",
+            "icon_item_id": "milk",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "co"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_13_01_004",
+      "pool_id": "pool_zh_13_01",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "cmp_bigger_vehicle"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 3,
+        "story_lines_zh": [
+          "火車比公車更長",
+          "公車比單車更大"
+        ],
+        "story_lines_ivs": [
+          "火車比公車更長",
+          "公車比單車更大"
+        ],
+        "question_zh": "哪台交通車最長？",
+        "question_ivs": "哪台交通車最長？",
+        "scene_item_id": null,
+        "clue_label_zh": "把三台車從長到短排排看",
+        "evidence_zh": "火車最長排第一",
+        "evidence_ivs": "火車最長排第一",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "tr",
+            "label_zh": "火車",
+            "label_ivs": "火車",
+            "icon_item_id": "train",
+            "color": null
+          },
+          {
+            "block_id": "bs",
+            "label_zh": "公車",
+            "label_ivs": "公車",
+            "icon_item_id": "bus",
+            "color": null
+          },
+          {
+            "block_id": "bk",
+            "label_zh": "單車",
+            "label_ivs": "單車",
+            "icon_item_id": "bike",
+            "color": null
+          },
+          {
+            "block_id": "cr",
+            "label_zh": "汽車",
+            "label_ivs": "汽車",
+            "icon_item_id": "car",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "tr"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_13_01_005",
+      "pool_id": "pool_zh_13_01",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "cmp_fewest_rule"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 3,
+        "story_lines_zh": [
+          "熊貓買了五顆果",
+          "笑笑羊只買兩顆"
+        ],
+        "story_lines_ivs": [
+          "熊貓買了五顆果",
+          "笑笑羊只買兩顆"
+        ],
+        "question_zh": "只有誰買得較少？",
+        "question_ivs": "只有誰買得較少？",
+        "scene_item_id": null,
+        "clue_label_zh": "數字小的才是比較少",
+        "evidence_zh": "笑笑羊只有兩顆較少",
+        "evidence_ivs": "笑笑羊只有兩顆較少",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "sp",
+            "label_zh": "笑笑羊",
+            "label_ivs": "笑笑羊",
+            "icon_item_id": "sheep",
+            "color": null
+          },
+          {
+            "block_id": "pd",
+            "label_zh": "熊貓",
+            "label_ivs": "熊貓",
+            "icon_item_id": "panda",
+            "color": null
+          },
+          {
+            "block_id": "eg",
+            "label_zh": "老鷹",
+            "label_ivs": "老鷹",
+            "icon_item_id": "eagle",
+            "color": null
+          },
+          {
+            "block_id": "pg",
+            "label_zh": "企鵝",
+            "label_ivs": "企鵝",
+            "icon_item_id": "penguin",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "sp"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    },
+    {
+      "variant_id": "v_pool_zh_13_01_006",
+      "pool_id": "pool_zh_13_01",
+      "active": true,
+      "canonical_signature": [
+        "condition_pick",
+        [
+          "cmp_bright_night"
+        ]
+      ],
+      "story_panels": [],
+      "payload": {
+        "mode": "condition_pick",
+        "difficulty_tier": 3,
+        "story_lines_zh": [
+          "月亮比星星更大",
+          "太陽比月亮更亮"
+        ],
+        "story_lines_ivs": [
+          "月亮比星星更大",
+          "太陽比月亮更亮"
+        ],
+        "question_zh": "誰最亮最大呢？",
+        "question_ivs": "誰最亮最大呢？",
+        "scene_item_id": null,
+        "clue_label_zh": "太陽比月亮還要更亮喔",
+        "evidence_zh": "太陽最亮最大",
+        "evidence_ivs": "太陽最亮最大",
+        "prompt_cue": {
+          "cue_role": "prompt",
+          "audio": {
+            "asset_id": "aud_zh_27d0891642",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Pick the blocks that match!",
+            "zh_tw": {
+              "plain": "挑出符合條件的積木！",
+              "ivs": "挑出符合條件的積木！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "closure_cue": {
+          "cue_role": "feedback",
+          "audio": {
+            "asset_id": "aud_zh_fd8b285d05",
+            "locale": "en-US",
+            "duration_ms": 0
+          },
+          "transcript": {
+            "en": "Check both clues carefully!",
+            "zh_tw": {
+              "plain": "對照全部條件再挑喔！",
+              "ivs": "對照全部條件再挑喔！"
+            }
+          },
+          "zh_display_mode": "ivs_required"
+        },
+        "grid_rows": 2,
+        "grid_cols": 3,
+        "anchor_blocks": [],
+        "blocks": [
+          {
+            "block_id": "sn",
+            "label_zh": "太陽",
+            "label_ivs": "太陽",
+            "icon_item_id": "sun",
+            "color": null
+          },
+          {
+            "block_id": "mn",
+            "label_zh": "月亮",
+            "label_ivs": "月亮",
+            "icon_item_id": "moon",
+            "color": null
+          },
+          {
+            "block_id": "st",
+            "label_zh": "星星",
+            "label_ivs": "星星",
+            "icon_item_id": "star",
+            "color": null
+          },
+          {
+            "block_id": "cd",
+            "label_zh": "雲朵",
+            "label_ivs": "雲朵",
+            "icon_item_id": "cloud",
+            "color": null
+          }
+        ],
+        "expected_placements": {},
+        "expected_order": [],
+        "expected_ids": [
+          "sn"
+        ],
+        "expected_action": null,
+        "action_options": []
+      }
+    }
+  ]
+}

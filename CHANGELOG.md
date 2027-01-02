@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.0] - 2027-01-02
+
+### Added
+
+- **Dedicated Mandarin Reading Comprehension Track (`chinese_quest_v1`, 20 Progressive Stages Across Ch1–Ch20)**:
+  - Focused on genuine **reading & question comprehension (題目理解力)** with **4 interactive modes** ramping across 4 difficulty tiers (`order: 301..320`, `stg_zh_01` unlocked Day 1 with `unlock_after_stage_id: null`, `boss_id: null`, `boss_damage_weight: 0`, 40 pools, 242 unique variants):
+    - **`block_build`**: Pure-tap spatial block placement (`上面/下面/左邊/右邊/中間`, negation `別放/不要放`, starring all 7 wish-list animals in Day-1 `stg_zh_01`).
+    - **`order_blocks`**: Pure-tap 2→3 step sequence ordering (`先…再…最後…`, reversed phrasing `…之前要先…`, and `最後才…`).
+    - **`condition_pick`**: Multi-clue, negation (`不是/不要`), and math-bridge comparison (`最便宜/比…長/只有`) rescue-box filtering.
+    - **`body_action`**: Real-time camera comprehension checks — **Face/Head** (`nod_yes`, `shake_no`, `look_left`, `look_right`, `look_up`, `open_mouth`, `smile_big` via existing `face_landmarker.task` with `output_face_blendshapes=True`) and **Hand Gestures** (`thumb_up`, `open_palm`, `victory`, `point_up`, `closed_fist` via optional `gesture_recognizer.task` registered in `content_src/assets_manifest.json`) — with **zero-lockout tactile touch-action fallback** in M1 mode, when gesture model is absent, or after 8s.
+  - Added `POST /api/v1/vision/action` (`VisionActionResponse`), pure-Python `AttentionEngine.evaluate_body_action()`, `worker.py` `detect_action` IPC handler, `web/js/components/chinese_quest.js`, `SUB_PHASES.CHINESE_QUEST`, triple-track zero-scroll Stage Map (`.mq-logic-stage-band.has-triple-tracks`), warm coral `國語理解` badge on `/parent/status`, 20 dispatch beats (`beat_zh_01`–`beat_zh_20`, led by `red_panda` on Day 1 & Ch19), and 21 coral-gold avatar reward parts (`badge_zh_01`–`frame_zh_master_20`).
+  - Expanded verified font dictionaries (`content_src/dict/bpmfvs_map.json`, `base_charset_tw_g2.txt`, `polyphone_watchlist.json`) with 156 verified Hanzi present in `BpmfGenSenRounded-Regular.ttf`.
+  - Full curriculum now totals **20 chapters, 160 stages (`100` core + `20` logic + `20` English + `20` Chinese), 364 slots, 330 pools, and 1,890 unique variants**.
+  - Added unit tests (`test_content_pipeline.py`, `test_vision_and_attention.py`, `test_encounter_and_quota.py`, `test_openapi_contract.py`) and isolated Playwright E2E suite `tests/e2e/test_chinese_quest_playwright.py`.
+
 ## [1.5.0] - 2027-01-02
 
 ### Added

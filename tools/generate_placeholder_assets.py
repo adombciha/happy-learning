@@ -947,6 +947,15 @@ def _part_svg(part_id: str, layer: str | None = None) -> str:
                 ("#0F766E", "#5EEAD4", "#FEF08A"),
                 ("#EC4899", "#FBCFE8", "#5EEAD4"),
             ]
+        elif "_zh_" in part_id:
+            palette = [
+                ("#E11D48", "#FFE4E6", "#FDE047"),
+                ("#D95D39", "#FFEDD5", "#FEF08A"),
+                ("#BE185D", "#FCE7F3", "#FCD34D"),
+                ("#F43F5E", "#FECDD3", "#FBBF24"),
+                ("#EA580C", "#FED7AA", "#FFF7ED"),
+                ("#9F1239", "#FFE4E6", "#FACC15"),
+            ]
         else:
             palette = [
                 ("#3B82F6", "#93C5FD", "#FEF08A"),
