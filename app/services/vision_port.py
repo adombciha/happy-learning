@@ -45,6 +45,8 @@ class VisionPort(Protocol):
         baseline_yaw: float | None = None,
         baseline_pitch: float | None = None,
         calibration_active: bool = False,
+        expression_prototypes: dict[str, list[bytes]] | None = None,
+        variant_id: str | None = None,
         now: float | None = None,
     ) -> VisionFrameResponse:
         """Evaluate attention state for a single JPEG frame."""
@@ -76,6 +78,10 @@ class VisionPort(Protocol):
         reset: bool = False,
     ) -> bytes:
         """Extract a 128-d SFace float32 embedding (512 bytes) from an enrollment image."""
+        ...
+
+    def extract_expression_vector(self, raw_bytes: bytes) -> bytes:
+        """Extract a 52-d float32 blendshapes vector (208 bytes) for calibration."""
         ...
 
     def cartoonize_avatar(
@@ -133,6 +139,10 @@ class _NullAttentionEngine:
     def clear_session(self, session_id: str) -> None:
         _ = session_id
 
+    def pop_expression_to_persist(self, session_id: str) -> tuple[str, float, str | None] | None:
+        _ = session_id
+        return None
+
 
 class NullVisionPort:
     """M1 fallback implementation used when VISION_ENABLED=false."""
@@ -173,6 +183,8 @@ class NullVisionPort:
         baseline_yaw: float | None = None,
         baseline_pitch: float | None = None,
         calibration_active: bool = False,
+        expression_prototypes: dict[str, list[bytes]] | None = None,
+        variant_id: str | None = None,
         now: float | None = None,
     ) -> VisionFrameResponse:
         _ = (
@@ -184,6 +196,8 @@ class NullVisionPort:
             baseline_yaw,
             baseline_pitch,
             calibration_active,
+            expression_prototypes,
+            variant_id,
             now,
         )
         return VisionFrameResponse(
@@ -224,6 +238,10 @@ class NullVisionPort:
         reset: bool = False,
     ) -> bytes:
         _ = (profile_id, raw_bytes, lighting_tag, reset)
+        raise RuntimeError("Vision subsystem is disabled.")
+
+    def extract_expression_vector(self, raw_bytes: bytes) -> bytes:
+        _ = raw_bytes
         raise RuntimeError("Vision subsystem is disabled.")
 
     def cartoonize_avatar(

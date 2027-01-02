@@ -31,7 +31,9 @@ from app.schemas import (
     AvatarAutoAnchorResponse,
     AvatarStyle,
     AvatarUploadResponse,
+    CalibratableExpressionLabel,
     EnrollResponse,
+    ExpressionEnrollResponse,
     PairCodeResponse,
     ParentLoginRequest,
     ParentLoginResponse,
@@ -275,12 +277,28 @@ def update_parent_settings(
 def get_parent_overview(
     _: ParentAuthDep,
     learning_conn: LearningConnDep,
+    biometrics_conn: BiometricsConnDep,
     content_loader: ContentLoaderDep,
     vision_port: VisionPortDep,
     settings: SettingsDep,
 ) -> ParentOverviewResponse:
     """Return per-child isolated diagnostic metrics, archived profiles, and system health."""
     now = int(time.time())
+    expr_counts_by_profile: dict[str, dict[str, int]] = {}
+    try:
+        for erow in biometrics_conn.execute(
+            "SELECT profile_id, label, COUNT(*) AS cnt FROM expression_prototypes "
+            "GROUP BY profile_id, label;"
+        ).fetchall():
+            bucket = expr_counts_by_profile.setdefault(str(erow["profile_id"]), {})
+            bucket[str(erow["label"])] = int(erow["cnt"])
+    except sqlite3.Error:
+        expr_counts_by_profile = {}
+
+    stage_titles_map: dict[str, str] = {}
+    if content_loader.active_pack is not None:
+        for stg in content_loader.active_pack.curriculum.stages:
+            stage_titles_map[stg.stage_id] = stg.title_zh
     profiles = learning_conn.execute(
         """
         SELECT profile_id, display_name, theme_color, partner_id,
@@ -361,6 +379,8 @@ def get_parent_overview(
                 sort_order=int(prof["sort_order"]),
                 show_zhuyin_override=zhuyin_ovr,
                 zh_speech_mode_override=speech_ovr,
+                expression_calibrated_counts=expr_counts_by_profile.get(pid, {}),
+                stage_titles_by_id=stage_titles_map,
             )
         )
 
@@ -756,6 +776,120 @@ def enroll_face_embedding(
     )
 
 
+def _expression_counts_for_profile(
+    biometrics_conn: sqlite3.Connection, profile_id: str
+) -> dict[str, int]:
+    rows = biometrics_conn.execute(
+        "SELECT label, COUNT(*) AS cnt FROM expression_prototypes "
+        "WHERE profile_id = ? GROUP BY label;",
+        (profile_id,),
+    ).fetchall()
+    return {str(r["label"]): int(r["cnt"]) for r in rows}
+
+
+@router.post("/expressions/{profile_id}", response_model=ExpressionEnrollResponse)
+def enroll_expression_sample(
+    profile_id: str,
+    _: ParentAuthDep,
+    raw_bytes: BinaryBodyDep,
+    learning_conn: LearningConnDep,
+    biometrics_conn: BiometricsConnDep,
+    vision_port: VisionPortDep,
+    settings: SettingsDep,
+    label: Annotated[CalibratableExpressionLabel, Query()],
+    reset: Annotated[bool, Query()] = False,
+) -> ExpressionEnrollResponse:
+    """Extract and store a pure 208-byte 52-d blendshapes vector in biometrics.db."""
+    prof = learning_conn.execute(
+        "SELECT profile_id FROM profiles WHERE profile_id = ?;",
+        (profile_id,),
+    ).fetchone()
+    if prof is None:
+        raise HTTPException(status_code=404, detail=f"Profile '{profile_id}' not found.")
+
+    try:
+        decode_and_validate_image(raw_bytes)
+    except AvatarError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+
+    if isinstance(vision_port, NullVisionPort):
+        avail = check_vision_availability(settings)
+        if not avail["vision_ready"]:
+            raise HTTPException(
+                status_code=400,
+                detail="Expression calibration requires [vision] packages and models.",
+            )
+        raise HTTPException(
+            status_code=503,
+            detail="Vision subsystem is disabled; enable vision_enabled first.",
+        )
+
+    try:
+        vector_blob = vision_port.extract_expression_vector(raw_bytes)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(
+            status_code=503, detail=f"Expression calibration failed: {exc}"
+        ) from exc
+
+    if len(vector_blob) != 208:
+        raise HTTPException(status_code=500, detail="Invalid blendshape vector size returned.")
+
+    now = int(time.time())
+    sample_id = f"exp_{secrets.token_hex(8)}"
+    with transaction(biometrics_conn):
+        if reset:
+            biometrics_conn.execute(
+                "DELETE FROM expression_prototypes WHERE profile_id = ? AND label = ?;",
+                (profile_id, label),
+            )
+        biometrics_conn.execute(
+            """
+            INSERT INTO expression_prototypes (
+                sample_id, profile_id, label, vector_blob_208b, created_at
+            ) VALUES (?, ?, ?, ?, ?);
+            """,
+            (sample_id, profile_id, label, vector_blob, now),
+        )
+    counts = _expression_counts_for_profile(biometrics_conn, profile_id)
+    return ExpressionEnrollResponse(
+        profile_id=profile_id,
+        sample_id=sample_id,
+        label=label,
+        label_count=int(counts.get(label, 0)),
+        counts_by_label=counts,
+    )
+
+
+@router.delete("/expressions/{profile_id}")
+def delete_expression_samples(
+    profile_id: str,
+    _: ParentAuthDep,
+    biometrics_conn: BiometricsConnDep,
+    label: Annotated[CalibratableExpressionLabel | None, Query()] = None,
+) -> dict[str, Any]:
+    """Delete personalized expression prototype vectors for a profile (optionally one label)."""
+    with transaction(biometrics_conn):
+        if label is not None:
+            biometrics_conn.execute(
+                "DELETE FROM expression_prototypes WHERE profile_id = ? AND label = ?;",
+                (profile_id, label),
+            )
+        else:
+            biometrics_conn.execute(
+                "DELETE FROM expression_prototypes WHERE profile_id = ?;",
+                (profile_id,),
+            )
+    biometrics_conn.execute("PRAGMA wal_checkpoint(TRUNCATE);")
+    biometrics_conn.execute("VACUUM;")
+    return {
+        "deleted": True,
+        "profile_id": profile_id,
+        "remaining_counts": _expression_counts_for_profile(biometrics_conn, profile_id),
+    }
+
+
 @router.post("/avatar/auto-anchor", response_model=AvatarAutoAnchorResponse)
 def auto_anchor_avatar(
     _: ParentAuthDep,
@@ -871,9 +1005,10 @@ def wipe_all_biometrics(
     biometrics_conn: BiometricsConnDep,
     vision_port: VisionPortDep,
 ) -> dict[str, Any]:
-    """Delete all face embeddings, VACUUM + WAL truncate, clear RAM frames & scrub telemetry."""
+    """Delete all face embeddings & expression prototypes, VACUUM, clear RAM & scrub telemetry."""
     with transaction(biometrics_conn):
         biometrics_conn.execute("DELETE FROM face_embeddings;")
+        biometrics_conn.execute("DELETE FROM expression_prototypes;")
 
     biometrics_conn.execute("PRAGMA wal_checkpoint(TRUNCATE);")
     biometrics_conn.execute("VACUUM;")

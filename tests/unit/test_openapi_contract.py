@@ -57,6 +57,7 @@ def test_openapi_contract_exports_and_validates_m1_responses(client: TestClient)
         "/api/v1/parent/settings",
         "/api/v1/parent/overview",
         "/api/v1/parent/enroll/{profile_id}",
+        "/api/v1/parent/expressions/{profile_id}",
         "/api/v1/parent/avatar/auto-anchor",
         "/api/v1/parent/avatar/{profile_id}",
         "/api/v1/parent/profiles",

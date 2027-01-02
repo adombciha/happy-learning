@@ -474,6 +474,8 @@ class VisionManager:
         baseline_yaw: float | None = None,
         baseline_pitch: float | None = None,
         calibration_active: bool = False,
+        expression_prototypes: dict[str, list[bytes]] | None = None,
+        variant_id: str | None = None,
         now: float | None = None,
     ) -> VisionFrameResponse:
         """Evaluate an attention frame via the priority mailbox and AttentionEngine."""
@@ -522,6 +524,25 @@ class VisionManager:
             baseline_pitch=baseline_pitch,
             now=now,
         )
+        blendshapes = res.get("blendshapes")
+        if (
+            game_phase.upper() == "ENCOUNTER"
+            and int(res.get("faces_count", 0)) >= 1
+            and float(res.get("luma", 0.0)) >= 40.0
+            and isinstance(blendshapes, dict)
+            and blendshapes
+        ):
+            self._engine.update_expression(
+                session_id,
+                blendshapes,
+                prototypes_by_label=expression_prototypes,
+                yaw=res.get("yaw"),
+                pitch=res.get("pitch"),
+                baseline_yaw=baseline_yaw,
+                baseline_pitch=baseline_pitch,
+                variant_id=variant_id,
+                now=now,
+            )
         return VisionFrameResponse(
             ml_available=True,
             attention_state=attention_state,
@@ -584,6 +605,10 @@ class VisionManager:
         """Extract 512-byte SFace embedding via isolated enroll_helper (non-blocking)."""
         _ = (profile_id, lighting_tag, reset)
         return enroll_helper.extract_embedding(raw_bytes, self._settings)
+
+    def extract_expression_vector(self, raw_bytes: bytes) -> bytes:
+        """Extract 208-byte 52-d blendshapes vector via isolated enroll_helper."""
+        return enroll_helper.extract_expression_vector(raw_bytes, self._settings)
 
     def cartoonize_avatar(
         self,

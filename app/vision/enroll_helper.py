@@ -255,3 +255,53 @@ def extract_embedding(
     if len(blob) != 512:
         raise RuntimeError(f"Unexpected embedding byte length: {len(blob)}")
     return blob
+
+
+def extract_expression_vector(
+    raw_bytes: bytes,
+    settings: Settings | None = None,
+) -> bytes:
+    """Extract a 52-d float32 MediaPipe blendshapes vector (208 bytes) for calibration."""
+    from app.vision.expression_engine import pack_blendshapes_208b  # noqa: PLC0415
+
+    resolved = settings if settings is not None else get_settings()
+    landmarker_path = resolved.resolve_vision_model_path("landmarker")
+    if landmarker_path is None or not landmarker_path.is_file():
+        raise RuntimeError("FaceLandmarker model file is missing or not configured.")
+
+    rgb_img = validate_and_decode_image(raw_bytes)
+
+    os.environ["OMP_NUM_THREADS"] = "1"
+    os.environ["OPENBLAS_NUM_THREADS"] = "1"
+    os.environ["MKL_NUM_THREADS"] = "1"
+    import mediapipe as mp  # noqa: PLC0415
+    import numpy as np  # noqa: PLC0415
+
+    rgb_arr = np.asarray(rgb_img, dtype=np.uint8)
+    mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb_arr)
+    base_options = mp.tasks.BaseOptions(model_asset_path=str(landmarker_path))
+    options = mp.tasks.vision.FaceLandmarkerOptions(
+        base_options=base_options,
+        running_mode=mp.tasks.vision.RunningMode.IMAGE,
+        num_faces=2,
+        output_face_blendshapes=True,
+    )
+    landmarker = mp.tasks.vision.FaceLandmarker.create_from_options(options)
+    try:
+        lm_result = landmarker.detect(mp_image)
+    finally:
+        landmarker.close()
+
+    faces_count = len(lm_result.face_landmarks) if lm_result.face_landmarks else 0
+    if faces_count == 0:
+        raise ValueError("No face detected in expression calibration image.")
+    if faces_count > 1:
+        raise ValueError("Multiple faces detected; only one face allowed for calibration.")
+
+    blendshapes: dict[str, float] = {}
+    if lm_result.face_blendshapes:
+        for cat in lm_result.face_blendshapes[0]:
+            name = str(getattr(cat, "category_name", ""))
+            if name:
+                blendshapes[name] = float(getattr(cat, "score", 0.0))
+    return pack_blendshapes_208b(blendshapes)

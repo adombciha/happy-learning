@@ -34,6 +34,7 @@ from app.config import (
     YAW_OFF_AXIS_DEG,
 )
 from app.schemas import AttentionState, BodyActionCode, FaceScanResponse, VisionActionResponse
+from app.vision.expression_engine import ExpressionSessionTracker, classify_expression
 
 _GESTURE_LABEL_MAP: dict[str, BodyActionCode] = {
     "Thumb_Up": "thumb_up",
@@ -161,6 +162,7 @@ class AttentionEngine:
         self._sessions: dict[str, SessionAttentionState] = {}
         self._action_samples: dict[str, deque[_ActionSample]] = {}
         self._calibration_frames: dict[str, _CalibrationEntry] = {}
+        self._expression_tracker = ExpressionSessionTracker()
 
     def evaluate_face_scan(
         self,
@@ -425,10 +427,57 @@ class AttentionEngine:
             }
 
     def clear_session(self, session_id: str) -> None:
-        """Remove attention and action state for an ended session."""
+        """Remove attention, action, and expression state for an ended session."""
         with self._lock:
             self._sessions.pop(session_id, None)
             self._action_samples.pop(session_id, None)
+        self._expression_tracker.clear_session(session_id)
+
+    def update_expression(
+        self,
+        session_id: str,
+        blendshapes: dict[str, float],
+        *,
+        prototypes_by_label: dict[str, list[bytes]] | None = None,
+        yaw: float | None = None,
+        pitch: float | None = None,
+        baseline_yaw: float | None = None,
+        baseline_pitch: float | None = None,
+        variant_id: str | None = None,
+        now: float | None = None,
+    ) -> tuple[str, float, bool]:
+        """Classify 52-d blendshapes and queue a throttled parent-only reaction event."""
+        with self._lock:
+            st = self._sessions.get(session_id)
+            by = baseline_yaw if baseline_yaw is not None else (st.baseline_yaw if st else None)
+            bp = (
+                baseline_pitch
+                if baseline_pitch is not None
+                else (st.baseline_pitch if st else None)
+            )
+        delta_yaw = _angle_diff_deg(yaw, by) if (yaw is not None and by is not None) else None
+        delta_pitch = (
+            _angle_diff_deg(pitch, bp) if (pitch is not None and bp is not None) else None
+        )
+        label, conf, scores = classify_expression(
+            blendshapes,
+            prototypes_by_label=prototypes_by_label,
+            delta_yaw=delta_yaw,
+            delta_pitch=delta_pitch,
+        )
+        queued = self._expression_tracker.record(
+            session_id,
+            label=label,
+            confidence=conf,
+            scores=scores,
+            variant_id=variant_id,
+            now=now,
+        )
+        return label, conf, queued
+
+    def pop_expression_to_persist(self, session_id: str) -> tuple[str, float, str | None] | None:
+        """Return and clear the next queued expression reaction event for telemetry persistence."""
+        return self._expression_tracker.pop_pending_event(session_id)
 
     def evaluate_body_action(
         self,

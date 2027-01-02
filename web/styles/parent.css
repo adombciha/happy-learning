@@ -353,3 +353,30 @@
   background: #F6F1E7;
   color: var(--ink-muted);
 }
+
+.mq-expr-bars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.mq-expr-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mq-expr-bar-track {
+  height: 12px;
+  width: 100%;
+  border-radius: var(--radius-pill);
+  background: #EFE7D8;
+  overflow: hidden;
+}
+
+.mq-expr-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  transition: width 220ms ease;
+}

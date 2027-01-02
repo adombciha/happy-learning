@@ -155,6 +155,7 @@ TelemetryEventType = Literal[
     "puzzle_step_violation",
     "puzzle_rule_check",
     "puzzle_loop_rescue",
+    "expression_reaction",
 ]
 
 
@@ -863,6 +864,33 @@ class ProfileManageResponse(BaseModel):
     zh_speech_mode_override: ZhSpeechOverride = "inherit"
 
 
+ExpressionLabel = Literal["FOCUSED", "HAPPY", "PUZZLED", "DISCOURAGED", "NEUTRAL"]
+CalibratableExpressionLabel = Literal["FOCUSED", "HAPPY", "PUZZLED", "DISCOURAGED"]
+
+
+class ExpressionEnrollResponse(BaseModel):
+    profile_id: str
+    sample_id: str
+    label: CalibratableExpressionLabel
+    label_count: int = Field(..., ge=0)
+    counts_by_label: dict[str, int] = Field(default_factory=dict)
+
+
+class StageExpressionHotspot(BaseModel):
+    stage_id: str
+    title_zh: str
+    puzzled_count: int = 0
+    discouraged_count: int = 0
+    total_samples: int = 0
+
+
+class ExpressionDiagnostics(BaseModel):
+    total_samples: int = 0
+    calibrated_counts: dict[str, int] = Field(default_factory=dict)
+    distribution: dict[str, float] = Field(default_factory=dict)
+    top_challenging_stages: list[StageExpressionHotspot] = Field(default_factory=list)
+
+
 class TwinDiagnostics(BaseModel):
     profile_id: str
     display_name: str
@@ -882,6 +910,7 @@ class TwinDiagnostics(BaseModel):
     quota: dict[str, Any]
     chapter_progress: list[ChapterDiagnostics] = Field(default_factory=list)
     reasoning_diagnostics: ReasoningDiagnostics = Field(default_factory=ReasoningDiagnostics)
+    expression_diagnostics: ExpressionDiagnostics = Field(default_factory=ExpressionDiagnostics)
     partner_id: str = "patrol_blue"
     avatar_style: AvatarStyle = "default_partner"
     avatar_url: str | None = None

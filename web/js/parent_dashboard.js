@@ -713,6 +713,106 @@ class ParentDashboard {
     `;
   }
 
+  _renderExpressionCalibrationCardHtml(twins) {
+    const twin = twins.find((t) => t.profile_id === this.enrollTwinId) || twins[0] || null;
+    const calCounts = twin?.expression_diagnostics?.calibrated_counts || {};
+    const items = [
+      ["FOCUSED", "專注", "👀"],
+      ["HAPPY", "開心", "😊"],
+      ["PUZZLED", "疑惑", "🤔"],
+      ["DISCOURAGED", "失落", "😔"],
+    ];
+    return `
+      <section class="mq-card" data-testid="expression-calibration-card">
+        <div class="mq-row" style="justify-content:space-between;margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0;">3. 表情特徵校準（純 52 維向量，不存照片）</h2>
+            <div class="mq-metric-label">對象：${esc(twin?.display_name || this.enrollTwinId || "-")} · 僅儲存 208 bytes 數值向量於 biometrics.db</div>
+          </div>
+          <button type="button" id="btn-reset-expressions" class="mq-btn mq-btn-secondary" data-testid="btn-reset-expressions">
+            重設此童表情校準
+          </button>
+        </div>
+        <div class="mq-metrics-grid">
+          ${items
+            .map(([code, zh, emoji]) => {
+              const cnt = Number(calCounts[code] || 0);
+              return `
+                <div class="mq-metric-card" data-testid="expr-cal-tile-${code}">
+                  <div class="mq-row" style="justify-content:space-between;">
+                    <strong style="font-size:1.1rem;">${emoji} ${zh}</strong>
+                    <span class="mq-pill" style="font-size:0.8rem;" data-testid="expr-cal-count-${code}">${cnt} 筆</span>
+                  </div>
+                  <div class="mq-row" style="gap:8px;margin-top:6px;">
+                    <button
+                      type="button"
+                      class="mq-btn mq-btn-blue"
+                      data-expr-capture="${code}"
+                      data-testid="btn-expr-capture-${code}"
+                      style="padding:8px 12px;font-size:0.88rem;"
+                      ${this.enrollStream ? "" : "disabled"}
+                    >
+                      拍照擷取
+                    </button>
+                    <label class="mq-btn mq-btn-secondary" style="padding:8px 12px;font-size:0.88rem;">
+                      上傳照片
+                      <input type="file" accept="image/*" style="display:none;" data-expr-upload="${code}" data-testid="input-expr-upload-${code}" />
+                    </label>
+                  </div>
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      </section>
+    `;
+  }
+
+  _bindExpressionCalibrationEvents(bodyEl) {
+    const submitSample = async (label, blob) => {
+      if (!this.enrollTwinId || !blob) return;
+      try {
+        const res = await this.api.enrollExpressionSample(this.enrollTwinId, label, blob);
+        this.statusNotice = `已新增「${label}」表情校準向量（目前共 ${res.label_count} 筆，未儲存原圖）。`;
+        await this._loadDashboardData();
+      } catch (err) {
+        this.statusNotice = err?.detail || "表情校準失敗（需開啟 M2 視覺並含單一人臉）";
+        this.render();
+      }
+    };
+
+    bodyEl.querySelectorAll("[data-expr-capture]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const videoEl = bodyEl.querySelector("#enroll-video");
+        if (!videoEl || !this.enrollStream) return;
+        const blob = await fileOrCanvasToJpegBlob(videoEl, 480);
+        await submitSample(btn.dataset.exprCapture, blob);
+      });
+    });
+
+    bodyEl.querySelectorAll("[data-expr-upload]").forEach((input) => {
+      input.addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const img = await readFileAsImage(file);
+        const blob = await fileOrCanvasToJpegBlob(img, 480);
+        await submitSample(input.dataset.exprUpload, blob);
+      });
+    });
+
+    bodyEl.querySelector("#btn-reset-expressions")?.addEventListener("click", async () => {
+      if (!this.enrollTwinId) return;
+      try {
+        await this.api.deleteExpressionSamples(this.enrollTwinId);
+        this.statusNotice = `已清除 ${this.enrollTwinId} 的所有表情校準向量。`;
+        await this._loadDashboardData();
+      } catch (err) {
+        this.statusNotice = err?.detail || "清除表情校準失敗";
+        this.render();
+      }
+    });
+  }
+
   _bindProfileManagementEvents(bodyEl) {
     bodyEl.querySelector("#create-profile-form")?.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -996,6 +1096,67 @@ class ParentDashboard {
         ${chapterProgressHtml}
 
         ${this._renderReasoningDiagnosticsHtml(twin)}
+
+        ${this._renderExpressionDiagnosticsHtml(twin)}
+      </div>
+    `;
+  }
+
+  _renderExpressionDiagnosticsHtml(twin) {
+    const ed = twin.expression_diagnostics || {};
+    const total = Number(ed.total_samples || 0);
+    const dist = ed.distribution || {};
+    const calCounts = ed.calibrated_counts || {};
+    const calTotal = Object.values(calCounts).reduce((a, b) => a + Number(b || 0), 0);
+    const hotspots = Array.isArray(ed.top_challenging_stages) ? ed.top_challenging_stages : [];
+    const LABELS = [
+      ["FOCUSED", "專注", "#4A90E2"],
+      ["HAPPY", "開心", "#58B970"],
+      ["PUZZLED", "疑惑", "#F59E0B"],
+      ["DISCOURAGED", "失落", "#F26C6C"],
+    ];
+
+    return `
+      <div class="mq-reasoning-diag-card" data-testid="expression-diagnostics-card">
+        <div class="mq-row" style="justify-content:space-between;">
+          <h4 style="margin:0;font-size:1.08rem;">見題表情反應摘要（僅家長可見）</h4>
+          <span class="mq-pill" style="font-size:0.8rem;" data-testid="expr-cal-badge">
+            ${calTotal > 0 ? `已校準 ${calTotal} 筆個人樣本` : "內建基準模型"} · 共 ${total} 次觀測
+          </span>
+        </div>
+        <div class="mq-expr-bars-grid">
+          ${LABELS.map(([code, zh, color]) => {
+            const pct = Math.round(Number(dist[code] || 0) * 100);
+            return `
+              <div class="mq-expr-bar-row" data-testid="expr-bar-${code}">
+                <div class="mq-row" style="justify-content:space-between;">
+                  <strong>${zh}</strong>
+                  <span>${pct}%</span>
+                </div>
+                <div class="mq-expr-bar-track">
+                  <div class="mq-expr-bar-fill" style="width:${pct}%;background:${color};"></div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+        ${
+          hotspots.length > 0
+            ? `
+          <div style="margin-top:12px;" data-testid="expr-hotspots">
+            <div class="mq-metric-label" style="margin-bottom:6px;">較常出現「疑惑／失落」的關卡：</div>
+            <div class="mq-reasoning-rule-pills">
+              ${hotspots
+                .map(
+                  (h) =>
+                    `<span class="mq-pill" data-testid="expr-hotspot-${esc(h.stage_id)}">${esc(h.title_zh)}（疑惑 ${Number(h.puzzled_count || 0)} · 失落 ${Number(h.discouraged_count || 0)}）</span>`
+                )
+                .join("")}
+            </div>
+          </div>
+        `
+            : `<div class="mq-metric-label" style="margin-top:10px;">目前尚未偵測到高頻疑惑或失落關卡（需開啟 M2 視覺模式累積資料）。</div>`
+        }
       </div>
     `;
   }
@@ -1208,6 +1369,8 @@ class ParentDashboard {
           </div>
         </div>
       </section>
+
+      ${this._renderExpressionCalibrationCardHtml(twins)}
 
       <!-- Separate Biometrics / Avatar / Combined Wipe -->
       <section class="mq-danger-zone" data-testid="privacy-wipe-zone">
@@ -1467,6 +1630,8 @@ class ParentDashboard {
       }
       this.render();
     });
+
+    this._bindExpressionCalibrationEvents(bodyEl);
 
     bodyEl.querySelector("#btn-ask-del-bio")?.addEventListener("click", () => {
       this.confirmDeleteMode = "biometrics";

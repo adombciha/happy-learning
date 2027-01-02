@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.0] - 2027-01-02
+
+### Added
+
+- **Local 52-d Blendshapes Expression Calibration & Parent-Only Question-Reaction Analytics**:
+  - Added `app/db/migrations/002_biometrics_expressions.sql` (`biometrics.db` -> `PRAGMA user_version = 2`, table `expression_prototypes` storing pure **208-byte** float32 vectors, zero photos) and `app/db/migrations/004_learning_expression_telemetry.sql` (`learning.db` -> `PRAGMA user_version = 4`, adding `'expression_reaction'` to `telemetry_events.event_type`).
+  - Added pure-Python `app/vision/expression_engine.py` (`BLENDSHAPE_NAMES`, `pack_blendshapes_208b`, `unpack_blendshapes_208b`, zero-shot heuristic scoring for `FOCUSED` / `HAPPY` / `PUZZLED` / `DISCOURAGED`, personalized centroid cosine blending, and `ExpressionSessionTracker` EMA smoothing & throttling).
+  - Extended `app/vision/worker.py` (`attention_frame` piggybacks all 52 blendshapes with zero extra inference + `extract_blendshapes` IPC), `app/vision/enroll_helper.py` (`extract_expression_vector()`), `app/services/vision_port.py`, `app/vision/manager.py`, `app/vision/attention_engine.py`, and `app/routes/vision.py` (`POST /api/v1/vision/frame` optionally accepts `stage_id`/`slot_id`/`variant_id`/`question_age_sec` and records throttled parent-only `expression_reaction` telemetry; `VisionFrameResponse` remains strictly unchanged so children never see expression labels).
+  - Added `POST /api/v1/parent/expressions/{profile_id}` and `DELETE /api/v1/parent/expressions/{profile_id}`, extended `DELETE /api/v1/parent/biometrics` to wipe `expression_prototypes` and scrub `expression_reaction` telemetry, and exposed `expression_diagnostics` in `GET /api/v1/parent/overview`.
+  - Added **「見題表情反應摘要（僅家長可見）」** card on `/parent/status` and **「3. 表情特徵校準（純 52 維向量，不存照片）」** card on `/parent/enroll` (`web/js/parent_dashboard.js`, `web/styles/parent.css`).
+  - Added unit tests `tests/unit/test_expression_tracking.py`, OpenAPI contract check in `tests/unit/test_openapi_contract.py`, and Playwright E2E suite `tests/e2e/test_expression_tracking_playwright.py`.
+
 ## [1.8.0] - 2027-01-02
 
 ### Added

@@ -17,7 +17,9 @@ from app.schemas import (
     AvatarAnchor,
     AvatarStyle,
     ChapterDiagnostics,
+    ExpressionDiagnostics,
     ReasoningDiagnostics,
+    StageExpressionHotspot,
     StageProgressSummary,
     TelemetryEventIn,
     TwinDiagnostics,
@@ -117,10 +119,10 @@ def purge_old_telemetry(
 
 
 def scrub_face_scan_audit_telemetry(conn: sqlite3.Connection) -> int:
-    """Scrub top1_cosine, margin, and matched_profile_id from all face_scan_audit rows."""
+    """Scrub face_scan_audit and expression_reaction rows when biometrics are wiped."""
     rows = conn.execute(
-        "SELECT event_uuid, payload_json FROM telemetry_events "
-        "WHERE event_type = 'face_scan_audit';"
+        "SELECT event_uuid, event_type, payload_json FROM telemetry_events "
+        "WHERE event_type IN ('face_scan_audit', 'expression_reaction');"
     ).fetchall()
     if not rows:
         return 0
@@ -134,15 +136,18 @@ def scrub_face_scan_audit_telemetry(conn: sqlite3.Connection) -> int:
                 payload = {}
             if not isinstance(payload, dict):
                 payload = {}
-            scrubbed = {
-                "decision": payload.get("decision", "unavailable"),
-                "top1_cosine": None,
-                "margin": None,
-                "faces_count": payload.get("faces_count", 0),
-                "luma": payload.get("luma", 0.0),
-                "matched_profile_id": None,
-                "scrubbed": True,
-            }
+            if str(row["event_type"]) == "expression_reaction":
+                scrubbed: dict[str, Any] = {"scrubbed": True}
+            else:
+                scrubbed = {
+                    "decision": payload.get("decision", "unavailable"),
+                    "top1_cosine": None,
+                    "margin": None,
+                    "faces_count": payload.get("faces_count", 0),
+                    "luma": payload.get("luma", 0.0),
+                    "matched_profile_id": None,
+                    "scrubbed": True,
+                }
             conn.execute(
                 """
                 UPDATE telemetry_events
@@ -260,11 +265,13 @@ def compute_twin_diagnostics(
     sort_order: int = 0,
     show_zhuyin_override: ZhuyinOverride = "inherit",
     zh_speech_mode_override: ZhSpeechOverride = "inherit",
+    expression_calibrated_counts: dict[str, int] | None = None,
+    stage_titles_by_id: dict[str, str] | None = None,
 ) -> TwinDiagnostics:
     """Compute per-twin diagnostic metrics cleanly isolated from sibling data."""
     rows = conn.execute(
         """
-        SELECT ts_ms, event_type, payload_json
+        SELECT ts_ms, event_type, stage_id, payload_json
         FROM telemetry_events
         WHERE profile_id = ?
         ORDER BY ts_ms ASC;
@@ -283,6 +290,14 @@ def compute_twin_diagnostics(
     rule_check_correct = 0
     loop_rescue_count = 0
     dead_end_count = 0
+    expr_counts: dict[str, int] = {
+        "FOCUSED": 0,
+        "HAPPY": 0,
+        "PUZZLED": 0,
+        "DISCOURAGED": 0,
+        "NEUTRAL": 0,
+    }
+    expr_by_stage: dict[str, dict[str, int]] = {}
 
     attention_scores: list[float] = []
     state_totals: dict[str, float] = {
@@ -333,6 +348,21 @@ def compute_twin_diagnostics(
                 dead_end_count += 1
             else:
                 loop_rescue_count += 1
+        elif etype == "expression_reaction":
+            lbl = str(payload.get("label", "NEUTRAL")).upper()
+            if lbl not in expr_counts:
+                lbl = "NEUTRAL"
+            expr_counts[lbl] += 1
+            sid = str(row["stage_id"] or "")
+            if sid:
+                st_bucket = expr_by_stage.setdefault(
+                    sid, {"puzzled": 0, "discouraged": 0, "total": 0}
+                )
+                st_bucket["total"] += 1
+                if lbl == "PUZZLED":
+                    st_bucket["puzzled"] += 1
+                elif lbl == "DISCOURAGED":
+                    st_bucket["discouraged"] += 1
         elif etype == "attention_summary":
             if "score" in payload and payload["score"] is not None:
                 with contextlib.suppress(ValueError, TypeError):
@@ -423,6 +453,35 @@ def compute_twin_diagnostics(
         dead_end_count=dead_end_count,
     )
 
+    expr_total = sum(expr_counts.values())
+    expr_dist = (
+        {k: round(v / expr_total, 4) for k, v in expr_counts.items()}
+        if expr_total > 0
+        else {k: 0.0 for k in expr_counts}
+    )
+    titles_map = stage_titles_by_id or {}
+    hotspots = [
+        StageExpressionHotspot(
+            stage_id=sid,
+            title_zh=titles_map.get(sid, sid),
+            puzzled_count=stats["puzzled"],
+            discouraged_count=stats["discouraged"],
+            total_samples=stats["total"],
+        )
+        for sid, stats in expr_by_stage.items()
+        if (stats["puzzled"] + stats["discouraged"]) > 0
+    ]
+    hotspots.sort(
+        key=lambda h: (h.puzzled_count + h.discouraged_count, h.total_samples),
+        reverse=True,
+    )
+    expression_diag = ExpressionDiagnostics(
+        total_samples=expr_total,
+        calibrated_counts=dict(expression_calibrated_counts or {}),
+        distribution=expr_dist,
+        top_challenging_stages=hotspots[:5],
+    )
+
     return TwinDiagnostics(
         profile_id=profile_id,
         display_name=display_name,
@@ -442,6 +501,7 @@ def compute_twin_diagnostics(
         quota=quota_dict,
         chapter_progress=chapter_progress if chapter_progress is not None else [],
         reasoning_diagnostics=reasoning_diag,
+        expression_diagnostics=expression_diag,
         partner_id=partner_id,
         avatar_style=avatar_style,
         avatar_url=avatar_url,

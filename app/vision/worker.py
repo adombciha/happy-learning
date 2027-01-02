@@ -297,6 +297,14 @@ def run_worker_loop(conn: Connection, init_config: dict[str, Any]) -> None:
                             cv2,
                         )
 
+                    all_blendshapes: dict[str, float] = {}
+                    raw_bs = getattr(lm_result, "face_blendshapes", None)
+                    if faces_count >= 1 and raw_bs:
+                        for cat in raw_bs[0]:
+                            name = str(getattr(cat, "category_name", ""))
+                            if name:
+                                all_blendshapes[name] = float(getattr(cat, "score", 0.0))
+
                     conn.send(
                         {
                             "req_id": req_id,
@@ -305,9 +313,45 @@ def run_worker_loop(conn: Connection, init_config: dict[str, Any]) -> None:
                             "luma": luma,
                             "yaw": yaw,
                             "pitch": pitch,
+                            "blendshapes": all_blendshapes,
                             "overlay_jpeg": overlay_jpeg,
                         }
                     )
+
+                elif cmd == "extract_blendshapes":
+                    rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+                    mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
+                    lm_result = landmarker.detect(mp_image)
+                    faces_count = (
+                        len(lm_result.face_landmarks) if lm_result.face_landmarks else 0
+                    )
+                    if faces_count != 1:
+                        conn.send(
+                            {
+                                "req_id": req_id,
+                                "ok": False,
+                                "error": "multi_face" if faces_count > 1 else "no_face",
+                                "faces_count": faces_count,
+                                "luma": luma,
+                            }
+                        )
+                    else:
+                        extracted_bs: dict[str, float] = {}
+                        raw_bs = getattr(lm_result, "face_blendshapes", None)
+                        if raw_bs:
+                            for cat in raw_bs[0]:
+                                name = str(getattr(cat, "category_name", ""))
+                                if name:
+                                    extracted_bs[name] = float(getattr(cat, "score", 0.0))
+                        conn.send(
+                            {
+                                "req_id": req_id,
+                                "ok": True,
+                                "faces_count": 1,
+                                "luma": luma,
+                                "blendshapes": extracted_bs,
+                            }
+                        )
 
                 elif cmd == "detect_action":
                     rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)

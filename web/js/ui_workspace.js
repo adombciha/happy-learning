@@ -456,7 +456,19 @@ class WorkspaceApp {
         const blob = await this.media.captureJpegFrame();
         if (!blob) return;
         try {
-          await this.api.sendVisionFrame(blob, this.sm.topPhase, this._getLastTouchAgeSec());
+          const ctx =
+            this.sm.topPhase === TOP_PHASES.ENCOUNTER
+              ? {
+                  stage_id: this.currentStage?.stage_id || null,
+                  slot_id: this.currentVariant?.slot_id || null,
+                  variant_id: this.currentVariant?.variant_id || null,
+                  question_age_sec: Math.max(
+                    0,
+                    (performance.now() - this.questionReadyTs) / 1000
+                  ),
+                }
+              : {};
+          await this.api.sendVisionFrame(blob, this.sm.topPhase, this._getLastTouchAgeSec(), ctx);
         } catch (_) {}
       }, 2000);
     }

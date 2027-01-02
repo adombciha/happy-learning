@@ -2,7 +2,7 @@
 
 **語言：** [English](README.md) | 繁體中文
 
-> **專案狀態：** **V1.8.0 已實作完成（注音符號開關 ＋ AOT `cmn-TW` 中文語音朗讀 ＋ 動態角色管理 ＋ 20 章 × 160 關）** —— 新增全域與個別孩子可覆寫的注音符號顯示開關（`show_zhuyin`，免重打包即時切換純國字／直式注音並剝除 IVS 選擇字元），以及 AOT GCP Cloud TTS 台灣國語（`cmn-TW`）預製音檔支援（`--with-zh-audio`，提供「關閉／點 🔊 才唸／自動朗讀」三段模式，不寫死語音名稱）。目前啟用內容包維持 `v1.5.0`，待以真實 TTS 建置並切換。完整設計規格請見 [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md) 與 [docs/designs/rule_based_reasoning_puzzles.md](docs/designs/rule_based_reasoning_puzzles.md)，版本異動紀錄請見 [CHANGELOG.md](CHANGELOG.md)。
+> **專案狀態：** **V1.9.0 已實作完成（本機 52 維 Blendshapes 見題表情訓練與偵測 ＋ 注音開關 ＋ AOT `cmn-TW` 中文語音 ＋ 動態角色管理 ＋ 20 章 × 160 關）** —— 沿用現有 `FaceLandmarker` 0.5 FPS 影格順帶推論見題當下的「專注／開心／疑惑／失落」反應（**僅顯示於家長主控台**，孩子畫面零表情提示），並支援每童選配個人化校準（僅存 208 bytes 純數值向量於 `biometrics.db`，不存照片）。前一版 V1.8.0（`27009ba`）已完成注音開關與 AOT `cmn-TW` 台灣國語語音。目前啟用內容包維持 `v1.5.0`，待以真實 TTS 建置並切換。完整設計規格請見 [docs/designs/meow_quest_v1_design.md](docs/designs/meow_quest_v1_design.md) 與 [docs/designs/rule_based_reasoning_puzzles.md](docs/designs/rule_based_reasoning_puzzles.md)，版本異動紀錄請見 [CHANGELOG.md](CHANGELOG.md)。
 
 這是一套由家長自建、運行於家庭區域網路的互動學習 RPG 軟體，專為台灣國小二年級、發展遲緩且專注力不足（ADHD）的異卵雙胞胎兄弟設計，並將設計與原始碼公開，希望能幫助其他面臨相似學習與教養情境的家長。
 

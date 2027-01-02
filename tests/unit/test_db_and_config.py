@@ -144,7 +144,7 @@ def test_dual_db_migration_pragmas_and_chmod_600(tmp_path: Path) -> None:
         assert stat.S_IMODE(settings.learning_db_path.stat().st_mode) == 0o600
         assert stat.S_IMODE(settings.biometrics_db_path.stat().st_mode) == 0o600
 
-        for conn, expected_ver in ((learning_conn, 3), (biometrics_conn, 1)):
+        for conn, expected_ver in ((learning_conn, 4), (biometrics_conn, 2)):
             journal_mode = str(conn.execute("PRAGMA journal_mode;").fetchone()[0]).lower()
             fk_enabled = int(conn.execute("PRAGMA foreign_keys;").fetchone()[0])
             user_version = int(conn.execute("PRAGMA user_version;").fetchone()[0])
@@ -192,8 +192,8 @@ def test_dual_db_migration_pragmas_and_chmod_600(tmp_path: Path) -> None:
             )
 
         # Re-running migrations is idempotent
-        assert run_migrations(learning_conn, "learning") == 3
-        assert run_migrations(biometrics_conn, "biometrics") == 1
+        assert run_migrations(learning_conn, "learning") == 4
+        assert run_migrations(biometrics_conn, "biometrics") == 2
     finally:
         learning_conn.close()
         biometrics_conn.close()
@@ -772,9 +772,9 @@ def test_learning_v1_to_v2_reasoning_telemetry_migration(tmp_path: Path) -> None
             "'{\"is_correct\": true}');"
         )
 
-        # Upgrade to latest (v3)
+        # Upgrade to latest (v4)
         new_ver = run_migrations(conn, "learning")
-        assert new_ver == 3
+        assert new_ver == 4
         row = conn.execute(
             "SELECT event_type, content_version FROM telemetry_events WHERE event_uuid = 'ev-v1-1';"
         ).fetchone()

@@ -216,11 +216,17 @@ export class ApiClient {
   }
 
   // ---- Vision & Telemetry ----
-  sendVisionFrame(jpegBlob, gamePhase, lastTouchAgeSec) {
+  sendVisionFrame(jpegBlob, gamePhase, lastTouchAgeSec, context = {}) {
     const params = new URLSearchParams({
       game_phase: String(gamePhase || "ENCOUNTER"),
       last_touch_age_sec: String(Math.max(0, Math.round(lastTouchAgeSec || 0))),
     });
+    if (context?.stage_id) params.set("stage_id", String(context.stage_id));
+    if (context?.slot_id) params.set("slot_id", String(context.slot_id));
+    if (context?.variant_id) params.set("variant_id", String(context.variant_id));
+    if (context?.question_age_sec !== undefined && context?.question_age_sec !== null) {
+      params.set("question_age_sec", String(Math.max(0, Number(context.question_age_sec) || 0).toFixed(1)));
+    }
     return this._postBinary(`/api/v1/vision/frame?${params.toString()}`, jpegBlob);
   }
 
@@ -396,6 +402,25 @@ export class ApiClient {
     return this._fetchJson("/api/v1/parent/biometrics", {
       method: "DELETE",
     });
+  }
+
+  enrollExpressionSample(profileId, label, jpegBlob, reset = false) {
+    const params = new URLSearchParams({
+      label: String(label),
+      reset: reset ? "true" : "false",
+    });
+    return this._postBinary(
+      `/api/v1/parent/expressions/${encodeURIComponent(profileId)}?${params.toString()}`,
+      jpegBlob
+    );
+  }
+
+  deleteExpressionSamples(profileId, label = null) {
+    const params = label ? `?label=${encodeURIComponent(String(label))}` : "";
+    return this._fetchJson(
+      `/api/v1/parent/expressions/${encodeURIComponent(profileId)}${params}`,
+      { method: "DELETE" }
+    );
   }
 
   getExportUrl(format = "json") {
